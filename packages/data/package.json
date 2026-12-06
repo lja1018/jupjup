@@ -1,0 +1,9 @@
+{
+  "name": "@jupjup/data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build.ts"
+  }
+}
