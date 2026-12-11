@@ -1,4 +1,4 @@
-import type { LocalizedText } from './text';
+import { squash, type LocalizedText } from './text';
 
 const CHOSEONG = [
   'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ',
@@ -22,9 +22,7 @@ export function toChoseong(input: string): string {
   return out;
 }
 
-function normalize(s: string): string {
-  return s.toLowerCase().replace(/\s+/g, '');
-}
+const normalize = squash;
 
 /** 질의가 모두 자음(초성)으로만 이루어졌는지 */
 function isChoseongQuery(q: string): boolean {

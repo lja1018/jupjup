@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matchesQuery, toChoseong } from './search';
-import { displayText } from './text';
+import { displayText, normalizeSpaces, squash } from './text';
 
 const shako = { ko: '할리퀸 크레스트', en: "Harlequin Crest" };
 
@@ -31,5 +31,16 @@ describe('displayText', () => {
     expect(displayText(shako, 'ko')).toBe('할리퀸 크레스트');
     expect(displayText(shako, 'en')).toBe('Harlequin Crest');
     expect(displayText(shako, 'both')).toBe('할리퀸 크레스트 (Harlequin Crest)');
+  });
+});
+
+describe('NBSP (U+00A0) in official strings', () => {
+  const ward = { ko: '정신\u00a0결계', en: 'Mind Ward' };
+  it('search, squash and normalizeSpaces treat it as a normal space', () => {
+    expect(matchesQuery(ward, '정신 결계')).toBe(true);
+    expect(matchesQuery(ward, '정신결계')).toBe(true);
+    expect(matchesQuery(ward, 'ㅈㅅㄱㄱ')).toBe(true);
+    expect(squash('정신\u00a0결계')).toBe(squash('정신 결계'));
+    expect(normalizeSpaces(' 정신\u00a0\u00a0결계 ')).toBe('정신 결계');
   });
 });

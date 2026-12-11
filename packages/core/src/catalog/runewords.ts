@@ -1,6 +1,6 @@
 import type { RunewordRecord } from '@jupjup/data';
 import { expandRules } from '../rules/expand';
-import type { LocalizedText } from '../i18n/text';
+import { squash, type LocalizedText } from '../i18n/text';
 import { matchesQuery } from '../i18n/search';
 import type { Rule } from '../rules/rule';
 import { TERMS } from '../rules/terms';
@@ -13,7 +13,6 @@ export function runewordAliases(rw: RunewordRecord): string[] {
   return [...(TERMS.runewords[rw.name.en] ?? []), ...(words.length >= 2 ? [words.map((w) => w[0]).join('')] : [])];
 }
 
-const squash = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 
 /** 룬워드 이름·은어로 찾기. 정확히 같은 이름/은어가 있으면 그것만 */
 export function searchRunewords(catalog: Catalog, query: string): RunewordRecord[] {

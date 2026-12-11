@@ -2,8 +2,8 @@ import type { UniqueItemRecord } from '@jupjup/data';
 import { matchesQuery } from '../i18n/search';
 import { TERMS } from '../rules/terms';
 import type { Catalog } from './catalog';
+import { squash } from '../i18n/text';
 
-const squash = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 
 /** 세트·유니크 이름 검색 별칭: 은어(terms.json uniques / sets) */
 export function uniqueAliases(u: UniqueItemRecord): string[] {
