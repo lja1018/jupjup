@@ -45,6 +45,29 @@ function SlotRows({ rows }: { rows: Row[] }) {
   );
 }
 
+/** 게임 툴팁식 옵션 줄 (look: 'tooltip'): 한 줄에 하나, 변동 수치(variable)는 진하게 + 색. both 모드 영문은 마우스 툴팁 */
+function TooltipLines({ s }: { s: Section }) {
+  return (
+    <ul className="opts tooltip">
+      {s.rows.map((r, i) => (
+        <li key={i} {...(r.full ? { title: r.full } : {})}>
+          {r.spans
+            ? r.spans.map((x, j) =>
+                x.tone === 'variable' ? (
+                  <b key={j} className="var">
+                    {x.text}
+                  </b>
+                ) : (
+                  <span key={j}>{x.text}</span>
+                ),
+              )
+            : r.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** 참고 메모 → 툴팁 한 줄씩 (종류 공통 설명 📌 제외) */
 const notesTooltip = (s?: Section) =>
   (s?.rows ?? []).filter((r) => r.tone !== 'pinned').flatMap((r) => (r.children?.length ? r.children.map((c) => `${r.text} — ${c.text}`) : [r.text])).join('\n');
@@ -73,13 +96,7 @@ export function ItemCard({ group, selected, onSelect }: { group: ResultGroup; se
       ))}
       {set && <span className="muted"> · {set.rows[0]?.text}</span>}
       {group.empty && <div className="muted">{group.empty.title}</div>}
-      {fixed && (
-        <ul className="opts" title={fixed.title}>
-          {fixed.rows.map((r, i) => (
-            <li key={i}>{r.text}</li>
-          ))}
-        </ul>
-      )}
+      {fixed && <TooltipLines s={fixed} />}
       {group.items.map((x) => (
         <Family key={x.key} item={x} />
       ))}
@@ -102,11 +119,7 @@ export function RunewordCard({ item }: { item: ResultItem }) {
       ))}
       {patch && <span className="muted"> · {patch}</span>}
       <div className="runes">{runes.map((r) => r.text).join(' · ')}</div>
-      <ul className="opts">
-        {options?.rows.map((r, i) => (
-          <li key={i}>{r.text}</li>
-        ))}
-      </ul>
+      {options && <TooltipLines s={options} />}
       <div className="muted">{bases?.title}</div>
       {bases?.rows.length ? (
         <ul className="opts">

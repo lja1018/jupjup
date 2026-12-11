@@ -19,12 +19,22 @@ const INLINE: Partial<Record<Section['role'], string>> = { use: ' / ', matches: 
 
 export const isMarkdownSection = (s: Section) => MARKDOWN_ROLES.has(s.role);
 
-/** 마크다운에서 "~" 두 개가 취소선이 되지 않게 (범위 표기 182~225 등) */
-const md = (s: string) => s.replace(/~/g, '\\~');
+/** 마크다운에서 "~" 두 개가 취소선이 되지 않게 (범위 표기 182~225 등). 코드 조각 안은 이스케이프가 글자로 보여서 그대로 */
+const md = (s: string) =>
+  s
+    .split(/(`[^`]*`)/)
+    .map((part, i) => (i % 2 ? part : part.replace(/~/g, '\\~')))
+    .join('');
+
+/**
+ * 문구 조각: 변동 수치(variable)는 진하게 + 인라인 코드.
+ * 마크다운은 글자 색을 지정할 수 없어서, Raycast 가 코드 조각을 다른 색·배경으로 그리는 것으로 색 변화를 낸다
+ */
+const spanText = (r: Row) => (r.spans ? r.spans.map((x) => (x.tone === 'variable' ? `**\`${x.text}\`**` : x.text)).join('') : r.text);
 
 function rowLines(r: Row): string[] {
   const head =
-    r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : r.text;
+    r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : spanText(r);
   return [`- ${r.tone === 'pinned' ? '📌 ' : ''}${head}`, ...(r.children ?? []).map((c) => `  - ${c.text}`)];
 }
 
