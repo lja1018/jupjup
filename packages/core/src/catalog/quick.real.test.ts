@@ -226,3 +226,13 @@ describe('normal paladin scepter (war/divine scepter, caduceus · no socket or 4
     expect(gsc.filter((id) => id.startsWith('normal-scepter-foh'))).toEqual([]);
   });
 });
+
+describe('poison damage display', () => {
+  it('shows game value (internal × frames / 256) instead of the internal value', async () => {
+    const { resolveMod } = await import('./properties');
+    const fmt = createFormatter(catalog);
+    const pest = catalog.data.affixes.find((a) => a.frequency > 0 && a.includeTypes.includes('scha') && a.mods.some((m) => m.property === 'dmg-pois' && m.max === 299))!;
+    expect(fmt.formatMods(pest.mods.map((m) => resolveMod(catalog, m)), 'ko')).toBe('독 피해 175 (6초)');
+    expect(fmt.formatCondition({ stat: 'poisonmaxdam', min: 1, best: 299 }, 'ko')).toBe('최대 독 피해 1+ (으뜸 175)');
+  });
+});
