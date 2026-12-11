@@ -1,0 +1,190 @@
+import {
+  groupHits,
+  notesFor,
+  quickAppraise,
+  searchRunewords,
+  type Catalog,
+  type DisplayMode,
+  type HitFamily,
+  type QuickGroup,
+  type QuickResult,
+  type Rule,
+  type TypeNote,
+} from '@jupjup/core';
+import { createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import type { AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
+
+export interface AppraiseInput {
+  /** 키워드 한 줄 ("매직 모너크", "죽숨") */
+  query: string;
+  rules: Rule[];
+  /** 아이템 종류 공통 설명 (notes.json) */
+  notes: TypeNote[];
+  mode: DisplayMode;
+  /** 이미 계산한 quickAppraise 결과 (없으면 여기서 계산) */
+  quick?: QuickResult;
+}
+
+/** 참고 문장을 항목으로 ("A. B." → ["A", "B"]) */
+export function noteLines(note?: string): string[] {
+  return (note ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+}
+
+/** 레어·크래프트: 접두·접미 여러 개라 종류 구분 안 함 (매직은 1/1 이라 구분 의미 있음) */
+const BY_SLOT_OFF = new Set(['rare', 'crafted']);
+
+/** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 */
+export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
+  const { query, rules, notes, mode } = input;
+  if (!query.trim()) {
+    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑' } };
+  }
+  const fmt = createFormatter(catalog);
+  const quick = input.quick ?? quickAppraise(catalog, rules, query);
+  const runewords = searchRunewords(catalog, query).slice(0, 8).map((rw) => fmt.runewordView(rw, rules, mode));
+
+  const groups: ResultGroup[] = [];
+  if (runewords.length) {
+    groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runewordItem), sections: [], actions: [] });
+  }
+  for (const g of quick.groups) groups.push(itemGroup(g));
+
+  const empty: EmptyState | undefined = groups.length
+    ? undefined
+    : quick.items.length === 0 && runewords.length === 0
+      ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
+      : { title: '쓸모있는 옵션 없음', description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' };
+  return { query, groups, ...(empty ? { empty } : {}) };
+
+  /** 아이템 × 등급 하나 */
+  function itemGroup(g: QuickGroup): ResultGroup {
+    const tier = fmt.baseTier(g.item);
+    const quality = t(QUALITY_LABEL[g.quality]!, mode);
+    const pinned: Row[] = notesFor(notes, g.types, g.quality).map((n) => ({ text: n.note.replace(/\.$/, ''), tone: 'pinned' }));
+    const sections: Section[] = [];
+    if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
+    if (g.unique) {
+      sections.push({ role: 'fixed', title: '고정 옵션', note: `요구 레벨 ${g.unique.levelReq}`, rows: fmt.uniqueOptions(g.unique, mode).map((text) => ({ text })) });
+    }
+    const empty: EmptyState | undefined = g.hits.length
+      ? undefined
+      : {
+          title: '쓸모있는 옵션 없음',
+          description: g.ruleCount
+            ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
+            : g.unique
+              ? '등록된 규칙 없음 (쓸모 판단 기준 없음).'
+              : '이 아이템·등급에 대한 규칙이 없습니다.',
+          sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
+        };
+    return {
+      key: `${g.item.kind}:${g.item.code}:${g.quality}`,
+      kind: 'item',
+      header: {
+        title: `${t(g.item.label, mode)} · ${quality}`,
+        ...(tier ? { subtitle: tier } : {}),
+        tags: [
+          { text: t(g.item.label, mode), tone: 'name' },
+          { text: quality, tone: `quality.${g.quality}` },
+          ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
+        ],
+      },
+      items: groupHits(g.hits).map((f) => familyItem(g, f, pinned)),
+      sections,
+      ...(empty ? { empty } : {}),
+      actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }],
+    };
+  }
+
+  /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 해당 아이템 → 참고 */
+  function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
+    const lines = fmt.familyLines(f, mode);
+    const coreText = lines.core.map((c) => c.text).join(' + ');
+    const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
+    const subtitle = [use ? coreText : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
+    const all = [...(f.root ? [f.root] : []), ...f.variants];
+    const bySlot = !BY_SLOT_OFF.has(g.quality);
+    const rooted = !!f.root;
+    const slotLines = (rows: SlotRow[], part: 'core' | 'extra'): Row[] =>
+      rows.map((r) => ({
+        text: slotRowTitle(r, part, rooted),
+        tone: `slot.${r.slot}`,
+        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, tone: x.element ? `element.${x.element}` : `slot.${r.slot}` })),
+      }));
+
+    const detail: Section[] = [];
+    const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
+    if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
+    const core = slotLines(slotRows(lines.core.map((c) => [c]), { bySlot }), 'core');
+    if (core.length) detail.push({ role: 'core', rows: core });
+    const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
+    if (extras.length) detail.push({ role: 'extras', rows: extras });
+    const matches = [...new Set(all.filter((h) => h.check.uniques).map((h) => fmt.ruleHow(h.check, mode)))];
+    if (matches.length) detail.push({ role: 'matches', title: '해당 아이템', rows: matches.map((text) => ({ text })) });
+    // 일부 조합에만 있는 메모는 조합 이름 아래로 묶음
+    const noteRows: Row[] = [];
+    const byOf = new Map<string, string[]>();
+    for (const n of lines.notes) {
+      if (!n.of) noteRows.push({ text: n.text });
+      else (byOf.get(n.of) ?? byOf.set(n.of, []).get(n.of)!).push(n.text);
+    }
+    for (const [of, texts] of byOf) noteRows.push({ text: of.replace(/^★ /, ''), children: texts.map((text) => ({ text })) });
+    noteRows.push(...pinned);
+    if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
+
+    const n = f.variants.length;
+    return {
+      key: (f.root ?? f.variants[0]!).rule.id,
+      title: use ?? coreText,
+      ...(subtitle ? { subtitle } : {}),
+      tooltip: lines.core.map((c) => c.full).join(' + '),
+      accessories: n ? [{ text: f.root ? `+${n}` : `${n}종`, full: f.root ? '추가 옵션 조합 수' : '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
+      detail,
+      actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }],
+    };
+  }
+}
+
+/** 룬워드 하나: 룬·소켓·종류·추가 패치·옵션·뼈대 */
+function runewordItem(v: RunewordView): ResultItem {
+  const runes = v.runes.join(' ');
+  const detail: Section[] = [
+    { role: 'name', rows: [{ text: '룬워드', value: v.name }] },
+    { role: 'runes', rows: [{ text: '룬', tags: v.runes.map((text) => ({ text, tone: 'rune' })) }] },
+    {
+      role: 'sockets',
+      rows: [
+        {
+          text: '소켓 · 종류',
+          tags: [
+            { text: `${v.sockets}소켓`, tone: 'socket' },
+            ...v.types.map((text): Tag => ({ text, tone: 'itemType' })),
+            ...v.excluded.map((x): Tag => ({ text: `${x} 제외`, tone: 'muted' })),
+          ],
+        },
+      ],
+    },
+    ...(v.patch ? [{ role: 'patch' as const, rows: [{ text: '추가 패치', value: v.patch }] }] : []),
+    { role: 'options', title: '옵션', rows: v.options.map((text) => ({ text })) },
+    {
+      role: 'bases',
+      title: '뼈대',
+      rows: v.bases.map((b) => ({
+        text: [b.item, b.quality].filter(Boolean).join(' · '),
+        value: b.conditions.join(' + ') || '조건 없음',
+        full: b.full,
+        ...(b.use && !b.use.includes(v.name) ? { aside: b.use } : {}),
+        ...(b.note ? { children: noteLines(b.note).map((text) => ({ text })) } : {}),
+      })),
+      empty: `등록된 뼈대 규칙 없음 — ${v.types.join('·')}${v.excluded.length ? `(${v.excluded.join('·')} 제외)` : ''} ${v.sockets}소켓이면 가능`,
+    },
+  ];
+  return {
+    key: v.name,
+    title: v.name,
+    tooltip: `${v.name} — ${runes}`,
+    accessories: [{ text: `${v.sockets}솟`, full: runes, tone: 'muted' }],
+    detail,
+    actions: [{ id: 'copy', label: '룬 순서 복사', payload: runes }],
+  };
+}
