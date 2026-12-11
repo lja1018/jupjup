@@ -23,10 +23,10 @@ describe('raycast markdown', () => {
     const g = group('트랑장');
     expect(itemMarkdown(g, g.items[0]!)).toMatch(/\*\*세트\*\* .+\n\n\*\*고정 옵션\*\* \(요구 레벨 \d+\)\n- /);
   });
-  it('고정 옵션: 변동 수치는 진하게만 (마크다운은 색 없음)', () => {
+  it('고정 옵션: 변동 수치는 진하게 + 인라인 코드 (마크다운은 색 지정 불가), 코드 안 "~" 는 이스케이프 안 함', () => {
     const g = group('전쟁 여행자');
     const md = g.empty ? emptyMarkdown(g) : itemMarkdown(g, g.items[0]!);
-    expect(md).toContain('- 방어력 **+150\\~190%** 증가');
+    expect(md).toContain('- 방어력 **`+150~190%`** 증가');
     expect(md).toContain('- 힘 +10\n');
   });
   it('empty group explains no rule hit', () => {
@@ -38,6 +38,6 @@ describe('raycast markdown', () => {
     expect(md).toMatch(/^\*\*옵션\*\*\n- /);
     expect(md).toContain('\n\n**뼈대**\n- ');
     expect(md).toContain('- **콜로서스 블레이드 · 노멀** — 에테 + 6소켓 (죽숨)');
-    expect(md).not.toMatch(/[^\\]~/);
+    expect(md.replace(/`[^`]*`/g, '')).not.toMatch(/[^\\]~/); // 코드 조각 밖만
   });
 });
