@@ -1,0 +1,37 @@
+[
+  {
+    "id": "unique-necro-head-homunculus-ed200-def444",
+    "target": { "types": ["head"], "qualities": ["unique"], "items": ["Homunculus"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 200 }],
+    "defense": { "min": 444, "upgraded": true },
+    "tier": "A",
+    "note": "방상 200 + 업그레이드(블러드로드 스컬) 후 방어 444 면 비쌈.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "unique-necro-head-darkforge-perfect",
+    "target": { "types": ["head"], "qualities": ["unique"], "items": ["Darkforge Spawn"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 6 },
+      { "stat": "item_addskill_tab", "min": 3, "param": 7 },
+      { "stat": "item_addskill_tab", "min": 3, "param": 8 }
+    ],
+    "tier": "A",
+    "note": "스킬(저주·독뼈·소환 각 1~3)이 모두 으뜸 3 이어야 시세.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "unique-necro-head-boneflame-perfect",
+    "target": { "types": ["head"], "qualities": ["unique"], "items": ["Boneflame"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 3, "param": 2 },
+      { "stat": "fireresist", "min": 30 },
+      { "stat": "lightresist", "min": 30 },
+      { "stat": "coldresist", "min": 30 },
+      { "stat": "poisonresist", "min": 30 }
+    ],
+    "tier": "B",
+    "note": "네크 스킬 3 + 올레 30 (으뜸) 이어야 함.",
+    "patch": "3.4.95032"
+  }
+]

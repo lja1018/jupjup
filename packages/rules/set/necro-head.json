@@ -1,0 +1,11 @@
+[
+  {
+    "id": "set-necro-head-trangoul-fr45-def271",
+    "target": { "types": ["head"], "qualities": ["set"], "items": ["Trang-Oul's Wing"] },
+    "wanted": [{ "stat": "fireresist", "min": 45 }],
+    "defense": { "min": 271, "upgraded": true },
+    "tier": "A",
+    "note": "업그레이드(서큐버스 스컬) 후 방어 225~271, 화저 38~45.",
+    "patch": "3.4.95032"
+  }
+]

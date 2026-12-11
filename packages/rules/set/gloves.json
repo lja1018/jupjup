@@ -1,0 +1,11 @@
+[
+  {
+    "id": "set-gloves-trangoul-def97",
+    "target": { "types": ["glov"], "qualities": ["set"], "items": ["Trang-Oul's Claws"] },
+    "wanted": [],
+    "defense": { "min": 97, "upgraded": true },
+    "tier": "A",
+    "note": "업그레이드(뱀브레이스) 후 방어 89~97.",
+    "patch": "3.4.95032"
+  }
+]
