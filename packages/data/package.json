@@ -6,7 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./dist/*": "./dist/*"
+    "./game/*": "./game/*"
   },
   "scripts": {
     "build:data": "node scripts/build.ts",

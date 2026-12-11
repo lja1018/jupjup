@@ -11,7 +11,7 @@ import type {
 import type { LocalizedText } from '../i18n/text';
 import type { Slot } from '../model/item';
 
-/** 카탈로그가 필요로 하는 dist 데이터 (meta 는 선택) */
+/** 카탈로그가 필요로 하는 게임 데이터 (packages/data/game) (meta 는 선택) */
 export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'skillTabs' | 'uniques' | 'runewords'> & {
   uniques?: Dataset['uniques'];
   runewords?: Dataset['runewords'];
@@ -21,7 +21,7 @@ export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'skillTabs' | 'uniqu
 };
 
 /**
- * 게임 데이터 조회용 색인. 순수 TS — 데이터는 호출자가 dist JSON 을 읽어서 넘긴다.
+ * 게임 데이터 조회용 색인. 순수 TS — 데이터는 호출자가 게임 데이터 JSON 을 읽어서 넘긴다.
  */
 export interface Catalog {
   readonly data: CatalogData;
