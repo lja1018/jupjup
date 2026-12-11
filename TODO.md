@@ -103,6 +103,11 @@
   - [ ] ③ **D2R 폴더 지정 → 아이템 데이터 추출** (개발자 기능, 앱 업데이트 기능을 넣은 뒤): 설치 폴더를 고르면 CascView 없이 `excel/*.txt`·`strings/*.json` 을 꺼내 `build:data` 까지 실행
     - Raycast·Tauri 에서도 사용 가능하게 — core 는 fs 금지이므로 추출(CASC 읽기)은 Node(Raycast)·Rust(Tauri) 쪽, 변환은 지금의 `packages/data/src` 순수 파서를 재사용
     - 먼저 확인: CASC 저장소를 읽을 라이브러리(언어별) 유무, 필요한 파일만 꺼낼 수 있는지
+- [ ] **영어/한글 전환** (2026-12-11 추가, 모든 플러그인 공통 — Tauri·Raycast): 설정(옵션)에서 기본 언어를 정할 수 있다. 화면에 따로 있는 언어 전환 버튼을 누르고 있는 동안에는 옵션을 반대 언어로 보여준다
+  - 지금: `DisplayMode`(ko/both/en)는 고유명사에만 적용. 데스크톱은 상단 선택 상자, Raycast 는 확장 설정 '이름 표시'에서 바꿈
+  - **조사 필요**: Raycast 에서는 '누르고 있는 동안'을 그대로 구현할 수 없을 수 있음 → 대체 방법(단축키로 토글 등)
+- [ ] **트레더리 연결 버튼** (2026-12-11 추가, 모든 플러그인 공통 — Tauri·Raycast): 감정 결과 아이템마다 traderie.com/diablo2resurrected 의 해당 아이템 페이지로 연결하는 버튼
+  - **조사 필요**: 아이템별 URL 형식, 영문 이름이나 ID 로 연결할 수 있는지
 - [ ] **Mac 릴리스 빌드** (보류 — 쓸 일 거의 없음, 2026-12-11): 필요해지면 GitHub Actions 에 macOS 빌드 추가. 지금 Mac 에서는 `pnpm build:tauri`·`pnpm dev:raycast` 로 충분
 - [ ] **스크린샷 감정** (최후순위, 할지 미정 — 2026-12-11): 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`
 
