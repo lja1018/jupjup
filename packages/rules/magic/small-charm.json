@@ -1,0 +1,210 @@
+[
+  {
+    "id": "scha-light",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "lightmaxdam", "min": 1, "best": 71 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "lightmindam", "min": 1, "best": 1 }, { "stat": "maxhp", "min": 1, "best": 20 }]
+      }
+    ]
+  },
+  {
+    "id": "scha-fire-26-42",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "firemindam", "min": 1, "best": 19 }, { "stat": "firemaxdam", "min": 1, "best": 29 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1, "best": 20 }] }]
+  },
+  {
+    "id": "scha-cold-15-29",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "coldmindam", "min": 1, "best": 10 }, { "stat": "coldmaxdam", "min": 1, "best": 20 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1, "best": 20 }] }]
+  },
+  {
+    "id": "scha-maxar-life",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "maxdamage", "min": 1, "best": 3 },
+      { "stat": "tohit", "min": 1, "best": 20 },
+      { "stat": "maxhp", "min": 1, "best": 20 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "scha-life-mana",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxhp", "min": 1, "best": 20 }, { "stat": "maxmana", "min": 1, "best": 17 }],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "scha-maxar-gold",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "maxdamage", "min": 1, "best": 3 },
+      { "stat": "tohit", "min": 1, "best": 20 },
+      { "stat": "item_goldbonus", "min": 1, "best": 10 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "scha-life20",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxhp", "min": 1, "best": 20 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 11 },
+          { "stat": "lightresist", "min": 1, "best": 11 },
+          { "stat": "coldresist", "min": 1, "best": 11 },
+          { "stat": "poisonresist", "min": 1, "best": 11 },
+          { "stat": "maxmana", "min": 1, "best": 17 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 5 },
+              { "stat": "lightresist", "min": 1, "best": 5 },
+              { "stat": "coldresist", "min": 1, "best": 5 },
+              { "stat": "poisonresist", "min": 1, "best": 5 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 36 },
+          { "stat": "armorclass", "min": 1, "best": 30 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }] },
+          { "stat": "poisonmaxdam", "min": 1, "best": 299 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scha-gold10",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_goldbonus", "min": 1, "best": 10 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 11 },
+          { "stat": "lightresist", "min": 1, "best": 11 },
+          { "stat": "coldresist", "min": 1, "best": 11 },
+          { "stat": "poisonresist", "min": 1, "best": 11 },
+          { "stat": "maxmana", "min": 1, "best": 17 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 5 },
+              { "stat": "lightresist", "min": 1, "best": 5 },
+              { "stat": "coldresist", "min": 1, "best": 5 },
+              { "stat": "poisonresist", "min": 1, "best": 5 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 36 },
+          { "stat": "armorclass", "min": 1, "best": 30 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scha-fhr5",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastergethitrate", "min": 1, "best": 5 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 11 },
+          { "stat": "lightresist", "min": 1, "best": 11 },
+          { "stat": "coldresist", "min": 1, "best": 11 },
+          { "stat": "poisonresist", "min": 1, "best": 11 },
+          { "stat": "maxmana", "min": 1, "best": 17 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 5 },
+              { "stat": "lightresist", "min": 1, "best": 5 },
+              { "stat": "coldresist", "min": 1, "best": 5 },
+              { "stat": "poisonresist", "min": 1, "best": 5 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 36 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scha-frw3",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastermovevelocity", "min": 1, "best": 3 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 11 },
+          { "stat": "lightresist", "min": 1, "best": 11 },
+          { "stat": "coldresist", "min": 1, "best": 11 },
+          { "stat": "poisonresist", "min": 1, "best": 11 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 5 },
+              { "stat": "lightresist", "min": 1, "best": 5 },
+              { "stat": "coldresist", "min": 1, "best": 5 },
+              { "stat": "poisonresist", "min": 1, "best": 5 }
+            ]
+          },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scha-mf7",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_magicbonus", "min": 1, "best": 7 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 11 },
+          { "stat": "lightresist", "min": 1, "best": 11 },
+          { "stat": "coldresist", "min": 1, "best": 11 },
+          { "stat": "poisonresist", "min": 1, "best": 11 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 5 },
+              { "stat": "lightresist", "min": 1, "best": 5 },
+              { "stat": "coldresist", "min": 1, "best": 5 },
+              { "stat": "poisonresist", "min": 1, "best": 5 }
+            ]
+          },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }] }
+        ]
+      }
+    ]
+  }
+]

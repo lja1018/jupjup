@@ -1,0 +1,39 @@
+[
+  {
+    "id": "magic-amulet-fcr10",
+    "target": { "types": ["amul"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_addskill_tab", "min": 3, "param": 4, "best": 3 },
+          { "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 3, "best": 3 }], "use": "인챈 소서" },
+          { "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 5, "best": 3 }], "use": "블리 소서" },
+          { "stat": "item_addskill_tab", "min": 3, "param": 23, "best": 3 },
+          { "stat": "item_addskill_tab", "min": 3, "param": 21, "best": 3 },
+          { "stat": "item_addskill_tab", "min": 3, "param": 22, "best": 3 },
+          { "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 9, "best": 3 }], "use": "피스트딘" },
+          { "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 },
+          { "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 }], "use": "독넥·본넥" },
+          { "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 18, "best": 3 }], "use": "트랩씬" },
+          { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-amulet-barb-warcry3-gold80",
+    "target": { "types": ["amul"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 }
+    ],
+    "tier": "A",
+    "use": "삥바바",
+    "patch": "3.4.95032"
+  }
+]

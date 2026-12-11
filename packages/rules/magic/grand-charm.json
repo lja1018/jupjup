@@ -1,0 +1,143 @@
+[
+  {
+    "id": "lcha-life",
+    "target": { "types": ["lcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxhp", "min": 1, "best": 45 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 },
+          { "stat": "maxmana", "min": 1, "best": 59 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 15 },
+              { "stat": "lightresist", "min": 1, "best": 15 },
+              { "stat": "coldresist", "min": 1, "best": 15 },
+              { "stat": "poisonresist", "min": 1, "best": 15 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 132 },
+          { "stat": "armorclass", "min": 1, "best": 100 },
+          { "stat": "item_addskill_tab", "min": 1, "best": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lcha-gold",
+    "target": { "types": ["lcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_goldbonus", "min": 1, "best": 40 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 },
+          { "stat": "maxmana", "min": 1, "best": 59 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 15 },
+              { "stat": "lightresist", "min": 1, "best": 15 },
+              { "stat": "coldresist", "min": 1, "best": 15 },
+              { "stat": "poisonresist", "min": 1, "best": 15 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 132 },
+          { "stat": "armorclass", "min": 1, "best": 100 },
+          { "stat": "item_addskill_tab", "min": 1, "best": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lcha-fhr12",
+    "target": { "types": ["lcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastergethitrate", "min": 1, "best": 12 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 },
+          { "stat": "maxmana", "min": 1, "best": 59 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 15 },
+              { "stat": "lightresist", "min": 1, "best": 15 },
+              { "stat": "coldresist", "min": 1, "best": 15 },
+              { "stat": "poisonresist", "min": 1, "best": 15 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 132 },
+          { "stat": "armorclass", "min": 1, "best": 100 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lcha-frw",
+    "target": { "types": ["lcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastermovevelocity", "min": 1, "best": 7 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 15 },
+              { "stat": "lightresist", "min": 1, "best": 15 },
+              { "stat": "coldresist", "min": 1, "best": 15 },
+              { "stat": "poisonresist", "min": 1, "best": 15 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 132 },
+          { "stat": "armorclass", "min": 1, "best": 100 },
+          { "stat": "item_addskill_tab", "min": 1, "best": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lcha-max14-ar76",
+    "target": { "types": ["lcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "maxhp", "min": 1, "best": 45 },
+          { "stat": "item_goldbonus", "min": 1, "best": 40 },
+          { "stat": "item_fastergethitrate", "min": 1, "best": 12 },
+          { "stat": "item_fastermovevelocity", "min": 1, "best": 7 },
+          { "stat": "maxhp", "min": 1, "best": 45 }
+        ]
+      }
+    ]
+  }
+]

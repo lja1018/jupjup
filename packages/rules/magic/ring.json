@@ -1,0 +1,113 @@
+[
+  {
+    "id": "magic-ring-allres15",
+    "target": { "types": ["ring"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "fireresist", "min": 15 },
+      { "stat": "lightresist", "min": 15 },
+      { "stat": "coldresist", "min": 15 },
+      { "stat": "poisonresist", "min": 15 }
+    ],
+    "tier": "S",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }], "popular": true }]
+      },
+      { "tier": "A", "any": [{ "stat": "item_magicbonus", "min": 25, "best": 25 }] }
+    ]
+  },
+  {
+    "id": "magic-ring-fcr10",
+    "target": { "types": ["ring"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }],
+    "tier": "S",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "wanted": [{ "stat": "maxmana", "min": 120, "best": 120 }], "note": "바하무트링.", "popular": true }]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 },
+          { "stat": "item_magicbonus", "min": 15 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-ring-mf40",
+    "target": { "types": ["ring"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_magicbonus", "min": 40 }],
+    "tier": "S",
+    "popular": true,
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-ring-mf25",
+    "target": { "types": ["ring"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_magicbonus", "min": 25, "best": 25 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "maxmana", "min": 120, "best": 120 },
+          { "wanted": [{ "stat": "tohit", "min": 120, "best": 120 }], "note": "어레+@ 반지는 레이븐 프로스트가 있어 잘 안 쓰임." },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-ring-mf15",
+    "target": { "types": ["ring"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_magicbonus", "min": 15 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 20, "best": 20 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "energy", "min": 20, "best": 20 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-ring-ar120",
+    "target": { "types": ["ring"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "tohit", "min": 120, "best": 120 }],
+    "tier": "A",
+    "note": "어레+@ 반지는 레이븐 프로스트가 있어 잘 안 쓰임.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "maxdamage", "min": 4, "best": 4 },
+          { "stat": "manadrainmindam", "min": 6, "best": 6 },
+          { "stat": "mindamage", "min": 13, "best": 13 },
+          { "stat": "lifedrainmindam", "min": 8, "best": 8 }
+        ]
+      }
+    ]
+  }
+]
