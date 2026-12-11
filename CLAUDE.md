@@ -16,9 +16,17 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 
 ```
 packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹·데스크톱에서 재사용)
-packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → dist/<patch>/*.json
-packages/rules  규칙 원본 JSON (rules.json)
+                catalog/ = createCatalog(dist 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
+                           appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
+                rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
+                Vite 설정 등 Node 가 직접 읽는 곳에서는 `@jupjup/core/rules/schema` 만 import (index 는 확장자 없는 import 라 Node 로 못 읽음)
+packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → dist/<patch>/*.json (커밋)
+                src/ = 순수 파서·변환 (fs 없음), src/schema.ts = dist JSON 계약 (core 가 import type)
+packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
+                규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침 (README 참고)
 apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules)
+apps/desktop/src-tauri  Tauri 셸. read_rule_files / write_rule_files 명령, 규칙 폴더 = 빌드 시점 저장소 경로 (vite define)
+apps/raycast    Raycast 확장 (ray develop). render.ts = 목록·상세 마크다운, rule-store.ts = Node fs RuleStore
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
@@ -27,7 +35,9 @@ apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 �
 
 ## 데이터 소스 (D2R, CascView 로 추출)
 
-- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, UniqueItems, SetItems, Runes
+- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ dist/runewords.json)
+  - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용
+- 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). dist 는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게)
 - `data/local/lng/strings/*.json`: koKR/enUS 동시 포함 (item-names, item-runes, item-modifiers, skills …)
 - 옵션 문구는 `item-modifiers.json` **템플릿으로 보관** (스크린샷 감정 시 역매칭에 재사용)
 - 패치 버전별로 데이터 관리. 룬워드는 래더 전용 여부/추가 패치 필드 보존.
@@ -35,18 +45,41 @@ apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 �
 ## 단계
 
 - [x] 0. 모노레포 뼈대 (core 타입·i18n·초성검색·RuleStore, data/rules 폴더, desktop 앱 + dev 규칙 저장소)
-- [ ] 1. 데이터 추출/빌드 스크립트: 베이스, 타입 계층, 접두/접미사, 다국어 문자열
-- [ ] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트)
-- [ ] 3. 규칙 스키마(zod) 검증 + 한글 stat 별칭 + 샘플 규칙 (주얼, 스몰참, 서클릿)
-- [ ] 4. UI: 감정 화면(필터 → 결과), 규칙 편집기(옵션 검색, 가능 범위 표시, 실시간 미리보기, 결과에서 "이걸로 규칙 만들기"), 한영 전환
-- [ ] 5. Tauri 래핑 (Rust 설치 필요)
-- 이후 (우선순위 순): **Raycast 확장** → 유니크/세트 변동 범위·퍼펙트 기준 → 베이스 감정(에테/소켓/ED) → 스크린샷 감정(tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
+- [x] 1. 데이터 추출/빌드 스크립트: 베이스, 타입 계층, 접두/접미사, 스탯/속성(+속성 묶음), 다국어 문자열 — 현재 데이터 `3.4.95032` (워록 확장 포함)
+- [x] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트) — 게임 규칙 검증은 `TODO.md`
+- [x] 3. 규칙 스키마(zod) 검증 + 한글 stat 별칭 + 사용자 규칙 (매직 단검 3개) — rules/{schema,validate,stat-labels}.ts
+- [x] 4. UI: 감정 화면(필터 → 결과), 규칙 편집기(옵션 검색, 가능 범위 표시, 실시간 미리보기, 결과에서 "이걸로 규칙 만들기"), 한영 전환
+- [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 규칙 파일 입출력만, 릴리스는 크기 우선 프로필 ≈3.5MB)
+- [x] 세트/유니크: dist/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
+- [x] Raycast 확장 (apps/raycast) · 키워드 감정 `quickAppraise()` ("매직 모너크" → 등급·에테 단어 분리 → 성립 규칙만) — 데스크톱 감정 화면도 같은 방식
+- 이후 (우선순위 순): 전리품 필터 내보내기 (TODO.md) → … → 스크린샷 감정(후순위: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
+- 베이스 감정(에테/소켓/ED 판정)은 하지 않음 (2026-12-10 사용자 결정)
+
+## 거래 은어 (용어집)
+
+은어·줄임말 ↔ 정식 명칭 변환 데이터는 **`packages/core/src/rules/terms.json`** 한 곳에 모은다 (새 용어가 나오면 여기에 추가):
+- `stats` 옵션 검색 용어집 (쌍패·올레·패캐·중감 … → 스탯) — 규칙 편집기 옵션 검색
+- `display`·`combos` 화면에 보일 짧은 이름 (파레·패캐·앰플 / 올레·쌍패·풀스옵) — 정확한 명칭은 툴팁(데스크톱)·태그 클릭 알림(Raycast)
+- `types`·`bases` 아이템 검색 별칭 (뚜껑·클러 / 아칸·세크갑). 단어 첫 글자 줄임말(콜블·페블)은 자동
+- `uniques`·`sets` 세트·유니크 이름 검색 별칭 (메피장·트랑장 / 트랑 → 세트 전체). 이름으로 찾으면 그 아이템의 고정 옵션 + 그 아이템 대상 규칙
+- `runewords` 룬워드 검색 별칭 (죽숨·고뇌). 줄임말(명굴·정손) 자동. 룬워드 검색 결과의 **뼈대** = 규칙 `use` 에 룬워드 이름·별칭이 적힌 규칙
+속성 색 분류는 `packages/core/src/rules/short-labels.ts` 의 `statElement()`.
+
+## 검증 TODO
+
+게임 규칙(alvl 공식, 접사 개수 제한 등)처럼 데이터 파일이 아닌 근거로 구현한 것과 미뤄 둔 기능은 `TODO.md` 에 모은다. 새로 생기면 거기에 추가.
 
 ## 명령
 
 ```
-pnpm dev         # apps/desktop 개발 서버 (localhost:5173)
+pnpm env:check   # 개발환경 점검 (Node·pnpm / Xcode CLT·Rust·tauri / Raycast·ray)
+pnpm dev         # apps/desktop 개발 서버 (localhost:5173, 브라우저)
+pnpm dev:tauri   # 데스크톱 창 (Rust ~/.cargo 자동 인식, scripts/tauri.sh)
+pnpm dev:raycast # Raycast 에 개발 확장 등록 (처음 실행 시 저장소 경로 설정)
+pnpm build:tauri # 줍줍.app (src-tauri/target/release/bundle/macos)
+pnpm test:rust   # src-tauri 단위 테스트
 pnpm test        # vitest (packages/*/src/**/*.test.ts)
 pnpm typecheck
 pnpm build
+pnpm --filter @jupjup/data build:data   # raw → dist (패치 지정: -- 3.4.95032)
 ```
