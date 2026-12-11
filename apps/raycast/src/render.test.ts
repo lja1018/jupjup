@@ -1,64 +1,37 @@
 import { describe, expect, it } from 'vitest';
-import { quickAppraise, type NotValuableEntry, type TypeNote } from '@jupjup/core';
+import type { TypeNote } from '@jupjup/core';
+import { appraiseScreen } from '@jupjup/ui-core';
 import { userRules } from '../../../packages/core/src/rules/load-rules.test-helper';
 import notes from '../../../packages/rules/notes.json';
-import notValuable from '../../../packages/rules/not-valuable.json';
 import { catalog } from './data';
-import { emptyDetail, groupTitle, headerTags, hitDetail, hitOptions, hitTitle } from './render';
+import { emptyMarkdown, itemMarkdown } from './render';
 
-const data = { rules: userRules, notes: notes as TypeNote[], notValuable: notValuable as NotValuableEntry[] };
+const group = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'item')!;
 
-describe('raycast families', () => {
-  it('레어 반지 패캐마흡링: core FCR+ML, extras listed once each', async () => {
-    const { groupHits } = await import('@jupjup/core');
-    const { familyExtras, familyTitle, familySubtitle } = await import('./render');
-    const g = quickAppraise(catalog, data.rules, '레어 반지').groups[0]!;
-    const f = groupHits(g.hits).find((x) => x.root?.rule.use === '패캐마흡링')!;
-    expect(familyTitle(f, 'ko')).toBe('패캐마흡링');
-    expect(familySubtitle(f, 'ko')).toBe('패캐 10 + 마흡 4+');
-    const ex = familyExtras(f, 'ko').map((o) => o.text);
-    expect(ex.length).toBe(f.variants.length);
-    expect(new Set(ex).size).toBe(ex.length);
-  });
-});
-
-describe('raycast slot rows', () => {
-  it('rare: one row each, magic: by prefix/suffix', async () => {
-    const { groupHits } = await import('@jupjup/core');
-    const { familySlotRows } = await import('./render');
-    const ring = quickAppraise(catalog, data.rules, '레어 반지').groups[0]!;
-    const ml = familySlotRows(groupHits(ring.hits).find((x) => x.root?.rule.use === '패캐마흡링')!, 'ko', 'rare');
-    expect(ml.core.map((r) => [r.slot, r.items.length])).toEqual([['all', 2]]);
-    expect(ml.extras).toHaveLength(1);
-    const mon = quickAppraise(catalog, data.rules, '매직 모너크').groups[0]!;
-    const m = familySlotRows(groupHits(mon.hits)[0]!, 'ko', 'magic');
-    expect(m.core.map((r) => [r.label, r.items.map((x) => x.text)])).toEqual([['접두', ['4소켓']]]);
-    expect(m.extras.map((r) => [r.label, r.items.length])).toEqual([['접미', 5]]);
-  });
-});
-
-describe('raycast quick render', () => {
-  it('매직 모너크: section title, hit line, detail with example affixes', () => {
-    const g = quickAppraise(catalog, data.rules, '매직 모너크').groups[0]!;
-    expect(groupTitle(g, 'ko')).toBe('모너크 · 매직');
-    expect(headerTags(g, 'ko').map((x) => x.text)).toEqual(['모너크', '매직', '엘리트']);
-    expect(headerTags(g, 'ko')[1]!.color?.dark).toBe('#6969FF');
-    const h = g.hits[0]!;
-    expect(hitTitle(h, 'ko')).not.toBe('');
-    const md = hitDetail(g, g.hits.find((x) => x.rule.id === 'magic-shield-4os~1.1')!, 'ko', data);
-    const opts = hitOptions(g.hits.find((x) => x.rule.id === 'magic-shield-4os~1.1')!, 'ko');
-    expect(opts.map((o) => [o.text, o.slots.map((x) => x.label).join(), o.affixes.join()])).toEqual([
-      ['4소켓', '접두', '보석공의'],
-      ['쌍패', '접미', '차폐의'],
-    ]);
+describe('raycast markdown', () => {
+  it('매직 모너크: 용도 → 참고 list', () => {
+    const g = group('매직 모너크');
+    const md = itemMarkdown(g, g.items[0]!);
     expect(md).toContain('**참고**\n- 4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐');
+    expect(md).not.toContain('**필수'); // 옵션 태그 줄은 메타데이터
   });
-  it('세트 장갑: detail names the matching set item', () => {
-    const g = quickAppraise(catalog, data.rules, '세트 헤비 브레이서').groups[0]!;
-    expect(hitDetail(g, g.hits[0]!, 'ko', data)).toContain('트래그울의 발톱');
+  it('세트 장갑: names the matching set item', () => {
+    const g = group('세트 헤비 브레이서');
+    expect(itemMarkdown(g, g.items[0]!)).toContain('**해당 아이템** 트래그울의 발톱');
+  });
+  it('세트 이름으로 찾으면 세트·고정 옵션이 상세 끝에', () => {
+    const g = group('트랑장');
+    expect(itemMarkdown(g, g.items[0]!)).toMatch(/\*\*세트\*\* .+\n\n\*\*고정 옵션\*\* \(요구 레벨 \d+\)\n- /);
   });
   it('empty group explains no rule hit', () => {
-    const g = quickAppraise(catalog, data.rules, '레어 모너크').groups[0]!;
-    expect(emptyDetail(g, 'ko', data)).toMatch(/성립하는 것 없음|규칙이 없습니다/);
+    expect(emptyMarkdown(group('레어 모너크'))).toMatch(/성립하는 것 없음|규칙이 없습니다/);
+  });
+  it('runeword: 옵션 → 뼈대, "~" escaped', () => {
+    const rw = appraiseScreen(catalog, { query: '죽숨', rules: userRules, notes: [], mode: 'ko' }).groups[0]!;
+    const md = itemMarkdown(rw, rw.items[0]!);
+    expect(md).toMatch(/^\*\*옵션\*\*\n- /);
+    expect(md).toContain('\n\n**뼈대**\n- ');
+    expect(md).toContain('- **콜로서스 블레이드 · 노멀** — 에테 + 6소켓 (죽숨)');
+    expect(md).not.toMatch(/[^\\]~/);
   });
 });

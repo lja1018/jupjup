@@ -36,6 +36,13 @@ describe('rule conditions', () => {
     expect(boots.map((l) => l.text)).toContain('레지합 80+ (으뜸 120)');
     expect(boots.find((l) => l.text.startsWith('레지합('))?.text).toBe('레지합(라레·콜레·포레) 1+ (으뜸 120)');
   });
+  it('출처 종류·접사 이름 (매직 모너크 4소켓 + 쌍패)', () => {
+    const h = quickAppraise(catalog, userRules, '매직 모너크').groups[0]!.hits.find((x) => x.rule.id === 'magic-shield-4os~1.1')!;
+    expect(fmt.ruleConditions(h.rule, 'ko', h.check).map((c) => [c.text, c.slots?.join(), c.via])).toEqual([
+      ['4소켓', 'prefix', '보석공의'],
+      ['쌍패', 'suffix', '차폐의'],
+    ]);
+  });
   it('ruleConditions lists sockets / ethereal', () => {
     const g = quickAppraise(catalog, userRules, '노멀 에테 콜로서스 블레이드').groups[0]!;
     const h = g.hits.find((x) => x.rule.id === 'normal-colossus-blade-5os-eth')!;
