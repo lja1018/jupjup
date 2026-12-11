@@ -13,4 +13,6 @@ export * from './catalog/satisfy';
 export * from './catalog/appraise';
 export * from './catalog/eligibility';
 export * from './catalog/uniques';
+export * from './rules/glossary';
 export * from './rules/files';
+export * from './rules/short-labels';
