@@ -1,0 +1,11 @@
+[
+  {
+    "id": "superior-shadow-bow-4os-ed15",
+    "target": { "types": ["bow"], "qualities": ["superior"], "bases": ["6lb"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "신뢰",
+    "patch": "3.4.95032"
+  }
+]

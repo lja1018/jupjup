@@ -1,0 +1,30 @@
+[
+  {
+    "id": "superior-monarch-4os-ed15",
+    "target": { "types": ["shie"], "qualities": ["superior"], "bases": ["uit"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "영혼·불사조",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-monarch-4os-eth-ed15",
+    "target": { "types": ["shie"], "qualities": ["superior"], "bases": ["uit"], "ethereal": true },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "스왑용 영혼",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-troll-nest-3os-ed15",
+    "target": { "types": ["shie"], "qualities": ["superior"], "bases": ["ush"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "꿈",
+    "note": "수요 매우 낮음.",
+    "patch": "3.4.95032"
+  }
+]

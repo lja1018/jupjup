@@ -1,0 +1,82 @@
+[
+  {
+    "id": "superior-paladin-shield-allres40-4os-ed15",
+    "target": { "types": ["ashd"], "qualities": ["superior"], "bases": ["pab", "pac", "pad", "pae", "paf", "paa"] },
+    "wanted": [
+      { "stat": "fireresist", "min": 40, "best": 45 },
+      { "stat": "lightresist", "min": 40, "best": 45 },
+      { "stat": "coldresist", "min": 40, "best": 45 },
+      { "stat": "poisonresist", "min": 40, "best": 45 },
+      { "stat": "item_armor_percent", "min": 15, "best": 15 }
+    ],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "note": "라르주크로 4솟 확정. 베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만. 상급 방상 15 면 노멀보다 값어치 높음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-paladin-shield-allres40-3os-ed15",
+    "target": { "types": ["ashd"], "qualities": ["superior"], "bases": ["pab", "pac", "pad", "pae", "paf", "paa"] },
+    "wanted": [
+      { "stat": "fireresist", "min": 40, "best": 45 },
+      { "stat": "lightresist", "min": 40, "best": 45 },
+      { "stat": "coldresist", "min": 40, "best": 45 },
+      { "stat": "poisonresist", "min": 40, "best": 45 },
+      { "stat": "item_armor_percent", "min": 15, "best": 15 }
+    ],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "S",
+    "use": "꿈",
+    "note": "라르주크로는 3솟 불가(최대치로 뚫림) → 드랍 3솟만이라 더 비쌈. 베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만. 상급 방상 15 면 노멀보다 값어치 높음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-paladin-shield-targe-vortex-ed-ar-4os-ed15",
+    "target": { "types": ["ashd"], "qualities": ["superior"], "bases": ["pab", "paf"] },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+      { "stat": "tohit", "min": 101, "best": 121 },
+      { "stat": "item_armor_percent", "min": 15, "best": 15 }
+    ],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "note": "질딘PK/PK슴딘 사용 — PK 에선 세이크리드 타아지·볼텍스 외 인기 없음. 상급 방상 15 면 노멀보다 값어치 높음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-paladin-shield-eth",
+    "target": {
+      "types": ["ashd"],
+      "qualities": ["superior"],
+      "bases": ["pab", "pac", "pad", "pae", "paf", "paa"],
+      "ethereal": true
+    },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "note": "볼텍스가 가장 인기. 베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만. 상급 방상 15 면 노멀보다 값어치 높음.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 40, "best": 45 },
+              { "stat": "lightresist", "min": 40, "best": 45 },
+              { "stat": "coldresist", "min": 40, "best": 45 },
+              { "stat": "poisonresist", "min": 40, "best": 45 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

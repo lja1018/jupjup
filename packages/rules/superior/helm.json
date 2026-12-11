@@ -1,0 +1,12 @@
+[
+  {
+    "id": "superior-elite-helm-3os-eth-ed15",
+    "target": { "types": ["helm"], "qualities": ["superior"], "bases": ["urn", "usk", "uhm", "uh9"], "ethereal": true },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "S",
+    "use": "치료 · 용병",
+    "note": "으뜸 방어: 코로나 165·데몬헤드 154·스파이어드 헬름 159 + 방상 15.",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "superior-armor-3os-ed15",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["superior"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"]
+    },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "수수께끼",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-armor-750-3os-eth-ed15",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["superior"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"],
+      "ethereal": true
+    },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 3, "max": 3 },
+    "defense": { "min": 750 },
+    "tier": "A",
+    "use": "배신 · 용병",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-armor-fort-4os-ed15",
+    "target": { "types": ["tors"], "qualities": ["superior"], "bases": ["utp", "uar"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "인내",
+    "note": "아콘 플레이트·세이크리드 아머 인기.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-armor-bramble-4os-ed15",
+    "target": { "types": ["tors"], "qualities": ["superior"], "bases": ["uui"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "명굴",
+    "note": "더스크 슈라우드 인기.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-armor-4os-ed15",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["superior"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"]
+    },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "인내·명굴",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-armor-750-4os-eth-ed15",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["superior"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"],
+      "ethereal": true
+    },
+    "wanted": [{ "stat": "item_armor_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "defense": { "min": 750 },
+    "tier": "S",
+    "use": "인내 · 용병",
+    "patch": "3.4.95032"
+  }
+]

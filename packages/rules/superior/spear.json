@@ -1,0 +1,21 @@
+[
+  {
+    "id": "superior-mancatcher-4os-ed15",
+    "target": { "types": ["spea"], "qualities": ["superior"], "bases": ["7br"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "무공 · 라스마",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-mancatcher-4os-eth-ed15",
+    "target": { "types": ["spea"], "qualities": ["superior"], "bases": ["7br"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "무공 · 용병",
+    "note": "에테가 더 수요.",
+    "patch": "3.4.95032"
+  }
+]

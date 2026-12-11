@@ -1,0 +1,14 @@
+[
+  {
+    "id": "superior-amazon-bow-4os-ed15",
+    "target": { "types": ["abow"], "qualities": ["superior"], "bases": ["amc", "amb"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 0, "best": 3 },
+      { "stat": "item_maxdamage_percent", "min": 15, "best": 15 }
+    ],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "신뢰",
+    "patch": "3.4.95032"
+  }
+]

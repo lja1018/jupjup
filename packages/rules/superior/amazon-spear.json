@@ -1,0 +1,26 @@
+[
+  {
+    "id": "superior-matriarchal-spear-4os-ed15",
+    "target": { "types": ["aspe"], "qualities": ["superior"], "bases": ["amd"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 2, "best": 3 },
+      { "stat": "item_maxdamage_percent", "min": 15, "best": 15 }
+    ],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "무공 · 라스마",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-matriarchal-spear-6os-eth-ed15",
+    "target": { "types": ["aspe"], "qualities": ["superior"], "bases": ["amd"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 2, "best": 3 },
+      { "stat": "item_maxdamage_percent", "min": 15, "best": 15 }
+    ],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "A",
+    "use": "죽숨",
+    "patch": "3.4.95032"
+  }
+]
