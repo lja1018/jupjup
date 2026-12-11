@@ -394,6 +394,15 @@ describe('set / unique (uniques.json)', async () => {
     expect(uniqueDefense(catalog, item('Herald of Zakarum'), { upgraded: true, ethereal: true })?.max).toBe(867);
   });
 
+  it('ED items: base max + 1, re-rolled after upgrade (user example 2026-12-11)', () => {
+    // 마수: (11+1) × 1.3 + 10 = 25 (방상 20~30 이라 최소는 × 1.2)
+    expect(uniqueDefense(catalog, item('Magefist'))).toMatchObject({ min: 24, max: 25, baseCode: 'tgl' });
+    // 업글(앱은 엘리트까지 바로): 크루세이더 건틀릿 59~68 다시 굴림, +1 없음 → 59 × 1.2 + 10 = 80 ~ 68 × 1.3 + 10 = 98
+    expect(uniqueDefense(catalog, item('Magefist'), { upgraded: true })).toMatchObject({ min: 80, max: 98, baseCode: 'utg' });
+    // 에테: (11+1) × 1.5 = 18 → × 1.3 = 23 → + 10 = 33
+    expect(uniqueDefense(catalog, item('Magefist'), { ethereal: true })?.max).toBe(33);
+  });
+
   it('user set/unique rules are satisfiable, and fail when pushed past the data', () => {
     for (const r of userRules.filter((x) => x.target.qualities?.some((q) => q === 'set' || q === 'unique'))) {
       const quality = r.target.qualities![0] as 'set' | 'unique';

@@ -314,14 +314,17 @@ export function checkRuleWith(catalog: Catalog, possible: PossibleAffixesResult,
 
 /**
  * 세트/유니크가 아닌 아이템의 최대 방어력 (방어 % 접사 제외): 베이스 최대 방어
- * × 1.5 (에테, 내림) × 1.15 (상급 방어 % 으뜸, 내림). 타입만이면 대상 베이스 중 최댓값.
+ * × 1.5 (에테, 내림) × 1.15 (상급 방어 % 으뜸, 내림). 상급은 방어 % 가 붙으므로 베이스 최대 방어 + 1 에서 시작
+ * (계산 순서는 uniqueDefense 와 같음). 타입만이면 대상 베이스 중 최댓값.
  */
 export function baseDefenseMax(catalog: Catalog, rule: Rule, query: PossibleAffixQuery): number {
   const one = (code: string): number => {
     const b = catalog.base(code);
     if (!b?.armor) return 0;
-    let v = rule.target.ethereal ? Math.floor(b.armor.maxAc * 1.5) : b.armor.maxAc;
-    if (query.quality === 'superior') v = Math.floor((v * 115) / 100);
+    const superior = query.quality === 'superior';
+    const raw = superior ? b.armor.maxAc + 1 : b.armor.maxAc;
+    let v = rule.target.ethereal ? Math.floor(raw * 1.5) : raw;
+    if (superior) v = Math.floor((v * 115) / 100);
     return v;
   };
   if (query.baseCode !== undefined) return one(query.baseCode);
