@@ -1,0 +1,68 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "jupjup-raycast",
+  "title": "줍줍",
+  "description": "D2R 아이템 감정 — 부위·등급을 고르면 값어치 있는 옵션 조합(내 규칙)을 보여 준다",
+  "icon": "icon.png",
+  "author": "jupjup",
+  "license": "MIT",
+  "private": true,
+  "categories": [
+    "Productivity"
+  ],
+  "commands": [
+    {
+      "name": "appraise",
+      "title": "아이템 감정",
+      "subtitle": "줍줍",
+      "description": "아이템(베이스·종류)을 검색하고 등급을 골라 규칙 판정을 본다",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "repoPath",
+      "title": "줍줍 저장소 경로 (선택)",
+      "description": "비워 두면 이 확장을 빌드한 저장소를 자동으로 사용",
+      "type": "directory",
+      "required": false
+    },
+    {
+      "name": "displayMode",
+      "title": "이름 표시",
+      "description": "고유명사 표시 언어",
+      "type": "dropdown",
+      "required": false,
+      "default": "ko",
+      "data": [
+        {
+          "title": "한글",
+          "value": "ko"
+        },
+        {
+          "title": "한글 (영문)",
+          "value": "both"
+        },
+        {
+          "title": "English",
+          "value": "en"
+        }
+      ]
+    }
+  ],
+  "scripts": {
+    "dev": "node scripts/gen-repo-path.mjs && ray develop",
+    "build": "node scripts/gen-repo-path.mjs && ray build -e dist",
+    "typecheck": "node scripts/gen-repo-path.mjs && tsc -p ."
+  },
+  "dependencies": {
+    "@jupjup/core": "workspace:*",
+    "@jupjup/data": "workspace:*",
+    "@raycast/api": "^2.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
