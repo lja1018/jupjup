@@ -1,0 +1,2585 @@
+[
+  {
+    "code": "ac",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "armorclass"
+      }
+    ]
+  },
+  {
+    "code": "ac-miss",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "armorclass_vs_missile"
+      }
+    ]
+  },
+  {
+    "code": "ac-hth",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "armorclass_vs_hth"
+      }
+    ]
+  },
+  {
+    "code": "red-dmg",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "normal_damage_reduction"
+      }
+    ]
+  },
+  {
+    "code": "red-dmg%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "damageresist"
+      }
+    ]
+  },
+  {
+    "code": "ac%",
+    "stats": [
+      {
+        "func": 2,
+        "stat": "item_armor_percent"
+      }
+    ]
+  },
+  {
+    "code": "red-mag",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "magic_damage_reduction"
+      }
+    ]
+  },
+  {
+    "code": "str",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "strength"
+      }
+    ]
+  },
+  {
+    "code": "dex",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "dexterity"
+      }
+    ]
+  },
+  {
+    "code": "vit",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "vitality"
+      }
+    ]
+  },
+  {
+    "code": "enr",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "energy"
+      }
+    ]
+  },
+  {
+    "code": "mana",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxmana"
+      }
+    ]
+  },
+  {
+    "code": "mana%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_maxmana_percent"
+      }
+    ]
+  },
+  {
+    "code": "hp",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxhp"
+      }
+    ]
+  },
+  {
+    "code": "hp%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_maxhp_percent"
+      }
+    ]
+  },
+  {
+    "code": "att",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "tohit"
+      }
+    ]
+  },
+  {
+    "code": "block",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "toblock"
+      }
+    ]
+  },
+  {
+    "code": "cold-min",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "coldmindam"
+      }
+    ]
+  },
+  {
+    "code": "cold-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "coldmaxdam"
+      }
+    ]
+  },
+  {
+    "code": "cold-len",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "coldlength"
+      }
+    ]
+  },
+  {
+    "code": "fire-min",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "firemindam"
+      }
+    ]
+  },
+  {
+    "code": "fire-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "firemaxdam"
+      }
+    ]
+  },
+  {
+    "code": "ltng-min",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "lightmindam"
+      }
+    ]
+  },
+  {
+    "code": "ltng-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "lightmaxdam"
+      }
+    ]
+  },
+  {
+    "code": "pois-min",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "poisonmindam"
+      }
+    ]
+  },
+  {
+    "code": "pois-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "poisonmaxdam"
+      }
+    ]
+  },
+  {
+    "code": "pois-len",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "poisonlength"
+      }
+    ]
+  },
+  {
+    "code": "dmg-min",
+    "stats": [
+      {
+        "func": 5
+      }
+    ]
+  },
+  {
+    "code": "dmg-max",
+    "stats": [
+      {
+        "func": 6
+      }
+    ]
+  },
+  {
+    "code": "dmg%",
+    "stats": [
+      {
+        "func": 7
+      }
+    ]
+  },
+  {
+    "code": "dmg-to-mana",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_damagetomana"
+      }
+    ]
+  },
+  {
+    "code": "res-fire",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "fireresist"
+      }
+    ]
+  },
+  {
+    "code": "res-fire-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxfireresist"
+      }
+    ]
+  },
+  {
+    "code": "res-ltng",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "lightresist"
+      }
+    ]
+  },
+  {
+    "code": "res-ltng-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxlightresist"
+      }
+    ]
+  },
+  {
+    "code": "res-cold",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "coldresist"
+      }
+    ]
+  },
+  {
+    "code": "res-cold-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxcoldresist"
+      }
+    ]
+  },
+  {
+    "code": "res-mag",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "magicresist"
+      }
+    ]
+  },
+  {
+    "code": "res-mag-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxmagicresist"
+      }
+    ]
+  },
+  {
+    "code": "res-pois",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "poisonresist"
+      }
+    ]
+  },
+  {
+    "code": "res-pois-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxpoisonresist"
+      }
+    ]
+  },
+  {
+    "code": "res-all",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "fireresist"
+      },
+      {
+        "func": 3,
+        "stat": "lightresist"
+      },
+      {
+        "func": 3,
+        "stat": "coldresist"
+      },
+      {
+        "func": 3,
+        "stat": "poisonresist"
+      }
+    ]
+  },
+  {
+    "code": "res-all-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxfireresist"
+      },
+      {
+        "func": 3,
+        "stat": "maxlightresist"
+      },
+      {
+        "func": 3,
+        "stat": "maxcoldresist"
+      },
+      {
+        "func": 3,
+        "stat": "maxpoisonresist"
+      }
+    ]
+  },
+  {
+    "code": "abs-fire%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorbfire_percent"
+      }
+    ]
+  },
+  {
+    "code": "abs-fire",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorbfire"
+      }
+    ]
+  },
+  {
+    "code": "abs-ltng%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorblight_percent"
+      }
+    ]
+  },
+  {
+    "code": "abs-ltng",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorblight"
+      }
+    ]
+  },
+  {
+    "code": "abs-mag%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorbmagic_percent"
+      }
+    ]
+  },
+  {
+    "code": "abs-mag",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorbmagic"
+      }
+    ]
+  },
+  {
+    "code": "abs-cold%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorbcold_percent"
+      }
+    ]
+  },
+  {
+    "code": "abs-cold",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_absorbcold"
+      }
+    ]
+  },
+  {
+    "code": "dur",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxdurability"
+      }
+    ]
+  },
+  {
+    "code": "dur%",
+    "stats": [
+      {
+        "func": 13,
+        "stat": "item_maxdurability_percent"
+      }
+    ]
+  },
+  {
+    "code": "regen",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "hpregen"
+      }
+    ]
+  },
+  {
+    "code": "thorns",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_attackertakesdamage"
+      }
+    ]
+  },
+  {
+    "code": "swing1",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fasterattackrate"
+      }
+    ]
+  },
+  {
+    "code": "swing2",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fasterattackrate"
+      }
+    ]
+  },
+  {
+    "code": "swing3",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fasterattackrate"
+      }
+    ]
+  },
+  {
+    "code": "gold%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_goldbonus"
+      }
+    ]
+  },
+  {
+    "code": "mag%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_magicbonus"
+      }
+    ]
+  },
+  {
+    "code": "knock",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_knockback"
+      }
+    ]
+  },
+  {
+    "code": "regen-stam",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "staminarecoverybonus"
+      }
+    ]
+  },
+  {
+    "code": "regen-mana",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "manarecoverybonus"
+      }
+    ]
+  },
+  {
+    "code": "stam",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "maxstamina"
+      }
+    ]
+  },
+  {
+    "code": "time",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_timeduration"
+      }
+    ]
+  },
+  {
+    "code": "manasteal",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "manadrainmindam"
+      }
+    ]
+  },
+  {
+    "code": "lifesteal",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "lifedrainmindam"
+      }
+    ]
+  },
+  {
+    "code": "ama",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 0
+      }
+    ]
+  },
+  {
+    "code": "pal",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "code": "nec",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 2
+      }
+    ]
+  },
+  {
+    "code": "sor",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "code": "bar",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 4
+      }
+    ]
+  },
+  {
+    "code": "herb",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_doubleherbduration"
+      }
+    ]
+  },
+  {
+    "code": "light",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_lightradius"
+      }
+    ]
+  },
+  {
+    "code": "color",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_lightcolor",
+        "set": 1
+      }
+    ]
+  },
+  {
+    "code": "ease",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_req_percent"
+      }
+    ]
+  },
+  {
+    "code": "move1",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastermovevelocity"
+      }
+    ]
+  },
+  {
+    "code": "move2",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastermovevelocity"
+      }
+    ]
+  },
+  {
+    "code": "move3",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastermovevelocity"
+      }
+    ]
+  },
+  {
+    "code": "balance1",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastergethitrate"
+      }
+    ]
+  },
+  {
+    "code": "balance2",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastergethitrate"
+      }
+    ]
+  },
+  {
+    "code": "balance3",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastergethitrate"
+      }
+    ]
+  },
+  {
+    "code": "block1",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fasterblockrate"
+      }
+    ]
+  },
+  {
+    "code": "block2",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fasterblockrate"
+      }
+    ]
+  },
+  {
+    "code": "block3",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fasterblockrate"
+      }
+    ]
+  },
+  {
+    "code": "cast1",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastercastrate"
+      }
+    ]
+  },
+  {
+    "code": "cast2",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastercastrate"
+      }
+    ]
+  },
+  {
+    "code": "cast3",
+    "stats": [
+      {
+        "func": 8,
+        "stat": "item_fastercastrate"
+      }
+    ]
+  },
+  {
+    "code": "res-pois-len",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_poisonlengthresist"
+      }
+    ]
+  },
+  {
+    "code": "dmg",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_normaldamage"
+      }
+    ]
+  },
+  {
+    "code": "howl",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_howl"
+      }
+    ]
+  },
+  {
+    "code": "stupidity",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_stupidity"
+      }
+    ]
+  },
+  {
+    "code": "ignore-ac",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_ignoretargetac"
+      }
+    ]
+  },
+  {
+    "code": "reduce-ac",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_fractionaltargetac"
+      }
+    ]
+  },
+  {
+    "code": "noheal",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_preventheal"
+      }
+    ]
+  },
+  {
+    "code": "half-freeze",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_halffreezeduration"
+      }
+    ]
+  },
+  {
+    "code": "att%",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_tohit_percent"
+      }
+    ]
+  },
+  {
+    "code": "dmg-ac",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_damagetargetac"
+      }
+    ]
+  },
+  {
+    "code": "dmg-demon",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_demondamage_percent"
+      }
+    ]
+  },
+  {
+    "code": "dmg-undead",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_undeaddamage_percent"
+      }
+    ]
+  },
+  {
+    "code": "att-demon",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_demon_tohit"
+      }
+    ]
+  },
+  {
+    "code": "att-undead",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_undead_tohit"
+      }
+    ]
+  },
+  {
+    "code": "throw",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_throwable"
+      }
+    ]
+  },
+  {
+    "code": "fireskill",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_elemskill",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "code": "allskills",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_allskills"
+      }
+    ]
+  },
+  {
+    "code": "light-thorns",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_attackertakeslightdamage"
+      }
+    ]
+  },
+  {
+    "code": "freeze",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_freeze"
+      }
+    ]
+  },
+  {
+    "code": "openwounds",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_openwounds"
+      }
+    ]
+  },
+  {
+    "code": "crush",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_crushingblow"
+      }
+    ]
+  },
+  {
+    "code": "kick",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_kickdamage"
+      }
+    ]
+  },
+  {
+    "code": "mana-kill",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_manaafterkill"
+      }
+    ]
+  },
+  {
+    "code": "demon-heal",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_healafterdemonkill"
+      }
+    ]
+  },
+  {
+    "code": "bloody",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_extrablood"
+      }
+    ]
+  },
+  {
+    "code": "deadly",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_deadlystrike"
+      }
+    ]
+  },
+  {
+    "code": "slow",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_slow"
+      }
+    ]
+  },
+  {
+    "code": "nofreeze",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_cannotbefrozen"
+      }
+    ]
+  },
+  {
+    "code": "stamdrain",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_staminadrainpct"
+      }
+    ]
+  },
+  {
+    "code": "reanimate",
+    "stats": [
+      {
+        "func": 24,
+        "stat": "item_reanimate"
+      }
+    ]
+  },
+  {
+    "code": "pierce",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce"
+      }
+    ]
+  },
+  {
+    "code": "magicarrow",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_magicarrow"
+      }
+    ]
+  },
+  {
+    "code": "explosivearrow",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_explosivearrow"
+      }
+    ]
+  },
+  {
+    "code": "dru",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 5
+      }
+    ]
+  },
+  {
+    "code": "ass",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 6
+      }
+    ]
+  },
+  {
+    "code": "skill",
+    "stats": [
+      {
+        "func": 22,
+        "stat": "item_singleskill"
+      }
+    ]
+  },
+  {
+    "code": "skilltab",
+    "stats": [
+      {
+        "func": 10,
+        "stat": "item_addskill_tab"
+      }
+    ]
+  },
+  {
+    "code": "aura",
+    "stats": [
+      {
+        "func": 22,
+        "stat": "item_aura"
+      }
+    ]
+  },
+  {
+    "code": "att-skill",
+    "stats": [
+      {
+        "func": 11,
+        "stat": "item_skillonattack"
+      }
+    ]
+  },
+  {
+    "code": "hit-skill",
+    "stats": [
+      {
+        "func": 11,
+        "stat": "item_skillonhit"
+      }
+    ]
+  },
+  {
+    "code": "gethit-skill",
+    "stats": [
+      {
+        "func": 11,
+        "stat": "item_skillongethit"
+      }
+    ]
+  },
+  {
+    "code": "gembonus",
+    "stats": []
+  },
+  {
+    "code": "regen-dur",
+    "stats": []
+  },
+  {
+    "code": "fire-fx",
+    "stats": []
+  },
+  {
+    "code": "ltng-fx",
+    "stats": []
+  },
+  {
+    "code": "sock",
+    "stats": [
+      {
+        "func": 14,
+        "stat": "item_numsockets"
+      }
+    ]
+  },
+  {
+    "code": "dmg-fire",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "firemindam"
+      },
+      {
+        "func": 16,
+        "stat": "firemaxdam"
+      }
+    ]
+  },
+  {
+    "code": "dmg-ltng",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "lightmindam"
+      },
+      {
+        "func": 16,
+        "stat": "lightmaxdam"
+      }
+    ]
+  },
+  {
+    "code": "dmg-mag",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "magicmindam"
+      },
+      {
+        "func": 16,
+        "stat": "magicmaxdam"
+      }
+    ]
+  },
+  {
+    "code": "dmg-cold",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "coldmindam"
+      },
+      {
+        "func": 16,
+        "stat": "coldmaxdam"
+      },
+      {
+        "func": 17,
+        "stat": "coldlength"
+      }
+    ]
+  },
+  {
+    "code": "dmg-pois",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "poisonmindam"
+      },
+      {
+        "func": 16,
+        "stat": "poisonmaxdam"
+      },
+      {
+        "func": 17,
+        "stat": "poisonlength"
+      }
+    ]
+  },
+  {
+    "code": "dmg-throw",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "item_throw_mindamage"
+      },
+      {
+        "func": 16,
+        "stat": "item_throw_maxdamage"
+      }
+    ]
+  },
+  {
+    "code": "dmg-norm",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "mindamage"
+      },
+      {
+        "func": 16,
+        "stat": "maxdamage"
+      }
+    ]
+  },
+  {
+    "code": "ac/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_armor_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "ac%/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_armorpercent_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "hp/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_hp_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "mana/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_mana_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_maxdamage_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg%/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_maxdamage_percent_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "str/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_strength_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dex/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_dexterity_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "enr/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_energy_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "vit/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_vitality_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "att/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_tohit_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "att%/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_tohitpercent_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg-cold/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_cold_damagemax_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg-fire/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_fire_damagemax_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg-ltng/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_ltng_damagemax_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg-pois/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_pois_damagemax_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "res-cold/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_resist_cold_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "res-fire/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_resist_fire_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "res-ltng/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_resist_ltng_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "res-pois/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_resist_pois_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "abs-cold/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_absorb_cold_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "abs-fire/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_absorb_fire_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "abs-ltng/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_absorb_ltng_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "abs-pois/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_absorb_pois_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "thorns/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_thorns_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "gold%/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_find_gold_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "mag%/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_find_magic_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "regen-stam/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_regenstamina_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "stam/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_stamina_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg-dem/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_damage_demon_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "dmg-und/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_damage_undead_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "att-dem/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_tohit_demon_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "att-und/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_tohit_undead_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "crush/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_crushingblow_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "wounds/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_openwounds_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "kick/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_kick_damage_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "deadly/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_deadlystrike_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "gems%/lvl",
+    "stats": []
+  },
+  {
+    "code": "rep-dur",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_replenish_durability"
+      }
+    ]
+  },
+  {
+    "code": "rep-quant",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_replenish_quantity"
+      }
+    ]
+  },
+  {
+    "code": "stack",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_extra_stack"
+      }
+    ]
+  },
+  {
+    "code": "item%",
+    "stats": []
+  },
+  {
+    "code": "dmg-slash",
+    "stats": []
+  },
+  {
+    "code": "dmg-slash%",
+    "stats": []
+  },
+  {
+    "code": "dmg-crush",
+    "stats": []
+  },
+  {
+    "code": "dmg-crush%",
+    "stats": []
+  },
+  {
+    "code": "dmg-thrust",
+    "stats": []
+  },
+  {
+    "code": "dmg-thrust%",
+    "stats": []
+  },
+  {
+    "code": "abs-slash",
+    "stats": []
+  },
+  {
+    "code": "abs-crush",
+    "stats": []
+  },
+  {
+    "code": "abs-thrust",
+    "stats": []
+  },
+  {
+    "code": "abs-slash%",
+    "stats": []
+  },
+  {
+    "code": "abs-crush%",
+    "stats": []
+  },
+  {
+    "code": "abs-thrust%",
+    "stats": []
+  },
+  {
+    "code": "ac/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_armor_bytime"
+      }
+    ]
+  },
+  {
+    "code": "ac%/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_armorpercent_bytime"
+      }
+    ]
+  },
+  {
+    "code": "hp/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_hp_bytime"
+      }
+    ]
+  },
+  {
+    "code": "mana/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_mana_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_maxdamage_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg%/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_maxdamage_percent_bytime"
+      }
+    ]
+  },
+  {
+    "code": "str/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_strength_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dex/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_dexterity_bytime"
+      }
+    ]
+  },
+  {
+    "code": "enr/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_energy_bytime"
+      }
+    ]
+  },
+  {
+    "code": "vit/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_vitality_bytime"
+      }
+    ]
+  },
+  {
+    "code": "att/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_tohit_bytime"
+      }
+    ]
+  },
+  {
+    "code": "att%/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_tohitpercent_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg-cold/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_cold_damagemax_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg-fire/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_fire_damagemax_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg-ltng/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_ltng_damagemax_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg-pois/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_pois_damagemax_bytime"
+      }
+    ]
+  },
+  {
+    "code": "res-cold/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_resist_cold_bytime"
+      }
+    ]
+  },
+  {
+    "code": "res-fire/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_resist_fire_bytime"
+      }
+    ]
+  },
+  {
+    "code": "res-ltng/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_resist_ltng_bytime"
+      }
+    ]
+  },
+  {
+    "code": "res-pois/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_resist_pois_bytime"
+      }
+    ]
+  },
+  {
+    "code": "abs-cold/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_absorb_cold_bytime"
+      }
+    ]
+  },
+  {
+    "code": "abs-fire/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_absorb_fire_bytime"
+      }
+    ]
+  },
+  {
+    "code": "abs-ltng/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_absorb_ltng_bytime"
+      }
+    ]
+  },
+  {
+    "code": "abs-pois/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_absorb_pois_bytime"
+      }
+    ]
+  },
+  {
+    "code": "gold%/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_find_gold_bytime"
+      }
+    ]
+  },
+  {
+    "code": "mag%/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_find_magic_bytime"
+      }
+    ]
+  },
+  {
+    "code": "regen-stam/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_regenstamina_bytime"
+      }
+    ]
+  },
+  {
+    "code": "stam/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_stamina_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg-dem/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_damage_demon_bytime"
+      }
+    ]
+  },
+  {
+    "code": "dmg-und/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_damage_undead_bytime"
+      }
+    ]
+  },
+  {
+    "code": "att-dem/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_tohit_demon_bytime"
+      }
+    ]
+  },
+  {
+    "code": "att-und/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_tohit_undead_bytime"
+      }
+    ]
+  },
+  {
+    "code": "crush/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_crushingblow_bytime"
+      }
+    ]
+  },
+  {
+    "code": "wounds/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_openwounds_bytime"
+      }
+    ]
+  },
+  {
+    "code": "kick/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_kick_damage_bytime"
+      }
+    ]
+  },
+  {
+    "code": "deadly/time",
+    "stats": [
+      {
+        "func": 18,
+        "stat": "item_deadlystrike_bytime"
+      }
+    ]
+  },
+  {
+    "code": "gems%/time",
+    "stats": []
+  },
+  {
+    "code": "pierce-fire",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_fire_pierce"
+      }
+    ]
+  },
+  {
+    "code": "pierce-ltng",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_ltng_pierce"
+      }
+    ]
+  },
+  {
+    "code": "pierce-cold",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_cold_pierce"
+      }
+    ]
+  },
+  {
+    "code": "pierce-pois",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_pois_pierce"
+      }
+    ]
+  },
+  {
+    "code": "dmg-mon",
+    "stats": []
+  },
+  {
+    "code": "dmg%-mon",
+    "stats": []
+  },
+  {
+    "code": "att-mon",
+    "stats": []
+  },
+  {
+    "code": "att%-mon",
+    "stats": []
+  },
+  {
+    "code": "ac-mon",
+    "stats": []
+  },
+  {
+    "code": "ac%-mon",
+    "stats": []
+  },
+  {
+    "code": "indestruct",
+    "stats": [
+      {
+        "func": 20
+      }
+    ]
+  },
+  {
+    "code": "charged",
+    "stats": [
+      {
+        "func": 19,
+        "stat": "item_charged_skill"
+      }
+    ]
+  },
+  {
+    "code": "extra-fire",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_fire_mastery"
+      }
+    ]
+  },
+  {
+    "code": "extra-ltng",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_ltng_mastery"
+      }
+    ]
+  },
+  {
+    "code": "extra-cold",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_cold_mastery"
+      }
+    ]
+  },
+  {
+    "code": "extra-pois",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_pois_mastery"
+      }
+    ]
+  },
+  {
+    "code": "dmg-elem",
+    "stats": [
+      {
+        "func": 15,
+        "stat": "firemindam"
+      },
+      {
+        "func": 16,
+        "stat": "firemaxdam"
+      },
+      {
+        "func": 15,
+        "stat": "lightmindam"
+      },
+      {
+        "func": 16,
+        "stat": "lightmaxdam"
+      },
+      {
+        "func": 15,
+        "stat": "coldmindam"
+      },
+      {
+        "func": 16,
+        "stat": "coldmaxdam"
+      },
+      {
+        "func": 17,
+        "stat": "coldlength"
+      }
+    ]
+  },
+  {
+    "code": "dmg-elem-min",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "firemindam"
+      },
+      {
+        "func": 3,
+        "stat": "lightmindam"
+      },
+      {
+        "func": 3,
+        "stat": "coldmindam"
+      }
+    ]
+  },
+  {
+    "code": "dmg-elem-max",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "firemaxdam"
+      },
+      {
+        "func": 3,
+        "stat": "lightmaxdam"
+      },
+      {
+        "func": 3,
+        "stat": "coldmaxdam"
+      },
+      {
+        "func": 17,
+        "stat": "coldlength"
+      }
+    ]
+  },
+  {
+    "code": "all-stats",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "strength"
+      },
+      {
+        "func": 3,
+        "stat": "energy"
+      },
+      {
+        "func": 3,
+        "stat": "dexterity"
+      },
+      {
+        "func": 3,
+        "stat": "vitality"
+      }
+    ]
+  },
+  {
+    "code": "addxp",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_addexperience"
+      }
+    ]
+  },
+  {
+    "code": "heal-kill",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_healafterkill"
+      }
+    ]
+  },
+  {
+    "code": "cheap",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_reducedprices"
+      }
+    ]
+  },
+  {
+    "code": "rip",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_restinpeace"
+      }
+    ]
+  },
+  {
+    "code": "att-mon%",
+    "stats": [
+      {
+        "func": 24,
+        "stat": "attack_vs_montype"
+      }
+    ]
+  },
+  {
+    "code": "dmg-mon%",
+    "stats": [
+      {
+        "func": 24,
+        "stat": "damage_vs_montype"
+      }
+    ]
+  },
+  {
+    "code": "kill-skill",
+    "stats": [
+      {
+        "func": 11,
+        "stat": "item_skillonkill"
+      }
+    ]
+  },
+  {
+    "code": "death-skill",
+    "stats": [
+      {
+        "func": 11,
+        "stat": "item_skillondeath"
+      }
+    ]
+  },
+  {
+    "code": "levelup-skill",
+    "stats": [
+      {
+        "func": 11,
+        "stat": "item_skillonlevelup"
+      }
+    ]
+  },
+  {
+    "code": "skill-rand",
+    "stats": [
+      {
+        "func": 12,
+        "stat": "item_singleskill"
+      }
+    ]
+  },
+  {
+    "code": "fade",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "fade"
+      }
+    ]
+  },
+  {
+    "code": "levelreq",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_levelreq"
+      }
+    ]
+  },
+  {
+    "code": "ethereal",
+    "stats": [
+      {
+        "func": 23
+      }
+    ]
+  },
+  {
+    "code": "oskill",
+    "stats": [
+      {
+        "func": 22,
+        "stat": "item_nonclassskill"
+      }
+    ]
+  },
+  {
+    "code": "state",
+    "stats": [
+      {
+        "func": 24,
+        "stat": "state"
+      }
+    ]
+  },
+  {
+    "code": "randclassskill",
+    "stats": [
+      {
+        "func": 36,
+        "stat": "item_addclassskills",
+        "val": 3
+      }
+    ]
+  },
+  {
+    "code": "noconsume",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_noconsume"
+      }
+    ]
+  },
+  {
+    "code": "pierce-immunity-cold",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce_cold_immunity"
+      }
+    ]
+  },
+  {
+    "code": "pierce-immunity-fire",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce_fire_immunity"
+      }
+    ]
+  },
+  {
+    "code": "pierce-immunity-light",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce_light_immunity"
+      }
+    ]
+  },
+  {
+    "code": "pierce-immunity-poison",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce_poison_immunity"
+      }
+    ]
+  },
+  {
+    "code": "pierce-immunity-damage",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce_damage_immunity"
+      }
+    ]
+  },
+  {
+    "code": "pierce-immunity-magic",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_pierce_magic_immunity"
+      }
+    ]
+  },
+  {
+    "code": "charge-noconsume",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "item_charge_noconsume"
+      }
+    ]
+  },
+  {
+    "code": "war",
+    "stats": [
+      {
+        "func": 21,
+        "stat": "item_addclassskills",
+        "val": 7
+      }
+    ]
+  },
+  {
+    "code": "dmg-mag/lvl",
+    "stats": [
+      {
+        "func": 17,
+        "stat": "item_magic_damagemax_perlevel"
+      }
+    ]
+  },
+  {
+    "code": "pierce-mag",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_mag_pierce"
+      }
+    ]
+  },
+  {
+    "code": "pierce-dmg",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_dmg_pierce"
+      }
+    ]
+  },
+  {
+    "code": "affix-rand",
+    "stats": [
+      {
+        "func": 25
+      }
+    ]
+  },
+  {
+    "code": "extra-skill-dmg%-rand",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_fire_mastery"
+      },
+      {
+        "func": 1,
+        "stat": "passive_ltng_mastery"
+      },
+      {
+        "func": 1,
+        "stat": "passive_cold_mastery"
+      },
+      {
+        "func": 1,
+        "stat": "passive_pois_mastery"
+      },
+      {
+        "func": 1,
+        "stat": "passive_mag_mastery"
+      },
+      {
+        "func": 7,
+        "stat": "dmg%"
+      }
+    ]
+  },
+  {
+    "code": "war-tab-rand",
+    "stats": [
+      {
+        "func": 10,
+        "stat": "item_addskill_tab",
+        "val": 21
+      },
+      {
+        "func": 10,
+        "stat": "item_addskill_tab",
+        "val": 22
+      },
+      {
+        "func": 10,
+        "stat": "item_addskill_tab",
+        "val": 23
+      }
+    ]
+  },
+  {
+    "code": "extra-mag",
+    "stats": [
+      {
+        "func": 1,
+        "stat": "passive_mag_mastery"
+      }
+    ]
+  }
+]

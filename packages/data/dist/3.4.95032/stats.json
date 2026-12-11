@@ -1,0 +1,5805 @@
+[
+  {
+    "stat": "strength",
+    "id": 0,
+    "signed": false,
+    "saveBits": 8,
+    "saveAdd": 32,
+    "descPriority": 67,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1a",
+      "pos": {
+        "ko": "힘 %+d",
+        "en": "%+d to Strength"
+      },
+      "negKey": "ModStr1a",
+      "neg": {
+        "ko": "힘 %+d",
+        "en": "%+d to Strength"
+      }
+    },
+    "group": {
+      "id": 1,
+      "posKey": "Moditem2allattrib",
+      "pos": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "negKey": "Moditem2allattrib",
+      "neg": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "energy",
+    "id": 1,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 32,
+    "descPriority": 61,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1d",
+      "pos": {
+        "ko": "마력 %+d",
+        "en": "%+d to Energy"
+      },
+      "negKey": "ModStr1d",
+      "neg": {
+        "ko": "마력 %+d",
+        "en": "%+d to Energy"
+      }
+    },
+    "group": {
+      "id": 1,
+      "posKey": "Moditem2allattrib",
+      "pos": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "negKey": "Moditem2allattrib",
+      "neg": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "dexterity",
+    "id": 2,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 32,
+    "descPriority": 65,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1b",
+      "pos": {
+        "ko": "민첩 %+d",
+        "en": "%+d to Dexterity"
+      },
+      "negKey": "ModStr1b",
+      "neg": {
+        "ko": "민첩 %+d",
+        "en": "%+d to Dexterity"
+      }
+    },
+    "group": {
+      "id": 1,
+      "posKey": "Moditem2allattrib",
+      "pos": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "negKey": "Moditem2allattrib",
+      "neg": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "vitality",
+    "id": 3,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 32,
+    "descPriority": 63,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1c",
+      "pos": {
+        "ko": "활력 %+d",
+        "en": "%+d to Vitality"
+      },
+      "negKey": "ModStr1c",
+      "neg": {
+        "ko": "활력 %+d",
+        "en": "%+d to Vitality"
+      }
+    },
+    "group": {
+      "id": 1,
+      "posKey": "Moditem2allattrib",
+      "pos": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "negKey": "Moditem2allattrib",
+      "neg": {
+        "ko": "모든 능력치 %+d",
+        "en": "%+d to all Attributes"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "statpts",
+    "id": 4,
+    "signed": false
+  },
+  {
+    "stat": "newskills",
+    "id": 5,
+    "signed": false
+  },
+  {
+    "stat": "hitpoints",
+    "id": 6,
+    "signed": false,
+    "valShift": 8
+  },
+  {
+    "stat": "maxhp",
+    "id": 7,
+    "signed": false,
+    "saveBits": 9,
+    "saveAdd": 32,
+    "valShift": 8,
+    "descPriority": 59,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1u",
+      "pos": {
+        "ko": "생명력 %+d",
+        "en": "%+d to Life"
+      },
+      "negKey": "ModStr1u",
+      "neg": {
+        "ko": "생명력 %+d",
+        "en": "%+d to Life"
+      }
+    }
+  },
+  {
+    "stat": "mana",
+    "id": 8,
+    "signed": false,
+    "valShift": 8
+  },
+  {
+    "stat": "maxmana",
+    "id": 9,
+    "signed": false,
+    "saveBits": 8,
+    "saveAdd": 32,
+    "valShift": 8,
+    "descPriority": 55,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1e",
+      "pos": {
+        "ko": "마나 %+d",
+        "en": "%+d to Mana"
+      },
+      "negKey": "ModStr1e",
+      "neg": {
+        "ko": "마나 %+d",
+        "en": "%+d to Mana"
+      }
+    }
+  },
+  {
+    "stat": "stamina",
+    "id": 10,
+    "signed": false,
+    "valShift": 8
+  },
+  {
+    "stat": "maxstamina",
+    "id": 11,
+    "signed": false,
+    "saveBits": 8,
+    "saveAdd": 32,
+    "valShift": 8,
+    "descPriority": 51,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5d",
+      "pos": {
+        "ko": "최대 지구력 %+d",
+        "en": "%+d Maximum Stamina"
+      },
+      "negKey": "ModStr5d",
+      "neg": {
+        "ko": "최대 지구력 %+d",
+        "en": "%+d Maximum Stamina"
+      }
+    }
+  },
+  {
+    "stat": "level",
+    "id": 12,
+    "signed": false
+  },
+  {
+    "stat": "experience",
+    "id": 13,
+    "signed": false
+  },
+  {
+    "stat": "gold",
+    "id": 14,
+    "signed": false
+  },
+  {
+    "stat": "goldbank",
+    "id": 15,
+    "signed": false
+  },
+  {
+    "stat": "item_armor_percent",
+    "id": 16,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 74,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Modstr2v",
+      "pos": {
+        "ko": "방어력 %+d%% 증가",
+        "en": "%+d%% Enhanced Defense"
+      },
+      "negKey": "Modstr2v",
+      "neg": {
+        "ko": "방어력 %+d%% 증가",
+        "en": "%+d%% Enhanced Defense"
+      }
+    }
+  },
+  {
+    "stat": "item_maxdamage_percent",
+    "id": 17,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 129,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2j",
+      "pos": {
+        "ko": "최대 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Maximum Damage"
+      },
+      "negKey": "ModStr2j",
+      "neg": {
+        "ko": "최대 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Maximum Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_mindamage_percent",
+    "id": 18,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 130,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2k",
+      "pos": {
+        "ko": "최소 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Minimum Damage"
+      },
+      "negKey": "ModStr2k",
+      "neg": {
+        "ko": "최소 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Minimum Damage"
+      }
+    }
+  },
+  {
+    "stat": "tohit",
+    "id": 19,
+    "signed": true,
+    "saveBits": 10,
+    "descPriority": 115,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1h",
+      "pos": {
+        "ko": "명중률 %+d",
+        "en": "%+d to Attack Rating"
+      },
+      "negKey": "ModStr1h",
+      "neg": {
+        "ko": "명중률 %+d",
+        "en": "%+d to Attack Rating"
+      }
+    }
+  },
+  {
+    "stat": "toblock",
+    "id": 20,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 134,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3g",
+      "pos": {
+        "ko": "막기 확률 %d%% 증가",
+        "en": "%d%% Increased Chance of Blocking"
+      },
+      "negKey": "ModStr3g",
+      "neg": {
+        "ko": "막기 확률 %d%% 증가",
+        "en": "%d%% Increased Chance of Blocking"
+      }
+    }
+  },
+  {
+    "stat": "mindamage",
+    "id": 21,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 127,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1g",
+      "pos": {
+        "ko": "최소 피해 %+d",
+        "en": "%+d to Minimum Damage"
+      },
+      "negKey": "ModStr1g",
+      "neg": {
+        "ko": "최소 피해 %+d",
+        "en": "%+d to Minimum Damage"
+      }
+    }
+  },
+  {
+    "stat": "maxdamage",
+    "id": 22,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 126,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1f",
+      "pos": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      },
+      "negKey": "ModStr1f",
+      "neg": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      }
+    }
+  },
+  {
+    "stat": "secondary_mindamage",
+    "id": 23,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 124,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1g",
+      "pos": {
+        "ko": "최소 피해 %+d",
+        "en": "%+d to Minimum Damage"
+      },
+      "negKey": "ModStr1g",
+      "neg": {
+        "ko": "최소 피해 %+d",
+        "en": "%+d to Minimum Damage"
+      }
+    }
+  },
+  {
+    "stat": "secondary_maxdamage",
+    "id": 24,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 123,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1f",
+      "pos": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      },
+      "negKey": "ModStr1f",
+      "neg": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      }
+    }
+  },
+  {
+    "stat": "damagepercent",
+    "id": 25,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "strModEnhancedDamage",
+      "pos": {
+        "ko": "피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Damage"
+      },
+      "negKey": "strModEnhancedDamage",
+      "neg": {
+        "ko": "피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Damage"
+      }
+    }
+  },
+  {
+    "stat": "manarecovery",
+    "id": 26,
+    "signed": false,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "manarecoverybonus",
+    "id": 27,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 52,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4g",
+      "pos": {
+        "ko": "마나 재생 %d%%",
+        "en": "Regenerate Mana %d%%"
+      },
+      "negKey": "ModStr4g",
+      "neg": {
+        "ko": "마나 재생 %d%%",
+        "en": "Regenerate Mana %d%%"
+      }
+    }
+  },
+  {
+    "stat": "staminarecoverybonus",
+    "id": 28,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 48,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3v",
+      "pos": {
+        "ko": "지구력 회복 속도 %d%% 증가",
+        "en": "Heal Stamina Plus %d%%"
+      },
+      "negKey": "ModStr3v",
+      "neg": {
+        "ko": "지구력 회복 속도 %d%% 증가",
+        "en": "Heal Stamina Plus %d%%"
+      }
+    }
+  },
+  {
+    "stat": "lastexp",
+    "id": 29,
+    "signed": false
+  },
+  {
+    "stat": "nextexp",
+    "id": 30,
+    "signed": false
+  },
+  {
+    "stat": "armorclass",
+    "id": 31,
+    "signed": true,
+    "saveBits": 11,
+    "saveAdd": 10,
+    "descPriority": 71,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1i",
+      "pos": {
+        "ko": "방어력 %+d",
+        "en": "%+d Defense"
+      },
+      "negKey": "ModStr1i",
+      "neg": {
+        "ko": "방어력 %+d",
+        "en": "%+d Defense"
+      }
+    }
+  },
+  {
+    "stat": "armorclass_vs_missile",
+    "id": 32,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 69,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6a",
+      "pos": {
+        "ko": "원거리 공격 방어력 %+d",
+        "en": "%+d Defense vs. Missile"
+      },
+      "negKey": "ModStr6a",
+      "neg": {
+        "ko": "원거리 공격 방어력 %+d",
+        "en": "%+d Defense vs. Missile"
+      }
+    }
+  },
+  {
+    "stat": "armorclass_vs_hth",
+    "id": 33,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 70,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6b",
+      "pos": {
+        "ko": "근접 공격 방어력 %+d",
+        "en": "%+d Defense vs. Melee"
+      },
+      "negKey": "ModStr6b",
+      "neg": {
+        "ko": "근접 공격 방어력 %+d",
+        "en": "%+d Defense vs. Melee"
+      }
+    }
+  },
+  {
+    "stat": "normal_damage_reduction",
+    "id": 34,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 22,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2u",
+      "pos": {
+        "ko": "피해 %d 감소",
+        "en": "Damage Reduced by %d"
+      },
+      "negKey": "ModStr2u",
+      "neg": {
+        "ko": "피해 %d 감소",
+        "en": "Damage Reduced by %d"
+      }
+    }
+  },
+  {
+    "stat": "magic_damage_reduction",
+    "id": 35,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 21,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2t",
+      "pos": {
+        "ko": "마법 피해 %d 감소",
+        "en": "Magic Damage Reduced by %d"
+      },
+      "negKey": "ModStr2t",
+      "neg": {
+        "ko": "마법 피해 %d 감소",
+        "en": "Magic Damage Reduced by %d"
+      }
+    }
+  },
+  {
+    "stat": "damageresist",
+    "id": 36,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 200,
+    "descPriority": 22,
+    "descFunc": 29,
+    "desc": {
+      "posKey": "ModStr2uPercent",
+      "pos": {
+        "ko": "받는 물리 피해 %d%% 감소",
+        "en": "Physical Damage Received Reduced by %d%%"
+      },
+      "negKey": "ModStr2uPercentNegative",
+      "neg": {
+        "ko": "받는 물리 피해 %d%% 증가",
+        "en": "Physical Damage Received Increased by %d%%"
+      }
+    }
+  },
+  {
+    "stat": "magicresist",
+    "id": 37,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 200,
+    "descPriority": 41,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1m",
+      "pos": {
+        "ko": "마법 저항 %+d%%",
+        "en": "Magic Resist %+d%%"
+      },
+      "negKey": "ModStr1m",
+      "neg": {
+        "ko": "마법 저항 %+d%%",
+        "en": "Magic Resist %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "maxmagicresist",
+    "id": 38,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 46,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5x",
+      "pos": {
+        "ko": "최대 마법 저항 %+d%%",
+        "en": "%+d%% to Maximum Magic Resist"
+      },
+      "negKey": "ModStr5x",
+      "neg": {
+        "ko": "최대 마법 저항 %+d%%",
+        "en": "%+d%% to Maximum Magic Resist"
+      }
+    }
+  },
+  {
+    "stat": "fireresist",
+    "id": 39,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 200,
+    "descPriority": 36,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1j",
+      "pos": {
+        "ko": "화염 저항 %+d%%",
+        "en": "Fire Resist %+d%%"
+      },
+      "negKey": "ModStr1j",
+      "neg": {
+        "ko": "화염 저항 %+d%%",
+        "en": "Fire Resist %+d%%"
+      }
+    },
+    "group": {
+      "id": 2,
+      "posKey": "strModAllResistances",
+      "pos": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "negKey": "strModAllResistances",
+      "neg": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "maxfireresist",
+    "id": 40,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 42,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5u",
+      "pos": {
+        "ko": "최대 화염 저항 %+d%%",
+        "en": "%+d%% to Maximum Fire Resist"
+      },
+      "negKey": "ModStr5u",
+      "neg": {
+        "ko": "최대 화염 저항 %+d%%",
+        "en": "%+d%% to Maximum Fire Resist"
+      }
+    }
+  },
+  {
+    "stat": "lightresist",
+    "id": 41,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 200,
+    "descPriority": 38,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1l",
+      "pos": {
+        "ko": "번개 저항 %+d%%",
+        "en": "Lightning Resist %+d%%"
+      },
+      "negKey": "ModStr1l",
+      "neg": {
+        "ko": "번개 저항 %+d%%",
+        "en": "Lightning Resist %+d%%"
+      }
+    },
+    "group": {
+      "id": 2,
+      "posKey": "strModAllResistances",
+      "pos": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "negKey": "strModAllResistances",
+      "neg": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "maxlightresist",
+    "id": 42,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 43,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5w",
+      "pos": {
+        "ko": "최대 번개 저항 %+d%%",
+        "en": "%+d%% to Maximum Lightning Resist"
+      },
+      "negKey": "ModStr5w",
+      "neg": {
+        "ko": "최대 번개 저항 %+d%%",
+        "en": "%+d%% to Maximum Lightning Resist"
+      }
+    }
+  },
+  {
+    "stat": "coldresist",
+    "id": 43,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 200,
+    "descPriority": 40,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1k",
+      "pos": {
+        "ko": "냉기 저항 %+d%%",
+        "en": "Cold Resist %+d%%"
+      },
+      "negKey": "ModStr1k",
+      "neg": {
+        "ko": "냉기 저항 %+d%%",
+        "en": "Cold Resist %+d%%"
+      }
+    },
+    "group": {
+      "id": 2,
+      "posKey": "strModAllResistances",
+      "pos": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "negKey": "strModAllResistances",
+      "neg": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "maxcoldresist",
+    "id": 44,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 44,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5v",
+      "pos": {
+        "ko": "최대 냉기 저항 %+d%%",
+        "en": "%+d%% to Maximum Cold Resist"
+      },
+      "negKey": "ModStr5v",
+      "neg": {
+        "ko": "최대 냉기 저항 %+d%%",
+        "en": "%+d%% to Maximum Cold Resist"
+      }
+    }
+  },
+  {
+    "stat": "poisonresist",
+    "id": 45,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 200,
+    "descPriority": 34,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1n",
+      "pos": {
+        "ko": "독 저항 %+d%%",
+        "en": "Poison Resist %+d%%"
+      },
+      "negKey": "ModStr1n",
+      "neg": {
+        "ko": "독 저항 %+d%%",
+        "en": "Poison Resist %+d%%"
+      }
+    },
+    "group": {
+      "id": 2,
+      "posKey": "strModAllResistances",
+      "pos": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "negKey": "strModAllResistances",
+      "neg": {
+        "ko": "모든 저항 %+d",
+        "en": "All Resistances %+d"
+      },
+      "func": 19
+    }
+  },
+  {
+    "stat": "maxpoisonresist",
+    "id": 46,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 45,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5y",
+      "pos": {
+        "ko": "최대 독 저항 %+d%%",
+        "en": "%+d%% to Maximum Poison Resist"
+      },
+      "negKey": "ModStr5y",
+      "neg": {
+        "ko": "최대 독 저항 %+d%%",
+        "en": "%+d%% to Maximum Poison Resist"
+      }
+    }
+  },
+  {
+    "stat": "damageaura",
+    "id": 47,
+    "signed": true
+  },
+  {
+    "stat": "firemindam",
+    "id": 48,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 102,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1p",
+      "pos": {
+        "ko": "최소 화염 피해 %+d",
+        "en": "%+d to Minimum Fire Damage"
+      },
+      "negKey": "ModStr1p",
+      "neg": {
+        "ko": "최소 화염 피해 %+d",
+        "en": "%+d to Minimum Fire Damage"
+      }
+    }
+  },
+  {
+    "stat": "firemaxdam",
+    "id": 49,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 101,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1o",
+      "pos": {
+        "ko": "최대 화염 피해 %+d",
+        "en": "%+d to Maximum Fire Damage"
+      },
+      "negKey": "ModStr1o",
+      "neg": {
+        "ko": "최대 화염 피해 %+d",
+        "en": "%+d to Maximum Fire Damage"
+      }
+    }
+  },
+  {
+    "stat": "lightmindam",
+    "id": 50,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 99,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1r",
+      "pos": {
+        "ko": "최소 번개 피해 %+d",
+        "en": "%+d to Minimum Lightning Damage"
+      },
+      "negKey": "ModStr1r",
+      "neg": {
+        "ko": "최소 번개 피해 %+d",
+        "en": "%+d to Minimum Lightning Damage"
+      }
+    }
+  },
+  {
+    "stat": "lightmaxdam",
+    "id": 51,
+    "signed": true,
+    "saveBits": 10,
+    "saveAdd": 0,
+    "descPriority": 98,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1q",
+      "pos": {
+        "ko": "최대 번개 피해 %+d",
+        "en": "%+d to Maximum Lightning Damage"
+      },
+      "negKey": "ModStr1q",
+      "neg": {
+        "ko": "최대 번개 피해 %+d",
+        "en": "%+d to Maximum Lightning Damage"
+      }
+    }
+  },
+  {
+    "stat": "magicmindam",
+    "id": 52,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 104,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "strModMagicDamage",
+      "pos": {
+        "ko": "마법 피해 %+d",
+        "en": "%+d magic damage"
+      },
+      "negKey": "strModMagicDamage",
+      "neg": {
+        "ko": "마법 피해 %+d",
+        "en": "%+d magic damage"
+      }
+    }
+  },
+  {
+    "stat": "magicmaxdam",
+    "id": 53,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 103,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "strModMagicDamage",
+      "pos": {
+        "ko": "마법 피해 %+d",
+        "en": "%+d magic damage"
+      },
+      "negKey": "strModMagicDamage",
+      "neg": {
+        "ko": "마법 피해 %+d",
+        "en": "%+d magic damage"
+      }
+    }
+  },
+  {
+    "stat": "coldmindam",
+    "id": 54,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 96,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1t",
+      "pos": {
+        "ko": "최소 냉기 피해 %+d",
+        "en": "%+d to Minimum Cold Damage"
+      },
+      "negKey": "ModStr1t",
+      "neg": {
+        "ko": "최소 냉기 피해 %+d",
+        "en": "%+d to Minimum Cold Damage"
+      }
+    }
+  },
+  {
+    "stat": "coldmaxdam",
+    "id": 55,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0,
+    "descPriority": 95,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1s",
+      "pos": {
+        "ko": "최대 냉기 피해 %+d",
+        "en": "%+d to Maximum Cold Damage"
+      },
+      "negKey": "ModStr1s",
+      "neg": {
+        "ko": "최대 냉기 피해 %+d",
+        "en": "%+d to Maximum Cold Damage"
+      }
+    }
+  },
+  {
+    "stat": "coldlength",
+    "id": 56,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "poisonmindam",
+    "id": 57,
+    "signed": true,
+    "saveBits": 10,
+    "saveAdd": 0,
+    "descPriority": 92,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4i",
+      "pos": {
+        "ko": "최소 독 피해 %+d",
+        "en": "%+d to Minimum Poison Damage"
+      },
+      "negKey": "ModStr4i",
+      "neg": {
+        "ko": "최소 독 피해 %+d",
+        "en": "%+d to Minimum Poison Damage"
+      }
+    }
+  },
+  {
+    "stat": "poisonmaxdam",
+    "id": 58,
+    "signed": true,
+    "saveBits": 10,
+    "saveAdd": 0,
+    "descPriority": 91,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4h",
+      "pos": {
+        "ko": "최대 독 피해 %+d",
+        "en": "%+d to Maximum Poison Damage"
+      },
+      "negKey": "ModStr4h",
+      "neg": {
+        "ko": "최대 독 피해 %+d",
+        "en": "%+d to Maximum Poison Damage"
+      }
+    }
+  },
+  {
+    "stat": "poisonlength",
+    "id": 59,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0
+  },
+  {
+    "stat": "lifedrainmindam",
+    "id": 60,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2z",
+      "pos": {
+        "ko": "적중당 생명력 %d%% 훔침",
+        "en": "%d%% Life stolen per hit"
+      },
+      "negKey": "ModStr2z",
+      "neg": {
+        "ko": "적중당 생명력 %d%% 훔침",
+        "en": "%d%% Life stolen per hit"
+      }
+    }
+  },
+  {
+    "stat": "lifedrainmaxdam",
+    "id": 61,
+    "signed": true
+  },
+  {
+    "stat": "manadrainmindam",
+    "id": 62,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 89,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2y",
+      "pos": {
+        "ko": "적중당 마나 %d%% 훔침",
+        "en": "%d%% Mana stolen per hit"
+      },
+      "negKey": "ModStr2y",
+      "neg": {
+        "ko": "적중당 마나 %d%% 훔침",
+        "en": "%d%% Mana stolen per hit"
+      }
+    }
+  },
+  {
+    "stat": "manadrainmaxdam",
+    "id": 63,
+    "signed": true
+  },
+  {
+    "stat": "stamdrainmindam",
+    "id": 64,
+    "signed": true
+  },
+  {
+    "stat": "stamdrainmaxdam",
+    "id": 65,
+    "signed": true
+  },
+  {
+    "stat": "stunlength",
+    "id": 66,
+    "signed": false
+  },
+  {
+    "stat": "velocitypercent",
+    "id": 67,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 30
+  },
+  {
+    "stat": "attackrate",
+    "id": 68,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 30
+  },
+  {
+    "stat": "other_animrate",
+    "id": 69,
+    "signed": true
+  },
+  {
+    "stat": "quantity",
+    "id": 70,
+    "signed": true
+  },
+  {
+    "stat": "value",
+    "id": 71,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 100
+  },
+  {
+    "stat": "durability",
+    "id": 72,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 0
+  },
+  {
+    "stat": "maxdurability",
+    "id": 73,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "hpregen",
+    "id": 74,
+    "signed": false,
+    "saveBits": 6,
+    "saveAdd": 30,
+    "descPriority": 56,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2l",
+      "pos": {
+        "ko": "생명력 회복 %+d",
+        "en": "Replenish Life %+d"
+      },
+      "negKey": "ModStr2w",
+      "neg": {
+        "ko": "생명력 흡수 %d",
+        "en": "Drain Life %d"
+      }
+    }
+  },
+  {
+    "stat": "item_maxdurability_percent",
+    "id": 75,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 3,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2i",
+      "pos": {
+        "ko": "최대 내구도 %d%% 증가",
+        "en": "Increase Maximum Durability %d%%"
+      },
+      "negKey": "ModStr2i",
+      "neg": {
+        "ko": "최대 내구도 %d%% 증가",
+        "en": "Increase Maximum Durability %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_maxhp_percent",
+    "id": 76,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 10,
+    "descPriority": 58,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2g",
+      "pos": {
+        "ko": "최대 생명력 %d%% 증가",
+        "en": "Increase Maximum Life %d%%"
+      },
+      "negKey": "ModStr2g",
+      "neg": {
+        "ko": "최대 생명력 %d%% 증가",
+        "en": "Increase Maximum Life %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_maxmana_percent",
+    "id": 77,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 10,
+    "descPriority": 54,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2h",
+      "pos": {
+        "ko": "최대 마나 %d%% 증가",
+        "en": "Increase Maximum Mana %d%%"
+      },
+      "negKey": "ModStr2h",
+      "neg": {
+        "ko": "최대 마나 %d%% 증가",
+        "en": "Increase Maximum Mana %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_attackertakesdamage",
+    "id": 78,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 13,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1v",
+      "pos": {
+        "ko": "공격자가 피해를 %d 받음",
+        "en": "Attacker Takes Damage of %d"
+      },
+      "negKey": "ModStr1v",
+      "neg": {
+        "ko": "공격자가 피해를 %d 받음",
+        "en": "Attacker Takes Damage of %d"
+      }
+    }
+  },
+  {
+    "stat": "item_goldbonus",
+    "id": 79,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 100,
+    "descPriority": 10,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1w",
+      "pos": {
+        "ko": "괴물에게서 얻는 금화 %d%% 증가",
+        "en": "%d%% Extra Gold from Monsters"
+      },
+      "negKey": "ModStr1w",
+      "neg": {
+        "ko": "괴물에게서 얻는 금화 %d%% 증가",
+        "en": "%d%% Extra Gold from Monsters"
+      }
+    }
+  },
+  {
+    "stat": "item_magicbonus",
+    "id": 80,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 100,
+    "descPriority": 8,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1x",
+      "pos": {
+        "ko": "마법 아이템 발견 확률 %d%% 증가",
+        "en": "%d%% Better Chance of Getting Magic Items"
+      },
+      "negKey": "ModStr1x",
+      "neg": {
+        "ko": "마법 아이템 발견 확률 %d%% 증가",
+        "en": "%d%% Better Chance of Getting Magic Items"
+      }
+    }
+  },
+  {
+    "stat": "item_knockback",
+    "id": 81,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 76,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1y",
+      "pos": {
+        "ko": "밀쳐내기",
+        "en": "Knockback"
+      },
+      "negKey": "ModStr1y",
+      "neg": {
+        "ko": "밀쳐내기",
+        "en": "Knockback"
+      }
+    }
+  },
+  {
+    "stat": "item_timeduration",
+    "id": 82,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 20
+  },
+  {
+    "stat": "item_addclassskills",
+    "id": 83,
+    "signed": true,
+    "saveBits": 3,
+    "saveAdd": 0,
+    "saveParamBits": 3,
+    "descPriority": 150,
+    "descFunc": 13,
+    "desc": {
+      "posKey": "ModStr3a",
+      "pos": {
+        "ko": "아마존 기술 레벨 %+d",
+        "en": "%+d to Amazon Skill Levels"
+      },
+      "negKey": "ModStr3a",
+      "neg": {
+        "ko": "아마존 기술 레벨 %+d",
+        "en": "%+d to Amazon Skill Levels"
+      }
+    }
+  },
+  {
+    "stat": "unsentparam1",
+    "id": 84,
+    "signed": false
+  },
+  {
+    "stat": "item_addexperience",
+    "id": 85,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 50,
+    "descPriority": 11,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditem2ExpG",
+      "pos": {
+        "ko": "경험치 획득량 %+d%%",
+        "en": "%+d%% to Experience Gained"
+      },
+      "negKey": "Moditem2ExpG",
+      "neg": {
+        "ko": "경험치 획득량 %+d%%",
+        "en": "%+d%% to Experience Gained"
+      }
+    }
+  },
+  {
+    "stat": "item_healafterkill",
+    "id": 86,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 16,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemHPaK",
+      "pos": {
+        "ko": "적 처치 시 생명력 %+d",
+        "en": "%+d Life after each Kill"
+      },
+      "negKey": "ModitemHPaK",
+      "neg": {
+        "ko": "적 처치 시 생명력 %+d",
+        "en": "%+d Life after each Kill"
+      }
+    }
+  },
+  {
+    "stat": "item_reducedprices",
+    "id": 87,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 8,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemRedVendP",
+      "pos": {
+        "ko": "상점 물품 가격 %d%% 하락",
+        "en": "Reduces all Vendor Prices %d%%"
+      },
+      "negKey": "ModitemRedVendP",
+      "neg": {
+        "ko": "상점 물품 가격 %d%% 하락",
+        "en": "Reduces all Vendor Prices %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_doubleherbduration",
+    "id": 88,
+    "signed": true,
+    "saveBits": 1,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_lightradius",
+    "id": 89,
+    "signed": true,
+    "saveBits": 4,
+    "saveAdd": 4,
+    "descPriority": 6,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3f",
+      "pos": {
+        "ko": "시야 %+d",
+        "en": "%+d to Light Radius"
+      },
+      "negKey": "ModStr3f",
+      "neg": {
+        "ko": "시야 %+d",
+        "en": "%+d to Light Radius"
+      }
+    }
+  },
+  {
+    "stat": "item_lightcolor",
+    "id": 90,
+    "signed": true,
+    "saveBits": 24,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_req_percent",
+    "id": 91,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 100,
+    "descPriority": 0,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3h",
+      "pos": {
+        "ko": "착용 조건 %+d%%",
+        "en": "Requirements %+d%%"
+      },
+      "negKey": "ModStr3h",
+      "neg": {
+        "ko": "착용 조건 %+d%%",
+        "en": "Requirements %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_levelreq",
+    "id": 92,
+    "signed": false,
+    "saveBits": 7
+  },
+  {
+    "stat": "item_fasterattackrate",
+    "id": 93,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 145,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4m",
+      "pos": {
+        "ko": "공격 속도 %+d%%",
+        "en": "%+d%% Increased Attack Speed"
+      },
+      "negKey": "ModStr4m",
+      "neg": {
+        "ko": "공격 속도 %+d%%",
+        "en": "%+d%% Increased Attack Speed"
+      }
+    }
+  },
+  {
+    "stat": "item_levelreqpct",
+    "id": 94,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 64
+  },
+  {
+    "stat": "lastblockframe",
+    "id": 95,
+    "signed": false
+  },
+  {
+    "stat": "item_fastermovevelocity",
+    "id": 96,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 148,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4s",
+      "pos": {
+        "ko": "달리기/걷기 속도 %+d%%",
+        "en": "%+d%% Faster Run/Walk"
+      },
+      "negKey": "ModStr4s",
+      "neg": {
+        "ko": "달리기/걷기 속도 %+d%%",
+        "en": "%+d%% Faster Run/Walk"
+      }
+    }
+  },
+  {
+    "stat": "item_nonclassskill",
+    "id": 97,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "saveParamBits": 9,
+    "encode": 1,
+    "descPriority": 81,
+    "descFunc": 28,
+    "desc": {
+      "posKey": "ItemModifierNonClassSkill",
+      "pos": {
+        "ko": "%+d %s",
+        "en": "%+d to %s"
+      },
+      "negKey": "ItemModifierNonClassSkill",
+      "neg": {
+        "ko": "%+d %s",
+        "en": "%+d to %s"
+      }
+    }
+  },
+  {
+    "stat": "state",
+    "id": 98,
+    "signed": false,
+    "saveBits": 1,
+    "saveParamBits": 8
+  },
+  {
+    "stat": "item_fastergethitrate",
+    "id": 99,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 139,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4p",
+      "pos": {
+        "ko": "타격 회복 속도 %+d%%",
+        "en": "%+d%% Faster Hit Recovery"
+      },
+      "negKey": "ModStr4p",
+      "neg": {
+        "ko": "타격 회복 속도 %+d%%",
+        "en": "%+d%% Faster Hit Recovery"
+      }
+    }
+  },
+  {
+    "stat": "monster_playercount",
+    "id": 100,
+    "signed": false
+  },
+  {
+    "stat": "skill_poison_override_length",
+    "id": 101,
+    "signed": false
+  },
+  {
+    "stat": "item_fasterblockrate",
+    "id": 102,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 136,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4y",
+      "pos": {
+        "ko": "막기 속도 %+d%%",
+        "en": "%+d%% Faster Block Rate"
+      },
+      "negKey": "ModStr4y",
+      "neg": {
+        "ko": "막기 속도 %+d%%",
+        "en": "%+d%% Faster Block Rate"
+      }
+    }
+  },
+  {
+    "stat": "skill_bypass_undead",
+    "id": 103,
+    "signed": false
+  },
+  {
+    "stat": "skill_bypass_demons",
+    "id": 104,
+    "signed": false
+  },
+  {
+    "stat": "item_fastercastrate",
+    "id": 105,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 142,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4v",
+      "pos": {
+        "ko": "시전 속도 %+d%%",
+        "en": "%+d%% Faster Cast Rate"
+      },
+      "negKey": "ModStr4v",
+      "neg": {
+        "ko": "시전 속도 %+d%%",
+        "en": "%+d%% Faster Cast Rate"
+      }
+    }
+  },
+  {
+    "stat": "skill_bypass_beasts",
+    "id": 106,
+    "signed": false
+  },
+  {
+    "stat": "item_singleskill",
+    "id": 107,
+    "signed": true,
+    "saveBits": 3,
+    "saveAdd": 0,
+    "saveParamBits": 9,
+    "encode": 1,
+    "descPriority": 81,
+    "descFunc": 27,
+    "desc": {
+      "posKey": "ItemModifierClassSkill",
+      "pos": {
+        "ko": "%+d %s %s",
+        "en": "%+d to %s %s"
+      },
+      "negKey": "ItemModifierClassSkill",
+      "neg": {
+        "ko": "%+d %s %s",
+        "en": "%+d to %s %s"
+      }
+    }
+  },
+  {
+    "stat": "item_restinpeace",
+    "id": 108,
+    "signed": false,
+    "saveBits": 1,
+    "saveAdd": 0,
+    "descPriority": 81,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemSMRIP",
+      "pos": {
+        "ko": "처치한 괴물이 안식에 듦",
+        "en": "Slain Monsters Rest in Peace"
+      },
+      "negKey": "ModitemSMRIP",
+      "neg": {
+        "ko": "처치한 괴물이 안식에 듦",
+        "en": "Slain Monsters Rest in Peace"
+      }
+    }
+  },
+  {
+    "stat": "curse_resistance",
+    "id": 109,
+    "signed": false,
+    "saveBits": 9,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_poisonlengthresist",
+    "id": 110,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 20,
+    "descPriority": 18,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3r",
+      "pos": {
+        "ko": "독 지속시간 %d%% 감소",
+        "en": "Poison Length Reduced by %d%%"
+      },
+      "negKey": "ModStr3r",
+      "neg": {
+        "ko": "독 지속시간 %d%% 감소",
+        "en": "Poison Length Reduced by %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_normaldamage",
+    "id": 111,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 20,
+    "descPriority": 122,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5b",
+      "pos": {
+        "ko": "피해 %+d",
+        "en": "Damage %+d"
+      },
+      "negKey": "ModStr5b",
+      "neg": {
+        "ko": "피해 %+d",
+        "en": "Damage %+d"
+      }
+    }
+  },
+  {
+    "stat": "item_howl",
+    "id": 112,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": -1,
+    "descPriority": 79,
+    "descFunc": 5,
+    "desc": {
+      "posKey": "ModStr3u",
+      "pos": {
+        "ko": "적중 시 괴물 도주 %+d%%",
+        "en": "Hit Causes Monster to Flee %+d%%"
+      },
+      "negKey": "ModStr3u",
+      "neg": {
+        "ko": "적중 시 괴물 도주 %+d%%",
+        "en": "Hit Causes Monster to Flee %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_stupidity",
+    "id": 113,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 80,
+    "descFunc": 12,
+    "descVal": 2,
+    "desc": {
+      "posKey": "ModStr6d",
+      "pos": {
+        "ko": "적중 시 대상 실명",
+        "en": "Hit Blinds Target"
+      },
+      "negKey": "ModStr6d",
+      "neg": {
+        "ko": "적중 시 대상 실명",
+        "en": "Hit Blinds Target"
+      }
+    }
+  },
+  {
+    "stat": "item_damagetomana",
+    "id": 114,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 11,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3w",
+      "pos": {
+        "ko": "받는 피해의 %+d%%만큼 마나 회복",
+        "en": "%+d%% Damage Taken Goes To Mana"
+      },
+      "negKey": "ModStr3w",
+      "neg": {
+        "ko": "받는 피해의 %+d%%만큼 마나 회복",
+        "en": "%+d%% Damage Taken Goes To Mana"
+      }
+    }
+  },
+  {
+    "stat": "item_ignoretargetac",
+    "id": 115,
+    "signed": true,
+    "saveBits": 1,
+    "saveAdd": 0,
+    "descPriority": 119,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3y",
+      "pos": {
+        "ko": "대상의 방어력 무시",
+        "en": "Ignore Target's Defense"
+      },
+      "negKey": "ModStr3y",
+      "neg": {
+        "ko": "대상의 방어력 무시",
+        "en": "Ignore Target's Defense"
+      }
+    }
+  },
+  {
+    "stat": "item_fractionaltargetac",
+    "id": 116,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 118,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5o",
+      "pos": {
+        "ko": "대상의 방어력 -%d%%",
+        "en": "-%d%% Target Defense"
+      },
+      "negKey": "ModStr5o",
+      "neg": {
+        "ko": "대상의 방어력 -%d%%",
+        "en": "-%d%% Target Defense"
+      }
+    }
+  },
+  {
+    "stat": "item_preventheal",
+    "id": 117,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 81,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4a",
+      "pos": {
+        "ko": "괴물 회복 저지",
+        "en": "Prevent Monster Heal"
+      },
+      "negKey": "ModStr4a",
+      "neg": {
+        "ko": "괴물 회복 저지",
+        "en": "Prevent Monster Heal"
+      }
+    }
+  },
+  {
+    "stat": "item_halffreezeduration",
+    "id": 118,
+    "signed": true,
+    "saveBits": 1,
+    "saveAdd": 0,
+    "descPriority": 19,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4b",
+      "pos": {
+        "ko": "빙결 지속시간 절반으로 감소",
+        "en": "Half Freeze Duration"
+      },
+      "negKey": "ModStr4b",
+      "neg": {
+        "ko": "빙결 지속시간 절반으로 감소",
+        "en": "Half Freeze Duration"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_percent",
+    "id": 119,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 20,
+    "descPriority": 117,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4c",
+      "pos": {
+        "ko": "명중률 보너스 %d%%",
+        "en": "%d%% Bonus to Attack Rating"
+      },
+      "negKey": "ModStr4c",
+      "neg": {
+        "ko": "명중률 보너스 %d%%",
+        "en": "%d%% Bonus to Attack Rating"
+      }
+    }
+  },
+  {
+    "stat": "item_damagetargetac",
+    "id": 120,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 128,
+    "descPriority": 75,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4d",
+      "pos": {
+        "ko": "적중당 괴물 방어력 %d 감소",
+        "en": "%d to Monster Defense Per Hit"
+      },
+      "negKey": "ModStr4d",
+      "neg": {
+        "ko": "적중당 괴물 방어력 %d 감소",
+        "en": "%d to Monster Defense Per Hit"
+      }
+    }
+  },
+  {
+    "stat": "item_demondamage_percent",
+    "id": 121,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 20,
+    "descPriority": 112,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4e",
+      "pos": {
+        "ko": "악마에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Demons"
+      },
+      "negKey": "ModStr4e",
+      "neg": {
+        "ko": "악마에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Demons"
+      }
+    }
+  },
+  {
+    "stat": "item_undeaddamage_percent",
+    "id": 122,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 20,
+    "descPriority": 108,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4f",
+      "pos": {
+        "ko": "언데드에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Undead"
+      },
+      "negKey": "ModStr4f",
+      "neg": {
+        "ko": "언데드에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Undead"
+      }
+    }
+  },
+  {
+    "stat": "item_demon_tohit",
+    "id": 123,
+    "signed": true,
+    "saveBits": 10,
+    "saveAdd": 128,
+    "descPriority": 110,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4j",
+      "pos": {
+        "ko": "악마에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Demons"
+      },
+      "negKey": "ModStr4j",
+      "neg": {
+        "ko": "악마에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Demons"
+      }
+    }
+  },
+  {
+    "stat": "item_undead_tohit",
+    "id": 124,
+    "signed": true,
+    "saveBits": 10,
+    "saveAdd": 128,
+    "descPriority": 106,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4k",
+      "pos": {
+        "ko": "언데드에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Undead"
+      },
+      "negKey": "ModStr4k",
+      "neg": {
+        "ko": "언데드에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Undead"
+      }
+    }
+  },
+  {
+    "stat": "item_throwable",
+    "id": 125,
+    "signed": true,
+    "saveBits": 1,
+    "saveAdd": 0,
+    "descPriority": 5,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5a",
+      "pos": {
+        "ko": "투척 가능",
+        "en": "Throwable"
+      },
+      "negKey": "ModStr5a",
+      "neg": {
+        "ko": "투척 가능",
+        "en": "Throwable"
+      }
+    }
+  },
+  {
+    "stat": "item_elemskill",
+    "id": 126,
+    "signed": true,
+    "saveBits": 3,
+    "saveAdd": 0,
+    "saveParamBits": 3,
+    "descPriority": 155,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3i",
+      "pos": {
+        "ko": "화염 기술 %+d",
+        "en": "%+d to Fire Skills"
+      },
+      "negKey": "ModStr3i",
+      "neg": {
+        "ko": "화염 기술 %+d",
+        "en": "%+d to Fire Skills"
+      }
+    }
+  },
+  {
+    "stat": "item_allskills",
+    "id": 127,
+    "signed": true,
+    "saveBits": 3,
+    "saveAdd": 0,
+    "descPriority": 156,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3k",
+      "pos": {
+        "ko": "모든 기술 %+d",
+        "en": "%+d to All Skills"
+      },
+      "negKey": "ModStr3k",
+      "neg": {
+        "ko": "모든 기술 %+d",
+        "en": "%+d to All Skills"
+      }
+    }
+  },
+  {
+    "stat": "item_attackertakeslightdamage",
+    "id": 128,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 14,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3j",
+      "pos": {
+        "ko": "공격자가 번개 피해를 %d 받음",
+        "en": "Attacker Takes Lightning Damage of %d"
+      },
+      "negKey": "ModStr3j",
+      "neg": {
+        "ko": "공격자가 번개 피해를 %d 받음",
+        "en": "Attacker Takes Lightning Damage of %d"
+      }
+    }
+  },
+  {
+    "stat": "ironmaiden_level",
+    "id": 129,
+    "signed": true
+  },
+  {
+    "stat": "lifetap_level",
+    "id": 130,
+    "signed": true
+  },
+  {
+    "stat": "thorns_percent",
+    "id": 131,
+    "signed": false
+  },
+  {
+    "stat": "bonearmor",
+    "id": 132,
+    "signed": true
+  },
+  {
+    "stat": "bonearmormax",
+    "id": 133,
+    "signed": true
+  },
+  {
+    "stat": "item_freeze",
+    "id": 134,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 78,
+    "descFunc": 12,
+    "descVal": 2,
+    "desc": {
+      "posKey": "ModStr3l",
+      "pos": {
+        "ko": "대상 빙결",
+        "en": "Freezes target"
+      },
+      "negKey": "ModStr3l",
+      "neg": {
+        "ko": "대상 빙결",
+        "en": "Freezes target"
+      }
+    }
+  },
+  {
+    "stat": "item_openwounds",
+    "id": 135,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 83,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3m",
+      "pos": {
+        "ko": "상처 악화 확률 %+d%%",
+        "en": "%+d%% Chance of Open Wounds"
+      },
+      "negKey": "ModStr3m",
+      "neg": {
+        "ko": "상처 악화 확률 %+d%%",
+        "en": "%+d%% Chance of Open Wounds"
+      }
+    }
+  },
+  {
+    "stat": "item_crushingblow",
+    "id": 136,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 87,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5c",
+      "pos": {
+        "ko": "강타 확률 %+d%%",
+        "en": "%+d%% Chance of Crushing Blow"
+      },
+      "negKey": "ModStr5c",
+      "neg": {
+        "ko": "강타 확률 %+d%%",
+        "en": "%+d%% Chance of Crushing Blow"
+      }
+    }
+  },
+  {
+    "stat": "item_kickdamage",
+    "id": 137,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 121,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5e",
+      "pos": {
+        "ko": "발차기 피해 %+d",
+        "en": "%+d Kick Damage"
+      },
+      "negKey": "ModStr5e",
+      "neg": {
+        "ko": "발차기 피해 %+d",
+        "en": "%+d Kick Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_manaafterkill",
+    "id": 138,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 16,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5f",
+      "pos": {
+        "ko": "적 처치 시 마나 %+d",
+        "en": "%+d to Mana after each Kill"
+      },
+      "negKey": "ModStr5f",
+      "neg": {
+        "ko": "적 처치 시 마나 %+d",
+        "en": "%+d to Mana after each Kill"
+      }
+    }
+  },
+  {
+    "stat": "item_healafterdemonkill",
+    "id": 139,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 15,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6c",
+      "pos": {
+        "ko": "악마 처치 시 생명력 %+d",
+        "en": "%+d Life after each Demon Kill"
+      },
+      "negKey": "ModStr6c",
+      "neg": {
+        "ko": "악마 처치 시 생명력 %+d",
+        "en": "%+d Life after each Demon Kill"
+      }
+    }
+  },
+  {
+    "stat": "item_extrablood",
+    "id": 140,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_deadlystrike",
+    "id": 141,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 85,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5q",
+      "pos": {
+        "ko": "치명적 공격 %+d%%",
+        "en": "%+d%% Deadly Strike"
+      },
+      "negKey": "ModStr5q",
+      "neg": {
+        "ko": "치명적 공격 %+d%%",
+        "en": "%+d%% Deadly Strike"
+      }
+    }
+  },
+  {
+    "stat": "item_absorbfire_percent",
+    "id": 142,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 23,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5g",
+      "pos": {
+        "ko": "화염 흡수 %+d%%",
+        "en": "Fire Absorb %+d%%"
+      },
+      "negKey": "ModStr5g",
+      "neg": {
+        "ko": "화염 흡수 %+d%%",
+        "en": "Fire Absorb %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_absorbfire",
+    "id": 143,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 27,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5h",
+      "pos": {
+        "ko": "화염 흡수 %+d",
+        "en": "%+d Fire Absorb"
+      },
+      "negKey": "ModStr5h",
+      "neg": {
+        "ko": "화염 흡수 %+d",
+        "en": "%+d Fire Absorb"
+      }
+    }
+  },
+  {
+    "stat": "item_absorblight_percent",
+    "id": 144,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 24,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5i",
+      "pos": {
+        "ko": "번개 흡수 %+d%%",
+        "en": "Lightning Absorb %+d%%"
+      },
+      "negKey": "ModStr5i",
+      "neg": {
+        "ko": "번개 흡수 %+d%%",
+        "en": "Lightning Absorb %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_absorblight",
+    "id": 145,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 29,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5j",
+      "pos": {
+        "ko": "번개 흡수 %+d",
+        "en": "%+d Lightning Absorb"
+      },
+      "negKey": "ModStr5j",
+      "neg": {
+        "ko": "번개 흡수 %+d",
+        "en": "%+d Lightning Absorb"
+      }
+    }
+  },
+  {
+    "stat": "item_absorbmagic_percent",
+    "id": 146,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 26,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5k",
+      "pos": {
+        "ko": "마법 흡수 %+d%%",
+        "en": "Magic Absorb %+d%%"
+      },
+      "negKey": "ModStr5k",
+      "neg": {
+        "ko": "마법 흡수 %+d%%",
+        "en": "Magic Absorb %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_absorbmagic",
+    "id": 147,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 33,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5l",
+      "pos": {
+        "ko": "마법 흡수 %+d",
+        "en": "%+d Magic Absorb"
+      },
+      "negKey": "ModStr5l",
+      "neg": {
+        "ko": "마법 흡수 %+d",
+        "en": "%+d Magic Absorb"
+      }
+    }
+  },
+  {
+    "stat": "item_absorbcold_percent",
+    "id": 148,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 25,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5m",
+      "pos": {
+        "ko": "냉기 흡수 %+d%%",
+        "en": "Cold Absorb %+d%%"
+      },
+      "negKey": "ModStr5m",
+      "neg": {
+        "ko": "냉기 흡수 %+d%%",
+        "en": "Cold Absorb %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_absorbcold",
+    "id": 149,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 31,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5n",
+      "pos": {
+        "ko": "냉기 흡수 %+d",
+        "en": "%+d Cold Absorb"
+      },
+      "negKey": "ModStr5n",
+      "neg": {
+        "ko": "냉기 흡수 %+d",
+        "en": "%+d Cold Absorb"
+      }
+    }
+  },
+  {
+    "stat": "item_slow",
+    "id": 150,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 77,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5r",
+      "pos": {
+        "ko": "대상 감속 %d%%",
+        "en": "Slows Target by %d%%"
+      },
+      "negKey": "ModStr5r",
+      "neg": {
+        "ko": "대상 감속 %d%%",
+        "en": "Slows Target by %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_aura",
+    "id": 151,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "saveParamBits": 9,
+    "descPriority": 157,
+    "descFunc": 16,
+    "descVal": 0,
+    "desc": {
+      "posKey": "ModitemAura",
+      "pos": {
+        "ko": "장착 시 %d 레벨 %s 오라 효과 적용",
+        "en": "Level %d %s Aura When Equipped"
+      },
+      "negKey": "ModitemAura",
+      "neg": {
+        "ko": "장착 시 %d 레벨 %s 오라 효과 적용",
+        "en": "Level %d %s Aura When Equipped"
+      }
+    }
+  },
+  {
+    "stat": "item_indesctructible",
+    "id": 152,
+    "signed": true,
+    "saveBits": 1,
+    "descPriority": 160,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStre9s",
+      "pos": {
+        "ko": "파괴 불가",
+        "en": "Indestructible"
+      },
+      "negKey": "ModStre9s",
+      "neg": {
+        "ko": "파괴 불가",
+        "en": "Indestructible"
+      }
+    }
+  },
+  {
+    "stat": "item_cannotbefrozen",
+    "id": 153,
+    "signed": true,
+    "saveBits": 1,
+    "descPriority": 20,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5z",
+      "pos": {
+        "ko": "빙결되지 않음",
+        "en": "Cannot Be Frozen"
+      },
+      "negKey": "ModStr5z",
+      "neg": {
+        "ko": "빙결되지 않음",
+        "en": "Cannot Be Frozen"
+      }
+    }
+  },
+  {
+    "stat": "item_staminadrainpct",
+    "id": 154,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 20,
+    "descPriority": 49,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6e",
+      "pos": {
+        "ko": "지구력 고갈 속도 %d%% 감소",
+        "en": "%d%% Slower Stamina Drain"
+      },
+      "negKey": "ModStr6e",
+      "neg": {
+        "ko": "지구력 고갈 속도 %d%% 감소",
+        "en": "%d%% Slower Stamina Drain"
+      }
+    }
+  },
+  {
+    "stat": "item_reanimate",
+    "id": 155,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 10,
+    "descPriority": 17,
+    "descFunc": 23,
+    "desc": {
+      "posKey": "Moditemreanimas",
+      "pos": {
+        "ko": "처치 시 %0%% 확률로 %1 소생",
+        "en": "%0%% Reanimate as: %1"
+      },
+      "negKey": "Moditemreanimas",
+      "neg": {
+        "ko": "처치 시 %0%% 확률로 %1 소생",
+        "en": "%0%% Reanimate as: %1"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce",
+    "id": 156,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 132,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6g",
+      "pos": {
+        "ko": "관통 공격 %+d%%",
+        "en": "%+d%% Piercing Attack"
+      },
+      "negKey": "ModStr6g",
+      "neg": {
+        "ko": "관통 공격 %+d%%",
+        "en": "%+d%% Piercing Attack"
+      }
+    }
+  },
+  {
+    "stat": "item_magicarrow",
+    "id": 157,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 131,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6h",
+      "pos": {
+        "ko": "마법 화살 발사",
+        "en": "Fires Magic Arrows"
+      },
+      "negKey": "ModStr6h",
+      "neg": {
+        "ko": "마법 화살 발사",
+        "en": "Fires Magic Arrows"
+      }
+    }
+  },
+  {
+    "stat": "item_explosivearrow",
+    "id": 158,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 133,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6i",
+      "pos": {
+        "ko": "폭발하는 화살 발사",
+        "en": "Fires Explosive Arrows or Bolts"
+      },
+      "negKey": "ModStr6i",
+      "neg": {
+        "ko": "폭발하는 화살 발사",
+        "en": "Fires Explosive Arrows or Bolts"
+      }
+    }
+  },
+  {
+    "stat": "item_throw_mindamage",
+    "id": 159,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_throw_maxdamage",
+    "id": 160,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0
+  },
+  {
+    "stat": "skill_handofathena",
+    "id": 161,
+    "signed": true
+  },
+  {
+    "stat": "skill_staminapercent",
+    "id": 162,
+    "signed": true
+  },
+  {
+    "stat": "skill_passive_staminapercent",
+    "id": 163,
+    "signed": true
+  },
+  {
+    "stat": "skill_concentration",
+    "id": 164,
+    "signed": true
+  },
+  {
+    "stat": "skill_enchant",
+    "id": 165,
+    "signed": true
+  },
+  {
+    "stat": "skill_pierce",
+    "id": 166,
+    "signed": true
+  },
+  {
+    "stat": "skill_conviction",
+    "id": 167,
+    "signed": true
+  },
+  {
+    "stat": "skill_chillingarmor",
+    "id": 168,
+    "signed": true
+  },
+  {
+    "stat": "skill_frenzy",
+    "id": 169,
+    "signed": true
+  },
+  {
+    "stat": "skill_decrepify",
+    "id": 170,
+    "signed": true
+  },
+  {
+    "stat": "skill_armor_percent",
+    "id": 171,
+    "signed": true
+  },
+  {
+    "stat": "alignment",
+    "id": 172,
+    "signed": false
+  },
+  {
+    "stat": "target0",
+    "id": 173,
+    "signed": false
+  },
+  {
+    "stat": "target1",
+    "id": 174,
+    "signed": false
+  },
+  {
+    "stat": "goldlost",
+    "id": 175,
+    "signed": false
+  },
+  {
+    "stat": "conversion_level",
+    "id": 176,
+    "signed": false
+  },
+  {
+    "stat": "conversion_maxhp",
+    "id": 177,
+    "signed": false
+  },
+  {
+    "stat": "unit_dooverlay",
+    "id": 178,
+    "signed": false
+  },
+  {
+    "stat": "attack_vs_montype",
+    "id": 179,
+    "signed": false,
+    "saveBits": 9,
+    "saveParamBits": 10,
+    "descPriority": 108,
+    "descFunc": 22,
+    "desc": {
+      "posKey": "ModitemAttratvsM",
+      "pos": {
+        "ko": "명중률 %d%% 증가 / 대상 한정:",
+        "en": "%d%% to Attack Rating versus"
+      },
+      "negKey": "ModitemAttratvsM",
+      "neg": {
+        "ko": "명중률 %d%% 증가 / 대상 한정:",
+        "en": "%d%% to Attack Rating versus"
+      }
+    }
+  },
+  {
+    "stat": "damage_vs_montype",
+    "id": 180,
+    "signed": false,
+    "saveBits": 9,
+    "saveParamBits": 10,
+    "descPriority": 106,
+    "descFunc": 22,
+    "desc": {
+      "posKey": "Moditemdamvsm",
+      "pos": {
+        "ko": "피해 %d%% 증가 / 대상 한정:",
+        "en": "%d%% to Damage versus"
+      },
+      "negKey": "Moditemdamvsm",
+      "neg": {
+        "ko": "피해 %d%% 증가 / 대상 한정:",
+        "en": "%d%% to Damage versus"
+      }
+    }
+  },
+  {
+    "stat": "fade",
+    "id": 181,
+    "signed": false,
+    "saveBits": 3
+  },
+  {
+    "stat": "armor_override_percent",
+    "id": 182,
+    "signed": true
+  },
+  {
+    "stat": "lasthitreactframe",
+    "id": 183,
+    "signed": false
+  },
+  {
+    "stat": "create_season",
+    "id": 184,
+    "signed": false
+  },
+  {
+    "stat": "bonus_mindamage",
+    "id": 185,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "bonus_maxdamage",
+    "id": 186,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_pierce_cold_immunity",
+    "id": 187,
+    "signed": false,
+    "saveBits": 10,
+    "descPriority": 159,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModItemMonColdSunder",
+      "pos": {
+        "ko": "괴물의 냉기 면역이 파괴됨",
+        "en": "Monster Cold Immunity is Sundered"
+      },
+      "negKey": "ModItemMonColdSunder",
+      "neg": {
+        "ko": "괴물의 냉기 면역이 파괴됨",
+        "en": "Monster Cold Immunity is Sundered"
+      }
+    }
+  },
+  {
+    "stat": "item_addskill_tab",
+    "id": 188,
+    "signed": true,
+    "saveBits": 3,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "descPriority": 151,
+    "descFunc": 14,
+    "desc": {
+      "posKey": "StrSklTabItem1",
+      "pos": {
+        "ko": "투창과 창 기술 %+d",
+        "en": "%+d to Javelin and Spear Skills"
+      },
+      "negKey": "StrSklTabItem1",
+      "neg": {
+        "ko": "투창과 창 기술 %+d",
+        "en": "%+d to Javelin and Spear Skills"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_fire_immunity",
+    "id": 189,
+    "signed": false,
+    "saveBits": 10,
+    "descPriority": 159,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModItemMonFireSunder",
+      "pos": {
+        "ko": "괴물의 화염 면역이 파괴됨",
+        "en": "Monster Fire Immunity is Sundered"
+      },
+      "negKey": "ModItemMonFireSunder",
+      "neg": {
+        "ko": "괴물의 화염 면역이 파괴됨",
+        "en": "Monster Fire Immunity is Sundered"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_light_immunity",
+    "id": 190,
+    "signed": false,
+    "saveBits": 10,
+    "descPriority": 159,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModItemMonLightSunder",
+      "pos": {
+        "ko": "괴물의 번개 면역이 파괴됨",
+        "en": "Monster Lightning Immunity is Sundered"
+      },
+      "negKey": "ModItemMonLightSunder",
+      "neg": {
+        "ko": "괴물의 번개 면역이 파괴됨",
+        "en": "Monster Lightning Immunity is Sundered"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_poison_immunity",
+    "id": 191,
+    "signed": false,
+    "saveBits": 10,
+    "descPriority": 159,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModItemMonPoisonSunder",
+      "pos": {
+        "ko": "괴물의 독 면역이 파괴됨",
+        "en": "Monster Poison Immunity is Sundered"
+      },
+      "negKey": "ModItemMonPoisonSunder",
+      "neg": {
+        "ko": "괴물의 독 면역이 파괴됨",
+        "en": "Monster Poison Immunity is Sundered"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_damage_immunity",
+    "id": 192,
+    "signed": false,
+    "saveBits": 10,
+    "descPriority": 159,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModItemMonPhysicalSunder",
+      "pos": {
+        "ko": "괴물의 물리 면역이 파괴됨",
+        "en": "Monster Physical Immunity is Sundered"
+      },
+      "negKey": "ModItemMonPhysicalSunder",
+      "neg": {
+        "ko": "괴물의 물리 면역이 파괴됨",
+        "en": "Monster Physical Immunity is Sundered"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_magic_immunity",
+    "id": 193,
+    "signed": false,
+    "saveBits": 10,
+    "descPriority": 159,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModItemMonMagicSunder",
+      "pos": {
+        "ko": "괴물의 마법 면역이 파괴됨",
+        "en": "Monster Magic Immunity is Sundered"
+      },
+      "negKey": "ModItemMonMagicSunder",
+      "neg": {
+        "ko": "괴물의 마법 면역이 파괴됨",
+        "en": "Monster Magic Immunity is Sundered"
+      }
+    }
+  },
+  {
+    "stat": "item_numsockets",
+    "id": 194,
+    "signed": true,
+    "saveBits": 4,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_skillonattack",
+    "id": 195,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 2,
+    "descPriority": 158,
+    "descFunc": 15,
+    "desc": {
+      "posKey": "ItemExpansiveChancX",
+      "pos": {
+        "ko": "공격 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s on attack"
+      },
+      "negKey": "ItemExpansiveChancX",
+      "neg": {
+        "ko": "공격 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s on attack"
+      }
+    }
+  },
+  {
+    "stat": "item_skillonkill",
+    "id": 196,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 2,
+    "descPriority": 158,
+    "descFunc": 15,
+    "desc": {
+      "posKey": "ModitemskonKill",
+      "pos": {
+        "ko": "적 처치 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when you Kill an Enemy"
+      },
+      "negKey": "ModitemskonKill",
+      "neg": {
+        "ko": "적 처치 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when you Kill an Enemy"
+      }
+    }
+  },
+  {
+    "stat": "item_skillondeath",
+    "id": 197,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 2,
+    "descPriority": 158,
+    "descFunc": 15,
+    "desc": {
+      "posKey": "Moditemskondeath",
+      "pos": {
+        "ko": "사망 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when you Die"
+      },
+      "negKey": "Moditemskondeath",
+      "neg": {
+        "ko": "사망 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when you Die"
+      }
+    }
+  },
+  {
+    "stat": "item_skillonhit",
+    "id": 198,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 2,
+    "descPriority": 158,
+    "descFunc": 15,
+    "desc": {
+      "posKey": "ItemExpansiveChanc1",
+      "pos": {
+        "ko": "타격 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s on striking"
+      },
+      "negKey": "ItemExpansiveChanc1",
+      "neg": {
+        "ko": "타격 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s on striking"
+      }
+    }
+  },
+  {
+    "stat": "item_skillonlevelup",
+    "id": 199,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 2,
+    "descPriority": 158,
+    "descFunc": 15,
+    "desc": {
+      "posKey": "ModitemskonLevel",
+      "pos": {
+        "ko": "레벨 상승 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when you Level-Up"
+      },
+      "negKey": "ModitemskonLevel",
+      "neg": {
+        "ko": "레벨 상승 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when you Level-Up"
+      }
+    }
+  },
+  {
+    "stat": "item_charge_noconsume",
+    "id": 200,
+    "signed": false,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 157,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6k",
+      "pos": {
+        "ko": "필살기가 충전을 소모하지 않을 확률 %+d%%",
+        "en": "%+d%% chance for finishing moves to not consume charges"
+      },
+      "negKey": "ModStr6k",
+      "neg": {
+        "ko": "필살기가 충전을 소모하지 않을 확률 %+d%%",
+        "en": "%+d%% chance for finishing moves to not consume charges"
+      }
+    }
+  },
+  {
+    "stat": "item_skillongethit",
+    "id": 201,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 2,
+    "descPriority": 158,
+    "descFunc": 15,
+    "desc": {
+      "posKey": "ItemExpansiveChanc2",
+      "pos": {
+        "ko": "피격 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when struck"
+      },
+      "negKey": "ItemExpansiveChanc2",
+      "neg": {
+        "ko": "피격 시 %d%% 확률로 %d 레벨 %s 시전",
+        "en": "%d%% Chance to cast level %d %s when struck"
+      }
+    }
+  },
+  {
+    "stat": "modifierlist_castid",
+    "id": 202,
+    "signed": false
+  },
+  {
+    "stat": "passive_mastery_item_req_percent",
+    "id": 203,
+    "signed": true
+  },
+  {
+    "stat": "item_charged_skill",
+    "id": 204,
+    "signed": true,
+    "saveBits": 16,
+    "saveAdd": 0,
+    "saveParamBits": 16,
+    "encode": 3,
+    "descPriority": 1,
+    "descFunc": 24,
+    "desc": {
+      "posKey": "ModStre10d",
+      "pos": {
+        "ko": "%d 레벨 %s (충전 %d/%d회)",
+        "en": "Level %d %s (%d/%d Charges)"
+      },
+      "negKey": "ModStre10d",
+      "neg": {
+        "ko": "%d 레벨 %s (충전 %d/%d회)",
+        "en": "Level %d %s (%d/%d Charges)"
+      }
+    }
+  },
+  {
+    "stat": "item_noconsume",
+    "id": 205,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0,
+    "descPriority": 4,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr6j",
+      "pos": {
+        "ko": "%+d%% 확률로 수량을 소모하지 않음",
+        "en": "%+d%% Chance to not consume Quantity"
+      },
+      "negKey": "ModStr6j",
+      "neg": {
+        "ko": "%+d%% 확률로 수량을 소모하지 않음",
+        "en": "%+d%% Chance to not consume Quantity"
+      }
+    }
+  },
+  {
+    "stat": "passive_mastery_noconsume",
+    "id": 206,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_replenish_oncrit",
+    "id": 207,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "missile_thorns_percent",
+    "id": 208,
+    "signed": false
+  },
+  {
+    "stat": "passive_mastery_item_level_req_percent",
+    "id": 209,
+    "signed": true
+  },
+  {
+    "stat": "ua_escalation",
+    "id": 210,
+    "signed": false
+  },
+  {
+    "stat": "ua_defeated",
+    "id": 211,
+    "signed": false
+  },
+  {
+    "stat": "passive_mastery_gethit_rate",
+    "id": 213,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_attack_speed",
+    "id": 213,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_armor_perlevel",
+    "id": 214,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 72,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1i",
+      "pos": {
+        "ko": "방어력 %+d",
+        "en": "%+d Defense"
+      },
+      "negKey": "ModStr1i",
+      "neg": {
+        "ko": "방어력 %+d",
+        "en": "%+d Defense"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_armorpercent_perlevel",
+    "id": 215,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 73,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Modstr2v",
+      "pos": {
+        "ko": "방어력 %+d%% 증가",
+        "en": "%+d%% Enhanced Defense"
+      },
+      "negKey": "Modstr2v",
+      "neg": {
+        "ko": "방어력 %+d%% 증가",
+        "en": "%+d%% Enhanced Defense"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_hp_perlevel",
+    "id": 216,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "valShift": 8,
+    "descPriority": 57,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1u",
+      "pos": {
+        "ko": "생명력 %+d",
+        "en": "%+d to Life"
+      },
+      "negKey": "ModStr1u",
+      "neg": {
+        "ko": "생명력 %+d",
+        "en": "%+d to Life"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_mana_perlevel",
+    "id": 217,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "valShift": 8,
+    "descPriority": 53,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1e",
+      "pos": {
+        "ko": "마나 %+d",
+        "en": "%+d to Mana"
+      },
+      "negKey": "ModStr1e",
+      "neg": {
+        "ko": "마나 %+d",
+        "en": "%+d to Mana"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_maxdamage_perlevel",
+    "id": 218,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 125,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1f",
+      "pos": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      },
+      "negKey": "ModStr1f",
+      "neg": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_maxdamage_percent_perlevel",
+    "id": 219,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 128,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr2j",
+      "pos": {
+        "ko": "최대 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Maximum Damage"
+      },
+      "negKey": "ModStr2j",
+      "neg": {
+        "ko": "최대 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Maximum Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_strength_perlevel",
+    "id": 220,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 66,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1a",
+      "pos": {
+        "ko": "힘 %+d",
+        "en": "%+d to Strength"
+      },
+      "negKey": "ModStr1a",
+      "neg": {
+        "ko": "힘 %+d",
+        "en": "%+d to Strength"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_dexterity_perlevel",
+    "id": 221,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 64,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1b",
+      "pos": {
+        "ko": "민첩 %+d",
+        "en": "%+d to Dexterity"
+      },
+      "negKey": "ModStr1b",
+      "neg": {
+        "ko": "민첩 %+d",
+        "en": "%+d to Dexterity"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_energy_perlevel",
+    "id": 222,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 60,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1d",
+      "pos": {
+        "ko": "마력 %+d",
+        "en": "%+d to Energy"
+      },
+      "negKey": "ModStr1d",
+      "neg": {
+        "ko": "마력 %+d",
+        "en": "%+d to Energy"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_vitality_perlevel",
+    "id": 223,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 62,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1c",
+      "pos": {
+        "ko": "활력 %+d",
+        "en": "%+d to Vitality"
+      },
+      "negKey": "ModStr1c",
+      "neg": {
+        "ko": "활력 %+d",
+        "en": "%+d to Vitality"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_perlevel",
+    "id": 224,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 114,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1h",
+      "pos": {
+        "ko": "명중률 %+d",
+        "en": "%+d to Attack Rating"
+      },
+      "negKey": "ModStr1h",
+      "neg": {
+        "ko": "명중률 %+d",
+        "en": "%+d to Attack Rating"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_tohitpercent_perlevel",
+    "id": 225,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 116,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4c",
+      "pos": {
+        "ko": "명중률 보너스 %d%%",
+        "en": "%d%% Bonus to Attack Rating"
+      },
+      "negKey": "ModStr4c",
+      "neg": {
+        "ko": "명중률 보너스 %d%%",
+        "en": "%d%% Bonus to Attack Rating"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_cold_damagemax_perlevel",
+    "id": 226,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 94,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1s",
+      "pos": {
+        "ko": "최대 냉기 피해 %+d",
+        "en": "%+d to Maximum Cold Damage"
+      },
+      "negKey": "ModStr1s",
+      "neg": {
+        "ko": "최대 냉기 피해 %+d",
+        "en": "%+d to Maximum Cold Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_fire_damagemax_perlevel",
+    "id": 227,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 100,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1o",
+      "pos": {
+        "ko": "최대 화염 피해 %+d",
+        "en": "%+d to Maximum Fire Damage"
+      },
+      "negKey": "ModStr1o",
+      "neg": {
+        "ko": "최대 화염 피해 %+d",
+        "en": "%+d to Maximum Fire Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_ltng_damagemax_perlevel",
+    "id": 228,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 97,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1q",
+      "pos": {
+        "ko": "최대 번개 피해 %+d",
+        "en": "%+d to Maximum Lightning Damage"
+      },
+      "negKey": "ModStr1q",
+      "neg": {
+        "ko": "최대 번개 피해 %+d",
+        "en": "%+d to Maximum Lightning Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_pois_damagemax_perlevel",
+    "id": 229,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 90,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4h",
+      "pos": {
+        "ko": "최대 독 피해 %+d",
+        "en": "%+d to Maximum Poison Damage"
+      },
+      "negKey": "ModStr4h",
+      "neg": {
+        "ko": "최대 독 피해 %+d",
+        "en": "%+d to Maximum Poison Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_cold_perlevel",
+    "id": 230,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 39,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1k",
+      "pos": {
+        "ko": "냉기 저항 %+d%%",
+        "en": "Cold Resist %+d%%"
+      },
+      "negKey": "ModStr1k",
+      "neg": {
+        "ko": "냉기 저항 %+d%%",
+        "en": "Cold Resist %+d%%"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_fire_perlevel",
+    "id": 231,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 35,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1j",
+      "pos": {
+        "ko": "화염 저항 %+d%%",
+        "en": "Fire Resist %+d%%"
+      },
+      "negKey": "ModStr1j",
+      "neg": {
+        "ko": "화염 저항 %+d%%",
+        "en": "Fire Resist %+d%%"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_ltng_perlevel",
+    "id": 232,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 37,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1l",
+      "pos": {
+        "ko": "번개 저항 %+d%%",
+        "en": "Lightning Resist %+d%%"
+      },
+      "negKey": "ModStr1l",
+      "neg": {
+        "ko": "번개 저항 %+d%%",
+        "en": "Lightning Resist %+d%%"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_pois_perlevel",
+    "id": 233,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 33,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1n",
+      "pos": {
+        "ko": "독 저항 %+d%%",
+        "en": "Poison Resist %+d%%"
+      },
+      "negKey": "ModStr1n",
+      "neg": {
+        "ko": "독 저항 %+d%%",
+        "en": "Poison Resist %+d%%"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_cold_perlevel",
+    "id": 234,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 32,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStre9p",
+      "pos": {
+        "ko": "냉기 피해 흡수 %+d",
+        "en": "%+d Absorbs Cold Damage"
+      },
+      "negKey": "ModStre9p",
+      "neg": {
+        "ko": "냉기 피해 흡수 %+d",
+        "en": "%+d Absorbs Cold Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_fire_perlevel",
+    "id": 235,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 28,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStre9o",
+      "pos": {
+        "ko": "화염 피해 흡수 %+d",
+        "en": "%+d Absorbs Fire Damage"
+      },
+      "negKey": "ModStre9o",
+      "neg": {
+        "ko": "화염 피해 흡수 %+d",
+        "en": "%+d Absorbs Fire Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_ltng_perlevel",
+    "id": 236,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 30,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStre9q",
+      "pos": {
+        "ko": "번개 피해 흡수 %+d",
+        "en": "%+d Absorbs Lightning Damage"
+      },
+      "negKey": "ModStre9q",
+      "neg": {
+        "ko": "번개 피해 흡수 %+d",
+        "en": "%+d Absorbs Lightning Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_pois_perlevel",
+    "id": 237,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0
+  },
+  {
+    "stat": "item_thorns_perlevel",
+    "id": 238,
+    "signed": true,
+    "saveBits": 5,
+    "saveAdd": 0,
+    "descPriority": 12,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1v",
+      "pos": {
+        "ko": "공격자가 피해를 %d 받음",
+        "en": "Attacker Takes Damage of %d"
+      },
+      "negKey": "ModStr1v",
+      "neg": {
+        "ko": "공격자가 피해를 %d 받음",
+        "en": "Attacker Takes Damage of %d"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_find_gold_perlevel",
+    "id": 239,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 9,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1w",
+      "pos": {
+        "ko": "괴물에게서 얻는 금화 %d%% 증가",
+        "en": "%d%% Extra Gold from Monsters"
+      },
+      "negKey": "ModStr1w",
+      "neg": {
+        "ko": "괴물에게서 얻는 금화 %d%% 증가",
+        "en": "%d%% Extra Gold from Monsters"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_find_magic_perlevel",
+    "id": 240,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 7,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr1x",
+      "pos": {
+        "ko": "마법 아이템 발견 확률 %d%% 증가",
+        "en": "%d%% Better Chance of Getting Magic Items"
+      },
+      "negKey": "ModStr1x",
+      "neg": {
+        "ko": "마법 아이템 발견 확률 %d%% 증가",
+        "en": "%d%% Better Chance of Getting Magic Items"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_regenstamina_perlevel",
+    "id": 241,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 47,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3v",
+      "pos": {
+        "ko": "지구력 회복 속도 %d%% 증가",
+        "en": "Heal Stamina Plus %d%%"
+      },
+      "negKey": "ModStr3v",
+      "neg": {
+        "ko": "지구력 회복 속도 %d%% 증가",
+        "en": "Heal Stamina Plus %d%%"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_stamina_perlevel",
+    "id": 242,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 50,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5d",
+      "pos": {
+        "ko": "최대 지구력 %+d",
+        "en": "%+d Maximum Stamina"
+      },
+      "negKey": "ModStr5d",
+      "neg": {
+        "ko": "최대 지구력 %+d",
+        "en": "%+d Maximum Stamina"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_damage_demon_perlevel",
+    "id": 243,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 111,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4e",
+      "pos": {
+        "ko": "악마에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Demons"
+      },
+      "negKey": "ModStr4e",
+      "neg": {
+        "ko": "악마에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Demons"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_damage_undead_perlevel",
+    "id": 244,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 107,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4f",
+      "pos": {
+        "ko": "언데드에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Undead"
+      },
+      "negKey": "ModStr4f",
+      "neg": {
+        "ko": "언데드에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Undead"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_demon_perlevel",
+    "id": 245,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 109,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4j",
+      "pos": {
+        "ko": "악마에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Demons"
+      },
+      "negKey": "ModStr4j",
+      "neg": {
+        "ko": "악마에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Demons"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_undead_perlevel",
+    "id": 246,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 105,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr4k",
+      "pos": {
+        "ko": "언데드에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Undead"
+      },
+      "negKey": "ModStr4k",
+      "neg": {
+        "ko": "언데드에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Undead"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_crushingblow_perlevel",
+    "id": 247,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 86,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5c",
+      "pos": {
+        "ko": "강타 확률 %+d%%",
+        "en": "%+d%% Chance of Crushing Blow"
+      },
+      "negKey": "ModStr5c",
+      "neg": {
+        "ko": "강타 확률 %+d%%",
+        "en": "%+d%% Chance of Crushing Blow"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_openwounds_perlevel",
+    "id": 248,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 82,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr3m",
+      "pos": {
+        "ko": "상처 악화 확률 %+d%%",
+        "en": "%+d%% Chance of Open Wounds"
+      },
+      "negKey": "ModStr3m",
+      "neg": {
+        "ko": "상처 악화 확률 %+d%%",
+        "en": "%+d%% Chance of Open Wounds"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_kick_damage_perlevel",
+    "id": 249,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 120,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5e",
+      "pos": {
+        "ko": "발차기 피해 %+d",
+        "en": "%+d Kick Damage"
+      },
+      "negKey": "ModStr5e",
+      "neg": {
+        "ko": "발차기 피해 %+d",
+        "en": "%+d Kick Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_deadlystrike_perlevel",
+    "id": 250,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 84,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStr5q",
+      "pos": {
+        "ko": "치명적 공격 %+d%%",
+        "en": "%+d%% Deadly Strike"
+      },
+      "negKey": "ModStr5q",
+      "neg": {
+        "ko": "치명적 공격 %+d%%",
+        "en": "%+d%% Deadly Strike"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "item_find_gems_perlevel",
+    "id": 251,
+    "signed": true
+  },
+  {
+    "stat": "item_replenish_durability",
+    "id": 252,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 1,
+    "descFunc": 11,
+    "desc": {
+      "posKey": "ModStre9t",
+      "pos": {
+        "ko": "내구도 %d 회복 (매초)",
+        "en": "Repairs %d durability per second"
+      },
+      "negKey": "ModStre9t",
+      "neg": {
+        "ko": "내구도 %d 회복 (매초)",
+        "en": "Repairs %d durability per second"
+      }
+    }
+  },
+  {
+    "stat": "item_replenish_quantity",
+    "id": 253,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 2,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStre9v",
+      "pos": {
+        "ko": "수량 자동 회복",
+        "en": "Replenishes quantity"
+      },
+      "negKey": "ModStre9v",
+      "neg": {
+        "ko": "수량 자동 회복",
+        "en": "Replenishes quantity"
+      }
+    }
+  },
+  {
+    "stat": "item_extra_stack",
+    "id": 254,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 4,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStre9i",
+      "pos": {
+        "ko": "중첩 수량 증가",
+        "en": "Increased Stack Size"
+      },
+      "negKey": "ModStre9i",
+      "neg": {
+        "ko": "중첩 수량 증가",
+        "en": "Increased Stack Size"
+      }
+    }
+  },
+  {
+    "stat": "item_find_item",
+    "id": 255,
+    "signed": true
+  },
+  {
+    "stat": "item_slash_damage",
+    "id": 256,
+    "signed": true
+  },
+  {
+    "stat": "item_slash_damage_percent",
+    "id": 257,
+    "signed": true
+  },
+  {
+    "stat": "item_crush_damage",
+    "id": 258,
+    "signed": true
+  },
+  {
+    "stat": "item_crush_damage_percent",
+    "id": 259,
+    "signed": true
+  },
+  {
+    "stat": "item_thrust_damage",
+    "id": 260,
+    "signed": true
+  },
+  {
+    "stat": "item_thrust_damage_percent",
+    "id": 261,
+    "signed": true
+  },
+  {
+    "stat": "item_absorb_slash",
+    "id": 262,
+    "signed": true
+  },
+  {
+    "stat": "item_absorb_crush",
+    "id": 263,
+    "signed": true
+  },
+  {
+    "stat": "item_absorb_thrust",
+    "id": 264,
+    "signed": true
+  },
+  {
+    "stat": "item_absorb_slash_percent",
+    "id": 265,
+    "signed": true
+  },
+  {
+    "stat": "item_absorb_crush_percent",
+    "id": 266,
+    "signed": true
+  },
+  {
+    "stat": "item_absorb_thrust_percent",
+    "id": 267,
+    "signed": true
+  },
+  {
+    "stat": "item_armor_bytime",
+    "id": 268,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1i",
+      "pos": {
+        "ko": "방어력 %+d",
+        "en": "%+d Defense"
+      },
+      "negKey": "ModStr1i",
+      "neg": {
+        "ko": "방어력 %+d",
+        "en": "%+d Defense"
+      }
+    }
+  },
+  {
+    "stat": "item_armorpercent_bytime",
+    "id": 269,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "Modstr2v",
+      "pos": {
+        "ko": "방어력 %+d%% 증가",
+        "en": "%+d%% Enhanced Defense"
+      },
+      "negKey": "Modstr2v",
+      "neg": {
+        "ko": "방어력 %+d%% 증가",
+        "en": "%+d%% Enhanced Defense"
+      }
+    }
+  },
+  {
+    "stat": "item_hp_bytime",
+    "id": 270,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1u",
+      "pos": {
+        "ko": "생명력 %+d",
+        "en": "%+d to Life"
+      },
+      "negKey": "ModStr1u",
+      "neg": {
+        "ko": "생명력 %+d",
+        "en": "%+d to Life"
+      }
+    }
+  },
+  {
+    "stat": "item_mana_bytime",
+    "id": 271,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1e",
+      "pos": {
+        "ko": "마나 %+d",
+        "en": "%+d to Mana"
+      },
+      "negKey": "ModStr1e",
+      "neg": {
+        "ko": "마나 %+d",
+        "en": "%+d to Mana"
+      }
+    }
+  },
+  {
+    "stat": "item_maxdamage_bytime",
+    "id": 272,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1f",
+      "pos": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      },
+      "negKey": "ModStr1f",
+      "neg": {
+        "ko": "최대 피해 %+d",
+        "en": "%+d to Maximum Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_maxdamage_percent_bytime",
+    "id": 273,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr2j",
+      "pos": {
+        "ko": "최대 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Maximum Damage"
+      },
+      "negKey": "ModStr2j",
+      "neg": {
+        "ko": "최대 피해 %+d%% 증가",
+        "en": "%+d%% Enhanced Maximum Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_strength_bytime",
+    "id": 274,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1a",
+      "pos": {
+        "ko": "힘 %+d",
+        "en": "%+d to Strength"
+      },
+      "negKey": "ModStr1a",
+      "neg": {
+        "ko": "힘 %+d",
+        "en": "%+d to Strength"
+      }
+    }
+  },
+  {
+    "stat": "item_dexterity_bytime",
+    "id": 275,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1b",
+      "pos": {
+        "ko": "민첩 %+d",
+        "en": "%+d to Dexterity"
+      },
+      "negKey": "ModStr1b",
+      "neg": {
+        "ko": "민첩 %+d",
+        "en": "%+d to Dexterity"
+      }
+    }
+  },
+  {
+    "stat": "item_energy_bytime",
+    "id": 276,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1d",
+      "pos": {
+        "ko": "마력 %+d",
+        "en": "%+d to Energy"
+      },
+      "negKey": "ModStr1d",
+      "neg": {
+        "ko": "마력 %+d",
+        "en": "%+d to Energy"
+      }
+    }
+  },
+  {
+    "stat": "item_vitality_bytime",
+    "id": 277,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1c",
+      "pos": {
+        "ko": "활력 %+d",
+        "en": "%+d to Vitality"
+      },
+      "negKey": "ModStr1c",
+      "neg": {
+        "ko": "활력 %+d",
+        "en": "%+d to Vitality"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_bytime",
+    "id": 278,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1h",
+      "pos": {
+        "ko": "명중률 %+d",
+        "en": "%+d to Attack Rating"
+      },
+      "negKey": "ModStr1h",
+      "neg": {
+        "ko": "명중률 %+d",
+        "en": "%+d to Attack Rating"
+      }
+    }
+  },
+  {
+    "stat": "item_tohitpercent_bytime",
+    "id": 279,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr4c",
+      "pos": {
+        "ko": "명중률 보너스 %d%%",
+        "en": "%d%% Bonus to Attack Rating"
+      },
+      "negKey": "ModStr4c",
+      "neg": {
+        "ko": "명중률 보너스 %d%%",
+        "en": "%d%% Bonus to Attack Rating"
+      }
+    }
+  },
+  {
+    "stat": "item_cold_damagemax_bytime",
+    "id": 280,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1s",
+      "pos": {
+        "ko": "최대 냉기 피해 %+d",
+        "en": "%+d to Maximum Cold Damage"
+      },
+      "negKey": "ModStr1s",
+      "neg": {
+        "ko": "최대 냉기 피해 %+d",
+        "en": "%+d to Maximum Cold Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_fire_damagemax_bytime",
+    "id": 281,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1o",
+      "pos": {
+        "ko": "최대 화염 피해 %+d",
+        "en": "%+d to Maximum Fire Damage"
+      },
+      "negKey": "ModStr1o",
+      "neg": {
+        "ko": "최대 화염 피해 %+d",
+        "en": "%+d to Maximum Fire Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_ltng_damagemax_bytime",
+    "id": 282,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr1q",
+      "pos": {
+        "ko": "최대 번개 피해 %+d",
+        "en": "%+d to Maximum Lightning Damage"
+      },
+      "negKey": "ModStr1q",
+      "neg": {
+        "ko": "최대 번개 피해 %+d",
+        "en": "%+d to Maximum Lightning Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_pois_damagemax_bytime",
+    "id": 283,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr4h",
+      "pos": {
+        "ko": "최대 독 피해 %+d",
+        "en": "%+d to Maximum Poison Damage"
+      },
+      "negKey": "ModStr4h",
+      "neg": {
+        "ko": "최대 독 피해 %+d",
+        "en": "%+d to Maximum Poison Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_cold_bytime",
+    "id": 284,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr1k",
+      "pos": {
+        "ko": "냉기 저항 %+d%%",
+        "en": "Cold Resist %+d%%"
+      },
+      "negKey": "ModStr1k",
+      "neg": {
+        "ko": "냉기 저항 %+d%%",
+        "en": "Cold Resist %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_fire_bytime",
+    "id": 285,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr1j",
+      "pos": {
+        "ko": "화염 저항 %+d%%",
+        "en": "Fire Resist %+d%%"
+      },
+      "negKey": "ModStr1j",
+      "neg": {
+        "ko": "화염 저항 %+d%%",
+        "en": "Fire Resist %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_ltng_bytime",
+    "id": 286,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr1l",
+      "pos": {
+        "ko": "번개 저항 %+d%%",
+        "en": "Lightning Resist %+d%%"
+      },
+      "negKey": "ModStr1l",
+      "neg": {
+        "ko": "번개 저항 %+d%%",
+        "en": "Lightning Resist %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_resist_pois_bytime",
+    "id": 287,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr1n",
+      "pos": {
+        "ko": "독 저항 %+d%%",
+        "en": "Poison Resist %+d%%"
+      },
+      "negKey": "ModStr1n",
+      "neg": {
+        "ko": "독 저항 %+d%%",
+        "en": "Poison Resist %+d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_cold_bytime",
+    "id": 288,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStre9p",
+      "pos": {
+        "ko": "냉기 피해 흡수 %+d",
+        "en": "%+d Absorbs Cold Damage"
+      },
+      "negKey": "ModStre9p",
+      "neg": {
+        "ko": "냉기 피해 흡수 %+d",
+        "en": "%+d Absorbs Cold Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_fire_bytime",
+    "id": 289,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStre9o",
+      "pos": {
+        "ko": "화염 피해 흡수 %+d",
+        "en": "%+d Absorbs Fire Damage"
+      },
+      "negKey": "ModStre9o",
+      "neg": {
+        "ko": "화염 피해 흡수 %+d",
+        "en": "%+d Absorbs Fire Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_ltng_bytime",
+    "id": 290,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStre9q",
+      "pos": {
+        "ko": "번개 피해 흡수 %+d",
+        "en": "%+d Absorbs Lightning Damage"
+      },
+      "negKey": "ModStre9q",
+      "neg": {
+        "ko": "번개 피해 흡수 %+d",
+        "en": "%+d Absorbs Lightning Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_absorb_pois_bytime",
+    "id": 291,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4
+  },
+  {
+    "stat": "item_find_gold_bytime",
+    "id": 292,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr1w",
+      "pos": {
+        "ko": "괴물에게서 얻는 금화 %d%% 증가",
+        "en": "%d%% Extra Gold from Monsters"
+      },
+      "negKey": "ModStr1w",
+      "neg": {
+        "ko": "괴물에게서 얻는 금화 %d%% 증가",
+        "en": "%d%% Extra Gold from Monsters"
+      }
+    }
+  },
+  {
+    "stat": "item_find_magic_bytime",
+    "id": 293,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr1x",
+      "pos": {
+        "ko": "마법 아이템 발견 확률 %d%% 증가",
+        "en": "%d%% Better Chance of Getting Magic Items"
+      },
+      "negKey": "ModStr1x",
+      "neg": {
+        "ko": "마법 아이템 발견 확률 %d%% 증가",
+        "en": "%d%% Better Chance of Getting Magic Items"
+      }
+    }
+  },
+  {
+    "stat": "item_regenstamina_bytime",
+    "id": 294,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr3v",
+      "pos": {
+        "ko": "지구력 회복 속도 %d%% 증가",
+        "en": "Heal Stamina Plus %d%%"
+      },
+      "negKey": "ModStr3v",
+      "neg": {
+        "ko": "지구력 회복 속도 %d%% 증가",
+        "en": "Heal Stamina Plus %d%%"
+      }
+    }
+  },
+  {
+    "stat": "item_stamina_bytime",
+    "id": 295,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr5d",
+      "pos": {
+        "ko": "최대 지구력 %+d",
+        "en": "%+d Maximum Stamina"
+      },
+      "negKey": "ModStr5d",
+      "neg": {
+        "ko": "최대 지구력 %+d",
+        "en": "%+d Maximum Stamina"
+      }
+    }
+  },
+  {
+    "stat": "item_damage_demon_bytime",
+    "id": 296,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr4e",
+      "pos": {
+        "ko": "악마에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Demons"
+      },
+      "negKey": "ModStr4e",
+      "neg": {
+        "ko": "악마에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Demons"
+      }
+    }
+  },
+  {
+    "stat": "item_damage_undead_bytime",
+    "id": 297,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr4f",
+      "pos": {
+        "ko": "언데드에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Undead"
+      },
+      "negKey": "ModStr4f",
+      "neg": {
+        "ko": "언데드에게 주는 피해 %+d%%",
+        "en": "%+d%% Damage to Undead"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_demon_bytime",
+    "id": 298,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr4j",
+      "pos": {
+        "ko": "악마에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Demons"
+      },
+      "negKey": "ModStr4j",
+      "neg": {
+        "ko": "악마에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Demons"
+      }
+    }
+  },
+  {
+    "stat": "item_tohit_undead_bytime",
+    "id": 299,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr4k",
+      "pos": {
+        "ko": "언데드에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Undead"
+      },
+      "negKey": "ModStr4k",
+      "neg": {
+        "ko": "언데드에 대한 명중률 %+d",
+        "en": "%+d to Attack Rating against Undead"
+      }
+    }
+  },
+  {
+    "stat": "item_crushingblow_bytime",
+    "id": 300,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr5c",
+      "pos": {
+        "ko": "강타 확률 %+d%%",
+        "en": "%+d%% Chance of Crushing Blow"
+      },
+      "negKey": "ModStr5c",
+      "neg": {
+        "ko": "강타 확률 %+d%%",
+        "en": "%+d%% Chance of Crushing Blow"
+      }
+    }
+  },
+  {
+    "stat": "item_openwounds_bytime",
+    "id": 301,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr3m",
+      "pos": {
+        "ko": "상처 악화 확률 %+d%%",
+        "en": "%+d%% Chance of Open Wounds"
+      },
+      "negKey": "ModStr3m",
+      "neg": {
+        "ko": "상처 악화 확률 %+d%%",
+        "en": "%+d%% Chance of Open Wounds"
+      }
+    }
+  },
+  {
+    "stat": "item_kick_damage_bytime",
+    "id": 302,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 17,
+    "desc": {
+      "posKey": "ModStr5e",
+      "pos": {
+        "ko": "발차기 피해 %+d",
+        "en": "%+d Kick Damage"
+      },
+      "negKey": "ModStr5e",
+      "neg": {
+        "ko": "발차기 피해 %+d",
+        "en": "%+d Kick Damage"
+      }
+    }
+  },
+  {
+    "stat": "item_deadlystrike_bytime",
+    "id": 303,
+    "signed": true,
+    "saveBits": 22,
+    "saveAdd": 0,
+    "encode": 4,
+    "descPriority": 180,
+    "descFunc": 18,
+    "desc": {
+      "posKey": "ModStr5q",
+      "pos": {
+        "ko": "치명적 공격 %+d%%",
+        "en": "%+d%% Deadly Strike"
+      },
+      "negKey": "ModStr5q",
+      "neg": {
+        "ko": "치명적 공격 %+d%%",
+        "en": "%+d%% Deadly Strike"
+      }
+    }
+  },
+  {
+    "stat": "item_find_gems_bytime",
+    "id": 304,
+    "signed": true,
+    "encode": 4
+  },
+  {
+    "stat": "item_pierce_cold",
+    "id": 305,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenrescoldsk",
+      "pos": {
+        "ko": "적의 냉기 저항 -%d%%",
+        "en": "-%d%% to Enemy Cold Resistance"
+      },
+      "negKey": "Moditemenrescoldsk",
+      "neg": {
+        "ko": "적의 냉기 저항 -%d%%",
+        "en": "-%d%% to Enemy Cold Resistance"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_fire",
+    "id": 306,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenresfiresk",
+      "pos": {
+        "ko": "적의 화염 저항 -%d%%",
+        "en": "-%d%% to Enemy Fire Resistance"
+      },
+      "negKey": "Moditemenresfiresk",
+      "neg": {
+        "ko": "적의 화염 저항 -%d%%",
+        "en": "-%d%% to Enemy Fire Resistance"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_ltng",
+    "id": 307,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenresltngsk",
+      "pos": {
+        "ko": "적의 번개 저항 -%d%%",
+        "en": "-%d%% to Enemy Lightning Resistance"
+      },
+      "negKey": "Moditemenresltngsk",
+      "neg": {
+        "ko": "적의 번개 저항 -%d%%",
+        "en": "-%d%% to Enemy Lightning Resistance"
+      }
+    }
+  },
+  {
+    "stat": "item_pierce_pois",
+    "id": 308,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenrespoissk",
+      "pos": {
+        "ko": "적의 독 저항 -%d%%",
+        "en": "-%d%% to Enemy Poison Resistance"
+      },
+      "negKey": "Moditemenrespoissk",
+      "neg": {
+        "ko": "적의 독 저항 -%d%%",
+        "en": "-%d%% to Enemy Poison Resistance"
+      }
+    }
+  },
+  {
+    "stat": "item_damage_vs_monster",
+    "id": 309,
+    "signed": true
+  },
+  {
+    "stat": "item_damage_percent_vs_monster",
+    "id": 310,
+    "signed": true
+  },
+  {
+    "stat": "item_tohit_vs_monster",
+    "id": 311,
+    "signed": true
+  },
+  {
+    "stat": "item_tohit_percent_vs_monster",
+    "id": 312,
+    "signed": true
+  },
+  {
+    "stat": "item_ac_vs_monster",
+    "id": 313,
+    "signed": true
+  },
+  {
+    "stat": "item_ac_percent_vs_monster",
+    "id": 314,
+    "signed": true
+  },
+  {
+    "stat": "firelength",
+    "id": 315,
+    "signed": true
+  },
+  {
+    "stat": "burningmin",
+    "id": 316,
+    "signed": true
+  },
+  {
+    "stat": "burningmax",
+    "id": 317,
+    "signed": true
+  },
+  {
+    "stat": "progressive_damage",
+    "id": 318,
+    "signed": true
+  },
+  {
+    "stat": "progressive_steal",
+    "id": 319,
+    "signed": true
+  },
+  {
+    "stat": "progressive_other",
+    "id": 320,
+    "signed": true
+  },
+  {
+    "stat": "progressive_fire",
+    "id": 321,
+    "signed": true
+  },
+  {
+    "stat": "progressive_cold",
+    "id": 322,
+    "signed": true
+  },
+  {
+    "stat": "progressive_lightning",
+    "id": 323,
+    "signed": true
+  },
+  {
+    "stat": "item_extra_charges",
+    "id": 324,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0
+  },
+  {
+    "stat": "progressive_tohit",
+    "id": 325,
+    "signed": true
+  },
+  {
+    "stat": "poison_count",
+    "id": 326,
+    "signed": true
+  },
+  {
+    "stat": "damage_framerate",
+    "id": 327,
+    "signed": true
+  },
+  {
+    "stat": "pierce_idx",
+    "id": 328,
+    "signed": true
+  },
+  {
+    "stat": "passive_fire_mastery",
+    "id": 329,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemdamFiresk",
+      "pos": {
+        "ko": "화염 기술 피해 %+d%%",
+        "en": "%+d%% to Fire Skill Damage"
+      },
+      "negKey": "ModitemdamFiresk",
+      "neg": {
+        "ko": "화염 기술 피해 %+d%%",
+        "en": "%+d%% to Fire Skill Damage"
+      }
+    }
+  },
+  {
+    "stat": "passive_ltng_mastery",
+    "id": 330,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemdamLtngsk",
+      "pos": {
+        "ko": "번개 기술 피해 %+d%%",
+        "en": "%+d%% to Lightning Skill Damage"
+      },
+      "negKey": "ModitemdamLtngsk",
+      "neg": {
+        "ko": "번개 기술 피해 %+d%%",
+        "en": "%+d%% to Lightning Skill Damage"
+      }
+    }
+  },
+  {
+    "stat": "passive_cold_mastery",
+    "id": 331,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemdamColdsk",
+      "pos": {
+        "ko": "냉기 기술 피해 %+d%%",
+        "en": "%+d%% to Cold Skill Damage"
+      },
+      "negKey": "ModitemdamColdsk",
+      "neg": {
+        "ko": "냉기 기술 피해 %+d%%",
+        "en": "%+d%% to Cold Skill Damage"
+      }
+    }
+  },
+  {
+    "stat": "passive_pois_mastery",
+    "id": 332,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModitemdamPoissk",
+      "pos": {
+        "ko": "독 기술 피해 %+d%%",
+        "en": "%+d%% to Poison Skill Damage"
+      },
+      "negKey": "ModitemdamPoissk",
+      "neg": {
+        "ko": "독 기술 피해 %+d%%",
+        "en": "%+d%% to Poison Skill Damage"
+      }
+    }
+  },
+  {
+    "stat": "passive_fire_pierce",
+    "id": 333,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenresfiresk",
+      "pos": {
+        "ko": "적의 화염 저항 -%d%%",
+        "en": "-%d%% to Enemy Fire Resistance"
+      },
+      "negKey": "Moditemenresfiresk",
+      "neg": {
+        "ko": "적의 화염 저항 -%d%%",
+        "en": "-%d%% to Enemy Fire Resistance"
+      }
+    }
+  },
+  {
+    "stat": "passive_ltng_pierce",
+    "id": 334,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenresltngsk",
+      "pos": {
+        "ko": "적의 번개 저항 -%d%%",
+        "en": "-%d%% to Enemy Lightning Resistance"
+      },
+      "negKey": "Moditemenresltngsk",
+      "neg": {
+        "ko": "적의 번개 저항 -%d%%",
+        "en": "-%d%% to Enemy Lightning Resistance"
+      }
+    }
+  },
+  {
+    "stat": "passive_cold_pierce",
+    "id": 335,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenrescoldsk",
+      "pos": {
+        "ko": "적의 냉기 저항 -%d%%",
+        "en": "-%d%% to Enemy Cold Resistance"
+      },
+      "negKey": "Moditemenrescoldsk",
+      "neg": {
+        "ko": "적의 냉기 저항 -%d%%",
+        "en": "-%d%% to Enemy Cold Resistance"
+      }
+    }
+  },
+  {
+    "stat": "passive_pois_pierce",
+    "id": 336,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "Moditemenrespoissk",
+      "pos": {
+        "ko": "적의 독 저항 -%d%%",
+        "en": "-%d%% to Enemy Poison Resistance"
+      },
+      "negKey": "Moditemenrespoissk",
+      "neg": {
+        "ko": "적의 독 저항 -%d%%",
+        "en": "-%d%% to Enemy Poison Resistance"
+      }
+    }
+  },
+  {
+    "stat": "passive_critical_strike",
+    "id": 337,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_dodge",
+    "id": 338,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_avoid",
+    "id": 339,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_evade",
+    "id": 340,
+    "signed": true,
+    "saveBits": 7,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_warmth",
+    "id": 341,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_melee_th",
+    "id": 342,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_melee_dmg",
+    "id": 343,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_melee_crit",
+    "id": 344,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_throw_th",
+    "id": 345,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_throw_dmg",
+    "id": 346,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mastery_throw_crit",
+    "id": 347,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_weaponblock",
+    "id": 348,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_summon_resist",
+    "id": 349,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0
+  },
+  {
+    "stat": "modifierlist_skill",
+    "id": 350,
+    "signed": false
+  },
+  {
+    "stat": "modifierlist_level",
+    "id": 351,
+    "signed": false
+  },
+  {
+    "stat": "last_sent_hp_pct",
+    "id": 352,
+    "signed": true
+  },
+  {
+    "stat": "source_unit_type",
+    "id": 353,
+    "signed": false
+  },
+  {
+    "stat": "source_unit_id",
+    "id": 354,
+    "signed": false
+  },
+  {
+    "stat": "shortparam1",
+    "id": 355,
+    "signed": false
+  },
+  {
+    "stat": "questitemdifficulty",
+    "id": 356,
+    "signed": false,
+    "saveBits": 2,
+    "saveAdd": 0
+  },
+  {
+    "stat": "passive_mag_mastery",
+    "id": 357,
+    "signed": true,
+    "saveBits": 9,
+    "saveAdd": 50,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStrMagMastery",
+      "pos": {
+        "ko": "마법 기술 피해 %+d%%",
+        "en": "%+d%% to Magic Skill Damage"
+      },
+      "negKey": "ModStrMagMastery",
+      "neg": {
+        "ko": "마법 기술 피해 %+d%%",
+        "en": "%+d%% to Magic Skill Damage"
+      }
+    }
+  },
+  {
+    "stat": "passive_mag_pierce",
+    "id": 358,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStrMagPierce",
+      "pos": {
+        "ko": "적 마법 저항 -%d%%",
+        "en": "-%d%% to Enemy Magic Resistance"
+      },
+      "negKey": "ModStrMagPierce",
+      "neg": {
+        "ko": "적 마법 저항 -%d%%",
+        "en": "-%d%% to Enemy Magic Resistance"
+      }
+    }
+  },
+  {
+    "stat": "skill_cooldown",
+    "id": 359,
+    "signed": false
+  },
+  {
+    "stat": "skill_missile_damage_scale",
+    "id": 360,
+    "signed": false
+  },
+  {
+    "stat": "psychicward",
+    "id": 361,
+    "signed": true
+  },
+  {
+    "stat": "psychicwardmax",
+    "id": 362,
+    "signed": true
+  },
+  {
+    "stat": "skill_channeling_tick",
+    "id": 363,
+    "signed": false
+  },
+  {
+    "stat": "customization_index",
+    "id": 364,
+    "signed": false
+  },
+  {
+    "stat": "item_magic_damagemax_perlevel",
+    "id": 365,
+    "signed": true,
+    "saveBits": 6,
+    "saveAdd": 0,
+    "descPriority": 100,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "MaxMagDmgPerLvl",
+      "pos": {
+        "ko": "최대 마법 피해 %+d",
+        "en": "%+d to Maximum Magic Damage"
+      },
+      "negKey": "MaxMagDmgPerLvl",
+      "neg": {
+        "ko": "최대 마법 피해 %+d",
+        "en": "%+d to Maximum Magic Damage"
+      },
+      "str2Key": "increaseswithplaylevelX",
+      "str2": {
+        "ko": "(캐릭터 레벨에 비례)",
+        "en": "(Based on Character Level)"
+      }
+    }
+  },
+  {
+    "stat": "passive_dmg_pierce",
+    "id": 366,
+    "signed": true,
+    "saveBits": 8,
+    "saveAdd": 0,
+    "descPriority": 88,
+    "descFunc": 19,
+    "desc": {
+      "posKey": "ModStrDamPierce",
+      "pos": {
+        "ko": "적 물리 피해 저항 -%d%%",
+        "en": "-%d%% to Enemy Physical Damage Resistance"
+      },
+      "negKey": "ModStrDamPierce",
+      "neg": {
+        "ko": "적 물리 피해 저항 -%d%%",
+        "en": "-%d%% to Enemy Physical Damage Resistance"
+      }
+    }
+  },
+  {
+    "stat": "heraldtier",
+    "id": 367,
+    "signed": true
+  }
+]

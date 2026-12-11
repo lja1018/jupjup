@@ -1,0 +1,712 @@
+[
+  {
+    "code": "skilltab-war",
+    "id": 0,
+    "pickMode": 1,
+    "options": [
+      {
+        "property": "skilltab",
+        "min": 1,
+        "max": 1,
+        "chance": 0,
+        "paramMin": 21,
+        "paramMax": 23
+      }
+    ]
+  },
+  {
+    "code": "magdam-rand",
+    "id": 1,
+    "pickMode": 1,
+    "options": [
+      {
+        "property": "extra-mag",
+        "min": 3,
+        "max": 5,
+        "chance": 1
+      },
+      {
+        "property": "dmg%",
+        "min": 20,
+        "max": 40,
+        "chance": 1
+      },
+      {
+        "property": "extra-fire",
+        "min": 3,
+        "max": 5,
+        "chance": 1
+      },
+      {
+        "property": "extra-cold",
+        "min": 3,
+        "max": 5,
+        "chance": 1
+      },
+      {
+        "property": "extra-ltng",
+        "min": 3,
+        "max": 5,
+        "chance": 1
+      },
+      {
+        "property": "extra-pois",
+        "min": 3,
+        "max": 5,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Virulent-Affix1",
+    "id": 2,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "extra-pois",
+        "min": 5,
+        "max": 15,
+        "chance": 1
+      },
+      {
+        "property": "pierce-pois",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Gelid-Affix1",
+    "id": 3,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "extra-cold",
+        "min": 5,
+        "max": 15,
+        "chance": 1
+      },
+      {
+        "property": "pierce-cold",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Magnetic-Affix1",
+    "id": 4,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "extra-ltng",
+        "min": 5,
+        "max": 15,
+        "chance": 1
+      },
+      {
+        "property": "pierce-ltng",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Incendiary-Affix1",
+    "id": 5,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "extra-fire",
+        "min": 5,
+        "max": 15,
+        "chance": 1
+      },
+      {
+        "property": "pierce-fire",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Breaching-Affix1",
+    "id": 6,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "dmg%",
+        "min": 75,
+        "max": 100,
+        "chance": 1
+      },
+      {
+        "property": "pierce-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Mystical-Affix1",
+    "id": 7,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "extra-mag",
+        "min": 10,
+        "max": 15,
+        "chance": 1
+      },
+      {
+        "property": "pierce-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Virulent-Affix2",
+    "id": 8,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "mag%",
+        "min": 14,
+        "max": 25,
+        "chance": 1
+      },
+      {
+        "property": "gold%",
+        "min": 20,
+        "max": 55,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Gelid-Affix2",
+    "id": 9,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "mag%",
+        "min": 14,
+        "max": 25,
+        "chance": 1
+      },
+      {
+        "property": "gold%",
+        "min": 20,
+        "max": 55,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Magnetic-Affix2",
+    "id": 10,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "mag%",
+        "min": 14,
+        "max": 25,
+        "chance": 1
+      },
+      {
+        "property": "gold%",
+        "min": 20,
+        "max": 55,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Incendiary-Affix2",
+    "id": 11,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "mag%",
+        "min": 14,
+        "max": 25,
+        "chance": 1
+      },
+      {
+        "property": "gold%",
+        "min": 20,
+        "max": 55,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Breaching-Affix2",
+    "id": 12,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "mag%",
+        "min": 14,
+        "max": 25,
+        "chance": 1
+      },
+      {
+        "property": "gold%",
+        "min": 20,
+        "max": 55,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Mystical-Affix2",
+    "id": 13,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "mag%",
+        "min": 14,
+        "max": 25,
+        "chance": 1
+      },
+      {
+        "property": "gold%",
+        "min": 20,
+        "max": 55,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Virulent-Affix3",
+    "id": 14,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 65,
+        "chance": 1
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 75,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Gelid-Affix3",
+    "id": 15,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 65,
+        "chance": 1
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 75,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Magnetic-Affix3",
+    "id": 16,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 65,
+        "chance": 1
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 75,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Incendiary-Affix3",
+    "id": 17,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 65,
+        "chance": 1
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 75,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Breaching-Affix3",
+    "id": 18,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 65,
+        "chance": 1
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 75,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Mystical-Affix3",
+    "id": 19,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 65,
+        "chance": 1
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 75,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Virulent-Affix4",
+    "id": 20,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "balance1",
+        "min": 12,
+        "max": 24,
+        "chance": 3
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 8,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Gelid-Affix4",
+    "id": 21,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "balance1",
+        "min": 12,
+        "max": 24,
+        "chance": 3
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 8,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Magnetic-Affix4",
+    "id": 22,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "balance1",
+        "min": 12,
+        "max": 24,
+        "chance": 3
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 8,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Incendiary-Affix4",
+    "id": 23,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "balance1",
+        "min": 12,
+        "max": 24,
+        "chance": 3
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 8,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Breaching-Affix4",
+    "id": 24,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "balance1",
+        "min": 12,
+        "max": 24,
+        "chance": 3
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 8,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Mystical-Affix4",
+    "id": 25,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "balance1",
+        "min": 12,
+        "max": 24,
+        "chance": 3
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 8,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Virulent-Affix6",
+    "id": 26,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "red-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "red-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Gelid-Affix6",
+    "id": 27,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "red-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "red-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Magnetic-Affix6",
+    "id": 28,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "red-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "red-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Incendiary-Affix6",
+    "id": 29,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "red-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "red-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Breaching-Affix6",
+    "id": 30,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "red-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "red-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "Mystical-Affix6",
+    "id": 31,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "red-mag",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      },
+      {
+        "property": "red-dmg",
+        "min": 5,
+        "max": 10,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "roguesbow-affix1",
+    "id": 32,
+    "pickMode": 2,
+    "options": [
+      {
+        "property": "skill",
+        "min": 1,
+        "max": 3,
+        "chance": 1
+      },
+      {
+        "property": "skill",
+        "min": 1,
+        "max": 3,
+        "chance": 1
+      }
+    ]
+  },
+  {
+    "code": "eternity-update",
+    "id": 33,
+    "pickMode": 0,
+    "options": [
+      {
+        "property": "swing1",
+        "min": 30,
+        "max": 30,
+        "chance": 1
+      },
+      {
+        "property": "dmg/lvl",
+        "min": 0,
+        "max": 0,
+        "chance": 1,
+        "paramMin": 24,
+        "paramMax": 24
+      },
+      {
+        "property": "indestruct",
+        "min": 1,
+        "max": 1,
+        "chance": 1
+      }
+    ]
+  }
+]

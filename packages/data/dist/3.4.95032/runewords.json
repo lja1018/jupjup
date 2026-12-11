@@ -1,0 +1,5244 @@
+[
+  {
+    "key": "Runeword1",
+    "name": {
+      "ko": "고대인의 서약",
+      "en": "Ancients' Pledge"
+    },
+    "runes": [
+      "r08",
+      "r09",
+      "r07"
+    ],
+    "itypes": [
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "res-cold",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "res-all",
+        "min": 13,
+        "max": 13
+      },
+      {
+        "property": "ac%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "dmg-to-mana",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword3",
+    "name": {
+      "ko": "권위",
+      "en": "Authority"
+    },
+    "runes": [
+      "r15",
+      "r13",
+      "r08"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 2,
+        "max": 10,
+        "param": "Psychic Ward"
+      },
+      {
+        "property": "hit-skill",
+        "min": 10,
+        "max": 15,
+        "param": "Miasma Chains"
+      },
+      {
+        "property": "war",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "dmg%",
+        "min": 40,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "key": "Runeword4",
+    "name": {
+      "ko": "야수",
+      "en": "Beast"
+    },
+    "runes": [
+      "r30",
+      "r03",
+      "r22",
+      "r23",
+      "r17"
+    ],
+    "itypes": [
+      "axe",
+      "scep",
+      "hamm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "swing2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "aura",
+        "min": 9,
+        "max": 9,
+        "param": "Fanaticism"
+      },
+      {
+        "property": "dmg%",
+        "min": 240,
+        "max": 270
+      },
+      {
+        "property": "str",
+        "min": 25,
+        "max": 40
+      },
+      {
+        "property": "charged",
+        "min": 5,
+        "max": 13,
+        "param": "Summon Grizzly"
+      },
+      {
+        "property": "oskill",
+        "min": 3,
+        "max": 3,
+        "param": "Wearbear"
+      },
+      {
+        "property": "oskill",
+        "min": 3,
+        "max": 3,
+        "param": "Shape Shifting"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword6",
+    "name": {
+      "ko": "어둠",
+      "en": "Black"
+    },
+    "runes": [
+      "r10",
+      "r16",
+      "r04"
+    ],
+    "itypes": [
+      "club",
+      "hamm",
+      "mace"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "crush",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "dmg%",
+        "min": 120,
+        "max": 120
+      },
+      {
+        "property": "swing2",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "red-mag",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "att",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "charged",
+        "min": 12,
+        "max": 4,
+        "param": "74"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword8",
+    "name": {
+      "ko": "뼈",
+      "en": "Bone"
+    },
+    "runes": [
+      "r12",
+      "r22",
+      "r22"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 15,
+        "max": 10,
+        "param": "Bone Spear"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 15,
+        "max": 10,
+        "param": "Bone Armor"
+      },
+      {
+        "property": "nec",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "mana",
+        "min": 100,
+        "max": 150
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword9",
+    "name": {
+      "ko": "찔레",
+      "en": "Bramble"
+    },
+    "runes": [
+      "r08",
+      "r27",
+      "r29",
+      "r05"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "balance2",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "ac",
+        "min": 300,
+        "max": 300
+      },
+      {
+        "property": "aura",
+        "min": 15,
+        "max": 21,
+        "param": "Thorns"
+      },
+      {
+        "property": "heal-kill",
+        "min": 13,
+        "max": 13
+      },
+      {
+        "property": "extra-pois",
+        "min": 25,
+        "max": 50
+      },
+      {
+        "property": "res-pois",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "charged",
+        "min": 33,
+        "max": 13,
+        "param": "Spirit of Barbs"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword10",
+    "name": {
+      "ko": "낙인",
+      "en": "Brand"
+    },
+    "runes": [
+      "r31",
+      "r28",
+      "r23",
+      "r25"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 260,
+        "max": 340
+      },
+      {
+        "property": "dmg-demon",
+        "min": 280,
+        "max": 330
+      },
+      {
+        "property": "hit-skill",
+        "min": 100,
+        "max": 18,
+        "param": "Bone Spear"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 35,
+        "max": 14,
+        "param": "Amplify Damage"
+      },
+      {
+        "property": "knock",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "explosivearrow",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword11",
+    "name": {
+      "ko": "죽어가는 자의 숨결",
+      "en": "Breath of the Dying"
+    },
+    "runes": [
+      "r26",
+      "r15",
+      "r01",
+      "r02",
+      "r33",
+      "r05"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "swing2",
+        "min": 60,
+        "max": 60
+      },
+      {
+        "property": "dmg-undead",
+        "min": 125,
+        "max": 125
+      },
+      {
+        "property": "lifesteal",
+        "min": 12,
+        "max": 15
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "kill-skill",
+        "min": 50,
+        "max": 20,
+        "param": "Poison Nova"
+      },
+      {
+        "property": "dmg%",
+        "min": 350,
+        "max": 400
+      },
+      {
+        "property": "all-stats",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword13",
+    "name": {
+      "ko": "소집",
+      "en": "Call to Arms"
+    },
+    "runes": [
+      "r11",
+      "r08",
+      "r23",
+      "r24",
+      "r27"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "swing2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "dmg%",
+        "min": 200,
+        "max": 240
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "oskill",
+        "min": 2,
+        "max": 6,
+        "param": "Battle Command"
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 6,
+        "param": "Battle Orders"
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 4,
+        "param": "Battle Cry"
+      },
+      {
+        "property": "regen",
+        "min": 12,
+        "max": 12
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword14",
+    "name": {
+      "ko": "명예의 굴레",
+      "en": "Chains of Honor"
+    },
+    "runes": [
+      "r14",
+      "r22",
+      "r30",
+      "r24"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "ac%",
+        "min": 70,
+        "max": 70
+      },
+      {
+        "property": "dmg-demon",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "dmg-undead",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "lifesteal",
+        "min": 8,
+        "max": 8
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "str",
+        "min": 20,
+        "max": 20
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword16",
+    "name": {
+      "ko": "혼돈",
+      "en": "Chaos"
+    },
+    "runes": [
+      "r19",
+      "r27",
+      "r22"
+    ],
+    "itypes": [
+      "h2h"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "demon-heal",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "dmg%",
+        "min": 240,
+        "max": 290
+      },
+      {
+        "property": "dmg-mag",
+        "min": 216,
+        "max": 471
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 1,
+        "param": "Whirlwind"
+      },
+      {
+        "property": "swing2",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "hit-skill",
+        "min": 9,
+        "max": 11,
+        "param": "Frozen Orb"
+      },
+      {
+        "property": "hit-skill",
+        "min": 11,
+        "max": 9,
+        "param": "Charged Bolt"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword17",
+    "name": {
+      "ko": "초승달",
+      "en": "Crescent Moon"
+    },
+    "runes": [
+      "r13",
+      "r22",
+      "r03"
+    ],
+    "itypes": [
+      "axe",
+      "swor",
+      "pole"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "pierce-ltng",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "ignore-ac",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "dmg%",
+        "min": 180,
+        "max": 220
+      },
+      {
+        "property": "abs-mag",
+        "min": 9,
+        "max": 11
+      },
+      {
+        "property": "charged",
+        "min": 30,
+        "max": 18,
+        "param": "Summon Spirit Wolf"
+      },
+      {
+        "property": "hit-skill",
+        "min": 7,
+        "max": 13,
+        "param": "Static Field"
+      },
+      {
+        "property": "hit-skill",
+        "min": 10,
+        "max": 17,
+        "param": "Chain Lightning"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword20",
+    "name": {
+      "ko": "죽음",
+      "en": "Death"
+    },
+    "runes": [
+      "r15",
+      "r01",
+      "r26",
+      "r09",
+      "r25"
+    ],
+    "itypes": [
+      "swor",
+      "axe"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 300,
+        "max": 385
+      },
+      {
+        "property": "deadly/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "4"
+      },
+      {
+        "property": "charged",
+        "min": 15,
+        "max": 22,
+        "param": "BloodGolem"
+      },
+      {
+        "property": "att-skill",
+        "min": 25,
+        "max": 18,
+        "param": "Glacial Spike"
+      },
+      {
+        "property": "death-skill",
+        "min": 100,
+        "max": 44,
+        "param": "Chain Lightning"
+      },
+      {
+        "property": "crush",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "indestruct",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword22",
+    "name": {
+      "ko": "착란",
+      "en": "Delirium"
+    },
+    "runes": [
+      "r20",
+      "r24",
+      "r16"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 11,
+        "max": 18,
+        "param": "Confuse"
+      },
+      {
+        "property": "charged",
+        "min": 60,
+        "max": 17,
+        "param": "Attract"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 14,
+        "max": 13,
+        "param": "Terror"
+      },
+      {
+        "property": "ac",
+        "min": 261,
+        "max": 261
+      },
+      {
+        "property": "gethit-skill",
+        "min": 6,
+        "max": 14,
+        "param": "Mind Blast"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 1,
+        "max": 50,
+        "param": "Delerium Change"
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword25",
+    "name": {
+      "ko": "파괴",
+      "en": "Destruction"
+    },
+    "runes": [
+      "r26",
+      "r28",
+      "r30",
+      "r31",
+      "r18"
+    ],
+    "itypes": [
+      "pole",
+      "swor"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 350,
+        "max": 350
+      },
+      {
+        "property": "dmg-mag",
+        "min": 100,
+        "max": 180
+      },
+      {
+        "property": "hit-skill",
+        "min": 5,
+        "max": 23,
+        "param": "Molten Boulder"
+      },
+      {
+        "property": "death-skill",
+        "min": 100,
+        "max": 45,
+        "param": "Meteor"
+      },
+      {
+        "property": "att-skill",
+        "min": 15,
+        "max": 22,
+        "param": "Nova"
+      },
+      {
+        "property": "hit-skill",
+        "min": 23,
+        "max": 12,
+        "param": "Volcano"
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword26",
+    "name": {
+      "ko": "파멸",
+      "en": "Doom"
+    },
+    "runes": [
+      "r15",
+      "r27",
+      "r22",
+      "r28",
+      "r32"
+    ],
+    "itypes": [
+      "axe",
+      "pole",
+      "hamm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 280,
+        "max": 320
+      },
+      {
+        "property": "aura",
+        "min": 12,
+        "max": 12,
+        "param": "Holy Freeze"
+      },
+      {
+        "property": "swing2",
+        "min": 45,
+        "max": 45
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "pierce-cold",
+        "min": 40,
+        "max": 60
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "hit-skill",
+        "min": 5,
+        "max": 18,
+        "param": "Volcano"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword27",
+    "name": {
+      "ko": "용",
+      "en": "Dragon"
+    },
+    "runes": [
+      "r29",
+      "r28",
+      "r12"
+    ],
+    "itypes": [
+      "tors",
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac",
+        "min": 360,
+        "max": 360
+      },
+      {
+        "property": "ac-miss",
+        "min": 230,
+        "max": 230
+      },
+      {
+        "property": "str/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "3"
+      },
+      {
+        "property": "hit-skill",
+        "min": 12,
+        "max": 15,
+        "param": "Hydra"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 20,
+        "max": 18,
+        "param": "Venom"
+      },
+      {
+        "property": "aura",
+        "min": 14,
+        "max": 14,
+        "param": "Holy Fire"
+      },
+      {
+        "property": "all-stats",
+        "min": 3,
+        "max": 5
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword29",
+    "name": {
+      "ko": "꿈",
+      "en": "Dream"
+    },
+    "runes": [
+      "r16",
+      "r31",
+      "r21"
+    ],
+    "itypes": [
+      "helm",
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac",
+        "min": 150,
+        "max": 220
+      },
+      {
+        "property": "gethit-skill",
+        "min": 10,
+        "max": 15,
+        "param": "Confuse"
+      },
+      {
+        "property": "mana/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "5"
+      },
+      {
+        "property": "res-all",
+        "min": 5,
+        "max": 20
+      },
+      {
+        "property": "balance3",
+        "min": 20,
+        "max": 30
+      },
+      {
+        "property": "aura",
+        "min": 15,
+        "max": 15,
+        "param": "Holy Shock"
+      },
+      {
+        "property": "mag%",
+        "min": 12,
+        "max": 25
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword30",
+    "name": {
+      "ko": "협박",
+      "en": "Duress"
+    },
+    "runes": [
+      "r13",
+      "r22",
+      "r10"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-cold",
+        "min": 37,
+        "max": 133,
+        "param": "50"
+      },
+      {
+        "property": "dmg%",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "ac%",
+        "min": 150,
+        "max": 200
+      },
+      {
+        "property": "balance2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "openwounds",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "crush",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "stamdrain",
+        "min": -20,
+        "max": -20
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword31",
+    "name": {
+      "ko": "모서리",
+      "en": "Edge"
+    },
+    "runes": [
+      "r03",
+      "r07",
+      "r11"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-demon",
+        "min": 320,
+        "max": 380
+      },
+      {
+        "property": "dmg-undead",
+        "min": 280,
+        "max": 280
+      },
+      {
+        "property": "swing2",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "aura",
+        "min": 15,
+        "max": 15,
+        "param": "Thorns"
+      },
+      {
+        "property": "all-stats",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "property": "cheap",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword33",
+    "name": {
+      "ko": "수수께끼",
+      "en": "Enigma"
+    },
+    "runes": [
+      "r31",
+      "r06",
+      "r30"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac",
+        "min": 750,
+        "max": 775
+      },
+      {
+        "property": "heal-kill",
+        "min": 14,
+        "max": 14
+      },
+      {
+        "property": "move2",
+        "min": 45,
+        "max": 45
+      },
+      {
+        "property": "str/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "6"
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "mag%/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "8"
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 1,
+        "param": "Teleport"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword34",
+    "name": {
+      "ko": "깨우침",
+      "en": "Enlightenment"
+    },
+    "runes": [
+      "r21",
+      "r08",
+      "r12"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 5,
+        "max": 15,
+        "param": "Fire Ball"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 15,
+        "param": "Blaze"
+      },
+      {
+        "property": "sor",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 1,
+        "param": "Warmth"
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword36",
+    "name": {
+      "ko": "영원",
+      "en": "Eternity"
+    },
+    "runes": [
+      "r11",
+      "r30",
+      "r24",
+      "r12",
+      "r29"
+    ],
+    "itypes": [
+      "mele",
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 300,
+        "max": 390
+      },
+      {
+        "property": "eternity-update",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "slow",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "oskill",
+        "min": 5,
+        "max": 5,
+        "param": "Revive"
+      },
+      {
+        "property": "regen",
+        "min": 16,
+        "max": 16
+      },
+      {
+        "property": "regen-mana",
+        "min": 16,
+        "max": 16
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "110",
+    "firstLadderSeason": 16,
+    "lastLadderSeason": 16
+  },
+  {
+    "key": "Runeword37",
+    "name": {
+      "ko": "추방",
+      "en": "Exile"
+    },
+    "runes": [
+      "r26",
+      "r27",
+      "r24",
+      "r14"
+    ],
+    "itypes": [
+      "pala"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "block2",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "freeze",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "ac%",
+        "min": 220,
+        "max": 260
+      },
+      {
+        "property": "aura",
+        "min": 13,
+        "max": 16,
+        "param": "Defiance"
+      },
+      {
+        "property": "skilltab",
+        "min": 2,
+        "max": 2,
+        "param": "10"
+      },
+      {
+        "property": "hit-skill",
+        "min": 15,
+        "max": 5,
+        "param": "Life Tap"
+      },
+      {
+        "property": "rep-dur",
+        "min": 0,
+        "max": 0,
+        "param": "25"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword38",
+    "name": {
+      "ko": "신념",
+      "en": "Faith"
+    },
+    "runes": [
+      "r27",
+      "r31",
+      "r20",
+      "r02"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 280,
+        "max": 280
+      },
+      {
+        "property": "att%",
+        "min": 300,
+        "max": 300
+      },
+      {
+        "property": "dmg-fire",
+        "min": 120,
+        "max": 120
+      },
+      {
+        "property": "res-all",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "aura",
+        "min": 12,
+        "max": 15,
+        "param": "Fanaticism"
+      },
+      {
+        "property": "reanimate",
+        "min": 10,
+        "max": 10,
+        "param": "1"
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 2
+      }
+    ],
+    "patchRelease": "\"110, Previously Ladder Only\""
+  },
+  {
+    "key": "Runeword39",
+    "name": {
+      "ko": "기근",
+      "en": "Famine"
+    },
+    "runes": [
+      "r19",
+      "r27",
+      "r09",
+      "r31"
+    ],
+    "itypes": [
+      "axe",
+      "hamm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 270,
+        "max": 320
+      },
+      {
+        "property": "lifesteal",
+        "min": 12,
+        "max": 12
+      },
+      {
+        "property": "swing2",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "dmg-mag",
+        "min": 180,
+        "max": 200
+      },
+      {
+        "property": "dmg-elem",
+        "min": 50,
+        "max": 200
+      },
+      {
+        "property": "ethereal",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "key": "Runeword40",
+    "name": {
+      "ko": "꺼져가는 불길",
+      "en": "Flickering Flame"
+    },
+    "runes": [
+      "r04",
+      "r21",
+      "r26"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "fireskill",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "aura",
+        "min": 4,
+        "max": 8,
+        "param": "Resist Fire"
+      },
+      {
+        "property": "pierce-fire",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "property": "mana",
+        "min": 50,
+        "max": 75
+      },
+      {
+        "property": "half-freeze",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "res-pois-len",
+        "min": 50,
+        "max": 50
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword41",
+    "name": {
+      "ko": "인내",
+      "en": "Fortitude"
+    },
+    "runes": [
+      "r01",
+      "r12",
+      "r14",
+      "r28"
+    ],
+    "itypes": [
+      "weap",
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac%",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "dmg%",
+        "min": 300,
+        "max": 300
+      },
+      {
+        "property": "cast3",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "gethit-skill",
+        "min": 20,
+        "max": 15,
+        "param": "Chilling Armor"
+      },
+      {
+        "property": "dmg-to-mana",
+        "min": 12,
+        "max": 12
+      },
+      {
+        "property": "hp/lvl",
+        "min": 8,
+        "max": 12
+      },
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 30
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword44",
+    "name": {
+      "ko": "분노",
+      "en": "Fury"
+    },
+    "runes": [
+      "r31",
+      "r25",
+      "r05"
+    ],
+    "itypes": [
+      "mele"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 209,
+        "max": 209
+      },
+      {
+        "property": "swing2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "openwounds",
+        "min": 66,
+        "max": 66
+      },
+      {
+        "property": "lifesteal",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "property": "deadly",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "skill",
+        "min": 5,
+        "max": 5,
+        "param": "147"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword45",
+    "name": {
+      "ko": "어스름",
+      "en": "Gloom"
+    },
+    "runes": [
+      "r19",
+      "r22",
+      "r21"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac%",
+        "min": 170,
+        "max": 230
+      },
+      {
+        "property": "res-all",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "gethit-skill",
+        "min": 15,
+        "max": 3,
+        "param": "Dim Vision"
+      },
+      {
+        "property": "balance2",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "dmg-to-mana",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "light",
+        "min": -3,
+        "max": -3
+      },
+      {
+        "property": "half-freeze",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword47",
+    "name": {
+      "ko": "슬픔",
+      "en": "Grief"
+    },
+    "runes": [
+      "r05",
+      "r03",
+      "r28",
+      "r23",
+      "r08"
+    ],
+    "itypes": [
+      "swor",
+      "axe"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-dem/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "15"
+      },
+      {
+        "property": "dmg",
+        "min": 340,
+        "max": 400
+      },
+      {
+        "property": "swing3",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "property": "hit-skill",
+        "min": 35,
+        "max": 15,
+        "param": "Venom"
+      },
+      {
+        "property": "pierce-pois",
+        "min": 20,
+        "max": 25
+      },
+      {
+        "property": "ignore-ac",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "heal-kill",
+        "min": 10,
+        "max": 15
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword48",
+    "name": {
+      "ko": "정의의 손길",
+      "en": "Hand of Justice"
+    },
+    "runes": [
+      "r29",
+      "r32",
+      "r11",
+      "r28"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "swing2",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "dmg%",
+        "min": 280,
+        "max": 330
+      },
+      {
+        "property": "aura",
+        "min": 16,
+        "max": 16,
+        "param": "Holy Fire"
+      },
+      {
+        "property": "levelup-skill",
+        "min": 100,
+        "max": 36,
+        "param": "Blaze"
+      },
+      {
+        "property": "death-skill",
+        "min": 100,
+        "max": 48,
+        "param": "Meteor"
+      },
+      {
+        "property": "ignore-ac",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "pierce-fire",
+        "min": 20,
+        "max": 20
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword49",
+    "name": {
+      "ko": "조화",
+      "en": "Harmony"
+    },
+    "runes": [
+      "r03",
+      "r06",
+      "r12",
+      "r18"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 200,
+        "max": 275
+      },
+      {
+        "property": "dmg-elem",
+        "min": 55,
+        "max": 160
+      },
+      {
+        "property": "charged",
+        "min": 25,
+        "max": 20,
+        "param": "Revive"
+      },
+      {
+        "property": "aura",
+        "min": 10,
+        "max": 10,
+        "param": "Vigor"
+      },
+      {
+        "property": "oskill",
+        "min": 2,
+        "max": 6,
+        "param": "Valkyrie"
+      },
+      {
+        "property": "regen-mana",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "light",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword51",
+    "name": {
+      "ko": "참나무의 심장",
+      "en": "Heart of the Oak"
+    },
+    "runes": [
+      "r18",
+      "r26",
+      "r21",
+      "r10"
+    ],
+    "itypes": [
+      "staf",
+      "mace"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "cast2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "charged",
+        "min": 25,
+        "max": 4,
+        "param": "Oak Sage"
+      },
+      {
+        "property": "mana%",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "allskills",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "regen",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "res-all",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "property": "charged",
+        "min": 60,
+        "max": 14,
+        "param": "Raven"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword54",
+    "name": {
+      "ko": "신성한 천둥",
+      "en": "Holy Thunder"
+    },
+    "runes": [
+      "r05",
+      "r08",
+      "r09",
+      "r07"
+    ],
+    "itypes": [
+      "scep"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 60,
+        "max": 60
+      },
+      {
+        "property": "dmg-ltng",
+        "min": 20,
+        "max": 60
+      },
+      {
+        "property": "dmg-max",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "res-ltng",
+        "min": 60,
+        "max": 60
+      },
+      {
+        "property": "res-ltng-max",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "118"
+      },
+      {
+        "property": "charged",
+        "min": 60,
+        "max": 7,
+        "param": "53"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword55",
+    "name": {
+      "ko": "명예",
+      "en": "Honor"
+    },
+    "runes": [
+      "r11",
+      "r01",
+      "r06",
+      "r03",
+      "r12"
+    ],
+    "itypes": [
+      "mele"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 160,
+        "max": 160
+      },
+      {
+        "property": "regen",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "att",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "deadly",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "str",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword59",
+    "name": {
+      "ko": "얼음",
+      "en": "Ice"
+    },
+    "runes": [
+      "r11",
+      "r13",
+      "r31",
+      "r28"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 140,
+        "max": 210
+      },
+      {
+        "property": "aura",
+        "min": 18,
+        "max": 18,
+        "param": "Holy Freeze"
+      },
+      {
+        "property": "extra-cold",
+        "min": 25,
+        "max": 30
+      },
+      {
+        "property": "hit-skill",
+        "min": 25,
+        "max": 22,
+        "param": "Frost Nova"
+      },
+      {
+        "property": "levelup-skill",
+        "min": 100,
+        "max": 40,
+        "param": "Blizzard"
+      },
+      {
+        "property": "pierce-cold",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "gold%/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "25"
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword60",
+    "name": {
+      "ko": "무한",
+      "en": "Infinity"
+    },
+    "runes": [
+      "r30",
+      "r23",
+      "r30",
+      "r24"
+    ],
+    "itypes": [
+      "pole",
+      "spea"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 255,
+        "max": 325
+      },
+      {
+        "property": "move3",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "vit/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "4"
+      },
+      {
+        "property": "aura",
+        "min": 12,
+        "max": 12,
+        "param": "Conviction"
+      },
+      {
+        "property": "kill-skill",
+        "min": 50,
+        "max": 20,
+        "param": "Chain Lightning"
+      },
+      {
+        "property": "pierce-ltng",
+        "min": 45,
+        "max": 55
+      },
+      {
+        "property": "charged",
+        "min": 30,
+        "max": 21,
+        "param": "Cyclone Armor"
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword62",
+    "name": {
+      "ko": "통찰",
+      "en": "Insight"
+    },
+    "runes": [
+      "r08",
+      "r03",
+      "r07",
+      "r12"
+    ],
+    "itypes": [
+      "pole",
+      "staf",
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 200,
+        "max": 260
+      },
+      {
+        "property": "att%",
+        "min": 180,
+        "max": 250
+      },
+      {
+        "property": "mag%",
+        "min": 23,
+        "max": 23
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 6,
+        "param": "Critical Strike"
+      },
+      {
+        "property": "cast2",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "aura",
+        "min": 12,
+        "max": 17,
+        "param": "Meditation"
+      },
+      {
+        "property": "all-stats",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword65",
+    "name": {
+      "ko": "왕의 은총",
+      "en": "King's Grace"
+    },
+    "runes": [
+      "r11",
+      "r08",
+      "r10"
+    ],
+    "itypes": [
+      "swor",
+      "scep"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "att",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "dmg-demon",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "dmg-undead",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "att-demon",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "att-undead",
+        "min": 100,
+        "max": 100
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword66",
+    "name": {
+      "ko": "왕 시해자",
+      "en": "Kingslayer"
+    },
+    "runes": [
+      "r23",
+      "r22",
+      "r25",
+      "r19"
+    ],
+    "itypes": [
+      "swor",
+      "axe"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "swing2",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "dmg%",
+        "min": 230,
+        "max": 270
+      },
+      {
+        "property": "reduce-ac",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "crush",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "openwounds",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 1,
+        "param": "Vengeance"
+      },
+      {
+        "property": "gold%",
+        "min": 40,
+        "max": 40
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword69",
+    "name": {
+      "ko": "마지막 소원",
+      "en": "Last Wish"
+    },
+    "runes": [
+      "r31",
+      "r23",
+      "r31",
+      "r29",
+      "r31",
+      "r30"
+    ],
+    "itypes": [
+      "swor",
+      "hamm",
+      "axe"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 330,
+        "max": 375
+      },
+      {
+        "property": "att-skill",
+        "min": 20,
+        "max": 20,
+        "param": "Charged Bolt"
+      },
+      {
+        "property": "hit-skill",
+        "min": 10,
+        "max": 18,
+        "param": "Life Tap"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 6,
+        "max": 11,
+        "param": "Fade"
+      },
+      {
+        "property": "crush",
+        "min": 40,
+        "max": 50
+      },
+      {
+        "property": "mag%/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "4"
+      },
+      {
+        "property": "aura",
+        "min": 17,
+        "max": 17,
+        "param": "Might"
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword71",
+    "name": {
+      "ko": "집행자",
+      "en": "Lawbringer"
+    },
+    "runes": [
+      "r11",
+      "r20",
+      "r18"
+    ],
+    "itypes": [
+      "swor",
+      "hamm",
+      "scep"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-cold",
+        "min": 130,
+        "max": 180
+      },
+      {
+        "property": "dmg-fire",
+        "min": 150,
+        "max": 210
+      },
+      {
+        "property": "aura",
+        "min": 16,
+        "max": 18,
+        "param": "Sanctuary"
+      },
+      {
+        "property": "hit-skill",
+        "min": 20,
+        "max": 15,
+        "param": "Decrepify"
+      },
+      {
+        "property": "ac-miss",
+        "min": 200,
+        "max": 250
+      },
+      {
+        "property": "rip",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "reduce-ac",
+        "min": 50,
+        "max": 50
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword72",
+    "name": {
+      "ko": "잎새",
+      "en": "Leaf"
+    },
+    "runes": [
+      "r03",
+      "r08"
+    ],
+    "itypes": [
+      "staf"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "fireskill",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "ac/lvl",
+        "min": 16,
+        "max": 16
+      },
+      {
+        "property": "res-cold",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "41"
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "36"
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "37"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword74",
+    "name": {
+      "ko": "용맹",
+      "en": "Lionheart"
+    },
+    "runes": [
+      "r15",
+      "r17",
+      "r19"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "str",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "vit",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "dex",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "dmg%",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "hp",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "res-all",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword75",
+    "name": {
+      "ko": "전승",
+      "en": "Lore"
+    },
+    "runes": [
+      "r09",
+      "r12"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "enr",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "light",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "mana-kill",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword81",
+    "name": {
+      "ko": "악의",
+      "en": "Malice"
+    },
+    "runes": [
+      "r06",
+      "r01",
+      "r05"
+    ],
+    "itypes": [
+      "mele"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "openwounds",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "dmg-ac",
+        "min": -100,
+        "max": -100
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "dmg%",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "light",
+        "min": -1,
+        "max": -1
+      },
+      {
+        "property": "regen",
+        "min": -5,
+        "max": -5
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword82",
+    "name": {
+      "ko": "선율",
+      "en": "Melody"
+    },
+    "runes": [
+      "r13",
+      "r18",
+      "r04"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "skilltab",
+        "min": 3,
+        "max": 3,
+        "param": "0"
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "9"
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "13"
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "17"
+      },
+      {
+        "property": "dmg-undead",
+        "min": 300,
+        "max": 300
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword83",
+    "name": {
+      "ko": "기억",
+      "en": "Memory"
+    },
+    "runes": [
+      "r17",
+      "r16",
+      "r12",
+      "r05"
+    ],
+    "itypes": [
+      "staf"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "mana%",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "red-mag",
+        "min": 7,
+        "max": 7
+      },
+      {
+        "property": "ac%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "cast2",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "sor",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "58"
+      },
+      {
+        "property": "skill",
+        "min": 2,
+        "max": 2,
+        "param": "42"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword84",
+    "name": {
+      "ko": "안개",
+      "en": "Mist"
+    },
+    "runes": [
+      "r32",
+      "r13",
+      "r25",
+      "r10",
+      "r06"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "allskills",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "dmg%",
+        "min": 325,
+        "max": 375
+      },
+      {
+        "property": "aura",
+        "min": 8,
+        "max": 12,
+        "param": "Concentration"
+      },
+      {
+        "property": "pierce",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "vit",
+        "min": 24,
+        "max": 24
+      },
+      {
+        "property": "res-all",
+        "min": 40,
+        "max": 40
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword87",
+    "name": {
+      "ko": "신화",
+      "en": "Myth"
+    },
+    "runes": [
+      "r15",
+      "r11",
+      "r04"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 10,
+        "max": 1,
+        "param": "Taunt"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 3,
+        "max": 1,
+        "param": "Howl"
+      },
+      {
+        "property": "bar",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "regen",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword88",
+    "name": {
+      "ko": "구렁텅이",
+      "en": "Nadir"
+    },
+    "runes": [
+      "r04",
+      "r03"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "ac",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "light",
+        "min": -3,
+        "max": -3
+      },
+      {
+        "property": "charged",
+        "min": 9,
+        "max": 13,
+        "param": "264"
+      },
+      {
+        "property": "gold%",
+        "min": -33,
+        "max": -33
+      },
+      {
+        "property": "str",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword91",
+    "name": {
+      "ko": "서약",
+      "en": "Oath"
+    },
+    "runes": [
+      "r13",
+      "r21",
+      "r23",
+      "r17"
+    ],
+    "itypes": [
+      "swor",
+      "axe",
+      "mace"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 210,
+        "max": 340
+      },
+      {
+        "property": "swing1",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "hit-skill",
+        "min": 30,
+        "max": 20,
+        "param": "Bone Spirit"
+      },
+      {
+        "property": "charged",
+        "min": 14,
+        "max": 17,
+        "param": "IronGolem"
+      },
+      {
+        "property": "charged",
+        "min": 20,
+        "max": 16,
+        "param": "Heart of Wolverine"
+      },
+      {
+        "property": "abs-mag",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "property": "indestruct",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword92",
+    "name": {
+      "ko": "순종",
+      "en": "Obedience"
+    },
+    "runes": [
+      "r15",
+      "r18",
+      "r10",
+      "r05",
+      "r19"
+    ],
+    "itypes": [
+      "pole",
+      "spea"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 370,
+        "max": 370
+      },
+      {
+        "property": "crush",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "kill-skill",
+        "min": 30,
+        "max": 21,
+        "param": "enchant"
+      },
+      {
+        "property": "pierce-fire",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "ac",
+        "min": 200,
+        "max": 300
+      },
+      {
+        "property": "balance3",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "res-all",
+        "min": 20,
+        "max": 30
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword94",
+    "name": {
+      "ko": "집착",
+      "en": "Obsession"
+    },
+    "runes": [
+      "r33",
+      "r24",
+      "r20",
+      "r17",
+      "r16",
+      "r04"
+    ],
+    "itypes": [
+      "staf"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "allskills",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "property": "gethit-skill",
+        "min": 24,
+        "max": 10,
+        "param": "Weaken"
+      },
+      {
+        "property": "cast3",
+        "min": 65,
+        "max": 65
+      },
+      {
+        "property": "balance3",
+        "min": 60,
+        "max": 60
+      },
+      {
+        "property": "res-all",
+        "min": 60,
+        "max": 70
+      },
+      {
+        "property": "hp%",
+        "min": 15,
+        "max": 25
+      },
+      {
+        "property": "regen-mana",
+        "min": 15,
+        "max": 30
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword95",
+    "name": {
+      "ko": "열정",
+      "en": "Passion"
+    },
+    "runes": [
+      "r14",
+      "r09",
+      "r02",
+      "r20"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 160,
+        "max": 210
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 1,
+        "param": "Zeal"
+      },
+      {
+        "property": "att%",
+        "min": 50,
+        "max": 80
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 1,
+        "param": "Berserk"
+      },
+      {
+        "property": "swing2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "charged",
+        "min": 12,
+        "max": 3,
+        "param": "Heart of Wolverine"
+      },
+      {
+        "property": "stupidity",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword97",
+    "name": {
+      "ko": "귀감",
+      "en": "Pattern"
+    },
+    "runes": [
+      "r07",
+      "r09",
+      "r10"
+    ],
+    "itypes": [
+      "h2h"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "att%",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "dmg%",
+        "min": 40,
+        "max": 80
+      },
+      {
+        "property": "dmg-fire",
+        "min": 12,
+        "max": 32
+      },
+      {
+        "property": "res-all",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "str",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "property": "dex",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "property": "block2",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword98",
+    "name": {
+      "ko": "평화",
+      "en": "Peace"
+    },
+    "runes": [
+      "r13",
+      "r10",
+      "r11"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 2,
+        "max": 15,
+        "param": "Valkyrie"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 4,
+        "max": 5,
+        "param": "Slow Missiles"
+      },
+      {
+        "property": "ama",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "oskill",
+        "min": 2,
+        "max": 2,
+        "param": "Critical Strike"
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword99",
+    "name": {
+      "ko": "이성의 목소리",
+      "en": "Voice of Reason"
+    },
+    "runes": [
+      "r20",
+      "r18",
+      "r01",
+      "r02"
+    ],
+    "itypes": [
+      "swor",
+      "mace"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-demon",
+        "min": 220,
+        "max": 350
+      },
+      {
+        "property": "dmg-undead",
+        "min": 280,
+        "max": 300
+      },
+      {
+        "property": "dmg-cold",
+        "min": 100,
+        "max": 220
+      },
+      {
+        "property": "pierce-cold",
+        "min": 24,
+        "max": 24
+      },
+      {
+        "property": "hit-skill",
+        "min": 18,
+        "max": 20,
+        "param": "Ice Blast"
+      },
+      {
+        "property": "hit-skill",
+        "min": 15,
+        "max": 13,
+        "param": "Frozen Orb"
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword103",
+    "name": {
+      "ko": "불사조",
+      "en": "Phoenix"
+    },
+    "runes": [
+      "r26",
+      "r26",
+      "r28",
+      "r31"
+    ],
+    "itypes": [
+      "weap",
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 350,
+        "max": 400
+      },
+      {
+        "property": "ac-miss",
+        "min": 350,
+        "max": 400
+      },
+      {
+        "property": "hit-skill",
+        "min": 40,
+        "max": 22,
+        "param": "Firestorm"
+      },
+      {
+        "property": "levelup-skill",
+        "min": 100,
+        "max": 40,
+        "param": "Blaze"
+      },
+      {
+        "property": "pierce-fire",
+        "min": 28,
+        "max": 28
+      },
+      {
+        "property": "aura",
+        "min": 10,
+        "max": 15,
+        "param": "Redemption"
+      },
+      {
+        "property": "abs-fire",
+        "min": 15,
+        "max": 21
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword106",
+    "name": {
+      "ko": "역병",
+      "en": "Plague"
+    },
+    "runes": [
+      "r32",
+      "r13",
+      "r22"
+    ],
+    "itypes": [
+      "swor",
+      "knif",
+      "h2h"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 220,
+        "max": 320
+      },
+      {
+        "property": "gethit-skill",
+        "min": 20,
+        "max": 12,
+        "param": "Lower Resist"
+      },
+      {
+        "property": "hit-skill",
+        "min": 25,
+        "max": 15,
+        "param": "Poison Nova"
+      },
+      {
+        "property": "pierce-pois",
+        "min": 23,
+        "max": 23
+      },
+      {
+        "property": "deadly/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "3"
+      },
+      {
+        "property": "aura",
+        "min": 13,
+        "max": 17,
+        "param": "Cleansing"
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 2
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword109",
+    "name": {
+      "ko": "긍지",
+      "en": "Pride"
+    },
+    "runes": [
+      "r32",
+      "r29",
+      "r16",
+      "r28"
+    ],
+    "itypes": [
+      "pole",
+      "spea"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-dem/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "8"
+      },
+      {
+        "property": "dmg-ltng",
+        "min": 50,
+        "max": 280
+      },
+      {
+        "property": "att%",
+        "min": 260,
+        "max": 300
+      },
+      {
+        "property": "aura",
+        "min": 16,
+        "max": 20,
+        "param": "Concentration"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 25,
+        "max": 17,
+        "param": "Fire Wall"
+      },
+      {
+        "property": "regen",
+        "min": 8,
+        "max": 8
+      },
+      {
+        "property": "gold%/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "15"
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword110",
+    "name": {
+      "ko": "원칙",
+      "en": "Principle"
+    },
+    "runes": [
+      "r08",
+      "r25",
+      "r02"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 100,
+        "max": 5,
+        "param": "Holy Bolt"
+      },
+      {
+        "property": "pal",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "hp",
+        "min": 100,
+        "max": 150
+      },
+      {
+        "property": "dmg-undead",
+        "min": 50,
+        "max": 50
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword112",
+    "name": {
+      "ko": "신중",
+      "en": "Prudence"
+    },
+    "runes": [
+      "r23",
+      "r03"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac%",
+        "min": 140,
+        "max": 170
+      },
+      {
+        "property": "red-mag",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "red-dmg",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 35
+      },
+      {
+        "property": "balance2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "rep-dur",
+        "min": 0,
+        "max": 0,
+        "param": "25"
+      },
+      {
+        "property": "light",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword116",
+    "name": {
+      "ko": "광휘",
+      "en": "Radiance"
+    },
+    "runes": [
+      "r04",
+      "r12",
+      "r06"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "light",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "enr",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "vit",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "red-mag",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "mana",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 75
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword117",
+    "name": {
+      "ko": "비",
+      "en": "Rain"
+    },
+    "runes": [
+      "r09",
+      "r23",
+      "r06"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 5,
+        "max": 15,
+        "param": "Twister"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 15,
+        "param": "Cyclone Armor"
+      },
+      {
+        "property": "dru",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "mana",
+        "min": 100,
+        "max": 150
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword120",
+    "name": {
+      "ko": "각운",
+      "en": "Rhyme"
+    },
+    "runes": [
+      "r13",
+      "r05"
+    ],
+    "itypes": [
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "block2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "block",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "gold%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "mag%",
+        "min": 25,
+        "max": 25
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword121",
+    "name": {
+      "ko": "균열",
+      "en": "Rift"
+    },
+    "runes": [
+      "r15",
+      "r18",
+      "r20",
+      "r25"
+    ],
+    "itypes": [
+      "pole",
+      "scep"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-mag",
+        "min": 160,
+        "max": 250
+      },
+      {
+        "property": "dmg-fire",
+        "min": 60,
+        "max": 180
+      },
+      {
+        "property": "dmg-to-mana",
+        "min": 38,
+        "max": 38
+      },
+      {
+        "property": "hit-skill",
+        "min": 20,
+        "max": 16,
+        "param": "Tornado"
+      },
+      {
+        "property": "att-skill",
+        "min": 16,
+        "max": 21,
+        "param": "Frozen Orb"
+      },
+      {
+        "property": "charged",
+        "min": 40,
+        "max": 15,
+        "param": "Iron Maiden"
+      },
+      {
+        "property": "all-stats",
+        "min": 5,
+        "max": 10
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword122",
+    "name": {
+      "ko": "성역",
+      "en": "Sanctuary"
+    },
+    "runes": [
+      "r18",
+      "r18",
+      "r23"
+    ],
+    "itypes": [
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "block",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "block2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "ac%",
+        "min": 130,
+        "max": 160
+      },
+      {
+        "property": "ac-miss",
+        "min": 250,
+        "max": 250
+      },
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 70
+      },
+      {
+        "property": "balance2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "charged",
+        "min": 60,
+        "max": 12,
+        "param": "Slow Missiles"
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword126",
+    "name": {
+      "ko": "침묵",
+      "en": "Silence"
+    },
+    "runes": [
+      "r14",
+      "r02",
+      "r15",
+      "r24",
+      "r03",
+      "r26"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "manasteal",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "property": "stupidity",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "dmg%",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "swing2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "res-all",
+        "min": 75,
+        "max": 75
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "balance2",
+        "min": 20,
+        "max": 20
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword128",
+    "name": {
+      "ko": "연기",
+      "en": "Smoke"
+    },
+    "runes": [
+      "r04",
+      "r17"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac-miss",
+        "min": 250,
+        "max": 250
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 75
+      },
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "balance2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "light",
+        "min": -1,
+        "max": -1
+      },
+      {
+        "property": "charged",
+        "min": 18,
+        "max": 6,
+        "param": "72"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword130",
+    "name": {
+      "ko": "영혼",
+      "en": "Spirit"
+    },
+    "runes": [
+      "r07",
+      "r10",
+      "r09",
+      "r11"
+    ],
+    "itypes": [
+      "swor",
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "balance3",
+        "min": 55,
+        "max": 55
+      },
+      {
+        "property": "mana",
+        "min": 89,
+        "max": 112
+      },
+      {
+        "property": "ac-miss",
+        "min": 250,
+        "max": 250
+      },
+      {
+        "property": "vit",
+        "min": 22,
+        "max": 22
+      },
+      {
+        "property": "cast3",
+        "min": 25,
+        "max": 35
+      },
+      {
+        "property": "abs-mag",
+        "min": 3,
+        "max": 8
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword131",
+    "name": {
+      "ko": "광채",
+      "en": "Splendor"
+    },
+    "runes": [
+      "r05",
+      "r17"
+    ],
+    "itypes": [
+      "shld"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "light",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "gold%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "mag%",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "ac%",
+        "min": 60,
+        "max": 100
+      },
+      {
+        "property": "block2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "cast2",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword133",
+    "name": {
+      "ko": "잠행",
+      "en": "Stealth"
+    },
+    "runes": [
+      "r07",
+      "r05"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "red-mag",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "dex",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "property": "stam",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "move2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "cast2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "balance2",
+        "min": 25,
+        "max": 25
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword134",
+    "name": {
+      "ko": "강철",
+      "en": "Steel"
+    },
+    "runes": [
+      "r03",
+      "r01"
+    ],
+    "itypes": [
+      "swor",
+      "axe",
+      "mace"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "swing2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "dmg-min",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "dmg-max",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "openwounds",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "dmg%",
+        "min": 20,
+        "max": 20
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword137",
+    "name": {
+      "ko": "돌",
+      "en": "Stone"
+    },
+    "runes": [
+      "r13",
+      "r22",
+      "r21",
+      "r17"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "ac%",
+        "min": 220,
+        "max": 260
+      },
+      {
+        "property": "charged",
+        "min": 16,
+        "max": 16,
+        "param": "Clay Golem"
+      },
+      {
+        "property": "ac-miss",
+        "min": 300,
+        "max": 300
+      },
+      {
+        "property": "charged",
+        "min": 80,
+        "max": 16,
+        "param": "Molten Boulder"
+      },
+      {
+        "property": "str",
+        "min": 16,
+        "max": 16
+      },
+      {
+        "property": "vit",
+        "min": 16,
+        "max": 16
+      },
+      {
+        "property": "balance2",
+        "min": 40,
+        "max": 40
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword139",
+    "name": {
+      "ko": "강함",
+      "en": "Strength"
+    },
+    "runes": [
+      "r11",
+      "r03"
+    ],
+    "itypes": [
+      "mele"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "str",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "dmg%",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "vit",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "crush",
+        "min": 25,
+        "max": 25
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword148",
+    "name": {
+      "ko": "배신",
+      "en": "Treachery"
+    },
+    "runes": [
+      "r13",
+      "r10",
+      "r20"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 25,
+        "max": 15,
+        "param": "Venom"
+      },
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 15,
+        "param": "Fade"
+      },
+      {
+        "property": "ass",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "swing2",
+        "min": 45,
+        "max": 45
+      }
+    ],
+    "patchRelease": "111"
+  },
+  {
+    "key": "Runeword151",
+    "name": {
+      "ko": "불굴의 의지",
+      "en": "Unbending Will"
+    },
+    "runes": [
+      "r19",
+      "r16",
+      "r06",
+      "r02",
+      "r01",
+      "r15"
+    ],
+    "itypes": [
+      "swor"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "skilltab",
+        "min": 3,
+        "max": 3,
+        "param": "12"
+      },
+      {
+        "property": "hit-skill",
+        "min": 18,
+        "max": 18,
+        "param": "Taunt"
+      },
+      {
+        "property": "swing2",
+        "min": 20,
+        "max": 30
+      },
+      {
+        "property": "dmg%",
+        "min": 300,
+        "max": 350
+      },
+      {
+        "property": "red-dmg",
+        "min": 8,
+        "max": 8
+      },
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "lifesteal",
+        "min": 8,
+        "max": 10
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword154",
+    "name": {
+      "ko": "맹독",
+      "en": "Venom"
+    },
+    "runes": [
+      "r07",
+      "r14",
+      "r23"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-pois",
+        "min": 312,
+        "max": 312,
+        "param": "175"
+      },
+      {
+        "property": "ignore-ac",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "charged",
+        "min": 27,
+        "max": 15,
+        "param": "83"
+      },
+      {
+        "property": "charged",
+        "min": 11,
+        "max": 13,
+        "param": "92"
+      },
+      {
+        "property": "manasteal",
+        "min": 7,
+        "max": 7
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword157",
+    "name": {
+      "ko": "공허",
+      "en": "Void"
+    },
+    "runes": [
+      "r10",
+      "r33",
+      "r24"
+    ],
+    "itypes": [
+      "knif"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "cast2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "extra-mag",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "property": "oskill",
+        "min": 1,
+        "max": 3,
+        "param": "Abyss"
+      },
+      {
+        "property": "all-stats",
+        "min": 8,
+        "max": 12
+      },
+      {
+        "property": "charged",
+        "min": 35,
+        "max": 4,
+        "param": "Decrepify"
+      }
+    ]
+  },
+  {
+    "key": "Runeword160",
+    "name": {
+      "ko": "부",
+      "en": "Wealth"
+    },
+    "runes": [
+      "r20",
+      "r18",
+      "r03"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "gold%",
+        "min": 250,
+        "max": 250
+      },
+      {
+        "property": "mag%",
+        "min": 100,
+        "max": 100
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword162",
+    "name": {
+      "ko": "순백",
+      "en": "White"
+    },
+    "runes": [
+      "r14",
+      "r16"
+    ],
+    "itypes": [
+      "wand"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "skilltab",
+        "min": 3,
+        "max": 3,
+        "param": "7"
+      },
+      {
+        "property": "red-mag",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "property": "cast2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "mana",
+        "min": 13,
+        "max": 13
+      },
+      {
+        "property": "skill",
+        "min": 3,
+        "max": 3,
+        "param": "68"
+      },
+      {
+        "property": "skill",
+        "min": 2,
+        "max": 2,
+        "param": "84"
+      },
+      {
+        "property": "skill",
+        "min": 4,
+        "max": 4,
+        "param": "69"
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword163",
+    "name": {
+      "ko": "바람",
+      "en": "Wind"
+    },
+    "runes": [
+      "r29",
+      "r01"
+    ],
+    "itypes": [
+      "mele"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg%",
+        "min": 120,
+        "max": 160
+      },
+      {
+        "property": "swing2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "move2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "reduce-ac",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "hit-skill",
+        "min": 10,
+        "max": 9,
+        "param": "Tornado"
+      },
+      {
+        "property": "charged",
+        "min": 127,
+        "max": 13,
+        "param": "240"
+      },
+      {
+        "property": "balance2",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "patchRelease": "110"
+  },
+  {
+    "key": "Runeword165",
+    "name": {
+      "ko": "지혜",
+      "en": "Wisdom"
+    },
+    "runes": [
+      "r21",
+      "r06",
+      "r02"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "pierce",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "manasteal",
+        "min": 4,
+        "max": 8
+      },
+      {
+        "property": "att%",
+        "min": 15,
+        "max": 25
+      },
+      {
+        "property": "mana-kill",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "enr",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "patchRelease": "D2R Ladder 1",
+    "firstLadderSeason": 1,
+    "lastLadderSeason": 2
+  },
+  {
+    "key": "Runeword168",
+    "name": {
+      "ko": "진노",
+      "en": "Wrath"
+    },
+    "runes": [
+      "r21",
+      "r17",
+      "r30",
+      "r23"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "dmg-demon",
+        "min": 300,
+        "max": 300
+      },
+      {
+        "property": "dmg-undead",
+        "min": 250,
+        "max": 300
+      },
+      {
+        "property": "dmg-ltng",
+        "min": 41,
+        "max": 240
+      },
+      {
+        "property": "dmg-mag",
+        "min": 85,
+        "max": 120
+      },
+      {
+        "property": "hit-skill",
+        "min": 5,
+        "max": 10,
+        "param": "Life Tap"
+      },
+      {
+        "property": "hit-skill",
+        "min": 30,
+        "max": 1,
+        "param": "Decrepify"
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "Previously Ladder Only"
+  },
+  {
+    "key": "Runeword170",
+    "name": {
+      "ko": "서풍",
+      "en": "Zephyr"
+    },
+    "runes": [
+      "r09",
+      "r05"
+    ],
+    "itypes": [
+      "miss"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "move2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "swing2",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "dmg%",
+        "min": 33,
+        "max": 33
+      },
+      {
+        "property": "att",
+        "min": 66,
+        "max": 66
+      },
+      {
+        "property": "gethit-skill",
+        "min": 7,
+        "max": 1,
+        "param": "240"
+      },
+      {
+        "property": "ac",
+        "min": 25,
+        "max": 25
+      }
+    ],
+    "patchRelease": "109"
+  },
+  {
+    "key": "Runeword171",
+    "name": {
+      "ko": "발작",
+      "en": "Hysteria"
+    },
+    "runes": [
+      "r13",
+      "r18",
+      "r02"
+    ],
+    "itypes": [
+      "tors"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "move2",
+        "min": 65,
+        "max": 65
+      },
+      {
+        "property": "stamdrain",
+        "min": 35,
+        "max": 35
+      },
+      {
+        "property": "swing2",
+        "min": 40,
+        "max": 40
+      },
+      {
+        "property": "res-all",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "oskill",
+        "min": 6,
+        "max": 6,
+        "param": "Evade"
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword172",
+    "name": {
+      "ko": "광기",
+      "en": "Mania"
+    },
+    "runes": [
+      "r13",
+      "r18",
+      "r02"
+    ],
+    "itypes": [
+      "weap"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 5,
+        "max": 1,
+        "param": "Quickness"
+      },
+      {
+        "property": "swing2",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "dmg%",
+        "min": 180,
+        "max": 200
+      },
+      {
+        "property": "aura",
+        "min": 1,
+        "max": 1,
+        "param": "Fanaticism"
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword173",
+    "name": {
+      "ko": "모자이크",
+      "en": "Mosaic"
+    },
+    "runes": [
+      "r23",
+      "r25",
+      "r11"
+    ],
+    "itypes": [
+      "h2h"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "skilltab",
+        "min": 2,
+        "max": 2,
+        "param": "20"
+      },
+      {
+        "property": "charge-noconsume",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "swing2",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "dmg%",
+        "min": 200,
+        "max": 250
+      },
+      {
+        "property": "extra-fire",
+        "min": 8,
+        "max": 15
+      },
+      {
+        "property": "extra-cold",
+        "min": 8,
+        "max": 15
+      },
+      {
+        "property": "extra-ltng",
+        "min": 8,
+        "max": 15
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 12
+  },
+  {
+    "key": "Runeword174",
+    "name": {
+      "ko": "탈태",
+      "en": "Metamorphosis"
+    },
+    "runes": [
+      "r16",
+      "r32",
+      "r19"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hit-skill",
+        "min": 100,
+        "max": 1,
+        "param": "Mark of the Bear"
+      },
+      {
+        "property": "hit-skill",
+        "min": 100,
+        "max": 1,
+        "param": "Mark of the Wolf"
+      },
+      {
+        "property": "skilltab",
+        "min": 5,
+        "max": 5,
+        "param": "16"
+      },
+      {
+        "property": "ac%",
+        "min": 50,
+        "max": 80
+      },
+      {
+        "property": "res-all",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "crush",
+        "min": 25,
+        "max": 25
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword175",
+    "name": {
+      "ko": "접지",
+      "en": "Ground"
+    },
+    "runes": [
+      "r13",
+      "r16",
+      "r09"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hp%",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 100
+      },
+      {
+        "property": "res-ltng",
+        "min": 10,
+        "max": 30
+      },
+      {
+        "property": "abs-ltng%",
+        "min": 10,
+        "max": 15
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword176",
+    "name": {
+      "ko": "담금질",
+      "en": "Temper"
+    },
+    "runes": [
+      "r13",
+      "r16",
+      "r08"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hp%",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 100
+      },
+      {
+        "property": "res-fire",
+        "min": 10,
+        "max": 30
+      },
+      {
+        "property": "abs-fire%",
+        "min": 10,
+        "max": 15
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword177",
+    "name": {
+      "ko": "화로",
+      "en": "Hearth"
+    },
+    "runes": [
+      "r13",
+      "r16",
+      "r10"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hp%",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 100
+      },
+      {
+        "property": "res-cold",
+        "min": 10,
+        "max": 30
+      },
+      {
+        "property": "abs-cold%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword178",
+    "name": {
+      "ko": "치료",
+      "en": "Cure"
+    },
+    "runes": [
+      "r13",
+      "r16",
+      "r07"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hp%",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 100
+      },
+      {
+        "property": "res-pois",
+        "min": 10,
+        "max": 30
+      },
+      {
+        "property": "res-pois-len",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "aura",
+        "min": 1,
+        "max": 1,
+        "param": "Cleansing"
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword179",
+    "name": {
+      "ko": "방벽",
+      "en": "Bulwark"
+    },
+    "runes": [
+      "r13",
+      "r16",
+      "r12"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "hp%",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 100
+      },
+      {
+        "property": "red-dmg%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "property": "regen",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "lifesteal",
+        "min": 4,
+        "max": 6
+      }
+    ],
+    "patchRelease": "D2R Ladder 3",
+    "firstLadderSeason": 3,
+    "lastLadderSeason": 14
+  },
+  {
+    "key": "Runeword180",
+    "name": {
+      "ko": "마녀단",
+      "en": "Coven"
+    },
+    "runes": [
+      "r24",
+      "r08",
+      "r16"
+    ],
+    "itypes": [
+      "helm"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 10,
+        "param": "Sigil Lethargy"
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "cast1",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "ac%",
+        "min": 30,
+        "max": 50
+      },
+      {
+        "property": "mag%",
+        "min": 1,
+        "max": 15
+      },
+      {
+        "property": "heal-kill",
+        "min": 1,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "key": "Runeword181",
+    "name": {
+      "ko": "경계",
+      "en": "Vigilance"
+    },
+    "runes": [
+      "r14",
+      "r25"
+    ],
+    "itypes": [
+      "grim",
+      "shld",
+      "head",
+      "ashd"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 10,
+        "param": "Ring of Fire"
+      },
+      {
+        "property": "move2",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "block2",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "hp",
+        "min": 20,
+        "max": 40
+      },
+      {
+        "property": "mana",
+        "min": 20,
+        "max": 40
+      },
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 35
+      },
+      {
+        "property": "ac%",
+        "min": 75,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "key": "Runeword182",
+    "name": {
+      "ko": "의식",
+      "en": "Ritual"
+    },
+    "runes": [
+      "r11",
+      "r13",
+      "r27"
+    ],
+    "itypes": [
+      "knif"
+    ],
+    "etypes": [],
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 13,
+        "max": 1,
+        "param": "Sigil Death"
+      },
+      {
+        "property": "swing1",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "dmg%",
+        "min": 200,
+        "max": 270
+      },
+      {
+        "property": "dmg-demon",
+        "min": 150,
+        "max": 250
+      },
+      {
+        "property": "att%",
+        "min": 200,
+        "max": 260
+      },
+      {
+        "property": "heal-kill",
+        "min": 3,
+        "max": 5
+      },
+      {
+        "property": "rip",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  }
+]
