@@ -22,9 +22,12 @@ export const isMarkdownSection = (s: Section) => MARKDOWN_ROLES.has(s.role);
 /** 마크다운에서 "~" 두 개가 취소선이 되지 않게 (범위 표기 182~225 등) */
 const md = (s: string) => s.replace(/~/g, '\\~');
 
+/** 문구 조각: 변동 수치(variable)는 진하게만 — 마크다운은 글자 색을 못 쓴다 */
+const spanText = (r: Row) => (r.spans ? r.spans.map((x) => (x.tone === 'variable' ? `**${x.text}**` : x.text)).join('') : r.text);
+
 function rowLines(r: Row): string[] {
   const head =
-    r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : r.text;
+    r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : spanText(r);
   return [`- ${r.tone === 'pinned' ? '📌 ' : ''}${head}`, ...(r.children ?? []).map((c) => `  - ${c.text}`)];
 }
 

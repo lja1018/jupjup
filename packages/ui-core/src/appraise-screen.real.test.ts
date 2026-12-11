@@ -67,6 +67,14 @@ describe('rule families', () => {
     expect(section(claws.sections, 'set')?.rows[0]?.text).toBeTruthy();
     expect(section(claws.sections, 'fixed')?.note).toMatch(/^요구 레벨 \d+$/);
     expect(section(claws.sections, 'fixed')!.rows.length).toBeGreaterThan(3);
+    expect(section(claws.sections, 'fixed')!.look).toBe('tooltip');
+  });
+  it('고정 옵션 줄: spans 의 variable = 굴림 범위', () => {
+    const g = itemGroup(screen('전쟁 여행자').groups);
+    const row = section(g.sections, 'fixed')!.rows.find((r) => r.text.startsWith('방어력'))!;
+    expect(row.spans?.filter((s) => s.tone === 'variable').map((s) => s.text)).toEqual(['+150~190%']);
+    const rw = screen('죽숨').groups[0]!.items[0]!;
+    expect(section(rw.detail, 'options')!.look).toBe('tooltip');
   });
 });
 

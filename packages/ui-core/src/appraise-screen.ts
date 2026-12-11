@@ -12,6 +12,7 @@ import {
   type TypeNote,
 } from '@jupjup/core';
 import { createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import type { TooltipLine } from './tooltip';
 import type { AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
 
 export interface AppraiseInput {
@@ -29,6 +30,9 @@ export interface AppraiseInput {
 export function noteLines(note?: string): string[] {
   return (note ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
 }
+
+/** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
+const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, ...(l.full ? { full: l.full } : {}) });
 
 /** 레어·크래프트: 접두·접미 여러 개라 종류 구분 안 함 (매직은 1/1 이라 구분 의미 있음) */
 const BY_SLOT_OFF = new Set(['rare', 'crafted']);
@@ -64,7 +68,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const sections: Section[] = [];
     if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
     if (g.unique) {
-      sections.push({ role: 'fixed', title: '고정 옵션', note: `요구 레벨 ${g.unique.levelReq}`, rows: fmt.uniqueOptions(g.unique, mode).map((text) => ({ text })) });
+      sections.push({ role: 'fixed', title: '고정 옵션', note: `요구 레벨 ${g.unique.levelReq}`, look: 'tooltip', rows: fmt.uniqueOptions(g.unique, mode).map(tooltipRow) });
     }
     const empty: EmptyState | undefined = g.hits.length
       ? undefined
@@ -165,7 +169,7 @@ function runewordItem(v: RunewordView): ResultItem {
       ],
     },
     ...(v.patch ? [{ role: 'patch' as const, rows: [{ text: '추가 패치', value: v.patch }] }] : []),
-    { role: 'options', title: '옵션', rows: v.options.map((text) => ({ text })) },
+    { role: 'options', title: '옵션', look: 'tooltip', rows: v.options.map(tooltipRow) },
     {
       role: 'bases',
       title: '뼈대',

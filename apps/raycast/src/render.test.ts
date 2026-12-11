@@ -23,6 +23,12 @@ describe('raycast markdown', () => {
     const g = group('트랑장');
     expect(itemMarkdown(g, g.items[0]!)).toMatch(/\*\*세트\*\* .+\n\n\*\*고정 옵션\*\* \(요구 레벨 \d+\)\n- /);
   });
+  it('고정 옵션: 변동 수치는 진하게만 (마크다운은 색 없음)', () => {
+    const g = group('전쟁 여행자');
+    const md = g.empty ? emptyMarkdown(g) : itemMarkdown(g, g.items[0]!);
+    expect(md).toContain('- 방어력 **+150\\~190%** 증가');
+    expect(md).toContain('- 힘 +10\n');
+  });
   it('empty group explains no rule hit', () => {
     expect(emptyMarkdown(group('레어 모너크'))).toMatch(/성립하는 것 없음|규칙이 없습니다/);
   });

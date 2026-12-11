@@ -82,3 +82,6 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 [title] { cursor: help; }
 .card.runeword .runes { margin: 4px 0; font-weight: 600; color: #c26e00; }
 .card .opts, .card.runeword .opts { margin: 4px 0 8px; padding-left: 18px; }
+/* 게임 툴팁식 옵션 줄: 불릿 없이 가운데, 변동 수치는 진하게 + 마법 옵션 색 */
+.card .opts.tooltip { list-style: none; padding: 6px 8px; text-align: center; background: var(--bg); border-radius: 6px; line-height: 1.5; }
+.opts.tooltip .var { color: var(--magic); }

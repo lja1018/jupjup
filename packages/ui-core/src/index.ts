@@ -5,3 +5,4 @@
 export * from './format';
 export * from './layout';
 export * from './appraise-screen';
+export * from './tooltip';
