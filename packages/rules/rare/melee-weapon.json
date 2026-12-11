@@ -34,5 +34,85 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rare-melee-2h-ias40",
+    "target": { "types": ["mele"], "qualities": ["rare"], "twoHanded": true, "excludeTypes": ["thro"] },
+    "wanted": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }],
+    "tier": "A",
+    "note": "레어는 노멀→익셉셔널→엘리트 업그레이드가 가능해 모든 베이스가 해당.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_perlevel", "min": 1 },
+              { "stat": "item_tohit_perlevel", "min": 1 },
+              { "stat": "item_maxdamage_percent", "min": 300, "best": 300 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 450, "best": 450 },
+              { "stat": "tohit", "min": 250, "best": 250 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-melee-2h-fools-ed300-ias40-eth",
+    "target": {
+      "types": ["mele"],
+      "qualities": ["rare"],
+      "twoHanded": true,
+      "excludeTypes": ["thro"],
+      "ethereal": true
+    },
+    "wanted": [
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "tier": "A",
+    "note": "레어는 노멀→익셉셔널→엘리트 업그레이드가 가능해 모든 베이스가 해당.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "item_replenish_durability", "min": 1 }, { "wanted": [], "sockets": { "min": 2 } }]
+      }
+    ]
+  },
+  {
+    "id": "rare-melee-2h-ed450-ar-ias40-eth",
+    "target": {
+      "types": ["mele"],
+      "qualities": ["rare"],
+      "twoHanded": true,
+      "excludeTypes": ["thro"],
+      "ethereal": true
+    },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 450, "best": 450 },
+      { "stat": "tohit", "min": 250, "best": 250 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "tier": "A",
+    "note": "레어는 노멀→익셉셔널→엘리트 업그레이드가 가능해 모든 베이스가 해당.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "item_replenish_durability", "min": 1 }, { "wanted": [], "sockets": { "min": 2 } }]
+      }
+    ]
   }
 ]

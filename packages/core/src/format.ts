@@ -183,16 +183,54 @@ export function createFormatter(catalog: Catalog) {
   /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)" */
   function formatStat(s: StatRange, mode: DisplayMode): string {
     const name = t(statLabel(catalog, s.stat, s.param), mode);
+    // 레벨당 방어력: 값은 1/8 단위 (폭풍막이 30 → 레벨당 3.75). 사실상 고정 옵션이라 계수만 표시 (사용자 2026-12-11)
+    if (s.stat === 'item_armor_perlevel') {
+      const per = (v: number) => String(Math.round((v / 8) * 1000) / 1000);
+      const v = s.min === s.max ? per(s.max) : `${per(s.min)}~${per(s.max)}`;
+      return mode === 'en' ? `${name} ${v} per level` : `${name} 레벨당 ${v}`;
+    }
     if (s.chance !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.chance}%)`;
     if (s.charges !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.charges}회)`;
     return `${name} ${range(s.min, s.max)}`;
+  }
+
+  /**
+   * 독 피해: 데이터 값은 프레임(1/25초)당 피해 × 256 단위. 게임 화면 값 = 값 × 지속 프레임 / 256 (반올림)
+   * 예) 작은 부적 "질병의" 299 × 150 / 256 = 175 (6초)
+   */
+  const poisonShown = (internal: number, frames: number) => Math.round((internal * frames) / 256);
+  /** 독 최대 피해 내부값 → 화면 값. 그 값을 갖는 접사들의 지속시간이 모두 같을 때만 (아니면 undefined) */
+  const poisonFrames = new Map<number, Set<number>>();
+  for (const a of catalog.data.affixes) {
+    if (a.frequency === 0) continue;
+    for (const m of a.mods) {
+      if (m.property !== 'dmg-pois' || m.param === undefined) continue;
+      const set = poisonFrames.get(m.max) ?? new Set<number>();
+      set.add(Number(m.param));
+      poisonFrames.set(m.max, set);
+    }
+  }
+  function poisonValue(stat: string, v: number): number {
+    if (stat !== 'poisonmaxdam') return v;
+    const frames = poisonFrames.get(v);
+    return frames?.size === 1 ? poisonShown(v, [...frames][0]!) : v;
+  }
+
+  /** "최소 독 피해 299, 최대 독 피해 299, 지속 150" → "독 피해 175 (6초)" */
+  function formatPoison(stats: StatRange[], mode: DisplayMode): string | undefined {
+    const max = stats.find((s) => s.stat === 'poisonmaxdam');
+    const len = stats.find((s) => s.stat === 'poisonlength');
+    if (!max || !len || len.max <= 0) return undefined;
+    const name = mode === 'en' ? 'Poison Damage' : '독 피해';
+    const sec = Math.round((len.max / 25) * 10) / 10;
+    return `${name} ${range(poisonShown(max.min, len.max), poisonShown(max.max, len.max))} (${sec}${mode === 'en' ? 's' : '초'})`;
   }
 
   /** 한 접사의 옵션들을 한 줄로 (묶음은 "택1: a / b") */
   function formatMods(mods: ResolvedMod[], mode: DisplayMode): string {
     return mods
       .map((m) => {
-        if (m.kind === 'stats') return m.stats.map((s) => formatStat(s, mode)).join(', ');
+        if (m.kind === 'stats') return formatPoison(m.stats, mode) ?? m.stats.map((s) => formatStat(s, mode)).join(', ');
         if (m.kind === 'group') {
           const inner = m.candidates.map((c) => formatMods([c], mode)).join(' / ');
           return m.mode === 'all' ? inner : `택1: ${inner}`;
@@ -261,15 +299,16 @@ export function createFormatter(catalog: Catalog) {
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
     // 색 변경 조건: 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    const best = c.best !== undefined ? poisonValue(c.stat, c.best) : undefined;
     const v = c.colored && (c.min ?? 0) <= 1 && c.max === undefined
       ? ''
       : perfect
-      ? `${c.best}${c.max !== undefined && isPercent(c.stat) ? '%' : ''}${short ? '' : ' (으뜸)'}`
-      : c.min !== undefined && c.max !== undefined ? range(c.min, c.max)
-      : c.min !== undefined ? `${c.min}+`
+      ? `${best}${c.max !== undefined && isPercent(c.stat) ? '%' : ''}${short ? '' : ' (으뜸)'}`
+      : c.min !== undefined && c.max !== undefined ? range(poisonValue(c.stat, c.min), poisonValue(c.stat, c.max))
+      : c.min !== undefined ? `${poisonValue(c.stat, c.min)}+`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
-    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${c.best !== undefined && !perfect ? ` (으뜸 ${c.best})` : ''}${
+    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${best !== undefined && !perfect ? ` (으뜸 ${best})` : ''}${
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }

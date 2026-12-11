@@ -258,6 +258,11 @@ export interface UniqueItemRecord {
   /** 세트 아이템: 세트 이름 */
   setKey?: string;
   setName?: LocalizedString;
+  /**
+   * 세트 아이템 부분 보너스 (SetItems aprop{n}a/b): 같은 세트 items 개 착용 시 붙는 옵션.
+   * 여기에 방어 % 가 있으면 방어력은 베이스 최대 + 1 고정 (사용자 확인 2026-12-11, 예: 불멸왕의 영혼집 601 + 400 = 1001)
+   */
+  setBonus?: { items: number; mods: AffixModRecord[] }[];
   firstLadderSeason?: number;
   lastLadderSeason?: number;
 }

@@ -10,6 +10,8 @@ export interface RuleTarget {
   qualities?: Quality[];
   /** 한손 무기만 (양손 무기·바바리안 한손 가능 양손검 제외). 베이스의 twoHanded 로 판정 */
   oneHanded?: true;
+  /** 양손 무기만 (바바리안 한손 가능 양손검 포함). 베이스의 twoHanded 로 판정 — oneHanded 와 함께 쓰지 않음 */
+  twoHanded?: true;
   /** 제외할 종류 (하위 포함, 예: 투척 무기 thro) */
   excludeTypes?: string[];
   /** 에테리얼 아이템 (접사가 아닌 드랍 속성). 내구도 없는 베이스는 불가 */

@@ -6,6 +6,7 @@ import { appraise, type AppraisedRule } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
 import { searchItems, TYPE_ALIASES, baseAliases, type ItemSearchResult } from './type-labels';
+import { squash } from '../i18n/text';
 
 /**
  * 키워드 한 줄 감정 ("매직 모너크", "에테 콜블", "유니크 장갑").
@@ -66,7 +67,6 @@ export function parseKeywords(input: string): KeywordQuery {
   return { ...(quality ? { quality } : {}), ethereal, text: rest.join(' ') };
 }
 
-const squash = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 
 /** 검색어와 이름(또는 별칭)이 정확히 같은 항목이 있으면 그것만, 없으면 앞에서부터 limit 개 */
 export function pickItems(catalog: Catalog, text: string, limit = 6): ItemSearchResult[] {

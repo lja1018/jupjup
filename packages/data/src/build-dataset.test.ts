@@ -223,6 +223,11 @@ describe('uniques (UniqueItems + SetItems)', () => {
     expect(kira.mods).toEqual([{ property: 'res-all', min: 50, max: 70 }, { property: 'hp', min: 10, max: 20 }]);
     expect(kira).toMatchObject({ level: 77, levelReq: 67, spawnable: true });
     expect(ds.uniques[1]!.setKey).toBe('Test Set');
+    expect(ds.uniques[1]!.setBonus).toEqual([
+      { items: 2, mods: [{ property: 'ac%', min: 50, max: 50 }] },
+      { items: 3, mods: [{ property: 'res-fire', min: 10, max: 20 }] },
+    ]);
+    expect(ds.uniques[0]!.setBonus).toBeUndefined();
   });
 });
 

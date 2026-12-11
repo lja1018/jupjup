@@ -126,7 +126,9 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
   const issues = useMemo(() => (edit && schema.ok ? validateRule(catalog, cleanRule(edit)) : []), [edit, schema]);
 
   const eligibility = useMemo(() => {
-    if (!edit || edit.wanted.length === 0 || !edit.target.types) return [];
+    // 옵션 없이 소켓·방어력만 거는 규칙(예: 노멀 3소켓)도 베이스별로 걸러 보여 준다
+    if (!edit || !edit.target.types) return [];
+    if (edit.wanted.length === 0 && edit.sockets?.min === undefined && edit.defense === undefined) return [];
     // 가능한 베이스 먼저 (같은 판정 안에서는 원래 순서 = 노멀→익셉셔널→엘리트)
     return ruleBaseEligibility(catalog, cleanRule(edit)).sort((a, b) => Number(b.ok) - Number(a.ok));
   }, [edit]);
@@ -265,9 +267,17 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
               <input
                 type="checkbox"
                 checked={edit.target.oneHanded === true}
-                onChange={(e) => update((r) => { r.target.oneHanded = e.target.checked ? true : undefined; })}
+                onChange={(e) => update((r) => { r.target.oneHanded = e.target.checked ? true : undefined; if (e.target.checked) r.target.twoHanded = undefined; })}
               />
               한손 무기만 (양손 무기·양손검 제외)
+            </label>
+            <label className="row" style={{ marginBottom: 10 }}>
+              <input
+                type="checkbox"
+                checked={edit.target.twoHanded === true}
+                onChange={(e) => update((r) => { r.target.twoHanded = e.target.checked ? true : undefined; if (e.target.checked) r.target.oneHanded = undefined; })}
+              />
+              양손 무기만 (양손검 포함)
             </label>
             <label className="row" style={{ marginBottom: 10 }}>
               <input
@@ -414,7 +424,7 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                           ) : e.reason === 'excluded' ? (
                             <span className="err">불가 — 제외 종류</span>
                           ) : e.reason === 'hands' ? (
-                            <span className="err">불가 — 양손 무기</span>
+                            <span className="err">{edit.target.twoHanded ? '불가 — 한손 무기' : '불가 — 양손 무기'}</span>
                           ) : e.reason === 'sockets' ? (
                             <span className="err">불가 — 베이스 소켓 부족</span>
                           ) : (

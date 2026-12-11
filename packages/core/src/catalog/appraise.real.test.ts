@@ -183,6 +183,14 @@ describe('ruleBaseEligibility', () => {
     expect(by('uar').minItemLevel).toBeUndefined();
     expect(res.filter((r) => r.ok)).toHaveLength(6 + 9 + 6);
   });
+
+  it('socket-only rule (no options): bases that cannot reach the socket count are excluded', async () => {
+    const { ruleBaseEligibility } = await import('./eligibility');
+    const res = ruleBaseEligibility(catalog, { id: 't', target: { types: ['h2h2'], qualities: ['normal'] }, wanted: [], sockets: { min: 3, max: 3 }, tier: 'A' });
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) expect(r.ok, r.base.code).toBe(r.base.maxSockets >= 3);
+    expect(res.some((r) => !r.ok && r.reason === 'sockets')).toBe(true);
+  });
 });
 
 describe('magic orb rules + Larzuk sockets', () => {
@@ -376,6 +384,16 @@ describe('normal quality (노멀·상급)', () => {
     const c = checkRule(catalog, byId('normal-paladin-shield-allres40-3os'), { typeCode: 'ashd', quality: 'normal' });
     expect(c).toMatchObject({ ok: true, socketsVia: 'normal' });
   });
+
+  it('every normal claw rule (expanded) is satisfiable on every target base', () => {
+    const claws = userRules.filter((r) => r.id.startsWith('normal-claw-'));
+    expect(claws.length).toBeGreaterThan(10);
+    for (const r of claws) {
+      const queries = r.target.bases?.length ? r.target.bases.map((baseCode) => ({ baseCode })) : [{ typeCode: 'h2h2' }];
+      const ok = queries.every((q) => checkRule(catalog, r, { ...q, quality: 'normal' }).ok);
+      expect(ok, r.id).toBe(true);
+    }
+  });
   it('bases target: only listed bases', () => {
     const r = byId('normal-paladin-shield-targe-vortex-ed-ar-4os');
     expect(checkRule(catalog, r, { baseCode: 'paf', quality: 'normal' }).ok).toBe(true);
@@ -392,6 +410,24 @@ describe('set / unique (uniques.json)', async () => {
     expect(uniqueDefense(catalog, item("Trang-Oul's Girth"))).toMatchObject({ min: 134, max: 166 });
     expect(uniqueDefense(catalog, item("Trang-Oul's Wing"), { upgraded: true })).toMatchObject({ max: 271, baseCode: 'nee' });
     expect(uniqueDefense(catalog, item('Herald of Zakarum'), { upgraded: true, ethereal: true })?.max).toBe(867);
+  });
+
+  it('set item with ED only in its partial set bonus: base max + 1 (user example 2026-12-11)', () => {
+    const cage = item("Immortal King's Soul Cage"); // 세이크리드 아머 487~600, +400 방어
+    expect(uniqueDefense(catalog, { ...cage, setBonus: undefined })).toMatchObject({ min: 887, max: 1000 });
+    const withBonus = { ...cage, setBonus: [{ items: 2, mods: [{ property: 'ac%', min: 50, max: 50 }] }] };
+    expect(uniqueDefense(catalog, withBonus)).toMatchObject({ min: 1001, max: 1001 });
+  });
+
+  it('ED items: base max + 1, re-rolled after upgrade (user example 2026-12-11)', () => {
+    // 마수: (11+1) × 1.3 + 10 = 25 (방상 20~30 이라 최소는 × 1.2)
+    expect(uniqueDefense(catalog, item('Magefist'))).toMatchObject({ min: 24, max: 25, baseCode: 'tgl' });
+    // 업글(앱은 엘리트까지 바로): 크루세이더 건틀릿 59~68 다시 굴림, +1 없음 → 59 × 1.2 + 10 = 80 ~ 68 × 1.3 + 10 = 98
+    expect(uniqueDefense(catalog, item('Magefist'), { upgraded: true })).toMatchObject({ min: 80, max: 98, baseCode: 'utg' });
+    // 에테: (11+1) × 1.5 = 18 → × 1.3 = 23 → + 10 = 33
+    expect(uniqueDefense(catalog, item('Magefist'), { ethereal: true })?.max).toBe(33);
+    // 에테 + 업글: 크루세이더 건틀릿 59~68 → × 1.5 내림 88~102 → × 1.2~1.3 내림 105~132 → + 10 = 115~142
+    expect(uniqueDefense(catalog, item('Magefist'), { upgraded: true, ethereal: true })).toMatchObject({ min: 115, max: 142, baseCode: 'utg' });
   });
 
   it('user set/unique rules are satisfiable, and fail when pushed past the data', () => {
@@ -428,5 +464,20 @@ describe('normal socket/defense rules', () => {
   });
   it('amazon bow 4os needs +3 bow skills (auto mod)', () => {
     expect(checkRule(catalog, byId('normal-amazon-bow-4os'), { baseCode: 'amb', quality: 'normal' }).ok).toBe(true);
+  });
+});
+
+describe('rare two-handed melee (user 2026-12-11)', () => {
+  const ids = userRules.filter((r) => r.id.startsWith('rare-melee-2h-')).map((r) => r.id);
+  it('every expanded combo is satisfiable on an elite two-hander and excluded on a one-hander', () => {
+    expect(ids.length).toBe(2 + 2 + 2);
+    for (const id of ids) {
+      // 글로리어스 액스(7gi, 엘리트 양손 도끼) 가능 / 버서커 액스(7wa, 한손) 제외
+      expect(checkRule(catalog, byId(id), { baseCode: '7gi', quality: 'rare' }).ok, id).toBe(true);
+      expect(checkRule(catalog, byId(id), { baseCode: '7wa', quality: 'rare' }), id).toMatchObject({ ok: false, targetReason: 'hands' });
+    }
+  });
+  it('upgradeable lower tiers count too (normal two-hander)', () => {
+    expect(checkRule(catalog, byId('rare-melee-2h-ias40~1.1'), { baseCode: 'gix', quality: 'rare' }).ok).toBe(true);
   });
 });
