@@ -411,6 +411,8 @@ describe('set / unique (uniques.json)', async () => {
     expect(uniqueDefense(catalog, item('Magefist'), { upgraded: true })).toMatchObject({ min: 80, max: 98, baseCode: 'utg' });
     // 에테: (11+1) × 1.5 = 18 → × 1.3 = 23 → + 10 = 33
     expect(uniqueDefense(catalog, item('Magefist'), { ethereal: true })?.max).toBe(33);
+    // 에테 + 업글: 크루세이더 건틀릿 59~68 → × 1.5 내림 88~102 → × 1.2~1.3 내림 105~132 → + 10 = 115~142
+    expect(uniqueDefense(catalog, item('Magefist'), { upgraded: true, ethereal: true })).toMatchObject({ min: 115, max: 142, baseCode: 'utg' });
   });
 
   it('user set/unique rules are satisfiable, and fail when pushed past the data', () => {
