@@ -311,9 +311,16 @@ export function createFormatter(catalog: Catalog) {
     // 으뜸(데이터 최대치)만 인정하는 조건은 "17" — "17+" 처럼 낮은 값도 되는 것처럼 보이지 않게.
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
-    // 색 변경 조건: 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 숫자를 붙이지 않는다 — "피 1+" 가 아니라 "피".
+    // 화면(short)은 이름만, 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
+    // 색 변경 조건도 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    const anyValue = c.min !== undefined && c.min <= 1 && c.max === undefined;
     const best = c.best !== undefined ? poisonValue(c.stat, c.best) : undefined;
-    const v = c.colored && (c.min ?? 0) <= 1 && c.max === undefined
+    const bestNote = best !== undefined && best > 1 ? `으뜸 ${best}` : undefined;
+    const tail = anyValue
+      ? short ? '' : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
+      : best !== undefined && !perfect ? ` (으뜸 ${best})` : '';
+    const v = anyValue
       ? ''
       : perfect
       ? `${best}${c.max !== undefined && isPercent(c.stat) ? '%' : ''}${short ? '' : ' (으뜸)'}`
@@ -321,7 +328,7 @@ export function createFormatter(catalog: Catalog) {
       : c.min !== undefined ? `${poisonValue(c.stat, c.min)}+`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
-    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${best !== undefined && !perfect ? ` (으뜸 ${best})` : ''}${
+    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${tail}${
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }
