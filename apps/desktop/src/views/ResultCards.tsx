@@ -1,0 +1,124 @@
+import type { ItemQuality, ItemSearchResult } from '@jupjup/core';
+import { QUALITY_COLOR, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+
+/** 화면 구성(@jupjup/ui-core 레이아웃) → 감정 화면 카드 (빠른 결과·룬워드) */
+
+type Select = { item: ItemSearchResult; quality: ItemQuality };
+
+const section = (s: Section[], role: Section['role']) => s.find((x) => x.role === role);
+
+/** 색 의미 → 뱃지 클래스 */
+const TONE_CLASS: Partial<Record<Tone, string>> = { socket: 'slot larzuk', itemType: 'slot prefix', muted: 'slot', plain: 'slot' };
+
+function TagSpan({ tag }: { tag: Tag }) {
+  if (tag.tone === 'name') return <b>{tag.text}</b>;
+  if (tag.tone.startsWith('quality.')) return <QualityBadge quality={tag.tone.slice('quality.'.length)} text={tag.text} />;
+  return <span className={TONE_CLASS[tag.tone]}>{tag.text}</span>;
+}
+
+/** 등급 뱃지 — 게임 아이템 이름 색 (매직 파랑, 레어 노랑, 세트 초록, 유니크 황토, 일반 흰색) */
+export function QualityBadge({ quality, text }: { quality: string; text: string }) {
+  const c = QUALITY_COLOR[quality];
+  return (
+    <span className="slot quality" style={c ? ({ '--q-light': c.light, '--q-dark': c.dark } as React.CSSProperties) : undefined}>
+      {text}
+    </span>
+  );
+}
+
+/** 접사 종류별 한 줄: "필수 접미 a · b" (레어는 종류 없이 한 줄). 은어 표시, 마우스를 올리면 정확한 명칭 */
+function SlotRows({ rows }: { rows: Row[] }) {
+  return (
+    <>
+      {rows.map((r) => (
+        <div key={r.tone} className="slotrow">
+          <span className={`muted rowtitle ${r.tone?.replace(/^slot\./, '')}`}>{r.text}</span>{' '}
+          {r.tags?.map((x, i) => (
+            <span key={x.text} title={x.full} className={x.tone.startsWith('element.') ? `el ${x.tone.slice('element.'.length)}` : undefined}>
+              {i > 0 && ' · '}
+              {x.text}
+            </span>
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/** 참고 메모 → 툴팁 한 줄씩 (종류 공통 설명 📌 제외) */
+const notesTooltip = (s?: Section) =>
+  (s?.rows ?? []).filter((r) => r.tone !== 'pinned').flatMap((r) => (r.children?.length ? r.children.map((c) => `${r.text} — ${c.text}`) : [r.text])).join('\n');
+
+/** 규칙 묶음: 용도 + 필수/추가 옵션 줄 */
+function Family({ item }: { item: ResultItem }) {
+  const use = section(item.detail, 'use')?.rows[0]?.text;
+  return (
+    <div className="family" title={notesTooltip(section(item.detail, 'notes'))}>
+      {use && <b>{use}</b>}
+      <SlotRows rows={section(item.detail, 'core')?.rows ?? []} />
+      <SlotRows rows={section(item.detail, 'extras')?.rows ?? []} />
+    </div>
+  );
+}
+
+/** 아이템 × 등급 카드. 누르면 오른쪽에 전체 옵션 */
+export function ItemCard({ group, selected, onSelect }: { group: ResultGroup; selected: boolean; onSelect(s: Select): void }) {
+  const select = group.actions.find((a) => a.id === 'select');
+  const set = section(group.sections, 'set');
+  const fixed = section(group.sections, 'fixed');
+  return (
+    <div className={`card ${selected ? 'sel' : ''}`} onClick={select ? () => onSelect(select.payload) : undefined}>
+      {group.header.tags.map((tag) => (
+        <TagSpan key={tag.tone} tag={tag} />
+      ))}
+      {set && <span className="muted"> · {set.rows[0]?.text}</span>}
+      {group.empty && <div className="muted">{group.empty.title}</div>}
+      {fixed && (
+        <ul className="opts" title={fixed.title}>
+          {fixed.rows.map((r, i) => (
+            <li key={i}>{r.text}</li>
+          ))}
+        </ul>
+      )}
+      {group.items.map((x) => (
+        <Family key={x.key} item={x} />
+      ))}
+    </div>
+  );
+}
+
+/** 룬워드 카드: 이름·소켓·종류·패치 / 룬 / 옵션 / 뼈대 */
+export function RunewordCard({ item }: { item: ResultItem }) {
+  const [socket, ...types] = section(item.detail, 'sockets')?.rows[0]?.tags ?? [];
+  const patch = section(item.detail, 'patch')?.rows[0]?.value;
+  const runes = section(item.detail, 'runes')?.rows[0]?.tags ?? [];
+  const options = section(item.detail, 'options');
+  const bases = section(item.detail, 'bases');
+  return (
+    <div className="card runeword">
+      <b>{item.title}</b> {socket && <TagSpan tag={socket} />}{' '}
+      {types.map((x) => (
+        <TagSpan key={x.text} tag={x} />
+      ))}
+      {patch && <span className="muted"> · {patch}</span>}
+      <div className="runes">{runes.map((r) => r.text).join(' · ')}</div>
+      <ul className="opts">
+        {options?.rows.map((r, i) => (
+          <li key={i}>{r.text}</li>
+        ))}
+      </ul>
+      <div className="muted">{bases?.title}</div>
+      {bases?.rows.length ? (
+        <ul className="opts">
+          {bases.rows.map((b, i) => (
+            <li key={i} title={[b.full, ...(b.children ?? []).map((c) => c.text)].filter(Boolean).join('\n')}>
+              <b>{b.text}</b> — {b.value}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="muted">{bases?.empty}</div>
+      )}
+    </div>
+  );
+}
