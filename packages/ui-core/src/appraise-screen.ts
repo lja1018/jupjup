@@ -31,6 +31,17 @@ export function noteLines(note?: string): string[] {
   return (note ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
 }
 
+/**
+ * 목록형 메모 "제목 — 가 / 나 / 다" → 제목 + 항목 (한 줄로 이어 쓰면 읽기 어려워서 줄을 나눈다).
+ * 그 꼴이 아니면 items 가 비고 head = 메모 그대로. 끝 마침표는 뺀다
+ */
+export function noteOutline(note: string): { head: string; items: string[] } {
+  const text = note.trim().replace(/\.$/, '');
+  const i = text.indexOf(' — ');
+  const items = i < 0 ? [] : text.slice(i + 3).split(' / ').map((x) => x.trim()).filter(Boolean);
+  return items.length > 1 ? { head: text.slice(0, i).trim(), items } : { head: text, items: [] };
+}
+
 /** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
 const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, ...(l.full ? { full: l.full } : {}) });
 
@@ -64,7 +75,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   function itemGroup(g: QuickGroup): ResultGroup {
     const tier = fmt.baseTier(g.item);
     const quality = t(QUALITY_LABEL[g.quality]!, mode);
-    const pinned: Row[] = notesFor(notes, g.types, g.quality).map((n) => ({ text: n.note.replace(/\.$/, ''), tone: 'pinned' }));
+    const pinned: Row[] = notesFor(notes, g.types, g.quality).map((n) => {
+      const o = noteOutline(n.note);
+      return { text: o.head, tone: 'pinned', ...(o.items.length ? { children: o.items.map((text) => ({ text })) } : {}) };
+    });
     const sections: Section[] = [];
     if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
     if (g.unique) {

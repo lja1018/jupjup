@@ -54,6 +54,8 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
 .cond { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center; margin-bottom: 6px; }
 .hint { font-size: 12px; color: var(--muted); }
+.pinned-note p { margin: 0; }
+.pinned-note ul { margin: 2px 0 6px; padding-left: 22px; }
 .quick .card { cursor: pointer; }
 .quick .card:hover, .quick .card.sel { background: var(--accent-bg); }
 .quick .hint { margin-top: 3px; }

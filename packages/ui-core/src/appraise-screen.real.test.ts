@@ -3,7 +3,7 @@ import type { TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
-import { appraiseScreen } from './appraise-screen';
+import { appraiseScreen, noteOutline } from './appraise-screen';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -120,5 +120,19 @@ describe('레어 반지 details', () => {
   it('패캐마흡링: combos sharing a note are merged into one row', () => {
     const notes = section(items().find((x) => x.title === '패캐마흡링')!.detail, 'notes')!.rows;
     expect(notes.map((r) => [r.text, (r.children ?? []).map((c) => c.text)])).toContainEqual(['파레 30 · 라레 30', ['레지는 파레·라레 선호']]);
+  });
+});
+
+describe('pinned type notes', () => {
+  it('"제목 — 가 / 나" → head + items; other notes untouched', () => {
+    expect(noteOutline('사용처 — 가: 1 / 나: 2.')).toEqual({ head: '사용처', items: ['가: 1', '나: 2'] });
+    expect(noteOutline('그레이터 탤런 / 루닉 탤런 류 선호.')).toEqual({ head: '그레이터 탤런 / 루닉 탤런 류 선호', items: [] });
+    expect(noteOutline('레어 벨트: 밀림 — 패힛 벨트 정도여야 값어치.').items).toEqual([]);
+  });
+  it('레어 신발: 레지 부츠 사용처 → one line per class', () => {
+    const it = itemGroup(screen('레어 신발').groups).items[0]!;
+    const pin = section(it.detail, 'notes')!.rows.find((r) => r.tone === 'pinned')!;
+    expect(pin.text).toBe('레지 부츠 사용처');
+    expect(pin.children!.map((c) => c.text.split(':')[0])).toEqual(['자벨마', '소서', '본넥']);
   });
 });
