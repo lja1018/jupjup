@@ -1,0 +1,97 @@
+[
+  {
+    "id": "magic-druid-pelt-dru2-ele",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 250 },
+      { "stat": "item_singleskill", "min": 3, "param": 245 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 235 },
+              { "stat": "maxhp", "min": 60, "best": 60 }
+            ]
+          }
+        ]
+      },
+      { "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }
+    ]
+  },
+  {
+    "id": "magic-druid-pelt-summon3",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 15, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 247 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }]
+  },
+  {
+    "id": "magic-druid-pelt-dru2-summon",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 247 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }]
+  },
+  {
+    "id": "magic-druid-pelt-dru2-tornado-extra-life60",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 245 },
+      { "stat": "item_singleskill", "min": 1, "excludeParams": [245] },
+      { "stat": "maxhp", "min": 60, "best": 60 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "추가 스킬: 드루 스킬 아무거나 1~3.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-druid-pelt-ele3-tornado",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 245 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "사냥 극뎀",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "use": "",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 250 },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 250 }, { "stat": "maxhp", "min": 1 }] },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 1, "excludeParams": [245] },
+              { "stat": "maxhp", "min": 60, "best": 60 }
+            ],
+            "note": "추가 스킬: 드루 스킬 아무거나 1~3."
+          }
+        ]
+      }
+    ]
+  }
+]

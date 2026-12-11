@@ -1,0 +1,37 @@
+[
+  {
+    "id": "magic-armor-4os",
+    "target": { "types": ["tors"], "qualities": ["magic"] },
+    "wanted": [],
+    "sockets": { "min": 4 },
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "wanted": [{ "stat": "maxhp", "min": 100, "best": 100 }], "note": "100피 갑옷은 세이크리드 아머도 가능." },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+          { "stat": "item_skillongethit", "param": 48 },
+          { "stat": "item_skillongethit", "param": 44 },
+          { "stat": "strength", "min": 20, "best": 20 },
+          { "stat": "dexterity", "min": 15, "best": 15 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-armor-max-def-eth",
+    "target": { "types": ["tors"], "qualities": ["magic"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_armor_percent", "min": 200, "best": 200 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "아주 특정 상황에만 써서 수치가 하나라도 빠지면 안 씀. 세이크리드 아머처럼 기본 방어가 높은 베이스만 의미 있음.",
+    "patch": "3.4.95032"
+  }
+]

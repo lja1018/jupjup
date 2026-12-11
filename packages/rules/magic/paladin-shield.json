@@ -1,0 +1,91 @@
+[
+  {
+    "id": "magic-paladin-shield-deflecting-4os",
+    "target": { "types": ["ashd"], "qualities": ["magic"], "bases": ["pab", "pac", "pad", "pae", "paf", "paa"] },
+    "wanted": [{ "stat": "toblock", "min": 20, "best": 20 }, { "stat": "item_fasterblockrate", "min": 30, "best": 30 }],
+    "sockets": { "min": 4 },
+    "tier": "A",
+    "note": "베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 40, "best": 45 },
+              { "stat": "lightresist", "min": 40, "best": 45 },
+              { "stat": "coldresist", "min": 40, "best": 45 },
+              { "stat": "poisonresist", "min": 40, "best": 45 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-paladin-shield-combat3",
+    "target": { "types": ["ashd"], "qualities": ["magic"], "bases": ["pab", "pac", "pad", "pae", "paf", "paa"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 9, "best": 3 },
+      { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+      { "stat": "tohit", "min": 121, "best": 121 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "maxhp", "min": 1 },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-paladin-shield-combat3-deflecting-allres45",
+    "target": { "types": ["ashd"], "qualities": ["magic"], "bases": ["pab", "pac", "pad", "pae", "paf", "paa"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 9, "best": 3 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+      { "stat": "fireresist", "min": 45, "best": 45 },
+      { "stat": "lightresist", "min": 45, "best": 45 },
+      { "stat": "coldresist", "min": 45, "best": 45 },
+      { "stat": "poisonresist", "min": 45, "best": 45 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-paladin-shield-life60-ed-ar-4os",
+    "target": { "types": ["ashd"], "qualities": ["magic"], "bases": ["pab", "pac", "pad", "pae", "paf", "paa"] },
+    "wanted": [
+      { "stat": "maxhp", "min": 60, "best": 60 },
+      { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+      { "stat": "tohit", "min": 121, "best": 121 }
+    ],
+    "sockets": { "min": 4 },
+    "tier": "A",
+    "note": "베이스: 엘리트(+ 익셉셔널 로얄 쉴드)만.",
+    "patch": "3.4.95032"
+  }
+]

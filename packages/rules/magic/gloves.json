@@ -1,0 +1,12 @@
+[
+  {
+    "id": "magic-gloves-3jav-ias20",
+    "target": { "types": ["glov"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 2, "best": 3 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "magic-barb-helm-bo-life-3os",
+    "target": { "types": ["phlm"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 149 }, { "stat": "maxhp", "min": 100, "best": 100 }],
+    "sockets": { "min": 3 },
+    "tier": "A",
+    "use": "삥바바",
+    "note": "3솟엔 주로 렘(Um) 작. 아이템 발견이 추가로 붙으면 좋음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 142 }],
+            "note": "3솟엔 주로 렘 작. 룩은 슬레이어 가드 류 선호(필수 아님)."
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 142 },
+              { "stat": "item_singleskill", "min": 3, "param": 138 }
+            ],
+            "use": "",
+            "note": "룩은 슬레이어 가드 류 선호(필수 아님)."
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 142 },
+              { "stat": "item_singleskill", "min": 3, "param": 145 }
+            ],
+            "use": "",
+            "note": "룩은 슬레이어 가드 류 선호(필수 아님)."
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 142 },
+              { "stat": "item_singleskill", "min": 3, "param": 153 }
+            ],
+            "use": "",
+            "note": "룩은 슬레이어 가드 류 선호(필수 아님)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-barb-helm-wc-bo-basic",
+    "target": { "types": ["phlm"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 149 }
+    ],
+    "tier": "A",
+    "note": "룩은 슬레이어 가드 류 선호(필수 아님).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 138 },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 142 }], "use": "삥바바", "note": "" }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "sockets": { "min": 2 } },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 138 }], "sockets": { "min": 2 } },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 145 }], "sockets": { "min": 2 } },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 142 }], "sockets": { "min": 2 } },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 145 }], "use": "함성바바", "note": "" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 148 }], "note": "" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 153 }], "note": "" },
+          { "wanted": [{ "stat": "maxhp", "min": 100, "best": 100 }], "note": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-barb-helm-bar2-bo3-single",
+    "target": { "types": ["phlm"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 4, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 149 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 138 }], "use": "함성바바" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 142 }], "use": "삥바바" },
+          { "sockets": { "min": 2 } }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 142 }],
+            "sockets": { "min": 2 },
+            "note": "룩은 슬레이어 가드 류 선호(필수 아님)."
+          },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 145 }], "use": "함성바바" },
+          { "stat": "item_singleskill", "min": 3, "param": 148 },
+          { "stat": "item_singleskill", "min": 3, "param": 153 },
+          { "stat": "maxhp", "min": 100, "best": 100 }
+        ]
+      }
+    ]
+  }
+]
