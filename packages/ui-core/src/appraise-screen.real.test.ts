@@ -108,3 +108,17 @@ describe('runewords', () => {
     expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }]);
   });
 });
+
+describe('레어 반지 details', () => {
+  const items = () => itemGroup(screen('레어 반지').groups).items;
+  it('전투링: weighted sum only → no core row (formula in subtitle, calculation in notes)', () => {
+    const it = items().find((x) => x.title.startsWith('전투링'))!;
+    expect(it.subtitle).toBe('힘+민+피÷3+어레÷5 70+');
+    expect(section(it.detail, 'core')).toBeUndefined();
+    expect(section(it.detail, 'notes')!.rows[0]!.text).toMatch(/^계산:/);
+  });
+  it('패캐마흡링: combos sharing a note are merged into one row', () => {
+    const notes = section(items().find((x) => x.title === '패캐마흡링')!.detail, 'notes')!.rows;
+    expect(notes.map((r) => [r.text, (r.children ?? []).map((c) => c.text)])).toContainEqual(['파레 30 · 라레 30', ['레지는 파레·라레 선호']]);
+  });
+});

@@ -120,7 +120,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
     if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
     const core = slotLines(slotRows(lines.core.map((c) => [c]), { bySlot }), 'core');
-    if (core.length) detail.push({ role: 'core', rows: core });
+    // 필수가 가중 합계 하나뿐이고 메모(계산법)가 있으면 필수 줄은 생략 — 공식은 부제, 풀이는 참고에 이미 있다 (전투링)
+    const root = f.root?.rule;
+    const weightedOnly = !!root?.note && lines.core.length === 1 && root.wanted.length === 1 && !!root.wanted[0]!.sumWeights;
+    if (core.length && !weightedOnly) detail.push({ role: 'core', rows: core });
     const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
     if (extras.length) detail.push({ role: 'extras', rows: extras });
     const matches = [...new Set(all.filter((h) => h.check.uniques).map((h) => fmt.ruleHow(h.check, mode)))];
@@ -132,7 +135,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       if (!n.of) noteRows.push({ text: n.text });
       else (byOf.get(n.of) ?? byOf.set(n.of, []).get(n.of)!).push(n.text);
     }
-    for (const [of, texts] of byOf) noteRows.push({ text: of.replace(/^★ /, ''), children: texts.map((text) => ({ text })) });
+    // 같은 메모를 가진 조합끼리 한 줄로 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
+    const byTexts = new Map<string, string[]>();
+    for (const [of, texts] of byOf) (byTexts.get(texts.join('\n')) ?? byTexts.set(texts.join('\n'), []).get(texts.join('\n'))!).push(of.replace(/^★ /, ''));
+    for (const [texts, ofs] of byTexts) noteRows.push({ text: ofs.join(' · '), children: texts.split('\n').map((text) => ({ text })) });
     noteRows.push(...pinned);
     if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
 
