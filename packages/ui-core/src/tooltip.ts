@@ -79,7 +79,10 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
     }
     if (arg.kind === 'perlevel') {
       const v = arg.min === arg.max ? per8(arg.max) : `${per8(arg.min)}~${per8(arg.max)}`;
-      push(lang === 'ko' ? `레벨당 ${v}${suffix}` : `${v}${suffix} per level`, arg.min !== arg.max);
+      // 강조는 수치만 ("레벨당" 은 보통 글자)
+      if (lang === 'ko') push('레벨당 ');
+      push(`${v}${suffix}`, arg.min !== arg.max);
+      if (lang === 'en') push(' per level');
       continue;
     }
     push(`${numText(arg.min, arg.max, m[1] === '+')}${suffix}`, arg.min !== arg.max);
