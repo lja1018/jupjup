@@ -267,12 +267,12 @@ export function effectiveConditions(rule: Rule): ModCondition[] {
 export type TargetMiss = 'hands' | 'excluded' | 'ethereal';
 
 /**
- * 베이스 단위 대상 조건: oneHanded(양손 무기 제외), excludeTypes(예: 투척 무기 thro 제외).
+ * 베이스 단위 대상 조건: oneHanded(양손 무기 제외)·twoHanded(양손 무기만), excludeTypes(예: 투척 무기 thro 제외).
  * 베이스를 알면 그 베이스로, 타입만이면 그 타입(하위 포함)에 조건을 맞는 베이스가 하나라도 있는지로 판정.
  * 맞으면 undefined, 아니면 이유.
  */
 export function targetMiss(catalog: Catalog, target: Rule['target'], query: PossibleAffixQuery): TargetMiss | undefined {
-  if (!target.oneHanded && !target.excludeTypes?.length && !target.ethereal && !target.bases?.length && !target.baseTiers?.length) return undefined;
+  if (!target.oneHanded && !target.twoHanded && !target.excludeTypes?.length && !target.ethereal && !target.bases?.length && !target.baseTiers?.length) return undefined;
   const miss = (code: string): TargetMiss | undefined => {
     const b = catalog.base(code);
     if (!b) return 'excluded';
@@ -281,6 +281,7 @@ export function targetMiss(catalog: Catalog, target: Rule['target'], query: Poss
     if (target.bases?.length && !target.bases.includes(b.code)) return 'excluded';
     if (target.baseTiers?.length && !target.baseTiers.includes(b.tier as 'normal')) return 'excluded';
     if (target.oneHanded && (!b.weapon || b.weapon.twoHanded)) return 'hands';
+    if (target.twoHanded && !b.weapon?.twoHanded) return 'hands';
     // 에테리얼은 내구도가 있는 무기·방어구만 (TODO.md: 그 외 에테리얼 불가 조건은 데이터에 없음)
     if (target.ethereal && (b.noDurability || (b.category !== 'weapon' && b.category !== 'armor'))) return 'ethereal';
     return undefined;

@@ -267,9 +267,17 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
               <input
                 type="checkbox"
                 checked={edit.target.oneHanded === true}
-                onChange={(e) => update((r) => { r.target.oneHanded = e.target.checked ? true : undefined; })}
+                onChange={(e) => update((r) => { r.target.oneHanded = e.target.checked ? true : undefined; if (e.target.checked) r.target.twoHanded = undefined; })}
               />
               한손 무기만 (양손 무기·양손검 제외)
+            </label>
+            <label className="row" style={{ marginBottom: 10 }}>
+              <input
+                type="checkbox"
+                checked={edit.target.twoHanded === true}
+                onChange={(e) => update((r) => { r.target.twoHanded = e.target.checked ? true : undefined; if (e.target.checked) r.target.oneHanded = undefined; })}
+              />
+              양손 무기만 (양손검 포함)
             </label>
             <label className="row" style={{ marginBottom: 10 }}>
               <input
@@ -416,7 +424,7 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                           ) : e.reason === 'excluded' ? (
                             <span className="err">불가 — 제외 종류</span>
                           ) : e.reason === 'hands' ? (
-                            <span className="err">불가 — 양손 무기</span>
+                            <span className="err">{edit.target.twoHanded ? '불가 — 한손 무기' : '불가 — 양손 무기'}</span>
                           ) : e.reason === 'sockets' ? (
                             <span className="err">불가 — 베이스 소켓 부족</span>
                           ) : (

@@ -38,6 +38,7 @@ export const RuleTargetSchema = z
     types: z.array(nonEmpty).nonempty().optional(),
     qualities: z.array(z.enum(QUALITIES)).nonempty().optional(),
     oneHanded: z.literal(true).optional(),
+    twoHanded: z.literal(true).optional(),
     excludeTypes: z.array(nonEmpty).nonempty().optional(),
     ethereal: z.literal(true).optional(),
     bases: z.array(nonEmpty).nonempty().optional(),
