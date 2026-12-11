@@ -1,0 +1,141 @@
+[
+  {
+    "id": "rare-gloves-jav2-ias20",
+    "target": { "types": ["glov"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "note": "투창 2스킬이 가장 비쌈.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호. 투창 2스킬이 가장 비쌈." },
+          {
+            "wanted": [
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "min": 1,
+                "best": 60
+              }
+            ],
+            "note": "투창 2스킬이 가장 비쌈. 레지는 붙기만 하면 인정."
+          },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-gloves-bow2-ias20",
+    "target": { "types": ["glov"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "tier": "B",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호." }]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "min": 1,
+                "best": 60
+              }
+            ],
+            "note": "레지는 붙기만 하면 인정."
+          },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-gloves-passive2-ias20",
+    "target": { "types": ["glov"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "tier": "B",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호." }]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "min": 1,
+                "best": 60
+              }
+            ],
+            "note": "레지는 붙기만 하면 인정."
+          },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-gloves-ma2-ias20",
+    "target": { "types": ["glov"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 20, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "tier": "B",
+    "use": "어쌔",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호." }]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "min": 1,
+                "best": 60
+              }
+            ],
+            "note": "레지는 붙기만 하면 인정."
+          },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+        ]
+      }
+    ]
+  }
+]

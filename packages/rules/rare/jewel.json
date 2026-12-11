@@ -1,0 +1,14 @@
+[
+  {
+    "id": "rare-jewel-min14-str9-dex9",
+    "target": { "types": ["jewl"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "mindamage", "min": 14 },
+      { "stat": "strength", "min": 9, "best": 9 },
+      { "stat": "dexterity", "min": 9, "best": 9 }
+    ],
+    "tier": "A",
+    "note": "주얼은 으뜸(맥스치)만 취급.",
+    "patch": "3.4.95032"
+  }
+]

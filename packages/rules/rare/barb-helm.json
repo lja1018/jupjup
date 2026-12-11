@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rare-barb-helm-bar2-bo3",
+    "target": { "types": ["phlm"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 4, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 149 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 138 }], "use": "함성바바" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 142 }], "use": "삥바바" },
+          { "wanted": [{ "stat": "item_tohitpercent_perlevel", "min": 1 }], "note": "렙당 어레: 가격 폭등." },
+          { "sockets": { "min": 2 } }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 145 }], "use": "함성바바" },
+          { "stat": "item_singleskill", "min": 3, "param": 148 },
+          { "stat": "item_singleskill", "min": 3, "param": 153 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  }
+]

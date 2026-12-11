@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rare-melee-quick-lolo",
+    "target": {
+      "types": ["mele"],
+      "qualities": ["rare"],
+      "oneHanded": true,
+      "excludeTypes": ["thro"],
+      "ethereal": true,
+      "baseTiers": ["elite"]
+    },
+    "wanted": [
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "S",
+    "use": "퀵 로로",
+    "note": "로 룬 2개 박아 질딘 PK 사용. 레전더리 맬릿·미시컬 소드·버서커 액스 등 선호 — 기본 데미지가 높은 엘리트만.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "item_maxdamage_percent", "min": 450 },
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_perlevel", "min": 1 },
+              { "stat": "item_tohit_perlevel", "min": 1 },
+              { "stat": "item_maxdamage_percent", "min": 300, "best": 300 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

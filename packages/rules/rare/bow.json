@@ -1,0 +1,80 @@
+[
+  {
+    "id": "rare-bow-ed350-amp",
+    "target": { "types": ["bow"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 350 },
+      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }
+    ],
+    "tier": "A",
+    "note": "핵심 = 증뎀 350 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }, { "sockets": { "min": 2 } }] }
+    ]
+  },
+  {
+    "id": "rare-bow-ed350-ias20-2os",
+    "target": { "types": ["bow"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 350 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "앰플 없음 — 나머지 옵션은 완벽해야 함. 핵심 = 증뎀 350 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }],
+            "note": "핵심 = 증뎀 350 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-bow-fools-ed250-amp",
+    "target": { "types": ["bow"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_maxdamage_percent", "min": 250 },
+      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }
+    ],
+    "tier": "A",
+    "note": "핵심 = 풀스옵 + 증뎀 250 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }, { "sockets": { "min": 2 } }] }
+    ]
+  },
+  {
+    "id": "rare-bow-fools-ed250-ias20-2os",
+    "target": { "types": ["bow"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_maxdamage_percent", "min": 250 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "앰플 없음 — 나머지 옵션은 완벽해야 함. 핵심 = 풀스옵 + 증뎀 250 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }],
+            "note": "핵심 = 풀스옵 + 증뎀 250 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음."
+          }
+        ]
+      }
+    ]
+  }
+]

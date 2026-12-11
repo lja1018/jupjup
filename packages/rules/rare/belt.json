@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rare-belt-fhr24-str30-life60-res2",
+    "target": { "types": ["belt"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "strength", "min": 30, "best": 30 },
+      { "stat": "maxhp", "min": 60, "best": 60 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "sumMinCount": 2,
+        "min": 1
+      }
+    ],
+    "tier": "A",
+    "use": "패힛 벨트",
+    "note": "레지 2줄: 붙기만 하면 인정. 크래프트 캐스터/상악 벨트에 밀림. +@ 는 일반적인 다른 레어 벨트와 비슷.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "rare-belt-gold-gf",
+    "target": { "types": ["belt"], "qualities": ["rare"] },
+    "wanted": [{ "stat": "item_goldbonus", "min": 1, "best": 80 }],
+    "tier": "B",
+    "use": "삥 벨트",
+    "note": "삥은 80 에 가까울수록 좋음. 패힛은 의미 없음(훨윈드는 패힛 영향 없음). 골드랩이 강력해 잘 안 쓰임.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          {
+            "wanted": [
+              {
+                "stat": "lightresist",
+                "sumStats": ["lightresist", "coldresist", "poisonresist"],
+                "min": 1,
+                "best": 110
+              }
+            ],
+            "note": "삥은 80 에 가까울수록 좋음. 화염 제외 레지 — 왜성이 파레 담당, 많을수록 좋음. 패힛은 의미 없음(훨윈드는 패힛 영향 없음). 골드랩이 강력해 잘 안 쓰임."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "rare-armor-eth-rep-ed200-2os",
+    "target": { "types": ["tors"], "qualities": ["rare"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_armor_percent", "min": 200, "best": 200 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "B",
+    "use": "질딘 PK",
+    "note": "정석은 현명/인내. 레어는 원하는 색을 맞출 수 있는 게 장점. 접미사 3자리(내회 포함)라 패힛·리콰·라이프 중 2개까지.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+              { "stat": "maxhp", "min": 60, "best": 60 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+              { "stat": "item_req_percent", "max": -20 }
+            ]
+          },
+          { "wanted": [{ "stat": "item_req_percent", "max": -20 }, { "stat": "maxhp", "min": 60, "best": 60 }] }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+          { "stat": "item_req_percent", "max": -20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  }
+]

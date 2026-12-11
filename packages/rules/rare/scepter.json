@@ -1,0 +1,67 @@
+[
+  {
+    "id": "rare-scepter-combat2-foh3",
+    "target": { "types": ["scep"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 9, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 121 }
+    ],
+    "tier": "A",
+    "use": "피스트딘",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 124 }], "use": "피스트딘 · 사냥" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 123 }], "use": "피스트딘 · PK" },
+          { "stat": "item_fastercastrate", "min": 10, "best": 10 },
+          { "sockets": { "min": 2 } }
+        ]
+      },
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 1, "param": 101 }] }
+    ]
+  },
+  {
+    "id": "rare-scepter-pal2-foh3",
+    "target": { "types": ["scep"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 121 }
+    ],
+    "tier": "A",
+    "use": "피스트딘",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 124 }], "use": "피스트딘 · 사냥" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 123 }], "use": "피스트딘 · PK" },
+          { "stat": "item_fastercastrate", "min": 10, "best": 10 },
+          { "sockets": { "min": 2 } }
+        ]
+      },
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 1, "param": 101 }] }
+    ]
+  },
+  {
+    "id": "rare-scepter-pal2-hammer3-conc3",
+    "target": { "types": ["scep"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 112 },
+      { "stat": "item_singleskill", "min": 3, "param": 113 }
+    ],
+    "tier": "A",
+    "use": "해머딘 극딜",
+    "note": "2팔라: 3전투 아님.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }], "note": "매우 비쌈." }]
+      }
+    ]
+  }
+]
