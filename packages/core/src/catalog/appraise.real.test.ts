@@ -183,6 +183,14 @@ describe('ruleBaseEligibility', () => {
     expect(by('uar').minItemLevel).toBeUndefined();
     expect(res.filter((r) => r.ok)).toHaveLength(6 + 9 + 6);
   });
+
+  it('socket-only rule (no options): bases that cannot reach the socket count are excluded', async () => {
+    const { ruleBaseEligibility } = await import('./eligibility');
+    const res = ruleBaseEligibility(catalog, { id: 't', target: { types: ['h2h2'], qualities: ['normal'] }, wanted: [], sockets: { min: 3, max: 3 }, tier: 'A' });
+    expect(res.length).toBeGreaterThan(0);
+    for (const r of res) expect(r.ok, r.base.code).toBe(r.base.maxSockets >= 3);
+    expect(res.some((r) => !r.ok && r.reason === 'sockets')).toBe(true);
+  });
 });
 
 describe('magic orb rules + Larzuk sockets', () => {
