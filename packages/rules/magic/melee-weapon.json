@@ -1,0 +1,32 @@
+[
+  {
+    "id": "magic-melee-ed300-ias40",
+    "target": { "types": ["mele"], "qualities": ["magic"], "oneHanded": true, "excludeTypes": ["thro"] },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "tier": "A",
+    "note": "양손 무기 제외 (양손검 포함). 투척 무기(투척 단검·도끼·투창) 제외.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-melee-fools-ias40-2os",
+    "target": {
+      "types": ["mele"],
+      "qualities": ["magic"],
+      "oneHanded": true,
+      "excludeTypes": ["thro"],
+      "baseTiers": ["elite"]
+    },
+    "wanted": [
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "엘리트 베이스만. 예: 버서커 액스에 베르 2개(강타 40).",
+    "patch": "3.4.95032"
+  }
+]

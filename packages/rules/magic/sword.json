@@ -1,0 +1,51 @@
+[
+  {
+    "id": "magic-sword-3warcry-eth",
+    "target": { "types": ["swor"], "qualities": ["magic"], "ethereal": true },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 }],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "아이템 색깔이 바뀌어 룩용 + 에테.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "wanted": [{ "stat": "item_replenish_durability", "min": 1 }], "note": "" },
+          { "stat": "lifedrainmindam", "min": 9, "colored": true, "best": 9 },
+          { "stat": "item_skillonhit", "param": 48, "colored": true },
+          { "stat": "item_skillonattack", "param": 39, "colored": true },
+          { "wanted": [{ "stat": "maxdamage", "min": 1 }], "note": "" },
+          {
+            "wanted": [{ "stat": "firemaxdam", "colored": true, "min": 1 }],
+            "note": "아이템 색깔이 바뀌어 룩용 + 에테. 파뎀: 칼 색이 바뀌는 단계면 인정."
+          },
+          {
+            "wanted": [{ "stat": "coldmaxdam", "colored": true, "min": 1 }],
+            "note": "아이템 색깔이 바뀌어 룩용 + 에테. 콜뎀: 칼 색이 바뀌는 단계면 인정."
+          },
+          {
+            "wanted": [{ "stat": "poisonmaxdam", "colored": true, "min": 1 }],
+            "note": "아이템 색깔이 바뀌어 룩용 + 에테. 독뎀: 칼 색이 바뀌는 단계면 인정."
+          },
+          {
+            "wanted": [{ "stat": "lightmaxdam", "colored": true, "min": 1 }],
+            "note": "아이템 색깔이 바뀌어 룩용 + 에테. 라뎀: 칼 색이 바뀌는 단계면 인정."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-sword-3warcry-ias40",
+    "target": { "types": ["swor"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

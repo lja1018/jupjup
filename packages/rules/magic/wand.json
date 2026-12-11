@@ -1,0 +1,15 @@
+[
+  {
+    "id": "magic-wand-pb3-spear-spirit-fcr20",
+    "target": { "types": ["wand"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 84 },
+      { "stat": "item_singleskill", "min": 3, "param": 93 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "tier": "B",
+    "note": "이 정도는 되어야 소장 가치. 순백의 하위 호환이라 선호도 매우 낮음.",
+    "patch": "3.4.95032"
+  }
+]

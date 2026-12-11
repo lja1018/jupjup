@@ -1,0 +1,81 @@
+[
+  {
+    "id": "magic-orb-cold-sorc2-fcr20-2os",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 64 },
+      { "stat": "item_singleskill", "min": 3, "param": 59 },
+      { "stat": "item_singleskill", "min": 3, "param": 65 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "냉기",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxmana", "min": 1 }, { "stat": "maxhp", "min": 1 }] }]
+  },
+  {
+    "id": "magic-orb-fire-sorc2-fcr20-2os",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 47 },
+      { "stat": "item_singleskill", "min": 3, "param": 56 },
+      { "stat": "item_singleskill", "min": 3, "param": 61 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "화염",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxmana", "min": 1 }, { "stat": "maxhp", "min": 1 }] }]
+  },
+  {
+    "id": "magic-orb-light-sorc2-fcr20-2os",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 49 },
+      { "stat": "item_singleskill", "min": 3, "param": 53 },
+      { "stat": "item_singleskill", "min": 3, "param": 63 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "번개",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [{ "tier": "A", "any": [{ "stat": "maxmana", "min": 1 }, { "stat": "maxhp", "min": 1 }] }]
+  },
+  {
+    "id": "magic-orb-enchant-sorc2",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 52 }
+    ],
+    "tier": "A",
+    "use": "인챈봉",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 61 }, { "sockets": { "min": 2 } }] }
+    ]
+  },
+  {
+    "id": "magic-orb-enchant-fire3",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 3, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 52 }
+    ],
+    "tier": "A",
+    "use": "인챈봉",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 61 }, { "sockets": { "min": 2 } }] }
+    ]
+  }
+]

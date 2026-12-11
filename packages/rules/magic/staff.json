@@ -1,0 +1,76 @@
+[
+  {
+    "id": "magic-staff-cold-sorc2-fcr20-2os",
+    "target": { "types": ["staf"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "냉기",
+    "note": "오브와 달리 마나/피 없이 이 조건만으로 값어치 있음.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 64 },
+              { "stat": "item_singleskill", "min": 3, "param": 59 },
+              { "stat": "item_singleskill", "min": 3, "param": 65 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 47 },
+              { "stat": "item_singleskill", "min": 3, "param": 56 },
+              { "stat": "item_singleskill", "min": 3, "param": 61 }
+            ],
+            "use": "화염"
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 49 },
+              { "stat": "item_singleskill", "min": 3, "param": 53 },
+              { "stat": "item_singleskill", "min": 3, "param": 63 }
+            ],
+            "use": "번개"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-staff-enchant-sorc2",
+    "target": { "types": ["staf"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 52 }
+    ],
+    "tier": "A",
+    "use": "인챈봉",
+    "note": "오브 인챈봉과 같은 조건.",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 61 }, { "sockets": { "min": 2 } }] }
+    ]
+  },
+  {
+    "id": "magic-staff-enchant-fire3",
+    "target": { "types": ["staf"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 3, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 52 }
+    ],
+    "tier": "A",
+    "use": "인챈봉",
+    "note": "오브 인챈봉과 같은 조건.",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 61 }, { "sockets": { "min": 2 } }] }
+    ]
+  }
+]

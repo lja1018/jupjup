@@ -1,0 +1,21 @@
+[
+  {
+    "id": "magic-amazon-bow-bow3-ed300",
+    "target": { "types": ["abow"], "qualities": ["magic"], "bases": ["amb", "amc"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 0, "best": 3 },
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "베이스: 메이트리어컬 보우·그랜드 메이트런 보우.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }, { "stat": "item_skillonhit", "param": 66 }]
+      }
+    ]
+  }
+]
