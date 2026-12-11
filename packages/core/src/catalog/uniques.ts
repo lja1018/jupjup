@@ -55,6 +55,8 @@ export interface DefenseRange {
  * 계산 순서 (사용자 확인 2026-12-11): 베이스 방어 → 에테리얼 × 1.5 (내림) → × (1 + ED%) (내림) → + 고정 방어(ac)
  * - 방어 % (ED) 가 없으면: 베이스 방어 굴림(min~max)
  * - 방어 % 가 있으면: 베이스 최대 방어 + 1 (굴림 없음)
+ * - 세트 부분 보너스(setBonus)에 방어 % 가 있어도 방어 % 가 있는 아이템으로 보아 최대 방어 + 1 고정
+ *   (보너스 방어 % 는 착용 조건부라 표시 방어력엔 곱하지 않음) 예) 불멸왕의 영혼집 (600+1) + 400 = 1001
  * - 업그레이드: 새 베이스 방어를 다시 굴림(min~max, +1 없음), 옵션은 유지
  *   예) 마수(라이트 건틀릿) (11+1) × 1.3 + 10 = 25 / 업글(배틀 건틀릿) 39~47 × 1.3 + 10 = 60~71
  * 검증: 그리스월드 333, 트래그울 발톱 97(업글)/띠 166/날개 271(업글), 자카룸의 전령 867(에테+업글) — 사용자 수치와 일치
@@ -73,8 +75,11 @@ export function uniqueDefense(
   const flat = sum('armorclass');
   const ed = sum('item_armor_percent');
   const hasEd = stats.some((s) => s.stat === 'item_armor_percent');
-  // ED 가 붙은 원래 베이스는 최대 방어 + 1 로 고정, 업그레이드하면 새 베이스 방어를 다시 굴림
-  const fixed = hasEd && !opts.upgraded;
+  const bonusEd = (item.setBonus ?? []).some((b) =>
+    flattenStats(b.mods.map((m) => resolveMod(catalog, m))).some((s) => s.stat === 'item_armor_percent'),
+  );
+  // ED 가 붙은(세트 보너스 포함) 원래 베이스는 최대 방어 + 1 로 고정, 업그레이드하면 새 베이스 방어를 다시 굴림
+  const fixed = (hasEd || bonusEd) && !opts.upgraded;
   const baseLo = fixed ? base.armor.maxAc + 1 : base.armor.minAc;
   const baseHi = fixed ? base.armor.maxAc + 1 : base.armor.maxAc;
   const lo = hasEd ? Math.floor((eth(baseLo) * (100 + ed.min)) / 100) : eth(baseLo);

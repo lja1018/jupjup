@@ -404,6 +404,13 @@ describe('set / unique (uniques.json)', async () => {
     expect(uniqueDefense(catalog, item('Herald of Zakarum'), { upgraded: true, ethereal: true })?.max).toBe(867);
   });
 
+  it('set item with ED only in its partial set bonus: base max + 1 (user example 2026-12-11)', () => {
+    const cage = item("Immortal King's Soul Cage"); // 세이크리드 아머 487~600, +400 방어
+    expect(uniqueDefense(catalog, { ...cage, setBonus: undefined })).toMatchObject({ min: 887, max: 1000 });
+    const withBonus = { ...cage, setBonus: [{ items: 2, mods: [{ property: 'ac%', min: 50, max: 50 }] }] };
+    expect(uniqueDefense(catalog, withBonus)).toMatchObject({ min: 1001, max: 1001 });
+  });
+
   it('ED items: base max + 1, re-rolled after upgrade (user example 2026-12-11)', () => {
     // 마수: (11+1) × 1.3 + 10 = 25 (방상 20~30 이라 최소는 × 1.2)
     expect(uniqueDefense(catalog, item('Magefist'))).toMatchObject({ min: 24, max: 25, baseCode: 'tgl' });
