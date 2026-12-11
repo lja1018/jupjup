@@ -236,3 +236,14 @@ describe('poison damage display', () => {
     expect(fmt.formatCondition({ stat: 'poisonmaxdam', min: 1, best: 299 }, 'ko')).toBe('최대 독 피해 1+ (으뜸 175)');
   });
 });
+
+describe('defense per level', () => {
+  it('shows the per-level coefficient (value / 8)', async () => {
+    const { uniqueStats } = await import('./uniques');
+    const fmt = createFormatter(catalog);
+    const u = (key: string) => catalog.data.uniques!.find((x) => x.key === key)!;
+    const line = (key: string) => uniqueStats(catalog, u(key)).filter((s) => s.stat === 'item_armor_perlevel').map((s) => fmt.formatStat(s, 'ko'));
+    expect(line('Stormshield')).toEqual(['방어력 레벨당 3.75']);
+    expect(line("Duriel's Shell")).toEqual(['방어력 레벨당 1.25']);
+  });
+});

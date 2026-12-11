@@ -183,6 +183,12 @@ export function createFormatter(catalog: Catalog) {
   /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)" */
   function formatStat(s: StatRange, mode: DisplayMode): string {
     const name = t(statLabel(catalog, s.stat, s.param), mode);
+    // 레벨당 방어력: 값은 1/8 단위 (폭풍막이 30 → 레벨당 3.75). 사실상 고정 옵션이라 계수만 표시 (사용자 2026-12-11)
+    if (s.stat === 'item_armor_perlevel') {
+      const per = (v: number) => String(Math.round((v / 8) * 1000) / 1000);
+      const v = s.min === s.max ? per(s.max) : `${per(s.min)}~${per(s.max)}`;
+      return mode === 'en' ? `${name} ${v} per level` : `${name} 레벨당 ${v}`;
+    }
     if (s.chance !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.chance}%)`;
     if (s.charges !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.charges}회)`;
     return `${name} ${range(s.min, s.max)}`;
