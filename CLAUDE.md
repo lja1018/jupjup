@@ -57,7 +57,7 @@ apps/raycast    Raycast 확장 (ray develop). appraise.tsx = 감정 레이아웃
 - [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 규칙 파일 입출력만, 릴리스는 크기 우선 프로필 ≈3.5MB)
 - [x] 세트/유니크: dist/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
 - [x] Raycast 확장 (apps/raycast) · 키워드 감정 `quickAppraise()` ("매직 모너크" → 등급·에테 단어 분리 → 성립 규칙만) — 데스크톱 감정 화면도 같은 방식
-- 이후 (우선순위 순): 전리품 필터 내보내기 (TODO.md) → … → 스크린샷 감정(후순위: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
+- 이후 (우선순위 순, 2026-12-11): 전리품 필터 내보내기 (TODO.md) → … → 앱 업데이트(GitHub Releases 기준, 모든 플러그인) → 새 게임 버전 감지 → D2R 폴더 지정 데이터 추출 → 스크린샷 감정(최후순위·할지 미정: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
 - 베이스 감정(에테/소켓/ED 판정)은 하지 않음 (2026-12-10 사용자 결정)
 
 ## 거래 은어 (용어집)
