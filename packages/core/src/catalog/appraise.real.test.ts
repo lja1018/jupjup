@@ -1,25 +1,13 @@
-import affixes from '@jupjup/data/dist/3.4.95032/affixes.json';
-import bases from '@jupjup/data/dist/3.4.95032/bases.json';
-import itemTypes from '@jupjup/data/dist/3.4.95032/item-types.json';
-import properties from '@jupjup/data/dist/3.4.95032/properties.json';
-import propertyGroups from '@jupjup/data/dist/3.4.95032/property-groups.json';
-import skillTabs from '@jupjup/data/dist/3.4.95032/skill-tabs.json';
-import skills from '@jupjup/data/dist/3.4.95032/skills.json';
-import stats from '@jupjup/data/dist/3.4.95032/stats.json';
-import strings from '@jupjup/data/dist/3.4.95032/strings.json';
-import uniques from '@jupjup/data/dist/3.4.95032/uniques.json';
+import { bundledCatalog } from '../bundled';
 import { describe, expect, it } from 'vitest';
 import type { Rule } from '../rules/rule';
 import { userRules } from '../rules/load-rules.test-helper';
 import { appraise } from './appraise';
-import { createCatalog, type CatalogData } from './catalog';
 import { flattenStats } from './properties';
 import * as satisfyModule from './satisfy';
 import { checkRule } from './satisfy';
 
-const catalog = createCatalog({
-  itemTypes, bases, affixes, properties, propertyGroups, stats, skills, skillTabs, strings, uniques,
-} as unknown as CatalogData);
+const catalog = bundledCatalog();
 // 테스트 전용 규칙 (가치 기준 아님 — 계산 검증용)
 const testRules: Rule[] = [{"id": "sample-jewel-ias-ed", "target": {"types": ["jewl"], "qualities": ["magic", "rare"]}, "wanted": [{"stat": "item_fasterattackrate", "min": 15}, {"stat": "item_maxdamage_percent", "min": 30}], "tier": "A"}, {"id": "sample-small-charm-3-20-20", "target": {"types": ["scha"], "qualities": ["magic"]}, "wanted": [{"stat": "maxdamage", "min": 3}, {"stat": "tohit", "min": 20}, {"stat": "maxhp", "min": 20}], "tier": "A"}, {"id": "sample-circlet-2skills-fcr", "target": {"types": ["circ"], "qualities": ["magic", "rare"]}, "wanted": [{"stat": "item_addclassskills", "min": 2}, {"stat": "item_fastercastrate", "min": 20}], "tier": "A"}];
 const rules = [...userRules, ...testRules];

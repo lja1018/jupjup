@@ -1,22 +1,10 @@
-import affixes from '@jupjup/data/dist/3.4.95032/affixes.json';
-import bases from '@jupjup/data/dist/3.4.95032/bases.json';
-import itemTypes from '@jupjup/data/dist/3.4.95032/item-types.json';
-import properties from '@jupjup/data/dist/3.4.95032/properties.json';
-import propertyGroups from '@jupjup/data/dist/3.4.95032/property-groups.json';
-import skillTabs from '@jupjup/data/dist/3.4.95032/skill-tabs.json';
-import skills from '@jupjup/data/dist/3.4.95032/skills.json';
-import stats from '@jupjup/data/dist/3.4.95032/stats.json';
-import strings from '@jupjup/data/dist/3.4.95032/strings.json';
-import uniques from '@jupjup/data/dist/3.4.95032/uniques.json';
-import runewords from '@jupjup/data/dist/3.4.95032/runewords.json';
-import { createCatalog, groupHits, quickAppraise, searchRunewords, type CatalogData } from '@jupjup/core';
+import { bundledCatalog } from '@jupjup/core/bundled';
+import { groupHits, quickAppraise, searchRunewords } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import { createFormatter, slotRowTitle } from './format';
 
-const catalog = createCatalog({
-  itemTypes, bases, affixes, properties, propertyGroups, stats, skills, skillTabs, strings, uniques, runewords,
-} as unknown as CatalogData);
+const catalog = bundledCatalog();
 const fmt = createFormatter(catalog);
 
 describe('rule conditions', () => {
