@@ -1,0 +1,102 @@
+import { bundledCatalog } from '@jupjup/core/bundled';
+import type { TypeNote } from '@jupjup/core';
+import { describe, expect, it } from 'vitest';
+import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import notes from '../../rules/notes.json';
+import { appraiseScreen } from './appraise-screen';
+import type { ResultGroup, Section } from './layout';
+
+const catalog = bundledCatalog();
+const screen = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' });
+const section = (s: Section[], role: Section['role']) => s.find((x) => x.role === role);
+const rowsOf = (s: Section | undefined) => (s?.rows ?? []).map((r) => [r.text, (r.tags ?? []).map((t) => t.text)]);
+const itemGroup = (g: ResultGroup[]) => g.find((x) => x.kind === 'item')!;
+
+describe('item group header', () => {
+  it('매직 모너크: title, tags, quality tone', () => {
+    const g = itemGroup(screen('매직 모너크').groups);
+    expect(g.header.title).toBe('모너크 · 매직');
+    expect(g.header.subtitle).toBe('엘리트');
+    expect(g.header.tags.map((x) => [x.text, x.tone])).toEqual([
+      ['모너크', 'name'],
+      ['매직', 'quality.magic'],
+      ['엘리트', 'plain'],
+    ]);
+    expect(g.actions[0]).toMatchObject({ id: 'select', payload: { quality: 'magic', item: { code: 'uit' } } });
+  });
+});
+
+describe('rule families', () => {
+  it('레어 반지 패캐마흡링: title = use, subtitle = core, rare rows not split by slot', () => {
+    const g = itemGroup(screen('레어 반지').groups);
+    const ml = g.items.find((x) => x.title === '패캐마흡링')!;
+    expect(ml.subtitle).toBe('패캐 10 + 마흡 4+');
+    expect(ml.tooltip).toContain('+');
+    expect(ml.accessories[0]?.text).toMatch(/^\+\d+$/);
+    expect(section(ml.detail, 'use')?.rows.map((r) => r.text)).toEqual(['패캐마흡링']);
+    const core = section(ml.detail, 'core')!;
+    expect(core.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['필수', 'slot.all', 2]]);
+    const extras = section(ml.detail, 'extras')!;
+    expect(extras.rows).toHaveLength(1);
+    expect(extras.rows[0]!.text).toBe('있으면 좋은 옵션');
+    const texts = extras.rows[0]!.tags!.map((t) => t.text);
+    expect(new Set(texts).size).toBe(texts.length);
+    expect(ml.actions).toEqual([{ id: 'copy', label: '핵심 옵션 복사', payload: '패캐 10 + 마흡 4+' }]);
+  });
+  it('매직 모너크: one family without root — 필수 접두 / 다음 접미 중 하나', () => {
+    const g = itemGroup(screen('매직 모너크').groups);
+    expect(g.items).toHaveLength(1);
+    const f = g.items[0]!;
+    expect(f.subtitle).toBe('+ 다음 중 하나');
+    expect(f.accessories[0]?.text).toMatch(/^\d+종$/);
+    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수 접두', ['4소켓']]]);
+    const ex = section(f.detail, 'extras')!;
+    expect(ex.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['다음 접미 중 하나', 'slot.suffix', 5]]);
+    const notes = section(f.detail, 'notes')!.rows.map((r) => r.text);
+    expect(notes).toContain('4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐');
+  });
+  it('element tone wins over slot tone', () => {
+    const g = itemGroup(screen('레어 반지').groups);
+    const tags = g.items.flatMap((i) => i.detail.flatMap((s) => s.rows.flatMap((r) => r.tags ?? [])));
+    expect(tags.find((x) => x.text === '파레 30')).toMatchObject({ tone: 'element.fire', full: '화염 저항 30 (으뜸)' });
+  });
+  it('세트 헤비 브레이서: matching set item, set name and fixed options as group sections', () => {
+    const g = itemGroup(screen('세트 헤비 브레이서').groups);
+    expect(section(g.items[0]!.detail, 'matches')?.rows.map((r) => r.text).join()).toContain('트래그울의 발톱');
+    const claws = itemGroup(screen('트랑장').groups);
+    expect(section(claws.sections, 'set')?.rows[0]?.text).toBeTruthy();
+    expect(section(claws.sections, 'fixed')?.note).toMatch(/^요구 레벨 \d+$/);
+    expect(section(claws.sections, 'fixed')!.rows.length).toBeGreaterThan(3);
+  });
+});
+
+describe('empty states', () => {
+  it('group with no hits explains why', () => {
+    const g = itemGroup(screen('레어 모너크').groups);
+    expect(g.items).toEqual([]);
+    expect(g.empty?.title).toBe('쓸모있는 옵션 없음');
+    expect(g.empty?.description).toMatch(/성립하는 것 없음|규칙이 없습니다/);
+  });
+  it('screen-level', () => {
+    expect(screen('').empty?.title).toBe('등급 + 아이템을 입력하세요');
+    expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
+    expect(screen('매직 모너크').empty).toBeUndefined();
+  });
+});
+
+describe('runewords', () => {
+  it('죽숨: runes, sockets, bases, copy action', () => {
+    const g = screen('죽숨').groups[0]!;
+    expect(g.kind).toBe('runewords');
+    expect(g.header.title).toBe('룬워드');
+    const rw = g.items[0]!;
+    expect(rw.title).toBe('죽어가는 자의 숨결');
+    expect(rowsOf(section(rw.detail, 'runes'))).toEqual([['룬', ['벡스', '헬', '엘', '엘드', '조드', '에드']]]);
+    expect(section(rw.detail, 'sockets')!.rows[0]!.tags!.map((t) => [t.text, t.tone])).toEqual([
+      ['6소켓', 'socket'],
+      ['무기', 'itemType'],
+    ]);
+    expect(section(rw.detail, 'bases')!.rows.find((r) => r.text.startsWith('콜로서스 블레이드'))?.value).toBe('에테 + 6소켓');
+    expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }]);
+  });
+});

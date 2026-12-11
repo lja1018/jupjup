@@ -1,0 +1,25 @@
+// 번들된 게임 데이터 (dist) → 카탈로그. 앱(데스크톱·Raycast)과 실데이터 테스트가 같은 패치를 쓴다.
+// 패치를 바꾸려면 경로만 바꾼다. index 에 넣지 않음 (다른 데이터로 카탈로그를 만드는 쪽이 dist 를 끌어오지 않게)
+import affixes from '@jupjup/data/dist/3.4.95032/affixes.json';
+import bases from '@jupjup/data/dist/3.4.95032/bases.json';
+import itemTypes from '@jupjup/data/dist/3.4.95032/item-types.json';
+import meta from '@jupjup/data/dist/3.4.95032/meta.json';
+import properties from '@jupjup/data/dist/3.4.95032/properties.json';
+import propertyGroups from '@jupjup/data/dist/3.4.95032/property-groups.json';
+import runewords from '@jupjup/data/dist/3.4.95032/runewords.json';
+import skillTabs from '@jupjup/data/dist/3.4.95032/skill-tabs.json';
+import skills from '@jupjup/data/dist/3.4.95032/skills.json';
+import stats from '@jupjup/data/dist/3.4.95032/stats.json';
+import strings from '@jupjup/data/dist/3.4.95032/strings.json';
+import uniques from '@jupjup/data/dist/3.4.95032/uniques.json';
+import { createCatalog, type Catalog, type CatalogData } from './catalog/catalog';
+
+let cached: Catalog | undefined;
+
+/** 번들된 dist 데이터로 만든 카탈로그 (한 번만 만든다) */
+export function bundledCatalog(): Catalog {
+  cached ??= createCatalog({
+    meta, itemTypes, bases, affixes, properties, propertyGroups, stats, skills, skillTabs, strings, uniques, runewords,
+  } as unknown as CatalogData);
+  return cached;
+}

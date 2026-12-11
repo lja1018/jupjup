@@ -26,6 +26,9 @@ importers:
       '@jupjup/data':
         specifier: workspace:*
         version: link:../../packages/data
+      '@jupjup/ui-core':
+        specifier: workspace:*
+        version: link:../../packages/ui-core
       '@tauri-apps/api':
         specifier: ^2.13.0
         version: 2.13.0
@@ -63,6 +66,9 @@ importers:
       '@jupjup/data':
         specifier: workspace:*
         version: link:../../packages/data
+      '@jupjup/ui-core':
+        specifier: workspace:*
+        version: link:../../packages/ui-core
       '@raycast/api':
         specifier: ^2.15.1
         version: 2.15.1(@types/node@26.6.11)(@types/react@19.3.3)
@@ -87,6 +93,15 @@ importers:
         version: 3.25.76
 
   packages/data: {}
+
+  packages/ui-core:
+    dependencies:
+      '@jupjup/core':
+        specifier: workspace:*
+        version: link:../core
+      '@jupjup/data':
+        specifier: workspace:*
+        version: link:../data
 
 packages:
 

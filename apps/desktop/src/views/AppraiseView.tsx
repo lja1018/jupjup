@@ -4,13 +4,6 @@ import {
   notValuableFor,
   notesFor,
   quickAppraise,
-  searchRunewords,
-  groupHits,
-  slotRows,
-  slotRowTitle,
-  type SlotRow,
-  QUALITY_COLOR,
-  SLOT_LABEL,
   type TypeNote,
   type NotValuableEntry,
   searchItems,
@@ -26,6 +19,7 @@ import {
   type PossibleAffix,
   type Rule,
 } from '@jupjup/core';
+import { appraiseScreen } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
 import notesJson from '../../../../packages/rules/notes.json';
@@ -33,7 +27,8 @@ import { catalog } from '../data';
 
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
-import { COLOR_LABEL, formatCondition, formatMods, formatStat, QUALITY_LABEL, baseTier, familyLines, ruleConditions, ruleHow, runewordView, t, uniqueOptions } from '../format';
+import { COLOR_LABEL, formatCondition, formatMods, formatStat, QUALITY_LABEL, baseTier, t } from '../format';
+import { ItemCard, QualityBadge, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
   types: string[];
@@ -58,7 +53,10 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
 
   // 키워드 한 줄 ("매직 모너크"): 등급·에테 단어를 떼고 아이템을 찾아 쓸모있는 옵션만
   const quick = useMemo(() => quickAppraise(catalog, rules, query), [query, rules]);
-  const runewords = useMemo(() => searchRunewords(catalog, query).slice(0, 8).map((rw) => runewordView(rw, rules, mode)), [query, rules, mode]);
+  // 화면 구성 (룬워드 → 아이템 × 등급별 규칙 묶음) — Raycast 와 같은 레이아웃
+  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, quick }), [query, rules, mode, quick]);
+  const runewords = screen.groups.filter((g) => g.kind === 'runewords').flatMap((g) => g.items);
+  const groups = screen.groups.filter((g) => g.kind === 'item');
   const found = useMemo(() => (quick.query.text ? searchItems(catalog, quick.query.text) : []), [quick.query.text]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
@@ -139,79 +137,25 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
         </div>
         {runewords.length > 0 && (
           <div className="quick">
-            {runewords.map((v) => (
-              <div key={v.name} className="card runeword">
-                <b>{v.name}</b> <span className="slot larzuk">{v.sockets}소켓</span>{' '}
-                {v.types.map((x) => (
-                  <span key={x} className="slot prefix">{x}</span>
-                ))}
-                {v.excluded.map((x) => (
-                  <span key={x} className="slot">{x} 제외</span>
-                ))}
-                {v.patch && <span className="muted"> · {v.patch}</span>}
-                <div className="runes">{v.runes.join(' · ')}</div>
-                <ul className="opts">
-                  {v.options.map((o, i) => (
-                    <li key={i}>{o}</li>
-                  ))}
-                </ul>
-                <div className="muted">뼈대</div>
-                {v.bases.length ? (
-                  <ul className="opts">
-                    {v.bases.map((b, i) => (
-                      <li key={i} title={[b.full, b.note].filter(Boolean).join('\n')}>
-                        <b>{[b.item, b.quality].filter(Boolean).join(' · ')}</b> — {b.conditions.join(' + ')}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="muted">등록된 뼈대 규칙 없음 — {v.types.join('·')} {v.sockets}소켓이면 가능</div>
-                )}
-              </div>
+            {runewords.map((x) => (
+              <RunewordCard key={x.key} item={x} />
             ))}
           </div>
         )}
-        {quick.groups.length > 0 && (
+        {groups.length > 0 && (
           <div className="quick">
-            {quick.groups.map((g) => {
-              const sel = item?.kind === g.item.kind && item.code === g.item.code && quality === g.quality;
+            {groups.map((g) => {
+              const sel = g.actions.some((a) => a.id === 'select' && item?.kind === a.payload.item.kind && item.code === a.payload.item.code && quality === a.payload.quality);
               return (
-                <div
-                  key={`${g.item.kind}:${g.item.code}:${g.quality}`}
-                  className={`card ${sel ? 'sel' : ''}`}
-                  onClick={() => {
-                    setItem(g.item);
-                    setQuality(g.quality);
+                <ItemCard
+                  key={g.key}
+                  group={g}
+                  selected={sel}
+                  onSelect={(s) => {
+                    setItem(s.item);
+                    setQuality(s.quality);
                   }}
-                >
-                  <b>
-                    {t(g.item.label, mode)}
-                  </b>
-                  <QualityBadge quality={g.quality} mode={mode} />
-                  {baseTier(g.item) && <span className="slot">{baseTier(g.item)}</span>}
-                  {g.unique?.setName && <span className="muted"> · {t(g.unique.setName, mode)}</span>}
-                  {g.hits.length === 0 && <div className="muted">쓸모있는 옵션 없음</div>}
-                  {g.unique && (
-                    <ul className="opts" title="고정 옵션">
-                      {uniqueOptions(g.unique, mode).map((o, i) => (
-                        <li key={i}>{o}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {groupHits(g.hits).map((f) => {
-                    const { core, extras } = familyLines(f, mode);
-                    const bySlot = g.quality !== 'rare' && g.quality !== 'crafted';
-                    const all = [...(f.root ? [f.root] : []), ...f.variants];
-                    const use = all.find((h) => h.rule.use)?.rule.use;
-                    return (
-                      <div key={all[0]!.rule.id} className="family" title={[...new Set(all.map((h) => h.rule.note).filter(Boolean))].join('\n')}>
-                        {use && <b>{use}</b>}
-                        <SlotRows part="core" rooted={!!f.root} rows={slotRows(core.map((c) => [c]), { bySlot })} />
-                        <SlotRows part="extra" rooted={!!f.root} rows={slotRows(extras, { bySlot })} />
-                      </div>
-                    );
-                  })}
-                </div>
+                />
               );
             })}
           </div>
@@ -261,7 +205,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           <>
             <h2>
               {t(item!.label, mode)}
-              <QualityBadge quality={quality} mode={mode} />
+              <QualityBadge quality={quality} text={t(QUALITY_LABEL[quality]!, mode)} />
               {baseTier(item!) && <span className="slot">{baseTier(item!)}</span>}
               {result.possible.affixLevel !== undefined && <span className="tag"> (alvl {result.possible.affixLevel})</span>}
             </h2>
@@ -397,34 +341,5 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
         )}
       </section>
     </main>
-  );
-}
-
-/** 등급 뱃지 — 게임 아이템 이름 색 (매직 파랑, 레어 노랑, 세트 초록, 유니크 황토, 일반 흰색) */
-function QualityBadge({ quality, mode }: { quality: string; mode: DisplayMode }) {
-  const c = QUALITY_COLOR[quality];
-  return (
-    <span className="slot quality" style={c ? ({ '--q-light': c.light, '--q-dark': c.dark } as React.CSSProperties) : undefined}>
-      {t(QUALITY_LABEL[quality]!, mode)}
-    </span>
-  );
-}
-
-/** 접사 종류별 한 줄: "핵심 [접미] a · b" (레어는 종류 없이 한 줄) */
-function SlotRows({ part, rooted, rows }: { part: 'core' | 'extra'; rooted: boolean; rows: SlotRow[] }) {
-  return (
-    <>
-      {rows.map((r) => (
-        <div key={r.slot} className="slotrow">
-          <span className={`muted rowtitle ${r.slot}`}>{slotRowTitle(r, part, rooted)}</span>{' '}
-          {r.items.map((x, i) => (
-            <span key={x.text} title={x.full} className={x.element ? `el ${x.element}` : undefined}>
-              {i > 0 && ' · '}
-              {x.text}
-            </span>
-          ))}
-        </div>
-      ))}
-    </>
   );
 }

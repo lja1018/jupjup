@@ -1,10 +1,10 @@
 import { Action, ActionPanel, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
-import { groupHits, quickAppraise, searchRunewords, slotRowTitle, type DisplayMode } from '@jupjup/core';
+import type { DisplayMode } from '@jupjup/core';
+import { appraiseScreen, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
-import { baseTier, catalog, runewordView } from './data';
+import { catalog } from './data';
 import { REPO_PATH } from './repo-path.generated';
-import { emptyDetail, familyCore, familyDetail, familySlotRows, type SlotRow, familySubtitle, familyTitle, familyTooltip, groupTitle, headerTags, runewordDetail, type Loaded } from './render';
-import type { QuickGroup, DisplayMode as Mode } from '@jupjup/core';
+import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, nodeRuleStore } from './rule-store';
 
 interface Prefs {
@@ -12,11 +12,13 @@ interface Prefs {
   displayMode?: DisplayMode;
 }
 
-/** 접사 종류 뱃지 색 (접사 이름은 회색) */
-const SLOT_COLOR = { prefix: Color.Blue, suffix: Color.Purple, auto: Color.Orange, superior: Color.Orange, staff: Color.Green, larzuk: Color.Yellow } as const;
+type TagColor = Color | { light: string; dark: string };
+
+/** 접사 종류 뱃지 색 (그 외 종류는 회색) */
+const SLOT_COLOR: Record<string, TagColor> = { prefix: Color.Blue, suffix: Color.Purple, auto: Color.Orange, superior: Color.Orange, staff: Color.Green, larzuk: Color.Yellow };
 
 /** 속성 옵션 색 (파레 주황, 라레 노랑, 콜레 하늘, 포레 초록, 올레·레지합 자홍, 피·라흡 빨강, 마나·마흡 남색(콜레 하늘색과 구분)) — 접사 종류 색보다 우선 */
-const ELEMENT_COLOR = {
+const ELEMENT_COLOR: Record<string, TagColor> = {
   fire: Color.Orange,
   light: Color.Yellow,
   cold: { light: '#1E9BD7', dark: '#5BC8F5' },
@@ -24,33 +26,86 @@ const ELEMENT_COLOR = {
   all: Color.Magenta,
   life: Color.Red,
   mana: { light: '#2A4FD6', dark: '#7B8CFF' },
-} as const;
+};
 
-/** 접사 종류 한 줄: 제목 "핵심 · 접미", 태그 = 조건들 (은어 표시, 클릭하면 정확한 명칭) */
-function slotRow(r: SlotRow, part: 'core' | 'extra', rooted: boolean) {
-  const color = r.slot in SLOT_COLOR ? SLOT_COLOR[r.slot as keyof typeof SLOT_COLOR] : Color.SecondaryText;
+const TONE_COLOR: Partial<Record<Tone, TagColor>> = { rune: Color.Orange, socket: Color.Yellow, itemType: Color.Blue, muted: Color.SecondaryText };
+
+/** 레이아웃의 색 의미 → Raycast 색 (없으면 기본) */
+function toneColor(tone: Tone): TagColor | undefined {
+  const [kind, key = ''] = tone.split('.');
+  if (kind === 'quality') return QUALITY_COLOR[key];
+  if (kind === 'slot') return SLOT_COLOR[key] ?? Color.SecondaryText;
+  if (kind === 'element') return ELEMENT_COLOR[key];
+  return TONE_COLOR[tone];
+}
+
+/** 태그 하나 — 정확한 명칭이 있으면 클릭해서 알림으로 */
+function tagItem(x: Tag, i: number) {
+  const color = toneColor(x.tone);
   return (
-    <List.Item.Detail.Metadata.TagList key={`${part}-${r.slot}`} title={slotRowTitle(r, part, rooted)}>
-      {r.items.map((x) => (
-        <List.Item.Detail.Metadata.TagList.Item
-          key={x.text}
-          text={x.text}
-          color={x.element ? ELEMENT_COLOR[x.element] : color}
-          onAction={() => showToast({ style: Toast.Style.Success, title: x.full })}
-        />
-      ))}
-    </List.Item.Detail.Metadata.TagList>
+    <List.Item.Detail.Metadata.TagList.Item
+      key={`${i}-${x.text}`}
+      text={x.text}
+      {...(color ? { color } : {})}
+      {...(x.full ? { onAction: () => showToast({ style: Toast.Style.Success, title: x.full! }) } : {})}
+    />
   );
 }
 
-/** 아이템·등급·베이스 등급 뱃지 줄 */
-function headerRow(g: QuickGroup, mode: Mode) {
-  return (
-    <List.Item.Detail.Metadata.TagList title="아이템">
-      {headerTags(g, mode).map((h) => (
-        <List.Item.Detail.Metadata.TagList.Item key={h.text} text={h.text} {...(h.color ? { color: h.color } : {})} />
-      ))}
+/** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨 */
+function metadataRow(r: Row, key: string) {
+  return r.tags ? (
+    <List.Item.Detail.Metadata.TagList key={key} title={r.text}>
+      {r.tags.map(tagItem)}
     </List.Item.Detail.Metadata.TagList>
+  ) : (
+    <List.Item.Detail.Metadata.Label key={key} title={r.text} {...(r.value ? { text: r.value } : {})} />
+  );
+}
+
+/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치 */
+function metadata(group: ResultGroup, sections: Section[]) {
+  const item = group.kind === 'item';
+  return (
+    <List.Item.Detail.Metadata>
+      {item && (
+        <List.Item.Detail.Metadata.TagList title="아이템">
+          {group.header.tags.map(tagItem)}
+        </List.Item.Detail.Metadata.TagList>
+      )}
+      {sections
+        .filter((s) => !isMarkdownSection(s))
+        .flatMap((s) => [
+          ...(item ? [<List.Item.Detail.Metadata.Separator key={`${s.role}-sep`} />] : []),
+          ...s.rows.map((r, i) => metadataRow(r, `${s.role}-${i}`)),
+        ])}
+    </List.Item.Detail.Metadata>
+  );
+}
+
+function actions(list: LayoutAction[]) {
+  const copy = list.filter((a) => a.id === 'copy');
+  return copy.length ? (
+    <ActionPanel>
+      {copy.map((a) => (
+        <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} />
+      ))}
+    </ActionPanel>
+  ) : undefined;
+}
+
+function resultItem(group: ResultGroup, x: ResultItem) {
+  const tooltip = x.tooltip ?? x.title;
+  return (
+    <List.Item
+      key={x.key}
+      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : {})}
+      title={{ value: x.title, tooltip }}
+      {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
+      accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
+      detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail)} />}
+      actions={actions(x.actions)}
+    />
   );
 }
 
@@ -70,102 +125,23 @@ export default function Command() {
       .catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
   }, [repoPath]);
 
-  const result = useMemo(() => (data && text.trim() ? quickAppraise(catalog, data.rules, text) : undefined), [data, text]);
-  // 룬워드 이름·은어 ("죽숨", "수수께끼") → 룬워드 정보 + 뼈대
-  const runewords = useMemo(
-    () => (data && text.trim() ? searchRunewords(catalog, text).slice(0, 8).map((rw) => runewordView(rw, data.rules, mode)) : []),
-    [data, text, mode],
-  );
+  const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode }) : undefined), [data, text, mode]);
 
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} />;
 
-  const empty = !text.trim()
-    ? { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑' }
-    : result && result.items.length === 0 && runewords.length === 0
-      ? { title: '찾는 아이템이 없습니다', description: `"${result.query.text}"` }
-      : { title: '쓸모있는 옵션 없음', description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' };
-
   return (
-    <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!result?.groups.length || runewords.length > 0} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …">
-      <List.EmptyView icon={Icon.MagnifyingGlass} title={empty.title} description={empty.description} />
-      {runewords.length > 0 && (
-        <List.Section title="룬워드">
-          {runewords.map((v) => (
+    <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …">
+      {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} />}
+      {screen?.groups.map((g) => (
+        <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
+          {g.empty ? (
             <List.Item
-              key={v.name}
-              icon={Icon.Hashtag}
-              title={{ value: v.name, tooltip: `${v.name} — ${v.runes.join(' ')}` }}
-              accessories={[{ text: `${v.sockets}솟`, tooltip: v.runes.join(' ') }]}
-              detail={
-                <List.Item.Detail
-                  markdown={runewordDetail(v)}
-                  metadata={
-                    <List.Item.Detail.Metadata>
-                      <List.Item.Detail.Metadata.Label title="룬워드" text={v.name} />
-                      <List.Item.Detail.Metadata.TagList title="룬">
-                        {v.runes.map((r, i) => (
-                          <List.Item.Detail.Metadata.TagList.Item key={`${r}-${i}`} text={r} color={Color.Orange} />
-                        ))}
-                      </List.Item.Detail.Metadata.TagList>
-                      <List.Item.Detail.Metadata.TagList title="소켓 · 종류">
-                        <List.Item.Detail.Metadata.TagList.Item text={`${v.sockets}소켓`} color={Color.Yellow} />
-                        {v.types.map((x) => (
-                          <List.Item.Detail.Metadata.TagList.Item key={x} text={x} color={Color.Blue} />
-                        ))}
-                        {v.excluded.map((x) => (
-                          <List.Item.Detail.Metadata.TagList.Item key={`ex-${x}`} text={`${x} 제외`} color={Color.SecondaryText} />
-                        ))}
-                      </List.Item.Detail.Metadata.TagList>
-                      {v.patch && <List.Item.Detail.Metadata.Label title="추가 패치" text={v.patch} />}
-                    </List.Item.Detail.Metadata>
-                  }
-                />
-              }
-              actions={
-                <ActionPanel>
-                  <Action.CopyToClipboard title="룬 순서 복사" content={v.runes.join(' ')} />
-                </ActionPanel>
-              }
-            />
-          ))}
-        </List.Section>
-      )}
-      {result?.groups.map((g) => (
-        <List.Section key={`${g.item.kind}:${g.item.code}:${g.quality}`} title={groupTitle(g, mode)} subtitle={baseTier(g.item)}>
-          {g.hits.length === 0 ? (
-            <List.Item
-              title="쓸모있는 옵션 없음"
+              title={g.empty.title}
               icon={Icon.XMarkCircle}
-              detail={<List.Item.Detail markdown={emptyDetail(g, mode, data!)} metadata={<List.Item.Detail.Metadata>{headerRow(g, mode)}</List.Item.Detail.Metadata>} />}
+              detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [])} />}
             />
           ) : (
-            groupHits(g.hits).map((f) => (
-              <List.Item
-                key={(f.root ?? f.variants[0]!).rule.id}
-                title={{ value: familyTitle(f, mode), tooltip: familyTooltip(f, mode) }}
-                {...(familySubtitle(f, mode) ? { subtitle: { value: familySubtitle(f, mode)!, tooltip: familyTooltip(f, mode) } } : {})}
-                accessories={f.variants.length ? [{ text: f.root ? `+${f.variants.length}` : `${f.variants.length}종`, tooltip: f.root ? '추가 옵션 조합 수' : '함께 필요한 옵션 후보 수' }] : []}
-                detail={
-                  <List.Item.Detail
-                    markdown={familyDetail(g, f, mode, data!)}
-                    metadata={
-                      <List.Item.Detail.Metadata>
-                        {headerRow(g, mode)}
-                        <List.Item.Detail.Metadata.Separator />
-                        {familySlotRows(f, mode, g.quality).core.map((r) => slotRow(r, 'core', !!f.root))}
-                        {familySlotRows(f, mode, g.quality).extras.length > 0 && <List.Item.Detail.Metadata.Separator />}
-                        {familySlotRows(f, mode, g.quality).extras.map((r) => slotRow(r, 'extra', !!f.root))}
-                      </List.Item.Detail.Metadata>
-                    }
-                  />
-                }
-                actions={
-                  <ActionPanel>
-                    <Action.CopyToClipboard title="핵심 옵션 복사" content={familyCore(f, mode).map((o) => o.text).join(' + ')} />
-                  </ActionPanel>
-                }
-              />
-            ))
+            g.items.map((x) => resultItem(g, x))
           )}
         </List.Section>
       ))}

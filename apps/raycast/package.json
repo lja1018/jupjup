@@ -58,6 +58,7 @@
   "dependencies": {
     "@jupjup/core": "workspace:*",
     "@jupjup/data": "workspace:*",
+    "@jupjup/ui-core": "workspace:*",
     "@raycast/api": "^2.15.1"
   },
   "devDependencies": {

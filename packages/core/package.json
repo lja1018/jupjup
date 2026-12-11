@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./bundled": "./src/bundled.ts",
     "./rules/schema": "./src/rules/schema.ts",
     "./rules/files": "./src/rules/files.ts",
     "./rules/json-format": "./src/rules/json-format.ts"
