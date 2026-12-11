@@ -9,6 +9,8 @@ export * from './catalog/item-level';
 export * from './catalog/properties';
 export * from './catalog/possible';
 export * from './rules/schema';
+export * from './rules/validate';
+export * from './rules/stat-labels';
 export * from './catalog/satisfy';
 export * from './catalog/appraise';
 export * from './catalog/eligibility';
