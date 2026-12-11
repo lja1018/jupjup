@@ -1,0 +1,4 @@
+name	version	level	levelreq	spawnable	nodurability	code	namestr	type	type2	gemsockets	magic lvl	quest
+Jewel	100	1	0	1	1	jew	jew	jewl		0	0	0
+Charm Small	100	28	0	1	1	cm1	cm1	scha		0	0	0
+Ring	0	1	0	1	1	rin	rin	ring		0	0	0

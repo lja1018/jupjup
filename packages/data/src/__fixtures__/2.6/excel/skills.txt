@@ -1,0 +1,6 @@
+skill	*Id	charclass	skilldesc	reqlevel
+Attack	0		attack	1
+Fire Bolt	36	sor	fire bolt	1
+Ice Bolt	39	sor	ice bolt	1
+Hidden	40	sor		1
+Summon Tainted	376	war	summon tainted	12

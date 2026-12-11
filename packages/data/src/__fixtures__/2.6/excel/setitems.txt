@@ -1,0 +1,2 @@
+index	*ID	set	disabled	spawnable	item	*ItemName	lvl	lvl req	prop1	par1	min1	max1
+Test Circlet	0	Test Set		1	ci0	Circlet	10	8	str		5	10

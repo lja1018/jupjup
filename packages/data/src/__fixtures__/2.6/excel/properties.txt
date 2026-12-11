@@ -1,0 +1,6 @@
+code	*Enabled	func1	stat1	set1	val1	func2	stat2	set2	val2	func3	stat3	set3	val3	func4	stat4	set4	val4	func5	stat5	set5	val5	func6	stat6	set6	val6	func7	stat7	set7	val7	*Tooltip	*Parameter	*Min	*Max	*Notes	*eol
+str	1	1	strength																													Min	Max		0
+hp	1	1	maxhp																													Min	Max		0
+res-fire	1	1	fireresist																													Min	Max		0
+res-all	1	1	fireresist			1	lightresist			1	coldresist			1	poisonresist																	Min	Max		0
+swing2	1	1	item_fasterattackrate																													Min	Max		0

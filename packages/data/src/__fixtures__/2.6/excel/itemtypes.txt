@@ -1,0 +1,12 @@
+﻿ItemType	Code	Equiv1	Equiv2	Repair	Body	BodyLoc1	BodyLoc2	Magic	Rare	Normal	Beltable	Throwable	MaxSockets1	MaxSocketsLevelThreshold1	MaxSockets2	MaxSocketsLevelThreshold2	MaxSockets3	StaffMods	Class	StorePage	*eol
+Any Armor	armo																			armo	0
+Any Weapon	weap																			weap	0
+Helm	helm	armo		1	1	head			1				2	25	2	40	3			armo	0
+Circlet	circ	helm		1	1	head			1				1	25	2	40	3			armo	0
+Sword	swor	weap		1	1	rarm	larm		1				3	25	4	40	6			weap	0
+Miscellaneous	misc																			misc	0
+Expansion
+Jewel	jewl	misc						1	1											misc	0
+Charm	char	misc						1												misc	0
+Small Charm	scha	char						1												misc	0
+Ring	ring	misc			1	rrin	lrin	1	1											misc	0

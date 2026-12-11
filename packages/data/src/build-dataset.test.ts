@@ -1,0 +1,238 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  buildDataset,
+  EXCEL_FILES,
+  MissingSourceError,
+  OPTIONAL_EXCEL_FILES,
+  type RawInput,
+} from './build-dataset.ts';
+
+const FIXTURE = join(import.meta.dirname, '__fixtures__', '2.6');
+
+function loadFixture(): RawInput {
+  const input: RawInput = { patch: '2.6', excel: {}, strings: {} };
+  for (const f of [...EXCEL_FILES, ...OPTIONAL_EXCEL_FILES]) {
+    input.excel[f] = readFileSync(join(FIXTURE, 'excel', `${f}.txt`), 'utf8');
+  }
+  for (const f of ['item-names', 'item-nameaffixes', 'item-modifiers', 'skills']) {
+    input.strings[f] = readFileSync(join(FIXTURE, 'strings', `${f}.json`), 'utf8');
+  }
+  return input;
+}
+
+const ds = buildDataset(loadFixture());
+
+describe('item types', () => {
+  it('skips the Expansion separator and keeps all real rows', () => {
+    expect(ds.itemTypes.map((t) => t.code)).toEqual([
+      'armo', 'weap', 'helm', 'circ', 'swor', 'misc', 'jewl', 'char', 'scha', 'ring',
+    ]);
+  });
+
+  it('computes ancestors nearest-first', () => {
+    const circ = ds.itemTypes.find((t) => t.code === 'circ')!;
+    expect(circ.parents).toEqual(['helm']);
+    expect(circ.ancestors).toEqual(['helm', 'armo']);
+    expect(circ.bodyLocs).toEqual(['head']);
+    expect(circ.maxSockets).toEqual([1, 2, 3]);
+    expect(ds.itemTypes.find((t) => t.code === 'scha')!.ancestors).toEqual(['char', 'misc']);
+  });
+
+  it('reads magic/rare flags', () => {
+    const jewl = ds.itemTypes.find((t) => t.code === 'jewl')!;
+    expect(jewl.alwaysMagic).toBe(true);
+    expect(jewl.canBeRare).toBe(true);
+    expect(ds.itemTypes.find((t) => t.code === 'scha')!.canBeRare).toBe(false);
+  });
+});
+
+describe('bases', () => {
+  it('merges weapons/armor/misc with localized names', () => {
+    expect(ds.bases.map((b) => `${b.category}:${b.code}`)).toEqual([
+      'weapon:ssd', 'armor:ci0', 'armor:ci1', 'misc:jew', 'misc:cm1', 'misc:rin',
+    ]);
+    const cm1 = ds.bases.find((b) => b.code === 'cm1')!;
+    // 색상 코드 제거
+    expect(cm1.name).toEqual({ ko: '스몰 참', en: 'Small Charm' });
+  });
+
+  it('later string files override earlier ones (item-modifiers > item-names)', () => {
+    expect(ds.bases.find((b) => b.code === 'jew')!.name.ko).toBe('주얼 (덮어씀)');
+    expect(ds.strings['jew']).toEqual({ ko: '주얼 (덮어씀)', en: 'Jewel (override)' });
+  });
+
+  it('derives tier and category-specific stats', () => {
+    const ci1 = ds.bases.find((b) => b.code === 'ci1')!;
+    expect(ci1.tier).toBe('exceptional');
+    expect(ci1.magicLevel).toBe(3);
+    expect(ci1.armor).toEqual({ minAc: 30, maxAc: 40, block: 0, speed: 0 });
+    const ssd = ds.bases.find((b) => b.code === 'ssd')!;
+    expect(ssd.tier).toBe('normal');
+    expect(ssd.weapon).toMatchObject({ minDam: 2, maxDam: 7, twoHanded: false, strBonus: 100 });
+    expect(ssd.armor).toBeUndefined();
+  });
+});
+
+describe('affixes', () => {
+  it('assigns row-based ids so duplicate names stay distinct', () => {
+    const rubies = ds.affixes.filter((a) => a.nameKey === 'Ruby');
+    expect(rubies.map((a) => a.id)).toEqual(['p0', 'p3']);
+    expect(rubies[1]).toMatchObject({
+      kind: 'prefix',
+      name: { ko: '루비', en: 'Ruby' },
+      level: 37,
+      maxLevel: 60,
+      group: 1,
+      mods: [{ property: 'res-fire', min: 21, max: 30 }],
+      includeTypes: ['jewl', 'scha'],
+      excludeTypes: [],
+    });
+  });
+
+  it('reads multiple mods and exclude types', () => {
+    const speed = ds.affixes.find((a) => a.nameKey === 'of Speed')!;
+    expect(speed.kind).toBe('suffix');
+    expect(speed.rare).toBe(false);
+    expect(speed.mods.map((m) => m.property)).toEqual(['swing2', 'str']);
+    expect(speed.excludeTypes).toEqual(['weap']);
+  });
+});
+
+describe('stats and properties', () => {
+  it('maps a property to multiple stats', () => {
+    const resAll = ds.properties.find((p) => p.code === 'res-all')!;
+    expect(resAll.stats.map((s) => s.stat)).toEqual([
+      'fireresist', 'lightresist', 'coldresist', 'poisonresist',
+    ]);
+  });
+
+  it('resolves description templates and display groups', () => {
+    const fire = ds.stats.find((s) => s.stat === 'fireresist')!;
+    expect(fire.id).toBe(39);
+    expect(fire.desc).toMatchObject({ posKey: 'ModStr1j', pos: { ko: '화염 저항', en: 'Fire Resist' } });
+    expect(fire.group).toMatchObject({
+      id: 1,
+      func: 4,
+      pos: { ko: '모든 저항', en: 'All Resistances' },
+    });
+    expect(ds.stats.find((s) => s.stat === 'maxhp')!.valShift).toBe(8);
+  });
+});
+
+describe('property groups', () => {
+  it('parses PropertyGroups.txt candidates', () => {
+    expect(ds.propertyGroups).toEqual([
+      {
+        code: 'res-one',
+        id: 0,
+        pickMode: 2,
+        options: [
+          { property: 'res-fire', min: 10, max: 15, chance: 1 },
+          { property: 'res-all', min: 3, max: 5, chance: 1 },
+        ],
+      },
+    ]);
+  });
+
+  it('marks affix mods that point at a property group (no missing-property warning)', () => {
+    const prismatic = ds.affixes.find((a) => a.nameKey === 'Prismatic')!;
+    expect(prismatic.mods).toEqual([{ property: 'res-one', propertyGroup: true, min: 0, max: 1 }]);
+    expect(ds.meta.warnings.some((w) => w.includes('"res-one"'))).toBe(false);
+  });
+
+  it('is optional (older patches have no PropertyGroups.txt)', () => {
+    const input = loadFixture();
+    delete input.excel.propertygroups;
+    const built = buildDataset(input);
+    expect(built.propertyGroups).toEqual([]);
+    expect(built.meta.sources.excel).not.toContain('propertygroups.txt');
+    expect(built.meta.warnings).toContain('affixes: p4(Prismatic) 의 속성 "res-one" 없음');
+  });
+});
+
+describe('skills', () => {
+  it('keeps class tree skills only, with tree page and skill-tab param', () => {
+    expect(ds.skills).toEqual([
+      { id: 36, skill: 'Fire Bolt', name: { ko: '화염탄', en: 'Fire Bolt' }, classCode: 'sor', tree: 1, tabParam: 3, reqLevel: 1 },
+      { id: 39, skill: 'Ice Bolt', name: { ko: '얼음 화살', en: 'Ice Bolt' }, classCode: 'sor', tree: 3, tabParam: 5, reqLevel: 1 },
+      { id: 376, skill: 'Summon Tainted', name: { ko: '오염된 자 소환', en: 'Summon Tainted' }, classCode: 'war', tree: 1, tabParam: 21, reqLevel: 12 },
+    ]);
+  });
+});
+
+describe('meta & warnings', () => {
+  it('records counts, sources, and warns about missing references', () => {
+    expect(ds.meta).toMatchObject({ schemaVersion: 1, patch: '2.6' });
+    expect(ds.meta.counts).toMatchObject({ itemTypes: 10, bases: 6, affixes: 9, propertyGroups: 1, stats: 7 });
+    expect(ds.meta.sources.strings).toEqual([
+      'item-names.json', 'item-nameaffixes.json', 'item-modifiers.json', 'skills.json',
+    ]);
+    const w = ds.meta.warnings;
+    // fixture 에 없는 문자열 파일
+    expect(w).toContain('strings/item-runes.json 없음 — 해당 이름은 영문으로 대체됨');
+    // "of Speed" 는 fixture 의 item-nameaffixes 에 일부러 넣지 않음
+    expect(w.some((x) => x.includes('"of Speed"'))).toBe(true);
+    expect(w.some((x) => x.includes('"jew" 를 item-modifiers 가 item-names 위에 덮어씀'))).toBe(true);
+    expect(w.some((x) => x.startsWith('bases:'))).toBe(false);
+    expect(w.some((x) => x.startsWith('properties:'))).toBe(false);
+  });
+
+  it('falls back to the English name when a string key is missing', () => {
+    expect(ds.affixes.find((a) => a.nameKey === 'of Speed')!.name).toEqual({ ko: '', en: 'of Speed' });
+  });
+});
+
+describe('validation', () => {
+  it('throws MissingSourceError listing missing excel files', () => {
+    const input = loadFixture();
+    delete input.excel.properties;
+    delete input.excel.misc;
+    expect(() => buildDataset(input)).toThrow(MissingSourceError);
+    try {
+      buildDataset(input);
+    } catch (e) {
+      expect((e as MissingSourceError).missing).toEqual(['excel/misc.txt', 'excel/properties.txt']);
+    }
+  });
+
+  it('warns on unknown type references and hierarchy cycles', () => {
+    const input = loadFixture();
+    input.excel.itemtypes = 'ItemType\tCode\tEquiv1\nA\taaa\tbbb\nB\tbbb\taaa\nC\tccc\tzzz\n';
+    const { meta, itemTypes } = buildDataset(input);
+    expect(meta.warnings).toContain('ItemTypes: "ccc" 의 상위 타입 "zzz" 없음');
+    expect(meta.warnings).toContain('ItemTypes: "aaa" 타입 계층에 사이클');
+    expect(itemTypes.find((t) => t.code === 'aaa')!.ancestors).toEqual(['bbb']);
+    expect(meta.warnings.some((x) => x.includes('bases: "ci0" 의 타입 "circ" 없음'))).toBe(true);
+  });
+});
+
+describe('automagic', () => {
+  it('auto mods become kind "auto" affixes with a-ids', () => {
+    const auto = ds.affixes.filter((a) => a.kind === 'auto');
+    expect(auto).toHaveLength(1);
+    expect(auto[0]).toMatchObject({ id: 'a0', nameKey: 'Fine' });
+  });
+});
+
+describe('uniques (UniqueItems + SetItems)', () => {
+  it('reads fixed mods, base and set name; skips separators', () => {
+    expect(ds.uniques.map((u) => `${u.kind}:${u.key}:${u.baseCode}`)).toEqual(["unique:Kira's Guardian:ci1", 'set:Test Circlet:ci0']);
+    const kira = ds.uniques[0]!;
+    expect(kira.mods).toEqual([{ property: 'res-all', min: 50, max: 70 }, { property: 'hp', min: 10, max: 20 }]);
+    expect(kira).toMatchObject({ level: 77, levelReq: 67, spawnable: true });
+    expect(ds.uniques[1]!.setKey).toBe('Test Set');
+  });
+});
+
+describe('runewords (Runes.txt)', () => {
+  it('complete runewords with runes, item types, mods and patch', () => {
+    expect(ds.runewords.map((r) => r.name.en)).toEqual(['Grief', 'Spirit']);
+    const spirit = ds.runewords[1]!;
+    expect(spirit.runes).toEqual(['r07', 'r10', 'r09', 'r11']);
+    expect(spirit.itypes).toEqual(['swor', 'shld']);
+    expect(spirit.patchRelease).toBe('Previously Ladder Only');
+    expect(spirit.mods[0]).toEqual({ property: 'balance3', min: 55, max: 55 });
+  });
+});
