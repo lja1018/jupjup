@@ -1,5 +1,6 @@
 import { Action, ActionPanel, Color, Detail, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
-import { groupHits, quickAppraise, searchRunewords, slotRowTitle, type DisplayMode } from '@jupjup/core';
+import { groupHits, quickAppraise, searchRunewords, type DisplayMode } from '@jupjup/core';
+import { slotRowTitle } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { baseTier, catalog, runewordView } from './data';
 import { REPO_PATH } from './repo-path.generated';

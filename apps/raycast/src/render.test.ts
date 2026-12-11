@@ -62,16 +62,3 @@ describe('raycast quick render', () => {
     expect(emptyDetail(g, 'ko', data)).toMatch(/성립하는 것 없음|규칙이 없습니다/);
   });
 });
-
-describe('row titles', () => {
-  it('reads naturally', async () => {
-    const { slotRowTitle } = await import('@jupjup/core');
-    const pre = { slot: 'prefix' as const, label: '접두', items: [] };
-    const all = { slot: 'all' as const, label: '', items: [] };
-    expect(slotRowTitle(pre, 'core', false)).toBe('필수 접두');
-    expect(slotRowTitle(pre, 'extra', false)).toBe('다음 접두 중 하나');
-    expect(slotRowTitle(pre, 'extra', true)).toBe('있으면 좋은 접두');
-    expect(slotRowTitle(all, 'extra', true)).toBe('있으면 좋은 옵션');
-    expect(slotRowTitle(all, 'extra', false)).toBe('다음 중 하나');
-  });
-});

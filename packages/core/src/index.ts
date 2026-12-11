@@ -20,7 +20,6 @@ export * from './rules/glossary';
 export * from './rules/files';
 export * from './rules/not-valuable';
 export * from './rules/notes';
-export * from './format';
 export * from './catalog/quick';
 export * from './rules/short-labels';
 export * from './catalog/runewords';

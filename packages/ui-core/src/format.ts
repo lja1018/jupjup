@@ -1,16 +1,29 @@
-import { uniqueStats } from './catalog/uniques';
-import type { UniqueItemRecord } from '@jupjup/data';
-import { runewordBaseRules, runewordPatch, runewordTypes, runeName } from './catalog/runewords';
-import { typeLabel } from './catalog/type-labels';
-import type { RunewordRecord } from '@jupjup/data';
-import type { Catalog } from './catalog/catalog';
-import { resolveMod, type ResolvedMod, type StatRange } from './catalog/properties';
-import { displayText, type DisplayMode, type LocalizedText } from './i18n/text';
-import type { HitFamily } from './catalog/quick';
-import type { RuleCheck } from './catalog/satisfy';
-import type { ModCondition, Rule } from './rules/rule';
-import { SHORT_COMBOS, SHORT_LABELS, statElement, type Element } from './rules/short-labels';
-import { SKILL_PROC_LABELS, statLabel } from './rules/stat-labels';
+import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
+import {
+  displayText,
+  resolveMod,
+  runeName,
+  runewordBaseRules,
+  runewordPatch,
+  runewordTypes,
+  SHORT_COMBOS,
+  SHORT_LABELS,
+  SKILL_PROC_LABELS,
+  statElement,
+  statLabel,
+  typeLabel,
+  uniqueStats,
+  type Catalog,
+  type DisplayMode,
+  type Element,
+  type HitFamily,
+  type LocalizedText,
+  type ModCondition,
+  type ResolvedMod,
+  type Rule,
+  type RuleCheck,
+  type StatRange,
+} from '@jupjup/core';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.

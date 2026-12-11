@@ -11,7 +11,8 @@ import stats from '@jupjup/data/dist/3.4.95032/stats.json';
 import strings from '@jupjup/data/dist/3.4.95032/strings.json';
 import uniques from '@jupjup/data/dist/3.4.95032/uniques.json';
 import runewords from '@jupjup/data/dist/3.4.95032/runewords.json';
-import { createCatalog, createFormatter, type CatalogData } from '@jupjup/core';
+import { createCatalog, type CatalogData } from '@jupjup/core';
+import { createFormatter } from '@jupjup/ui-core';
 
 export const catalog = createCatalog({
   meta, itemTypes, bases, affixes, properties, propertyGroups, stats, skills, skillTabs, strings, uniques, runewords,

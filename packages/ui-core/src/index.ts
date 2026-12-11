@@ -1,0 +1,5 @@
+/**
+ * 화면 구성 데이터 (프레임워크 무관 순수 TS). DOM·Node·React·Raycast API 금지.
+ * 실제 렌더링은 각 플러그인(apps/desktop, apps/raycast)이 한다.
+ */
+export * from './format';

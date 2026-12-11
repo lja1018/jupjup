@@ -1,14 +1,7 @@
-import type { RunewordView } from '@jupjup/core';
 import {
   notesFor,
-  QUALITY_COLOR,
-  QUALITY_LABEL,
-  SLOT_LABEL,
-  t,
   type AppraisedRule,
   type HitFamily,
-  type ConditionLine,
-  type ConditionSlot,
   type DisplayMode,
   type NotValuableEntry,
   type QuickGroup,
@@ -16,7 +9,7 @@ import {
   type TypeNote,
 } from '@jupjup/core';
 import { baseTier, familyLines, ruleConditions, ruleHow, uniqueOptions } from './data';
-import { slotRows, type SlotRow } from '@jupjup/core';
+import { QUALITY_COLOR, QUALITY_LABEL, SLOT_LABEL, slotRows, t, type ConditionLine, type ConditionSlot, type RunewordView, type SlotRow } from '@jupjup/ui-core';
 export type { SlotRow };
 
 export interface Loaded {

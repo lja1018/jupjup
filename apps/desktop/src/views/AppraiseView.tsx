@@ -6,11 +6,6 @@ import {
   quickAppraise,
   searchRunewords,
   groupHits,
-  slotRows,
-  slotRowTitle,
-  type SlotRow,
-  QUALITY_COLOR,
-  SLOT_LABEL,
   type TypeNote,
   type NotValuableEntry,
   searchItems,
@@ -26,6 +21,7 @@ import {
   type PossibleAffix,
   type Rule,
 } from '@jupjup/core';
+import { QUALITY_COLOR, slotRows, slotRowTitle, type SlotRow } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
 import notesJson from '../../../../packages/rules/notes.json';
