@@ -2,10 +2,11 @@
   "name": "@jupjup/data",
   "version": "0.0.0",
   "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./dist/*": "./dist/*"
+    "./game/*": "./game/*"
   },
   "scripts": {
     "build:data": "node scripts/build.ts",

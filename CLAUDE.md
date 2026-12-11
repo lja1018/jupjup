@@ -16,17 +16,17 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 
 ```
 packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹·데스크톱에서 재사용)
-                catalog/ = createCatalog(dist 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
+                catalog/ = createCatalog(게임 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
                            appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
                 Vite 설정 등 Node 가 직접 읽는 곳에서는 `@jupjup/core/rules/schema` 만 import (index 는 확장자 없는 import 라 Node 로 못 읽음)
-                `@jupjup/core/bundled` = bundledCatalog() (번들 dist 로 만든 카탈로그 — 앱·실데이터 테스트 공용, index 에는 없음)
+                `@jupjup/core/bundled` = bundledCatalog() (번들된 게임 데이터로 만든 카탈로그 — 앱·실데이터 테스트 공용, index 에는 없음)
 packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 원칙 + React·Raycast API 금지). 실제 렌더링은 각 플러그인
                 format.ts = 표시 문구 (createFormatter: 조건 문구·은어·슬롯 줄 제목·룬워드/유니크 표시)
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
-packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → dist/<patch>/*.json (커밋)
-                src/ = 순수 파서·변환 (fs 없음), src/schema.ts = dist JSON 계약 (core 가 import type)
+packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
+                src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침 (README 참고)
 apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스)
@@ -40,9 +40,9 @@ apps/raycast    Raycast 확장 (ray develop). appraise.tsx = 감정 레이아웃
 
 ## 데이터 소스 (D2R, CascView 로 추출)
 
-- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ dist/runewords.json)
+- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json)
   - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용
-- 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). dist 는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게)
+- 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). 변환한 게임 데이터(`packages/data/game/`)는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게). 원본 raw 는 커밋하지 않는다
 - `data/local/lng/strings/*.json`: koKR/enUS 동시 포함 (item-names, item-runes, item-modifiers, skills …)
 - 옵션 문구는 `item-modifiers.json` **템플릿으로 보관** (스크린샷 감정 시 역매칭에 재사용)
 - 패치 버전별로 데이터 관리. 룬워드는 래더 전용 여부/추가 패치 필드 보존.
@@ -55,7 +55,7 @@ apps/raycast    Raycast 확장 (ray develop). appraise.tsx = 감정 레이아웃
 - [x] 3. 규칙 스키마(zod) 검증 + 한글 stat 별칭 + 사용자 규칙 (매직 단검 3개) — rules/{schema,validate,stat-labels}.ts
 - [x] 4. UI: 감정 화면(필터 → 결과), 규칙 편집기(옵션 검색, 가능 범위 표시, 실시간 미리보기, 결과에서 "이걸로 규칙 만들기"), 한영 전환
 - [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 규칙 파일 입출력만, 릴리스는 크기 우선 프로필 ≈3.5MB)
-- [x] 세트/유니크: dist/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
+- [x] 세트/유니크: game/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
 - [x] Raycast 확장 (apps/raycast) · 키워드 감정 `quickAppraise()` ("매직 모너크" → 등급·에테 단어 분리 → 성립 규칙만) — 데스크톱 감정 화면도 같은 방식
 - 이후 (우선순위 순, 2026-12-11): 전리품 필터 내보내기 (TODO.md) → … → 앱 업데이트(GitHub Releases 기준, 모든 플러그인) → 새 게임 버전 감지 → D2R 폴더 지정 데이터 추출 → 스크린샷 감정(최후순위·할지 미정: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
 - 베이스 감정(에테/소켓/ED 판정)은 하지 않음 (2026-12-10 사용자 결정)
@@ -95,5 +95,5 @@ pnpm test:rust   # src-tauri 단위 테스트
 pnpm test        # vitest (packages/*/src/**/*.test.ts)
 pnpm typecheck
 pnpm build
-pnpm --filter @jupjup/data build:data   # raw → dist (패치 지정: -- 3.4.95032)
+pnpm --filter @jupjup/data build:data   # raw → game (패치 지정: -- 3.4.95032)
 ```

@@ -23,7 +23,7 @@ export type Slot =
   | 'charm'
   | 'jewel';
 
-// 게임 데이터 레코드(아이템 타입, 베이스, 접사, 스탯 …)는 @jupjup/data 의 dist 스키마를 그대로 쓴다.
+// 게임 데이터 레코드(아이템 타입, 베이스, 접사, 스탯 …)는 @jupjup/data 의 게임 데이터 스키마를 그대로 쓴다.
 // → catalog/catalog.ts 참고
 
 /**

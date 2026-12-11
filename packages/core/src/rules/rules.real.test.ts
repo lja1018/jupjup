@@ -1,15 +1,15 @@
-/** 실제 dist 데이터 + 실제 규칙 파일(packages/rules/<등급>/<부위>.json)로 검증 (규칙 파일이 바뀌면 여기서 바로 드러난다) */
-import affixes from '@jupjup/data/dist/3.4.95032/affixes.json';
-import bases from '@jupjup/data/dist/3.4.95032/bases.json';
-import itemTypes from '@jupjup/data/dist/3.4.95032/item-types.json';
-import meta from '@jupjup/data/dist/3.4.95032/meta.json';
-import properties from '@jupjup/data/dist/3.4.95032/properties.json';
-import propertyGroups from '@jupjup/data/dist/3.4.95032/property-groups.json';
-import skillTabs from '@jupjup/data/dist/3.4.95032/skill-tabs.json';
-import skills from '@jupjup/data/dist/3.4.95032/skills.json';
-import stats from '@jupjup/data/dist/3.4.95032/stats.json';
-import strings from '@jupjup/data/dist/3.4.95032/strings.json';
-import uniques from '@jupjup/data/dist/3.4.95032/uniques.json';
+/** 실제 게임 데이터(packages/data/game) + 실제 규칙 파일(packages/rules/<등급>/<부위>.json)로 검증 (규칙 파일이 바뀌면 여기서 바로 드러난다) */
+import affixes from '@jupjup/data/game/3.4.95032/affixes.json';
+import bases from '@jupjup/data/game/3.4.95032/bases.json';
+import itemTypes from '@jupjup/data/game/3.4.95032/item-types.json';
+import meta from '@jupjup/data/game/3.4.95032/meta.json';
+import properties from '@jupjup/data/game/3.4.95032/properties.json';
+import propertyGroups from '@jupjup/data/game/3.4.95032/property-groups.json';
+import skillTabs from '@jupjup/data/game/3.4.95032/skill-tabs.json';
+import skills from '@jupjup/data/game/3.4.95032/skills.json';
+import stats from '@jupjup/data/game/3.4.95032/stats.json';
+import strings from '@jupjup/data/game/3.4.95032/strings.json';
+import uniques from '@jupjup/data/game/3.4.95032/uniques.json';
 import { describe, expect, it } from 'vitest';
 import { createCatalog, type CatalogData } from '../catalog/catalog';
 import type { Rule } from './rule';

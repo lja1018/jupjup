@@ -28,5 +28,5 @@ pnpm --filter @jupjup/data build:data          # raw/ 아래 모든 패치
 pnpm --filter @jupjup/data build:data -- 3.4.95032   # 특정 패치
 ```
 
-결과: `dist/<patch>/{meta,item-types,bases,affixes,properties,property-groups,stats,strings}.json`
+결과: `game/<patch>/{meta,item-types,bases,affixes,properties,property-groups,stats,strings}.json`
 경고(누락 문자열 키, 미지 타입 코드 등)는 `meta.json` 의 `warnings` 에 전부 기록된다.
