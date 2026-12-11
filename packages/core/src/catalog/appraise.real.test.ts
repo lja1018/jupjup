@@ -376,6 +376,16 @@ describe('normal quality (노멀·상급)', () => {
     const c = checkRule(catalog, byId('normal-paladin-shield-allres40-3os'), { typeCode: 'ashd', quality: 'normal' });
     expect(c).toMatchObject({ ok: true, socketsVia: 'normal' });
   });
+
+  it('every normal claw rule (expanded) is satisfiable on every target base', () => {
+    const claws = userRules.filter((r) => r.id.startsWith('normal-claw-'));
+    expect(claws.length).toBeGreaterThan(10);
+    for (const r of claws) {
+      const queries = r.target.bases?.length ? r.target.bases.map((baseCode) => ({ baseCode })) : [{ typeCode: 'h2h2' }];
+      const ok = queries.every((q) => checkRule(catalog, r, { ...q, quality: 'normal' }).ok);
+      expect(ok, r.id).toBe(true);
+    }
+  });
   it('bases target: only listed bases', () => {
     const r = byId('normal-paladin-shield-targe-vortex-ed-ar-4os');
     expect(checkRule(catalog, r, { baseCode: 'paf', quality: 'normal' }).ok).toBe(true);
