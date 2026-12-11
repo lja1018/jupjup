@@ -4,9 +4,10 @@
 
 ```
 cd apps/raycast
-pnpm dev:raycast   # (저장소 루트) ray develop — Raycast 에 개발용 확장으로 등록 (처음 실행 시 저장소 경로 설정)
+pnpm dev:raycast   # (저장소 루트) ray develop — Raycast 에 개발용 확장으로 등록 (규칙은 dev 를 띄운 워크트리에서 읽음)
 pnpm build:raycast # (저장소 루트) ray build
 ```
 
-- 설정 `줍줍 저장소 경로`: 이 저장소 폴더 (예: ~/Desktop/workspaces/jupjup-stage1)
+- 개발 모드: `pnpm dev:raycast` 를 실행한 워크트리의 `packages/rules/` 를 자동으로 읽는다 (설정 `줍줍 저장소 경로` 무시). 다른 워크트리에서 dev 를 다시 띄우면 그쪽으로 바뀐다
+- 설정 `줍줍 저장소 경로`: 빌드한 확장(`ray build`)에서만 쓰임. 비워 두면 빌드한 저장소
 - 목록·상세 마크다운은 `src/render.ts`, 키워드 해석·판정은 core `quickAppraise()` (Raycast 의존 없음, vitest 로 테스트)
