@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Color, Detail, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
+import { Action, ActionPanel, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
 import { groupHits, quickAppraise, searchRunewords, slotRowTitle, type DisplayMode } from '@jupjup/core';
 import { useEffect, useMemo, useState } from 'react';
 import { baseTier, catalog, runewordView } from './data';
@@ -57,7 +57,8 @@ function headerRow(g: QuickGroup, mode: Mode) {
 /** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
-  const repoPath = prefs.repoPath?.trim() || REPO_PATH;
+  // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
+  const repoPath = environment.isDevelopment ? REPO_PATH : prefs.repoPath?.trim() || REPO_PATH;
   const mode = prefs.displayMode ?? 'ko';
   const [text, setText] = useState('');
   const [data, setData] = useState<Loaded>();
