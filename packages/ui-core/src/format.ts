@@ -1,6 +1,7 @@
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import {
   displayText,
+  flattenStats,
   resolveMod,
   runeName,
   runewordBaseRules,
@@ -24,6 +25,7 @@ import {
   type RuleCheck,
   type StatRange,
 } from '@jupjup/core';
+import { createTooltip, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -175,13 +177,14 @@ export interface RunewordView {
   types: string[];
   excluded: string[];
   patch?: string;
-  /** 옵션 (게임 문구) */
-  options: string[];
+  /** 옵션 (게임 툴팁 문구, 굴림 범위는 variable 조각) */
+  options: TooltipLine[];
   /** 뼈대: 규칙에서 이 룬워드 용도로 적힌 베이스 */
   bases: { item: string; quality: string; conditions: string[]; full: string; use?: string; note?: string }[];
 }
 
 export function createFormatter(catalog: Catalog) {
+  const tooltip = createTooltip(catalog);
   /** 검색한 아이템의 베이스 등급. 종류면 속한 베이스가 모두 같은 등급일 때만 */
   function baseTier(item: { kind: 'base' | 'type'; code: string }): string | undefined {
     const tiers =
@@ -491,35 +494,14 @@ export function createFormatter(catalog: Catalog) {
       types: allowed.map((x) => t(x, mode)),
       excluded: excluded.map((x) => t(x, mode)),
       ...(runewordPatch(rw) ? { patch: runewordPatch(rw)! } : {}),
-      options: rw.mods.map((m) => {
-        // 룬워드 표는 스킬을 이름으로 적는다 ("Poison Nova") → 스킬 id
-        const sk = m.param !== undefined && !/^\d+$/.test(m.param) ? catalog.data.skills?.find((s) => s.skill.toLowerCase() === m.param!.toLowerCase()) : undefined;
-        const r = resolveMod(catalog, sk ? { ...m, param: String(sk.id) } : m);
-        // "피해 증가 %" 는 최대·최소 피해 % 두 스탯으로 풀리지만 게임 문구는 하나
-        if (r.kind === 'stats' && r.stats.some((s) => s.stat === 'item_maxdamage_percent')) r.stats = r.stats.filter((s) => s.stat !== 'item_mindamage_percent');
-        return formatMods([r], mode);
-      }).filter((o) => !o.startsWith('? ')), // 표시 문구 없는 내부 속성 (eternity-update 등)
+      options: tooltip.lines(flattenStats(rw.mods.map((m) => resolveMod(catalog, m))), mode),
       bases,
     };
   }
 
-  /** 세트·유니크 고정 옵션 (게임 문구, 굴림 범위 포함). 세트 이름이 있으면 첫 줄 */
-  function uniqueOptions(u: UniqueItemRecord, mode: DisplayMode): string[] {
-    const stats = uniqueStats(catalog, u);
-    // 네 저항이 같은 범위면 "모든 저항 45" 한 줄 (게임 문구와 같게)
-    const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
-    const res = RES.map((r) => stats.find((s) => s.stat === r));
-    const allRes = res.every((s) => s && s.min === res[0]!.min && s.max === res[0]!.max) ? res[0] : undefined;
-    const out: string[] = [];
-    for (const s of stats) {
-      if (allRes && RES.includes(s.stat)) {
-        if (s.stat === 'fireresist') out.push(`모든 저항 ${range(s.min, s.max)}`);
-        continue;
-      }
-      if (s.stat === 'item_numsockets') out.push(`${range(s.min, s.max)}소켓`);
-      else out.push(formatStat(s, mode));
-    }
-    return out.filter((x) => !x.startsWith('?'));
+  /** 세트·유니크 고정 옵션 → 게임 툴팁 줄 (굴림 범위는 variable 조각) */
+  function uniqueOptions(u: UniqueItemRecord, mode: DisplayMode): TooltipLine[] {
+    return tooltip.lines(uniqueStats(catalog, u), mode);
   }
 
   return { formatStat, formatMods, formatCondition, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };
