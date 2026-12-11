@@ -1,0 +1,108 @@
+import type {
+  AffixRecord,
+  Dataset,
+  ItemBaseRecord,
+  ItemTypeRecord,
+  PropertyGroupRecord,
+  PropertyRecord,
+  SkillRecord,
+  StatRecord,
+} from '@jupjup/data';
+import type { LocalizedText } from '../i18n/text';
+import type { Slot } from '../model/item';
+
+/** 카탈로그가 필요로 하는 dist 데이터 (meta 는 선택) */
+export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'skillTabs' | 'uniques' | 'runewords'> & {
+  uniques?: Dataset['uniques'];
+  runewords?: Dataset['runewords'];
+  meta?: Dataset['meta'];
+  skills?: SkillRecord[];
+  skillTabs?: Dataset['skillTabs'];
+};
+
+/**
+ * 게임 데이터 조회용 색인. 순수 TS — 데이터는 호출자가 dist JSON 을 읽어서 넘긴다.
+ */
+export interface Catalog {
+  readonly data: CatalogData;
+  readonly patch: string | undefined;
+  itemType(code: string): ItemTypeRecord | undefined;
+  base(code: string): ItemBaseRecord | undefined;
+  affix(id: string): AffixRecord | undefined;
+  stat(name: string): StatRecord | undefined;
+  property(code: string): PropertyRecord | undefined;
+  propertyGroup(code: string): PropertyGroupRecord | undefined;
+  skill(id: number): SkillRecord | undefined;
+  /** 클래스의 트리 스킬 전체 (ID 순) */
+  classSkills(classCode: string): SkillRecord[];
+  /** 문자열 키 → {ko, en} */
+  text(key: string): LocalizedText | undefined;
+  /** 자기 자신 + 모든 상위 타입 (없는 코드면 빈 배열) */
+  typeChain(code: string): string[];
+  /** 베이스의 type/type2 와 그 상위 타입 전체 */
+  baseTypes(base: ItemBaseRecord): Set<string>;
+  /** 타입 집합이 가리키는 장착 부위 */
+  slotOf(types: Iterable<string>): Slot | undefined;
+}
+
+/** 상위 타입 코드 → 부위. 위에서부터 먼저 맞는 것 (주얼/참이 misc 보다 먼저) */
+const SLOT_BY_TYPE: [string, Slot][] = [
+  ['jewl', 'jewel'],
+  ['char', 'charm'],
+  ['ring', 'ring'],
+  ['amul', 'amulet'],
+  ['helm', 'head'],
+  ['tors', 'torso'],
+  ['shld', 'shield'],
+  ['glov', 'gloves'],
+  ['belt', 'belt'],
+  ['boot', 'feet'],
+  ['weap', 'weapon'],
+];
+
+function indexBy<T, K extends keyof T>(items: T[], key: K): Map<T[K], T> {
+  const m = new Map<T[K], T>();
+  for (const it of items) m.set(it[key], it);
+  return m;
+}
+
+export function createCatalog(data: CatalogData): Catalog {
+  const types = indexBy(data.itemTypes, 'code');
+  const bases = indexBy(data.bases, 'code');
+  const affixes = indexBy(data.affixes, 'id');
+  const stats = indexBy(data.stats, 'stat');
+  const properties = indexBy(data.properties, 'code');
+  const groups = indexBy(data.propertyGroups ?? [], 'code');
+  const skills = indexBy(data.skills ?? [], 'id');
+
+  const typeChain = (code: string): string[] => {
+    const t = types.get(code);
+    return t ? [code, ...t.ancestors] : [];
+  };
+
+  return {
+    data,
+    patch: data.meta?.patch,
+    itemType: (c) => types.get(c),
+    base: (c) => bases.get(c),
+    affix: (id) => affixes.get(id),
+    stat: (s) => stats.get(s),
+    property: (c) => properties.get(c),
+    propertyGroup: (c) => groups.get(c),
+    skill: (id) => skills.get(id),
+    classSkills: (cls) => (data.skills ?? []).filter((s) => s.classCode === cls).sort((a, b) => a.id - b.id),
+    text: (k) => data.strings[k],
+    typeChain,
+    baseTypes(base) {
+      const out = new Set<string>();
+      for (const c of [base.type, base.type2]) {
+        if (c) for (const t of typeChain(c)) out.add(t);
+      }
+      return out;
+    },
+    slotOf(input) {
+      const set = new Set(input);
+      return SLOT_BY_TYPE.find(([code]) => set.has(code))?.[1];
+    },
+  };
+}

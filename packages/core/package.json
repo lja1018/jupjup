@@ -3,8 +3,17 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./rules/schema": "./src/rules/schema.ts",
+    "./rules/files": "./src/rules/files.ts",
+    "./rules/json-format": "./src/rules/json-format.ts"
+  },
   "scripts": {
     "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@jupjup/data": "workspace:*",
+    "zod": "^3.25.76"
   }
 }
