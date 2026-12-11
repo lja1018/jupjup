@@ -74,6 +74,13 @@
     1. D2R 공식 전리품 필터의 파일 형식·위치·표현 가능한 조건(베이스 코드·등급·에테·소켓·숨김/강조 등)을 공식 자료로 확인 — 추측으로 형식을 만들지 않음
     2. 규칙(`expandRules()` 결과)을 필터 조건으로 내릴 수 있는 범위 정리: 옵션 수치는 줍기 전엔 안 보이므로 베이스·등급·에테·소켓 단위로 묶음 (예: 규칙이 있는 베이스의 매직/레어는 표시)
     3. 변환은 core 에 순수 함수로 (`packages/core/src/filter/` 등), 테스트 + 앱에서 내보내기
+  - **1단계 조사 결과 (2026-12-11): 공식 형식 문서 없음** → 구현 전에 사용자 확인 대기
+    - 공식으로 확인된 것: 전리품 필터는 워록 확장(패치 3.0, 2026-02)부터 게임 내장. Blizzard 공지(3.2·시즌 14)엔 버그 수정만 있고 형식·조건 설명은 없음
+    - 비공식(커뮤니티 공개 필터 JSON 2개가 같은 형식 — 게임이 내보낸 것으로 보임, 공식 확인 아님):
+      - 최상위 `{ name, rules: [] }`, 규칙 키 `name`·`enabled`·`ruleType`(show/hide)·`itemCode`·`itemCategory`·`equipmentRarity`(normal/lowQuality/hiQuality/magic/rare/set/unique)·`equipmentQuality`(normal/exceptional/elite)·`equipmentCategory`·`equipmentItemCode`(베이스 코드)·`filterEtherealSocketed`(bool, 의미 문서 없음)·`goldFilterValue`
+      - 가져오기: 게임 ESC → 전리품 필터 → 클립보드에서 붙여넣기. 파일 위치는 `%UserProfile%\Saved Games\Diablo II Resurrected\` 라는 커뮤니티 설명만 있음
+      - 없는 조건: 소켓 개수·아이템 레벨·강조/알림. 에테·소켓은 `filterEtherealSocketed` 하나뿐
+      - 플레이어 보고(미확인): show 가 hide 보다 우선·규칙 순서 무관, 한 필드 안 값은 OR (레어+에테 같은 조합 불가), show 규칙 버그 보고 있음
 - 베이스 감정(에테/소켓/ED)은 하지 않음 (2026-12-10 사용자 결정)
 - [ ] **실제 아이템 관측 기록으로 점진 보강** (2026-12-06 결정: 전체 보강은 양이 많아 하지 않음)
   - 데이터 파일에 없는 게임 로직(스태프 모드 스킬 선택·레벨·개수, 확률)은 실제로 본 아이템으로 하나씩 확인
