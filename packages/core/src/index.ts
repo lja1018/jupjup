@@ -22,4 +22,5 @@ export * from './rules/not-valuable';
 export * from './rules/notes';
 export * from './catalog/quick';
 export * from './rules/short-labels';
+export * from './catalog/runewords';
 export * from './catalog/unique-search';
