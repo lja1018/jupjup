@@ -5,7 +5,8 @@ import type { TransformContext } from './context.ts';
 /**
  * UniqueItems.txt / SetItems.txt → 고정 옵션 아이템.
  * 옵션은 prop/par/min/max 열 (접사와 같은 형태라 core 의 resolveMod 를 그대로 쓴다).
- * 세트 부분 보너스(aprop*)·세트 전체 보너스(Sets.txt)는 아직 안 넣는다 (TODO.md).
+ * 세트 부분 보너스(aprop{n}a/b — 세트 아이템 n+1 개 착용 시)는 setBonus 로 보존.
+ * 세트 전체 보너스(Sets.txt)는 아직 안 넣는다 (TODO.md).
  */
 export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['kind'], ctx: TransformContext): UniqueItemRecord[] {
   const file = kind === 'unique' ? 'UniqueItems' : 'SetItems';
@@ -49,6 +50,20 @@ export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['ki
         rec.setKey = setKey;
         rec.setName = ctx.name(setKey, setKey, `${file} ${id} set`);
       }
+      const bonus: NonNullable<UniqueItemRecord['setBonus']> = [];
+      for (let n = 1; n <= 5; n++) {
+        const bmods: AffixModRecord[] = [];
+        for (const ab of ['a', 'b']) {
+          const property = str(row, `aprop${n}${ab}`);
+          if (!property) continue;
+          const mod: AffixModRecord = { property, min: int(row, `amin${n}${ab}`), max: int(row, `amax${n}${ab}`) };
+          const param = optStr(row, `apar${n}${ab}`);
+          if (param !== undefined) mod.param = param;
+          bmods.push(mod);
+        }
+        if (bmods.length) bonus.push({ items: n + 1, mods: bmods });
+      }
+      if (bonus.length) rec.setBonus = bonus;
     }
     const first = optInt(row, 'firstladderseason');
     const last = optInt(row, 'lastladderseason');
