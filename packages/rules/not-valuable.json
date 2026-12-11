@@ -1,0 +1,107 @@
+[
+  {
+    "id": "magic-circlet-3tab-amazon-passive-magic",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 1,
+    "reason": "아마존 지속 효과와 마법 기술 +3 서클릿은 값어치 없음",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-circlet-3tab-sorc-lightning",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 4,
+    "reason": "소서리스 번개 기술 +3 서클릿은 안 쓰임 — 유니크 다이어뎀(그리폰의 눈)이 너무 좋아서",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-circlet-3tab-necro-curses",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 6,
+    "reason": "네크로맨서 저주 +3 서클릿은 값어치 없음",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-circlet-3tab-pala-defensive-aura",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 11,
+    "reason": "팔라딘 방어 오라 +3 서클릿은 값어치 없음",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-circlet-3tab-barb-combat",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 12,
+    "reason": "바바리안 전투 기술 +3 서클릿은 값어치 없음",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-circlet-3tab-assa-shadow",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 19,
+    "reason": "어쌔신 그림자 단련 +3 서클릿은 값어치 없음",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-circlet-3tab-barb-masteries",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "stat": "item_addskill_tab",
+    "param": 13,
+    "reason": "바바리안 숙련 +3 서클릿은 값어치 없음 (데이터상 서클릿에 +3 으로 붙지도 않음)",
+    "source": "사용자, 2026-12-06"
+  }
+]
