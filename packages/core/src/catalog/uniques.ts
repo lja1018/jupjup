@@ -1,0 +1,114 @@
+import type { ItemBaseRecord, UniqueItemRecord } from '@jupjup/data';
+import type { ModCondition, Rule } from '../rules/rule';
+import type { Catalog } from './catalog';
+import { flattenStats, resolveMod, type StatRange } from './properties';
+
+export type FixedQuality = 'set' | 'unique';
+
+/** 세트/유니크 아이템의 고정 옵션 (굴림 범위 포함) */
+export function uniqueStats(catalog: Catalog, item: UniqueItemRecord): StatRange[] {
+  // 유니크/세트 파일은 스킬을 이름으로 적는다 (예: "Bone Spear") → 스킬 ID 로 (접사·규칙과 같은 형태)
+  const byName = new Map((catalog.data.skills ?? []).map((k) => [k.skill.toLowerCase(), k.id]));
+  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => {
+    if (typeof st.param !== 'string') return st;
+    const id = byName.get(st.param.toLowerCase());
+    return id === undefined ? st : { ...st, param: id };
+  });
+}
+
+/** 이 베이스(또는 타입)에 나오는 세트/유니크 아이템 */
+export function uniquesFor(
+  catalog: Catalog,
+  query: { baseCode?: string; typeCode?: string },
+  kind: FixedQuality,
+  keys?: string[],
+): UniqueItemRecord[] {
+  return (catalog.data.uniques ?? []).filter((u) => {
+    if (u.kind !== kind || !u.spawnable) return false;
+    if (keys?.length && !keys.includes(u.key)) return false;
+    if (query.baseCode !== undefined) {
+      // 업그레이드된 베이스로 물어봐도 원래 아이템이 걸리게 (예: 뱀브레이스 → 트래그울의 발톱)
+      const b = catalog.base(u.baseCode);
+      return u.baseCode === query.baseCode || b?.uberCode === query.baseCode || b?.ultraCode === query.baseCode;
+    }
+    if (query.typeCode === undefined) return true;
+    const b = catalog.base(u.baseCode);
+    return !!b && catalog.baseTypes(b).has(query.typeCode);
+  });
+}
+
+/** 큐브 업그레이드 결과 베이스 (노멀/익셉셔널 → 엘리트). 이미 엘리트면 그대로 */
+export function upgradedBase(catalog: Catalog, code: string): ItemBaseRecord | undefined {
+  const b = catalog.base(code);
+  if (!b) return undefined;
+  return (b.ultraCode && catalog.base(b.ultraCode)) || b;
+}
+
+export interface DefenseRange {
+  min: number;
+  max: number;
+  baseCode: string;
+}
+
+/**
+ * 세트/유니크 방어력 범위.
+ * - 방어 % (ED) 가 없으면: 베이스 방어 굴림(min~max) + 고정 방어
+ * - 방어 % 가 있으면: 베이스 최대 방어 × (1 + ED%) + 고정 방어
+ * - 에테리얼: 베이스 방어 × 1.5 (내림)
+ * - 업그레이드: 엘리트 베이스 방어로 다시 계산, 옵션은 유지
+ * 검증: 그리스월드 333, 트래그울 발톱 97(업글)/띠 166/날개 271(업글), 자카룸의 전령 867(에테+업글) — 사용자 수치와 일치
+ */
+export function uniqueDefense(
+  catalog: Catalog,
+  item: UniqueItemRecord,
+  opts: { upgraded?: boolean; ethereal?: boolean } = {},
+): DefenseRange | undefined {
+  const base = opts.upgraded ? upgradedBase(catalog, item.baseCode) : catalog.base(item.baseCode);
+  if (!base?.armor) return undefined;
+  const eth = (v: number) => (opts.ethereal ? Math.floor(v * 1.5) : v);
+  const stats = uniqueStats(catalog, item);
+  const sum = (stat: string) =>
+    stats.filter((s) => s.stat === stat).reduce((a, s) => ({ min: a.min + s.min, max: a.max + s.max }), { min: 0, max: 0 });
+  const flat = sum('armorclass');
+  const ed = sum('item_armor_percent');
+  const hasEd = stats.some((s) => s.stat === 'item_armor_percent');
+  const lo = hasEd ? Math.floor((eth(base.armor.maxAc) * (100 + ed.min)) / 100) : eth(base.armor.minAc);
+  const hi = hasEd ? Math.floor((eth(base.armor.maxAc) * (100 + ed.max)) / 100) : eth(base.armor.maxAc);
+  return { min: lo + flat.min, max: hi + flat.max, baseCode: base.code };
+}
+
+function matches(s: StatRange, c: ModCondition): boolean {
+  return s.stat === c.stat && (c.param === undefined || String(s.param) === String(c.param)) && (c.chance === undefined || (s.chance ?? 0) >= c.chance);
+}
+
+/** 조건 하나를 이 아이템의 고정 옵션(같은 스탯 합산)으로 채울 수 있는가 */
+export function uniqueMeets(stats: StatRange[], c: ModCondition): boolean {
+  const hit = stats.filter((s) => matches(s, c));
+  if (hit.length === 0) return false;
+  const max = hit.reduce((a, s) => a + s.max, 0);
+  const min = hit.reduce((a, s) => a + s.min, 0);
+  return (c.min === undefined || max >= c.min) && (c.max === undefined || min <= c.max);
+}
+
+export interface UniqueCheck {
+  item: UniqueItemRecord;
+  ok: boolean;
+  /** 못 채우는 조건 번호 (wanted 순서) */
+  unmet: number[];
+  defense?: DefenseRange;
+  defenseOk?: boolean;
+}
+
+/** 규칙을 세트/유니크 아이템 하나에 대해 판정 */
+export function checkUniqueItem(catalog: Catalog, rule: Rule, item: UniqueItemRecord): UniqueCheck {
+  const stats = uniqueStats(catalog, item);
+  const unmet = rule.wanted.flatMap((c, i) => (uniqueMeets(stats, c) ? [] : [i]));
+  const out: UniqueCheck = { item, ok: unmet.length === 0, unmet };
+  if (rule.defense) {
+    const d = uniqueDefense(catalog, item, { upgraded: rule.defense.upgraded, ethereal: rule.target.ethereal });
+    out.defense = d;
+    out.defenseOk = !!d && d.max >= rule.defense.min;
+    if (!out.defenseOk) out.ok = false;
+  }
+  return out;
+}
