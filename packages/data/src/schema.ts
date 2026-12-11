@@ -1,5 +1,5 @@
 /**
- * dist/<patch>/*.json 의 형태 (= core 가 2단계에서 읽어 갈 계약).
+ * game/<patch>/*.json 의 형태 (= core 가 2단계에서 읽어 갈 계약).
  * 원본 txt 에 최대한 충실하게 두고, 해석(속성→스탯 해석, 붙을 수 있는 옵션 계산 등)은 core 에서 한다.
  * 순수 타입만 둔다 (런타임 의존 없음).
  */
@@ -10,9 +10,9 @@ export interface LocalizedString {
   en: string;
 }
 
-/** dist/<patch>/meta.json */
+/** game/<patch>/meta.json */
 export interface DatasetMeta {
-  /** 데이터 형식 버전 — dist 구조를 바꾸면 올린다 */
+  /** 데이터 형식 버전 — 게임 데이터 구조를 바꾸면 올린다 */
   schemaVersion: 1;
   patch: string;
   sources: { excel: string[]; strings: string[] };
@@ -20,7 +20,7 @@ export interface DatasetMeta {
   warnings: string[];
 }
 
-/** dist/<patch>/item-types.json — ItemTypes.txt */
+/** game/<patch>/item-types.json — ItemTypes.txt */
 export interface ItemTypeRecord {
   code: string;
   /** ItemType 열 (영문 설명). 게임 문자열 테이블에 대응 키가 없다 */
@@ -52,7 +52,7 @@ export interface ItemTypeRecord {
 export type BaseCategory = 'weapon' | 'armor' | 'misc';
 export type BaseTier = 'normal' | 'exceptional' | 'elite';
 
-/** dist/<patch>/bases.json — Weapons/Armor/Misc.txt 통합 */
+/** game/<patch>/bases.json — Weapons/Armor/Misc.txt 통합 */
 export interface ItemBaseRecord {
   code: string;
   category: BaseCategory;
@@ -117,7 +117,7 @@ export interface AffixModRecord {
   max: number;
 }
 
-/** dist/<patch>/affixes.json — MagicPrefix/MagicSuffix.txt + AutoMagic.txt(오토 모드) */
+/** game/<patch>/affixes.json — MagicPrefix/MagicSuffix.txt + AutoMagic.txt(오토 모드) */
 export interface AffixRecord {
   /** `p<행번호>` / `s<행번호>` / `a<행번호>` — 원본 이름은 중복되므로 행 번호로 식별 */
   id: string;
@@ -148,14 +148,14 @@ export interface AffixRecord {
   excludeTypes: string[];
 }
 
-/** dist/<patch>/properties.json — Properties.txt */
+/** game/<patch>/properties.json — Properties.txt */
 export interface PropertyRecord {
   code: string;
   stats: { func: number; stat?: string; set?: number; val?: number }[];
 }
 
 /**
- * dist/<patch>/property-groups.json — PropertyGroups.txt (워록 확장 이후 추가된 파일).
+ * game/<patch>/property-groups.json — PropertyGroups.txt (워록 확장 이후 추가된 파일).
  * 접사/유니크의 옵션 코드가 이 묶음을 가리키면 후보 속성 중에서 골라 붙는다.
  */
 export interface PropertyGroupRecord {
@@ -173,7 +173,7 @@ export interface PropertyGroupRecord {
   }[];
 }
 
-/** dist/<patch>/stats.json — ItemStatCost.txt */
+/** game/<patch>/stats.json — ItemStatCost.txt */
 export interface StatRecord {
   stat: string;
   id: number;
@@ -209,7 +209,7 @@ export interface StatRecord {
   };
 }
 
-/** dist/<patch>/skills.json — Skills.txt + SkillDesc.txt (클래스 스킬만) */
+/** game/<patch>/skills.json — Skills.txt + SkillDesc.txt (클래스 스킬만) */
 export interface SkillRecord {
   /** 스킬 ID (item_singleskill 등의 param) */
   id: number;
@@ -225,7 +225,7 @@ export interface SkillRecord {
   reqLevel: number;
 }
 
-/** dist/<patch>/skill-tabs.json — item_addskill_tab param → 트리 이름 */
+/** game/<patch>/skill-tabs.json — item_addskill_tab param → 트리 이름 */
 export interface SkillTabRecord {
   param: number;
   classCode: string;
@@ -236,10 +236,10 @@ export interface SkillTabRecord {
   name: LocalizedString;
 }
 
-/** dist/<patch>/strings.json — 키 → {ko, en}. 원문(색상 코드, 서식 템플릿) 그대로 */
+/** game/<patch>/strings.json — 키 → {ko, en}. 원문(색상 코드, 서식 템플릿) 그대로 */
 export type StringsRecord = Record<string, LocalizedString>;
 
-/** dist/<patch>/uniques.json — UniqueItems.txt + SetItems.txt (고정 옵션 아이템) */
+/** game/<patch>/uniques.json — UniqueItems.txt + SetItems.txt (고정 옵션 아이템) */
 export interface UniqueItemRecord {
   /** u<행> / s<행> */
   id: string;
@@ -267,7 +267,7 @@ export interface UniqueItemRecord {
   lastLadderSeason?: number;
 }
 
-/** dist/<patch>/runewords.json — Runes.txt (완성된 룬워드만) */
+/** game/<patch>/runewords.json — Runes.txt (완성된 룬워드만) */
 export interface RunewordRecord {
   /** Name 열 (Runeword11) = 문자열 키 */
   key: string;
@@ -299,7 +299,7 @@ export interface Dataset {
   strings: StringsRecord;
 }
 
-/** Dataset 필드 → dist 파일 이름 */
+/** Dataset 필드 → game 파일 이름 */
 export const DATASET_FILES = {
   meta: 'meta.json',
   itemTypes: 'item-types.json',

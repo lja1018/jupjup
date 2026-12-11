@@ -1,5 +1,5 @@
 /**
- * raw/<patch>/{excel,strings} → dist/<patch>/*.json
+ * raw/<patch>/{excel,strings} → game/<patch>/*.json
  *
  *   pnpm --filter @jupjup/data build:data              # raw/ 아래 모든 패치
  *   pnpm --filter @jupjup/data build:data -- 2.6       # 특정 패치만
@@ -25,7 +25,7 @@ const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     raw: { type: 'string', default: join(pkgDir, 'raw') },
-    out: { type: 'string', default: join(pkgDir, 'dist') },
+    out: { type: 'string', default: join(pkgDir, 'game') },
   },
 });
 const rawRoot = resolve(values.raw);

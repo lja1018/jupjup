@@ -1,16 +1,16 @@
 /**
- * 실제 dist 데이터로 계산 결과를 고정하는 테스트.
+ * 실제 게임 데이터(packages/data/game)로 계산 결과를 고정하는 테스트.
  * 여기 값들은 "현재 계산 결과" 이고, 게임과 대조 검증은 TODO.md 에 있다.
  * 검증 결과 틀린 게 있으면 코드와 이 테스트를 함께 고친다.
  */
-import affixes from '@jupjup/data/dist/3.4.95032/affixes.json';
-import bases from '@jupjup/data/dist/3.4.95032/bases.json';
-import itemTypes from '@jupjup/data/dist/3.4.95032/item-types.json';
-import properties from '@jupjup/data/dist/3.4.95032/properties.json';
-import propertyGroups from '@jupjup/data/dist/3.4.95032/property-groups.json';
-import stats from '@jupjup/data/dist/3.4.95032/stats.json';
-import skills from '@jupjup/data/dist/3.4.95032/skills.json';
-import strings from '@jupjup/data/dist/3.4.95032/strings.json';
+import affixes from '@jupjup/data/game/3.4.95032/affixes.json';
+import bases from '@jupjup/data/game/3.4.95032/bases.json';
+import itemTypes from '@jupjup/data/game/3.4.95032/item-types.json';
+import properties from '@jupjup/data/game/3.4.95032/properties.json';
+import propertyGroups from '@jupjup/data/game/3.4.95032/property-groups.json';
+import stats from '@jupjup/data/game/3.4.95032/stats.json';
+import skills from '@jupjup/data/game/3.4.95032/skills.json';
+import strings from '@jupjup/data/game/3.4.95032/strings.json';
 import { describe, expect, it } from 'vitest';
 import { createCatalog, type CatalogData } from './catalog';
 import { possibleAffixes, type PossibleAffix } from './possible';

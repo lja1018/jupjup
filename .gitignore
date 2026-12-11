@@ -1,6 +1,5 @@
 node_modules/
 dist/
-!packages/data/dist/
 packages/data/raw/*
 !packages/data/raw/README.md
 .DS_Store
