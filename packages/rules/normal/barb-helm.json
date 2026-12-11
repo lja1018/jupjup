@@ -1,0 +1,23 @@
+[
+  {
+    "id": "normal-barb-helm-3os-bo",
+    "target": { "types": ["phlm"], "qualities": ["normal"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 149 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "착란 재료",
+    "note": "날개 달린 뚜껑 룩 가장 선호. 날개 달린 룩 2종: 어썰트 헬멧·세비지 헬멧·컨커러 크라운 / 어벤저 가드·슬레이어 가드·가디언 크라운.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 142 },
+          { "stat": "item_singleskill", "min": 1, "param": 138 },
+          { "stat": "item_singleskill", "min": 1, "param": 145 },
+          { "stat": "item_singleskill", "min": 1, "param": 153 }
+        ]
+      }
+    ]
+  }
+]

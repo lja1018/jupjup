@@ -1,0 +1,10 @@
+[
+  {
+    "id": "normal-elite-weapon-6os-eth",
+    "target": { "types": ["weap"], "qualities": ["normal"], "baseTiers": ["elite"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "B",
+    "patch": "3.4.95032"
+  }
+]

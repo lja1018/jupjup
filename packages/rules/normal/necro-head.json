@@ -1,0 +1,24 @@
+[
+  {
+    "id": "normal-necro-head-decrep-revive",
+    "target": { "types": ["head"], "qualities": ["normal"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 87 },
+      { "stat": "item_singleskill", "min": 3, "param": 95 }
+    ],
+    "sockets": { "min": 2, "max": 2 },
+    "tier": "B",
+    "use": "광채 재료",
+    "note": "수요 낮음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 91 },
+          { "stat": "item_singleskill", "min": 3, "param": 90 }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "normal-mancatcher-4os",
+    "target": { "types": ["spea"], "qualities": ["normal"], "bases": ["7br"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "무공 · 라스마",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-mancatcher-4os-eth",
+    "target": { "types": ["spea"], "qualities": ["normal"], "bases": ["7br"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "무공 · 용병",
+    "note": "에테가 더 수요.",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "normal-flail-4os",
+    "target": { "types": ["mace"], "qualities": ["normal"], "bases": ["fla"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "참나무의 심장",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-flail-5os",
+    "target": { "types": ["mace"], "qualities": ["normal"], "bases": ["fla"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "소집",
+    "patch": "3.4.95032"
+  }
+]

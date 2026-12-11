@@ -1,0 +1,78 @@
+[
+  {
+    "id": "normal-armor-3os",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["normal"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"]
+    },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "수수께끼",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-armor-750-3os-eth",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["normal"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"],
+      "ethereal": true
+    },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "defense": { "min": 750 },
+    "tier": "B",
+    "use": "배신 · 용병",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-armor-fort-4os",
+    "target": { "types": ["tors"], "qualities": ["normal"], "bases": ["utp", "uar"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "인내",
+    "note": "아콘 플레이트·세이크리드 아머 인기.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-armor-bramble-4os",
+    "target": { "types": ["tors"], "qualities": ["normal"], "bases": ["uui"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "명굴",
+    "note": "더스크 슈라우드 인기.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-armor-4os",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["normal"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"]
+    },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "인내·명굴",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-armor-750-4os-eth",
+    "target": {
+      "types": ["tors"],
+      "qualities": ["normal"],
+      "bases": ["uui", "uea", "ula", "utu", "ung", "ucl", "uhn", "urs", "upl", "ult", "uld", "uth", "uul", "uar", "utp"],
+      "ethereal": true
+    },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "defense": { "min": 750 },
+    "tier": "A",
+    "use": "인내 · 용병",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "normal-amazon-bow-4os",
+    "target": { "types": ["abow"], "qualities": ["normal"], "bases": ["amc", "amb"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 0, "best": 3 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "신뢰",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "normal-elite-helm-3os-eth",
+    "target": { "types": ["helm"], "qualities": ["normal"], "bases": ["urn", "usk", "uhm", "uh9"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "치료 · 용병",
+    "note": "으뜸 방어: 코로나 165·데몬헤드 154·스파이어드 헬름 159.",
+    "patch": "3.4.95032"
+  }
+]

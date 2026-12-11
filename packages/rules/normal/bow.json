@@ -1,0 +1,11 @@
+[
+  {
+    "id": "normal-shadow-bow-4os",
+    "target": { "types": ["bow"], "qualities": ["normal"], "bases": ["6lb"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "신뢰",
+    "patch": "3.4.95032"
+  }
+]

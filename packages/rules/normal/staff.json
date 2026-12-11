@@ -1,0 +1,104 @@
+[
+  {
+    "id": "normal-staff-4os",
+    "target": { "types": ["staf"], "qualities": ["normal"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "B",
+        "use": "기억",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 58 },
+              { "stat": "item_singleskill", "min": 1, "param": 40 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 58 },
+              { "stat": "item_singleskill", "min": 1, "param": 50 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 58 },
+              { "stat": "item_singleskill", "min": 1, "param": 60 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 58 },
+              { "stat": "item_singleskill", "min": 1, "param": 57 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-staff-es",
+    "target": { "types": ["staf"], "qualities": ["normal"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 58 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "소집",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 40 },
+          { "stat": "item_singleskill", "min": 1, "param": 50 },
+          { "stat": "item_singleskill", "min": 1, "param": 60 },
+          { "stat": "item_singleskill", "min": 1, "param": 57 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-staff-6os",
+    "target": { "types": ["staf"], "qualities": ["normal"] },
+    "wanted": [],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "A",
+    "use": "집착",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 53 },
+              { "stat": "item_singleskill", "min": 1, "param": 63 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 59 },
+              { "stat": "item_singleskill", "min": 1, "param": 65 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 47 },
+              { "stat": "item_singleskill", "min": 1, "param": 61 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 62 },
+              { "stat": "item_singleskill", "min": 1, "param": 61 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "normal-scythe-4os",
+    "target": { "types": ["pole"], "qualities": ["normal"], "bases": ["scy"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "무공 · 사신소서",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-scythe-4os-eth",
+    "target": { "types": ["pole"], "qualities": ["normal"], "bases": ["scy"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "무공",
+    "note": "에테: 힘제 낮아지고 룩용.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-elite-polearm-4os-eth",
+    "target": {
+      "types": ["pole"],
+      "qualities": ["normal"],
+      "bases": ["7s8", "7wc", "7h7", "7pa", "7vo"],
+      "ethereal": true
+    },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "무공·통찰",
+    "patch": "3.4.95032"
+  }
+]

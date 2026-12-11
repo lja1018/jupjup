@@ -1,0 +1,103 @@
+[
+  {
+    "id": "normal-scepter-foh",
+    "target": { "types": ["scep"], "qualities": ["normal"], "bases": ["wsp", "9ws", "7ws"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 2, "param": 121, "best": 3 }],
+    "sockets": { "min": 4, "max": 5, "orNone": true },
+    "tier": "B",
+    "use": "피스트딘 · 4솟 인내·정의의 손길 / 5솟 소집 재료",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 124, "best": 3 }],
+            "use": "피스트딘 · 사냥 · 4솟 인내·정의의 손길 / 5솟 소집 재료"
+          },
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 123, "best": 3 }],
+            "use": "피스트딘 · PK · 4솟 인내·정의의 손길 / 5솟 소집 재료"
+          }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 122, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 106, "best": 3 }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 115, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 109, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 120, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 125, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 118, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 102, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 114, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-scepter-hammer-conc",
+    "target": { "types": ["scep"], "qualities": ["normal"], "bases": ["wsp", "9ws", "7ws"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 2, "param": 112, "best": 3 },
+      { "stat": "item_singleskill", "min": 1, "param": 113, "best": 3 }
+    ],
+    "sockets": { "min": 4, "max": 5, "orNone": true },
+    "tier": "B",
+    "use": "해머딘 · 4솟 인내·정의의 손길 / 5솟 소집 재료",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 124, "best": 3 }],
+            "use": "해머딘 · 사냥 · 4솟 인내·정의의 손길 / 5솟 소집 재료"
+          },
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 123, "best": 3 }],
+            "use": "해머딘 · PK · 4솟 인내·정의의 손길 / 5솟 소집 재료"
+          }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 122, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 106, "best": 3 }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 115, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 109, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 120, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 125, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 118, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 102, "best": 3 },
+          { "stat": "item_singleskill", "min": 1, "param": 114, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-scepter-hammer-foh",
+    "target": { "types": ["scep"], "qualities": ["normal"], "bases": ["wsp", "9ws", "7ws"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 112 },
+      { "stat": "item_singleskill", "min": 3, "param": 121 }
+    ],
+    "sockets": { "min": 4, "max": 5, "orNone": true },
+    "tier": "B",
+    "use": "햄피딘 · 4솟 인내·정의의 손길 / 5솟 소집 재료",
+    "patch": "3.4.95032"
+  }
+]
