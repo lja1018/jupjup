@@ -1,0 +1,28 @@
+[
+  {
+    "id": "crafted-gloves-blood-ias20-cb10",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "item_crushingblow", "min": 10, "best": 10 }
+    ],
+    "tier": "A",
+    "use": "강타장",
+    "note": "거의 지존(으뜸)급 매물: 20피 30파레 13힘 20공속 5라흡 10강타. 거의 지존(으뜸)급 매물: 2활/보우 20공속 20피 3라흡 3마흡 10강타. 거의 지존(으뜸)급 매물: 13마나 12피 15민첩 14힘 20공속 2라흡 10강타. 거의 지존(으뜸)급 매물: 20공속 10강타 3라흡 15힘 15민 20피 200방상. 거의 지존(으뜸)급 매물: 20공속 10강타 3라흡 15힘or민 20피 단일저항30*2. 거의 지존(으뜸)급 매물: 부분2스킬 20공속 3라흡 10강타 15힘or민 20피 단일저항30.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 13, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "maxhp", "min": 12, "best": 20 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  }
+]
