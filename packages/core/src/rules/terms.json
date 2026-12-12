@@ -80,6 +80,7 @@
   },
   "stats": [
     {"term": "쌍패", "meaning": "'차폐의'(of Deflecting) 접미사 — 막기 20% + 막기 속도 30% (사용자, 2026-12-06)", "stats": [{"stat": "toblock"}, {"stat": "item_fasterblockrate"}]},
+    {"term": "쌍패", "meaning": "신발에서는 달려 30 + 패힛 10 (사용자, 2026-12-12)", "stats": [{"stat": "item_fastermovevelocity"}, {"stat": "item_fastergethitrate"}]},
     {"term": "증어레", "meaning": "피해 증가 + 명중률 (팔라딘 방패 공격 계열 오토 모드, 최상위 기사의: 51~65 / 101~121) (사용자, 2026-12-06)", "stats": [{"stat": "item_maxdamage_percent"}, {"stat": "tohit"}]},
     {"term": "으뜸", "meaning": "옵션 수치 최대치. 거의 으뜸 = 최대치에서 1 정도 빠진 수준 (사용자, 2026-12-06)", "stats": []},
     {"term": "올레", "meaning": "모든 저항 (화염·번개·냉기·독)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
@@ -121,6 +122,7 @@
     {"term": "단일저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
     {"term": "부분저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
     {"term": "단일레지", "meaning": "단일 저항 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
+    {"term": "인기저항", "meaning": "인기 단일 저항 = 라레·파레·포레 (사용자, 2026-12-12)", "stats": [{"stat": "lightresist"}, {"stat": "fireresist"}, {"stat": "poisonresist"}]},
     {"term": "단일스탯", "meaning": "힘/민첩/에너지/활력 중 하나", "stats": [{"stat": "strength"}, {"stat": "dexterity"}, {"stat": "energy"}, {"stat": "vitality"}]},
     {"term": "어레", "meaning": "명중률 (Attack Rating)", "stats": [{"stat": "tohit"}]},
     {"term": "민뎀", "meaning": "최소 피해 +", "stats": [{"stat": "mindamage"}]},
@@ -193,6 +195,7 @@
     {"term": "데스웹", "meaning": "유니크 원드 죽음의 거미줄 (Death's Web)", "stats": []},
     {"term": "레지합", "meaning": "화·번·냉·독 저항 합계", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
     {"term": "레지 부츠", "meaning": "레어 신발 달려 30 + 레지합 80+", "stats": [{"stat": "item_fastermovevelocity"}]},
+    {"term": "라회 부츠", "meaning": "블러드 크래프트 신발 라회 15 + 쌍패(달려 30 + 패힛 10) (+인기 저항) (사용자, 2026-12-12)", "stats": []},
     {"term": "달려", "meaning": "달리기/걷기 속도 증가 (FRW)", "stats": [{"stat": "item_fastermovevelocity"}]},
     {"term": "삥 부츠", "meaning": "레어 신발 달려 30 + 삥 80 근접 + 화염 제외 레지", "stats": [{"stat": "item_goldbonus"}]},
     {"term": "렙당어레", "meaning": "레벨당 명중률 % (선견지명의)", "stats": [{"stat": "item_tohitpercent_perlevel"}]},
