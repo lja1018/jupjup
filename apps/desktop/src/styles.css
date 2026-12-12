@@ -73,6 +73,10 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .quick .extra + .extra::before { content: '·'; margin-right: 10px; color: var(--line); }
 .quick .slotrow { margin-left: 8px; font-size: 12px; }
 .quick .slotrow .rowtitle { display: inline-block; min-width: 7.5em; }
+/* 접두·접미: 글자 대신 밑줄 색 (접두 파랑·접미 보라 — .slot.prefix/.suffix 와 같은 색), 정확한 종류는 툴팁 */
+.affix-mark { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.affix-mark.prefix { text-decoration-color: #6f9cf0; }
+.affix-mark.suffix { text-decoration-color: #a98bf0; }
 .el { font-weight: 600; }
 .el.fire { color: #e0751c; }
 .el.light { color: #b59a00; }

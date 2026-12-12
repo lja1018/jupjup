@@ -36,7 +36,7 @@ function SlotRows({ rows }: { rows: Row[] }) {
           {r.tags?.map((x, i) => (
             <span key={x.text} title={x.full} className={x.tone.startsWith('element.') ? `el ${x.tone.slice('element.'.length)}` : undefined}>
               {i > 0 && ' · '}
-              {x.text}
+              <span className={x.affix ? `affix-mark ${x.affix}` : undefined}>{x.text}</span>
             </span>
           ))}
         </div>

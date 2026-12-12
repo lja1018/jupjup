@@ -40,6 +40,8 @@ export interface Tag {
   /** 정확한 명칭·설명 (툴팁 등) */
   full?: string;
   tone: Tone;
+  /** 접두·접미 — 글자로 쓰면 길어져서 표시 방식으로 구분 (데스크톱: 밑줄 색, Raycast: 태그 색·클릭 알림) */
+  affix?: 'prefix' | 'suffix';
 }
 
 /** 섹션 안의 한 줄 */

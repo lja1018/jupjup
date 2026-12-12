@@ -49,7 +49,7 @@ describe('rule families', () => {
     const f = g.items[0]!;
     expect(f.subtitle).toBe('+ 다음 중 하나');
     expect(f.accessories[0]?.text).toMatch(/^\d+종$/);
-    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수', ['접두 4소켓']]]);
+    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수', ['4소켓']]]);
     const ex = section(f.detail, 'extras')!;
     expect(ex.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['다음 접미 중 하나', 'slot.suffix', 5]]);
     const notes = section(f.detail, 'notes')!.rows.map((r) => r.text);
@@ -145,5 +145,19 @@ describe('extras dedupe', () => {
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
     expect(tags).toContain('공속 40 + 칼날 방패 3+');
+  });
+});
+
+describe('core row', () => {
+  it('매직 뚜껑 극딮: one line, prefix/suffix as affix (no text label), rare kinds keep the label', () => {
+    const it = itemGroup(screen('매직 뚜껑').groups).items.find((x) => x.title === '극딮 뚜껑')!;
+    const tags = section(it.detail, 'core')!.rows[0]!.tags!;
+    expect(tags.map((t) => [t.text, t.affix])).toEqual([
+      ['방상 200', 'prefix'],
+      ['내회', 'suffix'],
+      ['라르주크 2소켓', undefined],
+      ['에테', undefined],
+    ]);
+    expect(tags[0]!.full).toMatch(/^접두: /);
   });
 });

@@ -133,15 +133,19 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const detail: Section[] = [];
     const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
     if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
-    // 필수는 한 줄: [접두 방상 200] [접미 내회] [라르주크 2소켓] [에테] — 종류는 태그 앞 글자와 색으로
+    // 필수는 한 줄: [방상 200] [내회] [라르주크 2소켓] [에테].
+    // 접두·접미는 글자 대신 affix 로 (자주 나와서 매번 쓰면 길다), 드문 종류(오토·상급·스태프·라르주크·조합)는 앞에 글자로
     const coreRows = slotRows(lines.core.map((c) => [c]), { bySlot });
-    const coreTags = coreRows.flatMap((r) =>
-      r.items.map((x): Tag => ({
-        text: r.label ? `${r.label} ${x.text}` : x.text,
+    const coreTags = coreRows.flatMap((r) => {
+      const affix = r.slot === 'prefix' || r.slot === 'suffix' ? r.slot : undefined;
+      const prefix = r.label && !affix ? `${r.label} ` : '';
+      return r.items.map((x): Tag => ({
+        text: `${prefix}${x.text}`,
         full: r.label ? `${r.label}: ${x.full}` : x.full,
         tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
-      })),
-    );
+        ...(affix ? { affix } : {}),
+      }));
+    });
     const core: Row[] = coreTags.length ? [{ text: '필수', ...(coreRows.length === 1 ? { tone: `slot.${coreRows[0]!.slot}` as const } : {}), tags: coreTags }] : [];
     // 필수가 가중 합계 하나뿐이고 메모(계산법)가 있으면 필수 줄은 생략 — 공식은 부제, 풀이는 참고에 이미 있다 (전투링)
     const root = f.root?.rule;
