@@ -68,8 +68,11 @@ describe('전리품 필터 설문', () => {
     expect(Object.keys(choose(back, 'default').next.overrides)).toEqual([]);
   });
 
-  it('같은 뜻의 답은 한 번만: 규칙이 없으면 모두 숨기기가 없다', () => {
-    expect(until('매직 신발').options.map((o) => o.id)).toEqual(['default', 'show', 'pick']);
+  it('규칙이 없는 유형은 기본이 모두 보임이고, 같은 뜻의 답은 한 번만 나온다', () => {
+    const boots = until('매직 신발');
+    expect(boots.options.map((o) => o.id)).toEqual(['default', 'hide', 'pick']);
+    expect(boots.options[0]!.subtitle).toBe('모두 보임 · 규칙 없음');
+    expect(until('매직 투구').options[0]!.subtitle).toBe('3/24종 보임 · 극딮 뚜껑');
   });
 
   it('등급 나머지 건너뛰기', () => {

@@ -29,16 +29,15 @@ export function LootFilter({ repoPath, mode, dropdown }: ViewProps) {
     let cancelled = false;
     const load = async () => {
       const rules = await nodeRuleStore(repoPath).load();
-      const out: LootFilterBase[] = [];
-      for (const { base, done, total } of eachLootFilterBase(catalog, rules)) {
-        out.push(base);
-        if (done % 25 === 0) {
-          setLoaded(done / total);
-          await new Promise((r) => setTimeout(r)); // 진행률을 그릴 틈
-          if (cancelled) return;
-        }
+      const work = eachLootFilterBase(catalog, rules);
+      let r = work.next();
+      for (; !r.done; r = work.next()) {
+        if (r.value.done % 25 !== 0) continue;
+        setLoaded(r.value.done / r.value.total);
+        await new Promise((resolve) => setTimeout(resolve)); // 진행률을 그릴 틈
+        if (cancelled) return;
       }
-      setBases(out);
+      setBases(r.value);
     };
     load().catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
     LocalStorage.getItem<string>(STATE_KEY).then((x) => setState(parseLootFilterState(x)), () => setState(parseLootFilterState(null)));

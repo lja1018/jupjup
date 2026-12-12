@@ -12,7 +12,8 @@ import type { FilterRarity, LootFilter, LootFilterRule } from './format';
  * 규칙 → 전리품 필터.
  *
  * 옵션 수치·소켓 수는 필터로 거를 수 없으므로 "베이스 × 등급" 단위로 묶는다:
- * 그 베이스·등급에서 성립할 수 있는 규칙이 하나라도 있으면 보이고, 하나도 없으면 숨긴다 (lootFilterBases).
+ * - 규칙이 없는 유형(그 등급에서 성립하는 베이스가 하나도 없는 유형, 예: 레어 오브)은 모두 보인다 — 아직 정보를 안 넣은 것일 수 있다 (사용자 결정 2026-12-12)
+ * - 규칙이 있는 유형은 규칙이 성립할 수 있는 베이스만 보인다 (예: 매직 극딮 뚜껑 → 매직 투구는 방어력이 되는 엘리트만)
  * 여기에 사용자가 고른 제외·추가(LootFilterOverrides)를 얹어 필터를 만든다 (buildLootFilter).
  *
  * 게임 동작 (사용자 확인 2026-12-12):
@@ -55,34 +56,53 @@ export interface LootFilterBase {
   code: string;
   /** 부위 (타입 코드) */
   part: string;
-  /** 등급 묶음마다 이 베이스를 보이게 하는 규칙들. 비어 있으면 기본 = 숨김 */
+  /** 등급 묶음마다 이 베이스에서 성립할 수 있는 규칙들 */
   rules: Record<LootFilterGroupId, Rule[]>;
+  /** 등급 묶음마다 기본으로 보이는지 */
+  shownByDefault: Record<LootFilterGroupId, boolean>;
 }
 
 /**
  * 모든 장비 베이스의 기본값. 베이스마다 규칙을 판정해 느리므로(1초 이상) 규칙이 바뀔 때만 다시 계산한다.
- * 하나씩 내주므로 화면은 중간에 쉬면서 진행률을 그릴 수 있다.
+ * 하나 끝날 때마다 진행률을 내주므로 화면은 중간에 쉬면서 그릴 수 있다. 결과는 마지막에 돌려준다(return).
  */
-export function* eachLootFilterBase(catalog: Catalog, rules: Rule[]): Generator<{ base: LootFilterBase; done: number; total: number }> {
+export function* eachLootFilterBase(catalog: Catalog, rules: Rule[]): Generator<{ done: number; total: number }, LootFilterBase[]> {
   const expanded = expandRules(rules);
   const targets = catalog.data.bases.filter(isFilterableBase).flatMap((base) => {
     const types = catalog.baseTypes(base);
     const part = PARTS.find((p) => types.has(p));
-    return part ? [{ code: base.code, part }] : [];
+    // 유형 = 종류(한글 이름이 같으면 하나: 클로 두 종류) × 한손·양손
+    const kind = `${typeLabel(catalog, base.type).ko || base.type}:${base.weapon?.twoHanded ?? false}`;
+    return part ? [{ code: base.code, part, kind }] : [];
   });
-  for (const [i, { code, part }] of targets.entries()) {
+  const out: Omit<LootFilterBase, 'shownByDefault'>[] = [];
+  /** 규칙이 있는 "묶음:유형" */
+  const ruled = new Set<string>();
+  for (const [i, { code, part, kind }] of targets.entries()) {
     const holding = (quality: FilterQuality) => {
       const query = { baseCode: code, quality };
       const possible = possibleAffixes(catalog, query);
       return expanded.filter((r) => ruleApplies(catalog, r, possible.types, quality, query) && checkRuleWith(catalog, possible, r, query).ok);
     };
-    const byGroup = LOOT_FILTER_GROUPS.map((g) => [g.id, g.qualities.flatMap(holding)]);
-    yield { base: { code, part, rules: Object.fromEntries(byGroup) as LootFilterBase['rules'] }, done: i + 1, total: targets.length };
+    const rulesByGroup = Object.fromEntries(LOOT_FILTER_GROUPS.map((g) => [g.id, g.qualities.flatMap(holding)])) as LootFilterBase['rules'];
+    for (const g of LOOT_FILTER_GROUPS) if (rulesByGroup[g.id].length) ruled.add(`${g.id}:${kind}`);
+    out.push({ code, part, rules: rulesByGroup });
+    yield { done: i + 1, total: targets.length };
   }
+  return out.map((b, i) => ({
+    ...b,
+    shownByDefault: Object.fromEntries(
+      LOOT_FILTER_GROUPS.map((g) => [g.id, b.rules[g.id].length > 0 || !ruled.has(`${g.id}:${targets[i]!.kind}`)]),
+    ) as LootFilterBase['shownByDefault'],
+  }));
 }
 
 export function lootFilterBases(catalog: Catalog, rules: Rule[]): LootFilterBase[] {
-  return [...eachLootFilterBase(catalog, rules)].map((x) => x.base);
+  const it = eachLootFilterBase(catalog, rules);
+  for (;;) {
+    const r = it.next();
+    if (r.done) return r.value;
+  }
 }
 
 /** 사용자가 기본값과 다르게 고른 것만: "묶음:베이스 코드" → 보임(true)·숨김(false). 그대로 JSON 으로 저장한다 */
@@ -91,12 +111,12 @@ export type LootFilterOverrides = Readonly<Record<string, boolean>>;
 const overrideKey = (group: LootFilterGroupId, code: string) => `${group}:${code}`;
 
 export function isShown(base: LootFilterBase, group: LootFilterGroupId, overrides: LootFilterOverrides): boolean {
-  return overrides[overrideKey(group, base.code)] ?? base.rules[group].length > 0;
+  return overrides[overrideKey(group, base.code)] ?? base.shownByDefault[group];
 }
 
 /** 기본값과 다르게 골랐는가 */
 export function isOverridden(base: LootFilterBase, group: LootFilterGroupId, overrides: LootFilterOverrides): boolean {
-  return isShown(base, group, overrides) !== base.rules[group].length > 0;
+  return isShown(base, group, overrides) !== base.shownByDefault[group];
 }
 
 /** 베이스들을 보임·숨김으로. 기본값과 같아지면 고른 기록을 지워서 이후 규칙 변경을 따라가게 한다 */
@@ -104,7 +124,7 @@ export function setShown(bases: LootFilterBase[], group: LootFilterGroupId, show
   const out: Record<string, boolean> = { ...overrides };
   for (const b of bases) {
     const key = overrideKey(group, b.code);
-    if (shown === b.rules[group].length > 0) delete out[key];
+    if (shown === b.shownByDefault[group]) delete out[key];
     else out[key] = shown;
   }
   return out;
