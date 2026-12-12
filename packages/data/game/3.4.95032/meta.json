@@ -18,7 +18,10 @@
       "uniqueitems.txt",
       "setitems.txt",
       "qualityitems.txt",
-      "runes.txt"
+      "runes.txt",
+      "cubemain.txt",
+      "gamble.txt",
+      "difficultylevels.txt"
     ],
     "strings": [
       "item-gems.json",
@@ -37,9 +40,12 @@
     "propertyGroups": 34,
     "stats": 368,
     "skills": 240,
+    "itemSkills": 5,
     "skillTabs": 24,
     "uniques": 564,
     "runewords": 99,
+    "crafts": 36,
+    "gamble": 121,
     "strings": 5668
   },
   "warnings": [

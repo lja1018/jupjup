@@ -45,6 +45,15 @@ describe('game tooltip lines', () => {
     expect(opts).toContain('21 레벨 회오리 갑옷 (충전 30/30회)');
     expect(opts).toContain('활력 레벨당 0.5');
   });
+  it('명중률 계열 레벨 비례는 ÷ 2, 클래스 트리에 없는 스킬도 이름으로', () => {
+    const text = (ko: string) => fmt.uniqueOptions(unique(ko), 'ko').map((l) => l.text);
+    expect(text('수리뿔')).toContain('명중률 레벨당 6');
+    expect(text('지옥불 횃불').join()).toContain('화염폭풍');
+    const [met] = searchRunewords(catalog, '탈태');
+    const opts = fmt.runewordView(met!, [], 'ko').options.map((l) => l.text).join();
+    expect(opts).toContain('곰의 징표');
+    expect(opts).toContain('늑대의 징표');
+  });
   it('both 모드: 한글 문구 + 영문은 full', () => {
     const l = fmt.uniqueOptions(unique('전쟁 여행자'), 'both').find((x) => x.text.startsWith('방어력'))!;
     expect(l.full).toBe('+150~190% Enhanced Defense');
@@ -59,11 +68,11 @@ describe('game tooltip lines', () => {
     expect(fillTemplate('힘 %+d', [{ kind: 'num', min: 10, max: 10 }], 'ko')).toEqual([{ text: '힘 +10' }]);
   });
   it('레벨 비례: "레벨당" 은 빼고 수치만 variable', () => {
-    expect(fillTemplate('생명력 %+d', [{ kind: 'perlevel', min: 8, max: 12 }], 'ko')).toEqual([
+    expect(fillTemplate('생명력 %+d', [{ kind: 'perlevel', min: 1, max: 1.5 }], 'ko')).toEqual([
       { text: '생명력 레벨당 ' },
       { text: '1~1.5', tone: 'variable' },
     ]);
-    expect(fillTemplate('%+d to Life', [{ kind: 'perlevel', min: 8, max: 12 }], 'en')).toEqual([
+    expect(fillTemplate('%+d to Life', [{ kind: 'perlevel', min: 1, max: 1.5 }], 'en')).toEqual([
       { text: '1~1.5', tone: 'variable' },
       { text: ' per level to Life' },
     ]);

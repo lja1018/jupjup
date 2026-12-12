@@ -20506,7 +20506,29 @@
     "setName": {
       "ko": "시버브의 예복",
       "en": "Civerb's Vestments"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 21,
+            "max": 22
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-pois",
+            "min": 25,
+            "max": 26
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s1",
@@ -20536,7 +20558,29 @@
     "setName": {
       "ko": "시버브의 예복",
       "en": "Civerb's Vestments"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-cold",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s2",
@@ -20566,7 +20610,20 @@
     "setName": {
       "ko": "시버브의 예복",
       "en": "Civerb's Vestments"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "8"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s3",
@@ -20596,7 +20653,20 @@
     "setName": {
       "ko": "흐사루스의 방어",
       "en": "Hsarus' Defense"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "20"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s4",
@@ -20626,7 +20696,20 @@
     "setName": {
       "ko": "흐사루스의 방어",
       "en": "Hsarus' Defense"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "20"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s5",
@@ -20656,7 +20739,20 @@
     "setName": {
       "ko": "흐사루스의 방어",
       "en": "Hsarus' Defense"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "20"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s6",
@@ -20686,7 +20782,20 @@
     "setName": {
       "ko": "클리글로의 버팀목",
       "en": "Cleglaw's Brace"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "10"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s7",
@@ -20716,7 +20825,19 @@
     "setName": {
       "ko": "클리글로의 버팀목",
       "en": "Cleglaw's Brace"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s8",
@@ -20746,7 +20867,20 @@
     "setName": {
       "ko": "클리글로의 버팀목",
       "en": "Cleglaw's Brace"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "20"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s9",
@@ -20776,7 +20910,19 @@
     "setName": {
       "ko": "이라타의 장식",
       "en": "Iratha's Finery"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s10",
@@ -20806,7 +20952,19 @@
     "setName": {
       "ko": "이라타의 장식",
       "en": "Iratha's Finery"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "swing2",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s11",
@@ -20836,7 +20994,20 @@
     "setName": {
       "ko": "이라타의 장식",
       "en": "Iratha's Finery"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s12",
@@ -20866,7 +21037,19 @@
     "setName": {
       "ko": "이라타의 장식",
       "en": "Iratha's Finery"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s13",
@@ -20903,6 +21086,19 @@
       "ko": "아이젠하트의 무기고",
       "en": "Isenhart's Armory"
     },
+    "setBonus": [
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dmg/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -20935,6 +21131,23 @@
       "ko": "아이젠하트의 무기고",
       "en": "Isenhart's Armory"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 15,
+            "max": 15
+          },
+          {
+            "property": "res-cold",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -20972,6 +21185,19 @@
       "ko": "아이젠하트의 무기고",
       "en": "Isenhart's Armory"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -21009,6 +21235,18 @@
       "ko": "아이젠하트의 무기고",
       "en": "Isenhart's Armory"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 8,
+            "max": 8
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -21040,7 +21278,20 @@
     "setName": {
       "ko": "비달라의 장치",
       "en": "Vidala's Rig"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s18",
@@ -21070,7 +21321,19 @@
     "setName": {
       "ko": "비달라의 장치",
       "en": "Vidala's Rig"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 8,
+            "max": 8
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s19",
@@ -21100,7 +21363,30 @@
     "setName": {
       "ko": "비달라의 장치",
       "en": "Vidala's Rig"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 24,
+            "max": 24
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "20"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s20",
@@ -21130,7 +21416,19 @@
     "setName": {
       "ko": "비달라의 장치",
       "en": "Vidala's Rig"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s21",
@@ -21160,7 +21458,29 @@
     "setName": {
       "ko": "밀라브레가의 상징",
       "en": "Milabrega's Regalia"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "hp",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s22",
@@ -21225,7 +21545,19 @@
     "setName": {
       "ko": "밀라브레가의 상징",
       "en": "Milabrega's Regalia"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-cold",
+            "min": 40,
+            "max": 40
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s24",
@@ -21255,7 +21587,19 @@
     "setName": {
       "ko": "밀라브레가의 상징",
       "en": "Milabrega's Regalia"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac%",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s25",
@@ -21285,7 +21629,29 @@
     "setName": {
       "ko": "카탄의 덫",
       "en": "Cathan's Traps"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s26",
@@ -21315,7 +21681,29 @@
     "setName": {
       "ko": "카탄의 덫",
       "en": "Cathan's Traps"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "thorns",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s27",
@@ -21345,7 +21733,20 @@
     "setName": {
       "ko": "카탄의 덫",
       "en": "Cathan's Traps"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s28",
@@ -21375,7 +21776,29 @@
     "setName": {
       "ko": "카탄의 덫",
       "en": "Cathan's Traps"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s29",
@@ -21405,7 +21828,19 @@
     "setName": {
       "ko": "카탄의 덫",
       "en": "Cathan's Traps"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "str",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s30",
@@ -21435,7 +21870,29 @@
     "setName": {
       "ko": "탄크레드의 전투 장비",
       "en": "Tancred's Battlegear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "swing2",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s31",
@@ -21465,7 +21922,20 @@
     "setName": {
       "ko": "탄크레드의 전투 장비",
       "en": "Tancred's Battlegear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s32",
@@ -21495,7 +21965,29 @@
     "setName": {
       "ko": "탄크레드의 전투 장비",
       "en": "Tancred's Battlegear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "move3",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "str",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s33",
@@ -21525,7 +22017,29 @@
     "setName": {
       "ko": "탄크레드의 전투 장비",
       "en": "Tancred's Battlegear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 78,
+            "max": 78
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "att",
+            "min": 60,
+            "max": 60
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s34",
@@ -21555,7 +22069,19 @@
     "setName": {
       "ko": "탄크레드의 전투 장비",
       "en": "Tancred's Battlegear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s35",
@@ -21585,7 +22111,19 @@
     "setName": {
       "ko": "시곤의 온전한 강철",
       "en": "Sigon's Complete Steel"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "swing3",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s36",
@@ -21615,7 +22153,20 @@
     "setName": {
       "ko": "시곤의 온전한 강철",
       "en": "Sigon's Complete Steel"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s37",
@@ -21645,7 +22196,19 @@
     "setName": {
       "ko": "시곤의 온전한 강철",
       "en": "Sigon's Complete Steel"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "thorns",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s38",
@@ -21675,7 +22238,29 @@
     "setName": {
       "ko": "시곤의 온전한 강철",
       "en": "Sigon's Complete Steel"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s39",
@@ -21705,7 +22290,20 @@
     "setName": {
       "ko": "시곤의 온전한 강철",
       "en": "Sigon's Complete Steel"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s40",
@@ -21765,7 +22363,20 @@
     "setName": {
       "ko": "지옥불 도구",
       "en": "Infernal Tools"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s42",
@@ -21795,7 +22406,20 @@
     "setName": {
       "ko": "지옥불 도구",
       "en": "Infernal Tools"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "20"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s43",
@@ -21825,7 +22449,29 @@
     "setName": {
       "ko": "지옥불 도구",
       "en": "Infernal Tools"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-pois",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "half-freeze",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s44",
@@ -21855,7 +22501,20 @@
     "setName": {
       "ko": "광전사의 무기고",
       "en": "Berserker's Arsenal"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s45",
@@ -21885,7 +22544,20 @@
     "setName": {
       "ko": "광전사의 무기고",
       "en": "Berserker's Arsenal"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "24"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s46",
@@ -21915,7 +22587,19 @@
     "setName": {
       "ko": "광전사의 무기고",
       "en": "Berserker's Arsenal"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s47",
@@ -21945,7 +22629,19 @@
     "setName": {
       "ko": "죽음의 위장",
       "en": "Death's Disguise"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "swing3",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s48",
@@ -21975,7 +22671,19 @@
     "setName": {
       "ko": "죽음의 위장",
       "en": "Death's Disguise"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s49",
@@ -22005,7 +22713,20 @@
     "setName": {
       "ko": "죽음의 위장",
       "en": "Death's Disguise"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg-cold",
+            "min": 25,
+            "max": 75,
+            "param": "75"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s50",
@@ -22036,6 +22757,33 @@
       "ko": "천사의 의복",
       "en": "Angelic Raiment"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg%",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "swing3",
+            "min": 30,
+            "max": 30
+          },
+          {
+            "property": "dmg",
+            "min": 6,
+            "max": 6
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -22068,6 +22816,33 @@
       "ko": "천사의 의복",
       "en": "Angelic Raiment"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 150,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 50,
+            "max": 50
+          },
+          {
+            "property": "dmg-undead",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -22100,6 +22875,29 @@
       "ko": "천사의 의복",
       "en": "Angelic Raiment"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "24"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -22132,6 +22930,28 @@
       "ko": "천사의 의복",
       "en": "Angelic Raiment"
     },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "hp",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "allskills",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    ],
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -22163,7 +22983,31 @@
     "setName": {
       "ko": "극지 장비",
       "en": "Arctic Gear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dmg-cold",
+            "min": 20,
+            "max": 30,
+            "param": "75"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s55",
@@ -22193,7 +23037,30 @@
     "setName": {
       "ko": "극지 장비",
       "en": "Arctic Gear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "24"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-cold",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s56",
@@ -22223,7 +23090,29 @@
     "setName": {
       "ko": "극지 장비",
       "en": "Arctic Gear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 40,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-cold",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s57",
@@ -22253,7 +23142,29 @@
     "setName": {
       "ko": "극지 장비",
       "en": "Arctic Gear"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s58",
@@ -22283,7 +23194,29 @@
     "setName": {
       "ko": "아르카나의 속임수",
       "en": "Arcanna's Tricks"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s59",
@@ -22313,7 +23246,29 @@
     "setName": {
       "ko": "아르카나의 속임수",
       "en": "Arcanna's Tricks"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "regen-mana",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s60",
@@ -22343,7 +23298,30 @@
     "setName": {
       "ko": "아르카나의 속임수",
       "en": "Arcanna's Tricks"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "24"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-ltng",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s61",
@@ -22373,7 +23351,29 @@
     "setName": {
       "ko": "아르카나의 속임수",
       "en": "Arcanna's Tricks"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s63",
@@ -22627,7 +23627,39 @@
     "setName": {
       "ko": "알두르의 감시탑",
       "en": "Aldur's Watchtower"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s68",
@@ -22684,7 +23716,39 @@
     "setName": {
       "ko": "알두르의 감시탑",
       "en": "Aldur's Watchtower"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "vit",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "vit",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "vit",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s69",
@@ -22739,7 +23803,39 @@
     "setName": {
       "ko": "알두르의 감시탑",
       "en": "Aldur's Watchtower"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "str",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "str",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "str",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s70",
@@ -22794,7 +23890,39 @@
     "setName": {
       "ko": "알두르의 감시탑",
       "en": "Aldur's Watchtower"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s71",
@@ -22887,7 +24015,59 @@
     "setName": {
       "ko": "불멸왕",
       "en": "Immortal King"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "balance2",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-cold",
+            "min": 40,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 40,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "res-ltng",
+            "min": 40,
+            "max": 40
+          }
+        ]
+      },
+      {
+        "items": 6,
+        "mods": [
+          {
+            "property": "ac%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s73",
@@ -22927,7 +24107,60 @@
     "setName": {
       "ko": "불멸왕",
       "en": "Immortal King"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 105,
+            "max": 105
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "balance2",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "ac%",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "red-dmg%",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "items": 6,
+        "mods": [
+          {
+            "property": "skilltab",
+            "min": 2,
+            "max": 2,
+            "param": "13"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s74",
@@ -22968,7 +24201,59 @@
     "setName": {
       "ko": "불멸왕",
       "en": "Immortal King"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "swing2",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 120,
+            "max": 120
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "manasteal",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 6,
+        "mods": [
+          {
+            "property": "freeze",
+            "min": 2,
+            "max": 2
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s75",
@@ -23008,7 +24293,50 @@
     "setName": {
       "ko": "불멸왕",
       "en": "Immortal King"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "skilltab",
+            "min": 2,
+            "max": 2,
+            "param": "12"
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 160,
+            "max": 160
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "half-freeze",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s76",
@@ -23063,7 +24391,61 @@
     "setName": {
       "ko": "불멸왕",
       "en": "Immortal King"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg-fire",
+            "min": 211,
+            "max": 397
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dmg-ltng",
+            "min": 7,
+            "max": 477
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "dmg-cold",
+            "min": 127,
+            "max": 364,
+            "param": "150"
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "dmg-pois",
+            "min": 349,
+            "max": 349,
+            "param": "150"
+          }
+        ]
+      },
+      {
+        "items": 6,
+        "mods": [
+          {
+            "property": "dmg-mag",
+            "min": 250,
+            "max": 361
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s77",
@@ -23108,7 +24490,29 @@
     "setName": {
       "ko": "탈 라샤의 수의",
       "en": "Tal Rasha's Wrappings"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 60,
+            "max": 60
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "cast2",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s78",
@@ -23153,7 +24557,19 @@
     "setName": {
       "ko": "탈 라샤의 수의",
       "en": "Tal Rasha's Wrappings"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "cast2",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s79",
@@ -23211,7 +24627,49 @@
     "setName": {
       "ko": "탈 라샤의 수의",
       "en": "Tal Rasha's Wrappings"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "sor",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "pierce-fire",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "pierce-ltng",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "extra-cold",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s80",
@@ -23266,7 +24724,19 @@
     "setName": {
       "ko": "탈 라샤의 수의",
       "en": "Tal Rasha's Wrappings"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "cast2",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s81",
@@ -23366,7 +24836,20 @@
     "setName": {
       "ko": "그리스월드의 유산",
       "en": "Griswold's Legacy"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "skilltab",
+            "min": 2,
+            "max": 2,
+            "param": "10"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s83",
@@ -23457,7 +24940,40 @@
     "setName": {
       "ko": "그리스월드의 유산",
       "en": "Griswold's Legacy"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "skilltab",
+            "min": 2,
+            "max": 2,
+            "param": "9"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dmg-norm",
+            "min": 10,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "dmg-norm",
+            "min": 10,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s85",
@@ -23599,7 +25115,29 @@
     "setName": {
       "ko": "트래그울의 화신",
       "en": "Trang-Oul's Avatar"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-ltng",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "red-dmg%",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s88",
@@ -23655,7 +25193,29 @@
     "setName": {
       "ko": "트래그울의 화신",
       "en": "Trang-Oul's Avatar"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "pierce-pois",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "regen",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s89",
@@ -23696,7 +25256,19 @@
     "setName": {
       "ko": "트래그울의 화신",
       "en": "Trang-Oul's Avatar"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "extra-pois",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s90",
@@ -23751,7 +25323,19 @@
     "setName": {
       "ko": "트래그울의 화신",
       "en": "Trang-Oul's Avatar"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-cold",
+            "min": 40,
+            "max": 40
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s91",
@@ -23791,7 +25375,39 @@
     "setName": {
       "ko": "마비나의 전투 찬가",
       "en": "M'avina's Battle Hymn"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "allskills",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "att%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s92",
@@ -23844,7 +25460,19 @@
     "setName": {
       "ko": "마비나의 전투 찬가",
       "en": "M'avina's Battle Hymn"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "balance2",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s93",
@@ -23895,7 +25523,30 @@
     "setName": {
       "ko": "마비나의 전투 찬가",
       "en": "M'avina's Battle Hymn"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "dmg-cold",
+            "min": 131,
+            "max": 252,
+            "param": "100"
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "extra-cold",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s94",
@@ -23935,7 +25586,19 @@
     "setName": {
       "ko": "마비나의 전투 찬가",
       "en": "M'avina's Battle Hymn"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "res-all",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s95",
@@ -23975,7 +25638,41 @@
     "setName": {
       "ko": "마비나의 전투 찬가",
       "en": "M'avina's Battle Hymn"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg-mag",
+            "min": 114,
+            "max": 377
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "hit-skill",
+            "min": 10,
+            "max": 15,
+            "param": "Nova"
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "skilltab",
+            "min": 2,
+            "max": 2,
+            "param": "0"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s96",
@@ -25423,7 +27120,19 @@
     "setName": {
       "ko": "군장의 영예",
       "en": "Warlord's Glory"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "swing3",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s129",
@@ -25453,7 +27162,26 @@
     "setName": {
       "ko": "군장의 영예",
       "en": "Warlord's Glory"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 0,
+            "max": 0,
+            "param": "25"
+          },
+          {
+            "property": "ac/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s130",
@@ -25483,7 +27211,19 @@
     "setName": {
       "ko": "군장의 영예",
       "en": "Warlord's Glory"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s131",
@@ -25513,7 +27253,19 @@
     "setName": {
       "ko": "군장의 영예",
       "en": "Warlord's Glory"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s132",
@@ -25543,7 +27295,20 @@
     "setName": {
       "ko": "군장의 영예",
       "en": "Warlord's Glory"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s133",
@@ -25574,7 +27339,29 @@
     "setName": {
       "ko": "재앙의 복장",
       "en": "Bane's Garments"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana-kill",
+            "min": 3,
+            "max": 3
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "deadly",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s134",
@@ -25604,7 +27391,30 @@
     "setName": {
       "ko": "재앙의 복장",
       "en": "Bane's Garments"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "balance1",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "att/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s135",
@@ -25634,7 +27444,19 @@
     "setName": {
       "ko": "재앙의 복장",
       "en": "Bane's Garments"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s136",
@@ -25675,7 +27497,29 @@
     "setName": {
       "ko": "호라존의 광채",
       "en": "Horazon's Splendor"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "hp%",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "str",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s137",
@@ -25726,7 +27570,39 @@
     "setName": {
       "ko": "호라존의 광채",
       "en": "Horazon's Splendor"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-pois",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "vit",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 6,
+        "mods": [
+          {
+            "property": "red-dmg%",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s138",
@@ -25771,7 +27647,39 @@
     "setName": {
       "ko": "호라존의 광채",
       "en": "Horazon's Splendor"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "swing1",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "manasteal",
+            "min": 7,
+            "max": 7
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 7,
+            "max": 7
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s139",
@@ -25821,7 +27729,19 @@
     "setName": {
       "ko": "호라존의 광채",
       "en": "Horazon's Splendor"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "move2",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "s140",
@@ -25867,6 +27787,38 @@
     "setName": {
       "ko": "호라존의 광채",
       "en": "Horazon's Splendor"
-    }
+    },
+    "setBonus": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-pois-len",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "pierce-fire",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ]
   }
 ]

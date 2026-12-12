@@ -4,3 +4,4 @@ hp	1	1	maxhp																													Min	Max		0
 res-fire	1	1	fireresist																													Min	Max		0
 res-all	1	1	fireresist			1	lightresist			1	coldresist			1	poisonresist																	Min	Max		0
 swing2	1	1	item_fasterattackrate																													Min	Max		0
+hit-skill	1	11	item_skillonhit																																0

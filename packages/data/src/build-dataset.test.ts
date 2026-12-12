@@ -165,7 +165,7 @@ describe('skills', () => {
 describe('meta & warnings', () => {
   it('records counts, sources, and warns about missing references', () => {
     expect(ds.meta).toMatchObject({ schemaVersion: 1, patch: '2.6' });
-    expect(ds.meta.counts).toMatchObject({ itemTypes: 10, bases: 6, affixes: 9, propertyGroups: 1, stats: 7 });
+    expect(ds.meta.counts).toMatchObject({ itemTypes: 10, bases: 6, affixes: 9, propertyGroups: 1, stats: 9 });
     expect(ds.meta.sources.strings).toEqual([
       'item-names.json', 'item-nameaffixes.json', 'item-modifiers.json', 'skills.json',
     ]);
@@ -239,5 +239,73 @@ describe('runewords (Runes.txt)', () => {
     expect(spirit.itypes).toEqual(['swor', 'shld']);
     expect(spirit.patchRelease).toBe('Previously Ladder Only');
     expect(spirit.mods[0]).toEqual({ property: 'balance3', min: 55, max: 55 });
+  });
+});
+
+describe('per-level stats (ItemStatCost op)', () => {
+  it('keeps op / op param / op base', () => {
+    expect(ds.stats.find((s) => s.stat === 'item_tohit_perlevel')).toMatchObject({ op: 2, opParam: 1, opBase: 'level' });
+    expect(ds.stats.find((s) => s.stat === 'strength')!.op).toBeUndefined();
+  });
+});
+
+describe('item skills (not in a class tree)', () => {
+  it('keeps only skills that item mods point at', () => {
+    expect(ds.itemSkills).toEqual([{ id: 350, skill: 'Test Morph', name: { ko: '시험 변신', en: 'Test Morph' } }]);
+    expect(ds.skills.some((s) => s.id === 350)).toBe(false);
+  });
+
+  it('warns when a referenced skill does not exist', () => {
+    // fixture 룬워드 Grief 의 Venom 은 skills.txt 에 없다
+    expect(ds.meta.warnings).toContain('itemSkills: 아이템 옵션의 스킬 "venom" 없음');
+  });
+});
+
+describe('crafts (CubeMain.txt)', () => {
+  it('keeps enabled crafted outputs with inputs, fixed mods and level rule', () => {
+    expect(ds.crafts).toEqual([
+      {
+        id: 'c1',
+        description: 'Magic Circlet + Jewel -> Test Helm',
+        inputs: [
+          { code: 'ci0', qualifiers: ['mag', 'upg'], quantity: 1 },
+          { code: 'jew', qualifiers: [], quantity: 1 },
+        ],
+        levelRatio: { character: 50, item: 50 },
+        mods: [
+          { property: 'hit-skill', param: '350', min: 5, max: 4 },
+          { property: 'hp', min: 3, max: 7, chance: 30 },
+        ],
+      },
+      {
+        id: 'c3',
+        description: 'Magic Ring + Jewel -> Test Ring',
+        inputs: [
+          { code: 'ring', qualifiers: ['mag'], quantity: 1 },
+          { code: 'jew', qualifiers: [], quantity: 1 },
+        ],
+        level: 30,
+        levelRatio: { character: 0, item: 0 },
+        mods: [{ property: 'hp', min: 10, max: 20 }],
+      },
+    ]);
+    expect(ds.meta.warnings.some((w) => w.startsWith('crafts:'))).toBe(false);
+  });
+});
+
+describe('gamble (Gamble.txt + DifficultyLevels.txt)', () => {
+  it('reads the base list and odds, warns on unknown bases', () => {
+    expect(ds.gamble.baseCodes).toEqual(['rin', 'ci0', 'zzz']);
+    expect(ds.gamble.odds[0]).toEqual({ difficulty: 'Normal', rare: 10000, set: 100, unique: 50, uber: 90, ultra: 33 });
+    expect(ds.gamble.odds).toHaveLength(2);
+    expect(ds.meta.warnings).toContain('gamble: 베이스 "zzz" 없음');
+  });
+
+  it('crafts and gamble are optional', () => {
+    const input = loadFixture();
+    for (const f of ['cubemain', 'gamble', 'difficultylevels'] as const) delete input.excel[f];
+    const built = buildDataset(input);
+    expect(built.crafts).toEqual([]);
+    expect(built.gamble).toEqual({ baseCodes: [], odds: [] });
   });
 });

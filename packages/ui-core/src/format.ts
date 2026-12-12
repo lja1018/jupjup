@@ -24,8 +24,9 @@ import {
   type Rule,
   type RuleCheck,
   type StatRange,
+  perLevelValue,
 } from '@jupjup/core';
-import { createTooltip, type TooltipLine } from './tooltip';
+import { createTooltip, perLevelText, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -199,10 +200,11 @@ export function createFormatter(catalog: Catalog) {
   /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)" */
   function formatStat(s: StatRange, mode: DisplayMode): string {
     const name = t(statLabel(catalog, s.stat, s.param), mode);
-    // 레벨당 방어력: 값은 1/8 단위 (폭풍막이 30 → 레벨당 3.75). 사실상 고정 옵션이라 계수만 표시 (사용자 2026-12-11)
-    if (s.stat === 'item_armor_perlevel') {
-      const per = (v: number) => String(Math.round((v / 8) * 1000) / 1000);
-      const v = s.min === s.max ? per(s.max) : `${per(s.min)}~${per(s.max)}`;
+    // 레벨 비례 옵션은 사실상 고정이라 계수만 표시 (사용자 2026-12-11). 예) 폭풍막이 방어력 30 → 레벨당 3.75
+    const perMin = perLevelValue(catalog, s.stat, s.min);
+    const perMax = perLevelValue(catalog, s.stat, s.max);
+    if (perMin !== undefined && perMax !== undefined) {
+      const v = perLevelText(perMin, perMax);
       return mode === 'en' ? `${name} ${v} per level` : `${name} 레벨당 ${v}`;
     }
     if (s.chance !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.chance}%)`;

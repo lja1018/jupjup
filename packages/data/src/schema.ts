@@ -183,6 +183,11 @@ export interface StatRecord {
   saveParamBits?: number;
   valShift?: number;
   encode?: number;
+  /** 연산 종류. 2~5 = 레벨 비례 (opBase 스탯 값만큼 곱함) */
+  op?: number;
+  /** 레벨 비례 스탯의 나눗수 = 2^opParam (예: 3 → 값 ÷ 8, 1 → 값 ÷ 2) */
+  opParam?: number;
+  opBase?: string;
   descPriority?: number;
   descFunc?: number;
   descVal?: number;
@@ -223,6 +228,16 @@ export interface SkillRecord {
   /** item_addskill_tab 의 param = 클래스 순번 × 3 + (tree − 1) */
   tabParam: number;
   reqLevel: number;
+}
+
+/**
+ * game/<patch>/item-skills.json — 아이템 옵션이 가리키지만 클래스 트리에는 없는 스킬 (마을 차원문, 착란 변신 …).
+ * 클래스 스킬 목록(스태프 모드·규칙 편집기)과 섞이지 않게 skills.json 과 나눈다.
+ */
+export interface ItemSkillRecord {
+  id: number;
+  skill: string;
+  name: LocalizedString;
 }
 
 /** game/<patch>/skill-tabs.json — item_addskill_tab param → 트리 이름 */
@@ -284,6 +299,56 @@ export interface RunewordRecord {
   lastLadderSeason?: number;
 }
 
+/** 큐브 재료 한 칸 (예: "fhl,mag,upg" → code fhl, qualifiers [mag, upg]) */
+export interface CubeInputRecord {
+  /** 베이스 코드 또는 아이템 종류 코드 */
+  code: string;
+  /** mag=매직, upg=익셉셔널·엘리트 단계도 허용 … (원본 그대로) */
+  qualifiers: string[];
+  quantity: number;
+}
+
+export interface CraftModRecord extends AffixModRecord {
+  /** 붙을 확률 %. 없으면 항상 */
+  chance?: number;
+}
+
+/** game/<patch>/crafts.json — CubeMain.txt 중 결과가 크래프트(crf)인 레시피 */
+export interface CraftRecipeRecord {
+  /** c<행번호> */
+  id: string;
+  /** 원본 설명 (영문 참고용) */
+  description: string;
+  /** 첫 재료 = 크래프트할 아이템 */
+  inputs: CubeInputRecord[];
+  /** 결과 ilvl 고정값 (lvl). 있으면 levelRatio 무시 */
+  level?: number;
+  /** 결과 ilvl = 캐릭터 레벨 × character% + 재료 ilvl × item% (plvl / ilvl) */
+  levelRatio: { character: number; item: number };
+  /** 고정 옵션 */
+  mods: CraftModRecord[];
+  firstLadderSeason?: number;
+  lastLadderSeason?: number;
+}
+
+/** DifficultyLevels.txt 의 Gamble* 열 (원본 값) */
+export interface GambleOdds {
+  difficulty: string;
+  /** 10만분율 */
+  rare: number;
+  set: number;
+  unique: number;
+  /** 익셉셔널/엘리트 승급: (ilvl − qlvl) × 값 + 1, 1만분율 */
+  uber: number;
+  ultra: number;
+}
+
+/** game/<patch>/gamble.json — Gamble.txt + DifficultyLevels.txt */
+export interface GambleRecord {
+  baseCodes: string[];
+  odds: GambleOdds[];
+}
+
 export interface Dataset {
   meta: DatasetMeta;
   itemTypes: ItemTypeRecord[];
@@ -293,9 +358,12 @@ export interface Dataset {
   propertyGroups: PropertyGroupRecord[];
   stats: StatRecord[];
   skills: SkillRecord[];
+  itemSkills: ItemSkillRecord[];
   skillTabs: SkillTabRecord[];
   uniques: UniqueItemRecord[];
   runewords: RunewordRecord[];
+  crafts: CraftRecipeRecord[];
+  gamble: GambleRecord;
   strings: StringsRecord;
 }
 
@@ -309,8 +377,11 @@ export const DATASET_FILES = {
   propertyGroups: 'property-groups.json',
   stats: 'stats.json',
   skills: 'skills.json',
+  itemSkills: 'item-skills.json',
   skillTabs: 'skill-tabs.json',
   uniques: 'uniques.json',
   runewords: 'runewords.json',
+  crafts: 'crafts.json',
+  gamble: 'gamble.json',
   strings: 'strings.json',
 } as const satisfies Record<keyof Dataset, string>;

@@ -8,10 +8,9 @@ export type FixedQuality = 'set' | 'unique';
 /** 세트/유니크 아이템의 고정 옵션 (굴림 범위 포함) */
 export function uniqueStats(catalog: Catalog, item: UniqueItemRecord): StatRange[] {
   // 유니크/세트 파일은 스킬을 이름으로 적는다 (예: "Bone Spear") → 스킬 ID 로 (접사·규칙과 같은 형태)
-  const byName = new Map((catalog.data.skills ?? []).map((k) => [k.skill.toLowerCase(), k.id]));
   return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => {
     if (typeof st.param !== 'string') return st;
-    const id = byName.get(st.param.toLowerCase());
+    const id = catalog.skillByName(st.param)?.id;
     return id === undefined ? st : { ...st, param: id };
   });
 }

@@ -2,6 +2,9 @@
 // 패치를 바꾸려면 경로만 바꾼다. index 에 넣지 않음 (다른 데이터로 카탈로그를 만드는 쪽이 게임 데이터를 끌어오지 않게)
 import affixes from '@jupjup/data/game/3.4.95032/affixes.json';
 import bases from '@jupjup/data/game/3.4.95032/bases.json';
+import crafts from '@jupjup/data/game/3.4.95032/crafts.json';
+import gamble from '@jupjup/data/game/3.4.95032/gamble.json';
+import itemSkills from '@jupjup/data/game/3.4.95032/item-skills.json';
 import itemTypes from '@jupjup/data/game/3.4.95032/item-types.json';
 import meta from '@jupjup/data/game/3.4.95032/meta.json';
 import properties from '@jupjup/data/game/3.4.95032/properties.json';
@@ -19,7 +22,7 @@ let cached: Catalog | undefined;
 /** 번들된 게임 데이터로 만든 카탈로그 (한 번만 만든다) */
 export function bundledCatalog(): Catalog {
   cached ??= createCatalog({
-    meta, itemTypes, bases, affixes, properties, propertyGroups, stats, skills, skillTabs, strings, uniques, runewords,
+    meta, itemTypes, bases, affixes, properties, propertyGroups, stats, skills, itemSkills, skillTabs, strings, uniques, runewords, crafts, gamble,
   } as unknown as CatalogData);
   return cached;
 }

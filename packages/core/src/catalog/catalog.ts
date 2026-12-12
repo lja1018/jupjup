@@ -2,6 +2,7 @@ import type {
   AffixRecord,
   Dataset,
   ItemBaseRecord,
+  ItemSkillRecord,
   ItemTypeRecord,
   PropertyGroupRecord,
   PropertyRecord,
@@ -12,13 +13,19 @@ import type { LocalizedText } from '../i18n/text';
 import type { Slot } from '../model/item';
 
 /** 카탈로그가 필요로 하는 게임 데이터 (packages/data/game) (meta 는 선택) */
-export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'skillTabs' | 'uniques' | 'runewords'> & {
+export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'itemSkills' | 'skillTabs' | 'uniques' | 'runewords' | 'crafts' | 'gamble'> & {
   uniques?: Dataset['uniques'];
   runewords?: Dataset['runewords'];
   meta?: Dataset['meta'];
   skills?: SkillRecord[];
+  itemSkills?: ItemSkillRecord[];
   skillTabs?: Dataset['skillTabs'];
+  crafts?: Dataset['crafts'];
+  gamble?: Dataset['gamble'];
 };
+
+/** 클래스 트리 스킬은 classCode 가 있고, 아이템 옵션 전용 스킬은 없다 */
+export type SkillInfo = ItemSkillRecord & Partial<Pick<SkillRecord, 'classCode'>>;
 
 /**
  * 게임 데이터 조회용 색인. 순수 TS — 데이터는 호출자가 게임 데이터 JSON 을 읽어서 넘긴다.
@@ -32,7 +39,10 @@ export interface Catalog {
   stat(name: string): StatRecord | undefined;
   property(code: string): PropertyRecord | undefined;
   propertyGroup(code: string): PropertyGroupRecord | undefined;
-  skill(id: number): SkillRecord | undefined;
+  /** 클래스 스킬 + 아이템 옵션 전용 스킬 */
+  skill(id: number): SkillInfo | undefined;
+  /** 내부 이름으로 찾기 (세트·유니크·룬워드 옵션의 param, 대소문자 무시) */
+  skillByName(name: string): SkillInfo | undefined;
   /** 클래스의 트리 스킬 전체 (ID 순) */
   classSkills(classCode: string): SkillRecord[];
   /** 문자열 키 → {ko, en} */
@@ -73,7 +83,9 @@ export function createCatalog(data: CatalogData): Catalog {
   const stats = indexBy(data.stats, 'stat');
   const properties = indexBy(data.properties, 'code');
   const groups = indexBy(data.propertyGroups ?? [], 'code');
-  const skills = indexBy(data.skills ?? [], 'id');
+  const allSkills: SkillInfo[] = [...(data.itemSkills ?? []), ...(data.skills ?? [])];
+  const skills = indexBy(allSkills, 'id');
+  const skillNames = new Map(allSkills.map((s) => [s.skill.toLowerCase(), s]));
 
   const typeChain = (code: string): string[] => {
     const t = types.get(code);
@@ -90,6 +102,7 @@ export function createCatalog(data: CatalogData): Catalog {
     property: (c) => properties.get(c),
     propertyGroup: (c) => groups.get(c),
     skill: (id) => skills.get(id),
+    skillByName: (name) => skillNames.get(name.toLowerCase()),
     classSkills: (cls) => (data.skills ?? []).filter((s) => s.classCode === cls).sort((a, b) => a.id - b.id),
     text: (k) => data.strings[k],
     typeChain,

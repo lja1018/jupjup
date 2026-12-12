@@ -1,5 +1,5 @@
 import type { Catalog, DisplayMode, LocalizedText, StatRange } from '@jupjup/core';
-import { statLabel } from '@jupjup/core';
+import { perLevelValue, statLabel } from '@jupjup/core';
 import type { Span } from './layout';
 
 /**
@@ -36,8 +36,11 @@ function numText(min: number, max: number, plus: boolean): string {
   return min === max ? sign(min) : `${sign(min)}~${max}`;
 }
 
-/** 레벨당 값 (내부값 / 8) */
-const per8 = (v: number) => String(Math.round((v / 8) * 1000) / 1000);
+/** 레벨당 값 표시 (소수 셋째 자리까지) */
+export const perLevelText = (min: number, max: number) => {
+  const r = (v: number) => String(Math.round(v * 1000) / 1000);
+  return min === max ? r(max) : `${r(min)}~${r(max)}`;
+};
 
 /** 템플릿에 값 넣기: %d %+d %i %s %0 %1 … / %% */
 export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): Span[] {
@@ -78,7 +81,7 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
       re.lastIndex = at;
     }
     if (arg.kind === 'perlevel') {
-      const v = arg.min === arg.max ? per8(arg.max) : `${per8(arg.min)}~${per8(arg.max)}`;
+      const v = perLevelText(arg.min, arg.max);
       // 강조는 수치만 ("레벨당" 은 보통 글자)
       if (lang === 'ko') push('레벨당 ');
       push(`${v}${suffix}`, arg.min !== arg.max);
@@ -115,11 +118,10 @@ const RESISTS = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
 const ATTRIBUTES = ['strength', 'energy', 'dexterity', 'vitality'];
 
 export function createTooltip(catalog: Catalog) {
-  const skillByName = new Map((catalog.data.skills ?? []).map((k) => [k.skill.toLowerCase(), k]));
   const skillOf = (param: StatRange['param']) => {
     if (param === undefined) return undefined;
     if (typeof param === 'number' || /^\d+$/.test(param)) return catalog.skill(Number(param));
-    return skillByName.get(param.toLowerCase());
+    return catalog.skillByName(param);
   };
   const str = (key: string): LocalizedText | undefined => catalog.text(key);
   const skillName = (param: StatRange['param']): LocalizedText => skillOf(param)?.name ?? { ko: String(param ?? '?'), en: String(param ?? '?') };
@@ -188,8 +190,10 @@ export function createTooltip(catalog: Catalog) {
     }
     if (!desc?.pos) return undefined;
     const neg = s.max < 0 && desc.neg ? desc.neg : desc.pos;
-    // 레벨 비례 스탯: 값 = 레벨당 (내부값 / 8). "(캐릭터 레벨에 비례)" 대신 "레벨당 3.75"
-    if (s.stat.includes('perlevel')) return { priority: p, template: neg, args: [{ kind: 'perlevel', min: s.min, max: s.max }] };
+    // 레벨 비례 스탯: "(캐릭터 레벨에 비례)" 대신 "레벨당 3.75"
+    const perMin = perLevelValue(catalog, s.stat, s.min);
+    const perMax = perLevelValue(catalog, s.stat, s.max);
+    if (perMin !== undefined && perMax !== undefined) return { priority: p, template: neg, args: [{ kind: 'perlevel', min: perMin, max: perMax }] };
     const template = desc.str2 ? { ko: `${neg.ko} ${desc.str2.ko}`, en: `${neg.en} ${desc.str2.en}` } : neg;
     return { priority: p, template, args: [num(s)] };
   }

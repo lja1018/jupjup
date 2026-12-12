@@ -80,7 +80,7 @@ export function validateRule(catalog: Catalog, rule: Rule): RuleIssue[] {
       if (c.stat === 'item_addskill_tab' && !(catalog.data.skillTabs ?? []).some((t) => t.param === p)) {
         add('error', `${path}.param`, `없는 스킬 트리 번호 ${c.param}`);
       }
-      if (c.stat === 'item_singleskill' && !catalog.skill(p)) {
+      if (c.stat === 'item_singleskill' && !catalog.skill(p)?.classCode) {
         add('error', `${path}.param`, `없는 스킬 ID ${c.param}`);
       }
     }
