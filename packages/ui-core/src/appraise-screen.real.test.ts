@@ -32,13 +32,13 @@ describe('rule families', () => {
     const ml = g.items.find((x) => x.title === '패캐마흡링')!;
     expect(ml.subtitle).toBe('패캐 10 + 마흡 4+');
     expect(ml.tooltip).toContain('+');
-    expect(ml.accessories[0]?.text).toMatch(/^\+\d+$/);
+    expect(ml.accessories).toEqual([]);
     expect(section(ml.detail, 'use')?.rows.map((r) => r.text)).toEqual(['패캐마흡링']);
     const core = section(ml.detail, 'core')!;
     expect(core.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['필수', 'slot.all', 2]]);
     const extras = section(ml.detail, 'extras')!;
     expect(extras.rows).toHaveLength(1);
-    expect(extras.rows[0]!.text).toBe('있으면 좋은 옵션');
+    expect(extras.rows[0]!.text).toBe('선호');
     const texts = extras.rows[0]!.tags!.map((t) => t.text);
     expect(new Set(texts).size).toBe(texts.length);
     expect(ml.actions).toEqual([{ id: 'copy', label: '핵심 옵션 복사', payload: '패캐 10 + 마흡 4+' }]);
@@ -49,7 +49,7 @@ describe('rule families', () => {
     const f = g.items[0]!;
     expect(f.subtitle).toBe('+ 다음 중 하나');
     expect(f.accessories[0]?.text).toMatch(/^\d+종$/);
-    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수 접두', ['4소켓']]]);
+    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수', ['접두 4소켓']]]);
     const ex = section(f.detail, 'extras')!;
     expect(ex.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['다음 접미 중 하나', 'slot.suffix', 5]]);
     const notes = section(f.detail, 'notes')!.rows.map((r) => r.text);
@@ -140,7 +140,7 @@ describe('pinned type notes', () => {
 describe('extras dedupe', () => {
   it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
     const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
-    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['있으면 좋은 옵션', ['명중률 보너스', '패힛 10', '2소켓']]]);
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['명중률 보너스', '패힛 10', '2소켓']]]);
   });
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));

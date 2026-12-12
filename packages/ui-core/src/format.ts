@@ -158,13 +158,13 @@ export function slotRows(groups: ConditionLine[][], opts: { bySlot?: boolean } =
 
 /**
  * 묶음 상세의 줄 제목.
- * 필수 옵션: "필수 접미" / 있으면 좋은 옵션(대표 규칙이 있을 때): "있으면 좋은 접두" / 하나는 있어야 할 때: "다음 접두 중 하나".
- * 종류 없는 줄(레어·기타)은 "필수" / "있으면 좋은 옵션" / "다음 중 하나".
+ * 필수 옵션: "필수 접미" / 선호 옵션(대표 규칙이 있을 때, 있으면 좋은 것): "선호 접두" / 하나는 있어야 할 때: "다음 접두 중 하나".
+ * 종류 없는 줄(레어·기타)은 "필수" / "선호" / "다음 중 하나".
  */
 export function slotRowTitle(r: SlotRow, part: 'core' | 'extra', rooted: boolean): string {
   const l = r.label;
   if (part === 'core') return l ? `필수 ${l}` : '필수';
-  if (rooted) return l ? `있으면 좋은 ${l}` : '있으면 좋은 옵션';
+  if (rooted) return l ? `선호 ${l}` : '선호';
   return l ? `다음 ${l} 중 하나` : '다음 중 하나';
 }
 

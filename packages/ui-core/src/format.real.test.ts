@@ -112,8 +112,8 @@ describe('row titles', () => {
     const all = { slot: 'all' as const, label: '', items: [] };
     expect(slotRowTitle(pre, 'core', false)).toBe('필수 접두');
     expect(slotRowTitle(pre, 'extra', false)).toBe('다음 접두 중 하나');
-    expect(slotRowTitle(pre, 'extra', true)).toBe('있으면 좋은 접두');
-    expect(slotRowTitle(all, 'extra', true)).toBe('있으면 좋은 옵션');
+    expect(slotRowTitle(pre, 'extra', true)).toBe('선호 접두');
+    expect(slotRowTitle(all, 'extra', true)).toBe('선호');
     expect(slotRowTitle(all, 'extra', false)).toBe('다음 중 하나');
   });
 });

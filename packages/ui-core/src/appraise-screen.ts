@@ -133,7 +133,16 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const detail: Section[] = [];
     const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
     if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
-    const core = slotLines(slotRows(lines.core.map((c) => [c]), { bySlot }), 'core');
+    // 필수는 한 줄: [접두 방상 200] [접미 내회] [라르주크 2소켓] [에테] — 종류는 태그 앞 글자와 색으로
+    const coreRows = slotRows(lines.core.map((c) => [c]), { bySlot });
+    const coreTags = coreRows.flatMap((r) =>
+      r.items.map((x): Tag => ({
+        text: r.label ? `${r.label} ${x.text}` : x.text,
+        full: r.label ? `${r.label}: ${x.full}` : x.full,
+        tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
+      })),
+    );
+    const core: Row[] = coreTags.length ? [{ text: '필수', ...(coreRows.length === 1 ? { tone: `slot.${coreRows[0]!.slot}` as const } : {}), tags: coreTags }] : [];
     // 필수가 가중 합계 하나뿐이고 메모(계산법)가 있으면 필수 줄은 생략 — 공식은 부제, 풀이는 참고에 이미 있다 (전투링)
     const root = f.root?.rule;
     const weightedOnly = !!root?.note && lines.core.length === 1 && root.wanted.length === 1 && !!root.wanted[0]!.sumWeights;
@@ -162,7 +171,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       title: use ?? coreText,
       ...(subtitle ? { subtitle } : {}),
       tooltip: lines.core.map((c) => c.full).join(' + '),
-      accessories: n ? [{ text: f.root ? `+${n}` : `${n}종`, full: f.root ? '추가 옵션 조합 수' : '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
+      // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
+      accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
       actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }],
     };
