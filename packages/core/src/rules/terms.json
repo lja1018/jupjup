@@ -177,6 +177,7 @@
     {"term": "삥밥", "meaning": "골드 파밍 (아이템 발견·금화 위주 사냥)", "stats": []},
     {"term": "2바바", "meaning": "바바리안 기술 +2", "stats": [{"stat": "item_addclassskills", "param": 4}]},
     {"term": "강타", "meaning": "강타 확률 (Crushing Blow)", "stats": [{"stat": "item_crushingblow"}]},
+    {"term": "강타장", "meaning": "블러드 크래프트 장갑 공속 20 + 강타 10 (사용자, 2026-12-12)", "stats": []},
     {"term": "치타", "meaning": "치명타 확률 (Deadly Strike)", "stats": [{"stat": "item_deadlystrike"}]},
     {"term": "본넥", "meaning": "뼈 네크로맨서 (뼈 창·뼈 영혼 빌드)", "stats": []},
     {"term": "노화", "meaning": "네크 노화 저주 (Decrepify)", "stats": [{"stat": "item_singleskill", "param": 87}]},

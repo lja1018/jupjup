@@ -201,4 +201,11 @@ describe('crafted rules', () => {
     expect(tags(ow, 'extras')).toEqual(['힘 20+ (30)', '피 40+ (80)', '파레 20+ (30)', '라레 20+ (30)', '콜레 20+ (30)', '포레 20+ (30)', '라흡 3', '방상 200']);
     expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
   });
+  it('크랩 장갑: 강타장', () => {
+    const g = itemGroup(screen('크랩 장갑').groups);
+    expect(g.items.map((x) => x.title)).toEqual(['강타장']);
+    const tags = (role: Section['role']) => section(g.items[0]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(tags('core')).toEqual(['블러드', '강타 10', '공속 20']);
+    expect(tags('extras')).toEqual(['힘 13+ (15)', '민 15', '피 12+ (20)', '파레 30', '라레 30', '콜레 30', '포레 30']);
+  });
 });
