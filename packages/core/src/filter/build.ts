@@ -12,7 +12,8 @@ import type { FilterRarity, LootFilter, LootFilterRule } from './format';
  * 규칙 → 전리품 필터.
  *
  * 옵션 수치·소켓 수는 필터로 거를 수 없으므로 "베이스 × 등급" 단위로 묶는다:
- * 그 베이스·등급에서 성립할 수 있는 규칙이 하나라도 있으면 보이고, 하나도 없으면 숨긴다.
+ * 그 베이스·등급에서 성립할 수 있는 규칙이 하나라도 있으면 보이고, 하나도 없으면 숨긴다 (lootFilterBases).
+ * 여기에 사용자가 고른 제외·추가(LootFilterOverrides)를 얹어 필터를 만든다 (buildLootFilter).
  *
  * 게임 동작 (사용자 확인 2026-12-12):
  * - 기본은 보임. 보이기(show)는 위에서 숨긴 것을 아래에서 다시 보이게 할 때 쓴다.
@@ -27,6 +28,9 @@ import type { FilterRarity, LootFilter, LootFilterRule } from './format';
 const FILTER_QUALITIES = ['normal', 'superior', 'magic', 'rare'] as const satisfies readonly AffixQuality[];
 type FilterQuality = (typeof FILTER_QUALITIES)[number];
 
+/** 필터에서 함께 켜고 끄는 등급 묶음 */
+export type LootFilterGroupId = 'normal' | 'magic' | 'rare';
+
 /** 필터 규칙을 나누는 부위 (타입 코드) */
 const PARTS = ['weap', 'helm', 'tors', 'shld', 'glov', 'belt', 'boot'] as const;
 
@@ -35,10 +39,10 @@ const PARTS = ['weap', 'helm', 'tors', 'shld', 'glov', 'belt', 'boot'] as const;
  * 노멀·상급을 묶는 이유: 상급은 노멀 규칙도 만족하고(뼈대), "무형/홈있음"(etherealSocketed)은
  * 노멀·상급을 나누지 않는 한 항목이라 둘 다 값어치 없을 때만 숨길 수 있다.
  */
-const GROUPS: { label: string; qualities: FilterQuality[]; rarity: FilterRarity[]; etherealSocketed: boolean }[] = [
-  { label: '노멀·상급', qualities: ['normal', 'superior'], rarity: ['normal', 'hiQuality'], etherealSocketed: true },
-  { label: '매직', qualities: ['magic'], rarity: ['magic'], etherealSocketed: false },
-  { label: '레어', qualities: ['rare'], rarity: ['rare'], etherealSocketed: false },
+export const LOOT_FILTER_GROUPS: readonly { id: LootFilterGroupId; label: string; qualities: FilterQuality[]; rarity: FilterRarity[]; etherealSocketed: boolean }[] = [
+  { id: 'normal', label: '노멀·상급', qualities: ['normal', 'superior'], rarity: ['normal', 'hiQuality'], etherealSocketed: true },
+  { id: 'magic', label: '매직', qualities: ['magic'], rarity: ['magic'], etherealSocketed: false },
+  { id: 'rare', label: '레어', qualities: ['rare'], rarity: ['rare'], etherealSocketed: false },
 ];
 
 /** 필터로 거를 장비 베이스인가 (퀘스트 아이템·투척 물약·드랍 안 되는 베이스 제외) */
@@ -46,32 +50,76 @@ export function isFilterableBase(base: ItemBaseRecord): boolean {
   return base.spawnable && !base.quest && (base.category === 'weapon' || base.category === 'armor') && base.type !== 'tpot';
 }
 
-/** 이 베이스에서 성립할 수 있는 규칙이 있는 등급 */
-export function valuableQualities(catalog: Catalog, rules: Rule[], baseCode: string): Set<FilterQuality> {
-  const expanded = expandRules(rules);
-  return new Set(
-    FILTER_QUALITIES.filter((quality) => {
-      const query = { baseCode, quality };
-      const possible = possibleAffixes(catalog, query);
-      return expanded.some(
-        (r) => ruleApplies(catalog, r, possible.types, quality, query) && checkRuleWith(catalog, possible, r, query).ok,
-      );
-    }),
-  );
+/** 규칙으로 계산한 기본값 (사용자가 고르기 전) */
+export interface LootFilterBase {
+  code: string;
+  /** 부위 (타입 코드) */
+  part: string;
+  /** 등급 묶음마다 이 베이스를 보이게 하는 규칙들. 비어 있으면 기본 = 숨김 */
+  rules: Record<LootFilterGroupId, Rule[]>;
 }
 
-export function buildLootFilter(catalog: Catalog, rules: Rule[], name = '줍줍'): LootFilter {
-  const bases = catalog.data.bases.filter(isFilterableBase).map((base) => {
+/** 모든 장비 베이스의 기본값. 베이스마다 규칙을 판정해 느리므로(약 1초) 규칙이 바뀔 때만 다시 계산한다 */
+export function lootFilterBases(catalog: Catalog, rules: Rule[]): LootFilterBase[] {
+  const expanded = expandRules(rules);
+  return catalog.data.bases.filter(isFilterableBase).flatMap((base) => {
     const types = catalog.baseTypes(base);
-    return { code: base.code, part: PARTS.find((p) => types.has(p)), valuable: valuableQualities(catalog, rules, base.code) };
+    const part = PARTS.find((p) => types.has(p));
+    if (!part) return [];
+    const holding = (quality: FilterQuality) => {
+      const query = { baseCode: base.code, quality };
+      const possible = possibleAffixes(catalog, query);
+      return expanded.filter((r) => ruleApplies(catalog, r, possible.types, quality, query) && checkRuleWith(catalog, possible, r, query).ok);
+    };
+    const byGroup = LOOT_FILTER_GROUPS.map((g) => [g.id, g.qualities.flatMap(holding)]);
+    return [{ code: base.code, part, rules: Object.fromEntries(byGroup) as LootFilterBase['rules'] }];
   });
+}
+
+/** 사용자가 기본값과 다르게 고른 것만: "묶음:베이스 코드" → 보임(true)·숨김(false). 그대로 JSON 으로 저장한다 */
+export type LootFilterOverrides = Readonly<Record<string, boolean>>;
+
+const overrideKey = (group: LootFilterGroupId, code: string) => `${group}:${code}`;
+
+export function isShown(base: LootFilterBase, group: LootFilterGroupId, overrides: LootFilterOverrides): boolean {
+  return overrides[overrideKey(group, base.code)] ?? base.rules[group].length > 0;
+}
+
+/** 기본값과 다르게 골랐는가 */
+export function isOverridden(base: LootFilterBase, group: LootFilterGroupId, overrides: LootFilterOverrides): boolean {
+  return isShown(base, group, overrides) !== base.rules[group].length > 0;
+}
+
+/** 베이스들을 보임·숨김으로. 기본값과 같아지면 고른 기록을 지워서 이후 규칙 변경을 따라가게 한다 */
+export function setShown(bases: LootFilterBase[], group: LootFilterGroupId, shown: boolean, overrides: LootFilterOverrides): LootFilterOverrides {
+  const out: Record<string, boolean> = { ...overrides };
+  for (const b of bases) {
+    const key = overrideKey(group, b.code);
+    if (shown === b.rules[group].length > 0) delete out[key];
+    else out[key] = shown;
+  }
+  return out;
+}
+
+/** 저장된 글자 → 고른 것. 깨졌으면 빈 값 */
+export function parseLootFilterOverrides(text: string | null | undefined): LootFilterOverrides {
+  try {
+    const json: unknown = JSON.parse(text ?? '{}');
+    if (typeof json !== 'object' || json === null || Array.isArray(json)) return {};
+    return Object.fromEntries(Object.entries(json).filter((e): e is [string, boolean] => typeof e[1] === 'boolean'));
+  } catch {
+    return {};
+  }
+}
+
+export function buildLootFilter(catalog: Catalog, bases: LootFilterBase[], overrides: LootFilterOverrides = {}, name = '줍줍'): LootFilter {
   const out: LootFilterRule[] = [
     // 하급은 규칙이 다루지 않는 등급 (룬워드·거래 가치 없음)
     { name: '하급', enabled: true, ruleType: 'hide', filterEtherealSocketed: false, equipmentRarity: ['lowQuality'] },
   ];
-  for (const g of GROUPS) {
+  for (const g of LOOT_FILTER_GROUPS) {
     for (const part of PARTS) {
-      const hidden = bases.filter((b) => b.part === part && !g.qualities.some((q) => b.valuable.has(q))).map((b) => b.code);
+      const hidden = bases.filter((b) => b.part === part && !isShown(b, g.id, overrides)).map((b) => b.code);
       // 빈 목록으로 내보내면 "모든 베이스"로 읽힐 수 있으므로 규칙 자체를 만들지 않는다
       if (hidden.length === 0) continue;
       out.push({
