@@ -140,7 +140,7 @@ describe('pinned type notes', () => {
 describe('extras dedupe', () => {
   it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
     const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
-    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['명중률 보너스', '패힛 10', '2소켓']]]);
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['렙당어레', '패힛 10', '2소켓']]]);
   });
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
@@ -215,5 +215,12 @@ describe('crafted rules', () => {
     expect([tags('레지 부츠', 'core'), tags('레지 부츠', 'extras')]).toEqual([['블러드', '레지합 80+ (120)', '달려 30'], ['라레 30+ (40)', '파레 30+ (40)', '포레 30+ (40)']]);
     expect([tags('라회 부츠', 'core'), tags('라회 부츠', 'extras')]).toEqual([['블러드', '라회 15', '달려 30', '패힛 10'], ['라레 28+ (40)', '파레 28+ (40)', '포레 28+ (40)', '라흡 3']]);
     expect([tags('삥 부츠', 'core'), tags('삥 부츠', 'extras')]).toEqual([['블러드', '레지합(라레·콜레·포레)', '달려 30', '삥'], ['민 9', '매찬 25']]);
+  });
+  it('크랩 뚜껑: 블러드 아메트', () => {
+    const g = itemGroup(screen('크랩 뚜껑').groups);
+    expect(g.items).toHaveLength(1);
+    const tags = (role: Section['role']) => section(g.items[0]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(tags('core')).toEqual(['블러드', '렙당어레', '2소켓']);
+    expect(tags('extras')).toEqual(['패힛 10', '피 40+ (60)', '방상 200', '중감 25', '치명타 10']);
   });
 });
