@@ -12,6 +12,8 @@ describe('parseKeywords', () => {
     expect(parseKeywords('노멀 에테 콜로서스 블레이드')).toEqual({ quality: 'normal', ethereal: true, text: '콜로서스 블레이드' });
     expect(parseKeywords('에테콜로서스 블레이드')).toEqual({ ethereal: true, text: '콜로서스 블레이드' });
     expect(parseKeywords('rare ring')).toEqual({ quality: 'rare', ethereal: false, text: 'ring' });
+    expect(parseKeywords('크랩 목걸이')).toEqual({ quality: 'crafted', ethereal: false, text: '목걸이' });
+    expect(parseKeywords('크랩목걸이')).toEqual({ quality: 'crafted', ethereal: false, text: '목걸이' });
     expect(parseKeywords('세트')).toEqual({ quality: 'set', ethereal: false, text: '' });
   });
 });

@@ -17,7 +17,7 @@ import { squash } from '../i18n/text';
 export const QUALITY_KEYWORDS: Record<ItemQuality, string[]> = {
   magic: ['매직', 'magic'],
   rare: ['레어', 'rare'],
-  crafted: ['크래프트', '크래프티드', '제작', 'crafted', 'craft'],
+  crafted: ['크래프트', '크래프티드', '크랩', '제작', 'crafted', 'craft'],
   normal: ['노멀', '노말', '일반', 'normal'],
   superior: ['상급', '슈페리어', 'superior', 'sup'],
   set: ['세트', '셋', 'set'],
@@ -159,9 +159,10 @@ const TIER_RANK = { S: 0, A: 1, B: 2 } as const;
 
 /** 규칙 조건을 비교용 키 집합으로 (옵션 + 소켓·에테·방어·대상 아이템) */
 function conditionKeys(r: Rule): Set<string> {
-  const keys = r.wanted.map((w) => JSON.stringify([w.stat, w.param, w.min, w.max, w.sumStats, w.chance]));
+  const keys = r.wanted.map((w) => JSON.stringify([w.stat, w.param, w.min, w.max, w.sumStats, w.sumMinCount, w.chance]));
   if (r.sockets) keys.push(`sockets:${r.sockets.min}-${r.sockets.max}${r.sockets.orNone ? ':none' : ''}`);
   if (r.target.ethereal) keys.push('eth');
+  if (r.target.crafts) keys.push(`crafts:${[...r.target.crafts].sort().join(',')}`);
   if (r.defense) keys.push(`def:${r.defense.min}:${r.defense.upgraded ?? ''}`);
   if (r.target.items) keys.push(`items:${r.target.items.join(',')}`);
   return new Set(keys);

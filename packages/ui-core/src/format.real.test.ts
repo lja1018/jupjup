@@ -33,7 +33,7 @@ describe('rule conditions', () => {
     expect(combat.text).toBe('힘+민+피÷3+어레÷5 70+');
     expect(combat.full).toBe('힘·민첩 1당 1점, 생명력 3당 1점, 명중률 5당 1점 — 합계 70점 이상');
     const boots = quickAppraise(catalog, userRules, '레어 신발').groups[0]!.hits.flatMap((h) => fmt.ruleConditions(h.rule, 'ko', h.check));
-    expect(boots.map((l) => l.text)).toContain('레지합 80+ (으뜸 120)');
+    expect(boots.map((l) => l.text)).toContain('레지합 80+ (120)');
     expect(boots.find((l) => l.text.startsWith('레지합('))?.text).toBe('레지합(라레·콜레·포레)');
   });
   it('출처 종류·접사 이름 (매직 모너크 4소켓 + 쌍패)', () => {
@@ -74,6 +74,9 @@ describe('condition wording', () => {
     expect(fmt.formatCondition({ stat: 'fireresist', sumStats: ['fireresist', 'lightresist', 'coldresist', 'poisonresist'], min: 1 }, 'ko', true)).toBe('레지합');
     expect(fmt.formatCondition({ stat: 'maxhp', min: 1, best: 20 }, 'ko')).toBe('생명력 (수치 무관, 으뜸 20)');
     expect(fmt.formatCondition({ stat: 'maxhp', min: 1 }, 'ko')).toBe('생명력 (수치 무관)');
+    // 최대치보다 낮은 값도 인정: 화면은 숫자만, 툴팁은 "으뜸" 까지
+    expect(fmt.formatCondition({ stat: 'maxhp', min: 40, best: 80 }, 'ko', true)).toBe('피 40+ (80)');
+    expect(fmt.formatCondition({ stat: 'maxhp', min: 40, best: 80 }, 'ko')).toBe('생명력 40+ (으뜸 80)');
   });
 });
 

@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import type { TypeNote } from '@jupjup/core';
+import type { Rule, TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -140,7 +140,7 @@ describe('pinned type notes', () => {
 describe('extras dedupe', () => {
   it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
     const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
-    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['명중률 보너스', '패힛 10', '2소켓']]]);
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['렙당어레', '패힛 10', '2소켓']]]);
   });
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
@@ -178,5 +178,49 @@ describe('defense table', () => {
   it('base search: no table', () => {
     const it = itemGroup(screen('매직 코로나').groups).items.find((x) => x.title === '극딮 뚜껑')!;
     expect(section(it.detail, 'defense')).toBeUndefined();
+  });
+});
+
+describe('crafted rules', () => {
+  it('shows the craft family with the required options, total value for fixed + affix', () => {
+    const rule: Rule = {
+      id: 'c', target: { types: ['amul'], qualities: ['crafted'], crafts: ['caster'] }, tier: 'A',
+      wanted: [{ stat: 'item_fastercastrate', min: 20, best: 20 }, { stat: 'maxmana', min: 20 }],
+    };
+    const g = itemGroup(appraiseScreen(catalog, { query: '크래프트 목걸이', rules: [rule], notes: [], mode: 'ko' }).groups);
+    const core = section(g.items[0]!.detail, 'core')!;
+    expect(core.rows[0]!.tags!.map((x) => x.text)).toEqual(['캐스터', '패캐 20', '마나 20+']);
+    expect(core.rows[0]!.tags![0]!.full).toBe('캐스터 크래프트');
+  });
+  it('크랩 벨트: required + preferred options, one tag per option', () => {
+    const g = itemGroup(screen('크랩 벨트').groups);
+    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트']);
+    const [ow, gold] = g.items;
+    expect(rowsOf(section(ow!.detail, 'core'))).toEqual([['필수', ['블러드', '상악 10', '패힛 24']]]);
+    const tags = (x: typeof ow, role: Section['role']) => section(x!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(tags(ow, 'extras')).toEqual(['힘 20+ (30)', '피 40+ (80)', '파레 20+ (30)', '라레 20+ (30)', '콜레 20+ (30)', '포레 20+ (30)', '라흡 3', '방상 200']);
+    expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
+  });
+  it('크랩 장갑: 강타장', () => {
+    const g = itemGroup(screen('크랩 장갑').groups);
+    expect(g.items.map((x) => x.title)).toEqual(['강타장']);
+    const tags = (role: Section['role']) => section(g.items[0]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(tags('core')).toEqual(['블러드', '강타 10', '공속 20']);
+    expect(tags('extras')).toEqual(['힘 13+ (15)', '민 15', '피 12+ (20)', '파레 30', '라레 30', '콜레 30', '포레 30']);
+  });
+  it('크랩 신발: 레지·라회·삥 부츠', () => {
+    const g = itemGroup(screen('크랩 신발').groups);
+    const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(g.items.map((x) => x.title).sort()).toEqual(['라회 부츠', '레지 부츠', '삥 부츠']);
+    expect([tags('레지 부츠', 'core'), tags('레지 부츠', 'extras')]).toEqual([['블러드', '레지합 80+ (120)', '달려 30'], ['라레 30+ (40)', '파레 30+ (40)', '포레 30+ (40)']]);
+    expect([tags('라회 부츠', 'core'), tags('라회 부츠', 'extras')]).toEqual([['블러드', '라회 15', '달려 30', '패힛 10'], ['라레 28+ (40)', '파레 28+ (40)', '포레 28+ (40)', '라흡 3']]);
+    expect([tags('삥 부츠', 'core'), tags('삥 부츠', 'extras')]).toEqual([['블러드', '레지합(라레·콜레·포레)', '달려 30', '삥'], ['민 9', '매찬 25']]);
+  });
+  it('크랩 뚜껑: 블러드 아메트', () => {
+    const g = itemGroup(screen('크랩 뚜껑').groups);
+    expect(g.items).toHaveLength(1);
+    const tags = (role: Section['role']) => section(g.items[0]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(tags('core')).toEqual(['블러드', '렙당어레', '2소켓']);
+    expect(tags('extras')).toEqual(['패힛 10', '피 40+ (60)', '방상 200', '중감 25', '치타 8+ (10)']);
   });
 });

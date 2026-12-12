@@ -28,7 +28,7 @@ import { catalog } from '../data';
 
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
-import { COLOR_LABEL, formatCondition, formatMods, formatStat, QUALITY_LABEL, baseTier, t } from '../format';
+import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatMods, formatStat, QUALITY_LABEL, baseTier, t } from '../format';
 import { ItemCard, QualityBadge, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
@@ -231,6 +231,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                     </span>
                   ))}
                   {rule.target.items && <span>[{rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join(', ')}] </span>}
+                  {rule.target.crafts && <span> + {rule.target.crafts.map((f) => t(CRAFT_LABEL[f], mode)).join('/')}</span>}
                   {rule.target.ethereal && <span title="에테리얼"> + 에테</span>}
                   {rule.defense && (
                     <span className={check.uniques?.some((u) => u.defenseOk) === false ? 'err' : ''}>

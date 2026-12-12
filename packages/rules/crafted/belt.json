@@ -1,0 +1,43 @@
+[
+  {
+    "id": "crafted-belt-blood-fhr24-ow10",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 }
+    ],
+    "tier": "A",
+    "use": "상악 벨트",
+    "note": "스탯, 피가 많이 붙어야함. 힘 25 이상 + 저항 한 줄 20 이상. 피 50 이상 + 저항 한 줄 20 이상. 힘 20~30 + 피 40~80. 매우 비싼 조합: 라흡 3 + 방상 200 + 피 80 + 단일 저항 30. 매우 비싼 조합: 라흡 3 + 힘 30 + 피 80 + 단일 저항 30. 매우 비싼 조합: 라흡 3 + 피 80 + 저항 30 2줄. 매우 비싼 조합: 라흡 3 + 힘 30 + 저항 30 2줄.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 20, "best": 30 },
+          { "stat": "maxhp", "min": 40, "best": 80 },
+          { "stat": "fireresist", "min": 20, "best": 30 },
+          { "stat": "lightresist", "min": 20, "best": 30 },
+          { "stat": "coldresist", "min": 20, "best": 30 },
+          { "stat": "poisonresist", "min": 20, "best": 30 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_armor_percent", "min": 200, "best": 200 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-belt-blood-fhr24-ow10-ll3-gold80",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 },
+      { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 }
+    ],
+    "tier": "A",
+    "use": "삥 벨트",
+    "note": "+@",
+    "patch": "3.4.95032"
+  }
+]

@@ -54,14 +54,16 @@ export function appraise(catalog: Catalog, rules: Rule[], query: AppraiseQuery):
     const check = checkRuleWith(catalog, possible, rule, query);
     applied.push({ rule, check });
     if (!check.ok) continue;
+    // 크래프트는 성립하는 종류마다 고정 옵션을 뺀 나머지를 채우는 접사
+    const fixedSets = possible.crafts ? possible.crafts.filter((o) => check.crafts?.includes(o.family)).map((o) => o.fixed) : [[]];
     for (const c of effectiveConditions(rule)) {
-      for (const src of conditionSources(possible, c)) {
+      for (const src of fixedSets.flatMap((fixed) => conditionSources(possible, c, fixed))) {
         if (src.kind === 'affix') {
           push(valuableAffixes, src.affix.affix.id, rule.id);
           if (src.plus) push(valuableAffixes, src.plus.affix.affix.id, rule.id);
         } else if (src.kind === 'sum') {
           for (const p of src.parts) push(valuableAffixes, p.affix.affix.id, rule.id);
-        } else push(valuableSkills, src.skillId, rule.id);
+        } else if (src.kind === 'staffMod') push(valuableSkills, src.skillId, rule.id);
       }
     }
   }

@@ -1,18 +1,18 @@
 import {
   extraOption,
   checkRule,
+  conditionRange,
   notesFor,
   type TypeNote,
   ruleBaseEligibility,
-  flattenStats,
   parseRules,
-  possibleAffixes,
   searchItems,
   searchStats,
   statLabel,
   typeLabel,
   validateRule,
   type AffixQuality,
+  type CraftFamily,
   type DisplayMode,
   type ModCondition,
   type Quality,
@@ -24,7 +24,7 @@ import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 
 const NOTES = notesJson as TypeNote[];
-import { formatCondition, QUALITY_LABEL, range, t } from '../format';
+import { CRAFT_LABEL, formatCondition, QUALITY_LABEL, range, t } from '../format';
 import type { RuleDraft } from './AppraiseView';
 import { PinnedNote } from './PinnedNote';
 
@@ -38,6 +38,7 @@ interface Props {
 
 const ALL_QUALITIES: Quality[] = ['magic', 'rare', 'crafted', 'normal', 'superior', 'set', 'unique', 'runeword'];
 const AFFIX_QUALITIES: AffixQuality[] = ['magic', 'rare', 'crafted', 'normal', 'superior'];
+const CRAFTS = Object.keys(CRAFT_LABEL) as CraftFamily[];
 const TIERS: Tier[] = ['S', 'A', 'B'];
 const TIER_KO: Record<string, string> = { normal: '노멀', exceptional: '익셉셔널', elite: '엘리트' };
 
@@ -49,29 +50,10 @@ function newRuleId(rules: Rule[], base = 'rule'): string {
 
 /** 대상 타입·등급 전체에서 이 조건 스탯이 가질 수 있는 범위 */
 function possibleRange(rule: Rule, c: ModCondition): { min: number; max: number } | null {
-  let lo = Infinity;
-  let hi = -Infinity;
   const qualities = (rule.target.qualities ?? AFFIX_QUALITIES).filter((q): q is AffixQuality =>
     AFFIX_QUALITIES.includes(q as AffixQuality),
   );
-  for (const typeCode of rule.target.types ?? []) {
-    for (const quality of qualities) {
-      const res = possibleAffixes(catalog, { typeCode, quality });
-      for (const p of [...res.prefixes, ...res.suffixes, ...res.autoMods]) {
-        for (const s of flattenStats(p.mods)) {
-          if (s.stat !== c.stat || (c.param !== undefined && String(s.param) !== String(c.param))) continue;
-          lo = Math.min(lo, s.min);
-          hi = Math.max(hi, s.max);
-        }
-      }
-      const sm = res.staffMods;
-      if (sm && c.stat === sm.stat && (c.param === undefined || sm.skills.some((k) => String(k.id) === String(c.param)))) {
-        lo = Math.min(lo, sm.level.min);
-        hi = Math.max(hi, sm.level.max);
-      }
-    }
-  }
-  return lo === Infinity ? null : { min: lo, max: hi };
+  return conditionRange(catalog, rule.target, qualities, c);
 }
 
 export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Props) {
@@ -256,6 +238,7 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                         const cur = new Set(r.target.qualities ?? []);
                         if (e.target.checked) cur.add(q); else cur.delete(q);
                         r.target.qualities = cur.size ? ALL_QUALITIES.filter((x) => cur.has(x)) : undefined;
+                        if (!cur.has('crafted')) r.target.crafts = undefined;
                       })}
                     />
                     {t(QUALITY_LABEL[q]!, mode)}
@@ -263,6 +246,27 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                 ))}
               </div>
             </div>
+            {edit.target.qualities?.includes('crafted') && (
+              <div className="field">
+                <label>크래프트 종류 — 비우면 전체</label>
+                <div className="row">
+                  {CRAFTS.map((f) => (
+                    <label key={f} className="row">
+                      <input
+                        type="checkbox"
+                        checked={edit.target.crafts?.includes(f) ?? false}
+                        onChange={(e) => update((r) => {
+                          const cur = new Set(r.target.crafts ?? []);
+                          if (e.target.checked) cur.add(f); else cur.delete(f);
+                          r.target.crafts = cur.size ? CRAFTS.filter((x) => cur.has(x)) : undefined;
+                        })}
+                      />
+                      {t(CRAFT_LABEL[f], mode)}
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <label className="row" style={{ marginBottom: 10 }}>
               <input
@@ -387,7 +391,7 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                 {check.ok ? (
                   <span className="ok">
                     가능: {check.assignment!.map((s) =>
-                      s.kind === 'affix' ? t(s.affix.affix.name, mode) : s.kind === 'sum' ? s.parts.map((p) => t(p.affix.affix.name, mode)).join(' + ') : `스태프 모드(${t(catalog.skill(s.skillId)!.name, mode)})`,
+                      s.kind === 'affix' ? t(s.affix.affix.name, mode) : s.kind === 'sum' ? s.parts.map((p) => t(p.affix.affix.name, mode)).join(' + ') : s.kind === 'craft' ? '고정 옵션' : `스태프 모드(${t(catalog.skill(s.skillId)!.name, mode)})`,
                     ).filter((v, i2, a) => a.indexOf(v) === i2).join(' + ')}
                     {check.socketsVia === 'larzuk' && ` + 소켓 ${edit.sockets?.min} (라르주크)`}
                     {check.socketsVia === 'normal' && ` + 소켓 ${edit.sockets?.min} (드랍 소켓/라르주크)`}
@@ -424,6 +428,8 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                             <span className="err">불가 — 에테리얼 불가 베이스</span>
                           ) : e.reason === 'excluded' ? (
                             <span className="err">불가 — 제외 종류</span>
+                          ) : e.reason === 'craft' ? (
+                            <span className="err">불가 — 이 베이스로 만드는 크래프트 레시피 없음</span>
                           ) : e.reason === 'hands' ? (
                             <span className="err">{edit.target.twoHanded ? '불가 — 한손 무기' : '불가 — 양손 무기'}</span>
                           ) : e.reason === 'sockets' ? (

@@ -36,6 +36,16 @@
 - 파일 모양: 규칙은 펼치고, 그 안은 한 줄(120자)에 들어가면 한 줄 — 앱 저장도 같은 모양 (`core/rules/json-format.ts`)
 - 판정할 때 `expandRules()` (core/rules/expand.ts) 가 조합으로 펼친다. 펼친 조합 id = `규칙id~묶음.옵션` (예: `normal-scepter-foh~1.2`)
 
+## 크래프트 (`crafted/<부위>.json`)
+
+- `target.crafts`: 크래프트 종류 — `hitpower` · `blood` · `caster` · `safety` (이 중 하나). 없으면 어느 종류든
+- 수치는 **고정 옵션 + 랜덤 접사의 합계**로 적는다 (캐스터 목걸이 패캐 으뜸 = 고정 10 + 접사 10 = 20)
+- 레시피가 있는 베이스에서만 성립한다 (예: 블러드 장갑 = 헤비 글러브·샤크스킨·뱀파이어본)
+
+```jsonc
+"target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] }
+```
+
 ## 값어치 없는 옵션 (`not-valuable.json`)
 
 붙을 수는 있지만 값어치 없는 옵션과 **이유**를 적는다 (예: 매직 서클릿 소서리스 번개 기술 +3 — 유니크 다이어뎀이 너무 좋아서 안 쓰임).

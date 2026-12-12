@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Quality, Slot } from '../model/item';
+import type { CraftFamily, Quality, Slot } from '../model/item';
 import type { ModCondition, Rule, RuleTarget, Tier } from './rule';
 
 /**
@@ -8,6 +8,7 @@ import type { ModCondition, Rule, RuleTarget, Tier } from './rule';
 
 const QUALITIES = ['normal', 'superior', 'magic', 'rare', 'crafted', 'set', 'unique', 'runeword'] as const satisfies readonly Quality[];
 const SLOTS = ['head', 'torso', 'weapon', 'shield', 'gloves', 'belt', 'feet', 'amulet', 'ring', 'charm', 'jewel'] as const satisfies readonly Slot[];
+const CRAFTS = ['hitpower', 'blood', 'caster', 'safety'] as const satisfies readonly CraftFamily[];
 const TIERS = ['S', 'A', 'B'] as const satisfies readonly Tier[];
 
 const nonEmpty = z.string().trim().min(1, '빈 문자열');
@@ -37,6 +38,7 @@ export const RuleTargetSchema = z
     slots: z.array(z.enum(SLOTS)).nonempty().optional(),
     types: z.array(nonEmpty).nonempty().optional(),
     qualities: z.array(z.enum(QUALITIES)).nonempty().optional(),
+    crafts: z.array(z.enum(CRAFTS)).nonempty().optional(),
     oneHanded: z.literal(true).optional(),
     twoHanded: z.literal(true).optional(),
     excludeTypes: z.array(nonEmpty).nonempty().optional(),

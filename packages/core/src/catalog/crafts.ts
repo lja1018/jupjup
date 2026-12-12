@@ -1,9 +1,8 @@
 import type { CraftRecipeRecord, ItemBaseRecord } from '@jupjup/data';
+import type { CraftFamily } from '../model/item';
 import type { Catalog } from './catalog';
 import { MAX_LEVEL } from './item-level';
-import { resolveMod, type ResolvedMod } from './properties';
-
-export type CraftFamily = 'hitpower' | 'blood' | 'caster' | 'safety';
+import { flattenStats, resolveMod, type ResolvedMod, type StatRange } from './properties';
 
 /** 종류는 완벽한 보석으로 갈린다: 사파이어 / 루비 / 자수정 / 에메랄드 */
 const FAMILY_BY_GEM: Record<string, CraftFamily> = { gpb: 'hitpower', gpr: 'blood', gpv: 'caster', gpg: 'safety' };
@@ -38,6 +37,43 @@ export function craftRecipesFor(catalog: Catalog, baseCode: string): CraftRecipe
 /** 레시피의 고정 옵션 (굴림 범위 포함). chance 가 있으면 그 확률로만 붙는다 */
 export function craftMods(catalog: Catalog, recipe: CraftRecipeRecord): { mod: ResolvedMod; chance?: number }[] {
   return recipe.mods.map((m) => ({ mod: resolveMod(catalog, m), ...(m.chance !== undefined ? { chance: m.chance } : {}) }));
+}
+
+/** 크래프트 한 가지로 만들 때: 종류 + 만들 수 있는 베이스 + 반드시 붙는 고정 옵션 */
+export interface CraftOption {
+  recipeId: string;
+  family: CraftFamily;
+  baseCodes: ReadonlySet<string>;
+  /** 고정 옵션 범위 (접두·접미 자리를 쓰지 않고, 같은 스탯의 랜덤 접사와 더해진다) */
+  fixed: StatRange[];
+}
+
+const optionCache = new WeakMap<Catalog, CraftOption[]>();
+
+/** 레시피 전체. 레시피 데이터가 없는 카탈로그(이전 패치 등)면 undefined */
+export function craftOptions(catalog: Catalog): CraftOption[] | undefined {
+  if (!catalog.data.crafts?.length) return undefined;
+  let all = optionCache.get(catalog);
+  if (!all) {
+    all = catalog.data.crafts.flatMap((r) => {
+      const family = craftFamily(r);
+      if (!family) return [];
+      const fixed = flattenStats(craftMods(catalog, r).map((m) => m.mod));
+      return [{ recipeId: r.id, family, baseCodes: new Set(craftBases(catalog, r).map((b) => b.code)), fixed }];
+    });
+    optionCache.set(catalog, all);
+  }
+  return all;
+}
+
+/** 이 베이스(또는 종류에 속한 베이스)로 만들 수 있는 크래프트. 레시피 데이터가 없으면 undefined */
+export function craftOptionsFor(catalog: Catalog, query: { baseCode?: string; typeCode?: string }): CraftOption[] | undefined {
+  const inQuery = (code: string) => {
+    if (query.baseCode !== undefined) return code === query.baseCode;
+    const b = catalog.base(code);
+    return !!b && query.typeCode !== undefined && catalog.baseTypes(b).has(query.typeCode);
+  };
+  return craftOptions(catalog)?.filter((o) => [...o.baseCodes].some(inQuery));
 }
 
 /** 레시피 데이터(lvl / plvl / ilvl)로 계산한 결과 ilvl. plvl=ilvl=50 이면 craftedItemLevel() 과 같다 */
