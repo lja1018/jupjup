@@ -1,0 +1,127 @@
+[
+  {
+    "id": "crafted-belt-blood-fhr24-ow10-ll3",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 },
+      { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+    ],
+    "tier": "S",
+    "use": "상악 벨트",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_armor_percent", "min": 200, "best": 200 },
+              { "stat": "maxhp", "min": 80, "best": 80 },
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "sumLineMin": 30,
+                "best": 30
+              }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "strength", "min": 30, "best": 30 },
+              { "stat": "maxhp", "min": 80, "best": 80 },
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "sumLineMin": 30,
+                "best": 30
+              }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "maxhp", "min": 80, "best": 80 },
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "sumLineMin": 30,
+                "sumMinCount": 2,
+                "best": 30
+              }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "strength", "min": 30, "best": 30 },
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "sumLineMin": 30,
+                "sumMinCount": 2,
+                "best": 30
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extrasOnly": true
+  },
+  {
+    "id": "crafted-belt-blood-fhr24-ow10",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 }
+    ],
+    "tier": "A",
+    "use": "상악 벨트",
+    "note": "스탯, 피가 많이 붙어야함.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "strength", "min": 25, "best": 30 },
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "sumLineMin": 20,
+                "best": 30
+              }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "maxhp", "min": 50, "best": 80 },
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "sumLineMin": 20,
+                "best": 30
+              }
+            ]
+          },
+          { "wanted": [{ "stat": "strength", "min": 20, "best": 30 }, { "stat": "maxhp", "min": 40, "best": 80 }] }
+        ]
+      }
+    ],
+    "extrasOnly": true
+  },
+  {
+    "id": "crafted-belt-blood-fhr24-ow10-ll3-gold80",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 },
+      { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 }
+    ],
+    "tier": "A",
+    "use": "삥 벨트",
+    "note": "+@",
+    "patch": "3.4.95032"
+  }
+]
