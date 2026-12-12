@@ -221,6 +221,6 @@ describe('crafted rules', () => {
     expect(g.items).toHaveLength(1);
     const tags = (role: Section['role']) => section(g.items[0]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(tags('core')).toEqual(['블러드', '렙당어레', '2소켓']);
-    expect(tags('extras')).toEqual(['패힛 10', '피 40+ (60)', '방상 200', '중감 25', '치명타 10']);
+    expect(tags('extras')).toEqual(['패힛 10', '피 40+ (60)', '방상 200', '중감 25', '치타 8+ (10)']);
   });
 });
