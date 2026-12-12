@@ -88,6 +88,20 @@ describe('필터 글자', () => {
     for (const s of ['', '모너크', '{}', '[1]', '{"name":"a","rules":[{}]}']) expect(parseLootFilter(s)).toBeUndefined();
   });
 
+  test('합치기: 숨기기 아래 보이기 순서를 지키고 장비 규칙은 맨 아래 (아래 규칙이 우선)', () => {
+    const base = { enabled: true, filterEtherealSocketed: false };
+    const mine: LootFilter = {
+      name: 'mine',
+      rules: [
+        { ...base, name: '잡템 오프', ruleType: 'hide', itemCategory: ['misc'] },
+        { ...base, name: '장비', ruleType: 'hide', equipmentRarity: ['magic'] },
+        { ...base, name: '물약 온', ruleType: 'show', itemCode: ['hp5'] },
+      ],
+    };
+    const generated = buildLootFilter(catalog, []);
+    expect(mergeLootFilter(catalog, mine, generated).rules.map((r) => r.name)).toEqual(['잡템 오프', '물약 온', ...generated.rules.map((r) => r.name)]);
+  });
+
   test('합치기: 쓰던 필터에서 장비 외 규칙만 이어 쓴다', () => {
     const generated = buildLootFilter(catalog, []);
     const m = mergeLootFilter(catalog, exported, generated);
