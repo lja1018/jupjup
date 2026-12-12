@@ -103,6 +103,7 @@ describe('item slang search', () => {
     expect(first('헬멧')).toEqual(['투구']);
     expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
     expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
+    expect(first('레어 다뎀')).toEqual(['다이어뎀']);
   });
 });
 
