@@ -7,12 +7,13 @@
       { "stat": "item_openwounds", "min": 10, "best": 10 },
       { "stat": "lifedrainmindam", "min": 3, "best": 3 }
     ],
-    "tier": "S",
+    "tier": "A",
     "use": "상악 벨트",
+    "note": "매우 비싼 조합.",
     "patch": "3.4.95032",
     "extras": [
       {
-        "tier": "S",
+        "tier": "A",
         "any": [
           {
             "wanted": [
