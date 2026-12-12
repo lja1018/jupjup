@@ -24,7 +24,15 @@ export type Tone =
   /** 아이템 종류 공통 설명 (📌) */
   | 'pinned'
   | 'muted'
-  | 'plain';
+  | 'plain'
+  /** 굴림으로 바뀌는 수치 (고정 옵션 아이템의 변동 옵션 값 "150~190%") — 진하게 + 색. 색을 못 쓰는 곳은 진하게만 */
+  | 'variable';
+
+/** 문구 조각 — 한 줄 안에서 일부만 다른 의미일 때 (tone 없으면 보통 글자) */
+export interface Span {
+  text: string;
+  tone?: Tone;
+}
 
 /** 짧은 표시 + 정확한 명칭 */
 export interface Tag {
@@ -32,6 +40,8 @@ export interface Tag {
   /** 정확한 명칭·설명 (툴팁 등) */
   full?: string;
   tone: Tone;
+  /** 접두·접미 — 글자로 쓰면 길어져서 표시 방식으로 구분 (데스크톱: 밑줄 색, Raycast: 태그 색·클릭 알림) */
+  affix?: 'prefix' | 'suffix';
 }
 
 /** 섹션 안의 한 줄 */
@@ -49,6 +59,8 @@ export interface Row {
   tags?: Tag[];
   /** 하위 항목 (조합 이름 아래 메모 등) */
   children?: Row[];
+  /** text 를 조각으로 나눈 것 (이으면 text). 지원하는 플러그인은 text 대신 이걸 그린다 */
+  spans?: Span[];
 }
 
 export type SectionRole =
@@ -58,15 +70,16 @@ export type SectionRole =
   | 'extras' // 추가 옵션 — 출처 종류별 태그 줄
   | 'matches' // 해당 세트·유니크 아이템
   | 'notes' // 참고 메모 (규칙 메모 + 종류 공통 설명)
+  | 'defense' // 최종 방어표 (방어 조건 규칙: 베이스별 조건을 모두 갖췄을 때의 최대 방어, look: 'table')
   // 아이템 그룹 (세트·유니크로 찾은 경우)
   | 'set' // 세트 이름
-  | 'fixed' // 고정 옵션
+  | 'fixed' // 고정 옵션 (게임 툴팁 문구, look: 'tooltip')
   // 룬워드 상세
   | 'name'
   | 'runes'
   | 'sockets'
   | 'patch'
-  | 'options'
+  | 'options' // 룬워드 옵션 (게임 툴팁 문구, look: 'tooltip')
   | 'bases'; // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
 
 export interface Section {
@@ -77,6 +90,8 @@ export interface Section {
   rows: Row[];
   /** rows 가 비었을 때 보여 줄 문구 */
   empty?: string;
+  /** 표시 모양 힌트. 'tooltip' = 게임 아이템 툴팁처럼 한 줄에 옵션 하나 (불릿 없이), 'table' = 2열 표 (text | value) */
+  look?: 'tooltip' | 'table';
 }
 
 /** 동작 의도. 플러그인이 지원하는 것만 연결한다 */

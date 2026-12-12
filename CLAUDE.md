@@ -24,6 +24,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
 packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 원칙 + React·Raycast API 금지). 실제 렌더링은 각 플러그인
                 format.ts = 표시 문구 (createFormatter: 조건 문구·은어·슬롯 줄 제목·룬워드/유니크 표시)
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
+                tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
@@ -89,7 +90,7 @@ apps/raycast    Raycast 확장 (ray develop). appraise.tsx = 감정 레이아웃
 pnpm env:check   # 개발환경 점검 (Node·pnpm / Xcode CLT·Rust·tauri / Raycast·ray)
 pnpm dev         # apps/desktop 개발 서버 (localhost:5173, 브라우저)
 pnpm dev:tauri   # 데스크톱 창 (Rust ~/.cargo 자동 인식, scripts/tauri.sh)
-pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리, 저장소 경로 설정은 무시)
+pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리, 저장소 경로 설정은 무시. core·ui-core·게임 데이터가 바뀌면 자동 재빌드)
 pnpm build:tauri # 줍줍.app (src-tauri/target/release/bundle/macos)
 pnpm test:rust   # src-tauri 단위 테스트
 pnpm test        # vitest (packages/*/src/**/*.test.ts)

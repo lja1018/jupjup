@@ -27,7 +27,7 @@ export const ETHEREAL_KEYWORDS = ['에테리얼', '에테', 'ethereal', 'eth'];
 
 export interface KeywordQuery {
   quality?: ItemQuality;
-  /** "에테" 라고 쓰면 에테리얼 아이템으로 본다 */
+  /** "에테" 라고 썼는지 (검색어에서 떼어 낼 뿐, 에테 조건 규칙은 안 써도 보인다) */
   ethereal: boolean;
   /** 아이템 검색어 (등급·에테 단어 제외) */
   text: string;
@@ -131,7 +131,8 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   for (const item of items) {
     for (const quality of qualities) {
       const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
-      const applicable = res.rules.filter((r) => query.ethereal || !r.rule.target.ethereal);
+      // 에테도 옵션의 하나: "에테" 를 안 써도 에테 조건 규칙을 보여 준다 (조건에 "+ 에테" 로 표시)
+      const applicable = res.rules;
       const ok = applicable.filter((r) => r.check.ok);
       // 같은 조건의 일반 규칙(엘리트 무기 에테 6솟)과 특정 베이스 규칙(콜블 에테 6솟 · 죽숨)이 함께 걸리면 특정 쪽만
       const specific = (r: AppraisedRule) => (r.rule.target.bases?.length || r.rule.target.items?.length ? 1 : 0) + (r.rule.use ? 1 : 0);

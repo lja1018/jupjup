@@ -54,6 +54,8 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
 .cond { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center; margin-bottom: 6px; }
 .hint { font-size: 12px; color: var(--muted); }
+.pinned-note p { margin: 0; }
+.pinned-note ul { margin: 2px 0 6px; padding-left: 22px; }
 .quick .card { cursor: pointer; }
 .quick .card:hover, .quick .card.sel { background: var(--accent-bg); }
 .quick .hint { margin-top: 3px; }
@@ -71,6 +73,10 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .quick .extra + .extra::before { content: '·'; margin-right: 10px; color: var(--line); }
 .quick .slotrow { margin-left: 8px; font-size: 12px; }
 .quick .slotrow .rowtitle { display: inline-block; min-width: 7.5em; }
+/* 접두·접미: 글자 대신 밑줄 색 (접두 파랑·접미 보라 — .slot.prefix/.suffix 와 같은 색), 정확한 종류는 툴팁 */
+.affix-mark { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.affix-mark.prefix { text-decoration-color: #6f9cf0; }
+.affix-mark.suffix { text-decoration-color: #a98bf0; }
 .el { font-weight: 600; }
 .el.fire { color: #e0751c; }
 .el.light { color: #b59a00; }
@@ -82,3 +88,12 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 [title] { cursor: help; }
 .card.runeword .runes { margin: 4px 0; font-weight: 600; color: #c26e00; }
 .card .opts, .card.runeword .opts { margin: 4px 0 8px; padding-left: 18px; }
+/* 게임 툴팁식 옵션 줄: 불릿 없이 가운데, 변동 수치는 진하게 + 마법 옵션 색 */
+.card .opts.tooltip { list-style: none; padding: 6px 8px; text-align: center; background: var(--bg); border-radius: 6px; line-height: 1.5; }
+.opts.tooltip .var { color: var(--magic); }
+/* 최종 방어표 (결과 카드 안, 접어 둠) */
+.family .defense { margin: 2px 0 0 8px; font-size: 12px; }
+.family .defense table { border-collapse: collapse; margin-top: 2px; }
+.family .defense td { padding: 0 12px 0 0; }
+.family .defense td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.family .defense tr.muted td { font-weight: normal; }

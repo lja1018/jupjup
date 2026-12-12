@@ -20,6 +20,7 @@ import {
   type Rule,
 } from '@jupjup/core';
 import { appraiseScreen } from '@jupjup/ui-core';
+import { PinnedNote } from './PinnedNote';
 import { useEffect, useMemo, useState } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
 import notesJson from '../../../../packages/rules/notes.json';
@@ -213,7 +214,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
               <p key={n} className="warn">{n}</p>
             ))}
             {notesFor(NOTES, result.possible.types, quality).map((n) => (
-              <p key={n.id} className="hint">📌 {n.note}</p>
+              <PinnedNote key={n.id} note={n.note} />
             ))}
 
             <h3>규칙 판정</h3>

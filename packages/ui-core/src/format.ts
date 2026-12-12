@@ -1,6 +1,7 @@
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import {
   displayText,
+  flattenStats,
   resolveMod,
   runeName,
   runewordBaseRules,
@@ -24,6 +25,7 @@ import {
   type RuleCheck,
   type StatRange,
 } from '@jupjup/core';
+import { createTooltip, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -156,13 +158,13 @@ export function slotRows(groups: ConditionLine[][], opts: { bySlot?: boolean } =
 
 /**
  * 묶음 상세의 줄 제목.
- * 필수 옵션: "필수 접미" / 있으면 좋은 옵션(대표 규칙이 있을 때): "있으면 좋은 접두" / 하나는 있어야 할 때: "다음 접두 중 하나".
- * 종류 없는 줄(레어·기타)은 "필수" / "있으면 좋은 옵션" / "다음 중 하나".
+ * 필수 옵션: "필수 접미" / 선호 옵션(대표 규칙이 있을 때, 있으면 좋은 것): "선호 접두" / 하나는 있어야 할 때: "다음 접두 중 하나".
+ * 종류 없는 줄(레어·기타)은 "필수" / "선호" / "다음 중 하나".
  */
 export function slotRowTitle(r: SlotRow, part: 'core' | 'extra', rooted: boolean): string {
   const l = r.label;
   if (part === 'core') return l ? `필수 ${l}` : '필수';
-  if (rooted) return l ? `있으면 좋은 ${l}` : '있으면 좋은 옵션';
+  if (rooted) return l ? `선호 ${l}` : '선호';
   return l ? `다음 ${l} 중 하나` : '다음 중 하나';
 }
 
@@ -175,13 +177,14 @@ export interface RunewordView {
   types: string[];
   excluded: string[];
   patch?: string;
-  /** 옵션 (게임 문구) */
-  options: string[];
+  /** 옵션 (게임 툴팁 문구, 굴림 범위는 variable 조각) */
+  options: TooltipLine[];
   /** 뼈대: 규칙에서 이 룬워드 용도로 적힌 베이스 */
   bases: { item: string; quality: string; conditions: string[]; full: string; use?: string; note?: string }[];
 }
 
 export function createFormatter(catalog: Catalog) {
+  const tooltip = createTooltip(catalog);
   /** 검색한 아이템의 베이스 등급. 종류면 속한 베이스가 모두 같은 등급일 때만 */
   function baseTier(item: { kind: 'base' | 'type'; code: string }): string | undefined {
     const tiers =
@@ -311,9 +314,16 @@ export function createFormatter(catalog: Catalog) {
     // 으뜸(데이터 최대치)만 인정하는 조건은 "17" — "17+" 처럼 낮은 값도 되는 것처럼 보이지 않게.
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
-    // 색 변경 조건: 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 숫자를 붙이지 않는다 — "피 1+" 가 아니라 "피".
+    // 화면(short)은 이름만, 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
+    // 색 변경 조건도 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    const anyValue = c.min !== undefined && c.min <= 1 && c.max === undefined;
     const best = c.best !== undefined ? poisonValue(c.stat, c.best) : undefined;
-    const v = c.colored && (c.min ?? 0) <= 1 && c.max === undefined
+    const bestNote = best !== undefined && best > 1 ? `으뜸 ${best}` : undefined;
+    const tail = anyValue
+      ? short ? '' : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
+      : best !== undefined && !perfect ? ` (으뜸 ${best})` : '';
+    const v = anyValue
       ? ''
       : perfect
       ? `${best}${c.max !== undefined && isPercent(c.stat) ? '%' : ''}${short ? '' : ' (으뜸)'}`
@@ -321,7 +331,7 @@ export function createFormatter(catalog: Catalog) {
       : c.min !== undefined ? `${poisonValue(c.stat, c.min)}+`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
-    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${best !== undefined && !perfect ? ` (으뜸 ${best})` : ''}${
+    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${tail}${
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }
@@ -357,7 +367,8 @@ export function createFormatter(catalog: Catalog) {
     }
     if (rule.defense) {
       const d = `방어 ${rule.defense.min}+${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
-      out.push({ text: d, full: d, unmet: check?.defenseOk === false });
+      const full = check?.defenseMax !== undefined ? `최종 방어 ${rule.defense.min} 이상 (이 아이템 최대 ${check.defenseMax})` : d;
+      out.push({ text: d, full, unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);
@@ -441,6 +452,14 @@ export function createFormatter(catalog: Catalog) {
       extraOf.set(v, key);
       if (extra.length && !seen.has(key) && seen.add(key)) extras.push(extra);
     }
+    // 더 작은 조합들로 이미 다 보이는 조합은 생략 ([A] [B] 가 있으면 [A + B] 는 중복) — ★ 인기 조합은 남긴다
+    const keys = extras.map((e) => new Set(e.map((o) => o.text)));
+    const compact = extras.filter((e, i) => {
+      const k = keys[i]!;
+      if (k.size < 2 || e.some((o) => o.popular)) return true;
+      const covered = new Set(keys.filter((s, j) => j !== i && s.size < k.size && [...s].every((x) => k.has(x))).flatMap((s) => [...s]));
+      return ![...k].every((x) => covered.has(x));
+    });
     // 메모: 모든 규칙에 공통이면 그대로, 일부 조합에만 있으면 "그 조합: 메모"
     const all = [...(f.root ? [f.root] : []), ...f.variants];
     const split = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
@@ -452,7 +471,7 @@ export function createFormatter(catalog: Catalog) {
       if (owners.length === all.length || ofs.has('')) notes.push({ text: n });
       else for (const o of ofs) notes.push({ text: n, ...(o ? { of: o } : {}) });
     }
-    return { core, extras, notes };
+    return { core, extras: compact, notes };
   }
 
   /** 룬워드 화면 데이터: 룬·소켓·종류·추가 패치·옵션 + 뼈대(용도에 이 룬워드가 적힌 규칙) */
@@ -484,35 +503,14 @@ export function createFormatter(catalog: Catalog) {
       types: allowed.map((x) => t(x, mode)),
       excluded: excluded.map((x) => t(x, mode)),
       ...(runewordPatch(rw) ? { patch: runewordPatch(rw)! } : {}),
-      options: rw.mods.map((m) => {
-        // 룬워드 표는 스킬을 이름으로 적는다 ("Poison Nova") → 스킬 id
-        const sk = m.param !== undefined && !/^\d+$/.test(m.param) ? catalog.data.skills?.find((s) => s.skill.toLowerCase() === m.param!.toLowerCase()) : undefined;
-        const r = resolveMod(catalog, sk ? { ...m, param: String(sk.id) } : m);
-        // "피해 증가 %" 는 최대·최소 피해 % 두 스탯으로 풀리지만 게임 문구는 하나
-        if (r.kind === 'stats' && r.stats.some((s) => s.stat === 'item_maxdamage_percent')) r.stats = r.stats.filter((s) => s.stat !== 'item_mindamage_percent');
-        return formatMods([r], mode);
-      }).filter((o) => !o.startsWith('? ')), // 표시 문구 없는 내부 속성 (eternity-update 등)
+      options: tooltip.lines(flattenStats(rw.mods.map((m) => resolveMod(catalog, m))), mode),
       bases,
     };
   }
 
-  /** 세트·유니크 고정 옵션 (게임 문구, 굴림 범위 포함). 세트 이름이 있으면 첫 줄 */
-  function uniqueOptions(u: UniqueItemRecord, mode: DisplayMode): string[] {
-    const stats = uniqueStats(catalog, u);
-    // 네 저항이 같은 범위면 "모든 저항 45" 한 줄 (게임 문구와 같게)
-    const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
-    const res = RES.map((r) => stats.find((s) => s.stat === r));
-    const allRes = res.every((s) => s && s.min === res[0]!.min && s.max === res[0]!.max) ? res[0] : undefined;
-    const out: string[] = [];
-    for (const s of stats) {
-      if (allRes && RES.includes(s.stat)) {
-        if (s.stat === 'fireresist') out.push(`모든 저항 ${range(s.min, s.max)}`);
-        continue;
-      }
-      if (s.stat === 'item_numsockets') out.push(`${range(s.min, s.max)}소켓`);
-      else out.push(formatStat(s, mode));
-    }
-    return out.filter((x) => !x.startsWith('?'));
+  /** 세트·유니크 고정 옵션 → 게임 툴팁 줄 (굴림 범위는 variable 조각) */
+  function uniqueOptions(u: UniqueItemRecord, mode: DisplayMode): TooltipLine[] {
+    return tooltip.lines(uniqueStats(catalog, u), mode);
   }
 
   return { formatStat, formatMods, formatCondition, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };

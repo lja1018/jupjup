@@ -51,7 +51,7 @@
     }
   ],
   "scripts": {
-    "dev": "node scripts/gen-repo-path.mjs && ray develop",
+    "dev": "node scripts/gen-repo-path.mjs && node scripts/dev.mjs",
     "build": "node scripts/gen-repo-path.mjs && ray build -e dist",
     "typecheck": "node scripts/gen-repo-path.mjs && tsc -p ."
   },

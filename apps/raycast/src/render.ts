@@ -13,18 +13,28 @@ export interface Loaded {
 }
 
 /** 마크다운에 들어가는 섹션 (나머지는 메타데이터) */
-const MARKDOWN_ROLES = new Set<Section['role']>(['use', 'matches', 'notes', 'set', 'fixed', 'options', 'bases']);
+const MARKDOWN_ROLES = new Set<Section['role']>(['use', 'matches', 'notes', 'defense', 'set', 'fixed', 'options', 'bases']);
 /** 한 줄로 이어 쓰는 섹션: "**용도** a / b" */
 const INLINE: Partial<Record<Section['role'], string>> = { use: ' / ', matches: ', ', set: ', ' };
 
 export const isMarkdownSection = (s: Section) => MARKDOWN_ROLES.has(s.role);
 
-/** 마크다운에서 "~" 두 개가 취소선이 되지 않게 (범위 표기 182~225 등) */
-const md = (s: string) => s.replace(/~/g, '\\~');
+/** 마크다운에서 "~" 두 개가 취소선이 되지 않게 (범위 표기 182~225 등). 코드 조각 안은 이스케이프가 글자로 보여서 그대로 */
+const md = (s: string) =>
+  s
+    .split(/(`[^`]*`)/)
+    .map((part, i) => (i % 2 ? part : part.replace(/~/g, '\\~')))
+    .join('');
+
+/**
+ * 문구 조각: 변동 수치(variable)는 진하게 + 인라인 코드.
+ * 마크다운은 글자 색을 지정할 수 없어서, Raycast 가 코드 조각을 다른 색·배경으로 그리는 것으로 색 변화를 낸다
+ */
+const spanText = (r: Row) => (r.spans ? r.spans.map((x) => (x.tone === 'variable' ? `**\`${x.text}\`**` : x.text)).join('') : r.text);
 
 function rowLines(r: Row): string[] {
   const head =
-    r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : r.text;
+    r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : spanText(r);
   return [`- ${r.tone === 'pinned' ? '📌 ' : ''}${head}`, ...(r.children ?? []).map((c) => `  - ${c.text}`)];
 }
 
@@ -33,6 +43,11 @@ function sectionBlock(s: Section): string {
   const sep = INLINE[s.role];
   if (sep !== undefined) return `${title} ${s.rows.map((r) => r.text).join(sep)}`;
   const head = s.note ? `${title} (${s.note})` : title;
+  // 표: 기준을 넘는 줄은 진하게 (muted = 기준 미달)
+  if (s.look === 'table') {
+    const cell = (r: Row, v: string) => (r.tone === 'muted' ? v : `**${v}**`);
+    return [head, '', '| | |', '|:--|--:|', ...s.rows.map((r) => `| ${cell(r, r.text)} | ${cell(r, r.value ?? '')} |`)].join('\n');
+  }
   const rows = s.rows.length ? s.rows.flatMap(rowLines) : s.empty ? [`- ${s.empty}`] : [];
   return [head, ...rows].join('\n');
 }

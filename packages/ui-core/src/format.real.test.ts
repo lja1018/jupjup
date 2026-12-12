@@ -34,7 +34,7 @@ describe('rule conditions', () => {
     expect(combat.full).toBe('힘·민첩 1당 1점, 생명력 3당 1점, 명중률 5당 1점 — 합계 70점 이상');
     const boots = quickAppraise(catalog, userRules, '레어 신발').groups[0]!.hits.flatMap((h) => fmt.ruleConditions(h.rule, 'ko', h.check));
     expect(boots.map((l) => l.text)).toContain('레지합 80+ (으뜸 120)');
-    expect(boots.find((l) => l.text.startsWith('레지합('))?.text).toBe('레지합(라레·콜레·포레) 1+ (으뜸 120)');
+    expect(boots.find((l) => l.text.startsWith('레지합('))?.text).toBe('레지합(라레·콜레·포레)');
   });
   it('출처 종류·접사 이름 (매직 모너크 4소켓 + 쌍패)', () => {
     const h = quickAppraise(catalog, userRules, '매직 모너크').groups[0]!.hits.find((x) => x.rule.id === 'magic-shield-4os~1.1')!;
@@ -68,6 +68,12 @@ describe('condition wording', () => {
     expect(fmt.formatCondition({ stat: 'item_skillonattack', param: 53, min: 1, chance: 8 }, 'ko')).toBe('공격 시 8% 확률 연쇄 번개');
     expect(fmt.formatCondition({ stat: 'item_skillonhit', param: 66, min: 1, best: 1 }, 'ko')).toBe('적중 시 피해 증폭');
     expect(fmt.formatCondition({ stat: 'item_skillongethit', param: 44, min: 5 }, 'ko')).toBe('피격 시 서릿발 레벨 5+');
+    // 수치 무관 (min 1): 숫자 없이 이름만 — "피 1+" 금지
+    expect(fmt.formatCondition({ stat: 'maxhp', min: 1, best: 20 }, 'ko', true)).toBe('피');
+    expect(fmt.formatCondition({ stat: 'tohit', min: 1, best: 20 }, 'ko', true)).toBe('어레');
+    expect(fmt.formatCondition({ stat: 'fireresist', sumStats: ['fireresist', 'lightresist', 'coldresist', 'poisonresist'], min: 1 }, 'ko', true)).toBe('레지합');
+    expect(fmt.formatCondition({ stat: 'maxhp', min: 1, best: 20 }, 'ko')).toBe('생명력 (수치 무관, 으뜸 20)');
+    expect(fmt.formatCondition({ stat: 'maxhp', min: 1 }, 'ko')).toBe('생명력 (수치 무관)');
   });
 });
 
@@ -106,8 +112,8 @@ describe('row titles', () => {
     const all = { slot: 'all' as const, label: '', items: [] };
     expect(slotRowTitle(pre, 'core', false)).toBe('필수 접두');
     expect(slotRowTitle(pre, 'extra', false)).toBe('다음 접두 중 하나');
-    expect(slotRowTitle(pre, 'extra', true)).toBe('있으면 좋은 접두');
-    expect(slotRowTitle(all, 'extra', true)).toBe('있으면 좋은 옵션');
+    expect(slotRowTitle(pre, 'extra', true)).toBe('선호 접두');
+    expect(slotRowTitle(all, 'extra', true)).toBe('선호');
     expect(slotRowTitle(all, 'extra', false)).toBe('다음 중 하나');
   });
 });
@@ -116,7 +122,7 @@ describe('poison damage display', () => {
   it('shows game value (internal × frames / 256) instead of the internal value', () => {
     const pest = catalog.data.affixes.find((a) => a.frequency > 0 && a.includeTypes.includes('scha') && a.mods.some((m) => m.property === 'dmg-pois' && m.max === 299))!;
     expect(fmt.formatMods(pest.mods.map((m) => resolveMod(catalog, m)), 'ko')).toBe('독 피해 175 (6초)');
-    expect(fmt.formatCondition({ stat: 'poisonmaxdam', min: 1, best: 299 }, 'ko')).toBe('최대 독 피해 1+ (으뜸 175)');
+    expect(fmt.formatCondition({ stat: 'poisonmaxdam', min: 1, best: 299 }, 'ko')).toBe('최대 독 피해 (수치 무관, 으뜸 175)');
   });
 });
 
