@@ -1,14 +1,22 @@
 [
   {
     "id": "magic-helm-max-def-eth",
-    "target": { "types": ["helm"], "qualities": ["magic"], "ethereal": true, "excludeTypes": ["circ", "phlm", "pelt"] },
+    "target": {
+      "types": ["helm"],
+      "qualities": ["magic"],
+      "ethereal": true,
+      "excludeTypes": ["circ", "phlm", "pelt"],
+      "baseTiers": ["elite"]
+    },
     "wanted": [
       { "stat": "item_armor_percent", "min": 200, "best": 200 },
       { "stat": "item_replenish_durability", "min": 1 }
     ],
     "sockets": { "min": 2 },
+    "defense": { "min": 711 },
     "tier": "A",
-    "note": "극딮 갑옷과 같은 조건 — 수치가 하나라도 빠지면 안 씀. 써클릿 류·바바/드루 전용 투구 제외. 기본 방어가 높은 일부 투구만 의미 있음.",
+    "use": "극딮 뚜껑",
+    "note": "극딮 갑옷과 같은 조건 — 수치가 하나라도 빠지면 안 씀. 써클릿 류·바바/드루 전용 투구 제외. 기본 방어가 높은 일부 투구만 의미 있음 — 에테 + 방상 200 일 때 최종 방어 700 근처인 엘리트 투구.",
     "patch": "3.4.95032"
   }
 ]

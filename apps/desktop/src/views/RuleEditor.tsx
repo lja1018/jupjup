@@ -26,6 +26,7 @@ import { catalog } from '../data';
 const NOTES = notesJson as TypeNote[];
 import { formatCondition, QUALITY_LABEL, range, t } from '../format';
 import type { RuleDraft } from './AppraiseView';
+import { PinnedNote } from './PinnedNote';
 
 interface Props {
   mode: DisplayMode;
@@ -289,7 +290,7 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
             </label>
 
             {(edit.target.types ?? []).flatMap((t) => notesFor(NOTES, catalog.typeChain(t))).map((n) => (
-              <p key={n.id} className="hint">📌 {n.note}</p>
+              <PinnedNote key={n.id} note={n.note} />
             ))}
 
             <h3>원하는 옵션 (모두 만족)</h3>

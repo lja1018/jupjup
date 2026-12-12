@@ -36,12 +36,35 @@ function SlotRows({ rows }: { rows: Row[] }) {
           {r.tags?.map((x, i) => (
             <span key={x.text} title={x.full} className={x.tone.startsWith('element.') ? `el ${x.tone.slice('element.'.length)}` : undefined}>
               {i > 0 && ' · '}
-              {x.text}
+              <span className={x.affix ? `affix-mark ${x.affix}` : undefined}>{x.text}</span>
             </span>
           ))}
         </div>
       ))}
     </>
+  );
+}
+
+/** 게임 툴팁식 옵션 줄 (look: 'tooltip'): 한 줄에 하나, 변동 수치(variable)는 진하게 + 색. both 모드 영문은 마우스 툴팁 */
+function TooltipLines({ s }: { s: Section }) {
+  return (
+    <ul className="opts tooltip">
+      {s.rows.map((r, i) => (
+        <li key={i} {...(r.full ? { title: r.full } : {})}>
+          {r.spans
+            ? r.spans.map((x, j) =>
+                x.tone === 'variable' ? (
+                  <b key={j} className="var">
+                    {x.text}
+                  </b>
+                ) : (
+                  <span key={j}>{x.text}</span>
+                ),
+              )
+            : r.text}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -57,7 +80,30 @@ function Family({ item }: { item: ResultItem }) {
       {use && <b>{use}</b>}
       <SlotRows rows={section(item.detail, 'core')?.rows ?? []} />
       <SlotRows rows={section(item.detail, 'extras')?.rows ?? []} />
+      <DefenseTable s={section(item.detail, 'defense')} />
     </div>
+  );
+}
+
+/** 최종 방어표 (접어 둠): 베이스 | 방어, 기준 미달은 흐리게 */
+function DefenseTable({ s }: { s?: Section }) {
+  if (!s) return null;
+  return (
+    <details className="defense" onClick={(e) => e.stopPropagation()}>
+      <summary className="muted">
+        {s.title} <span className="hint">({s.note})</span>
+      </summary>
+      <table>
+        <tbody>
+          {s.rows.map((r) => (
+            <tr key={r.text} className={r.tone === 'muted' ? 'muted' : undefined}>
+              <td>{r.text}</td>
+              <td className="num">{r.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   );
 }
 
@@ -73,13 +119,7 @@ export function ItemCard({ group, selected, onSelect }: { group: ResultGroup; se
       ))}
       {set && <span className="muted"> · {set.rows[0]?.text}</span>}
       {group.empty && <div className="muted">{group.empty.title}</div>}
-      {fixed && (
-        <ul className="opts" title={fixed.title}>
-          {fixed.rows.map((r, i) => (
-            <li key={i}>{r.text}</li>
-          ))}
-        </ul>
-      )}
+      {fixed && <TooltipLines s={fixed} />}
       {group.items.map((x) => (
         <Family key={x.key} item={x} />
       ))}
@@ -102,11 +142,7 @@ export function RunewordCard({ item }: { item: ResultItem }) {
       ))}
       {patch && <span className="muted"> · {patch}</span>}
       <div className="runes">{runes.map((r) => r.text).join(' · ')}</div>
-      <ul className="opts">
-        {options?.rows.map((r, i) => (
-          <li key={i}>{r.text}</li>
-        ))}
-      </ul>
+      {options && <TooltipLines s={options} />}
       <div className="muted">{bases?.title}</div>
       {bases?.rows.length ? (
         <ul className="opts">
