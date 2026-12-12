@@ -75,7 +75,7 @@ export function App() {
       ) : tab === 'appraise' ? (
         <AppraiseView mode={mode} rules={rules} onCreateRule={createRule} />
       ) : tab === 'filter' ? (
-        <LootFilterView rules={rules} />
+        <LootFilterView mode={mode} rules={rules} />
       ) : (
         <RuleEditor mode={mode} rules={rules} draft={draft} onDraftConsumed={consumeDraft} onSave={save} />
       )}

@@ -97,3 +97,7 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .family .defense td { padding: 0 12px 0 0; }
 .family .defense td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .family .defense tr.muted td { font-weight: normal; }
+/* 전리품 필터: 체크 = 보임, 테두리 강조 = 기본값과 다르게 고름 */
+.filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+.filter-item.on { background: var(--ok-bg); color: var(--text); }
+.filter-item.changed { border-color: var(--accent); font-weight: 600; }
