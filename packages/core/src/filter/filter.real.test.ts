@@ -21,10 +21,10 @@ const hiddenAs = (f: LootFilter, code: string) =>
 describe('buildLootFilter', () => {
   const monarch = rule({ target: { types: ['shie'], qualities: ['normal'], bases: ['uit'] }, sockets: { min: 4, max: 4 } });
 
-  test('규칙이 있는 베이스·등급만 남기고 숨긴다', () => {
+  test('규칙이 있는 유형은 규칙에 맞는 베이스만 남기고 숨긴다', () => {
     const f = build([monarch]);
-    expect(hiddenAs(f, 'uit')).toEqual(['magic', 'rare']); // 노멀·상급·에테/소켓은 보임
-    expect(hiddenAs(f, 'buc')).toEqual(['+es', 'hiQuality', 'magic', 'normal', 'rare']);
+    expect(hiddenAs(f, 'uit')).toEqual([]);
+    expect(hiddenAs(f, 'buc')).toEqual(['+es', 'hiQuality', 'normal']); // 매직·레어 방패는 규칙이 없어 보임
   });
 
   test('그 베이스에서 성립할 수 없는 규칙은 세지 않는다 (버클러는 4소켓 불가)', () => {
@@ -51,11 +51,21 @@ describe('buildLootFilter', () => {
     for (const c of ['leg', 'gps']) expect(hiddenAs(f, c)).toEqual([]);
   });
 
+  test('규칙이 없는 유형은 숨기지 않는다', () => {
+    expect(build([]).rules.map((r) => r.name)).toEqual(['하급']);
+    const oneHanded = build([rule({ target: { types: ['axe'], qualities: ['normal'], bases: ['7wa'] }, sockets: { min: 5 } })]);
+    expect(hiddenAs(oneHanded, 'hax')).toContain('normal');
+    expect(hiddenAs(oneHanded, 'gax')).toEqual([]); // 양손 도끼는 다른 유형
+    // 실제 규칙: 숨긴 베이스마다 같은 유형에 규칙이 성립하는 베이스가 있다
+    const f = build(userRules);
+    for (const [code, quality] of [['ob1', 'rare'], ['spr', 'magic'], ['wnd', 'rare']] as const) expect(hiddenAs(f, code), code).not.toContain(quality);
+  });
+
   test('모든 장비 베이스가 부위 하나에 들어가고, 베이스 목록이 빈 규칙은 없다', () => {
-    const f = build([]);
-    for (const b of catalog.data.bases.filter(isFilterableBase)) {
-      expect(hiddenAs(f, b.code), b.code).toEqual(['+es', 'hiQuality', 'magic', 'normal', 'rare']);
-    }
+    const none = lootFilterBases(catalog, []);
+    expect(none.map((b) => b.code)).toEqual(catalog.data.bases.filter(isFilterableBase).map((b) => b.code));
+    const hideAll = buildLootFilter(catalog, none, setShown(none, 'magic', false, {}));
+    for (const b of none) expect(hiddenAs(hideAll, b.code), b.code).toEqual(['magic']);
     for (const r of build(userRules).rules.slice(1)) expect(r.equipmentItemCode?.length).toBeGreaterThan(0);
   });
 

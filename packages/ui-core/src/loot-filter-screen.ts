@@ -105,12 +105,16 @@ interface Question {
   bases: LootFilterBase[];
 }
 
+/** 방패(shld)의 하위라 검색용 종류 이름(TYPE_LABELS_KO)에 없는 것 — 팔라딘 방패와 구분 */
+const KIND_LABELS_KO: Record<string, string> = { shie: '일반 방패' };
+
 /** 등급 × 아이템 유형. 한손·양손이 섞인 무기(도끼·검·망치 …)는 나눠서 묻는다 */
 function questions(catalog: Catalog, bases: LootFilterBase[], mode: DisplayMode): Question[] {
   const types = new Map<string, { oneHand: LootFilterBase[]; twoHand: LootFilterBase[] }>();
   for (const b of bases) {
     const record = catalog.base(b.code)!;
-    const label = displayText(typeLabel(catalog, record.type), mode === 'en' ? 'en' : 'ko');
+    const { ko, en } = typeLabel(catalog, record.type);
+    const label = displayText({ ko: ko || (KIND_LABELS_KO[record.type] ?? ''), en }, mode === 'en' ? 'en' : 'ko');
     const t = types.get(label) ?? { oneHand: [], twoHand: [] };
     types.set(label, t);
     (record.weapon?.twoHanded ? t.twoHand : t.oneHand).push(b);
@@ -198,7 +202,7 @@ export function lootFilterScreen(catalog: Catalog, input: LootFilterScreenInput)
   if (step.kind === 'confirm') {
     return screen({
       title: '현재 줍줍의 아이템 세팅을 그대로 전리품 필터로 쓸까요?',
-      description: '줍줍 규칙으로 값어치 있는 옵션이 나올 수 있는 베이스만 보입니다. 세트·유니크, 반지·목걸이·부적·주얼은 항상 보입니다.',
+      description: '규칙을 넣은 유형은 규칙에 맞는 베이스만 보이고, 규칙이 없는 유형은 모두 보입니다. 세트·유니크, 반지·목걸이·부적·주얼은 항상 보입니다.',
       options: [
         { id: 'yes', title: '예', subtitle: '지금 세팅 그대로 복사', next: go({ kind: 'copied' }), copy: payload({}) },
         ...(changed ? [{ id: 'saved', title: '지난 상세 세팅으로', subtitle: `바꾼 베이스 ${changed}개를 적용해서 복사`, next: go({ kind: 'copied' }), copy: payload(overrides) }] : []),
@@ -273,11 +277,12 @@ export function lootFilterScreen(catalog: Catalog, input: LootFilterScreenInput)
     });
   }
 
-  const byRule = q.bases.filter((b) => b.rules[q.group].length > 0);
-  const allShown = byRule.length === q.bases.length;
+  const byDefault = q.bases.filter((b) => b.shownByDefault[q.group]);
+  const unruled = q.bases.every((b) => b.rules[q.group].length === 0);
+  const allShown = byDefault.length === q.bases.length;
   const shownNow = q.bases.filter((b) => isShown(b, q.group, overrides)).length;
   const current = !q.bases.some((b) => isOverridden(b, q.group, overrides)) ? 'default' : shownNow === q.bases.length ? 'show' : shownNow === 0 ? 'hide' : 'pick';
-  const why = some(uses(byRule, q.group), 3);
+  const why = unruled ? '규칙 없음' : some(uses(q.bases, q.group), 3);
   const restOfGroup = list.findIndex((x, i) => i > index && x.group !== q.group);
   const mark = (id: string) => (id === current && index < resume ? { selected: true } : {});
 
@@ -289,13 +294,13 @@ export function lootFilterScreen(catalog: Catalog, input: LootFilterScreenInput)
       {
         id: 'default',
         title: '줍줍 세팅 그대로',
-        subtitle: (byRule.length === 0 ? '모두 숨김 · 규칙 없음' : `${allShown ? '모두' : `${byRule.length}/${q.bases.length}종`} 보임${why ? ` · ${why}` : ''}`),
+        subtitle: `${allShown ? '모두' : `${byDefault.length}/${q.bases.length}종`} 보임${why ? ` · ${why}` : ''}`,
         next: answered(index, resetShown(q.bases, q.group, overrides)),
         ...mark('default'),
       },
       // 줍줍 세팅과 같은 답은 두 번 보이지 않게 뺀다
       ...(allShown ? [] : [{ id: 'show', title: '모두 보이기', next: answered(index, setShown(q.bases, q.group, true, overrides)), ...mark('show') }]),
-      ...(byRule.length === 0 ? [] : [{ id: 'hide', title: '모두 숨기기', next: answered(index, setShown(q.bases, q.group, false, overrides)), ...mark('hide') }]),
+      { id: 'hide', title: '모두 숨기기', next: answered(index, setShown(q.bases, q.group, false, overrides)), ...mark('hide') },
       { id: 'pick', title: '직접 고르기', subtitle: '베이스마다 보임·숨김', next: go({ kind: 'pick', index }), ...mark('pick') },
     ],
     controls: [

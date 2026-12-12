@@ -19,7 +19,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                 catalog/ = createCatalog(게임 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
                            appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
-                filter/  = 전리품 필터: lootFilterBases()(규칙 → 베이스×등급 기본값) · buildLootFilter()(기본값 + 사용자가 고른 제외·추가) · mergeLootFilter()(쓰던 필터의 장비 외 규칙 유지) · parse/formatLootFilter()(게임 클립보드 JSON)
+                filter/  = 전리품 필터: lootFilterBases()(규칙 → 베이스×등급 기본값, 규칙 없는 유형은 보임) · buildLootFilter()(기본값 + 사용자가 고른 제외·추가) · mergeLootFilter()(쓰던 필터의 장비 외 규칙 유지) · parse/formatLootFilter()(게임 클립보드 JSON)
                 Vite 설정 등 Node 가 직접 읽는 곳에서는 `@jupjup/core/rules/schema` 만 import (index 는 확장자 없는 import 라 Node 로 못 읽음)
                 `@jupjup/core/bundled` = bundledCatalog() (번들된 게임 데이터로 만든 카탈로그 — 앱·실데이터 테스트 공용, index 에는 없음)
 packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 원칙 + React·Raycast API 금지). 실제 렌더링은 각 플러그인
