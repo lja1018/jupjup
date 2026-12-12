@@ -192,26 +192,42 @@ describe('crafted rules', () => {
     expect(core.rows[0]!.tags!.map((x) => x.text)).toEqual(['캐스터', '패캐 20', '마나 20+']);
     expect(core.rows[0]!.tags![0]!.full).toBe('캐스터 크래프트');
   });
+  it('크랩 목걸이: 직업별 광패아뮬 + 삥 아뮬', () => {
+    const g = itemGroup(screen('크랩 목걸이').groups);
+    const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    const fcr = (c: string) => tags(`광패아뮬 · ${c}`, 'core').find((x) => x.startsWith('패캐'));
+    expect(g.items).toHaveLength(8);
+    expect(['바바', '어쌔', '아마', '드루', '네크', '팔라', '소서'].map(fcr)).toEqual(['패캐 15+ (20)', '패캐 17+ (20)', '패캐 19+ (20)', '패캐 19+ (20)', '패캐 20', '패캐 20', '패캐 20']);
+    expect(tags('광패아뮬 · 소서', 'core')).toEqual(['캐스터', '패캐 20', '소서리스 기술 2']);
+    expect(tags('광패아뮬 · 소서', 'extras')).toEqual(['라회 9+ (10)', '중감 75', '힘 30', '민 20', '피 60']);
+    expect([tags('삥 아뮬', 'core'), tags('삥 아뮬', 'extras')]).toEqual([['캐스터', '마흡', '삥'], ['바바리안 기술 2', '힘 30', '민 20', '패캐 17+ (20)', '라흡 6']]);
+  });
   it('크랩 벨트: required + preferred options, one tag per option', () => {
     const g = itemGroup(screen('크랩 벨트').groups);
-    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트']);
-    const [ow, gold] = g.items;
+    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트', '패캐 벨트']);
+    const [ow, gold, caster] = g.items;
     expect(rowsOf(section(ow!.detail, 'core'))).toEqual([['필수', ['블러드', '상악 10', '패힛 24']]]);
     const tags = (x: typeof ow, role: Section['role']) => section(x!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(tags(ow, 'extras')).toEqual(['힘 20+ (30)', '피 40+ (80)', '파레 20+ (30)', '라레 20+ (30)', '콜레 20+ (30)', '포레 20+ (30)', '라흡 3', '방상 200']);
     expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
+    expect(tags(caster, 'core')).toEqual(['캐스터', '패힛 17+ (24)']);
+    expect(tags(caster, 'extras')).toEqual(['패캐', '힘 20+ (30)', '피 50+ (60)', '삥', '파레', '라레', '콜레', '포레', '중감 25']);
   });
   it('크랩 장갑: 강타장', () => {
     const g = itemGroup(screen('크랩 장갑').groups);
-    expect(g.items.map((x) => x.title)).toEqual(['강타장']);
-    const tags = (role: Section['role']) => section(g.items[0]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(g.items.map((x) => x.title)).toEqual(['강타장', '원소마', '자벨마', '레지 장갑']);
+    const tags = (role: Section['role'], n = 0) => section(g.items[n]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(tags('core')).toEqual(['블러드', '강타 10', '공속 20']);
     expect(tags('extras')).toEqual(['힘 13+ (15)', '민 15', '피 12+ (20)', '파레 30', '라레 30', '콜레 30', '포레 30']);
+    expect([tags('core', 1), tags('extras', 1)]).toEqual([['캐스터', '마상 3', '활과 쇠뇌 기술 2', '공속 20'], ['힘 15', '민 15', '라흡 3', '라레', '파레', '콜레', '포레', '중감 25', '빙감']]);
+    expect([tags('core', 2), tags('extras', 2)]).toEqual([['캐스터', '마상 3', '투창과 창 기술 2', '공속 20'], ['라레', '파레', '콜레', '포레', '힘 15', '민 15', '마흡 3', '빙감']]);
+    expect([tags('core', 3), tags('extras', 3)]).toEqual([['캐스터', '마상 3', '레지합 (3줄 이상)'], ['빙감']]);
   });
   it('크랩 신발: 레지·라회·삥 부츠', () => {
     const g = itemGroup(screen('크랩 신발').groups);
     const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
-    expect(g.items.map((x) => x.title).sort()).toEqual(['라회 부츠', '레지 부츠', '삥 부츠']);
+    expect(g.items.map((x) => x.title).sort()).toEqual(['라회 부츠', '레지 부츠', '마쟁 신발 · 마나 신발', '삥 부츠']);
+    expect([tags('마쟁 신발 · 마나 신발', 'core'), tags('마쟁 신발 · 마나 신발', 'extras')]).toEqual([['캐스터', '라레', '달려 30'], ['파레', '포레', '중감 25', '패힛 10', '민 9', '빙감']]);
     expect([tags('레지 부츠', 'core'), tags('레지 부츠', 'extras')]).toEqual([['블러드', '레지합 80+ (120)', '달려 30'], ['라레 30+ (40)', '파레 30+ (40)', '포레 30+ (40)']]);
     expect([tags('라회 부츠', 'core'), tags('라회 부츠', 'extras')]).toEqual([['블러드', '라회 15', '달려 30', '패힛 10'], ['라레 28+ (40)', '파레 28+ (40)', '포레 28+ (40)', '라흡 3']]);
     expect([tags('삥 부츠', 'core'), tags('삥 부츠', 'extras')]).toEqual([['블러드', '레지합(라레·콜레·포레)', '달려 30', '삥'], ['민 9', '매찬 25']]);

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "crafted-amulet-caster-barb2-fcr15",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 4, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 15, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 바바",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-assassin2-fcr17",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 6, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 17, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 어쌔",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-amazon2-fcr19",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 0, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 19, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 아마",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-druid2-fcr19",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 5, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 19, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 드루",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-necro2-fcr20",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 2, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 네크",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-paladin2-fcr20",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 3, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 팔라",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-sorc2-fcr20",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 1, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 소서",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-amulet-caster-gold-ml",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [{ "stat": "manadrainmindam", "min": 1, "best": 8 }, { "stat": "item_goldbonus", "min": 1, "best": 80 }],
+    "tier": "A",
+    "use": "삥 아뮬",
+    "note": "마흡: 붙기만 하면 인정. 삥은 80 에 가까울수록 좋음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_addclassskills", "min": 2, "best": 2, "param": 4 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "item_fastercastrate", "min": 17, "best": 20 },
+          { "stat": "lifedrainmindam", "min": 6, "best": 6 }
+        ]
+      }
+    ]
+  }
+]
