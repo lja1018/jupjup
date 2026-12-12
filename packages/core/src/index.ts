@@ -24,3 +24,5 @@ export * from './catalog/quick';
 export * from './rules/short-labels';
 export * from './catalog/runewords';
 export * from './catalog/unique-search';
+export * from './filter/format';
+export * from './filter/build';

@@ -97,3 +97,12 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .family .defense td { padding: 0 12px 0 0; }
 .family .defense td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .family .defense tr.muted td { font-weight: normal; }
+/* 전리품 필터: 질문 하나씩. 베이스 체크 = 보임 */
+.filter-wizard { max-width: 720px; margin: 0 auto; padding: 24px 20px; display: grid; gap: 12px; }
+.filter-wizard progress { vertical-align: middle; accent-color: var(--accent); }
+.filter-wizard .answers { display: grid; gap: 8px; margin: 14px 0; }
+.filter-wizard .answers button { text-align: left; padding: 10px 14px; font-weight: 600; }
+.filter-wizard .answers small { display: block; font-weight: 400; opacity: 0.8; }
+.filter-wizard .controls { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
+.filter-item.on { background: var(--ok-bg); color: var(--text); }
