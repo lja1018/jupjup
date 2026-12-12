@@ -1,97 +1,139 @@
-import { Action, ActionPanel, Alert, Clipboard, Color, confirmAlert, Detail, Icon, List, LocalStorage } from '@raycast/api';
-import { lootFilterBases, parseLootFilterOverrides, setShown, type LootFilterGroupId, type LootFilterOverrides, type Rule } from '@jupjup/core';
-import { LOOT_FILTER_TEXT as T, lootFilterScreen, type LootFilterItem } from '@jupjup/ui-core';
+import { Action, ActionPanel, Clipboard, Color, Detail, Icon, List, LocalStorage, showToast, Toast } from '@raycast/api';
+import { eachLootFilterBase, type LootFilterBase } from '@jupjup/core';
+import { LOOT_FILTER_TEXT as T, lootFilterScreen, parseLootFilterState, serializeLootFilterState, type LootFilterOption, type LootFilterState } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
 import type { ViewProps } from './menu';
 import { nodeRuleStore } from './rule-store';
 
-const OVERRIDES_KEY = 'lootFilter.overrides';
+const STATE_KEY = 'lootFilter.state';
+const PROGRESS_ICONS = [Icon.Circle, Icon.CircleProgress25, Icon.CircleProgress50, Icon.CircleProgress75, Icon.CircleProgress100];
+const progressIcon = (ratio: number) => PROGRESS_ICONS[Math.round(ratio * 4)]!;
 
-/** 전리품 필터 내보내기: 규칙 기본값 + 베이스별 제외·추가. 쓰던 필터는 클립보드에 있으면 이어 쓴다 */
-export function LootFilter({ repoPath, mode, group, dropdown }: ViewProps & { group: LootFilterGroupId }) {
-  const [rules, setRules] = useState<Rule[]>();
-  const [overrides, setOverrides] = useState<LootFilterOverrides>();
+const CONTROL_ICONS: Record<string, Icon> = { 'copy-now': Icon.CopyClipboard, back: Icon.ArrowLeft, skip: Icon.Forward, start: Icon.House };
+const OPTION_ICONS: Record<string, Icon> = {
+  begin: Icon.CopyClipboard, yes: Icon.CopyClipboard, saved: Icon.CopyClipboard, finish: Icon.CopyClipboard, detail: Icon.List, continue: Icon.Forward,
+  default: Icon.Star, show: Icon.Eye, hide: Icon.EyeDisabled, pick: Icon.BulletPoints, picked: Icon.ArrowRight, start: Icon.House,
+};
+
+/** 전리품 필터 만들기 (질문 하나씩 — 흐름은 ui-core lootFilterScreen). 쓰던 필터는 클립보드에 있으면 이어 쓴다 */
+export function LootFilter({ repoPath, mode, dropdown }: ViewProps) {
+  const [bases, setBases] = useState<LootFilterBase[]>();
+  const [loaded, setLoaded] = useState(0);
+  const [state, setState] = useState<LootFilterState>();
   const [clipboard, setClipboard] = useState('');
-  const [query, setQuery] = useState('');
   const [error, setError] = useState<string>();
 
   const readClipboard = () => Clipboard.readText().then((x) => setClipboard(x ?? ''), () => setClipboard(''));
   useEffect(() => {
-    nodeRuleStore(repoPath)
-      .load()
-      .then(setRules, (e: unknown) => setError(String(e instanceof Error ? e.message : e)));
-    LocalStorage.getItem<string>(OVERRIDES_KEY).then((x) => setOverrides(parseLootFilterOverrides(x)), () => setOverrides({}));
+    let cancelled = false;
+    const load = async () => {
+      const rules = await nodeRuleStore(repoPath).load();
+      const out: LootFilterBase[] = [];
+      for (const { base, done, total } of eachLootFilterBase(catalog, rules)) {
+        out.push(base);
+        if (done % 25 === 0) {
+          setLoaded(done / total);
+          await new Promise((r) => setTimeout(r)); // 진행률을 그릴 틈
+          if (cancelled) return;
+        }
+      }
+      setBases(out);
+    };
+    load().catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
+    LocalStorage.getItem<string>(STATE_KEY).then((x) => setState(parseLootFilterState(x)), () => setState(parseLootFilterState(null)));
     void readClipboard();
+    return () => {
+      cancelled = true;
+    };
   }, [repoPath]);
 
-  const bases = useMemo(() => (rules ? lootFilterBases(catalog, rules) : undefined), [rules]);
   const screen = useMemo(
-    () => (bases && overrides ? lootFilterScreen(catalog, { bases, overrides, group, query, existingText: clipboard, mode }) : undefined),
-    [bases, overrides, group, query, clipboard, mode],
+    () => (bases && state ? lootFilterScreen(catalog, { bases, state, existingText: clipboard, mode }) : undefined),
+    [bases, state, clipboard, mode],
   );
 
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} />;
+  // isLoading 이면 Raycast 가 EmptyView 대신 기본 화면(No Results)을 보이므로 켜지 않고, 가운데에 진행률을 그린다
+  if (!screen) {
+    return (
+      <List key="loading" searchBarAccessory={dropdown}>
+        <List.EmptyView icon={{ source: progressIcon(loaded), tintColor: Color.Orange }} title={`${T.loading}… ${Math.round(loaded * 100)}%`} />
+      </List>
+    );
+  }
 
-  const save = (next: LootFilterOverrides) => {
-    setOverrides(next);
-    void LocalStorage.setItem(OVERRIDES_KEY, JSON.stringify(next));
-  };
-  const set = (items: LootFilterItem[], shown: boolean) => save(setShown(items.map((x) => x.base), group, shown, overrides ?? {}));
-  const reset = async () => {
-    const ok = await confirmAlert({ title: T.reset, message: `바꾼 것 ${screen?.changes.length ?? 0}개를 지웁니다`, primaryAction: { title: '되돌리기', style: Alert.ActionStyle.Destructive } });
-    if (ok) save({});
+  const choose = async (o: LootFilterOption) => {
+    if (o.copy !== undefined) {
+      await Clipboard.copy(o.copy);
+      await showToast({ style: Toast.Style.Success, title: T.copied });
+    }
+    setState(o.next);
+    await LocalStorage.setItem(STATE_KEY, serializeLootFilterState(o.next));
   };
 
-  const common = screen && (
-    <>
-      <Action.CopyToClipboard title={T.copy} content={screen.payload} shortcut={{ modifiers: ['cmd', 'shift'], key: 'c' }} />
+  const copyNow = screen.controls.find((c) => c.id === 'copy-now');
+  const back = screen.controls.find((c) => c.id === 'back');
+  const actions = (o: LootFilterOption, title = o.title) => (
+    <ActionPanel>
+      <Action title={title} onAction={() => choose(o)} />
+      {copyNow && copyNow !== o && <Action title={copyNow.title} icon={Icon.CopyClipboard} shortcut={{ modifiers: ['cmd', 'shift'], key: 'c' }} onAction={() => choose(copyNow)} />}
+      {back && back !== o && <Action title={back.title} icon={Icon.ArrowLeft} shortcut={{ modifiers: ['cmd'], key: 'arrowLeft' }} onAction={() => choose(back)} />}
       <Action title="클립보드의 쓰던 필터 다시 읽기" icon={Icon.Clipboard} onAction={readClipboard} />
-      {screen.changes.length > 0 && <Action title={T.reset} icon={Icon.ArrowCounterClockwise} style={Action.Style.Destructive} onAction={reset} />}
-    </>
+    </ActionPanel>
   );
+  const { progress } = screen;
 
   return (
-    <List
-      isLoading={!screen}
-      filtering={false}
-      throttle
-      onSearchTextChange={setQuery}
-      searchBarPlaceholder={T.search}
-      searchBarAccessory={dropdown}
-    >
-      {screen && (
-        <List.Section title={T.title}>
+    // key: 질문이 바뀌면 선택 위치·검색어를 처음으로
+    <List key={screen.key} searchBarPlaceholder={screen.title} searchBarAccessory={dropdown} {...(progress ? { navigationTitle: `${T.title} ${progress.current}/${progress.total}` } : {})}>
+      <List.Section title={`${progress ? `${progress.current}/${progress.total}  ` : ''}${screen.title}`} {...(screen.description ? { subtitle: screen.description } : {})}>
+        {screen.options.map((o) => (
           <List.Item
-            icon={Icon.CopyClipboard}
-            title={T.copy}
-            subtitle={screen.existing === 'merged' ? `이어 쓰는 규칙: ${screen.kept.join(', ') || '없음'}` : '쓰던 필터를 복사해 오면 골드·물약 규칙을 이어 씀'}
-            accessories={[{ text: `바꾼 것 ${screen.changes.length}개`, tooltip: screen.changes.map((c) => c.text).join('\n') || T.summary }]}
-            actions={<ActionPanel>{common}</ActionPanel>}
+            key={o.id}
+            icon={OPTION_ICONS[o.id] ?? Icon.Circle}
+            title={o.title}
+            {...(o.subtitle ? { subtitle: o.subtitle } : {})}
+            {...(o.selected ? { accessories: [{ icon: { source: Icon.Checkmark, tintColor: Color.Green }, tooltip: '지금 고른 답' }] } : {})}
+            actions={actions(o)}
           />
-        </List.Section>
-      )}
-      {screen?.sections.map((s) => (
-        <List.Section key={s.title} title={s.title} subtitle={`${s.items.filter((x) => x.shown).length}/${s.items.length} ${T.shown}`}>
-          {s.items.map((x) => (
+        ))}
+      </List.Section>
+      {screen.picks.length > 0 && (
+        <List.Section title="베이스">
+          {screen.picks.map((p) => (
             <List.Item
-              key={x.base.code}
-              icon={x.shown ? { source: Icon.Eye, tintColor: Color.Green } : { source: Icon.EyeDisabled, tintColor: Color.SecondaryText }}
-              title={x.name}
-              subtitle={x.reason}
-              accessories={[...(x.changed ? [{ tag: { value: T.changed, color: Color.Orange } }] : []), { text: x.shown ? T.shown : T.hidden }]}
-              actions={
-                <ActionPanel>
-                  <Action title={x.shown ? '숨기기' : '보이기'} icon={x.shown ? Icon.EyeDisabled : Icon.Eye} onAction={() => set([x], !x.shown)} />
-                  {common}
-                  <Action title={`${s.title} ${T.showAll}`} icon={Icon.Eye} onAction={() => set(s.items, true)} />
-                  <Action title={`${s.title} ${T.hideAll}`} icon={Icon.EyeDisabled} onAction={() => set(s.items, false)} />
-                </ActionPanel>
-              }
+              key={p.id}
+              icon={p.shown ? { source: Icon.Eye, tintColor: Color.Green } : { source: Icon.EyeDisabled, tintColor: Color.SecondaryText }}
+              title={p.title}
+              {...(p.subtitle ? { subtitle: p.subtitle } : {})}
+              keywords={p.keywords}
+              accessories={[{ text: p.shown ? T.shown : T.hidden }]}
+              actions={actions(p, p.shown ? '숨기기' : '보이기')}
             />
           ))}
         </List.Section>
-      ))}
+      )}
+      {screen.controls.length > 0 && (
+        <List.Section title="이동">
+          {screen.controls.map((o) => (
+            <List.Item key={o.id} icon={CONTROL_ICONS[o.id] ?? Icon.Circle} title={o.title} {...(o.subtitle ? { subtitle: o.subtitle } : {})} actions={actions(o)} />
+          ))}
+        </List.Section>
+      )}
+      {(screen.key === 'start' || screen.key === 'confirm') && (
+        <List.Section title="쓰던 필터">
+          <List.Item
+            icon={screen.existing.state === 'merged' ? { source: Icon.CheckCircle, tintColor: Color.Green } : Icon.Info}
+            title={screen.existing.text}
+            actions={
+              <ActionPanel>
+                <Action title="클립보드의 쓰던 필터 다시 읽기" icon={Icon.Clipboard} onAction={readClipboard} />
+              </ActionPanel>
+            }
+          />
+        </List.Section>
+      )}
     </List>
   );
 }

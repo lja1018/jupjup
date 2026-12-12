@@ -122,7 +122,7 @@ export default function Command() {
   return menu === 'appraise' ? (
     <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} />
   ) : (
-    <LootFilter repoPath={repoPath} mode={mode} group={menu} dropdown={dropdown} />
+    <LootFilter repoPath={repoPath} mode={mode} dropdown={dropdown} />
   );
 }
 
