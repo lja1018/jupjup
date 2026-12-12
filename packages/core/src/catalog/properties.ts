@@ -41,6 +41,19 @@ const IMPLICIT_STATS: Record<number, string[]> = {
   20: ['item_indesctructible'],
 };
 
+/**
+ * 레벨 비례 스탯의 "레벨당" 값 (예: 방어력 30 → 3.75). 레벨 비례가 아니면 undefined.
+ * 나눗수 = 2^(ItemStatCost op param): 명중률 계열은 2, 나머지는 8
+ */
+export function perLevelValue(catalog: Catalog, stat: string, value: number): number | undefined {
+  const rec = catalog.stat(stat);
+  if (!rec) return undefined;
+  // op 가 없는 데이터(3.4.95032 재생성 전)는 기존처럼 이름으로 판별해 ÷ 8 — 재생성하면 지운다 (TODO.md)
+  if (rec.op === undefined && stat.includes('perlevel')) return value / 8;
+  if (rec.opBase !== 'level' || rec.opParam === undefined) return undefined;
+  return value / 2 ** rec.opParam;
+}
+
 function toParam(p: string | undefined): string | number | undefined {
   if (p === undefined || p === '') return undefined;
   const n = Number(p);
