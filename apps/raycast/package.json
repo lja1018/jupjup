@@ -13,17 +13,17 @@
   "commands": [
     {
       "name": "appraise",
-      "title": "아이템 감정",
-      "subtitle": "줍줍",
-      "description": "아이템(베이스·종류)을 검색하고 등급을 골라 규칙 판정을 본다",
-      "mode": "view"
-    },
-    {
-      "name": "loot-filter",
-      "title": "전리품 필터 내보내기",
-      "subtitle": "줍줍",
-      "description": "내 규칙으로 값어치 없는 장비를 숨기는 게임 전리품 필터를 만들어 복사한다",
-      "mode": "view"
+      "title": "줍줍",
+      "subtitle": "아이템 감정 · 전리품 필터",
+      "description": "아이템 감정(부위·등급 → 값어치 있는 옵션)과 전리품 필터 만들기",
+      "mode": "view",
+      "keywords": [
+        "감정",
+        "아이템 감정",
+        "전리품 필터",
+        "필터",
+        "jupjup"
+      ]
     }
   ],
   "preferences": [

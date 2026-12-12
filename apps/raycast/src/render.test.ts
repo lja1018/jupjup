@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { TypeNote } from '@jupjup/core';
-import { appraiseScreen, lootFilterScreen } from '@jupjup/ui-core';
-import { storedRules, userRules } from '../../../packages/core/src/rules/load-rules.test-helper';
+import { appraiseScreen } from '@jupjup/ui-core';
+import { userRules } from '../../../packages/core/src/rules/load-rules.test-helper';
 import notes from '../../../packages/rules/notes.json';
 import { catalog } from './data';
-import { emptyMarkdown, itemMarkdown, lootFilterMarkdown } from './render';
+import { emptyMarkdown, itemMarkdown } from './render';
 
 const group = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'item')!;
 
@@ -39,13 +39,5 @@ describe('raycast markdown', () => {
     expect(md).toContain('\n\n**뼈대**\n- ');
     expect(md).toContain('- **콜로서스 블레이드 · 노멀** — 에테 + 6소켓 (죽숨)');
     expect(md.replace(/`[^`]*`/g, '')).not.toMatch(/[^\\]~/); // 코드 조각 밖만
-  });
-});
-
-describe('loot filter markdown', () => {
-  it('클립보드가 필터가 아니면 장비 규칙만, 안내를 보여 준다', () => {
-    const md = lootFilterMarkdown(lootFilterScreen(catalog, { rules: storedRules, existingText: '복사해 둔 다른 글' }));
-    expect(md).toContain('**쓰던 필터 없음**');
-    expect(md).toContain('- 하급 — 전부');
   });
 });

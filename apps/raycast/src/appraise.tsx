@@ -3,6 +3,8 @@ import type { DisplayMode } from '@jupjup/core';
 import { appraiseScreen, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
+import { LootFilter } from './loot-filter';
+import { MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { REPO_PATH } from './repo-path.generated';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, nodeRuleStore } from './rule-store';
@@ -109,12 +111,23 @@ function resultItem(group: ResultGroup, x: ResultItem) {
   );
 }
 
-/** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
+/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
   const repoPath = environment.isDevelopment ? REPO_PATH : prefs.repoPath?.trim() || REPO_PATH;
   const mode = prefs.displayMode ?? 'ko';
+  const [menu, setMenu] = useState<MenuValue>('appraise');
+  const dropdown = <MenuDropdown value={menu} onChange={setMenu} />;
+  return menu === 'appraise' ? (
+    <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} />
+  ) : (
+    <LootFilter repoPath={repoPath} mode={mode} group={menu} dropdown={dropdown} />
+  );
+}
+
+/** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
+function Appraise({ repoPath, mode, dropdown }: ViewProps) {
   const [text, setText] = useState('');
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
@@ -130,7 +143,7 @@ export default function Command() {
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} />;
 
   return (
-    <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …">
+    <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
       {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
