@@ -1,0 +1,72 @@
+[
+  {
+    "id": "crafted-boots-blood-frw30-res80",
+    "target": { "types": ["boot"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "min": 80,
+        "best": 120
+      }
+    ],
+    "tier": "A",
+    "use": "레지 부츠",
+    "note": "30달려+인기 단일저항(라레, 파레, 포레) 30이상씩인 경우 매우 비쌈. 매우 비싼 예시: 5라회 + 30달려 + 40포레 + 16피 + 36콜레 + 39라레 + 2라흡 (그냥 레어 부츠와 보는법이 비슷함).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "lightresist", "min": 30, "best": 40 },
+          { "stat": "fireresist", "min": 30, "best": 40 },
+          { "stat": "poisonresist", "min": 30, "best": 40 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-boots-blood-regen15-frw30-fhr10",
+    "target": { "types": ["boot"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "hpregen", "min": 15, "best": 15 },
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+      { "stat": "item_fastergethitrate", "min": 10, "best": 10 }
+    ],
+    "tier": "A",
+    "use": "라회 부츠",
+    "note": "매우 비싼 예시: 15라회 + 16피 + 10패힛 + 1라흡 + 30달려 + 35파레 (최대라회 + 쌍패 + 준수한 상급 파레 + 나머지는 그럭저럭). 매우 비싼 예시: 15라회 + 16피 + 10패힛 + 3라흡 + 30달려 + 28라레 (최대라회 + 상패 + 중상급 라레 + 3피흡 으뜸으로 위보다 조금 더 비쌌다).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "lightresist", "min": 28, "best": 40 },
+          { "stat": "fireresist", "min": 28, "best": 40 },
+          { "stat": "poisonresist", "min": 28, "best": 40 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-boots-blood-gold-frw30",
+    "target": { "types": ["boot"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+      { "stat": "item_goldbonus", "min": 1, "best": 80 },
+      { "stat": "lightresist", "sumStats": ["lightresist", "coldresist", "poisonresist"], "min": 1, "best": 120 }
+    ],
+    "tier": "A",
+    "use": "삥 부츠",
+    "note": "삥밥이 쓰는데 삥+달려가 중요함. 삥은 80 에 가까울수록 좋음. 화염 제외 레지 — 왜성이 파레 담당, 많을수록 좋음. 냉기 관련 피해 옵션이 있으면 안 됨. 패힛은 의미 없음 (훨윈드는 패힛 영향 없음).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "dexterity", "min": 9, "best": 9 }, { "stat": "item_magicbonus", "min": 25, "best": 25 }]
+      }
+    ]
+  }
+]
