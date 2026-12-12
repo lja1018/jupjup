@@ -1,118 +1,125 @@
-import { LOOT_FILTER_GROUPS, lootFilterBases, parseLootFilterOverrides, setShown, type DisplayMode, type LootFilterGroupId, type LootFilterOverrides, type Rule } from '@jupjup/core';
-import { LOOT_FILTER_TEXT as T, lootFilterScreen, type LootFilterItem } from '@jupjup/ui-core';
+import { eachLootFilterBase, type DisplayMode, type LootFilterBase, type Rule } from '@jupjup/core';
+import { LOOT_FILTER_TEXT as T, lootFilterScreen, parseLootFilterState, serializeLootFilterState, type LootFilterOption, type LootFilterState } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from '../data';
 
-const OVERRIDES_KEY = 'jupjup.lootFilter.overrides';
+const STATE_KEY = 'jupjup.lootFilter.state';
 
-function loadOverrides(): LootFilterOverrides {
+function loadState(): LootFilterState {
   try {
-    return parseLootFilterOverrides(localStorage.getItem(OVERRIDES_KEY));
+    return parseLootFilterState(localStorage.getItem(STATE_KEY));
   } catch {
-    return {}; // 저장소 사용 불가
+    return parseLootFilterState(null); // 저장소 사용 불가
   }
 }
 
-/** 전리품 필터 내보내기: 규칙 기본값 + 베이스별 제외·추가 → 게임에 붙여넣을 필터 */
+/** 전리품 필터 만들기 (질문 하나씩 — 흐름은 ui-core lootFilterScreen) */
 export function LootFilterView({ mode, rules }: { mode: DisplayMode; rules: Rule[] }) {
-  const [overrides, setOverrides] = useState(loadOverrides);
-  const [group, setGroup] = useState<LootFilterGroupId>('magic');
-  const [query, setQuery] = useState('');
+  const [bases, setBases] = useState<LootFilterBase[]>();
+  const [loaded, setLoaded] = useState(0);
+  const [state, setState] = useState(loadState);
   const [existingText, setExistingText] = useState('');
-  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
-  const bases = useMemo(() => lootFilterBases(catalog, rules), [rules]);
-  const screen = useMemo(
-    () => lootFilterScreen(catalog, { bases, overrides, group, query, existingText, mode }),
-    [bases, overrides, group, query, existingText, mode],
-  );
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      setBases(undefined);
+      const out: LootFilterBase[] = [];
+      for (const { base, done, total } of eachLootFilterBase(catalog, rules)) {
+        out.push(base);
+        if (done % 25 === 0) {
+          setLoaded(done / total);
+          await new Promise((r) => setTimeout(r)); // 진행률을 그릴 틈
+          if (cancelled) return;
+        }
+      }
+      setBases(out);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [rules]);
+
+  const screen = useMemo(() => (bases ? lootFilterScreen(catalog, { bases, state, existingText, mode }) : undefined), [bases, state, existingText, mode]);
+
+  const choose = async (o: LootFilterOption) => {
+    setError(null);
+    if (o.copy !== undefined) {
+      try {
+        await navigator.clipboard.writeText(o.copy);
+      } catch (e) {
+        setError(`복사 실패: ${String(e)}`);
+        return;
+      }
+    }
+    setState(o.next);
     try {
-      localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides));
+      localStorage.setItem(STATE_KEY, serializeLootFilterState(o.next));
     } catch {
       /* 무시 */
     }
-  }, [overrides]);
-  // 복사한 뒤 내용이 바뀌면 "복사했습니다" 를 지운다
-  useEffect(() => setMessage(null), [screen.payload]);
-
-  const set = (items: LootFilterItem[], g: LootFilterGroupId, shown: boolean) =>
-    setOverrides((o) => setShown(items.map((x) => x.base), g, shown, o));
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(screen.payload);
-      setMessage({ ok: true, text: `${T.copied}. ${T.howTo}` });
-    } catch (e) {
-      setMessage({ ok: false, text: `복사 실패: ${String(e)}` });
-    }
   };
 
+  if (!screen) {
+    return (
+      <main className="filter-wizard">
+        <section className="panel" role="status">
+          <p>{T.loading}…</p>
+          <progress value={loaded} max={1} aria-label={T.loading} />
+        </section>
+      </main>
+    );
+  }
+
   return (
-    <main className="layout">
+    <main className="filter-wizard">
       <section className="panel">
-        <h2>{T.title}</h2>
-        <p>{T.summary}</p>
-        <p className="muted">{T.limit}</p>
-        <div className="field">
-          <label htmlFor="existing-filter">쓰던 필터 (선택)</label>
-          <textarea
-            id="existing-filter"
-            rows={6}
-            value={existingText}
-            onChange={(e) => setExistingText(e.target.value)}
-            placeholder="게임에서 복사한 필터를 붙여넣기"
-          />
-          <span className="muted">{T.keep}</span>
-          {screen.existing === 'invalid' && <span className="err">{T.invalid}</span>}
-          {screen.existing === 'merged' && <span className="ok">이어 쓰는 규칙: {screen.kept.join(', ') || '없음'}</span>}
-        </div>
-        <h3>바꾼 것 {screen.changes.length}개</h3>
-        {screen.changes.length > 0 && (
-          <>
-            <div className="row">
-              {screen.changes.map((c) => (
-                <button key={`${c.group}:${c.item.base.code}`} className="chip" title="기본값으로 되돌리기" onClick={() => set([c.item], c.group, !c.item.shown)}>
-                  {c.text} ✕
-                </button>
-              ))}
-            </div>
-            <button className="link" onClick={() => setOverrides({})}>{T.reset}</button>
-          </>
+        {screen.progress && (
+          <p className="muted">
+            {screen.progress.current} / {screen.progress.total} <progress value={screen.progress.current} max={screen.progress.total} aria-label="진행" />
+          </p>
         )}
-        <p>
-          <button className="primary" onClick={copy}>{T.copy}</button>
-        </p>
-        {message && <p className={message.ok ? 'ok' : 'err'}>{message.text}</p>}
-      </section>
-      <section className="panel">
-        <div className="row">
-          {LOOT_FILTER_GROUPS.map((g) => (
-            <button key={g.id} className={g.id === group ? 'primary' : ''} aria-pressed={g.id === group} onClick={() => setGroup(g.id)}>
-              {g.label}
+        <h2>{screen.title}</h2>
+        {screen.description && <p className="muted">{screen.description}</p>}
+        <div className="answers">
+          {screen.options.map((o, i) => (
+            <button key={o.id} className={i === 0 ? 'primary' : ''} onClick={() => choose(o)}>
+              {o.title}
+              {o.selected && ' ✓'}
+              {o.subtitle && <small>{o.subtitle}</small>}
             </button>
           ))}
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={T.search} aria-label="베이스 검색" />
         </div>
-        {screen.sections.length === 0 && <p className="muted">맞는 베이스가 없습니다.</p>}
-        {screen.sections.map((s) => (
-          <div key={s.title}>
-            <h3>
-              {s.title} {s.items.filter((x) => x.shown).length}/{s.items.length} {T.shown}
-              <button className="link" onClick={() => set(s.items, group, true)}>{T.showAll}</button>
-              <button className="link" onClick={() => set(s.items, group, false)}>{T.hideAll}</button>
-            </h3>
-            <div className="row">
-              {s.items.map((x) => (
-                <label key={x.base.code} className={`filter-item${x.shown ? ' on' : ''}${x.changed ? ' changed' : ''}`} title={x.reason}>
-                  <input type="checkbox" checked={x.shown} onChange={(e) => set([x], group, e.target.checked)} />
-                  {x.name}
-                </label>
-              ))}
-            </div>
+        {screen.picks.length > 0 && (
+          <div className="row">
+            {screen.picks.map((p) => (
+              <label key={p.id} className={`filter-item${p.shown ? ' on' : ''}`} title={p.subtitle}>
+                <input type="checkbox" checked={p.shown} onChange={() => choose(p)} />
+                {p.title}
+              </label>
+            ))}
           </div>
-        ))}
+        )}
+        {error && <p className="err">{error}</p>}
+        {screen.controls.length > 0 && (
+          <div className="row controls">
+            {screen.controls.map((o) => (
+              <button key={o.id} title={o.subtitle} onClick={() => choose(o)}>
+                {o.title}
+              </button>
+            ))}
+          </div>
+        )}
       </section>
+      <details className="panel">
+        <summary className={screen.existing.state === 'merged' ? 'ok' : 'muted'}>{screen.existing.text}</summary>
+        <div className="field">
+          <label htmlFor="existing-filter">쓰던 필터</label>
+          <textarea id="existing-filter" rows={6} value={existingText} onChange={(e) => setExistingText(e.target.value)} placeholder="게임에서 복사한 필터를 붙여넣기" />
+          {screen.existing.state === 'invalid' && <span className="err">전리품 필터 글자가 아닙니다.</span>}
+        </div>
+      </details>
     </main>
   );
 }
