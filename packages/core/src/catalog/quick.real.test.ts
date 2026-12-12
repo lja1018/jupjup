@@ -85,6 +85,9 @@ describe('item slang search', () => {
     expect(first('세크갑')).toEqual(['세이크리드 아머']);
     expect(first('와플')).toEqual(['와이어 플리스']);
     expect(first('뚜껑')).toEqual(['투구']);
+    expect(first('헬멧')).toEqual(['투구']);
+    expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
+    expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
   });
 });
 
