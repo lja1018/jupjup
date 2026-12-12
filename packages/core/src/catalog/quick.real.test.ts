@@ -29,11 +29,12 @@ describe('quickAppraise', () => {
     expect(qs).toContain('normal');
     expect(qs).toContain('magic');
   });
-  it('ethereal-only rules only when 에테 is typed', () => {
+  it('ethereal is just another condition: shown without typing 에테', () => {
     const plain = quickAppraise(catalog, userRules, '노멀 콜로서스 블레이드').groups[0]!.hits.map((h) => h.rule.id);
     const eth = quickAppraise(catalog, userRules, '노멀 에테 콜로서스 블레이드').groups[0]!.hits.map((h) => h.rule.id);
-    expect(plain).not.toContain('normal-colossus-blade-5os-eth');
+    expect(plain).toContain('normal-colossus-blade-5os-eth');
     expect(eth).toContain('normal-colossus-blade-5os-eth');
+    expect(quickAppraise(catalog, userRules, '매직 뚜껑').groups[0]!.hits.map((h) => h.rule.id)).toContain('magic-helm-max-def-eth');
   });
   it('explicit quality with nothing useful still returns an empty group', () => {
     const r = quickAppraise(catalog, userRules, '레어 모너크');
