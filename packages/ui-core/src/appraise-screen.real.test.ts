@@ -198,7 +198,7 @@ describe('crafted rules', () => {
     const [ow, gold] = g.items;
     expect(rowsOf(section(ow!.detail, 'core'))).toEqual([['필수', ['블러드', '상악 10', '패힛 24']]]);
     const tags = (x: typeof ow, role: Section['role']) => section(x!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
-    expect(tags(ow, 'extras')).toEqual(['힘 20+ (으뜸 30)', '피 40+ (으뜸 80)', '파레 20+ (으뜸 30)', '라레 20+ (으뜸 30)', '콜레 20+ (으뜸 30)', '포레 20+ (으뜸 30)', '라흡 3', '방상 200']);
+    expect(tags(ow, 'extras')).toEqual(['힘 20+ (30)', '피 40+ (80)', '파레 20+ (30)', '라레 20+ (30)', '콜레 20+ (30)', '포레 20+ (30)', '라흡 3', '방상 200']);
     expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
   });
 });

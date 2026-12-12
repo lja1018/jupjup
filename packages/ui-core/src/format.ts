@@ -325,6 +325,7 @@ export function createFormatter(catalog: Catalog) {
         : label(c.stat, c.param);
     // 으뜸(데이터 최대치)만 인정하는 조건은 "17" — "17+" 처럼 낮은 값도 되는 것처럼 보이지 않게.
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
+    // 더 낮은 값도 인정하면 최대치를 괄호로: 화면 "힘 20+ (30)", 툴팁 "힘 20+ (으뜸 30)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
     // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 숫자를 붙이지 않는다 — "피 1+" 가 아니라 "피".
     // 화면(short)은 이름만, 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
@@ -334,7 +335,7 @@ export function createFormatter(catalog: Catalog) {
     const bestNote = best !== undefined && best > 1 ? `으뜸 ${best}` : undefined;
     const tail = anyValue
       ? short ? '' : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
-      : best !== undefined && !perfect ? ` (으뜸 ${best})` : '';
+      : best !== undefined && !perfect ? (short ? ` (${best})` : ` (으뜸 ${best})`) : '';
     const v = anyValue
       ? ''
       : perfect
