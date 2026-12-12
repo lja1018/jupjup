@@ -3,9 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { catalog } from './data';
 import { ruleStore } from './store';
 import { AppraiseView, type RuleDraft } from './views/AppraiseView';
+import { LootFilterView } from './views/LootFilterView';
 import { RuleEditor } from './views/RuleEditor';
 
-type Tab = 'appraise' | 'rules';
+type Tab = 'appraise' | 'rules' | 'filter';
 
 const MODE_KEY = 'jupjup.displayMode';
 
@@ -58,6 +59,7 @@ export function App() {
           <button className={tab === 'rules' ? 'active' : ''} onClick={() => setTab('rules')}>
             규칙 편집{rules ? ` (${rules.length})` : ''}
           </button>
+          <button className={tab === 'filter' ? 'active' : ''} onClick={() => setTab('filter')}>전리품 필터</button>
         </nav>
         <span className="spacer" />
         <span className="meta">데이터 {catalog.patch}</span>
@@ -72,6 +74,8 @@ export function App() {
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
         <AppraiseView mode={mode} rules={rules} onCreateRule={createRule} />
+      ) : tab === 'filter' ? (
+        <LootFilterView rules={rules} />
       ) : (
         <RuleEditor mode={mode} rules={rules} draft={draft} onDraftConsumed={consumeDraft} onSave={save} />
       )}
