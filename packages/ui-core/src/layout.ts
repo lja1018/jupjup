@@ -70,6 +70,7 @@ export type SectionRole =
   | 'extras' // 추가 옵션 — 출처 종류별 태그 줄
   | 'matches' // 해당 세트·유니크 아이템
   | 'notes' // 참고 메모 (규칙 메모 + 종류 공통 설명)
+  | 'defense' // 최종 방어표 (방어 조건 규칙: 베이스별 조건을 모두 갖췄을 때의 최대 방어, look: 'table')
   // 아이템 그룹 (세트·유니크로 찾은 경우)
   | 'set' // 세트 이름
   | 'fixed' // 고정 옵션 (게임 툴팁 문구, look: 'tooltip')
@@ -89,8 +90,8 @@ export interface Section {
   rows: Row[];
   /** rows 가 비었을 때 보여 줄 문구 */
   empty?: string;
-  /** 표시 모양 힌트. 'tooltip' = 게임 아이템 툴팁처럼 한 줄에 옵션 하나 (불릿 없이) */
-  look?: 'tooltip';
+  /** 표시 모양 힌트. 'tooltip' = 게임 아이템 툴팁처럼 한 줄에 옵션 하나 (불릿 없이), 'table' = 2열 표 (text | value) */
+  look?: 'tooltip' | 'table';
 }
 
 /** 동작 의도. 플러그인이 지원하는 것만 연결한다 */

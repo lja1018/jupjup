@@ -1,4 +1,5 @@
 import {
+  baseDefenseTable,
   groupHits,
   notesFor,
   quickAppraise,
@@ -114,6 +115,27 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     };
   }
 
+  /**
+   * 최종 방어표: 방어 조건이 있는 규칙을 종류로 찾았을 때, 대상 베이스마다 조건을 모두 갖췄을 때의 최대 방어 (높은 순).
+   * 기준 미달 베이스는 muted. 베이스 하나로 찾았으면 표 없이 조건 태그의 정확한 명칭("이 아이템 최대 N")으로 충분
+   */
+  function defenseSection(g: QuickGroup, rule?: Rule): Section | undefined {
+    if (!rule?.defense || g.quality === 'set' || g.quality === 'unique' || g.item.kind !== 'type') return undefined;
+    const table = baseDefenseTable(catalog, rule, { typeCode: g.item.code, quality: g.quality });
+    if (table.length < 2) return undefined;
+    const min = rule.defense.min;
+    return {
+      role: 'defense',
+      title: '최종 방어',
+      note: `조건을 모두 갖췄을 때 · 기준 ${min}+`,
+      look: 'table',
+      rows: table.map((x) => {
+        const b = catalog.base(x.code);
+        return { text: b ? t(b.name, mode) : x.code, value: String(x.defense), ...(x.defense < min ? { tone: 'muted' as const } : {}) };
+      }),
+    };
+  }
+
   /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 해당 아이템 → 참고 */
   function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
     const lines = fmt.familyLines(f, mode);
@@ -168,6 +190,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     for (const [texts, ofs] of byTexts) noteRows.push({ text: ofs.join(' · '), children: texts.split('\n').map((text) => ({ text })) });
     noteRows.push(...pinned);
     if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
+    const defense = defenseSection(g, all.find((h) => h.rule.defense)?.rule);
+    if (defense) detail.push(defense);
 
     const n = f.variants.length;
     return {

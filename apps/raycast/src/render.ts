@@ -13,7 +13,7 @@ export interface Loaded {
 }
 
 /** 마크다운에 들어가는 섹션 (나머지는 메타데이터) */
-const MARKDOWN_ROLES = new Set<Section['role']>(['use', 'matches', 'notes', 'set', 'fixed', 'options', 'bases']);
+const MARKDOWN_ROLES = new Set<Section['role']>(['use', 'matches', 'notes', 'defense', 'set', 'fixed', 'options', 'bases']);
 /** 한 줄로 이어 쓰는 섹션: "**용도** a / b" */
 const INLINE: Partial<Record<Section['role'], string>> = { use: ' / ', matches: ', ', set: ', ' };
 
@@ -43,6 +43,11 @@ function sectionBlock(s: Section): string {
   const sep = INLINE[s.role];
   if (sep !== undefined) return `${title} ${s.rows.map((r) => r.text).join(sep)}`;
   const head = s.note ? `${title} (${s.note})` : title;
+  // 표: 기준을 넘는 줄은 진하게 (muted = 기준 미달)
+  if (s.look === 'table') {
+    const cell = (r: Row, v: string) => (r.tone === 'muted' ? v : `**${v}**`);
+    return [head, '', '| | |', '|:--|--:|', ...s.rows.map((r) => `| ${cell(r, r.text)} | ${cell(r, r.value ?? '')} |`)].join('\n');
+  }
   const rows = s.rows.length ? s.rows.flatMap(rowLines) : s.empty ? [`- ${s.empty}`] : [];
   return [head, ...rows].join('\n');
 }

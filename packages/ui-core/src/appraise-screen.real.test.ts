@@ -162,3 +162,21 @@ describe('core row', () => {
     expect(tags[0]!.full).toMatch(/^접두: /);
   });
 });
+
+describe('defense table', () => {
+  it('매직 뚜껑 극딮: per-base final defense, high first, below the bar muted', () => {
+    const it = itemGroup(screen('매직 뚜껑').groups).items.find((x) => x.title === '극딮 뚜껑')!;
+    const s = section(it.detail, 'defense')!;
+    expect(s.look).toBe('table');
+    expect(s.rows.slice(0, 4).map((r) => [r.text, r.value, r.tone])).toEqual([
+      ['코로나', '747', undefined],
+      ['스파이어드 헬름', '720', undefined],
+      ['본 비지즈', '711', undefined],
+      ['자이언트 칸크', '696', 'muted'],
+    ]);
+  });
+  it('base search: no table', () => {
+    const it = itemGroup(screen('매직 코로나').groups).items.find((x) => x.title === '극딮 뚜껑')!;
+    expect(section(it.detail, 'defense')).toBeUndefined();
+  });
+});

@@ -91,3 +91,9 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 /* 게임 툴팁식 옵션 줄: 불릿 없이 가운데, 변동 수치는 진하게 + 마법 옵션 색 */
 .card .opts.tooltip { list-style: none; padding: 6px 8px; text-align: center; background: var(--bg); border-radius: 6px; line-height: 1.5; }
 .opts.tooltip .var { color: var(--magic); }
+/* 최종 방어표 (결과 카드 안, 접어 둠) */
+.family .defense { margin: 2px 0 0 8px; font-size: 12px; }
+.family .defense table { border-collapse: collapse; margin-top: 2px; }
+.family .defense td { padding: 0 12px 0 0; }
+.family .defense td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.family .defense tr.muted td { font-weight: normal; }

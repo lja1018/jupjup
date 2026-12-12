@@ -80,7 +80,30 @@ function Family({ item }: { item: ResultItem }) {
       {use && <b>{use}</b>}
       <SlotRows rows={section(item.detail, 'core')?.rows ?? []} />
       <SlotRows rows={section(item.detail, 'extras')?.rows ?? []} />
+      <DefenseTable s={section(item.detail, 'defense')} />
     </div>
+  );
+}
+
+/** 최종 방어표 (접어 둠): 베이스 | 방어, 기준 미달은 흐리게 */
+function DefenseTable({ s }: { s?: Section }) {
+  if (!s) return null;
+  return (
+    <details className="defense" onClick={(e) => e.stopPropagation()}>
+      <summary className="muted">
+        {s.title} <span className="hint">({s.note})</span>
+      </summary>
+      <table>
+        <tbody>
+          {s.rows.map((r) => (
+            <tr key={r.text} className={r.tone === 'muted' ? 'muted' : undefined}>
+              <td>{r.text}</td>
+              <td className="num">{r.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
   );
 }
 

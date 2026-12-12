@@ -321,6 +321,11 @@ export function checkRuleWith(catalog: Catalog, possible: PossibleAffixesResult,
  * 방어 % 가 붙으면 베이스 최대 방어 + 1 에서 시작 (계산 순서는 uniqueDefense 와 같음). 타입만이면 대상 베이스 중 최댓값.
  */
 export function baseDefenseMax(catalog: Catalog, rule: Rule, query: PossibleAffixQuery): number {
+  return baseDefenseTable(catalog, rule, query)[0]?.defense ?? 0;
+}
+
+/** 대상 베이스별 최대 방어 (baseDefenseMax 와 같은 계산), 높은 순. 베이스 검색이면 그 베이스 하나 */
+export function baseDefenseTable(catalog: Catalog, rule: Rule, query: PossibleAffixQuery): { code: string; defense: number }[] {
   const ruleEd = rule.wanted.filter((w) => w.stat === 'item_armor_percent' && !w.sumStats).reduce((a, w) => a + (w.min ?? 0), 0);
   const ed = query.quality === 'superior' ? 15 : query.quality === 'normal' ? 0 : ruleEd;
   const one = (code: string): number => {
@@ -331,15 +336,16 @@ export function baseDefenseMax(catalog: Catalog, rule: Rule, query: PossibleAffi
     if (ed > 0) v = Math.floor((v * (100 + ed)) / 100);
     return v;
   };
-  if (query.baseCode !== undefined) return one(query.baseCode);
-  let best = 0;
+  if (query.baseCode !== undefined) return [{ code: query.baseCode, defense: one(query.baseCode) }];
+  const out: { code: string; defense: number }[] = [];
   for (const b of catalog.data.bases) {
-    if (!b.spawnable || !query.typeCode || !catalog.typeChain(b.type).includes(query.typeCode)) continue;
+    if (!b.spawnable || !b.armor || !query.typeCode || !catalog.typeChain(b.type).includes(query.typeCode)) continue;
     if (rule.target.bases?.length && !rule.target.bases.includes(b.code)) continue;
     if (rule.target.excludeTypes?.some((t) => catalog.typeChain(b.type).includes(t))) continue; // 극딮 뚜껑: 바바·드루 투구 제외
-    best = Math.max(best, one(b.code));
+    if (rule.target.baseTiers?.length && !rule.target.baseTiers.includes(b.tier as never)) continue;
+    out.push({ code: b.code, defense: one(b.code) });
   }
-  return best;
+  return out.sort((a, b) => b.defense - a.defense);
 }
 
 /** 세트/유니크: 대상 아이템 중 하나라도 모든 조건(고정 옵션 범위·방어력·소켓)을 채우면 성립 */
