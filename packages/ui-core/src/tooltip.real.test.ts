@@ -59,11 +59,11 @@ describe('game tooltip lines', () => {
     expect(fillTemplate('힘 %+d', [{ kind: 'num', min: 10, max: 10 }], 'ko')).toEqual([{ text: '힘 +10' }]);
   });
   it('레벨 비례: "레벨당" 은 빼고 수치만 variable', () => {
-    expect(fillTemplate('생명력 %+d', [{ kind: 'perlevel', min: 8, max: 12 }], 'ko')).toEqual([
+    expect(fillTemplate('생명력 %+d', [{ kind: 'perlevel', min: 1, max: 1.5 }], 'ko')).toEqual([
       { text: '생명력 레벨당 ' },
       { text: '1~1.5', tone: 'variable' },
     ]);
-    expect(fillTemplate('%+d to Life', [{ kind: 'perlevel', min: 8, max: 12 }], 'en')).toEqual([
+    expect(fillTemplate('%+d to Life', [{ kind: 'perlevel', min: 1, max: 1.5 }], 'en')).toEqual([
       { text: '1~1.5', tone: 'variable' },
       { text: ' per level to Life' },
     ]);
