@@ -24,12 +24,12 @@
           {
             "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "fireresist", "min": 30, "best": 30 }],
             "use": "패캐마흡링",
-            "note": "자벨마 주 사용. 파레 50: 선호."
+            "note": "자벨마 주 사용. 레지는 파레·라레 선호."
           },
           {
             "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "lightresist", "min": 30, "best": 30 }],
             "use": "패캐마흡링",
-            "note": "자벨마 주 사용. 라레 50: 선호."
+            "note": "자벨마 주 사용. 레지는 파레·라레 선호."
           },
           {
             "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "coldresist", "min": 30, "best": 30 }],

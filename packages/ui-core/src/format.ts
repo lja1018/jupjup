@@ -158,13 +158,13 @@ export function slotRows(groups: ConditionLine[][], opts: { bySlot?: boolean } =
 
 /**
  * 묶음 상세의 줄 제목.
- * 필수 옵션: "필수 접미" / 있으면 좋은 옵션(대표 규칙이 있을 때): "있으면 좋은 접두" / 하나는 있어야 할 때: "다음 접두 중 하나".
- * 종류 없는 줄(레어·기타)은 "필수" / "있으면 좋은 옵션" / "다음 중 하나".
+ * 필수 옵션: "필수 접미" / 선호 옵션(대표 규칙이 있을 때, 있으면 좋은 것): "선호 접두" / 하나는 있어야 할 때: "다음 접두 중 하나".
+ * 종류 없는 줄(레어·기타)은 "필수" / "선호" / "다음 중 하나".
  */
 export function slotRowTitle(r: SlotRow, part: 'core' | 'extra', rooted: boolean): string {
   const l = r.label;
   if (part === 'core') return l ? `필수 ${l}` : '필수';
-  if (rooted) return l ? `있으면 좋은 ${l}` : '있으면 좋은 옵션';
+  if (rooted) return l ? `선호 ${l}` : '선호';
   return l ? `다음 ${l} 중 하나` : '다음 중 하나';
 }
 
@@ -314,9 +314,16 @@ export function createFormatter(catalog: Catalog) {
     // 으뜸(데이터 최대치)만 인정하는 조건은 "17" — "17+" 처럼 낮은 값도 되는 것처럼 보이지 않게.
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
-    // 색 변경 조건: 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 숫자를 붙이지 않는다 — "피 1+" 가 아니라 "피".
+    // 화면(short)은 이름만, 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
+    // 색 변경 조건도 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
+    const anyValue = c.min !== undefined && c.min <= 1 && c.max === undefined;
     const best = c.best !== undefined ? poisonValue(c.stat, c.best) : undefined;
-    const v = c.colored && (c.min ?? 0) <= 1 && c.max === undefined
+    const bestNote = best !== undefined && best > 1 ? `으뜸 ${best}` : undefined;
+    const tail = anyValue
+      ? short ? '' : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
+      : best !== undefined && !perfect ? ` (으뜸 ${best})` : '';
+    const v = anyValue
       ? ''
       : perfect
       ? `${best}${c.max !== undefined && isPercent(c.stat) ? '%' : ''}${short ? '' : ' (으뜸)'}`
@@ -324,7 +331,7 @@ export function createFormatter(catalog: Catalog) {
       : c.min !== undefined ? `${poisonValue(c.stat, c.min)}+`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
-    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${best !== undefined && !perfect ? ` (으뜸 ${best})` : ''}${
+    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${c.colored ? ' (색 변경)' : ''}${tail}${
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }
@@ -360,7 +367,8 @@ export function createFormatter(catalog: Catalog) {
     }
     if (rule.defense) {
       const d = `방어 ${rule.defense.min}+${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
-      out.push({ text: d, full: d, unmet: check?.defenseOk === false });
+      const full = check?.defenseMax !== undefined ? `최종 방어 ${rule.defense.min} 이상 (이 아이템 최대 ${check.defenseMax})` : d;
+      out.push({ text: d, full, unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);
@@ -444,6 +452,14 @@ export function createFormatter(catalog: Catalog) {
       extraOf.set(v, key);
       if (extra.length && !seen.has(key) && seen.add(key)) extras.push(extra);
     }
+    // 더 작은 조합들로 이미 다 보이는 조합은 생략 ([A] [B] 가 있으면 [A + B] 는 중복) — ★ 인기 조합은 남긴다
+    const keys = extras.map((e) => new Set(e.map((o) => o.text)));
+    const compact = extras.filter((e, i) => {
+      const k = keys[i]!;
+      if (k.size < 2 || e.some((o) => o.popular)) return true;
+      const covered = new Set(keys.filter((s, j) => j !== i && s.size < k.size && [...s].every((x) => k.has(x))).flatMap((s) => [...s]));
+      return ![...k].every((x) => covered.has(x));
+    });
     // 메모: 모든 규칙에 공통이면 그대로, 일부 조합에만 있으면 "그 조합: 메모"
     const all = [...(f.root ? [f.root] : []), ...f.variants];
     const split = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
@@ -455,7 +471,7 @@ export function createFormatter(catalog: Catalog) {
       if (owners.length === all.length || ofs.has('')) notes.push({ text: n });
       else for (const o of ofs) notes.push({ text: n, ...(o ? { of: o } : {}) });
     }
-    return { core, extras, notes };
+    return { core, extras: compact, notes };
   }
 
   /** 룬워드 화면 데이터: 룬·소켓·종류·추가 패치·옵션 + 뼈대(용도에 이 룬워드가 적힌 규칙) */

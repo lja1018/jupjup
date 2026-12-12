@@ -3,7 +3,7 @@ import type { TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
-import { appraiseScreen } from './appraise-screen';
+import { appraiseScreen, noteOutline } from './appraise-screen';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -32,13 +32,13 @@ describe('rule families', () => {
     const ml = g.items.find((x) => x.title === '패캐마흡링')!;
     expect(ml.subtitle).toBe('패캐 10 + 마흡 4+');
     expect(ml.tooltip).toContain('+');
-    expect(ml.accessories[0]?.text).toMatch(/^\+\d+$/);
+    expect(ml.accessories).toEqual([]);
     expect(section(ml.detail, 'use')?.rows.map((r) => r.text)).toEqual(['패캐마흡링']);
     const core = section(ml.detail, 'core')!;
     expect(core.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['필수', 'slot.all', 2]]);
     const extras = section(ml.detail, 'extras')!;
     expect(extras.rows).toHaveLength(1);
-    expect(extras.rows[0]!.text).toBe('있으면 좋은 옵션');
+    expect(extras.rows[0]!.text).toBe('선호');
     const texts = extras.rows[0]!.tags!.map((t) => t.text);
     expect(new Set(texts).size).toBe(texts.length);
     expect(ml.actions).toEqual([{ id: 'copy', label: '핵심 옵션 복사', payload: '패캐 10 + 마흡 4+' }]);
@@ -49,7 +49,7 @@ describe('rule families', () => {
     const f = g.items[0]!;
     expect(f.subtitle).toBe('+ 다음 중 하나');
     expect(f.accessories[0]?.text).toMatch(/^\d+종$/);
-    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수 접두', ['4소켓']]]);
+    expect(rowsOf(section(f.detail, 'core'))).toEqual([['필수', ['4소켓']]]);
     const ex = section(f.detail, 'extras')!;
     expect(ex.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['다음 접미 중 하나', 'slot.suffix', 5]]);
     const notes = section(f.detail, 'notes')!.rows.map((r) => r.text);
@@ -106,5 +106,77 @@ describe('runewords', () => {
     ]);
     expect(section(rw.detail, 'bases')!.rows.find((r) => r.text.startsWith('콜로서스 블레이드'))?.value).toBe('에테 + 6소켓');
     expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }]);
+  });
+});
+
+describe('레어 반지 details', () => {
+  const items = () => itemGroup(screen('레어 반지').groups).items;
+  it('전투링: weighted sum only → no core row (formula in subtitle, calculation in notes)', () => {
+    const it = items().find((x) => x.title.startsWith('전투링'))!;
+    expect(it.subtitle).toBe('힘+민+피÷3+어레÷5 70+');
+    expect(section(it.detail, 'core')).toBeUndefined();
+    expect(section(it.detail, 'notes')!.rows[0]!.text).toMatch(/^계산:/);
+  });
+  it('패캐마흡링: combos sharing a note are merged into one row', () => {
+    const notes = section(items().find((x) => x.title === '패캐마흡링')!.detail, 'notes')!.rows;
+    expect(notes.map((r) => [r.text, (r.children ?? []).map((c) => c.text)])).toContainEqual(['파레 30 · 라레 30', ['레지는 파레·라레 선호']]);
+  });
+});
+
+describe('pinned type notes', () => {
+  it('"제목 — 가 / 나" → head + items; other notes untouched', () => {
+    expect(noteOutline('사용처 — 가: 1 / 나: 2.')).toEqual({ head: '사용처', items: ['가: 1', '나: 2'] });
+    expect(noteOutline('그레이터 탤런 / 루닉 탤런 류 선호.')).toEqual({ head: '그레이터 탤런 / 루닉 탤런 류 선호', items: [] });
+    expect(noteOutline('레어 벨트: 밀림 — 패힛 벨트 정도여야 값어치.').items).toEqual([]);
+  });
+  it('레어 신발: 레지 부츠 사용처 → one line per class', () => {
+    const it = itemGroup(screen('레어 신발').groups).items[0]!;
+    const pin = section(it.detail, 'notes')!.rows.find((r) => r.tone === 'pinned')!;
+    expect(pin.text).toBe('레지 부츠 사용처');
+    expect(pin.children!.map((c) => c.text.split(':')[0])).toEqual(['자벨마', '소서', '본넥']);
+  });
+});
+
+describe('extras dedupe', () => {
+  it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
+    const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['명중률 보너스', '패힛 10', '2소켓']]]);
+  });
+  it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
+    const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
+    expect(tags).toContain('공속 40 + 칼날 방패 3+');
+  });
+});
+
+describe('core row', () => {
+  it('매직 뚜껑 극딮: one line, prefix/suffix as affix (no text label), rare kinds keep the label', () => {
+    const it = itemGroup(screen('매직 뚜껑').groups).items.find((x) => x.title === '극딮 뚜껑')!;
+    const tags = section(it.detail, 'core')!.rows[0]!.tags!;
+    expect(tags.map((t) => [t.text, t.affix])).toEqual([
+      ['방상 200', 'prefix'],
+      ['내회', 'suffix'],
+      ['라르주크 2소켓', undefined],
+      ['에테', undefined],
+      ['방어 711+', undefined],
+    ]);
+    expect(tags[0]!.full).toMatch(/^접두: /);
+  });
+});
+
+describe('defense table', () => {
+  it('매직 뚜껑 극딮: per-base final defense, high first, below the bar muted', () => {
+    const it = itemGroup(screen('매직 뚜껑').groups).items.find((x) => x.title === '극딮 뚜껑')!;
+    const s = section(it.detail, 'defense')!;
+    expect(s.look).toBe('table');
+    expect(s.rows.slice(0, 4).map((r) => [r.text, r.value, r.tone])).toEqual([
+      ['코로나', '747', undefined],
+      ['스파이어드 헬름', '720', undefined],
+      ['본 비지즈', '711', undefined],
+      ['자이언트 칸크', '696', 'muted'],
+    ]);
+  });
+  it('base search: no table', () => {
+    const it = itemGroup(screen('매직 코로나').groups).items.find((x) => x.title === '극딮 뚜껑')!;
+    expect(section(it.detail, 'defense')).toBeUndefined();
   });
 });

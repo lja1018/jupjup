@@ -1,4 +1,5 @@
 import {
+  baseDefenseTable,
   groupHits,
   notesFor,
   quickAppraise,
@@ -29,6 +30,17 @@ export interface AppraiseInput {
 /** 참고 문장을 항목으로 ("A. B." → ["A", "B"]) */
 export function noteLines(note?: string): string[] {
   return (note ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+}
+
+/**
+ * 목록형 메모 "제목 — 가 / 나 / 다" → 제목 + 항목 (한 줄로 이어 쓰면 읽기 어려워서 줄을 나눈다).
+ * 그 꼴이 아니면 items 가 비고 head = 메모 그대로. 끝 마침표는 뺀다
+ */
+export function noteOutline(note: string): { head: string; items: string[] } {
+  const text = note.trim().replace(/\.$/, '');
+  const i = text.indexOf(' — ');
+  const items = i < 0 ? [] : text.slice(i + 3).split(' / ').map((x) => x.trim()).filter(Boolean);
+  return items.length > 1 ? { head: text.slice(0, i).trim(), items } : { head: text, items: [] };
 }
 
 /** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
@@ -64,7 +76,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   function itemGroup(g: QuickGroup): ResultGroup {
     const tier = fmt.baseTier(g.item);
     const quality = t(QUALITY_LABEL[g.quality]!, mode);
-    const pinned: Row[] = notesFor(notes, g.types, g.quality).map((n) => ({ text: n.note.replace(/\.$/, ''), tone: 'pinned' }));
+    const pinned: Row[] = notesFor(notes, g.types, g.quality).map((n) => {
+      const o = noteOutline(n.note);
+      return { text: o.head, tone: 'pinned', ...(o.items.length ? { children: o.items.map((text) => ({ text })) } : {}) };
+    });
     const sections: Section[] = [];
     if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
     if (g.unique) {
@@ -100,6 +115,27 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     };
   }
 
+  /**
+   * 최종 방어표: 방어 조건이 있는 규칙을 종류로 찾았을 때, 대상 베이스마다 조건을 모두 갖췄을 때의 최대 방어 (높은 순).
+   * 기준 미달 베이스는 muted. 베이스 하나로 찾았으면 표 없이 조건 태그의 정확한 명칭("이 아이템 최대 N")으로 충분
+   */
+  function defenseSection(g: QuickGroup, rule?: Rule): Section | undefined {
+    if (!rule?.defense || g.quality === 'set' || g.quality === 'unique' || g.item.kind !== 'type') return undefined;
+    const table = baseDefenseTable(catalog, rule, { typeCode: g.item.code, quality: g.quality });
+    if (table.length < 2) return undefined;
+    const min = rule.defense.min;
+    return {
+      role: 'defense',
+      title: '최종 방어',
+      note: `조건을 모두 갖췄을 때 · 기준 ${min}+`,
+      look: 'table',
+      rows: table.map((x) => {
+        const b = catalog.base(x.code);
+        return { text: b ? t(b.name, mode) : x.code, value: String(x.defense), ...(x.defense < min ? { tone: 'muted' as const } : {}) };
+      }),
+    };
+  }
+
   /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 해당 아이템 → 참고 */
   function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
     const lines = fmt.familyLines(f, mode);
@@ -119,8 +155,24 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const detail: Section[] = [];
     const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
     if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
-    const core = slotLines(slotRows(lines.core.map((c) => [c]), { bySlot }), 'core');
-    if (core.length) detail.push({ role: 'core', rows: core });
+    // 필수는 한 줄: [방상 200] [내회] [라르주크 2소켓] [에테].
+    // 접두·접미는 글자 대신 affix 로 (자주 나와서 매번 쓰면 길다), 드문 종류(오토·상급·스태프·라르주크·조합)는 앞에 글자로
+    const coreRows = slotRows(lines.core.map((c) => [c]), { bySlot });
+    const coreTags = coreRows.flatMap((r) => {
+      const affix = r.slot === 'prefix' || r.slot === 'suffix' ? r.slot : undefined;
+      const prefix = r.label && !affix ? `${r.label} ` : '';
+      return r.items.map((x): Tag => ({
+        text: `${prefix}${x.text}`,
+        full: r.label ? `${r.label}: ${x.full}` : x.full,
+        tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
+        ...(affix ? { affix } : {}),
+      }));
+    });
+    const core: Row[] = coreTags.length ? [{ text: '필수', ...(coreRows.length === 1 ? { tone: `slot.${coreRows[0]!.slot}` as const } : {}), tags: coreTags }] : [];
+    // 필수가 가중 합계 하나뿐이고 메모(계산법)가 있으면 필수 줄은 생략 — 공식은 부제, 풀이는 참고에 이미 있다 (전투링)
+    const root = f.root?.rule;
+    const weightedOnly = !!root?.note && lines.core.length === 1 && root.wanted.length === 1 && !!root.wanted[0]!.sumWeights;
+    if (core.length && !weightedOnly) detail.push({ role: 'core', rows: core });
     const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
     if (extras.length) detail.push({ role: 'extras', rows: extras });
     const matches = [...new Set(all.filter((h) => h.check.uniques).map((h) => fmt.ruleHow(h.check, mode)))];
@@ -132,9 +184,14 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       if (!n.of) noteRows.push({ text: n.text });
       else (byOf.get(n.of) ?? byOf.set(n.of, []).get(n.of)!).push(n.text);
     }
-    for (const [of, texts] of byOf) noteRows.push({ text: of.replace(/^★ /, ''), children: texts.map((text) => ({ text })) });
+    // 같은 메모를 가진 조합끼리 한 줄로 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
+    const byTexts = new Map<string, string[]>();
+    for (const [of, texts] of byOf) (byTexts.get(texts.join('\n')) ?? byTexts.set(texts.join('\n'), []).get(texts.join('\n'))!).push(of.replace(/^★ /, ''));
+    for (const [texts, ofs] of byTexts) noteRows.push({ text: ofs.join(' · '), children: texts.split('\n').map((text) => ({ text })) });
     noteRows.push(...pinned);
     if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
+    const defense = defenseSection(g, all.find((h) => h.rule.defense)?.rule);
+    if (defense) detail.push(defense);
 
     const n = f.variants.length;
     return {
@@ -142,7 +199,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       title: use ?? coreText,
       ...(subtitle ? { subtitle } : {}),
       tooltip: lines.core.map((c) => c.full).join(' + '),
-      accessories: n ? [{ text: f.root ? `+${n}` : `${n}종`, full: f.root ? '추가 옵션 조합 수' : '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
+      // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
+      accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
       actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }],
     };

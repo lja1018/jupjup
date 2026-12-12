@@ -29,11 +29,12 @@ describe('quickAppraise', () => {
     expect(qs).toContain('normal');
     expect(qs).toContain('magic');
   });
-  it('ethereal-only rules only when 에테 is typed', () => {
+  it('ethereal is just another condition: shown without typing 에테', () => {
     const plain = quickAppraise(catalog, userRules, '노멀 콜로서스 블레이드').groups[0]!.hits.map((h) => h.rule.id);
     const eth = quickAppraise(catalog, userRules, '노멀 에테 콜로서스 블레이드').groups[0]!.hits.map((h) => h.rule.id);
-    expect(plain).not.toContain('normal-colossus-blade-5os-eth');
+    expect(plain).toContain('normal-colossus-blade-5os-eth');
     expect(eth).toContain('normal-colossus-blade-5os-eth');
+    expect(quickAppraise(catalog, userRules, '매직 뚜껑').groups[0]!.hits.map((h) => h.rule.id)).toContain('magic-helm-max-def-eth');
   });
   it('explicit quality with nothing useful still returns an empty group', () => {
     const r = quickAppraise(catalog, userRules, '레어 모너크');
@@ -76,6 +77,20 @@ describe('에테 콜블 / colored / superior best', () => {
   });
 });
 
+describe('극딮 뚜껑 (defense 711+ = 에테 + 방상 200 의 최종 방어)', () => {
+  const has = (q: string) => quickAppraise(catalog, userRules, q).groups.flatMap((g) => g.hits).find((h) => h.rule.id === 'magic-helm-max-def-eth');
+  it('only 코로나 · 스파이어드 헬름 · 본 비지즈', () => {
+    expect(has('매직 코로나')?.check.defenseMax).toBe(747);
+    expect(has('매직 스파이어드 헬름')?.check.defenseMax).toBe(720);
+    expect(has('매직 본 비지즈')?.check.defenseMax).toBe(711);
+    expect(has('매직 데몬헤드')).toBeUndefined();
+    expect(has('매직 샤코')).toBeUndefined();
+  });
+  it('type search: best of target bases, excluded types (바바·드루 투구) ignored', () => {
+    expect(has('매직 뚜껑')?.check.defenseMax).toBe(747);
+  });
+});
+
 describe('item slang search', () => {
   it('콜블·페블·아칸·세크갑·뚜껑', () => {
     const first = (q: string) => quickAppraise(catalog, userRules, q).items.map((i) => i.label.ko);
@@ -85,6 +100,10 @@ describe('item slang search', () => {
     expect(first('세크갑')).toEqual(['세이크리드 아머']);
     expect(first('와플')).toEqual(['와이어 플리스']);
     expect(first('뚜껑')).toEqual(['투구']);
+    expect(first('헬멧')).toEqual(['투구']);
+    expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
+    expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
+    expect(first('레어 다뎀')).toEqual(['다이어뎀']);
   });
 });
 
