@@ -13,7 +13,7 @@ export interface LootFilterRule {
   name: string;
   enabled: boolean;
   ruleType: 'show' | 'hide';
-  /** 에테리얼·소켓 체크. 정확한 동작은 게임에서 확인 필요 (TODO.md) */
+  /** 게임 화면의 희귀도 항목 "무형/홈있음" (에테리얼이거나 소켓이 있는 회색 이름 아이템). 노멀·상급과 나란한 별개 항목이고 무형·홈을 따로 고를 수 없다 */
   filterEtherealSocketed: boolean;
   equipmentRarity?: string[];
   /** 베이스 등급 (normal/exceptional/elite) */

@@ -27,8 +27,8 @@ const PARTS = ['weap', 'helm', 'tors', 'shld', 'glov', 'belt', 'boot'] as const;
 
 /**
  * 필터 규칙 하나가 될 등급 묶음 — 묶음의 등급이 모두 값어치 없을 때만 숨긴다.
- * 노멀·상급을 묶는 이유: 상급은 노멀 규칙도 만족하고(뼈대), 에테·소켓 체크(etherealSocketed)가
- * 노멀·상급을 나누지 않아서 한쪽만 숨기면 값어치 있는 에테·소켓 아이템까지 숨을 수 있다.
+ * 노멀·상급을 묶는 이유: 상급은 노멀 규칙도 만족하고(뼈대), "무형/홈있음"(etherealSocketed)은
+ * 노멀·상급을 나누지 않는 한 항목이라 둘 다 값어치 없을 때만 숨길 수 있다.
  */
 const GROUPS: { label: string; qualities: FilterQuality[]; rarity: FilterRarity[]; etherealSocketed: boolean }[] = [
   { label: '노멀·상급', qualities: ['normal', 'superior'], rarity: ['normal', 'hiQuality'], etherealSocketed: true },
