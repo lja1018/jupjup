@@ -98,6 +98,7 @@
     {"term": "아이언", "meaning": "바바리안 철갑 피부 (Iron Skin)", "stats": [{"stat": "item_singleskill", "param": 145}]},
     {"term": "파인드", "meaning": "바바리안 아이템 발견 (Find Item)", "stats": [{"stat": "item_singleskill", "param": 142}]},
     {"term": "내츄럴", "meaning": "바바리안 타고난 저항 (Natural Resistance)", "stats": [{"stat": "item_singleskill", "param": 153}]},
+    {"term": "크랩", "meaning": "크래프트 (등급)", "stats": []},
     {"term": "뚜껑", "meaning": "투구", "stats": []},
     {"term": "방상", "meaning": "방어력 % 증가 (Enhanced Defense)", "stats": [{"stat": "item_armor_percent"}]},
     {"term": "극딮", "meaning": "극한 방어(디펜스) — 방어력을 최대로 올린 아이템", "stats": []},
