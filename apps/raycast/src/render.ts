@@ -1,5 +1,5 @@
 import type { NotValuableEntry, Rule, TypeNote } from '@jupjup/core';
-import type { ResultGroup, ResultItem, Row, Section } from '@jupjup/ui-core';
+import { LOOT_FILTER_TEXT, type LootFilterScreen, type ResultGroup, type ResultItem, type Row, type Section } from '@jupjup/ui-core';
 
 /**
  * 화면 구성(@jupjup/ui-core 레이아웃) → Raycast 상세 패널 마크다운.
@@ -62,4 +62,17 @@ export function itemMarkdown(group: ResultGroup, item: ResultItem): string {
 /** 성립하는 규칙이 없는 그룹: 이유 → 세트·고정 옵션 → 참고 */
 export function emptyMarkdown(group: ResultGroup): string {
   return blocks([group.empty?.description, ...[...group.sections, ...(group.empty?.sections ?? [])].filter(isMarkdownSection).map(sectionBlock)]);
+}
+
+/** 전리품 필터 내보내기 화면. 클립보드가 필터가 아닌 건 흔한 일이라(invalid) 오류가 아니라 안내로 보여 준다 */
+export function lootFilterMarkdown(screen: LootFilterScreen): string {
+  const T = LOOT_FILTER_TEXT;
+  return blocks([
+    `# ${T.title}`,
+    T.summary,
+    T.limit,
+    screen.existing === 'merged' ? `**클립보드의 필터에서 이어 쓰는 규칙** ${screen.kept.join(', ') || '없음'}` : `**쓰던 필터 없음** — ${T.keep}`,
+    `**${T.howTo}**`,
+    ['**숨기는 장비**', ...screen.hidden.map((r) => `- ${r.text} — ${r.value ?? ''}`)].join('\n'),
+  ]);
 }
