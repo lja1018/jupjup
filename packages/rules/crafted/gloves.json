@@ -24,5 +24,80 @@
         ]
       }
     ]
+  },
+  {
+    "id": "crafted-gloves-caster-bow2-ias20",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "param": 0, "min": 2, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "item_manaafterkill", "min": 2, "best": 3 }
+    ],
+    "tier": "A",
+    "use": "원소마",
+    "note": "단일저항은 특히 라레.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "lightresist", "min": 28, "best": 30 },
+          { "stat": "fireresist", "min": 28, "best": 30 },
+          { "stat": "coldresist", "min": 28, "best": 30 },
+          { "stat": "poisonresist", "min": 28, "best": 30 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_halffreezeduration", "min": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-gloves-caster-jav2-ias20",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "param": 2, "min": 2, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "item_manaafterkill", "min": 2, "best": 3 }
+    ],
+    "tier": "A",
+    "use": "자벨마",
+    "note": "단일저항은 특히 라레. 실제 예시 1: 2투창 20공속 18마나 2민 3마상 6마쟁 28라레. 실제 예시 2: 2투창 20공속 15마나 29라레 3마상 10마쟁 (마쟁/마상 으뜸에 높은 라레, 굉장히 비쌈). 실제 예시 3: 2투창 20공속 19마나 29파레 3마흡 3마상 6마쟁 (라레가 없지만 거의 으뜸인 파레와 마나, 심지어 마흡도 있음, 굉장히 비쌈).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "lightresist", "min": 28, "best": 30 },
+          { "stat": "fireresist", "min": 28, "best": 30 },
+          { "stat": "coldresist", "min": 28, "best": 30 },
+          { "stat": "poisonresist", "min": 28, "best": 30 },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "manadrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_halffreezeduration", "min": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-gloves-caster-res3",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_manaafterkill", "min": 2, "best": 3 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "sumMinCount": 3,
+        "min": 90,
+        "best": 90
+      }
+    ],
+    "tier": "A",
+    "use": "레지 장갑",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "item_halffreezeduration", "min": 1 }] }]
   }
 ]
