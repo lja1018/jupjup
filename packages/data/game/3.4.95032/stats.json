@@ -40,6 +40,7 @@
     "signed": false,
     "saveBits": 7,
     "saveAdd": 32,
+    "op": 8,
     "descPriority": 61,
     "descFunc": 19,
     "desc": {
@@ -110,6 +111,7 @@
     "signed": false,
     "saveBits": 7,
     "saveAdd": 32,
+    "op": 9,
     "descPriority": 63,
     "descFunc": 19,
     "desc": {
@@ -259,6 +261,7 @@
     "signed": true,
     "saveBits": 9,
     "saveAdd": 0,
+    "op": 13,
     "descPriority": 74,
     "descFunc": 19,
     "desc": {
@@ -280,6 +283,7 @@
     "signed": true,
     "saveBits": 9,
     "saveAdd": 0,
+    "op": 13,
     "descPriority": 129,
     "descFunc": 19,
     "desc": {
@@ -301,6 +305,7 @@
     "signed": true,
     "saveBits": 9,
     "saveAdd": 0,
+    "op": 13,
     "descPriority": 130,
     "descFunc": 19,
     "desc": {
@@ -1281,6 +1286,7 @@
     "signed": true,
     "saveBits": 7,
     "saveAdd": 20,
+    "op": 13,
     "descPriority": 3,
     "descFunc": 19,
     "desc": {
@@ -1302,6 +1308,7 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 10,
+    "op": 11,
     "descPriority": 58,
     "descFunc": 19,
     "desc": {
@@ -1323,6 +1330,7 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 10,
+    "op": 11,
     "descPriority": 54,
     "descFunc": 19,
     "desc": {
@@ -1607,7 +1615,8 @@
     "id": 94,
     "signed": false,
     "saveBits": 7,
-    "saveAdd": 64
+    "saveAdd": 64,
+    "op": 13
   },
   {
     "stat": "lastblockframe",
@@ -2765,12 +2774,14 @@
   {
     "stat": "skill_staminapercent",
     "id": 162,
-    "signed": true
+    "signed": true,
+    "op": 1
   },
   {
     "stat": "skill_passive_staminapercent",
     "id": 163,
-    "signed": true
+    "signed": true,
+    "op": 1
   },
   {
     "stat": "skill_concentration",
@@ -3340,6 +3351,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 4,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 72,
     "descFunc": 19,
     "desc": {
@@ -3366,6 +3380,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 5,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 73,
     "descFunc": 19,
     "desc": {
@@ -3393,6 +3410,9 @@
     "saveBits": 6,
     "saveAdd": 0,
     "valShift": 8,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 57,
     "descFunc": 19,
     "desc": {
@@ -3420,6 +3440,9 @@
     "saveBits": 6,
     "saveAdd": 0,
     "valShift": 8,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 53,
     "descFunc": 19,
     "desc": {
@@ -3446,6 +3469,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 4,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 125,
     "descFunc": 19,
     "desc": {
@@ -3472,6 +3498,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 5,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 128,
     "descFunc": 19,
     "desc": {
@@ -3498,6 +3527,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 66,
     "descFunc": 19,
     "desc": {
@@ -3524,6 +3556,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 64,
     "descFunc": 19,
     "desc": {
@@ -3550,6 +3585,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 60,
     "descFunc": 19,
     "desc": {
@@ -3576,6 +3614,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 62,
     "descFunc": 19,
     "desc": {
@@ -3602,6 +3643,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 1,
+    "opBase": "level",
     "descPriority": 114,
     "descFunc": 19,
     "desc": {
@@ -3628,6 +3672,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 1,
+    "opBase": "level",
     "descPriority": 116,
     "descFunc": 19,
     "desc": {
@@ -3654,6 +3701,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 94,
     "descFunc": 19,
     "desc": {
@@ -3680,6 +3730,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 100,
     "descFunc": 19,
     "desc": {
@@ -3706,6 +3759,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 97,
     "descFunc": 19,
     "desc": {
@@ -3732,6 +3788,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 90,
     "descFunc": 19,
     "desc": {
@@ -3758,6 +3817,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 39,
     "descFunc": 19,
     "desc": {
@@ -3784,6 +3846,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 35,
     "descFunc": 19,
     "desc": {
@@ -3810,6 +3875,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 37,
     "descFunc": 19,
     "desc": {
@@ -3836,6 +3904,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 33,
     "descFunc": 19,
     "desc": {
@@ -3862,6 +3933,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 32,
     "descFunc": 19,
     "desc": {
@@ -3888,6 +3962,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 28,
     "descFunc": 19,
     "desc": {
@@ -3914,6 +3991,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 30,
     "descFunc": 19,
     "desc": {
@@ -3939,7 +4019,10 @@
     "id": 237,
     "signed": true,
     "saveBits": 6,
-    "saveAdd": 0
+    "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level"
   },
   {
     "stat": "item_thorns_perlevel",
@@ -3947,6 +4030,9 @@
     "signed": true,
     "saveBits": 5,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 12,
     "descFunc": 19,
     "desc": {
@@ -3973,6 +4059,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 9,
     "descFunc": 19,
     "desc": {
@@ -3999,6 +4088,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 7,
     "descFunc": 19,
     "desc": {
@@ -4025,6 +4117,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 47,
     "descFunc": 19,
     "desc": {
@@ -4051,6 +4146,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 50,
     "descFunc": 19,
     "desc": {
@@ -4077,6 +4175,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 111,
     "descFunc": 19,
     "desc": {
@@ -4103,6 +4204,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 107,
     "descFunc": 19,
     "desc": {
@@ -4129,6 +4233,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 1,
+    "opBase": "level",
     "descPriority": 109,
     "descFunc": 19,
     "desc": {
@@ -4155,6 +4262,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 1,
+    "opBase": "level",
     "descPriority": 105,
     "descFunc": 19,
     "desc": {
@@ -4181,6 +4291,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 86,
     "descFunc": 19,
     "desc": {
@@ -4207,6 +4320,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 82,
     "descFunc": 19,
     "desc": {
@@ -4233,6 +4349,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 120,
     "descFunc": 19,
     "desc": {
@@ -4259,6 +4378,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 84,
     "descFunc": 19,
     "desc": {
@@ -4419,6 +4541,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4441,6 +4564,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 7,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4463,6 +4587,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4485,6 +4610,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4507,6 +4633,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4529,6 +4656,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 7,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4551,6 +4679,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4573,6 +4702,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4595,6 +4725,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4617,6 +4748,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4639,6 +4771,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4661,6 +4794,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4683,6 +4817,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4705,6 +4840,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4727,6 +4863,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4749,6 +4886,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -4771,6 +4909,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4793,6 +4932,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4815,6 +4955,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4837,6 +4978,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4859,6 +5001,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4881,6 +5024,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4903,6 +5047,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4924,7 +5069,8 @@
     "signed": true,
     "saveBits": 22,
     "saveAdd": 0,
-    "encode": 4
+    "encode": 4,
+    "op": 6
   },
   {
     "stat": "item_find_gold_bytime",
@@ -4933,6 +5079,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4955,6 +5102,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4977,6 +5125,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -4999,6 +5148,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -5021,6 +5171,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -5043,6 +5194,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -5065,6 +5217,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -5087,6 +5240,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -5109,6 +5263,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -5131,6 +5286,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -5153,6 +5309,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 17,
     "desc": {
@@ -5175,6 +5332,7 @@
     "saveBits": 22,
     "saveAdd": 0,
     "encode": 4,
+    "op": 6,
     "descPriority": 180,
     "descFunc": 18,
     "desc": {
@@ -5756,6 +5914,9 @@
     "signed": true,
     "saveBits": 6,
     "saveAdd": 0,
+    "op": 2,
+    "opParam": 3,
+    "opBase": "level",
     "descPriority": 100,
     "descFunc": 19,
     "desc": {

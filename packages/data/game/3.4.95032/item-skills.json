@@ -1,0 +1,42 @@
+[
+  {
+    "id": 197,
+    "skill": "DiabWall",
+    "name": {
+      "ko": "화염폭풍",
+      "en": "Firestorm"
+    }
+  },
+  {
+    "id": 350,
+    "skill": "Delerium Change",
+    "name": {
+      "ko": "착란",
+      "en": "Delirium"
+    }
+  },
+  {
+    "id": 371,
+    "skill": "Mark of the Bear",
+    "name": {
+      "ko": "곰의 징표",
+      "en": "Mark of the Bear"
+    }
+  },
+  {
+    "id": 372,
+    "skill": "Mark of the Wolf",
+    "name": {
+      "ko": "늑대의 징표",
+      "en": "Mark of the Wolf"
+    }
+  },
+  {
+    "id": 411,
+    "skill": "Townportal O Skill",
+    "name": {
+      "ko": "마을 차원문",
+      "en": "Town Portal"
+    }
+  }
+]
