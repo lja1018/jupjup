@@ -367,7 +367,8 @@ export function createFormatter(catalog: Catalog) {
     }
     if (rule.defense) {
       const d = `방어 ${rule.defense.min}+${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
-      out.push({ text: d, full: d, unmet: check?.defenseOk === false });
+      const full = check?.defenseMax !== undefined ? `최종 방어 ${rule.defense.min} 이상 (이 아이템 최대 ${check.defenseMax})` : d;
+      out.push({ text: d, full, unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);

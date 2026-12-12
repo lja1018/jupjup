@@ -72,6 +72,8 @@ export interface RuleCheck {
   socketsVia?: 'affix' | 'larzuk' | 'normal';
   /** 방어력 조건 충족 여부 (노멀·상급 등 베이스 방어 기준) */
   defenseOk?: boolean;
+  /** 세트/유니크가 아닐 때: 이 베이스(종류면 대상 베이스 중 최고)의 최대 방어 — baseDefenseMax */
+  defenseMax?: number;
   /** 세트/유니크: 대상 아이템별 판정 */
   uniques?: UniqueCheck[];
 }
@@ -307,25 +309,26 @@ export function checkRuleWith(catalog: Catalog, possible: PossibleAffixesResult,
   if (rule.defense && query.quality !== 'set' && query.quality !== 'unique') {
     const best = baseDefenseMax(catalog, rule, query);
     const defenseOk = best >= rule.defense.min;
-    check = { ...check, ok: check.ok && defenseOk, defenseOk };
+    check = { ...check, ok: check.ok && defenseOk, defenseOk, defenseMax: best };
   }
   const miss = targetMiss(catalog, rule.target, query);
   return miss ? { ...check, ok: false, targetOk: false, targetReason: miss } : check;
 }
 
 /**
- * 세트/유니크가 아닌 아이템의 최대 방어력 (방어 % 접사 제외): 베이스 최대 방어
- * × 1.5 (에테, 내림) × 1.15 (상급 방어 % 으뜸, 내림). 상급은 방어 % 가 붙으므로 베이스 최대 방어 + 1 에서 시작
- * (계산 순서는 uniqueDefense 와 같음). 타입만이면 대상 베이스 중 최댓값.
+ * 세트/유니크가 아닌 아이템의 최대 방어력: 베이스 최대 방어 × 1.5 (에테, 내림) × (1 + 방어 %) (내림).
+ * 방어 % = 상급은 으뜸 15, 매직·레어·크래프트는 규칙 조건의 방어 % 최솟값 (극딮 뚜껑: 200 → 조건을 모두 갖췄을 때의 방어).
+ * 방어 % 가 붙으면 베이스 최대 방어 + 1 에서 시작 (계산 순서는 uniqueDefense 와 같음). 타입만이면 대상 베이스 중 최댓값.
  */
 export function baseDefenseMax(catalog: Catalog, rule: Rule, query: PossibleAffixQuery): number {
+  const ruleEd = rule.wanted.filter((w) => w.stat === 'item_armor_percent' && !w.sumStats).reduce((a, w) => a + (w.min ?? 0), 0);
+  const ed = query.quality === 'superior' ? 15 : query.quality === 'normal' ? 0 : ruleEd;
   const one = (code: string): number => {
     const b = catalog.base(code);
     if (!b?.armor) return 0;
-    const superior = query.quality === 'superior';
-    const raw = superior ? b.armor.maxAc + 1 : b.armor.maxAc;
+    const raw = ed > 0 ? b.armor.maxAc + 1 : b.armor.maxAc;
     let v = rule.target.ethereal ? Math.floor(raw * 1.5) : raw;
-    if (superior) v = Math.floor((v * 115) / 100);
+    if (ed > 0) v = Math.floor((v * (100 + ed)) / 100);
     return v;
   };
   if (query.baseCode !== undefined) return one(query.baseCode);
@@ -333,6 +336,7 @@ export function baseDefenseMax(catalog: Catalog, rule: Rule, query: PossibleAffi
   for (const b of catalog.data.bases) {
     if (!b.spawnable || !query.typeCode || !catalog.typeChain(b.type).includes(query.typeCode)) continue;
     if (rule.target.bases?.length && !rule.target.bases.includes(b.code)) continue;
+    if (rule.target.excludeTypes?.some((t) => catalog.typeChain(b.type).includes(t))) continue; // 극딮 뚜껑: 바바·드루 투구 제외
     best = Math.max(best, one(b.code));
   }
   return best;

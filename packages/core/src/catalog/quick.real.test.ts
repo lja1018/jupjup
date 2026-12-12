@@ -77,6 +77,20 @@ describe('에테 콜블 / colored / superior best', () => {
   });
 });
 
+describe('극딮 뚜껑 (defense 711+ = 에테 + 방상 200 의 최종 방어)', () => {
+  const has = (q: string) => quickAppraise(catalog, userRules, q).groups.flatMap((g) => g.hits).find((h) => h.rule.id === 'magic-helm-max-def-eth');
+  it('only 코로나 · 스파이어드 헬름 · 본 비지즈', () => {
+    expect(has('매직 코로나')?.check.defenseMax).toBe(747);
+    expect(has('매직 스파이어드 헬름')?.check.defenseMax).toBe(720);
+    expect(has('매직 본 비지즈')?.check.defenseMax).toBe(711);
+    expect(has('매직 데몬헤드')).toBeUndefined();
+    expect(has('매직 샤코')).toBeUndefined();
+  });
+  it('type search: best of target bases, excluded types (바바·드루 투구) ignored', () => {
+    expect(has('매직 뚜껑')?.check.defenseMax).toBe(747);
+  });
+});
+
 describe('item slang search', () => {
   it('콜블·페블·아칸·세크갑·뚜껑', () => {
     const first = (q: string) => quickAppraise(catalog, userRules, q).items.map((i) => i.label.ko);

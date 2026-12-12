@@ -157,6 +157,7 @@ describe('core row', () => {
       ['내회', 'suffix'],
       ['라르주크 2소켓', undefined],
       ['에테', undefined],
+      ['방어 711+', undefined],
     ]);
     expect(tags[0]!.full).toMatch(/^접두: /);
   });
