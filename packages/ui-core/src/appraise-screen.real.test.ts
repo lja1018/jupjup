@@ -204,12 +204,14 @@ describe('crafted rules', () => {
   });
   it('크랩 벨트: required + preferred options, one tag per option', () => {
     const g = itemGroup(screen('크랩 벨트').groups);
-    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트']);
-    const [ow, gold] = g.items;
+    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트', '캐스터 + 패힛 17+ (24)']);
+    const [ow, gold, caster] = g.items;
     expect(rowsOf(section(ow!.detail, 'core'))).toEqual([['필수', ['블러드', '상악 10', '패힛 24']]]);
     const tags = (x: typeof ow, role: Section['role']) => section(x!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(tags(ow, 'extras')).toEqual(['힘 20+ (30)', '피 40+ (80)', '파레 20+ (30)', '라레 20+ (30)', '콜레 20+ (30)', '포레 20+ (30)', '라흡 3', '방상 200']);
     expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
+    expect(tags(caster, 'core')).toEqual(['캐스터', '패힛 17+ (24)']);
+    expect(tags(caster, 'extras')).toEqual(['패캐 10', '힘 20+ (30)', '피 50+ (60)', '삥', '파레 25+ (30)', '라레 25+ (30)', '콜레 25+ (30)', '포레 25+ (30)', '중감 25']);
   });
   it('크랩 장갑: 강타장', () => {
     const g = itemGroup(screen('크랩 장갑').groups);

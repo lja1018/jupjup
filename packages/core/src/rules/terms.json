@@ -185,6 +185,7 @@
     {"term": "광패", "meaning": "직업별 필요 수치 이상을 만족하는 패캐 — 바바 15, 어쌔 17, 아마·드루 19, 네크·팔라·소서 20 (사용자, 2026-12-12)", "stats": [{"stat": "item_fastercastrate"}]},
     {"term": "광패아뮬", "meaning": "캐스터 크래프트 목걸이 직업 기술 +2 + 광패 (사용자, 2026-12-12)", "stats": []},
     {"term": "체라", "meaning": "공격 시 연쇄 번개 (Chain Lightning)", "stats": [{"stat": "item_skillonattack", "param": 53}]},
+    {"term": "마쟁", "meaning": "마나 재생 % (Regenerate Mana) (사용자, 2026-12-13)", "stats": [{"stat": "manarecoverybonus"}]},
     {"term": "해슴딘", "meaning": "해머 + 스마이트 팔라딘 (PK) — 뜻 확인 필요", "stats": []},
     {"term": "치타", "meaning": "치명타 확률 (Deadly Strike)", "stats": [{"stat": "item_deadlystrike"}]},
     {"term": "본넥", "meaning": "뼈 네크로맨서 (뼈 창·뼈 영혼 빌드)", "stats": []},
