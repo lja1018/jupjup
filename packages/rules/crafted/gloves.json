@@ -31,7 +31,7 @@
     "wanted": [
       { "stat": "item_addskill_tab", "param": 0, "min": 2, "best": 2 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
-      { "stat": "item_manaafterkill", "min": 2, "best": 3 }
+      { "stat": "item_manaafterkill", "min": 3, "best": 3 }
     ],
     "tier": "A",
     "use": "원소마",
@@ -60,7 +60,7 @@
     "wanted": [
       { "stat": "item_addskill_tab", "param": 2, "min": 2, "best": 2 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
-      { "stat": "item_manaafterkill", "min": 2, "best": 3 }
+      { "stat": "item_manaafterkill", "min": 3, "best": 3 }
     ],
     "tier": "A",
     "use": "자벨마",
@@ -86,13 +86,12 @@
     "id": "crafted-gloves-caster-res3",
     "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
     "wanted": [
-      { "stat": "item_manaafterkill", "min": 2, "best": 3 },
+      { "stat": "item_manaafterkill", "min": 3, "best": 3 },
       {
         "stat": "fireresist",
         "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
         "sumMinCount": 3,
-        "min": 90,
-        "best": 90
+        "min": 1
       }
     ],
     "tier": "A",
