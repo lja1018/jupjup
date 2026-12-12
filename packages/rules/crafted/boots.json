@@ -68,5 +68,27 @@
         "any": [{ "stat": "dexterity", "min": 9, "best": 9 }, { "stat": "item_magicbonus", "min": 25, "best": 25 }]
       }
     ]
+  },
+  {
+    "id": "crafted-boots-caster-lres32",
+    "target": { "types": ["boot"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [{ "stat": "lightresist", "min": 32, "best": 40 }],
+    "tier": "A",
+    "note": "실제 예시 1: 30달려 10패힛 12마나 37라레 10마쟁 4최대마나 (으뜸에 가까운 라레와 쌍패(달려+패힛), 실속을 다 갖춘 매물). 실제 예시 2: 30달려 11마나 25중감 39파레 32라레 9마쟁 5최대마나 (파레 거의 최대에 라레까지 든든하고 중감에 달려까지, 굉장히 비쌈).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 32, "best": 40 },
+          { "stat": "poisonresist", "min": 32, "best": 40 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastergethitrate", "min": 10, "best": 10 },
+          { "stat": "dexterity", "min": 9, "best": 9 },
+          { "stat": "item_halffreezeduration", "min": 1 }
+        ]
+      }
+    ]
   }
 ]
