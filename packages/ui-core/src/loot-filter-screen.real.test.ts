@@ -43,6 +43,7 @@ describe('전리품 필터 설문', () => {
     expect(titles).toEqual(expect.arrayContaining(['매직 양손 도끼', '매직 한손 도끼', '레어 양손 검', '노멀·상급 갑옷']));
     expect(titles.indexOf('매직 갑옷')).toBeLessThan(titles.indexOf('레어 갑옷'));
     expect(new Set(titles).size).toBe(titles.length);
+    expect(titles.filter((t) => /[A-Za-z]/.test(t))).toEqual([]); // 한글 이름이 빠진 유형 없음
     // 전부 그대로 답하면 "예" 와 같은 필터
     expect(choose(s, 'finish').copy).toBe(choose(walk(['begin']), 'yes').copy);
   });
