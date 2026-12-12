@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { bundledCatalog } from '../bundled';
 import { userRules } from '../rules/load-rules.test-helper';
 import type { Rule } from '../rules/rule';
-import { buildLootFilter, isFilterableBase, isOverridden, isShown, lootFilterBases, mergeLootFilter, parseLootFilterOverrides, setShown, type LootFilterOverrides } from './build';
+import { buildLootFilter, isFilterableBase, isOverridden, isShown, lootFilterBases, mergeLootFilter, parseLootFilterOverrides, resetShown, setShown, type LootFilterOverrides } from './build';
 import { formatLootFilter, parseLootFilter, type LootFilter } from './format';
 
 const catalog = bundledCatalog();
@@ -91,9 +91,13 @@ describe('사용자가 고른 제외·추가', () => {
     expect(setShown([corona], 'magic', true, o)).toEqual({});
   });
 
-  test('저장된 글자 읽기: 깨졌거나 모르는 값은 버린다', () => {
-    expect(parseLootFilterOverrides('{"magic:urn":false,"x":1}')).toEqual({ 'magic:urn': false });
-    for (const t of [undefined, null, '', '[]', '깨짐', 'null']) expect(parseLootFilterOverrides(t)).toEqual({});
+  test('resetShown: 그 베이스·등급만 되돌린다', () => {
+    expect(resetShown([corona], 'magic', { 'magic:urn': false, 'rare:urn': true, 'magic:uap': true })).toEqual({ 'rare:urn': true, 'magic:uap': true });
+  });
+
+  test('저장된 값 읽기: 모르는 값은 버린다', () => {
+    expect(parseLootFilterOverrides({ 'magic:urn': false, x: 1 })).toEqual({ 'magic:urn': false });
+    for (const v of [undefined, null, [], '글자']) expect(parseLootFilterOverrides(v)).toEqual({});
   });
 });
 

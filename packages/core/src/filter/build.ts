@@ -59,21 +59,30 @@ export interface LootFilterBase {
   rules: Record<LootFilterGroupId, Rule[]>;
 }
 
-/** 모든 장비 베이스의 기본값. 베이스마다 규칙을 판정해 느리므로(약 1초) 규칙이 바뀔 때만 다시 계산한다 */
-export function lootFilterBases(catalog: Catalog, rules: Rule[]): LootFilterBase[] {
+/**
+ * 모든 장비 베이스의 기본값. 베이스마다 규칙을 판정해 느리므로(1초 이상) 규칙이 바뀔 때만 다시 계산한다.
+ * 하나씩 내주므로 화면은 중간에 쉬면서 진행률을 그릴 수 있다.
+ */
+export function* eachLootFilterBase(catalog: Catalog, rules: Rule[]): Generator<{ base: LootFilterBase; done: number; total: number }> {
   const expanded = expandRules(rules);
-  return catalog.data.bases.filter(isFilterableBase).flatMap((base) => {
+  const targets = catalog.data.bases.filter(isFilterableBase).flatMap((base) => {
     const types = catalog.baseTypes(base);
     const part = PARTS.find((p) => types.has(p));
-    if (!part) return [];
+    return part ? [{ code: base.code, part }] : [];
+  });
+  for (const [i, { code, part }] of targets.entries()) {
     const holding = (quality: FilterQuality) => {
-      const query = { baseCode: base.code, quality };
+      const query = { baseCode: code, quality };
       const possible = possibleAffixes(catalog, query);
       return expanded.filter((r) => ruleApplies(catalog, r, possible.types, quality, query) && checkRuleWith(catalog, possible, r, query).ok);
     };
     const byGroup = LOOT_FILTER_GROUPS.map((g) => [g.id, g.qualities.flatMap(holding)]);
-    return [{ code: base.code, part, rules: Object.fromEntries(byGroup) as LootFilterBase['rules'] }];
-  });
+    yield { base: { code, part, rules: Object.fromEntries(byGroup) as LootFilterBase['rules'] }, done: i + 1, total: targets.length };
+  }
+}
+
+export function lootFilterBases(catalog: Catalog, rules: Rule[]): LootFilterBase[] {
+  return [...eachLootFilterBase(catalog, rules)].map((x) => x.base);
 }
 
 /** 사용자가 기본값과 다르게 고른 것만: "묶음:베이스 코드" → 보임(true)·숨김(false). 그대로 JSON 으로 저장한다 */
@@ -101,15 +110,16 @@ export function setShown(bases: LootFilterBase[], group: LootFilterGroupId, show
   return out;
 }
 
-/** 저장된 글자 → 고른 것. 깨졌으면 빈 값 */
-export function parseLootFilterOverrides(text: string | null | undefined): LootFilterOverrides {
-  try {
-    const json: unknown = JSON.parse(text ?? '{}');
-    if (typeof json !== 'object' || json === null || Array.isArray(json)) return {};
-    return Object.fromEntries(Object.entries(json).filter((e): e is [string, boolean] => typeof e[1] === 'boolean'));
-  } catch {
-    return {};
-  }
+/** 고른 것을 지우고 기본값으로 */
+export function resetShown(bases: LootFilterBase[], group: LootFilterGroupId, overrides: LootFilterOverrides): LootFilterOverrides {
+  const keys = new Set(bases.map((b) => overrideKey(group, b.code)));
+  return Object.fromEntries(Object.entries(overrides).filter(([k]) => !keys.has(k)));
+}
+
+/** 저장된 값 → 고른 것. 모르는 값은 버린다 */
+export function parseLootFilterOverrides(value: unknown): LootFilterOverrides {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter((e): e is [string, boolean] => typeof e[1] === 'boolean'));
 }
 
 export function buildLootFilter(catalog: Catalog, bases: LootFilterBase[], overrides: LootFilterOverrides = {}, name = '줍줍'): LootFilter {
