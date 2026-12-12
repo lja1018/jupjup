@@ -1,7 +1,13 @@
 [
   {
     "id": "magic-helm-max-def-eth",
-    "target": { "types": ["helm"], "qualities": ["magic"], "ethereal": true, "excludeTypes": ["circ", "phlm", "pelt"] },
+    "target": {
+      "types": ["helm"],
+      "qualities": ["magic"],
+      "ethereal": true,
+      "excludeTypes": ["circ", "phlm", "pelt"],
+      "baseTiers": ["elite"]
+    },
     "wanted": [
       { "stat": "item_armor_percent", "min": 200, "best": 200 },
       { "stat": "item_replenish_durability", "min": 1 }
