@@ -136,3 +136,14 @@ describe('pinned type notes', () => {
     expect(pin.children!.map((c) => c.text.split(':')[0])).toEqual(['자벨마', '소서', '본넥']);
   });
 });
+
+describe('extras dedupe', () => {
+  it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
+    const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['있으면 좋은 옵션', ['명중률 보너스', '패힛 10', '2소켓']]]);
+  });
+  it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
+    const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
+    expect(tags).toContain('공속 40 + 칼날 방패 3+');
+  });
+});

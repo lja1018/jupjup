@@ -451,6 +451,14 @@ export function createFormatter(catalog: Catalog) {
       extraOf.set(v, key);
       if (extra.length && !seen.has(key) && seen.add(key)) extras.push(extra);
     }
+    // 더 작은 조합들로 이미 다 보이는 조합은 생략 ([A] [B] 가 있으면 [A + B] 는 중복) — ★ 인기 조합은 남긴다
+    const keys = extras.map((e) => new Set(e.map((o) => o.text)));
+    const compact = extras.filter((e, i) => {
+      const k = keys[i]!;
+      if (k.size < 2 || e.some((o) => o.popular)) return true;
+      const covered = new Set(keys.filter((s, j) => j !== i && s.size < k.size && [...s].every((x) => k.has(x))).flatMap((s) => [...s]));
+      return ![...k].every((x) => covered.has(x));
+    });
     // 메모: 모든 규칙에 공통이면 그대로, 일부 조합에만 있으면 "그 조합: 메모"
     const all = [...(f.root ? [f.root] : []), ...f.variants];
     const split = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
@@ -462,7 +470,7 @@ export function createFormatter(catalog: Catalog) {
       if (owners.length === all.length || ofs.has('')) notes.push({ text: n });
       else for (const o of ofs) notes.push({ text: n, ...(o ? { of: o } : {}) });
     }
-    return { core, extras, notes };
+    return { core, extras: compact, notes };
   }
 
   /** 룬워드 화면 데이터: 룬·소켓·종류·추가 패치·옵션 + 뼈대(용도에 이 룬워드가 적힌 규칙) */
