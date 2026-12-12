@@ -235,7 +235,9 @@ function sumSources(possible: PossibleAffixesResult, c: ModCondition, fixed: Sta
     if (out.length > 2000) return;
     if (i === per.length) {
       const sum = pick.reduce((a, p) => a + p.stat.max * p.w, baseSum);
-      const lines = new Set([...base, ...pick.map((p) => p.stat)].map((s) => s.stat)).size;
+      const byStat = new Map<string, number>();
+      for (const s of [...base, ...pick.map((p) => p.stat)]) byStat.set(s.stat, (byStat.get(s.stat) ?? 0) + s.max);
+      const lines = [...byStat.values()].filter((v) => c.sumLineMin === undefined || v >= c.sumLineMin).length;
       if (lines >= (c.sumMinCount ?? 1) && (c.min === undefined || sum >= c.min)) out.push({ kind: 'sum', parts: pick.map(({ affix, stat }) => ({ affix, stat })), ...(base.length ? { fixed: base } : {}) });
       return;
     }

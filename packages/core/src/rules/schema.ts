@@ -25,12 +25,17 @@ export const ModConditionSchema = z
     sumStats: z.array(nonEmpty).min(2).optional(),
     sumWeights: z.array(z.number().positive()).optional(),
     sumMinCount: z.number().int().min(1).optional(),
+    sumLineMin: z.number().int().min(1).optional(),
     chance: z.number().int().min(1).max(100).optional(),
   })
   .strict()
   .refine((c) => c.min === undefined || c.max === undefined || c.min <= c.max, {
     message: 'min 이 max 보다 큼',
     path: ['min'],
+  })
+  .refine((c) => c.sumLineMin === undefined || c.sumStats !== undefined, {
+    message: 'sumLineMin 은 sumStats 가 있어야 함',
+    path: ['sumLineMin'],
   }) satisfies z.ZodType<ModCondition>;
 
 export const RuleTargetSchema = z

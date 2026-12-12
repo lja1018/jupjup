@@ -315,6 +315,16 @@ export function createFormatter(catalog: Catalog) {
       (short && param === undefined ? SHORT_LABELS[stat] : undefined) ?? t(statLabel(catalog, stat, param), mode);
     const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
     if (c.sumStats && c.sumWeights) return formatWeighted(c, mode, short);
+    // 줄마다 최소치: "단일레지 20+" / "단일레지 30 2줄" (정확한 명칭은 어느 옵션인지까지)
+    if (c.sumStats && c.sumLineMin !== undefined) {
+      const isRes = c.sumStats.length === 4 && c.sumStats.every((x) => RES.includes(x));
+      const names = short && isRes ? '단일레지' : c.sumStats.map((x) => label(x)).join('/');
+      const top = c.best === c.sumLineMin;
+      const n = c.sumMinCount ?? 1;
+      if (short) return `${names} ${c.sumLineMin}${top ? '' : '+'}${n > 1 ? ` ${n}줄` : ''}${!top && c.best !== undefined ? ` (으뜸 ${c.best})` : ''}`;
+      const value = top ? `${c.sumLineMin} (으뜸)` : `${c.sumLineMin}+${c.best !== undefined ? ` (으뜸 ${c.best})` : ''}`;
+      return `${names} 중 ${n}줄 이상, 각각 ${value}`;
+    }
     const resSum = short && c.sumStats?.every((x) => RES.includes(x));
     const name = resSum
       ? c.sumStats!.length === 4

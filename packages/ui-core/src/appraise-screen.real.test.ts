@@ -192,4 +192,21 @@ describe('crafted rules', () => {
     expect(core.rows[0]!.tags!.map((x) => x.text)).toEqual(['캐스터', '패캐 20', '마나 20+']);
     expect(core.rows[0]!.tags![0]!.full).toBe('캐스터 크래프트');
   });
+  it('크랩 벨트: blood belt combos in one card, gold find belt apart', () => {
+    const g = itemGroup(screen('크랩 벨트').groups);
+    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트']);
+    const [ow, gold] = g.items;
+    expect(rowsOf(section(ow!.detail, 'core'))).toEqual([['필수', ['블러드', '상악 10', '패힛 24']]]);
+    const tags = (x: typeof ow, role: Section['role']) => section(x!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
+    expect(tags(ow, 'extras')).toEqual([
+      '라흡 3 + 피 80 + 방상 200 + 단일레지 30',
+      '라흡 3 + 피 80 + 단일레지 30 + 힘 30',
+      '라흡 3 + 피 80 + 단일레지 30 2줄',
+      '라흡 3 + 단일레지 30 2줄 + 힘 30',
+      '단일레지 20+ (으뜸 30) + 힘 25+ (으뜸 30)',
+      '피 50+ (으뜸 80) + 단일레지 20+ (으뜸 30)',
+      '피 40+ (으뜸 80) + 힘 20+ (으뜸 30)',
+    ]);
+    expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
+  });
 });

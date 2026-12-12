@@ -44,6 +44,8 @@ export interface ModCondition {
   sumWeights?: number[];
   /** 합계 조건에서 최소 몇 줄(서로 다른 스탯)이 붙어야 하는지. 예: 레지 2줄 */
   sumMinCount?: number;
+  /** 합계 대신 줄마다 최소치: sumStats 중 sumMinCount 줄(기본 1)이 각각 이 값 이상. 예: 단일레지 30 2줄. best 도 한 줄 기준 */
+  sumLineMin?: number;
   /** 스킬 발동 옵션의 최소 확률 % (예: 체라 = 연쇄 번개 8%). 레벨은 min/max */
   chance?: number;
 }
