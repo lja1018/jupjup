@@ -44,10 +44,10 @@
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
           { "stat": "lifedrainmindam", "min": 3, "best": 3 },
-          { "stat": "lightresist", "min": 28, "best": 30 },
-          { "stat": "fireresist", "min": 28, "best": 30 },
-          { "stat": "coldresist", "min": 28, "best": 30 },
-          { "stat": "poisonresist", "min": 28, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_halffreezeduration", "min": 1 }
         ]
@@ -70,10 +70,10 @@
       {
         "tier": "A",
         "any": [
-          { "stat": "lightresist", "min": 28, "best": 30 },
-          { "stat": "fireresist", "min": 28, "best": 30 },
-          { "stat": "coldresist", "min": 28, "best": 30 },
-          { "stat": "poisonresist", "min": 28, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
           { "stat": "manadrainmindam", "min": 3, "best": 3 },
