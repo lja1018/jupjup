@@ -4,3 +4,5 @@ Fire Bolt	36	sor	fire bolt	1
 Ice Bolt	39	sor	ice bolt	1
 Hidden	40	sor		1
 Summon Tainted	376	war	summon tainted	12
+Test Morph	350		test morph	0
+Unused Monster Skill	351			0

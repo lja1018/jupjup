@@ -1,0 +1,4 @@
+name	code
+ring	rin
+Circlet	ci0
+Unknown	zzz

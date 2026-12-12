@@ -1,8 +1,10 @@
-Stat	*ID	Send Other	Signed	Send Bits	Send Param Bits	Save Bits	Save Add	Save Param Bits	ValShift	Encode	descpriority	descfunc	descval	descstrpos	descstrneg	descstr2	dgrp	dgrpfunc	dgrpval	dgrpstrpos	dgrpstrneg	dgrpstr2	*eol
-strength	0		1			8	32				67	1	1	ModStr1a	ModStr1a								0
-maxhp	7		1			9	32		8		59	1	1	ModStr1u	ModStr1u								0
-fireresist	39		1			8	50				36	4	2	ModStr1j	ModStr1j		1	4	2	strModAllResistances	strModAllResistances		0
-lightresist	41		1			8	50				34	4	2	ModStr1l	ModStr1l		1	4	2	strModAllResistances	strModAllResistances		0
-coldresist	43		1			8	50				32	4	2	ModStr1k	ModStr1k		1	4	2	strModAllResistances	strModAllResistances		0
-poisonresist	45		1			8	50				30	4	2	ModStr1m	ModStr1m		1	4	2	strModAllResistances	strModAllResistances		0
-item_fasterattackrate	93		1			7	20				145	4	1	ModStr4m	ModStr4m								0
+Stat	*ID	Send Other	Signed	Send Bits	Send Param Bits	Save Bits	Save Add	Save Param Bits	ValShift	Encode	descpriority	descfunc	descval	descstrpos	descstrneg	descstr2	dgrp	dgrpfunc	dgrpval	dgrpstrpos	dgrpstrneg	dgrpstr2	op	op param	op base	*eol
+strength	0		1			8	32				67	1	1	ModStr1a	ModStr1a											0
+maxhp	7		1			9	32		8		59	1	1	ModStr1u	ModStr1u											0
+fireresist	39		1			8	50				36	4	2	ModStr1j	ModStr1j		1	4	2	strModAllResistances	strModAllResistances					0
+lightresist	41		1			8	50				34	4	2	ModStr1l	ModStr1l		1	4	2	strModAllResistances	strModAllResistances					0
+coldresist	43		1			8	50				32	4	2	ModStr1k	ModStr1k		1	4	2	strModAllResistances	strModAllResistances					0
+poisonresist	45		1			8	50				30	4	2	ModStr1m	ModStr1m		1	4	2	strModAllResistances	strModAllResistances					0
+item_fasterattackrate	93		1			7	20				145	4	1	ModStr4m	ModStr4m											0
+item_skillonhit	198																									0
+item_tohit_perlevel	224																						2	1	level	0

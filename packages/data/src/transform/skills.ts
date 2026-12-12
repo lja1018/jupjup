@@ -1,4 +1,4 @@
-import type { SkillRecord, SkillTabRecord } from '../schema.ts';
+import type { AffixModRecord, ItemSkillRecord, PropertyRecord, SkillRecord, SkillTabRecord } from '../schema.ts';
 import { int, isSeparatorRow, optInt, str, type TsvTable } from '../tsv.ts';
 import type { TransformContext } from './context.ts';
 
@@ -28,6 +28,45 @@ export function transformSkills(skills: TsvTable, skillDesc: TsvTable, ctx: Tran
       reqLevel: int(row, 'reqlevel'),
     });
   });
+  return out;
+}
+
+/** Properties func 중 param 이 스킬인 것: 11 발동, 19 충전, 22 오라·클래스 무관 기술 */
+const SKILL_PARAM_FUNCS = new Set([11, 19, 22]);
+
+/**
+ * 아이템 옵션(mods)이 가리키는 스킬 중 클래스 트리(known)에 없는 것.
+ * 원본은 스킬을 이름(대소문자 섞임) 또는 ID 로 적는다.
+ */
+export function transformItemSkills(
+  skills: TsvTable,
+  skillDesc: TsvTable,
+  known: SkillRecord[],
+  properties: PropertyRecord[],
+  mods: AffixModRecord[],
+  ctx: TransformContext,
+): ItemSkillRecord[] {
+  const skillProps = new Set(properties.filter((p) => p.stats.some((s) => SKILL_PARAM_FUNCS.has(s.func))).map((p) => p.code));
+  const wanted = new Set<string>();
+  for (const m of mods) if (m.param !== undefined && skillProps.has(m.property)) wanted.add(m.param.toLowerCase());
+  for (const k of known) {
+    wanted.delete(String(k.id));
+    wanted.delete(k.skill.toLowerCase());
+  }
+
+  const desc = new Map(skillDesc.rows.map((r) => [str(r, 'skilldesc').toLowerCase(), r]));
+  const out: ItemSkillRecord[] = [];
+  skills.rows.forEach((row, rowIndex) => {
+    if (isSeparatorRow(row, 'skill')) return;
+    const skill = str(row, 'skill');
+    const id = optInt(row, '*id') ?? rowIndex;
+    const byId = wanted.delete(String(id));
+    const byName = wanted.delete(skill.toLowerCase());
+    if (!byId && !byName) return;
+    const d = desc.get(str(row, 'skilldesc').toLowerCase());
+    out.push({ id, skill, name: ctx.name(d ? str(d, 'str name') : '', skill, `Skills ${id}`) });
+  });
+  for (const w of wanted) ctx.warn(`itemSkills: 아이템 옵션의 스킬 "${w}" 없음`);
   return out;
 }
 
