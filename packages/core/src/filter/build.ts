@@ -15,7 +15,8 @@ import type { FilterRarity, LootFilter, LootFilterRule } from './format';
  * 그 베이스·등급에서 성립할 수 있는 규칙이 하나라도 있으면 보이고, 하나도 없으면 숨긴다.
  *
  * 게임 동작 (사용자 확인 2026-12-12):
- * - 기본은 보임. 보이기(show)는 위에서 숨긴 것을 아래에서 다시 보이게 할 때만 뜻이 있다 (아래 규칙이 위 규칙을 덮음)
+ * - 기본은 보임. 보이기(show)는 위에서 숨긴 것을 아래에서 다시 보이게 할 때 쓴다.
+ *   겹칠 때 아래 규칙이 이기는지, 위치와 무관하게 보이기가 이기는지는 미확인 (TODO.md)
  * - 한 규칙 안에서 희귀도·품질·장비 영역은 AND → "등급마다 숨길 베이스가 다르다"는 규칙 하나로 못 적어서 등급 묶음별로 나눈다
  *
  * 숨김(hide) 규칙만 만든다 — 숨길 조합을 정확히 적으므로 보이기가 필요 없고 만든 규칙끼리는 순서가 상관없다.
@@ -98,7 +99,7 @@ export function isNonEquipmentRule(catalog: Catalog, rule: LootFilterRule): bool
   });
 }
 
-/** 쓰던 필터의 장비 외 규칙(원래 순서 — 숨기기 아래 보이기가 유지되게) + 줍줍이 만든 장비 규칙 (아래쪽이 우선이라 뒤에) */
+/** 쓰던 필터의 장비 외 규칙(원래 순서 — 숨기기 아래 보이기가 유지되게) + 줍줍이 만든 장비 규칙. 서로 다루는 아이템이 겹치지 않는다 */
 export function mergeLootFilter(catalog: Catalog, existing: LootFilter, generated: LootFilter): LootFilter {
   return { ...generated, rules: [...existing.rules.filter((r) => isNonEquipmentRule(catalog, r)), ...generated.rules] };
 }

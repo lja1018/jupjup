@@ -88,7 +88,7 @@ describe('필터 글자', () => {
     for (const s of ['', '모너크', '{}', '[1]', '{"name":"a","rules":[{}]}']) expect(parseLootFilter(s)).toBeUndefined();
   });
 
-  test('합치기: 숨기기 아래 보이기 순서를 지키고 장비 규칙은 맨 아래 (아래 규칙이 우선)', () => {
+  test('합치기: 숨기기 아래 보이기 순서를 지키고 장비 규칙은 맨 아래', () => {
     const base = { enabled: true, filterEtherealSocketed: false };
     const mine: LootFilter = {
       name: 'mine',
