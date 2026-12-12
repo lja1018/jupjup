@@ -159,7 +159,7 @@ const TIER_RANK = { S: 0, A: 1, B: 2 } as const;
 
 /** 규칙 조건을 비교용 키 집합으로 (옵션 + 소켓·에테·방어·대상 아이템) */
 function conditionKeys(r: Rule): Set<string> {
-  const keys = r.wanted.map((w) => JSON.stringify([w.stat, w.param, w.min, w.max, w.sumStats, w.sumMinCount, w.sumLineMin, w.chance]));
+  const keys = r.wanted.map((w) => JSON.stringify([w.stat, w.param, w.min, w.max, w.sumStats, w.sumMinCount, w.chance]));
   if (r.sockets) keys.push(`sockets:${r.sockets.min}-${r.sockets.max}${r.sockets.orNone ? ':none' : ''}`);
   if (r.target.ethereal) keys.push('eth');
   if (r.target.crafts) keys.push(`crafts:${[...r.target.crafts].sort().join(',')}`);

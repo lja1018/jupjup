@@ -62,15 +62,6 @@ describe('crafted: fixed mods', () => {
     expect(two.kind === 'sum' && two.parts[0]!.stat.stat).not.toBe('fireresist');
   });
 
-  it('sumLineMin: every counted line must reach the value on its own', () => {
-    const lines = (sumLineMin: number, sumMinCount?: number): ModCondition[] => [{ stat: 'fireresist', sumStats: RES, sumLineMin, ...(sumMinCount ? { sumMinCount } : {}) }];
-    expect(check('belt', lines(30, 2)).ok).toBe(true);
-    expect(check('belt', lines(31), { crafts: ['blood'] }).ok).toBe(false); // 합계였다면 두 줄로 가능
-    expect(check('belt', lines(40)).crafts).toEqual(['safety']); // 독 접사 30 + 고정 10
-    expect(check('belt', lines(30, 4)).ok).toBe(false); // 접두 3개까지
-    expect(check('boot', lines(50), { crafts: ['safety'] }).ok).toBe(true); // 화염 접사 40 + 고정 10
-  });
-
   it('other qualities are untouched', () => {
     expect(checkRule(catalog, rule('belt', [{ stat: FCR, min: 5 }], { qualities: ['rare'] }), { typeCode: 'belt', quality: 'rare' }).ok).toBe(false);
     expect(possibleAffixes(catalog, { typeCode: 'amul', quality: 'rare' }).crafts).toBeUndefined();
