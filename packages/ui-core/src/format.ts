@@ -15,6 +15,7 @@ import {
   typeLabel,
   uniqueStats,
   type Catalog,
+  type CraftFamily,
   type DisplayMode,
   type Element,
   type HitFamily,
@@ -49,6 +50,14 @@ export const QUALITY_LABEL: Record<string, LocalizedText> = {
   runeword: { ko: '룬워드', en: 'Runeword' },
 };
 
+/** 크래프트 종류 */
+export const CRAFT_LABEL: Record<CraftFamily, LocalizedText> = {
+  hitpower: { ko: '히트파워', en: 'Hit Power' },
+  blood: { ko: '블러드', en: 'Blood' },
+  caster: { ko: '캐스터', en: 'Caster' },
+  safety: { ko: '세이프티', en: 'Safety' },
+};
+
 /** 접사 transformcolor 코드 → 표시 이름 (색 이름은 근사) */
 export const COLOR_LABEL: Record<string, string> = {
   whit: '흰색', lgry: '연회색', dgry: '진회색', blac: '검정', lblu: '연파랑', dblu: '진파랑', cblu: '하늘색',
@@ -56,10 +65,11 @@ export const COLOR_LABEL: Record<string, string> = {
   dyel: '진노랑', lgld: '연금색', dgld: '진금색', lpur: '연보라', dpur: '진보라', oran: '주황', bwht: '밝은 흰색',
 };
 
-/** 옵션 출처 종류: 접두사·접미사·오토 모드·상급 모드·스태프 모드·라르주크 소켓 */
-export type ConditionSlot = 'prefix' | 'suffix' | 'auto' | 'superior' | 'staff' | 'larzuk';
-export const SLOT_ORDER: ConditionSlot[] = ['prefix', 'suffix', 'auto', 'superior', 'staff', 'larzuk'];
+/** 옵션 출처 종류: 크래프트 고정 옵션·접두사·접미사·오토 모드·상급 모드·스태프 모드·라르주크 소켓 */
+export type ConditionSlot = 'craft' | 'prefix' | 'suffix' | 'auto' | 'superior' | 'staff' | 'larzuk';
+export const SLOT_ORDER: ConditionSlot[] = ['craft', 'prefix', 'suffix', 'auto', 'superior', 'staff', 'larzuk'];
 export const SLOT_LABEL: Record<ConditionSlot, string> = {
+  craft: '고정',
   prefix: '접두',
   suffix: '접미',
   auto: '오토',
@@ -121,7 +131,7 @@ export interface SlotRow {
   items: SlotItem[];
 }
 
-const SLOT_ROW_ORDER = ['prefix', 'suffix', 'auto', 'superior', 'staff', 'larzuk', 'combo', 'other'] as const;
+const SLOT_ROW_ORDER = ['craft', 'prefix', 'suffix', 'auto', 'superior', 'staff', 'larzuk', 'combo', 'other'] as const;
 
 const joinItems = (g: ConditionLine[]): SlotItem => {
   const els = [...new Set(g.map((c) => c.element))];
@@ -345,7 +355,7 @@ export function createFormatter(catalog: Catalog) {
     const byAffix = new Map<string, number>();
     rule.wanted.forEach((c, i) => {
       const src = check?.assignment?.[i];
-      const key = src?.kind === 'affix' && !src.plus ? src.affix.affix.id : undefined;
+      const key = src?.kind === 'affix' && !src.plus && !src.fixed ? src.affix.affix.id : undefined;
       const unmet = check?.unmet.includes(i) ?? false;
       const at = key !== undefined ? byAffix.get(key) : undefined;
       if (at !== undefined) members[at]!.push(c);
@@ -375,6 +385,10 @@ export function createFormatter(catalog: Catalog) {
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);
     const sorted = out.map((l, i) => [l, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([l]) => l);
+    if (rule.target.crafts) {
+      const text = rule.target.crafts.map((x) => t(CRAFT_LABEL[x], mode)).join('/');
+      sorted.unshift({ text, full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
+    }
     if (rule.target.items?.length) {
       const it = rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join('/');
       sorted.unshift({ text: it, full: it, unmet: false });
@@ -401,8 +415,11 @@ export function createFormatter(catalog: Catalog) {
 
   /** 출처 종류 (합계·오토 합산은 여러 개) */
   function sourceSlots(s: NonNullable<RuleCheck['assignment']>[number]): ConditionSlot[] {
-    const kinds =
-      s.kind === 'affix' ? [s.affix, ...(s.plus ? [s.plus.affix] : [])].map((a) => a.affix.kind) : s.kind === 'sum' ? s.parts.map((p) => p.affix.affix.kind) : ['staff' as const];
+    const kinds: ConditionSlot[] =
+      s.kind === 'affix' ? [s.affix, ...(s.plus ? [s.plus.affix] : [])].map((a) => a.affix.kind)
+      : s.kind === 'sum' ? s.parts.map((p) => p.affix.affix.kind)
+      : [s.kind === 'craft' ? 'craft' : 'staff'];
+    if ((s.kind === 'affix' && s.fixed) || (s.kind === 'sum' && s.fixed?.length)) kinds.push('craft');
     return [...new Set(kinds)].sort((a, b) => SLOT_ORDER.indexOf(a) - SLOT_ORDER.indexOf(b));
   }
 
@@ -410,7 +427,7 @@ export function createFormatter(catalog: Catalog) {
   function sourceNames(s: NonNullable<RuleCheck['assignment']>[number], mode: DisplayMode): string {
     if (s.kind === 'affix') return [s.affix, ...(s.plus ? [s.plus.affix] : [])].map((a) => t(a.affix.name, mode)).join(' + ');
     if (s.kind === 'sum') return [...new Set(s.parts.map((p) => t(p.affix.affix.name, mode)))].join(' + ');
-    return ''; // 스태프 모드는 뱃지로 충분
+    return ''; // 스태프 모드·크래프트 고정 옵션은 뱃지로 충분
   }
 
   /** 성립 예시: 어떤 접사(스태프 모드)로 채우는지 — "잔인한 + 속도의" */
@@ -422,7 +439,9 @@ export function createFormatter(catalog: Catalog) {
           ? [t(s.affix.affix.name, mode), ...(s.plus ? [t(s.plus.affix.affix.name, mode)] : [])]
           : s.kind === 'sum'
             ? s.parts.map((p) => t(p.affix.affix.name, mode))
-            : [`스태프 모드 ${t(catalog.skill(s.skillId)?.name ?? { ko: String(s.skillId), en: String(s.skillId) }, mode)}`],
+            : s.kind === 'craft'
+              ? ['고정 옵션']
+              : [`스태프 모드 ${t(catalog.skill(s.skillId)?.name ?? { ko: String(s.skillId), en: String(s.skillId) }, mode)}`],
       )
       .filter((v, i, a) => a.indexOf(v) === i)
       .join(' + ');

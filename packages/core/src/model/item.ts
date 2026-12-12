@@ -9,6 +9,9 @@ export type Quality =
   | 'unique'
   | 'runeword';
 
+/** 크래프트 종류: 히트파워 / 블러드 / 캐스터 / 세이프티 */
+export type CraftFamily = 'hitpower' | 'blood' | 'caster' | 'safety';
+
 /** 장착 부위 */
 export type Slot =
   | 'head'

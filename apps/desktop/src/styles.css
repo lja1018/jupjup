@@ -63,6 +63,7 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .slot.prefix { background: #dbe8ff; color: #1d4fa8; }
 .slot.suffix { background: #e6dcff; color: #5b2fa8; }
 .slot.auto, .slot.superior { background: #ffe9cc; color: #8a5200; }
+.slot.craft { background: #ffe9cc; color: #8a5200; }
 .slot.staff { background: #d9f2e1; color: #1f6b3a; }
 .slot.affix { background: transparent; color: var(--muted, #777); border: 1px solid var(--line); }
 .slot.quality { background: transparent; color: var(--q-light); border: 1px solid var(--q-light); font-weight: 600; }

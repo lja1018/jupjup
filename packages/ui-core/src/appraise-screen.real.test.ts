@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import type { TypeNote } from '@jupjup/core';
+import type { Rule, TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -178,5 +178,18 @@ describe('defense table', () => {
   it('base search: no table', () => {
     const it = itemGroup(screen('매직 코로나').groups).items.find((x) => x.title === '극딮 뚜껑')!;
     expect(section(it.detail, 'defense')).toBeUndefined();
+  });
+});
+
+describe('crafted rules', () => {
+  it('shows the craft family with the required options, total value for fixed + affix', () => {
+    const rule: Rule = {
+      id: 'c', target: { types: ['amul'], qualities: ['crafted'], crafts: ['caster'] }, tier: 'A',
+      wanted: [{ stat: 'item_fastercastrate', min: 20, best: 20 }, { stat: 'maxmana', min: 20 }],
+    };
+    const g = itemGroup(appraiseScreen(catalog, { query: '크래프트 목걸이', rules: [rule], notes: [], mode: 'ko' }).groups);
+    const core = section(g.items[0]!.detail, 'core')!;
+    expect(core.rows[0]!.tags!.map((x) => x.text)).toEqual(['캐스터', '패캐 20', '마나 20+']);
+    expect(core.rows[0]!.tags![0]!.full).toBe('캐스터 크래프트');
   });
 });

@@ -1,5 +1,6 @@
 import type { AffixRecord, ItemBaseRecord, SkillRecord } from '@jupjup/data';
 import type { Catalog } from './catalog';
+import { craftOptionsFor, type CraftOption } from './crafts';
 import { affixLevel, affixLevelFits, itemLevelRange, MAX_LEVEL } from './item-level';
 import { resolveMod, type ResolvedMod } from './properties';
 
@@ -74,6 +75,8 @@ export interface PossibleAffixesResult {
   affixLevel?: number;
   /** 접사와 별개로 붙는 클래스 스킬 옵션 (해당 타입만) */
   staffMods?: StaffModsInfo;
+  /** 크래프트: 이 아이템으로 만들 수 있는 종류별 고정 옵션 (이 중 하나). 레시피 데이터가 없으면 undefined */
+  crafts?: CraftOption[];
   /** 결과가 비었거나 일부 조건을 못 쓴 이유 */
   notes: string[];
 }
@@ -142,6 +145,9 @@ export function possibleAffixes(catalog: Catalog, query: PossibleAffixQuery): Po
     return empty(query, types, ['이 타입은 레어/크래프트로 나오지 않음']);
   }
 
+  const crafts = query.quality === 'crafted' ? craftOptionsFor(catalog, query) : undefined;
+  if (crafts?.length === 0) return empty(query, types, ['이 아이템으로 만드는 크래프트 레시피가 없음']);
+
   const itemClass = [...types].map((t) => catalog.itemType(t)?.classCode).find((c) => c !== undefined);
 
   let alvl: number | undefined;
@@ -203,6 +209,7 @@ export function possibleAffixes(catalog: Catalog, query: PossibleAffixQuery): Po
     limits: affixLimits(query.quality, types),
     notes,
   };
+  if (crafts) result.crafts = crafts;
   if (alvl !== undefined) result.affixLevel = alvl;
   const staff = staffModsFor(catalog, base ? [base.type, base.type2 ?? ''] : [query.typeCode!]);
   if (staff) result.staffMods = staff;

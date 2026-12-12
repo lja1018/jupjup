@@ -162,6 +162,7 @@ function conditionKeys(r: Rule): Set<string> {
   const keys = r.wanted.map((w) => JSON.stringify([w.stat, w.param, w.min, w.max, w.sumStats, w.chance]));
   if (r.sockets) keys.push(`sockets:${r.sockets.min}-${r.sockets.max}${r.sockets.orNone ? ':none' : ''}`);
   if (r.target.ethereal) keys.push('eth');
+  if (r.target.crafts) keys.push(`crafts:${[...r.target.crafts].sort().join(',')}`);
   if (r.defense) keys.push(`def:${r.defense.min}:${r.defense.upgraded ?? ''}`);
   if (r.target.items) keys.push(`items:${r.target.items.join(',')}`);
   return new Set(keys);

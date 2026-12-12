@@ -1,7 +1,7 @@
 import type { Catalog } from '../catalog/catalog';
 import { possibleAffixes, type AffixQuality } from '../catalog/possible';
 import { flattenStats } from '../catalog/properties';
-import { conditionSources } from '../catalog/satisfy';
+import { allowedCrafts, conditionSources, targetMiss } from '../catalog/satisfy';
 import { checkUniqueItem, type FixedQuality } from '../catalog/uniques';
 import { expandRules } from './expand';
 import type { ModCondition, Rule } from './rule';
@@ -47,6 +47,14 @@ export function validateRule(catalog: Catalog, rule: Rule): RuleIssue[] {
   (rule.target.excludeTypes ?? []).forEach((t, i) => {
     if (!catalog.itemType(t)) add('error', `target.excludeTypes.${i}`, `없는 아이템 타입 "${t}"`);
   });
+
+  // 크래프트 종류: 크래프트 등급 대상인지, 대상 종류로 만들 수 있는지
+  if (rule.target.crafts) {
+    if (rule.target.qualities && !rule.target.qualities.includes('crafted')) add('warning', 'target.crafts', '크래프트 등급 대상이 아니라 종류 지정이 쓰이지 않음');
+    types.forEach((t, i) => {
+      if (catalog.itemType(t) && targetMiss(catalog, rule.target, { typeCode: t, quality: 'crafted' }) === 'craft') add('warning', `target.types.${i}`, `"${t}" 로는 지정한 크래프트를 만들 수 없음`);
+    });
+  }
 
   // 세트/유니크: 아이템 이름이 실제로 있는지, 조건·방어력이 그 아이템 범위 안인지
   const fixedKinds = (rule.target.qualities ?? []).filter((q): q is FixedQuality => q === 'set' || q === 'unique');
@@ -116,6 +124,11 @@ function reachable(catalog: Catalog, c: ModCondition, types: string[], rule: Rul
   for (const typeCode of types) {
     for (const quality of qualities) {
       const res = possibleAffixes(catalog, { typeCode, quality });
+      const crafts = allowedCrafts(res.crafts, rule.target);
+      if (crafts) {
+        if (crafts.some((o) => conditionSources(res, c, o.fixed).length > 0)) return true;
+        continue;
+      }
       const fromAffix = [...res.prefixes, ...res.suffixes, ...res.autoMods].some((p) =>
         flattenStats(p.mods).some((s) => s.stat === c.stat && sameParam(s.param, c) && overlaps(s.min, s.max, c)),
       );

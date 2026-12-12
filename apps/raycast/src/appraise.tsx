@@ -17,7 +17,7 @@ interface Prefs {
 type TagColor = Color | { light: string; dark: string };
 
 /** 접사 종류 뱃지 색 (그 외 종류는 회색) */
-const SLOT_COLOR: Record<string, TagColor> = { prefix: Color.Blue, suffix: Color.Purple, auto: Color.Orange, superior: Color.Orange, staff: Color.Green, larzuk: Color.Yellow };
+const SLOT_COLOR: Record<string, TagColor> = { craft: Color.Orange, prefix: Color.Blue, suffix: Color.Purple, auto: Color.Orange, superior: Color.Orange, staff: Color.Green, larzuk: Color.Yellow };
 
 /** 속성 옵션 색 (파레 주황, 라레 노랑, 콜레 하늘, 포레 초록, 올레·레지합 자홍, 피·라흡 빨강, 마나·마흡 남색(콜레 하늘색과 구분)) — 접사 종류 색보다 우선 */
 const ELEMENT_COLOR: Record<string, TagColor> = {

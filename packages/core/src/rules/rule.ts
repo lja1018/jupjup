@@ -1,4 +1,4 @@
-import type { Quality, Slot } from '../model/item';
+import type { CraftFamily, Quality, Slot } from '../model/item';
 
 export type Tier = 'S' | 'A' | 'B';
 
@@ -8,6 +8,8 @@ export interface RuleTarget {
   /** ItemTypes 코드 (상위 타입 지정 시 하위 타입 모두 포함) */
   types?: string[];
   qualities?: Quality[];
+  /** 크래프트 종류 (이 중 하나). 없으면 어느 종류든. 크래프트 등급에만 적용되고 다른 등급에는 영향 없음 */
+  crafts?: CraftFamily[];
   /** 한손 무기만 (양손 무기·바바리안 한손 가능 양손검 제외). 베이스의 twoHanded 로 판정 */
   oneHanded?: true;
   /** 양손 무기만 (바바리안 한손 가능 양손검 포함). 베이스의 twoHanded 로 판정 — oneHanded 와 함께 쓰지 않음 */

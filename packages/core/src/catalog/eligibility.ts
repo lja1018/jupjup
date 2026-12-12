@@ -5,7 +5,7 @@ import { MAX_LEVEL } from './item-level';
 import type { AffixQuality } from './possible';
 import { checkRule, maxSocketsFor, targetMiss } from './satisfy';
 
-export type IneligibleReason = 'sockets' | 'options' | 'hands' | 'excluded' | 'ethereal';
+export type IneligibleReason = 'sockets' | 'options' | 'hands' | 'excluded' | 'ethereal' | 'craft';
 
 export interface BaseEligibility {
   base: ItemBaseRecord;
