@@ -1,0 +1,23 @@
+[
+  {
+    "id": "crafted-helm-blood-armet-ar-2os",
+    "target": { "types": ["helm"], "qualities": ["crafted"], "bases": ["ulm"], "crafts": ["blood"] },
+    "wanted": [{ "stat": "item_tohitpercent_perlevel", "min": 1 }],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "note": "무조건 '아메트'만 사용. 정답: 렙당어레 + 2소켓 + 10패힛 + (40피 or 200방상). 예시 1: 240방 2소켓 렙당어레 38피 60방상 3라흡 9강타 (렙당어레에 2소켓은 기본, 높은 방어력에 방상옵, 피까지 알뜰하게 붙은 투구). 예시 2: 217방 2소켓 렙당어레 18피 25중감 45방상 2라흡 8강타 (1번템과 큰 옵션 차이가 없는데 중감만으로 2배 이상의 가격). 예시 3: 220방 2소켓 렙당어레 17피 47방상 10패힛 2라흡 10강타 (으뜸 강타수치와 패힛이 붙어 매우 비싸짐). 예시 4: 262방 2소켓 렙당어레 41피 75방상 1라흡 9강타 (패힛을 제외한 모든 구성요소가 붙음, 1번템과 비슷한 가격).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastergethitrate", "min": 10, "best": 10 },
+          { "stat": "maxhp", "min": 40, "best": 60 },
+          { "stat": "item_armor_percent", "min": 200, "best": 200 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_deadlystrike", "min": 10, "best": 10 }
+        ]
+      }
+    ]
+  }
+]
