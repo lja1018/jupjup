@@ -60,7 +60,7 @@ const UNREGISTERED = '밸류 판별 규칙 미등록';
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
   const { query, rules, notes, mode } = input;
   if (!query.trim()) {
-    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑' } };
+    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
   const quick = input.quick ?? quickAppraise(catalog, rules, query);

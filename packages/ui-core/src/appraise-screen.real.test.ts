@@ -257,3 +257,17 @@ describe('crafted rules', () => {
     expect(tags('extras')).toEqual(['패힛 10', '피 40+ (60)', '방상 200', '중감 25', '치타 8+ (10)']);
   });
 });
+
+describe('줄임말 검색', () => {
+  it('상악벨트: 크래프트 허리띠에 그 규칙만, 참고는 그대로', () => {
+    const r = screen('상악벨트');
+    expect(r.empty).toBeUndefined();
+    expect(r.groups.map((g) => g.header.title)).toEqual(['허리띠 · 크래프트']);
+    expect(r.groups[0]!.items.map((x) => x.title)).toEqual(['상악 벨트']);
+    const full = itemGroup(screen('크랩 허리띠').groups).items.find((x) => x.title === '상악 벨트');
+    expect(r.groups[0]!.items[0]).toEqual(full);
+  });
+  it('룬워드 이름은 룬워드 결과만 (뼈대 규칙이 거기 있음)', () => {
+    expect(screen('죽숨').groups.map((g) => g.kind)).toEqual(['runewords']);
+  });
+});
