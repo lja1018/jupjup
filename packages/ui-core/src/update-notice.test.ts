@@ -5,7 +5,8 @@ const notice = (phase: UpdatePhase) => updateNotice({ version: '0.2.0', assets: 
 
 describe('업데이트 알림', () => {
   it('앱 버전과 게임 데이터 버전을 같이 보인다', () => {
-    expect(versionText('0.1.0', '3.4.95032')).toBe('버전 0.1.0 · 데이터 3.4.95032');
+    expect(versionText('1.0.0', '3.4.95032', false)).toBe('버전 1.0.0 · 데이터 3.4.95032');
+    expect(versionText('1.0.0', '3.4.95032', true)).toBe('버전 1.0.0 (개발 중) · 데이터 3.4.95032');
   });
 
   it('새 버전이면 업데이트·건너뛰기·나중에', () => {

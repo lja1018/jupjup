@@ -1,7 +1,7 @@
 import type { InstallResult, ReleaseInfo } from '@jupjup/core';
 
-/** 지금 쓰는 앱·게임 데이터 버전 */
-export const versionText = (appVersion: string, patch?: string) => [`버전 ${appVersion}`, ...(patch ? [`데이터 ${patch}`] : [])].join(' · ');
+/** 지금 쓰는 앱·게임 데이터 버전. 개발 빌드의 버전은 마지막으로 릴리스한 번호라서 (버전은 릴리스할 때만 올린다) '개발 중'을 붙여 구분한다 */
+export const versionText = (appVersion: string, patch: string | undefined, development: boolean) => [`버전 ${appVersion}${development ? ' (개발 중)' : ''}`, ...(patch ? [`데이터 ${patch}`] : [])].join(' · ');
 
 /** 업데이트 진행 상태 (플러그인이 들고 있다) */
 export type UpdatePhase =

@@ -82,7 +82,7 @@ export function App() {
           ))}
         </nav>
         <span className="spacer" />
-        <span className="meta">{versionText(version, catalog.patch)}</span>
+        <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
         <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
         <label className="language">
           <span className="meta">{LANGUAGE_SETTING}</span>

@@ -3,6 +3,7 @@ import type { DisplayMode } from '@jupjup/core';
 import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { version } from '../../../package.json';
+import { REPO_PATH } from './build.generated';
 import { catalog } from './data';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
@@ -13,7 +14,7 @@ import { loadSideFiles, ruleStore } from './rule-store';
 import { UpdateActions, useUpdate } from './update';
 
 /** 감정 화면 제목과 모든 화면의 동작 패널에 보인다 */
-const VERSION = versionText(version, catalog.patch);
+const VERSION = versionText(version, catalog.patch, REPO_PATH !== null);
 
 interface Prefs {
   displayMode?: DisplayMode;
