@@ -1,4 +1,4 @@
-import type { Catalog, DisplayMode, LocalizedText, StatRange } from '@jupjup/core';
+import type { Catalog, DisplayMode, LocalizedText, SplitStats, StatRange } from '@jupjup/core';
 import { CLASS_SKILL_KEYS, officialName, officialStatLabel, optionName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
 import type { Row, Span } from './layout';
 
@@ -20,12 +20,23 @@ export interface TooltipLine {
   text: string;
   /** both 모드: 영문 문구 (툴팁용) */
   full?: string;
-  /** 값을 뺀 정식 옵션명 (복사용) */
-  name: string;
+  /** 값을 뺀 정식 옵션명 (복사용). 옵션이 아닌 줄("다음 중 하나")은 없음 */
+  name?: string;
+  /** 무작위 옵션의 후보 줄 ("다음 중 하나" 아래) */
+  children?: TooltipLine[];
 }
 
 /** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
-export const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, copy: l.name, ...(l.full ? { full: l.full } : {}) });
+export const tooltipRow = (l: TooltipLine): Row => ({
+  text: l.text,
+  spans: l.spans,
+  ...(l.name ? { copy: l.name } : {}),
+  ...(l.full ? { full: l.full } : {}),
+  ...(l.children ? { children: l.children.map(tooltipRow) } : {}),
+});
+
+/** 무작위 옵션 묶음의 제목 (사용자 2026-12-13) */
+export const PICK_ONE = '다음 중 하나';
 
 /** 한쪽만 정해진 값 (규칙 조건용): min = "20+", max = "≤-15" */
 type Open = 'min' | 'max';
@@ -127,6 +138,30 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
   const last = out[out.length - 1];
   if (last) last.text = last.text.replace(/\s+$/, '');
   return out.filter((s) => s.text);
+}
+
+const words = (s: string) => s.split(/\s+/).filter(Boolean);
+
+/**
+ * 한 단어 구간만 다른 문구들 → 다른 부분만 이어 붙인 문구. 합칠 수 없으면 undefined.
+ * "화염 기술 피해 %+d%%" + "냉기 기술 피해 %+d%%" → "화염 · 냉기 기술 피해 %+d%%"
+ * 값 말고 같은 단어가 하나도 없으면(생명력 %+d / 마나 %+d) 다른 옵션으로 본다
+ */
+export function mergeWording(texts: string[]): string | undefined {
+  const all = texts.map(words);
+  const first = all[0];
+  if (!first) return undefined;
+  const shortest = Math.min(...all.map((w) => w.length));
+  let head = 0;
+  while (head < shortest && all.every((w) => w[head] === first[head])) head++;
+  let tail = 0;
+  while (tail < shortest - head && all.every((w) => w[w.length - 1 - tail] === first[first.length - 1 - tail])) tail++;
+  const middles = all.map((w) => w.slice(head, w.length - tail).join(' '));
+  if (middles.some((m) => !m || m.includes('%'))) return undefined;
+  const before = first.slice(0, head);
+  const after = first.slice(first.length - tail);
+  if (![...before, ...after].some((w) => !w.includes('%'))) return undefined;
+  return [...before, middles.join(' · '), ...after].join(' ');
 }
 
 /** 클래스 코드 → "(아마존 전용)" 문자열 키 */
@@ -262,7 +297,72 @@ export function createTooltip(catalog: Catalog) {
   const etherealEn = () => str('strethereal')?.en ?? 'Ethereal';
 
   /** 옵션 목록 → 게임 툴팁 줄 (묶음·정렬·숨김 적용) */
-  function lines(input: StatRange[], mode: DisplayMode): TooltipLine[] {
+  const lines = (input: StatRange[], mode: DisplayMode): TooltipLine[] => toLines(input).map((l) => render(l, mode));
+
+  /** 고정 옵션 줄 + 무작위 묶음마다 "다음 중 하나" 줄 (후보는 children). 문구를 만들 수 있는 후보가 없으면 묶음을 숨긴다 */
+  function optionLines({ fixed, picks }: SplitStats, mode: DisplayMode): TooltipLine[] {
+    const groups = picks.map((candidates) => pickLines(candidates, mode)).filter((children) => children.length);
+    return [...lines(fixed, mode), ...groups.map((children) => ({ spans: [{ text: PICK_ONE }], text: PICK_ONE, children }))];
+  }
+
+  /** 무작위 묶음의 후보 → 후보마다 한 줄. 값이 같고 속성만 다른 후보는 한 줄로 합친다 */
+  function pickLines(candidates: StatRange[][], mode: DisplayMode): TooltipLine[] {
+    // 후보끼리는 함께 붙지 않으므로 스탯을 모으지 않고 후보마다 따로 줄을 만든다
+    const groups: Line[][][] = [];
+    for (const stats of candidates) {
+      const ls = toLines(stats);
+      if (!ls.length) continue;
+      const same = ls.length === 1 ? groups.find((g) => g[0]!.length === 1 && mergeLines([...g.map((x) => x[0]!), ls[0]!])) : undefined;
+      if (same) same.push(ls);
+      else groups.push([ls]);
+    }
+    return groups
+      .map((g) => (g.length > 1 ? [mergeLines(g.map((x) => x[0]!))!] : g[0]!))
+      .sort((a, b) => b[0]!.priority - a[0]!.priority)
+      .map((ls) => joinLines(ls.map((l) => render(l, mode))));
+  }
+
+  /** 값이 같고 문구 일부만 다른 줄들 → 한 줄. 한글·영문 모두 합쳐질 때만 */
+  function mergeLines(ls: Line[]): Line | undefined {
+    const first = ls[0]!;
+    if (ls.some((l) => JSON.stringify(l.args) !== JSON.stringify(first.args))) return undefined;
+    const merge = (texts: LocalizedText[]) => {
+      const ko = mergeWording(texts.map((x) => x.ko));
+      const en = mergeWording(texts.map((x) => x.en));
+      return ko && en ? { ko, en } : undefined;
+    };
+    const template = merge(ls.map((l) => l.template));
+    if (!template) return undefined;
+    const names = ls.map(lineName);
+    const join = (lang: 'ko' | 'en') => names.map((n) => n[lang]).join(' / ');
+    return { priority: Math.max(...ls.map((l) => l.priority)), template, args: first.args, name: merge(names) ?? { ko: join('ko'), en: join('en') } };
+  }
+
+  /** 후보 하나에 함께 붙는 옵션이 여러 줄이면 쉼표로 이어 한 줄 */
+  function joinLines(ls: TooltipLine[]): TooltipLine {
+    if (ls.length === 1) return ls[0]!;
+    const full = ls.some((l) => l.full) ? ls.map((l) => l.full ?? l.text).join(', ') : undefined;
+    return {
+      spans: ls.flatMap((l, i) => (i ? [{ text: ', ' }, ...l.spans] : l.spans)),
+      text: ls.map((l) => l.text).join(', '),
+      name: ls.map((l) => l.name).join(', '),
+      ...(full ? { full } : {}),
+    };
+  }
+
+  const lineName = (l: Line): LocalizedText => l.name ?? optionName(l.template);
+
+  function render(l: Line, mode: DisplayMode): TooltipLine {
+    const lang = mode === 'en' ? 'en' : 'ko';
+    const spans = fillTemplate(l.template[lang], l.args, lang);
+    const text = spans.map((s) => s.text).join('');
+    const name = lineName(l)[lang];
+    if (mode !== 'both') return { spans, text, name };
+    const full = fillTemplate(l.template.en, l.args, 'en').map((s) => s.text).join('');
+    return { spans, text, name, ...(full && full !== text ? { full } : {}) };
+  }
+
+  function toLines(input: StatRange[]): Line[] {
     // 같은 스탯(같은 param)은 합산 — 발동·충전은 따로
     const stats: StatRange[] = [];
     for (const s of input) {
@@ -345,15 +445,7 @@ export function createTooltip(catalog: Catalog) {
     const sock = str('Socketable');
     if (sockets && sock) sorted.push({ priority: -1, template: sock, args: [num(sockets)] });
 
-    return sorted.map((l) => {
-      const lang = mode === 'en' ? 'en' : 'ko';
-      const spans = fillTemplate(l.template[lang], l.args, lang);
-      const text = spans.map((s) => s.text).join('');
-      const name = (l.name ?? optionName(l.template))[lang];
-      if (mode !== 'both') return { spans, text, name };
-      const full = fillTemplate(l.template.en, l.args, 'en').map((s) => s.text).join('');
-      return { spans, text, name, ...(full && full !== text ? { full } : {}) };
-    });
+    return sorted;
   }
 
   /** 네 저항 묶음의 정식 이름: "모든 저항" / "All Resistances" */
@@ -371,5 +463,5 @@ export function createTooltip(catalog: Catalog) {
   const etherealName = () => plainName('strethereal', { ko: '무형', en: 'Ethereal' });
   const defenseName = () => plainName('ItemStats1h', { ko: '방어력', en: 'Defense' });
 
-  return { lines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, defenseName };
+  return { lines, optionLines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, defenseName };
 }
