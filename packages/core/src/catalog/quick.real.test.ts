@@ -100,6 +100,7 @@ describe('item slang search', () => {
     expect(first('페블')).toEqual(['페이즈 블레이드']);
     expect(first('매직 아칸')).toEqual(['아콘 플레이트']);
     expect(first('세크갑')).toEqual(['세이크리드 아머']);
+    expect(first('석궁')).toEqual(['쇠뇌']);
     expect(first('와플')).toEqual(['와이어 플리스']);
     expect(first('뚜껑')).toEqual(['투구']);
     expect(first('헬멧')).toEqual(['투구']);
@@ -126,6 +127,7 @@ describe('set / unique name search', () => {
     expect(names('마수')).toEqual(['마수/unique']);
     expect(names('메피장')).toEqual(['마수/unique']);
     expect(names('트랑장')).toEqual(['트래그울의 발톱/set']);
+    expect([names('데스웹'), names('호우먼'), names('호문클루스'), names('다크포스')]).toEqual([['죽음의 거미줄/unique'], ['호문쿨루스/unique'], ['호문쿨루스/unique'], ['어둠의 종자/unique']]);
     expect(names('트랑')).toHaveLength(5);
     const claws = quickAppraise(catalog, userRules, '트랑장').groups[0]!;
     expect(claws.hits).toHaveLength(1);

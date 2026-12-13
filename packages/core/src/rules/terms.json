@@ -54,6 +54,7 @@
     "mcha": ["라지참", "라지 참", "lc"],
     "lcha": ["그랜드참", "그랜드 참", "gc"],
     "knif": ["대거", "단도"],
+    "xbow": ["석궁"],
     "helm": ["뚜껑", "헬멧"],
     "pelt": ["드루 뚜껑", "드루뚜껑"],
     "phlm": ["바바 뚜껑", "바바뚜껑"],
@@ -72,7 +73,10 @@
     "Magefist": ["메피장"],
     "Trang-Oul's Claws": ["트랑장"],
     "Guillaume's Face": ["길뚜"],
-    "Wartraveler": ["배추"]
+    "Wartraveler": ["배추"],
+    "Deaths's Web": ["데스웹"],
+    "Homunculus": ["호우먼", "호문클루스"],
+    "Darkforge Spawn": ["다크포스"]
   },
   "sets": {
     "Trang-Oul's Avatar": ["트랑울", "트랑"]

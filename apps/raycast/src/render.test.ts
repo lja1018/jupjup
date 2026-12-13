@@ -30,7 +30,7 @@ describe('raycast markdown', () => {
     expect(md).toContain('- 힘 +10\n');
   });
   it('empty group explains no rule hit', () => {
-    expect(emptyMarkdown(group('레어 모너크'))).toMatch(/성립하는 것 없음|규칙이 없습니다/);
+    expect(emptyMarkdown(group('레어 모너크'))).toMatch(/사용하는 것 없음 \(확정\)[\s\S]*레어 일반 방패는 사용하는 것 없음/);
   });
   it('runeword: 옵션 → 뼈대, "~" escaped', () => {
     const rw = appraiseScreen(catalog, { query: '죽숨', rules: userRules, notes: [], mode: 'ko' }).groups[0]!;

@@ -4,7 +4,7 @@
     "target": { "types": ["boot"], "qualities": ["unique"], "items": ["Marrowwalk"] },
     "wanted": [{ "stat": "item_singleskill", "min": 2, "param": 69 }, { "stat": "strength", "min": 20 }],
     "tier": "A",
-    "note": "해골 숙련 2 + 힘 20 으뜸이면 은근 거래 잘 됨.",
+    "note": "조폭넥 국민 부츠. PK도 활용(스탯). 해골 숙련 2 + 힘 20 으뜸이면 은근 거래 잘 됨.",
     "patch": "3.4.95032"
   }
 ]

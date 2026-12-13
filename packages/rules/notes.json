@@ -112,8 +112,8 @@
         "magic"
       ]
     },
-    "note": "매직 신발은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 신발: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-belt-none",
@@ -125,8 +125,8 @@
         "magic"
       ]
     },
-    "note": "매직 허리띠(벨트)은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 허리띠(벨트): 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-throwing-axe-none",
@@ -138,8 +138,8 @@
         "magic"
       ]
     },
-    "note": "매직 투척 도끼은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 투척 도끼: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-javelin-none",
@@ -154,8 +154,8 @@
         "ajav"
       ]
     },
-    "note": "매직 투창(일반)은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 투창(일반): 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-spear-none",
@@ -171,8 +171,8 @@
         "aspe"
       ]
     },
-    "note": "매직 창 (투창 제외)은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 창 (투창 제외): 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-amazon-spear-none",
@@ -184,8 +184,8 @@
         "magic"
       ]
     },
-    "note": "매직 아마존 창은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 아마존 창: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-polearm-none",
@@ -197,8 +197,8 @@
         "magic"
       ]
     },
-    "note": "매직 미늘창은(는) 값어치 있는 옵션 없음 (규칙 없음).",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 미늘창: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-2h-axe-none",
@@ -213,8 +213,8 @@
         "taxe"
       ]
     },
-    "note": "매직 양손 도끼(라지 액스·배틀 액스·그레이트 액스 등)는 값어치 있는 옵션 없음. 한손 도끼는 근접 무기 규칙(300증뎀+40공속 등) 대상.",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 양손 도끼(라지 액스·배틀 액스·그레이트 액스 등): 밸류 판별 규칙 미등록. 한손 도끼는 근접 무기 규칙(300증뎀+40공속 등) 대상.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-2h-hammer-none",
@@ -226,8 +226,8 @@
         "magic"
       ]
     },
-    "note": "매직 양손 망치(마울·그레이트 마울·오우거 마울·썬더 마울 등)는 값어치 있는 옵션 없음. 한손 망치는 근접 무기 규칙 대상.",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 양손 망치(마울·그레이트 마울·오우거 마울·썬더 마울 등): 밸류 판별 규칙 미등록. 한손 망치는 근접 무기 규칙 대상.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
   },
   {
     "id": "magic-wand-low",
@@ -253,7 +253,8 @@
       ]
     },
     "note": "레어 원드는 순백(룬워드)의 하위 호환이라 값어치 없음.",
-    "source": "사용자, 2026-12-06"
+    "source": "사용자, 2026-12-06",
+    "unused": true
   },
   {
     "id": "unique-wand-suicide-branch",
@@ -263,6 +264,9 @@
       ],
       "qualities": [
         "unique"
+      ],
+      "items": [
+        "Suicide Branch"
       ]
     },
     "note": "자해의 가지: 높은 패캐(50) + 소켓 활용이 장점, PK 엘리드루·조폭네크가 사용. 변동 옵션이 없어 저렴 (규칙 없음).",
@@ -329,5 +333,158 @@
     },
     "note": "레어 벨트: 크래프트 캐스터/상악 벨트에 밀림 — 패힛 벨트(패힛 24·힘 30·피 60·레지 2줄) 정도여야 값어치.",
     "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-shield-none",
+    "target": {
+      "types": [
+        "shld"
+      ],
+      "qualities": [
+        "rare"
+      ],
+      "excludeTypes": [
+        "ashd",
+        "head",
+        "grim"
+      ]
+    },
+    "note": "레어 일반 방패는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-amazon-javelin-none",
+    "target": {
+      "types": [
+        "ajav"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 아마존 투창은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-javelin-none",
+    "target": {
+      "types": [
+        "jave"
+      ],
+      "qualities": [
+        "rare"
+      ],
+      "excludeTypes": [
+        "ajav"
+      ]
+    },
+    "note": "레어 투창(일반)은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-throwing-knife-none",
+    "target": {
+      "types": [
+        "tkni"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 투척 단검은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-throwing-axe-none",
+    "target": {
+      "types": [
+        "taxe"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 투척 도끼는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-gloves-none",
+    "target": {
+      "types": [
+        "glov"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 장갑은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-boots-none",
+    "target": {
+      "types": [
+        "boot"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 신발은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-belt-none",
+    "target": {
+      "types": [
+        "belt"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 벨트는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-circlet-none",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 써클릿은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-grimoire-none",
+    "target": {
+      "types": [
+        "grim"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 마법서는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
   }
 ]
