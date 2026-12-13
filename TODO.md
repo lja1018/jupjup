@@ -199,6 +199,7 @@
   - 주소는 검색 엔진에 나온 실제 주소 기준. `/product/<영문 이름>` + `prop_Mode=softcore|hardcore`·`prop_Ladder=true|false`. 트레더리는 자동 접근을 거절하므로(HTTP 402) 앱·스크립트로 요청하지 않는다
   - 이름대로가 아닌 페이지(`PAGES`): 초승달 목걸이 `crescent-moon-amulet`(룬워드와 이름이 같음), `swordguard-unique`(`swordguard` 는 [old]), 무지개 자락 8종(속성 × 사망/레벨업)
   - 사용자 확인 (2026-12-13, Raycast): 래더·모드 조건이 걸린 채 열림 ✅ · `crescent-moon` = 룬워드 ✅ · `rainbow-facet-cold-death`·`cerebus-bite`·`blood-ravens-charge`·`hellwardens-will`·`ars-aldiabolos` ✅
+  - Raycast 한글 입력 직후의 첫 클릭은 열리지 않는다 (2026-12-13 기록으로 확인): 마지막 글자가 조합 중이면 첫 클릭이 글자 확정에만 쓰이고(같은 검색어가 다시 들어옴) 확장에는 클릭이 전달되지 않는다. 링크·태그(누르면 복사 포함) 모두 같고 영문 검색은 한 번에 됨. 화면을 다시 그려서 생기는 문제가 아니며, 확장 API 로는 조합 상태를 알 수 없음
   - 추가 후보 (미정): 플랫폼(`prop_Platform=PC`)·게임 버전(`prop_Game+version=reign+of+the+warlock`) 조건도 실제 주소에 있음
   - Windows 앱에서 링크가 열리는지는 미확인 (Tauri opener 플러그인, 허용 주소는 `capabilities/default.json`)
 - [ ] **Mac 릴리스 빌드** (보류 — 쓸 일 거의 없음, 2026-12-11): 필요해지면 GitHub Actions 에 macOS 빌드 추가. 지금 Mac 에서는 `pnpm build:tauri`·`pnpm dev:raycast` 로 충분
