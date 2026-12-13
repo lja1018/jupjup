@@ -1,5 +1,5 @@
 import type { ItemQuality, ItemSearchResult } from '@jupjup/core';
-import { QUALITY_COLOR, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { QUALITY_COLOR, type Action, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 
 import { Fragment } from 'react';
 import { Copyable } from '../Copyable';
@@ -25,6 +25,21 @@ export function QualityBadge({ quality, text }: { quality: string; text: string 
   return (
     <span className="slot quality" style={c ? ({ '--q-light': c.light, '--q-dark': c.dark } as React.CSSProperties) : undefined}>
       {text}
+    </span>
+  );
+}
+
+/** 브라우저로 여는 버튼 (트레더리). Tauri 창에서는 opener 플러그인이 window 에서 target=_blank 클릭을 받아 연다 — stopPropagation 을 하면 열리지 않으므로 카드 쪽에서 링크 클릭을 거른다 */
+export function OpenLinks({ actions }: { actions: Action[] }) {
+  const links = actions.filter((a) => a.id === 'open');
+  if (!links.length) return null;
+  return (
+    <span className="open-links">
+      {links.map((a) => (
+        <a key={a.payload} href={a.payload} target="_blank" rel="noreferrer">
+          {a.label} ↗
+        </a>
+      ))}
     </span>
   );
 }
@@ -93,6 +108,7 @@ function Family({ item }: { item: ResultItem }) {
   return (
     <div className="family" title={notesTooltip(section(item.detail, 'notes'))}>
       {use && <b>{use}</b>}
+      <OpenLinks actions={item.actions} />
       <SlotRows rows={section(item.detail, 'core')?.rows ?? []} />
       <SlotRows rows={section(item.detail, 'extras')?.rows ?? []} />
       <DefenseTable s={section(item.detail, 'defense')} />
@@ -128,11 +144,12 @@ export function ItemCard({ group, selected, onSelect }: { group: ResultGroup; se
   const set = section(group.sections, 'set');
   const fixed = section(group.sections, 'fixed');
   return (
-    <div className={`card ${selected ? 'sel' : ''}`} onClick={select ? () => onSelect(select.payload) : undefined}>
+    <div className={`card ${selected ? 'sel' : ''}`} onClick={select ? (e) => (e.target as Element).closest('a') || onSelect(select.payload) : undefined}>
       {group.header.tags.map((tag) => (
         <TagSpan key={tag.tone} tag={tag} />
       ))}
       {set && <span className="muted"> · {set.rows[0]?.text}</span>}
+      <OpenLinks actions={group.actions} />
       {group.empty && <div className="muted">{group.empty.title}</div>}
       {fixed && <TooltipLines s={fixed} />}
       {group.items.map((x) => (
@@ -180,6 +197,7 @@ export function RunewordCard({ item }: { item: ResultItem }) {
         <TagSpan key={x.text} tag={x} />
       ))}
       {patch && <span className="muted"> · {patch}</span>}
+      <OpenLinks actions={item.actions} />
       <div className="runes"><CopyTags tags={runes} sep=" · " /></div>
       {options && <TooltipLines s={options} />}
       <div className="muted">{bases?.title}</div>
