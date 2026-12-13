@@ -64,7 +64,7 @@ function TooltipLines({ s }: { s: Section }) {
     <ul className="opts tooltip">
       {s.rows.map((r, i) => (
         <li key={i}>
-          <Copyable text={r.text} full={r.full}>
+          <Copyable text={r.copy ?? r.text} full={r.full}>
             {r.spans
               ? r.spans.map((x, j) =>
                   x.tone === 'variable' ? (
@@ -148,7 +148,7 @@ export function CraftCard({ item }: { item: ResultItem }) {
   const fixed = section(item.detail, 'fixed');
   return (
     <div className="card craft">
-      <b><Copyable text={item.title} /></b>
+      <b><Copyable text={section(item.detail, 'name')?.rows[0]?.copy ?? item.title}>{item.title}</Copyable></b>
       <div className="materials"><CopyTags tags={materials?.tags} sep=" + " /></div>
       {choices && (
         <div className="muted">
@@ -175,7 +175,7 @@ export function RunewordCard({ item }: { item: ResultItem }) {
   const bases = section(item.detail, 'bases');
   return (
     <div className="card runeword">
-      <b><Copyable text={item.title} /></b> {socket && <TagSpan tag={socket} />}{' '}
+      <b><Copyable text={section(item.detail, 'name')?.rows[0]?.copy ?? item.title}>{item.title}</Copyable></b> {socket && <TagSpan tag={socket} />}{' '}
       {types.map((x) => (
         <TagSpan key={x.text} tag={x} />
       ))}

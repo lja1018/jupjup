@@ -17,9 +17,8 @@ import {
   type Rule,
   type TypeNote,
 } from '@jupjup/core';
-import { createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
 import { craftRecipeGroup } from './craft-recipes';
-import { copyText } from './copy';
 import { tooltipRow } from './tooltip';
 import type { AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
 
@@ -131,7 +130,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         title: `${t(g.item.label, mode)} · ${quality}`,
         ...(tier ? { subtitle: tier } : {}),
         tags: [
-          { text: t(g.item.label, mode), tone: 'name', copy: t(g.item.label, mode) },
+          { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
           { text: quality, tone: `quality.${g.quality}` },
           ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
         ],
@@ -177,7 +176,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       rows.map((r) => ({
         text: slotRowTitle(r, part, rooted),
         tone: `slot.${r.slot}`,
-        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: copyText(x.text), tone: x.element ? `element.${x.element}` : `slot.${r.slot}` })),
+        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: x.name, tone: x.element ? `element.${x.element}` : `slot.${r.slot}` })),
       }));
 
     const detail: Section[] = [];
@@ -192,7 +191,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       return r.items.map((x): Tag => ({
         text: `${prefix}${x.text}`,
         full: r.label ? `${r.label}: ${x.full}` : x.full,
-        copy: copyText(x.text),
+        copy: x.name,
         tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
         ...(affix ? { affix } : {}),
       }));
@@ -240,8 +239,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
 function runewordItem(v: RunewordView, sockets: string): ResultItem {
   const runes = v.runes.join(' ');
   const detail: Section[] = [
-    { role: 'name', rows: [{ text: '룬워드', value: v.name, copy: v.name }] },
-    { role: 'runes', rows: [{ text: '룬', tags: v.runes.map((text) => ({ text, tone: 'rune', copy: text })) }] },
+    { role: 'name', rows: [{ text: '룬워드', value: v.name, copy: v.copyName }] },
+    { role: 'runes', rows: [{ text: '룬', tags: v.runes.map((text, i) => ({ text, tone: 'rune', copy: v.runeNames[i]! })) }] },
     {
       role: 'sockets',
       rows: [

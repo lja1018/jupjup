@@ -2,6 +2,7 @@ import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import {
   CRAFT_FAMILY_NAMES,
   displayText,
+  officialStatLabel,
   flattenStats,
   resolveMod,
   runeName,
@@ -51,6 +52,9 @@ export const QUALITY_LABEL: Record<string, LocalizedText> = {
   runeword: { ko: '룬워드', en: 'Runeword' },
 };
 
+/** 복사할 이름: 병기 없이 한 언어만 (영어 표시면 영어, 아니면 한글) */
+export const copyName = (x: LocalizedText, mode: DisplayMode) => (mode === 'en' ? x.en || x.ko : x.ko || x.en);
+
 /** 크래프트 종류 */
 export const CRAFT_LABEL: Record<CraftFamily, LocalizedText> = CRAFT_FAMILY_NAMES;
 
@@ -80,6 +84,8 @@ export interface ConditionLine {
   text: string;
   /** 정확한 명칭 ("화염 저항 30 (으뜸)") — 툴팁용 */
   full: string;
+  /** 값을 뺀 정식 옵션명 (복사용) */
+  name: string;
   /** 속성 옵션이면 속성 (뱃지 색) */
   element?: Element;
   /** 인기 조합(rule.popular)의 옵션 — ★ */
@@ -114,6 +120,8 @@ export interface SlotItem {
   text: string;
   /** 정확한 명칭 (툴팁) */
   full: string;
+  /** 값을 뺀 정식 옵션명 (복사용) */
+  name: string;
   /** 속성 옵션 (뱃지 색) */
   element?: Element;
   /** 인기 조합 — 표시 앞에 ★ */
@@ -135,6 +143,7 @@ const joinItems = (g: ConditionLine[]): SlotItem => {
   return {
     text: `${popular ? '★ ' : ''}${g.map((c) => c.text).join(' + ')}`,
     full: g.map((c) => c.full).join(' + ') + (popular ? ' — 인기 조합' : ''),
+    name: g.map((c) => c.name).join(' + '),
     ...(els.length === 1 && els[0] ? { element: els[0] } : {}),
     ...(popular ? { popular: true as const } : {}),
   };
@@ -179,8 +188,12 @@ export interface RunewordView {
   /** 문자열 키 (언어와 무관) */
   key: string;
   name: string;
+  /** 정식 이름 (복사용, 병기 없음) */
+  copyName: string;
   /** 룬 순서 */
   runes: string[];
+  /** 룬의 정식 이름 (복사용): "베르 룬" */
+  runeNames: string[];
   sockets: number;
   /** 들어갈 수 있는 종류 / 제외 */
   types: string[];
@@ -434,40 +447,63 @@ export function createFormatter(catalog: Catalog) {
       else {
         if (key !== undefined) byAffix.set(key, out.length);
         members[out.length] = [c];
-        out.push({ text: '', full: '', unmet, ...(src ? { ...(sourceNames(src, mode) ? { via: sourceNames(src, mode) } : {}), slots: sourceSlots(src) } : {}) });
+        out.push({ text: '', full: '', name: '', unmet, ...(src ? { ...(sourceNames(src, mode) ? { via: sourceNames(src, mode) } : {}), slots: sourceSlots(src) } : {}) });
       }
     });
     members.forEach((cs, i) => Object.assign(out[i]!, describeGroup(cs, mode)));
-    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), unmet: false });
+    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), name: copyName(tooltip.etherealName(), mode), unmet: false });
     if (rule.sockets?.min !== undefined) {
       const text = formatSockets(rule.sockets, mode);
+      const name = copyName(tooltip.socketsName(), mode);
       const socketSrc = check?.assignment?.[rule.wanted.length];
       const unmet = check?.socketsOk === false;
-      if (check?.socketsVia === 'affix' && socketSrc) out.push({ text, full: text, unmet, via: sourceNames(socketSrc, mode), slots: sourceSlots(socketSrc) });
-      else if (check?.socketsVia === 'larzuk') out.push({ text, full: text, unmet, slots: ['larzuk'] });
-      else out.push({ text, full: text, unmet });
+      if (check?.socketsVia === 'affix' && socketSrc) out.push({ text, full: text, name, unmet, via: sourceNames(socketSrc, mode), slots: sourceSlots(socketSrc) });
+      else if (check?.socketsVia === 'larzuk') out.push({ text, full: text, name, unmet, slots: ['larzuk'] });
+      else out.push({ text, full: text, name, unmet });
     }
     if (rule.defense) {
       const d = `${formatDefense(`${rule.defense.min}+`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
       const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}+`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
-      out.push({ text: d, full, unmet: check?.defenseOk === false });
+      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);
     const sorted = out.map((l, i) => [l, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([l]) => l);
     if (rule.target.crafts) {
       const text = rule.target.crafts.map((x) => t(CRAFT_LABEL[x], mode)).join('/');
-      sorted.unshift({ text, full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
+      const name = rule.target.crafts.map((x) => copyName(CRAFT_LABEL[x], mode)).join('/');
+      sorted.unshift({ text, name, full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
     }
     if (rule.target.items?.length) {
       const it = rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join('/');
-      sorted.unshift({ text: it, full: it, unmet: false });
+      const name = rule.target.items.map((k) => copyName(catalog.text(k) ?? { ko: k, en: k }, mode)).join(' / ');
+      sorted.unshift({ text: it, full: it, name, unmet: false });
     }
     return sorted;
   }
 
-  /** 한 접사가 채우는 조건 묶음 → 표시 문구(은어)·정확한 명칭·속성 */
-  function describeGroup(cs: ModCondition[], mode: DisplayMode): Pick<ConditionLine, 'text' | 'full' | 'element'> {
+  /** 조건의 정식 옵션명 (값 없이). 합계 조건은 들어가는 옵션을 모두 */
+  function conditionName(c: ModCondition, mode: DisplayMode): string {
+    const name = (stat: string, param?: string | number) => copyName(officialStatLabel(catalog, stat, param) ?? statLabel(catalog, stat, param), mode);
+    if (!c.sumStats) return name(c.stat, c.param);
+    return RES_ALL.every((x) => c.sumStats!.includes(x)) && c.sumStats.length === 4 ? allResistances(mode) : c.sumStats.map((x) => name(x)).join(' + ');
+  }
+  const RES_ALL = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
+  const allResistances = (mode: DisplayMode) => copyName(tooltip.allResistancesName() ?? { ko: '모든 저항', en: 'All Resistances' }, mode);
+
+  /** 접사 옵션들의 정식 옵션명 (값 없이, 게임처럼 묶어서) */
+  function modNames(mods: ResolvedMod[], mode: DisplayMode): string {
+    const stats = mods.flatMap((m) => (m.kind === 'stats' ? m.stats : []));
+    const groups = mods.flatMap((m) => (m.kind === 'group' ? [m.candidates.map((c) => modNames([c], mode)).join(' / ')] : []));
+    return [statNames(stats, mode), ...groups].filter(Boolean).join(', ');
+  }
+  const statNames = (stats: StatRange[], mode: DisplayMode) =>
+    tooltip.lines(stats, mode).map((l) => l.name).join(', ') || stats.map((s) => copyName(statLabel(catalog, s.stat, s.param), mode)).join(', ');
+
+  /** 한 접사가 채우는 조건 묶음 → 표시 문구(은어)·정확한 명칭·정식 옵션명·속성 */
+  function describeGroup(cs: ModCondition[], mode: DisplayMode): Pick<ConditionLine, 'text' | 'full' | 'name' | 'element'> {
+    const allRes = cs.length === 4 && RES_ALL.every((x) => cs.some((c) => c.stat === x && !c.sumStats));
+    const name = allRes ? allResistances(mode) : cs.map((c) => conditionName(c, mode)).join(' + ');
     const full = cs.map((c) => formatCondition(c, mode)).join(' / ');
     const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
     const elements = [...new Set(cs.map((c) => (c.sumStats ? (c.sumStats.every((x) => RES.includes(x)) ? ('all' as const) : undefined) : statElement(c.stat))))];
@@ -480,9 +516,9 @@ export function createFormatter(catalog: Catalog) {
       // 영어에는 조합 은어가 없다: 네 저항이 같으면 공식 문구("All Resistances +15"), 아니면 공식 문구를 나란히
       const official = () => (combo.label === '올레' && same ? tooltip.allResistancesEn(officialValue(cs[0]!, true)) : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
       const text = mode === 'en' ? official() : combo.sameValue && same ? `${combo.label} ${values[0]}` : combo.label;
-      return { text, full, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
+      return { text, full, name, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
     }
-    return { text: cs.map((c) => formatCondition(c, mode, true)).join(' / '), full, ...(element ? { element } : {}) };
+    return { text: cs.map((c) => formatCondition(c, mode, true)).join(' / '), full, name, ...(element ? { element } : {}) };
   }
 
   /** 출처 종류 (합계·오토 합산은 여러 개) */
@@ -592,7 +628,9 @@ export function createFormatter(catalog: Catalog) {
     return {
       key: rw.key,
       name: t(rw.name, mode),
+      copyName: copyName(rw.name, mode),
       runes: rw.runes.map((c) => t(runeName(catalog, c), mode)),
+      runeNames: rw.runes.map((c) => copyName(catalog.base(c)?.name ?? runeName(catalog, c), mode)),
       sockets: rw.runes.length,
       types: allowed.map((x) => t(x, mode)),
       excluded: excluded.map((x) => t(x, mode)),
@@ -607,5 +645,5 @@ export function createFormatter(catalog: Catalog) {
     return tooltip.lines(uniqueStats(catalog, u), mode);
   }
 
-  return { formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };
+  return { modNames, statNames, formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };
 }

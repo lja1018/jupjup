@@ -11,7 +11,7 @@ import {
   type DisplayMode,
   type LocalizedText,
 } from '@jupjup/core';
-import { QUALITY_LABEL, t } from './format';
+import { copyName, QUALITY_LABEL, t } from './format';
 import type { ResultGroup, ResultItem, Row, Section, Tag } from './layout';
 import { createTooltip, tooltipRow } from './tooltip';
 
@@ -40,18 +40,19 @@ export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: Disp
     const magic = main?.qualifiers.includes('mag') ? `${t(QUALITY_LABEL.magic!, mode)} ` : '';
     const count = (n: number) => (n > 1 ? ` ×${n}` : '');
     const materials: Tag[] = [
-      ...(main ? [{ text: `${magic}${t(mainName, mode)}${count(main.quantity)}`, tone: magic ? ('quality.magic' as const) : ('plain' as const) }] : []),
+      ...(main ? [{ text: `${magic}${t(mainName, mode)}${count(main.quantity)}`, copy: copyName(mainName, mode), tone: magic ? ('quality.magic' as const) : ('plain' as const) }] : []),
       ...others.map((i): Tag => ({
         text: `${t(catalog.base(i.code)?.name ?? catalog.text(i.code) ?? { ko: i.code, en: i.code }, mode)}${count(i.quantity)}`,
+        copy: copyName(catalog.base(i.code)?.name ?? catalog.text(i.code) ?? { ko: i.code, en: i.code }, mode),
         tone: catalog.base(i.code)?.type === 'rune' ? 'rune' : 'plain',
       })),
     ];
-    const rows: Row[] = [{ text: '재료', tags: materials.map((x) => ({ ...x, copy: x.text.replace(/ ×\d+$/, '') })) }];
+    const rows: Row[] = [{ text: '재료', tags: materials }];
     const choices = byBase ? bases.map((b) => b.name) : memberTypes;
     // 재료 이름에 이미 종류를 다 적었으면 되풀이하지 않는다
     const listed = !byBase && !own?.ko && mode !== 'en';
     if (choices.length > 1 && !ambiguous && !listed) {
-      rows.push({ text: byBase ? '가능한 베이스' : '가능한 종류', tags: choices.map((x) => ({ text: t(x, mode), tone: 'itemType', copy: t(x, mode) })) });
+      rows.push({ text: byBase ? '가능한 베이스' : '가능한 종류', tags: choices.map((x) => ({ text: t(x, mode), tone: 'itemType', copy: copyName(x, mode) })) });
     }
 
     const slot = craftSlotType(catalog, recipe);
@@ -59,7 +60,7 @@ export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: Disp
     const title = [family && t(CRAFT_FAMILY_NAMES[family], mode), slot && t(typeName(slot), mode)].filter(Boolean).join(' ');
     const materialText = materials.map((x) => x.text).join(' + ');
     const detail: Section[] = [
-      { role: 'name', rows: [{ text: '조합법', value: title, copy: title }] },
+      { role: 'name', rows: [{ text: '조합법', value: title, copy: [family && copyName(CRAFT_FAMILY_NAMES[family], mode), slot && copyName(typeName(slot), mode)].filter(Boolean).join(' ') }] },
       { role: 'materials', rows },
       { role: 'fixed', title: '고정 옵션', look: 'tooltip', rows: tooltip.lines(flattenStats(craftMods(catalog, recipe).map((m) => m.mod)), mode).map(tooltipRow) },
     ];

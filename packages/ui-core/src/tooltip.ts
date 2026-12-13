@@ -1,5 +1,5 @@
 import type { Catalog, DisplayMode, LocalizedText, StatRange } from '@jupjup/core';
-import { CLASS_SKILL_KEYS, officialName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
+import { CLASS_SKILL_KEYS, officialName, officialStatLabel, optionName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
 import type { Row, Span } from './layout';
 
 /**
@@ -20,10 +20,12 @@ export interface TooltipLine {
   text: string;
   /** both 모드: 영문 문구 (툴팁용) */
   full?: string;
+  /** 값을 뺀 정식 옵션명 (복사용) */
+  name: string;
 }
 
 /** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
-export const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, ...(l.full ? { full: l.full } : {}) });
+export const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, copy: l.name, ...(l.full ? { full: l.full } : {}) });
 
 /** 한쪽만 정해진 값 (규칙 조건용): min = "20+", max = "≤-15" */
 type Open = 'min' | 'max';
@@ -45,6 +47,8 @@ interface Line {
   priority: number;
   template: LocalizedText;
   args: Arg[];
+  /** 정식 옵션명 (없으면 template 에서) */
+  name?: LocalizedText;
 }
 
 /** "+150~190" / "15~20" / "-30~-20" */
@@ -334,7 +338,7 @@ export function createTooltip(catalog: Catalog) {
     const sockets = take('item_numsockets');
     for (const s of stats) {
       const l = statLine(s);
-      if (l) out.push(l);
+      if (l) out.push({ ...l, name: officialStatLabel(catalog, s.stat, s.param) });
     }
     // 정렬: descpriority 내림차순 (같으면 원래 순서). 소켓은 게임처럼 맨 끝
     const sorted = out.map((l, i) => [l, i] as const).sort((a, b) => b[0].priority - a[0].priority || a[1] - b[1]).map(([l]) => l);
@@ -345,11 +349,27 @@ export function createTooltip(catalog: Catalog) {
       const lang = mode === 'en' ? 'en' : 'ko';
       const spans = fillTemplate(l.template[lang], l.args, lang);
       const text = spans.map((s) => s.text).join('');
-      if (mode !== 'both') return { spans, text };
+      const name = (l.name ?? optionName(l.template))[lang];
+      if (mode !== 'both') return { spans, text, name };
       const full = fillTemplate(l.template.en, l.args, 'en').map((s) => s.text).join('');
-      return { spans, text, ...(full && full !== text ? { full } : {}) };
+      return { spans, text, name, ...(full && full !== text ? { full } : {}) };
     });
   }
 
-  return { lines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn };
+  /** 네 저항 묶음의 정식 이름: "모든 저항" / "All Resistances" */
+  const allResistancesName = () => {
+    const template = catalog.stat(RESISTS[0]!)?.group?.pos;
+    return template && optionName(template);
+  };
+  const plainName = (key: string, fallback: LocalizedText): LocalizedText => {
+    const x = str(key) ?? fallback;
+    const cut = (v: string) => v.replace(/\s*\(.*\)$/, '').replace(/:.*$/, '');
+    return { ko: cut(x.ko), en: cut(x.en) };
+  };
+  /** 옵션이 아닌 조건의 정식 이름: 홈 있음·무형·방어력 */
+  const socketsName = () => plainName('Socketable', { ko: '홈 있음', en: 'Socketed' });
+  const etherealName = () => plainName('strethereal', { ko: '무형', en: 'Ethereal' });
+  const defenseName = () => plainName('ItemStats1h', { ko: '방어력', en: 'Defense' });
+
+  return { lines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, defenseName };
 }

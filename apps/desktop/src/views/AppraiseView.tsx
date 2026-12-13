@@ -19,7 +19,7 @@ import {
   type PossibleAffix,
   type Rule,
 } from '@jupjup/core';
-import { appraiseScreen } from '@jupjup/ui-core';
+import { appraiseScreen, copyName } from '@jupjup/ui-core';
 import { PinnedNote } from './PinnedNote';
 import { useEffect, useMemo, useState } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
@@ -28,7 +28,7 @@ import { catalog } from '../data';
 
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
-import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, QUALITY_LABEL, baseTier, t } from '../format';
+import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t } from '../format';
 import { Copyable } from '../Copyable';
 import { CraftCard, ItemCard, QualityBadge, RunewordCard } from './ResultCards';
 
@@ -103,7 +103,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
     return (
       <tr key={p.affix.id} className={valuable ? 'valuable' : ''}>
         <td className="name">
-          <Copyable text={t(p.affix.name, mode)} />
+          <Copyable text={copyName(p.affix.name, mode)}>{t(p.affix.name, mode)}</Copyable>
           {p.affix.transformColor && (
             <div className="tag" title={p.affix.transformColor}>
               🎨 {COLOR_LABEL[p.affix.transformColor] ?? p.affix.transformColor}
@@ -111,7 +111,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           )}
         </td>
         <td>
-          <Copyable text={formatMods(p.mods, mode)} />
+          <Copyable text={modNames(p.mods, mode)}>{formatMods(p.mods, mode)}</Copyable>
           {valuable && <div className="tag ok">규칙: {valuable.join(', ')}</div>}
           {notes.map((n) => (
             <div key={n.id} className="tag muted">값어치 없음: {n.reason}</div>
@@ -231,7 +231,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
         ) : (
           <>
             <h2>
-              <Copyable text={t(item!.label, mode)} />
+              <Copyable text={copyName(item!.label, mode)}>{t(item!.label, mode)}</Copyable>
               <QualityBadge quality={quality} text={t(QUALITY_LABEL[quality]!, mode)} />
               {baseTier(item!) && <span className="slot">{baseTier(item!)}</span>}
               {result.possible.affixLevel !== undefined && <span className="tag"> (alvl {result.possible.affixLevel})</span>}
@@ -285,10 +285,10 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                   const eth = uniqueDefense(catalog, u, { upgraded: true, ethereal: true });
                   return (
                     <div key={u.id} className="card">
-                      <b><Copyable text={t(u.name, mode)} /></b>
+                      <b><Copyable text={copyName(u.name, mode)}>{t(u.name, mode)}</Copyable></b>
                       {u.setName && <span className="tag"> ({t(u.setName, mode)})</span>}{' '}
                       <span className="muted">{t(catalog.base(u.baseCode)?.name ?? { ko: u.baseCode, en: u.baseCode }, mode)} · 요구 레벨 {u.levelReq}</span>
-                      <div className="hint"><Copyable text={formatStats(uniqueStats(catalog, u), mode)} /></div>
+                      <div className="hint"><Copyable text={statNames(uniqueStats(catalog, u), mode)}>{formatStats(uniqueStats(catalog, u), mode)}</Copyable></div>
                       {d && (
                         <div className="hint">
                           {formatDefense(`${d.min}~${d.max}`, mode)}
@@ -338,7 +338,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                       if (onlyValuable && !valuable) return null;
                       return (
                         <tr key={sk.id} className={valuable ? 'valuable' : ''}>
-                          <td className="name"><Copyable text={t(sk.name, mode)} /></td>
+                          <td className="name"><Copyable text={copyName(sk.name, mode)}>{t(sk.name, mode)}</Copyable></td>
                           <td>
                             트리 {sk.tree} · 요구 레벨 {sk.reqLevel}
                             {valuable && <div className="tag ok">규칙: {valuable.join(', ')}</div>}
