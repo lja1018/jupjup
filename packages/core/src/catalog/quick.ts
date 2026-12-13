@@ -7,6 +7,8 @@ import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
 import { searchItems, TYPE_ALIASES, baseAliases, type ItemSearchResult } from './type-labels';
 import { squash } from '../i18n/text';
+import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
+import { searchRunewords } from './runewords';
 
 /**
  * 키워드 한 줄 감정 ("매직 모너크", "에테 콜블", "유니크 장갑").
@@ -68,14 +70,19 @@ export function parseKeywords(input: string): KeywordQuery {
 }
 
 
+/** 검색어가 아이템 이름(또는 별칭)과 정확히 같은지 */
+function isExactItem(f: ItemSearchResult, text: string): boolean {
+  const q = squash(text);
+  return (
+    squash(f.label.ko) === q || squash(f.label.en) === q || squash(f.code) === q || (f.kind === 'type' && (TYPE_ALIASES[f.code] ?? []).some((a) => squash(a) === q)) ||
+      (f.kind === 'base' && baseAliases(f.code, f.label).some((a) => squash(a) === q))
+  );
+}
+
 /** 검색어와 이름(또는 별칭)이 정확히 같은 항목이 있으면 그것만, 없으면 앞에서부터 limit 개 */
 export function pickItems(catalog: Catalog, text: string, limit = 6): ItemSearchResult[] {
   const found = searchItems(catalog, text, 200);
-  const q = squash(text);
-  const exact = found.filter(
-    (f) => squash(f.label.ko) === q || squash(f.label.en) === q || squash(f.code) === q || (f.kind === 'type' && (TYPE_ALIASES[f.code] ?? []).some((a) => squash(a) === q)) ||
-      (f.kind === 'base' && baseAliases(f.code, f.label).some((a) => squash(a) === q)),
-  );
+  const exact = found.filter((f) => isExactItem(f, text));
   const picked = exact.length ? exact : found;
   // 종류가 잡히면 그 종류에 속한 베이스는 중복 ("반지" 종류 + "반지" 베이스)
   const types = new Set(picked.filter((f) => f.kind === 'type').map((f) => f.code));
@@ -100,11 +107,10 @@ export interface QuickResult {
   groups: QuickGroup[];
 }
 
-const ALL_QUALITIES: ItemQuality[] = ['magic', 'rare', 'crafted', 'normal', 'superior', 'set', 'unique'];
-
 /**
  * 키워드 → 아이템 × 등급별 성립 규칙.
  * 등급을 안 쓰면 모든 등급을 보고 쓸모있는 것이 있는 등급만 남긴다. 등급을 쓰면 없어도 빈 그룹을 남긴다.
+ * 아이템 이름이 아니면 줄임말("상악벨트")로 보고 그 이름이 적힌 규칙만 모은다 (alias-search.ts).
  * "에테" 를 쓰면 에테리얼 전용 규칙도 포함, 안 쓰면 에테리얼 전용 규칙은 뺀다 (노멀 베이스 감정에서 에테 여부가 갈림).
  */
 export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, opts: { itemLimit?: number } = {}): QuickResult {
@@ -116,10 +122,19 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   // 정확히 맞는 이름·은어가 먼저, 베이스·종류도 안 잡히면 부분 일치 ("트래그" → 트래그울 세트)
   let uniques = fixedKinds.length ? searchUniques(catalog, query.text, [...fixedKinds], { exactOnly: true }) : [];
   const items = uniques.length ? [] : pickItems(catalog, query.text, opts.itemLimit ?? 6);
+  // 줄임말 ("상악벨트", "강타장") → 규칙 용도(use)에 그 이름이 있는 규칙만. 아이템·룬워드 이름과 똑같은 검색어면 그 결과로 충분
+  const named = uniques.length > 0 || items.some((i) => isExactItem(i, query.text)) || searchRunewords(catalog, input).length > 0;
+  let aliases = named ? [] : searchRuleNames(catalog, rules, query.text, 'strong', query.quality);
   if (!uniques.length && !items.length && fixedKinds.length) uniques = searchUniques(catalog, query.text, [...fixedKinds]);
+  if (!named && !items.length && !uniques.length && !aliases.length) aliases = searchRuleNames(catalog, rules, query.text, 'weak', query.quality);
   // 규칙(값어치 정보)이 등록된 아이템 먼저 ("그리스" → 그리스월드의 명예가 맨 위)
   const ruleCount = (u: UniqueItemRecord) => expandRules(rules).filter((r) => r.target.items?.includes(u.key) && (!r.target.qualities || r.target.qualities.includes(u.kind))).length;
   uniques = [...uniques].sort((a, b) => ruleCount(b) - ruleCount(a));
+  const aliasGroups: QuickGroup[] = aliases.flatMap((a) => {
+    const res = appraise(catalog, a.rules, { ...(a.item.kind === 'base' ? { baseCode: a.item.code } : { typeCode: a.item.code }), quality: a.quality });
+    const hits = res.rules.filter((r) => r.check.ok);
+    return hits.length ? [{ item: a.item, quality: a.quality, hits, ruleCount: res.rules.length, types: res.possible.types }] : [];
+  });
   for (const u of uniques.slice(0, 8)) {
     const base = catalog.base(u.baseCode);
     const item: ItemSearchResult = { kind: 'base', code: u.baseCode, label: u.name, ...(base ? { typeCode: base.type } : {}) };
@@ -127,7 +142,7 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
     const applicable = res.rules.filter((r) => r.rule.target.items?.includes(u.key) || !r.rule.target.items?.length);
     groups.push({ item, quality: u.kind, hits: applicable.filter((r) => r.check.ok), ruleCount: applicable.length, types: res.possible.types, unique: u });
   }
-  const qualities = query.quality ? [query.quality] : ALL_QUALITIES;
+  const qualities = query.quality ? [query.quality] : ITEM_QUALITIES;
   for (const item of items) {
     for (const quality of qualities) {
       const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
@@ -141,7 +156,13 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
       if (hits.length || query.quality) groups.push({ item, quality, hits, ruleCount: applicable.length, types: res.possible.types });
     }
   }
-  return { query, items, groups };
+  // 이름 일부만 맞은 아이템이 있으면 그 뒤에 (같은 아이템 × 등급이 이미 있으면 생략), 일부만 맞은 세트·유니크보다는 앞에
+  const key = (g: QuickGroup) => `${g.item.kind}:${g.item.code}:${g.quality}`;
+  const shown = new Set(groups.filter((g) => !g.unique).map(key));
+  const added = aliasGroups.filter((g) => !shown.has(key(g)));
+  if (!added.length) return { query, items, groups };
+  const aliasItems = [...new Map(added.map((g) => [`${g.item.kind}:${g.item.code}`, g.item])).values()];
+  return { query, items: items.length ? items : aliasItems, groups: items.length ? [...groups, ...added] : [...added, ...groups] };
 }
 
 /**

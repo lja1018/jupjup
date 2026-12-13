@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { bundledCatalog } from '../bundled';
+import { storedRules, userRules } from '../rules/load-rules.test-helper';
+import { pickItems, quickAppraise } from './quick';
+import { runewordAliases, searchRunewords } from './runewords';
+import { TYPE_ALIASES, TYPE_LABELS_KO } from './type-labels';
+
+const catalog = bundledCatalog();
+const search = (q: string) => quickAppraise(catalog, storedRules, q);
+/** "아이템/등급: 용도, …" */
+const found = (q: string) => search(q).groups.map((g) => `${g.item.label.ko}/${g.quality}: ${[...new Set(g.hits.map((h) => h.rule.use ?? '-'))].join(', ')}`);
+
+describe('줄임말 검색', () => {
+  it('상악벨트 · 강타장 · 넉백장 → 그 규칙만', () => {
+    expect(found('상악벨트')).toEqual(['허리띠/crafted: 상악 벨트']);
+    expect(found('상악 벨트')).toEqual(found('상악벨트'));
+    expect(found('강타장')).toEqual(['장갑/crafted: 강타장']);
+    expect(found('넉백장')).toEqual(['장갑/crafted: 넉백장']);
+    expect(search('강타장').items.map((i) => i.code)).toEqual(['glov']);
+  });
+
+  it('규칙 use 에 적힌 이름은 모두 검색된다 (룬워드 이름은 룬워드 결과로)', () => {
+    const names = new Set(userRules.flatMap((r) => (r.use ?? '').split(/\s*[·/]\s*/)).filter(Boolean));
+    expect(names.size).toBeGreaterThan(50);
+    const missing = [...names].filter((n) => {
+      if (searchRunewords(catalog, n).length) return false;
+      return !search(n).groups.some((g) => g.hits.some((h) => h.rule.use?.includes(n)));
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it('종류 이름을 다르게 써도 찾는다', () => {
+    expect(found('상악 허리띠')).toEqual(found('상악벨트'));
+    expect(found('강타 장갑')).toEqual(found('강타장'));
+    expect(found('마나 부츠')).toEqual(['신발/crafted: 마쟁 신발 · 마나 신발']);
+    expect(found('삥 목걸이')).toEqual(found('삥 아뮬'));
+    expect(found('상악 클러')).toEqual(['클로/magic: 상악']);
+  });
+
+  it('이름 앞부분·단어 순서가 달라도 찾는다', () => {
+    expect(found('상악')).toEqual(['클로/magic: 상악', '허리띠/crafted: 상악 벨트']);
+    expect(found('네크 광패아뮬')).toEqual(['목걸이/crafted: 광패아뮬 · 네크']);
+    expect(found('드라마')).toEqual(['클로/normal: 드라마 클러']);
+    expect(found('크랩 ㅅㅇㅂㅌ')).toEqual(['허리띠/crafted: 상악 벨트']);
+  });
+
+  it('등급을 함께 쓰면 그 등급만', () => {
+    expect(found('삥벨트').map((x) => x.split(':')[0])).toEqual(['허리띠/crafted', '허리띠/rare']);
+    expect(found('레어 삥벨트')).toEqual(['허리띠/rare: 삥 벨트']);
+    expect(found('크랩상악벨트')).toEqual(found('상악벨트'));
+    expect(found('레어 강타장')).toEqual([]);
+  });
+
+  it('베이스가 하나뿐인 규칙은 그 베이스로, 한글 이름 없는 종류는 상위 종류 이름으로', () => {
+    expect(found('스왑용 영혼')[0]).toBe('모너크/normal: 스왑용 영혼');
+    expect(found('퀵 로로')).toEqual(['무기/rare: 퀵 로로']);
+  });
+
+  it('용어집의 옵션 은어 → 그 옵션을 요구하는 규칙', () => {
+    const { groups } = search('지증속 주얼');
+    expect(groups.map((g) => `${g.item.code}/${g.quality}`)).toEqual(['jewl/magic']);
+    for (const h of groups[0]!.hits) expect(h.rule.wanted.map((w) => w.stat)).toEqual(expect.arrayContaining(['item_maxdamage_percent', 'item_fasterattackrate']));
+    expect(search('앰플').groups.length).toBeGreaterThan(0);
+    // "이 중 하나"·대표 옵션만 적힌 용어는 엉뚱한 규칙을 보이지 않는다
+    expect([found('단일저항'), found('크루얼 퀴크니스')]).toEqual([[], []]);
+  });
+});
+
+describe('기존 검색은 그대로', () => {
+  it('종류·별칭 이름과 똑같은 검색어에는 줄임말 결과가 섞이지 않는다', () => {
+    for (const q of ['벨트', '장갑', '부츠', '클러', '뚜껑', '주얼', '반지']) {
+      const codes = new Set(Object.keys(TYPE_LABELS_KO).filter((c) => TYPE_LABELS_KO[c] === q || TYPE_ALIASES[c]?.includes(q)));
+      expect(search(q).groups.every((g) => codes.has(g.item.code) || g.item.label.ko === q), q).toBe(true);
+    }
+  });
+  it('룬워드 이름·은어에는 줄임말 결과가 붙지 않는다', () => {
+    for (const rw of catalog.data.runewords ?? [])
+      for (const n of [rw.name.ko, ...runewordAliases(rw)]) {
+        const r = search(n);
+        // 줄임말로 찾은 것은 items 에도 들어가므로, 이름으로 찾은 아이템 말고는 없어야 한다
+        expect(r.items, n).toEqual(r.groups.some((g) => g.unique) ? [] : pickItems(catalog, n));
+      }
+  });
+  it('일부만 맞은 아이템은 앞에 그대로, 줄임말은 그 뒤에', () => {
+    expect(found('드루').map((x) => x.split(':')[0])).toEqual(['드루이드 투구/magic', '드루이드 투구/rare', '드루이드 투구/normal', '목걸이/crafted']);
+    expect(search('드루').items.map((i) => i.code)).toEqual(['pelt']);
+  });
+  it('세트·유니크 이름', () => {
+    expect(search('트랑장').groups.map((g) => g.unique?.key)).toEqual(["Trang-Oul's Claws"]);
+    expect(search('그리스').groups.every((g) => g.unique)).toBe(true);
+  });
+});
