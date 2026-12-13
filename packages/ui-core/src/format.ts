@@ -1,5 +1,6 @@
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import {
+  conditionKey,
   CRAFT_FAMILY_NAMES,
   displayText,
   officialStatLabel,
@@ -434,15 +435,15 @@ export function createFormatter(catalog: Catalog) {
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }
-  /** 규칙 조건 목록 (옵션 + 에테 + 소켓 + 방어 + 대상 아이템). 못 채운 옵션은 unmet 표시용으로 따로 */
-  function ruleConditions(rule: Rule, mode: DisplayMode, check?: RuleCheck): ConditionLine[] {
+  /** 규칙 조건 목록 (옵션 + 에테 + 소켓 + 방어 + 대상 아이템). 못 채운 옵션은 unmet 표시용으로 따로. apart = 같은 접사라도 나머지와 합치지 않을 조건 (conditionKey) */
+  function ruleConditions(rule: Rule, mode: DisplayMode, check?: RuleCheck, apart?: Set<string>): ConditionLine[] {
     const out: ConditionLine[] = [];
     const members: ModCondition[][] = [];
     // 같은 접사 하나가 채우는 조건은 한 줄로 ("막기의": 막기 확률 20 / 막기 속도 30 — 원래 붙어 나오는 쌍)
     const byAffix = new Map<string, number>();
     rule.wanted.forEach((c, i) => {
       const src = check?.assignment?.[i];
-      const key = src?.kind === 'affix' && !src.plus && !src.fixed ? src.affix.affix.id : undefined;
+      const key = src?.kind === 'affix' && !src.plus && !src.fixed ? `${src.affix.affix.id}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : undefined;
       const unmet = check?.unmet.includes(i) ?? false;
       const at = key !== undefined ? byAffix.get(key) : undefined;
       if (at !== undefined) members[at]!.push(c);
@@ -566,7 +567,11 @@ export function createFormatter(catalog: Catalog) {
     mode: DisplayMode,
   ): { core: ConditionLine[]; extras: ConditionLine[][]; notes: { text: string; of?: string }[] } {
     const mark = (ls: ConditionLine[], popular?: true) => (popular ? ls.map((l) => ({ ...l, popular })) : ls);
-    const lines = (h: HitFamily['variants'][number]) => ruleConditions(h.rule, mode, h.check);
+    // 대표 규칙이 없으면 공통 조건이 제목이 된다. 한 변형에서만 공통 조건이 다른 조건과 한 접사로 합쳐지면
+    // ("라뎀 / 최소 번개 피해") 문구가 달라져 공통을 못 찾으므로, 공통 조건은 따로 줄을 낸다
+    const [head, ...others] = f.variants.map((h) => new Set(h.rule.wanted.map(conditionKey)));
+    const shared = f.root ? undefined : new Set([...(head ?? [])].filter((k) => others.every((o) => o.has(k))));
+    const lines = (h: HitFamily['variants'][number]) => ruleConditions(h.rule, mode, h.check, shared);
     let core: ConditionLine[];
     if (f.root) core = mark(lines(f.root), f.root.rule.popular);
     else {

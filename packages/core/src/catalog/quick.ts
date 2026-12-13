@@ -1,7 +1,7 @@
 import type { UniqueItemRecord } from '@jupjup/data';
 import { expandRules } from '../rules/expand';
 import { searchUniques } from './unique-search';
-import type { Rule } from '../rules/rule';
+import type { ModCondition, Rule } from '../rules/rule';
 import { appraise, type AppraisedRule } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
@@ -203,9 +203,15 @@ export interface HitFamily {
 
 const TIER_RANK = { S: 0, A: 1, B: 2 } as const;
 
+/**
+ * 옵션 조건 하나의 비교용 키. 최대치(best)도 넣는다 — 수치 무관(min 1) 조건은 best 로만 구분된다
+ * (작은 부적 파레 11 과 올레 5 의 파레는 다른 접두라 한 아이템에 같이 붙지 않는다)
+ */
+export const conditionKey = (w: ModCondition): string => JSON.stringify([w.stat, w.param, w.min, w.max, w.best, w.sumStats, w.sumMinCount, w.chance]);
+
 /** 규칙 조건을 비교용 키 집합으로 (옵션 + 소켓·에테·방어·대상 아이템) */
 function conditionKeys(r: Rule): Set<string> {
-  const keys = r.wanted.map((w) => JSON.stringify([w.stat, w.param, w.min, w.max, w.sumStats, w.sumMinCount, w.chance]));
+  const keys = r.wanted.map(conditionKey);
   if (r.sockets) keys.push(`sockets:${r.sockets.min}-${r.sockets.max}${r.sockets.orNone ? ':none' : ''}`);
   if (r.target.ethereal) keys.push('eth');
   if (r.target.crafts) keys.push(`crafts:${[...r.target.crafts].sort().join(',')}`);
