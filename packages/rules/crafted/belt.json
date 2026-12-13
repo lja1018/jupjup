@@ -52,14 +52,14 @@
       {
         "tier": "A",
         "any": [
-          { "stat": "item_fastercastrate", "min": 1, "best": 10 },
+          { "stat": "item_fastercastrate", "min": 10, "best": 10 },
           { "stat": "strength", "min": 20, "best": 30 },
           { "stat": "maxhp", "min": 50, "best": 60 },
-          { "stat": "item_goldbonus", "min": 1, "best": 80 },
-          { "stat": "fireresist", "min": 1, "best": 30 },
-          { "stat": "lightresist", "min": 1, "best": 30 },
-          { "stat": "coldresist", "min": 1, "best": 30 },
-          { "stat": "poisonresist", "min": 1, "best": 30 },
+          { "stat": "item_goldbonus", "min": 80, "best": 80 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 }
         ]
       }

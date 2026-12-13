@@ -42,9 +42,9 @@
       {
         "tier": "A",
         "any": [
-          { "stat": "lightresist", "min": 28, "best": 40 },
-          { "stat": "fireresist", "min": 28, "best": 40 },
-          { "stat": "poisonresist", "min": 28, "best": 40 },
+          { "stat": "lightresist", "min": 40, "best": 40 },
+          { "stat": "fireresist", "min": 40, "best": 40 },
+          { "stat": "poisonresist", "min": 40, "best": 40 },
           { "stat": "lifedrainmindam", "min": 3, "best": 3 }
         ]
       }
@@ -55,7 +55,7 @@
     "target": { "types": ["boot"], "qualities": ["crafted"], "crafts": ["blood"] },
     "wanted": [
       { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
-      { "stat": "item_goldbonus", "min": 1, "best": 80 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 },
       { "stat": "lightresist", "sumStats": ["lightresist", "coldresist", "poisonresist"], "min": 1, "best": 120 }
     ],
     "tier": "A",
@@ -73,7 +73,7 @@
     "id": "crafted-boots-caster-lres-frw30",
     "target": { "types": ["boot"], "qualities": ["crafted"], "crafts": ["caster"] },
     "wanted": [
-      { "stat": "lightresist", "min": 1, "best": 40 },
+      { "stat": "lightresist", "min": 40, "best": 40 },
       { "stat": "item_fastermovevelocity", "min": 30, "best": 30 }
     ],
     "tier": "A",
@@ -84,8 +84,8 @@
       {
         "tier": "A",
         "any": [
-          { "stat": "fireresist", "min": 1, "best": 40 },
-          { "stat": "poisonresist", "min": 1, "best": 40 },
+          { "stat": "fireresist", "min": 40, "best": 40 },
+          { "stat": "poisonresist", "min": 40, "best": 40 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_fastergethitrate", "min": 10, "best": 10 },
           { "stat": "dexterity", "min": 9, "best": 9 },

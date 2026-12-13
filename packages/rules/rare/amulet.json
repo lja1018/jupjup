@@ -2,7 +2,7 @@
   {
     "id": "rare-amulet-gold-ml-gf",
     "target": { "types": ["amul"], "qualities": ["rare"] },
-    "wanted": [{ "stat": "manadrainmindam", "min": 1, "best": 8 }, { "stat": "item_goldbonus", "min": 1, "best": 80 }],
+    "wanted": [{ "stat": "manadrainmindam", "min": 1, "best": 8 }, { "stat": "item_goldbonus", "min": 80, "best": 80 }],
     "tier": "A",
     "use": "삥 아뮬",
     "note": "마흡: 붙기만 하면 인정. 삥은 80 에 가까울수록 좋음. 레어 목걸이는 대부분 마라·크래프트 목걸이와 비교해야 함.",

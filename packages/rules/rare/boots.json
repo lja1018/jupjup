@@ -32,7 +32,7 @@
     "target": { "types": ["boot"], "qualities": ["rare"] },
     "wanted": [
       { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
-      { "stat": "item_goldbonus", "min": 1, "best": 80 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 },
       { "stat": "lightresist", "sumStats": ["lightresist", "coldresist", "poisonresist"], "min": 1, "best": 120 }
     ],
     "tier": "A",
