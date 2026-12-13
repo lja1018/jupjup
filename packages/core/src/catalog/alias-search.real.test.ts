@@ -51,6 +51,14 @@ describe('줄임말 검색', () => {
     expect(found('레어 강타장')).toEqual([]);
   });
 
+  it('크래프트 계열을 함께 쓰면 그 계열 규칙만', () => {
+    for (const q of ['블러드 강타장', '블러드강타장', '강타장 블러드', '크랩 블러드 강타장', '블러드 강타 장갑']) expect(found(q), q).toEqual(['장갑/crafted: 강타장']);
+    expect(found('히트파워 넉백장')).toEqual(found('넉백장'));
+    expect(found('블러드 삥벨트')).toEqual(['허리띠/crafted: 삥 벨트']);
+    // 다른 계열·등급이면 없음, 계열 + 부위는 조합법 검색 몫
+    expect([found('캐스터 강타장'), found('레어 블러드 강타장'), found('블러드 벨트'), found('캐스터 부츠')]).toEqual([[], [], [], []]);
+  });
+
   it('베이스가 하나뿐인 규칙은 그 베이스로, 한글 이름 없는 종류는 상위 종류 이름으로', () => {
     expect(found('스왑용 영혼')[0]).toBe('모너크/normal: 스왑용 영혼');
     expect(found('퀵 로로')).toEqual(['무기/rare: 퀵 로로']);
@@ -87,6 +95,7 @@ describe('기존 검색은 그대로', () => {
   });
   it('세트·유니크 이름', () => {
     expect(search('트랑장').groups.map((g) => g.unique?.key)).toEqual(["Trang-Oul's Claws"]);
+    expect(search('골드랩').groups.map((g) => g.unique?.key)).toEqual(['Goldwrap']);
     expect(search('그리스').groups.every((g) => g.unique)).toBe(true);
   });
 });

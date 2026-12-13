@@ -1,37 +1,21 @@
 import type { CraftRecipeRecord } from '@jupjup/data';
 import { toChoseong } from '../i18n/search';
-import { squash, type LocalizedText } from '../i18n/text';
+import { squash } from '../i18n/text';
 import type { CraftFamily } from '../model/item';
 import type { Catalog } from './catalog';
-import { craftBases, craftFamily } from './crafts';
-import { parseKeywords, pickItems } from './quick';
+import { CRAFT_FAMILIES, CRAFT_FAMILY_NAMES, craftBases, craftFamily, craftRecipesFor, splitCraftFamily } from './crafts';
+import { parseKeywords, pickItems, type QuickResult } from './quick';
 
 /**
  * 크래프트 조합법 검색 ("블러드", "캐스터 목걸이", "크래프트 반지").
- * 조합법은 사실 정보라 규칙(가치)과 무관하게 전부 찾는다. 줄임말(상악벨트 등)은 여기서 다루지 않는다.
+ * 조합법은 사실 정보라 규칙(가치)과 무관하게 전부 찾는다. 줄임말(상악벨트 등)의 조합법은 aliasCraftRecipes().
  */
-
-export const CRAFT_FAMILY_NAMES: Record<CraftFamily, LocalizedText> = {
-  hitpower: { ko: '히트파워', en: 'Hit Power' },
-  blood: { ko: '블러드', en: 'Blood' },
-  caster: { ko: '캐스터', en: 'Caster' },
-  safety: { ko: '세이프티', en: 'Safety' },
-};
-
-/** 계열 이름을 다 쓴 경우. 한글은 부위를 붙여 써도 되고("블러드벨트"), 영문은 단어 단위 */
-const FAMILY_PATTERN: Record<CraftFamily, RegExp> = {
-  hitpower: /(^|\s)(히트\s*파워|hit\s*power(?=\s|$))/i,
-  blood: /(^|\s)(블러드|blood(?=\s|$))/i,
-  caster: /(^|\s)(캐스터|caster(?=\s|$))/i,
-  safety: /(^|\s)(세이프티|safety(?=\s|$))/i,
-};
-const FAMILIES = Object.keys(FAMILY_PATTERN) as CraftFamily[];
 
 /** 입력 중인 계열 이름 ("블러", "cas", "ㅂㄹㄷ") — 앞부분 일치. 짧은 글자로 아무 때나 걸리지 않게 한글 2자, 그 외 3자부터 */
 function partialFamilies(text: string): CraftFamily[] {
   const q = squash(text);
   if (q.length < (/^[가-힣]+$/.test(q) ? 2 : 3)) return [];
-  return FAMILIES.filter((f) => {
+  return CRAFT_FAMILIES.filter((f) => {
     const name = CRAFT_FAMILY_NAMES[f];
     return [name.ko, name.en, toChoseong(name.ko)].some((n) => squash(n).startsWith(q));
   });
@@ -51,7 +35,7 @@ export function searchCraftRecipes(catalog: Catalog, input: string): CraftSearch
   const query = parseKeywords(input);
   if (!all.length || (query.quality && query.quality !== 'crafted')) return none;
 
-  const family = FAMILIES.find((f) => FAMILY_PATTERN[f].test(query.text));
+  const { family, rest } = splitCraftFamily(query.text);
   if (!family) {
     const partial = partialFamilies(query.text);
     if (partial.length) return { ...none, recipes: all.filter((r) => partial.includes(craftFamily(r)!)) };
@@ -59,7 +43,6 @@ export function searchCraftRecipes(catalog: Catalog, input: string): CraftSearch
     if (query.quality !== 'crafted') return none;
   }
   const inFamily = family ? all.filter((r) => craftFamily(r) === family) : all;
-  const rest = family ? query.text.replace(FAMILY_PATTERN[family], ' ').trim() : query.text;
   if (!rest) return { recipes: inFamily, exact: !!family, missing: false };
 
   const items = pickItems(catalog, rest, Infinity);
@@ -67,6 +50,26 @@ export function searchCraftRecipes(catalog: Catalog, input: string): CraftSearch
     craftBases(catalog, r).some((b) => items.some((i) => (i.kind === 'base' ? b.code === i.code : catalog.baseTypes(b).has(i.code)))),
   );
   return { recipes, exact: !!family, missing: !!family && items.length > 0 && !recipes.length };
+}
+
+/**
+ * 줄임말로 찾은 크래프트 규칙("상악 벨트")을 만드는 조합법: 규칙의 계열(target.crafts) × 그 아이템.
+ * 계열을 안 적은 규칙은 어느 조합법인지 정할 수 없어 뺀다.
+ */
+export function aliasCraftRecipes(catalog: Catalog, quick: QuickResult): CraftRecipeRecord[] {
+  const wanted = new Set(
+    quick.groups
+      .filter((g) => g.alias && g.quality === 'crafted')
+      .flatMap((g) => {
+        const families = new Set(g.hits.flatMap((h) => h.rule.target.crafts ?? []));
+        const recipes =
+          g.item.kind === 'base'
+            ? craftRecipesFor(catalog, g.item.code)
+            : (catalog.data.crafts ?? []).filter((r) => craftBases(catalog, r).some((b) => catalog.baseTypes(b).has(g.item.code)));
+        return recipes.filter((r) => families.has(craftFamily(r)!));
+      }),
+  );
+  return (catalog.data.crafts ?? []).filter((r) => wanted.has(r));
 }
 
 const SLOT_TYPES = ['helm', 'tors', 'shld', 'glov', 'belt', 'boot', 'amul', 'ring', 'weap'];

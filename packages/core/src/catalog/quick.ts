@@ -8,6 +8,7 @@ import type { ItemQuality } from './possible';
 import { searchItems, TYPE_ALIASES, baseAliases, type ItemSearchResult } from './type-labels';
 import { squash } from '../i18n/text';
 import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
+import { splitCraftFamily } from './crafts';
 import { searchRunewords } from './runewords';
 
 /**
@@ -99,6 +100,8 @@ export interface QuickGroup {
   types: string[];
   /** 세트·유니크 이름으로 찾은 경우 그 아이템 (고정 옵션 표시용) */
   unique?: UniqueItemRecord;
+  /** 줄임말로 찾은 묶음 (규칙 전체가 아니라 이름이 맞는 규칙만) */
+  alias?: true;
 }
 
 export interface QuickResult {
@@ -127,13 +130,21 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   let aliases = named ? [] : searchRuleNames(catalog, rules, query.text, 'strong', query.quality);
   if (!uniques.length && !items.length && fixedKinds.length) uniques = searchUniques(catalog, query.text, [...fixedKinds]);
   if (!named && !items.length && !uniques.length && !aliases.length) aliases = searchRuleNames(catalog, rules, query.text, 'weak', query.quality);
+  // 크래프트 계열을 붙여 쓴 줄임말 ("블러드 강타장"). 계열 + 부위("블러드 벨트")는 조합법 검색(craft-search.ts) 몫
+  if (!named && !items.length && !uniques.length && !aliases.length && (!query.quality || query.quality === 'crafted')) {
+    const { family, rest } = splitCraftFamily(query.text);
+    if (family && rest && !pickItems(catalog, rest).some((i) => isExactItem(i, rest))) {
+      const ofFamily = rules.filter((r) => r.target.crafts?.includes(family));
+      aliases = searchRuleNames(catalog, ofFamily, rest, 'strong', 'crafted');
+    }
+  }
   // 규칙(값어치 정보)이 등록된 아이템 먼저 ("그리스" → 그리스월드의 명예가 맨 위)
   const ruleCount = (u: UniqueItemRecord) => expandRules(rules).filter((r) => r.target.items?.includes(u.key) && (!r.target.qualities || r.target.qualities.includes(u.kind))).length;
   uniques = [...uniques].sort((a, b) => ruleCount(b) - ruleCount(a));
   const aliasGroups: QuickGroup[] = aliases.flatMap((a) => {
     const res = appraise(catalog, a.rules, { ...(a.item.kind === 'base' ? { baseCode: a.item.code } : { typeCode: a.item.code }), quality: a.quality });
     const hits = res.rules.filter((r) => r.check.ok);
-    return hits.length ? [{ item: a.item, quality: a.quality, hits, ruleCount: res.rules.length, types: res.possible.types }] : [];
+    return hits.length ? [{ item: a.item, quality: a.quality, hits, ruleCount: res.rules.length, types: res.possible.types, alias: true as const }] : [];
   });
   for (const u of uniques.slice(0, 8)) {
     const base = catalog.base(u.baseCode);

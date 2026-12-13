@@ -6,6 +6,7 @@ import {
   QUALITY_KEYWORDS,
   quickAppraise,
   searchCraftRecipes,
+  aliasCraftRecipes,
   searchRunewords,
   type Catalog,
   type DisplayMode,
@@ -71,7 +72,9 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   }
   for (const g of quick.groups) groups.push(itemGroup(g));
   const crafts = searchCraftRecipes(catalog, query);
-  if (crafts.recipes.length) groups[crafts.exact ? 'unshift' : 'push'](craftRecipeGroup(catalog, crafts.recipes, mode));
+  // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
+  const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
+  if (recipes.length) groups[crafts.exact ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
 
   const empty: EmptyState | undefined = groups.length
     ? undefined
