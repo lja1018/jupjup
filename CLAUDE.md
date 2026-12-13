@@ -41,13 +41,14 @@ packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts →
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침, 숨긴 규칙(hidden)은 여기서 빠짐 (README 참고)
 apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
-apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.conf 에 plugins.updater 공개 키가 있을 때만 켜짐)
+apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.windows.conf 에 plugins.updater 공개 키가 있을 때만 켜짐)
 apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
   구현: 개발 = 저장소의 규칙 읽기·쓰기 (desktop → Vite 미들웨어, Tauri 개발 창도 같음 / raycast → Node fs), 릴리스 = 번들된 규칙 읽기 전용.
   업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts).
+- 릴리스: `.github/workflows/release.yml` — `v<버전>` 태그 푸시 = GitHub 릴리스(Windows 설치 파일·latest.json·.rayext), Actions 에서 직접 실행 = 시험용 빌드(artifact 만). `scripts/windows-release.mjs` = 설치 파일 영문 이름·latest.json·서명 확인. Windows 전용 설정(nsis·공개 키)은 `tauri.windows.conf.json`
 - 앱 버전은 루트 `package.json` 의 `version` 한 곳 (tauri.conf.json 이 가리키고, 앱 화면은 import).
 - 평가 엔진은 UI 가 아닌 데이터(`AppraiseQuery`, `ObservedItem`)를 입력으로 받는다.
 
@@ -97,7 +98,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
   2. 작업이 끝나면 **PR 로** `develop` 에 머지한다.
   3. `develop` 에 작업이 쌓이면(1개만 있어도 됨) `develop` → `main` 도 **PR 로** 머지한다.
   4. 3 을 한 뒤에 버전만 올리는 커밋을 따로 만들어, 이것도 **PR 로** `main` 에 머지한다.
-  5. 배포해서 새 버전을 릴리스한다.
+  5. `main` 에 버전 태그(`v<버전>`)를 푸시해 새 버전을 릴리스한다 (태그는 이름을 적어 푸시, `--tags` 금지).
   6. `main` 을 `develop` 에 반영한다 (PR) — 개발 빌드에 보이는 번호가 마지막 릴리스와 맞게.
 - `main`·`develop` 에 직접 커밋하지 않는다. 버전 커밋도 예외가 아니다.
 - 커밋은 작업 단위로 끊는다. 여러 작업을 한 커밋에 뭉개지 않고, 코드·규칙 데이터(`packages/rules`)·문서도 섞지 않는다.
