@@ -17,7 +17,7 @@ const OPTION_ICONS: Record<string, Icon> = {
 };
 
 /** 전리품 필터 만들기 (질문 하나씩 — 흐름은 ui-core lootFilterScreen). 쓰던 필터는 클립보드에 있으면 이어 쓴다 */
-export function LootFilter({ repoPath, mode, dropdown }: ViewProps) {
+export function LootFilter({ repoPath, mode, dropdown, languageAction }: ViewProps) {
   const [bases, setBases] = useState<LootFilterBase[]>();
   const [loaded, setLoaded] = useState(0);
   const [state, setState] = useState<LootFilterState>();
@@ -79,6 +79,7 @@ export function LootFilter({ repoPath, mode, dropdown }: ViewProps) {
       {copyNow && copyNow !== o && <Action title={copyNow.title} icon={Icon.CopyClipboard} shortcut={{ modifiers: ['cmd', 'shift'], key: 'c' }} onAction={() => choose(copyNow)} />}
       {back && back !== o && <Action title={back.title} icon={Icon.ArrowLeft} shortcut={{ modifiers: ['cmd'], key: 'arrowLeft' }} onAction={() => choose(back)} />}
       <Action title="클립보드의 쓰던 필터 다시 읽기" icon={Icon.Clipboard} onAction={readClipboard} />
+      {languageAction}
     </ActionPanel>
   );
   const { progress } = screen;
@@ -128,6 +129,7 @@ export function LootFilter({ repoPath, mode, dropdown }: ViewProps) {
             actions={
               <ActionPanel>
                 <Action title="클립보드의 쓰던 필터 다시 읽기" icon={Icon.Clipboard} onAction={readClipboard} />
+                {languageAction}
               </ActionPanel>
             }
           />

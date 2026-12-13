@@ -1,10 +1,10 @@
 import { Action, ActionPanel, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { appraiseScreen, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { appraiseScreen, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
 import { LootFilter } from './loot-filter';
-import { MenuDropdown, type MenuValue, type ViewProps } from './menu';
+import { LanguageAction, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { REPO_PATH } from './repo-path.generated';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, nodeRuleStore } from './rule-store';
@@ -85,18 +85,19 @@ function metadata(group: ResultGroup, sections: Section[]) {
   );
 }
 
-function actions(list: LayoutAction[]) {
+function actions(list: LayoutAction[], languageAction: ViewProps['languageAction']) {
   const copy = list.filter((a) => a.id === 'copy');
-  return copy.length ? (
+  return (
     <ActionPanel>
       {copy.map((a) => (
         <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} />
       ))}
+      {languageAction}
     </ActionPanel>
-  ) : undefined;
+  );
 }
 
-function resultItem(group: ResultGroup, x: ResultItem) {
+function resultItem(group: ResultGroup, x: ResultItem, languageAction: ViewProps['languageAction']) {
   const tooltip = x.tooltip ?? x.title;
   return (
     <List.Item
@@ -106,7 +107,7 @@ function resultItem(group: ResultGroup, x: ResultItem) {
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
       detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail)} />}
-      actions={actions(x.actions)}
+      actions={actions(x.actions, languageAction)}
     />
   );
 }
@@ -116,18 +117,21 @@ export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
   const repoPath = environment.isDevelopment ? REPO_PATH : prefs.repoPath?.trim() || REPO_PATH;
-  const mode = prefs.displayMode ?? 'ko';
+  const baseMode = parseDisplayMode(prefs.displayMode, 'ko');
+  const [switched, setSwitched] = useState(false);
+  const mode = switched ? languageSwitch(baseMode).mode : baseMode;
   const [menu, setMenu] = useState<MenuValue>('appraise');
   const dropdown = <MenuDropdown value={menu} onChange={setMenu} />;
+  const languageAction = <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />;
   return menu === 'appraise' ? (
-    <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} />
+    <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} languageAction={languageAction} />
   ) : (
-    <LootFilter repoPath={repoPath} mode={mode} dropdown={dropdown} />
+    <LootFilter repoPath={repoPath} mode={mode} dropdown={dropdown} languageAction={languageAction} />
   );
 }
 
 /** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
-function Appraise({ repoPath, mode, dropdown }: ViewProps) {
+function Appraise({ repoPath, mode, dropdown, languageAction }: ViewProps) {
   const [text, setText] = useState('');
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
@@ -152,9 +156,10 @@ function Appraise({ repoPath, mode, dropdown }: ViewProps) {
               title={g.empty.title}
               icon={Icon.XMarkCircle}
               detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [])} />}
+              actions={actions([], languageAction)}
             />
           ) : (
-            g.items.map((x) => resultItem(g, x))
+            g.items.map((x) => resultItem(g, x, languageAction))
           )}
         </List.Section>
       ))}
