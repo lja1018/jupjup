@@ -79,7 +79,15 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
       children: [{ text: '헤비 글러브', value: '74레벨 이상' }, { text: '샤크스킨 글러브', value: '81레벨 이상' }, { text: '뱀파이어본 글러브', value: '82레벨 이상' }],
     }],
   },
-  { code: 'vbl', note: '패캐 벨트(캐스터 벨트)' },
+  {
+    code: 'vbl', name: '라이트 벨트 계열', note: '패캐 벨트(캐스터 벨트)',
+    // 크래프트 재료용 (패캐 = 캐스터 고정 옵션). 힘 30 가능 + 랜덤 접사 4개 확정
+    info: [{
+      text: '최고 숨렙',
+      value: '힘 30 (71)',
+      children: [{ text: '라이트 벨트', value: '77레벨 이상' }, { text: '샤크스킨 벨트', value: '88레벨 이상' }, { text: '뱀파이어팽 벨트', value: '88레벨 이상' }],
+    }],
+  },
   { code: 'mbl', note: '상악 벨트(블러드 벨트)' },
   { code: 'lbt', note: '마쟁 신발(캐스터 신발)' },
 ];

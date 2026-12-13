@@ -43,7 +43,7 @@ describe('도박 정보 화면', () => {
       ['써클릿', undefined],
       ['체인 글러브 계열', '넉백장'],
       ['헤비 글러브 계열', '강타장'],
-      ['라이트 벨트', '패캐 벨트(캐스터 벨트)'],
+      ['라이트 벨트 계열', '패캐 벨트(캐스터 벨트)'],
       ['벨트', '상악 벨트(블러드 벨트)'],
       ['부츠', '마쟁 신발(캐스터 신발)'],
     ]);
@@ -81,18 +81,19 @@ describe('도박 정보 화면', () => {
   });
 
   it.each([
-    { key: 'mgl', family: 'hitpower', codes: ['mgl', 'xmg', 'umg'], lines: [['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']] },
-    { key: 'vgl', family: 'blood', codes: ['vgl', 'xvg', 'uvg'], lines: [['헤비 글러브', '74레벨 이상'], ['샤크스킨 글러브', '81레벨 이상'], ['뱀파이어본 글러브', '82레벨 이상']] },
-  ])('$family 장갑 설명의 레벨: 크래프트 결과에 힘 15 가능 + 랜덤 접사 4개 확정', ({ key, family, codes, lines }) => {
+    { key: 'mgl', family: 'hitpower', type: 'glov', str: 15, level: 59, codes: ['mgl', 'xmg', 'umg'], lines: [['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']] },
+    { key: 'vgl', family: 'blood', type: 'glov', str: 15, level: 59, codes: ['vgl', 'xvg', 'uvg'], lines: [['헤비 글러브', '74레벨 이상'], ['샤크스킨 글러브', '81레벨 이상'], ['뱀파이어본 글러브', '82레벨 이상']] },
+    { key: 'vbl', family: 'caster', type: 'belt', str: 30, level: 71, codes: ['vbl', 'zvb', 'uvc'], lines: [['라이트 벨트', '77레벨 이상'], ['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
+  ])('$key $family 설명의 레벨: 크래프트 결과에 힘 $str 가능 + 랜덤 접사 4개 확정', ({ key, family, type, str, level, codes, lines }) => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === key)!.info;
-    expect([info!.text, info!.value]).toEqual(['최고 숨렙', '힘 15 (59)']);
-    expect(affixesOn('glov').filter((a) => a.mods.some((m) => m.property === 'str' && m.max === 15)).map((a) => a.level)).toEqual([59]);
+    expect([info!.text, info!.value]).toEqual(['최고 숨렙', `힘 ${str} (${level})`]);
+    expect(affixesOn(type).filter((a) => a.mods.some((m) => m.property === 'str' && m.max === str)).map((a) => a.level)).toEqual([level]);
     const expected = codes.map((code) => {
       const base = catalog.base(code)!;
       const [recipe] = craftRecipesFor(catalog, code);
       expect(craftFamily(recipe!)).toBe(family);
       const result = (c: number, ilvl: number) => craftResultLevel(recipe!, c, ilvl, base.level);
-      const strength = safeFrom(59, (c, ilvl) => affixLevel(result(c, ilvl), base))!;
+      const strength = safeFrom(level, (c, ilvl) => affixLevel(result(c, ilvl), base))!;
       const fourAffixes = safeFrom(1, (c, ilvl) => craftedAffixCountChances(result(c, ilvl))[4])!;
       return [base.name.ko, `${Math.max(strength, fourAffixes)}레벨 이상`];
     });
