@@ -56,7 +56,7 @@ describe('도박 정보 화면', () => {
   ])('$code 설명의 레벨 = 그 접사 레벨이 항상 되는 최소 캐릭터 레벨', ({ code, affix, level, value, rare, craft }) => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === code)!.info;
     expect([info!.text, info!.value]).toEqual(['최고 숨렙', value]);
-    expect(info!.children!.map((r) => [r.text, r.value])).toEqual([[rare[0], `${rare[1]}레벨 이상`], ['크래프트 재료용', `${craft}레벨 이상`]]);
+    expect(info!.children!.slice(0, 2).map((r) => [r.text, r.value])).toEqual([[rare[0], `${rare[1]}레벨 이상`], ['크래프트 재료용', `${craft}레벨 이상`]]);
 
     const base = catalog.base(code)!;
     const fits = affixesOn(base.type).filter((a) => a.name.en === affix);
@@ -67,6 +67,26 @@ describe('도박 정보 화면', () => {
     for (const recipe of recipes) {
       expect(safeFrom(level, (c, ilvl) => affixLevel(craftResultLevel(recipe, c, ilvl, base.level), base)), recipe.description).toBe(craft);
     }
+  });
+
+  it('반지 착용 96 방지: 80~83 은 마흡 6 만 빼고 모두 가능한 레벨', () => {
+    const line = gambleScreen(catalog, 'ko').items.find((x) => x.key === 'rin')!.info[0]!.children![2]!;
+    expect([line.text, line.value]).toEqual(['크래프트 착용 96 방지', '80~83레벨에 도박 후 제작 (마흡 6 제외)']);
+
+    const usable = affixesOn('ring').filter((a) => a.rare && a.kind !== 'auto');
+    const wearLevel = (a: (typeof usable)[number]) => a.levelReq + 10 + 3 * 4;
+    const tooHigh = usable.filter((a) => wearLevel(a) >= 96);
+    expect(tooHigh.map((a) => [a.name.en, a.level, wearLevel(a)])).toEqual([['of the Vampire', 86, 96]]);
+    const others = Math.max(...usable.filter((a) => !tooHigh.includes(a)).map((a) => a.level));
+    expect(others).toBe(77);
+
+    const base = catalog.base('rin')!;
+    const fits = (c: number) => {
+      const { min, max } = gambleItemLevels(c);
+      return craftRecipesFor(catalog, 'rin').every((r) =>
+        Array.from({ length: max - min + 1 }, (_, i) => affixLevel(craftResultLevel(r, c, min + i, base.level), base)).every((l) => l >= others && l < 86));
+    };
+    expect(Array.from({ length: 99 }, (_, i) => i + 1).filter(fits)).toEqual([80, 81, 82, 83]);
   });
 
   it('써클릿 설명의 레벨: 2스킬 접사 레벨 − 베이스 가중치', () => {
