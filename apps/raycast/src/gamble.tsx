@@ -1,49 +1,41 @@
 import { Icon, List } from '@raycast/api';
-import { GAMBLE_TEXT as T, gambleScreen, QUALITY_COLOR, type GambleItem, type GambleScreen } from '@jupjup/ui-core';
+import { GAMBLE_TEXT as T, gambleScreen, QUALITY_COLOR, type GambleScreen } from '@jupjup/ui-core';
 import { useMemo, useState } from 'react';
 import { catalog } from './data';
 import type { ViewProps } from './menu';
 
-const { Label, Separator, TagList } = List.Item.Detail.Metadata;
+const { Label, TagList } = List.Item.Detail.Metadata;
 
-/** 상세: 나올 수 있는 단계 ─ 결과 ilvl ─ 등급 확률 (공통 정보도 항목마다 함께 보인다) */
-function metadata(screen: GambleScreen, x: GambleItem) {
+/** 상세 = 등급 확률. 본문(markdown) 없이 메타데이터만 넣어야 패널 전체를 쓴다 */
+function qualityDetail(screen: GambleScreen) {
   return (
-    <List.Item.Detail.Metadata>
-      {x.results.length === 0 && <Label title={x.title} text={T.noTier} />}
-      {x.results.map((r) => (
-        <Label key={r.tier} title={`${r.tierLabel} · ${r.name} (qlvl ${r.baseLevel})`} text={r.chance} />
-      ))}
-      {screen.info.flatMap((s) => [
-        <Separator key={`${s.key}-sep`} />,
-        <Label key={s.key} title={s.title} />,
-        ...s.rows.map((r) => {
-          const color = r.tone && QUALITY_COLOR[r.tone.replace('quality.', '')];
-          const value = `${r.value ?? ''}${r.aside ? ` (${r.aside})` : ''}`;
-          return color ? (
-            <TagList key={`${s.key}-${r.text}`} title={r.text}>
-              <TagList.Item text={value} color={color} />
+    <List.Item.Detail
+      metadata={
+        <List.Item.Detail.Metadata>
+          <Label title={T.quality} />
+          {screen.quality.map((r) => (
+            <TagList key={r.text} title={r.text}>
+              <TagList.Item text={`${r.value}${r.aside ? ` (${r.aside})` : ''}`} color={QUALITY_COLOR[r.tone!.slice('quality.'.length)]!} />
             </TagList>
-          ) : (
-            <Label key={`${s.key}-${r.text}`} title={r.text} text={value} />
-          );
-        }),
-      ])}
-    </List.Item.Detail.Metadata>
+          ))}
+        </List.Item.Detail.Metadata>
+      }
+    />
   );
 }
 
-/** 도박 정보 (내용은 모두 ui-core gambleScreen). 검색창 하나로 캐릭터 레벨·이름을 같이 받는다 */
+/** 도박 정보 (내용은 모두 ui-core gambleScreen) */
 export function Gamble({ mode, dropdown }: Pick<ViewProps, 'mode' | 'dropdown'>) {
   const [text, setText] = useState('');
   const screen = useMemo(() => gambleScreen(catalog, { query: text, mode }), [text, mode]);
+  const detail = qualityDetail(screen);
   return (
     <List key="gamble" filtering={false} onSearchTextChange={setText} isShowingDetail={!screen.empty} navigationTitle={`${T.title} ${screen.count}`} searchBarPlaceholder={T.placeholder} searchBarAccessory={dropdown}>
-      {screen.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} />}
+      {screen.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} />}
       {screen.groups.map((g) => (
         <List.Section key={g.key} title={g.title}>
           {g.items.map((x) => (
-            <List.Item key={x.key} title={x.title} detail={<List.Item.Detail markdown={screen.caution} metadata={metadata(screen, x)} />} />
+            <List.Item key={x.key} title={x.title} detail={detail} />
           ))}
         </List.Section>
       ))}

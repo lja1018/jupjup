@@ -107,7 +107,3 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .filter-wizard .controls { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
 .filter-item.on { background: var(--ok-bg); color: var(--text); }
-/* 도박: 종류별 묶음 제목, 확률은 숫자 폭 고정 */
-table.gamble tbody th { padding-top: 14px; font-weight: 600; }
-table.gamble .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-table.gamble td.muted .num { font-weight: 400; }

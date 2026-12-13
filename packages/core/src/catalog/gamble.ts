@@ -1,6 +1,5 @@
 import type { GambleOdds, ItemBaseRecord } from '@jupjup/data';
 import { matchesQuery } from '../i18n/search';
-import { normalizeSpaces } from '../i18n/text';
 import type { Catalog } from './catalog';
 import { MAX_LEVEL } from './item-level';
 import { baseAliases, TYPE_ALIASES, TYPE_LABELS_KO, typeLabel } from './type-labels';
@@ -51,56 +50,16 @@ export function gambleTierChances(
   return { normal: 1 - upgraded, exceptional: upgraded - elite, elite };
 }
 
-/** 캐릭터 레벨(= 결과 ilvl 범위)에서의 단계 확률 범위 */
-export function gambleTierRange(
-  catalog: Catalog,
-  odds: GambleOdds,
-  base: ItemBaseRecord,
-  characterLevel: number,
-): Record<'normal' | 'exceptional' | 'elite', { min: number; max: number }> {
-  const { min, max } = gambleItemLevels(characterLevel);
-  const all = Array.from({ length: max - min + 1 }, (_, i) => gambleTierChances(catalog, odds, base, min + i));
-  const range = (tier: 'normal' | 'exceptional' | 'elite') => {
-    const v = all.map((c) => c[tier]);
-    return { min: Math.min(...v), max: Math.max(...v) };
-  };
-  return { normal: range('normal'), exceptional: range('exceptional'), elite: range('elite') };
-}
-
-/** 도박 베이스가 될 수 있는 단계별 베이스 (일반 → 익셉셔널 → 엘리트). 반지·목걸이는 자기 자신뿐 */
-export function gambleResults(catalog: Catalog, base: ItemBaseRecord): { tier: 'normal' | 'exceptional' | 'elite'; base: ItemBaseRecord }[] {
-  const upper = (code: string | undefined) => (code && code !== base.code ? catalog.base(code) : undefined);
-  const uber = upper(base.uberCode);
-  const ultra = upper(base.ultraCode);
-  return [
-    { tier: 'normal', base },
-    ...(uber ? [{ tier: 'exceptional' as const, base: uber }] : []),
-    ...(ultra ? [{ tier: 'elite' as const, base: ultra }] : []),
-  ];
-}
-
 /** 표시할 종류: 한글 이름이 없는 종류(shie)는 이름이 있는 상위 종류(shld 방패) */
 export function gambleTypeCode(catalog: Catalog, base: ItemBaseRecord): string {
   return catalog.typeChain(base.type).find((c) => TYPE_LABELS_KO[c]) ?? base.type;
 }
 
-/**
- * 도박 검색 한 줄: "90 써클릿" → 캐릭터 레벨 90 + 이름. 숫자(+렙·레벨)만 레벨로 읽고 나머지는 이름으로 찾는다.
- * 종류 이름과 승급 결과 이름으로도 찾는다 ("아콘 플레이트"·"아칸" → 라이트 플레이트: 무엇을 사야 하는지).
- */
-export function searchGamble(catalog: Catalog, query: string): { characterLevel?: number; bases: ItemBaseRecord[] } {
-  let characterLevel: number | undefined;
-  const words: string[] = [];
-  for (const w of normalizeSpaces(query).split(' ')) {
-    const level = /^(\d+)(렙|레벨)?$/.exec(w);
-    if (level) characterLevel = Math.min(Math.max(Number(level[1]), 1), MAX_LEVEL);
-    else words.push(w);
-  }
-  const name = words.join(' ');
-  const bases = gambleBases(catalog).filter(
+/** 도박 목록 검색: 베이스 이름, 종류 이름, 승급 결과 이름 ("아콘 플레이트"·"아칸" → 라이트 플레이트: 무엇을 사야 하는지) */
+export function searchGamble(catalog: Catalog, query: string): ItemBaseRecord[] {
+  return gambleBases(catalog).filter(
     (b) =>
-      gambleResults(catalog, b).some((r) => matchesQuery(r.base.name, name, baseAliases(r.base.code, r.base.name))) ||
-      catalog.typeChain(b.type).some((c) => TYPE_LABELS_KO[c] && matchesQuery(typeLabel(catalog, c), name, TYPE_ALIASES[c])),
+      [b, catalog.base(b.uberCode ?? ''), catalog.base(b.ultraCode ?? '')].some((x) => x && matchesQuery(x.name, query, baseAliases(x.code, x.name))) ||
+      catalog.typeChain(b.type).some((c) => TYPE_LABELS_KO[c] && matchesQuery(typeLabel(catalog, c), query, TYPE_ALIASES[c])),
   );
-  return { ...(characterLevel !== undefined ? { characterLevel } : {}), bases };
 }
