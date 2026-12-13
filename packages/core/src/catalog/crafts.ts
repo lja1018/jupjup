@@ -1,4 +1,5 @@
 import type { CraftRecipeRecord, ItemBaseRecord } from '@jupjup/data';
+import type { LocalizedText } from '../i18n/text';
 import type { CraftFamily } from '../model/item';
 import type { Catalog } from './catalog';
 import { MAX_LEVEL } from './item-level';
@@ -6,6 +7,28 @@ import { flattenStats, resolveMod, type ResolvedMod, type StatRange } from './pr
 
 /** 종류는 완벽한 보석으로 갈린다: 사파이어 / 루비 / 자수정 / 에메랄드 */
 const FAMILY_BY_GEM: Record<string, CraftFamily> = { gpb: 'hitpower', gpr: 'blood', gpv: 'caster', gpg: 'safety' };
+
+export const CRAFT_FAMILY_NAMES: Record<CraftFamily, LocalizedText> = {
+  hitpower: { ko: '히트파워', en: 'Hit Power' },
+  blood: { ko: '블러드', en: 'Blood' },
+  caster: { ko: '캐스터', en: 'Caster' },
+  safety: { ko: '세이프티', en: 'Safety' },
+};
+
+/** 계열 이름을 다 쓴 경우. 한글은 부위를 붙여 써도 되고("블러드벨트"), 영문은 단어 단위 */
+const FAMILY_PATTERN: Record<CraftFamily, RegExp> = {
+  hitpower: /(^|\s)(히트\s*파워|hit\s*power(?=\s|$))/i,
+  blood: /(^|\s)(블러드|blood(?=\s|$))/i,
+  caster: /(^|\s)(캐스터|caster(?=\s|$))/i,
+  safety: /(^|\s)(세이프티|safety(?=\s|$))/i,
+};
+export const CRAFT_FAMILIES = Object.keys(FAMILY_PATTERN) as CraftFamily[];
+
+/** 검색어에서 계열 이름을 뗀다 ("블러드 강타장" → blood + "강타장") */
+export function splitCraftFamily(text: string): { family?: CraftFamily; rest: string } {
+  const family = CRAFT_FAMILIES.find((f) => FAMILY_PATTERN[f].test(text));
+  return family ? { family, rest: text.replace(FAMILY_PATTERN[family], ' ').trim() } : { rest: text };
+}
 
 export function craftFamily(recipe: CraftRecipeRecord): CraftFamily | undefined {
   for (const i of recipe.inputs) {

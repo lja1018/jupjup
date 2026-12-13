@@ -28,5 +28,6 @@ export * from './catalog/crafts';
 export * from './catalog/craft-search';
 export * from './catalog/gamble';
 export * from './catalog/unique-search';
+export * from './catalog/alias-search';
 export * from './filter/format';
 export * from './filter/build';

@@ -6,6 +6,7 @@ import {
   QUALITY_KEYWORDS,
   quickAppraise,
   searchCraftRecipes,
+  aliasCraftRecipes,
   searchRunewords,
   type Catalog,
   type DisplayMode,
@@ -59,7 +60,7 @@ const UNREGISTERED = '밸류 판별 규칙 미등록';
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
   const { query, rules, notes, mode } = input;
   if (!query.trim()) {
-    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트' } };
+    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
   const quick = input.quick ?? quickAppraise(catalog, rules, query);
@@ -71,7 +72,9 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   }
   for (const g of quick.groups) groups.push(itemGroup(g));
   const crafts = searchCraftRecipes(catalog, query);
-  if (crafts.recipes.length) groups[crafts.exact ? 'unshift' : 'push'](craftRecipeGroup(catalog, crafts.recipes, mode));
+  // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
+  const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
+  if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
 
   const empty: EmptyState | undefined = groups.length
     ? undefined

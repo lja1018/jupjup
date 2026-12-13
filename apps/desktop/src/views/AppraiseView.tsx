@@ -73,6 +73,8 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
   const found = useMemo(() => (quick.query.text ? searchItems(catalog, quick.query.text) : []), [quick.query.text]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
+    // 결과가 하나뿐이면 그 등급으로 ("강타장" → 크래프트 장갑)
+    else if (quick.items.length === 1 && quick.groups.length === 1) setQuality(quick.groups[0]!.quality);
     if (quick.items.length === 1) setItem(quick.items[0]!);
   }, [quick]);
 

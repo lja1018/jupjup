@@ -257,3 +257,33 @@ describe('crafted rules', () => {
     expect(tags('extras')).toEqual(['패힛 10', '피 40+ (60)', '방상 200', '중감 25', '치타 8+ (10)']);
   });
 });
+
+describe('줄임말 검색', () => {
+  it('상악벨트: 크래프트 허리띠에 그 규칙만, 참고는 그대로. 조합법은 뒤에', () => {
+    const r = screen('상악벨트');
+    expect(r.empty).toBeUndefined();
+    expect(r.groups.map((g) => g.header.title)).toEqual(['허리띠 · 크래프트', '크래프트 조합법']);
+    expect(r.groups[0]!.items.map((x) => x.title)).toEqual(['상악 벨트']);
+    const full = itemGroup(screen('크랩 허리띠').groups).items.find((x) => x.title === '상악 벨트');
+    expect(r.groups[0]!.items[0]).toEqual(full);
+  });
+  it('룬워드 이름은 룬워드 결과만 (뼈대 규칙이 거기 있음)', () => {
+    expect(screen('죽숨').groups.map((g) => g.kind)).toEqual(['runewords']);
+  });
+  it('크래프트 줄임말에는 그 계열·부위 조합법이 붙는다', () => {
+    const recipes = (q: string) => screen(q).groups.filter((g) => g.kind === 'crafts').flatMap((g) => g.items.map((x) => x.title));
+    expect(recipes('상악 벨트')).toEqual(['블러드 허리띠']);
+    expect(recipes('강타장')).toEqual(['블러드 장갑']);
+    expect(recipes('블러드 강타장')).toEqual(['블러드 장갑']);
+    expect(screen('블러드 강타장').groups.map((g) => g.kind)).toEqual(['item', 'crafts']);
+    expect(recipes('넉백장')).toEqual(['히트파워 장갑']);
+    expect(recipes('광패아뮬')).toEqual(['캐스터 목걸이']);
+    // 크래프트가 아닌 줄임말, 줄임말이 아닌 아이템 검색에는 안 붙는다
+    expect([recipes('레어 삥벨트'), recipes('상악 클러'), recipes('벨트')]).toEqual([[], [], []]);
+  });
+  it('계열 + 부위는 조합법만', () => {
+    const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
+    expect(kinds('블러드 벨트')).toEqual(['crafts']);
+    expect(kinds('캐스터 목걸이')).toEqual(['crafts']);
+  });
+});
