@@ -20,6 +20,8 @@ export interface GambleItem {
 export interface GambleScreen {
   /** 등급 확률: text = 등급, value = 확률, aside = "2,000번에 1번" */
   quality: Row[];
+  /** 등급 확률 한 줄 — 모든 아이템이 같아서 화면 맨 아래에 고정해 보인다 (글자만 되는 곳용) */
+  qualityLine: string;
   items: GambleItem[];
 }
 
@@ -151,15 +153,17 @@ export function gambleScreen(catalog: Catalog, mode: DisplayMode): GambleScreen 
   const odds = catalog.data.gamble?.odds[0];
   const chances = odds && gambleQualityChances(odds);
   const bases = new Map(gambleBases(catalog).map((b) => [b.code, b]));
+  const quality: Row[] = chances
+    ? (['unique', 'set', 'rare', 'magic'] as const).map((q) => ({
+        text: displayText(QUALITY_LABEL[q]!, mode === 'en' ? 'en' : 'ko'),
+        value: `${Number((chances[q] * 100).toFixed(2))}%`,
+        ...(q === 'magic' ? {} : { aside: `${Math.round(1 / chances[q]).toLocaleString('en-US')}번에 1번` }),
+        tone: `quality.${q}` as const,
+      }))
+    : [];
   return {
-    quality: chances
-      ? (['unique', 'set', 'rare', 'magic'] as const).map((q) => ({
-          text: displayText(QUALITY_LABEL[q]!, mode === 'en' ? 'en' : 'ko'),
-          value: `${Number((chances[q] * 100).toFixed(2))}%`,
-          ...(q === 'magic' ? {} : { aside: `${Math.round(1 / chances[q]).toLocaleString('en-US')}번에 1번` }),
-          tone: `quality.${q}` as const,
-        }))
-      : [],
+    quality,
+    qualityLine: quality.map((r) => `${r.text} ${r.value}`).join(' · '),
     items: PICKS.flatMap(({ code, name, note, info }) => {
       const base = bases.get(code);
       if (!base) return [];
