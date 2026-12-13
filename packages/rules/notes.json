@@ -253,7 +253,8 @@
       ]
     },
     "note": "레어 원드는 순백(룬워드)의 하위 호환이라 값어치 없음.",
-    "source": "사용자, 2026-12-06"
+    "source": "사용자, 2026-12-06",
+    "unused": true
   },
   {
     "id": "unique-wand-suicide-branch",
@@ -263,6 +264,9 @@
       ],
       "qualities": [
         "unique"
+      ],
+      "items": [
+        "Suicide Branch"
       ]
     },
     "note": "자해의 가지: 높은 패캐(50) + 소켓 활용이 장점, PK 엘리드루·조폭네크가 사용. 변동 옵션이 없어 저렴 (규칙 없음).",
@@ -346,7 +350,8 @@
       ]
     },
     "note": "레어 일반 방패는 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "rare-amazon-javelin-none",
@@ -359,7 +364,8 @@
       ]
     },
     "note": "레어 아마존 투창은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "rare-javelin-none",
@@ -375,7 +381,8 @@
       ]
     },
     "note": "레어 투창(일반)은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "rare-throwing-knife-none",
@@ -388,7 +395,8 @@
       ]
     },
     "note": "레어 투척 단검은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "rare-throwing-axe-none",
@@ -401,7 +409,8 @@
       ]
     },
     "note": "레어 투척 도끼는 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "normal-gloves-none",
@@ -415,7 +424,8 @@
       ]
     },
     "note": "노멀·상급 장갑은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "normal-boots-none",
@@ -429,7 +439,8 @@
       ]
     },
     "note": "노멀·상급 신발은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "normal-belt-none",
@@ -443,7 +454,8 @@
       ]
     },
     "note": "노멀·상급 벨트는 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "normal-circlet-none",
@@ -457,7 +469,8 @@
       ]
     },
     "note": "노멀·상급 써클릿은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   },
   {
     "id": "normal-grimoire-none",
@@ -471,6 +484,7 @@
       ]
     },
     "note": "노멀·상급 마법서는 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13"
+    "source": "사용자, 2026-12-13",
+    "unused": true
   }
 ]
