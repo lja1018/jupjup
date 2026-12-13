@@ -163,6 +163,7 @@
       - `.rayext` 를 그대로 여는 방식은 불가: Raycast 2.16.2 공개판은 "Extension bundles are only available in internal builds" 로 거부하고 파일 연결도 없음 (앱 코드로 확인). 폴더 가져오기는 허용
       - 작성자·이름이 같은 확장을 교체하는 방식이라 **개발용 확장도 덮어쓴다** (코드로 확인) → 다시 `pnpm dev:raycast` 하면 돌아옴. Raycast 로그인 필요
     - [x] 규칙 번들·읽기 전용, 버전 통일(루트 `package.json`, 0.1.0 부터), 공통 확인 로직 + 앱별 구현, 앱 안 버전 표시 (2026-12-13)
+    - **목표 흐름** (사용자 2026-12-13): Mac 노트북에서 개발·확인 → GitHub PR 로 머지 → 다음 버전 릴리스 → 실제로 쓰는 Windows 데스크탑에서 업데이트
     - [ ] 사용자가 준비: GitHub 공개 저장소(→ `packages/core/src/update/source.json` 의 `repository` 에 `계정/이름`), Tauri 업데이트 서명 키
       - 공개하기 전에 커밋 이력·태그(`backup/pre-reorg-2026-12-11` 포함)에 올리면 안 되는 내용이 있는지 점검
     - [ ] **릴리스 자동화**: `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드
