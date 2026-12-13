@@ -1,3 +1,4 @@
+import type { ItemBaseRecord } from '@jupjup/data';
 import type { CraftFamily } from '../model/item';
 import type { Catalog } from './catalog';
 import { craftOptions, type CraftOption } from './crafts';
@@ -340,6 +341,11 @@ export function effectiveConditions(rule: Rule): ModCondition[] {
   return min === undefined ? rule.wanted : [...rule.wanted, { stat: 'item_numsockets', min }];
 }
 
+/** 에테리얼은 내구도가 있는 무기·방어구만 (TODO.md: 그 외 에테리얼 불가 조건은 데이터에 없음) */
+export function baseCanBeEthereal(b: ItemBaseRecord): boolean {
+  return !b.noDurability && (b.category === 'weapon' || b.category === 'armor');
+}
+
 export type TargetMiss = 'hands' | 'excluded' | 'ethereal' | 'craft';
 
 /**
@@ -360,8 +366,7 @@ export function targetMiss(catalog: Catalog, target: Rule['target'], query: Poss
     if (target.baseTiers?.length && !target.baseTiers.includes(b.tier as 'normal')) return 'excluded';
     if (target.oneHanded && (!b.weapon || b.weapon.twoHanded)) return 'hands';
     if (target.twoHanded && !b.weapon?.twoHanded) return 'hands';
-    // 에테리얼은 내구도가 있는 무기·방어구만 (TODO.md: 그 외 에테리얼 불가 조건은 데이터에 없음)
-    if (target.ethereal && (b.noDurability || (b.category !== 'weapon' && b.category !== 'armor'))) return 'ethereal';
+    if (target.ethereal && !baseCanBeEthereal(b)) return 'ethereal';
     if (recipes && !recipes.some((o) => o.baseCodes.has(b.code))) return 'craft';
     return undefined;
   };
