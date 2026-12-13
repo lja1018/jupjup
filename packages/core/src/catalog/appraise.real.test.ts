@@ -94,7 +94,7 @@ describe('type labels & item search', () => {
 
 describe('grimoire rules + sockets', () => {
   it('magic and rare grimoire rules are satisfiable', () => {
-    expect(summary('wa1', 'magic').sort()).toEqual(['magic-grimoire-chaos3-abyss:ok', 'magic-grimoire-demon3-tainted:ok']);
+    expect(summary('wa1', 'magic').sort()).toEqual(['magic-grimoire-chaos3-abyss:ok', 'magic-grimoire-demon3-tainted:ok', 'magic-grimoire-eldritch3-block-2os:ok', 'magic-grimoire-eldritch3-block-2os~1.1:ok']);
     expect(summary('waf', 'rare')).toEqual(['rare-grimoire-demon2-tainted-consume-boil-2os:ok']);
   });
 
