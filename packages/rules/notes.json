@@ -329,5 +329,148 @@
     },
     "note": "레어 벨트: 크래프트 캐스터/상악 벨트에 밀림 — 패힛 벨트(패힛 24·힘 30·피 60·레지 2줄) 정도여야 값어치.",
     "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-shield-none",
+    "target": {
+      "types": [
+        "shld"
+      ],
+      "qualities": [
+        "rare"
+      ],
+      "excludeTypes": [
+        "ashd",
+        "head",
+        "grim"
+      ]
+    },
+    "note": "레어 일반 방패는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "rare-amazon-javelin-none",
+    "target": {
+      "types": [
+        "ajav"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 아마존 투창은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "rare-javelin-none",
+    "target": {
+      "types": [
+        "jave"
+      ],
+      "qualities": [
+        "rare"
+      ],
+      "excludeTypes": [
+        "ajav"
+      ]
+    },
+    "note": "레어 투창(일반)은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "rare-throwing-knife-none",
+    "target": {
+      "types": [
+        "tkni"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 투척 단검은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "rare-throwing-axe-none",
+    "target": {
+      "types": [
+        "taxe"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 투척 도끼는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "normal-gloves-none",
+    "target": {
+      "types": [
+        "glov"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 장갑은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "normal-boots-none",
+    "target": {
+      "types": [
+        "boot"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 신발은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "normal-belt-none",
+    "target": {
+      "types": [
+        "belt"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 벨트는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "normal-circlet-none",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 써클릿은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
+  },
+  {
+    "id": "normal-grimoire-none",
+    "target": {
+      "types": [
+        "grim"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 마법서는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13"
   }
 ]
