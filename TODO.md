@@ -196,9 +196,9 @@
 - [x] **트레더리 연결 버튼** (2026-12-11 추가, 2026-12-13 구현, 모든 플러그인 공통): 감정 결과의 세트·유니크·룬워드에서 트레더리 판매 목록을 브라우저로 연다 (`ui-core/traderie.ts`)
   - 사용자 결정 (2026-12-13): 판매 목록(아이템 기본 페이지)으로 연결 / 래더 같은 조건은 환경 설정에 저장 / 옵션이 정해진 유니크·세트 등에만, 매직·레어 등은 일단 미구현
   - 사용자가 직접 말하지 않은 해석: 룬워드 포함, 크래프트·일반 베이스·부적 제외(유니크 부적은 포함), 설정 기본값은 조건 없음
-  - 주소는 검색 엔진에 나온 실제 주소 기준 (페이지를 열어 확인한 것은 아님). `/product/<영문 이름>` + `prop_Mode=softcore|hardcore`·`prop_Ladder=true|false`. 트레더리는 자동 접근을 거절하므로(HTTP 402) 앱·스크립트로 요청하지 않는다
+  - 주소는 검색 엔진에 나온 실제 주소 기준. `/product/<영문 이름>` + `prop_Mode=softcore|hardcore`·`prop_Ladder=true|false`. 트레더리는 자동 접근을 거절하므로(HTTP 402) 앱·스크립트로 요청하지 않는다
   - 이름대로가 아닌 페이지(`PAGES`): 초승달 목걸이 `crescent-moon-amulet`(룬워드와 이름이 같음), `swordguard-unique`(`swordguard` 는 [old]), 무지개 자락 8종(속성 × 사망/레벨업)
-  - [ ] **사용자 확인 필요** (브라우저로 눌러 보기): `crescent-moon` 이 룬워드 페이지인지, `rainbow-facet-cold-death`, 검색에 안 나온 이름 (`cerebus-bite`, `blood-ravens-charge`, `hellwardens-will`, `ars-aldiabolos` 등 — 게임 데이터와 트레더리 이름이 다를 수 있음)
+  - 사용자 확인 (2026-12-13, Raycast): 래더·모드 조건이 걸린 채 열림 ✅ · `crescent-moon` = 룬워드 ✅ · `rainbow-facet-cold-death`·`cerebus-bite`·`blood-ravens-charge`·`hellwardens-will`·`ars-aldiabolos` ✅
   - 추가 후보 (미정): 플랫폼(`prop_Platform=PC`)·게임 버전(`prop_Game+version=reign+of+the+warlock`) 조건도 실제 주소에 있음
   - Windows 앱에서 링크가 열리는지는 미확인 (Tauri opener 플러그인, 허용 주소는 `capabilities/default.json`)
 - [ ] **Mac 릴리스 빌드** (보류 — 쓸 일 거의 없음, 2026-12-11): 필요해지면 GitHub Actions 에 macOS 빌드 추가. 지금 Mac 에서는 `pnpm build:tauri`·`pnpm dev:raycast` 로 충분
