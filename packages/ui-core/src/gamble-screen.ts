@@ -86,6 +86,15 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
     }],
   },
   {
+    code: 'lgl', name: '레더 글러브 계열', note: '원소마·자벨마 장갑(캐스터 장갑)',
+    // 크래프트 재료용 (마상 = 캐스터 고정 옵션). 기준은 넉백장과 같음
+    info: [{
+      text: '최고 숨렙',
+      value: '힘 15 (59)',
+      children: [{ text: '레더 글러브', value: '74레벨 이상' }, { text: '데몬하이드 글러브', value: '78레벨 이상' }, { text: '브램블 미트', value: '82레벨 이상' }],
+    }],
+  },
+  {
     code: 'vbl', name: '라이트 벨트 계열', note: '패캐 벨트(캐스터 벨트)',
     // 크래프트 재료용 (패캐 = 캐스터 고정 옵션). 힘 30 가능 + 랜덤 접사 4개 확정.
     // 칸 수 = 게임 툴팁 표기 (기본 4칸에 더하는 칸, Armor.txt·Belts.txt — 게임 데이터 JSON 에는 없음). 크래프트는 재료 베이스를 유지한다

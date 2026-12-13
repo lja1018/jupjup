@@ -43,6 +43,7 @@ describe('도박 정보 화면', () => {
       ['써클릿', undefined],
       ['체인 글러브 계열', '넉백장'],
       ['헤비 글러브 계열', '강타장'],
+      ['레더 글러브 계열', '원소마·자벨마 장갑(캐스터 장갑)'],
       ['라이트 벨트 계열', '패캐 벨트(캐스터 벨트)'],
       ['벨트 계열', '상악 벨트(블러드 벨트)'],
       ['부츠 계열', '마쟁 신발(캐스터 신발)'],
@@ -104,6 +105,7 @@ describe('도박 정보 화면', () => {
   it.each([
     { key: 'mgl', family: 'hitpower', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['mgl', 'xmg', 'umg'], lines: [['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']] },
     { key: 'vgl', family: 'blood', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['vgl', 'xvg', 'uvg'], lines: [['헤비 글러브', '74레벨 이상'], ['샤크스킨 글러브', '81레벨 이상'], ['뱀파이어본 글러브', '82레벨 이상']] },
+    { key: 'lgl', family: 'caster', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['lgl', 'xlg', 'ulg'], lines: [['레더 글러브', '74레벨 이상'], ['데몬하이드 글러브', '78레벨 이상'], ['브램블 미트', '82레벨 이상']] },
     { key: 'mbl', family: 'blood', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['zmb', 'umc'], lines: [['메쉬 벨트', '88레벨 이상'], ['미스릴 코일', '88레벨 이상']] },
     { key: 'vbl', family: 'caster', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['zvb', 'uvc'], lines: [['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
     { key: 'lbt', family: 'caster', type: 'boot', option: '마나', property: 'mana', best: 40, level: 52, codes: ['lbt', 'xlb', 'ulb'], lines: [['부츠', '74레벨 이상'], ['데몬하이드 부츠', '74레벨 이상'], ['웜하이드 부츠', '79레벨 이상']] },
