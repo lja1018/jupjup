@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { updateNotice, type UpdatePhase } from './update-notice';
+import { updateNotice, versionText, type UpdatePhase } from './update-notice';
 
 const notice = (phase: UpdatePhase) => updateNotice({ version: '0.2.0', assets: [] }, '0.1.0', phase);
 
 describe('업데이트 알림', () => {
+  it('앱 버전과 게임 데이터 버전을 같이 보인다', () => {
+    expect(versionText('0.1.0', '3.4.95032')).toBe('버전 0.1.0 · 데이터 3.4.95032');
+  });
+
   it('새 버전이면 업데이트·건너뛰기·나중에', () => {
     const n = notice({ kind: 'available' });
     expect(n.title).toBe('새 버전 0.2.0');
