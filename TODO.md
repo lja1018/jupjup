@@ -138,8 +138,8 @@
 - [x] **추가할 정보: 도박** (2026-12-11 추가, 화면 2026-12-13 — 아래 ⚠️ 는 아직 미확인): 도박으로 살 수 있는 베이스·등급 확률·결과 ilvl 등
   - 근거 데이터: `excel/gamble.txt` (도박 목록), `excel/difficultylevels.txt` 의 `Gamble*` 열 (등급·승급 확률 — 데이터에 있음)
   - 빌드(`gamble.json`)·core(`catalog/gamble.ts`) (2026-12-12) — 목록 121종, 확률은 난이도 셋이 같음
-  - 화면: ui-core `gambleScreen()` → 데스크톱 '도박' 탭, Raycast 메뉴 '도박'. 등급 확률 + 살 수 있는 베이스 목록. 승급 결과 이름(모너크 → 카이트 쉴드)으로도 찾음
-  - 결정 (사용자 2026-12-13): 확률은 **등급 확률만** 보인다. 승급 확률·결과 ilvl 은 화면에 넣지 않음 (core 함수는 남아 있음)
+  - 화면: ui-core `gambleScreen()` → 데스크톱 '도박' 탭, Raycast 메뉴 '도박'. 등급 확률 + 도박할 아이템 목록
+  - 결정 (사용자 2026-12-13): 확률은 **등급 확률만** 보인다. 승급 확률·결과 ilvl 은 화면에 넣지 않음 (core 함수는 남아 있음). 목록은 사용자가 정한 **8종만** (아뮬·반지·써클릿·체인 글러브·헤비 글러브·라이트 벨트·벨트·부츠 — ui-core `gamble-screen.ts` 의 `PICKS`)
   - 결정 (사용자 2026-12-12): 도박은 **아이템 감정 정보가 아니라 아예 다른 기능** — 정보만 적어 두는 화면. 감정 결과에 섞지 않는다
   - [ ] ⚠️ 결과 ilvl = 캐릭터 레벨 −5 ~ +4 (최소 5): 데이터에 없는 규칙. 근거 classic.battle.net gambling(검색 발췌로만 확인), purediablo Gambling
   - [ ] ⚠️ 승급 확률 = ((ilvl − qlvl) × 값 + 1) / 10000, 엘리트는 익셉셔널 성공 뒤 다시 굴림: 근거 D2R Data Guide(locbones) DifficultyLevels. 가이드는 빼는 값을 "Base Item Level" 로만 적어 모호함 → purediablo 공식대로 **올라갈 단계 베이스의 qlvl** 로 구현
