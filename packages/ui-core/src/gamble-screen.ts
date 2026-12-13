@@ -116,6 +116,19 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
       children: [{ text: '부츠', value: '74레벨 이상' }, { text: '데몬하이드 부츠', value: '74레벨 이상' }, { text: '웜하이드 부츠', value: '79레벨 이상' }],
     }],
   },
+  {
+    code: 'tbt', name: '라이트 플레이트 부츠 계열', note: '라회 부츠(블러드 부츠)',
+    // 크래프트 재료용 (라회 = 블러드 고정 옵션 5~10 + 접사 3~5). 라회 5 가능 + 랜덤 접사 4개 확정
+    info: [{
+      text: '최고 숨렙',
+      value: '라회 5 (70)',
+      children: [
+        { text: '라이트 플레이트 부츠', value: '83레벨 이상' },
+        { text: '배틀 부츠', value: '88레벨 이상' },
+        { text: '미러드 부츠', value: '88레벨 이상 (힘제가 높아 잘 사용 X)' },
+      ],
+    }],
+  },
 ];
 
 export function gambleScreen(catalog: Catalog, mode: DisplayMode): GambleScreen {

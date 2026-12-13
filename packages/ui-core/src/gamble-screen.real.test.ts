@@ -46,6 +46,7 @@ describe('도박 정보 화면', () => {
       ['라이트 벨트 계열', '패캐 벨트(캐스터 벨트)'],
       ['벨트 계열', '상악 벨트(블러드 벨트)'],
       ['부츠 계열', '마쟁 신발(캐스터 신발)'],
+      ['라이트 플레이트 부츠 계열', '라회 부츠(블러드 부츠)'],
     ]);
   });
 
@@ -86,6 +87,7 @@ describe('도박 정보 화면', () => {
     { key: 'mbl', family: 'blood', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['zmb', 'umc'], lines: [['메쉬 벨트', '88레벨 이상'], ['미스릴 코일', '88레벨 이상']] },
     { key: 'vbl', family: 'caster', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['zvb', 'uvc'], lines: [['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
     { key: 'lbt', family: 'caster', type: 'boot', option: '마나', property: 'mana', best: 40, level: 52, codes: ['lbt', 'xlb', 'ulb'], lines: [['부츠', '74레벨 이상'], ['데몬하이드 부츠', '74레벨 이상'], ['웜하이드 부츠', '79레벨 이상']] },
+    { key: 'tbt', family: 'blood', type: 'boot', option: '라회', property: 'regen', best: 5, level: 70, codes: ['tbt', 'xtb', 'utb'], lines: [['라이트 플레이트 부츠', '83레벨 이상'], ['배틀 부츠', '88레벨 이상'], ['미러드 부츠', '88레벨 이상']] },
   ])('$key $family 설명의 레벨: 크래프트 결과에 $option $best 가능 + 랜덤 접사 4개 확정', ({ key, family, type, option, property, best, level, codes, lines }) => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === key)!.info;
     expect([info!.text, info!.value]).toEqual(['최고 숨렙', `${option} ${best} (${level})`]);
@@ -99,7 +101,7 @@ describe('도박 정보 화면', () => {
       const fourAffixes = safeFrom(1, (c, ilvl) => craftedAffixCountChances(result(c, ilvl))[4])!;
       return [base.name.ko, `${Math.max(strength, fourAffixes)}레벨 이상`];
     });
-    expect(info!.children!.filter((r) => r.tone !== 'muted').map((r) => [r.text, r.value!.replace(/ \(\+\d+칸\)$/, '')])).toEqual(expected);
+    expect(info!.children!.filter((r) => r.tone !== 'muted').map((r) => [r.text, r.value!.replace(/ \(.+\)$/, '')])).toEqual(expected);
     expect(expected).toEqual(lines);
   });
 
