@@ -80,15 +80,29 @@ describe('rule families', () => {
 
 describe('empty states', () => {
   it('group with no hits explains why', () => {
-    const g = itemGroup(screen('레어 모너크').groups);
+    const g = itemGroup(screen('유니크 원드').groups);
     expect(g.items).toEqual([]);
     expect(g.empty?.title).toBe('쓸모있는 옵션 없음');
-    expect(g.empty?.description).toMatch(/성립하는 것 없음|규칙이 없습니다/);
+    expect(g.empty?.description).toMatch(/^규칙 \d+개 중 성립하는 것 없음/);
+  });
+  it('no rules: 미등록 (아직 모름) vs 사용 안 함 (확정)', () => {
+    const empty = (q: string) => itemGroup(screen(q).groups).empty!;
+    for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).title, q).toBe('밸류 판별 규칙 미등록');
+    for (const q of ['레어 방패', '레어 모너크', '레어 원드', '레어 투창', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
+      expect(empty(q), q).toMatchObject({ title: '쓸모있는 옵션 없음', description: '사용하는 것 없음 (확정).' });
+    }
+  });
+  it('자해의 가지 설명은 그 아이템에만', () => {
+    const all = (q: string) => JSON.stringify(itemGroup(screen(q).groups));
+    expect(all('자해의 가지')).toContain('PK 엘리드루');
+    for (const q of ['뼈그늘', '데스웹', '유니크 원드']) expect(all(q), q).not.toContain('PK 엘리드루');
   });
   it('screen-level', () => {
     expect(screen('').empty?.title).toBe('등급 + 아이템을 입력하세요');
     expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
     expect(screen('매직 모너크').empty).toBeUndefined();
+    expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
+    expect(appraiseScreen(catalog, { query: '모너크', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
   });
 });
 

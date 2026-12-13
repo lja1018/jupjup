@@ -74,6 +74,8 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
     });
   }, [item, quality, ilvl, rules]);
 
+  // 세트·유니크 베이스를 골랐으면 그 베이스의 아이템 — 특정 아이템 설명(자해의 가지 등)용
+  const uniqueKeys = item?.kind === 'base' && (quality === 'set' || quality === 'unique') ? uniquesFor(catalog, { baseCode: item.code }, quality).map((u) => u.key) : [];
   const ruleTypes = item ? [item.kind === 'base' ? item.typeCode! : item.code] : [];
 
   const affixRow = (p: PossibleAffix) => {
@@ -162,7 +164,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           </div>
         )}
         {quick.groups.length === 0 && quick.query.text && quick.items.length > 0 && (
-          <p className="muted">쓸모있는 옵션 없음 — 아래에서 아이템을 골라 전체 옵션을 볼 수 있습니다.</p>
+          <p className="muted">{screen.empty?.title ?? '쓸모있는 옵션 없음'} — 아래에서 아이템을 골라 전체 옵션을 볼 수 있습니다.</p>
         )}
         {found.length > 0 && quick.groups.length === 0 && (
           <ul className="list">
@@ -213,7 +215,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
             {result.possible.notes.map((n) => (
               <p key={n} className="warn">{n}</p>
             ))}
-            {notesFor(NOTES, result.possible.types, quality).map((n) => (
+            {notesFor(NOTES, result.possible.types, quality, uniqueKeys).map((n) => (
               <PinnedNote key={n.id} note={n.note} />
             ))}
 

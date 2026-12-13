@@ -1,12 +1,15 @@
 import {
+  appraise,
   baseDefenseTable,
   groupHits,
   notesFor,
+  QUALITY_KEYWORDS,
   quickAppraise,
   searchRunewords,
   type Catalog,
   type DisplayMode,
   type HitFamily,
+  type ItemQuality,
   type QuickGroup,
   type QuickResult,
   type Rule,
@@ -49,6 +52,10 @@ const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, ...
 /** 레어·크래프트: 접두·접미 여러 개라 종류 구분 안 함 (매직은 1/1 이라 구분 의미 있음) */
 const BY_SLOT_OFF = new Set(['rare', 'crafted']);
 
+const NO_OPTIONS = '쓸모있는 옵션 없음';
+/** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다 */
+const UNREGISTERED = '밸류 판별 규칙 미등록';
+
 /** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 */
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
   const { query, rules, notes, mode } = input;
@@ -69,14 +76,28 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     ? undefined
     : quick.items.length === 0 && runewords.length === 0
       ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
-      : { title: '쓸모있는 옵션 없음', description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' };
+      : anyKnown()
+        ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
+        : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
   return { query, groups, ...(empty ? { empty } : {}) };
+
+  /** 찾은 아이템 중 어떤 등급이든 규칙이 있거나 사용 안 함이 확정된 것이 있는지 */
+  function anyKnown(): boolean {
+    return quick.items.some((item) =>
+      (Object.keys(QUALITY_KEYWORDS) as ItemQuality[]).some((quality) => {
+        const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
+        return res.rules.length > 0 || notesFor(notes, res.possible.types, quality).some((n) => n.unused);
+      }),
+    );
+  }
 
   /** 아이템 × 등급 하나 */
   function itemGroup(g: QuickGroup): ResultGroup {
     const tier = fmt.baseTier(g.item);
     const quality = t(QUALITY_LABEL[g.quality]!, mode);
-    const pinned: Row[] = notesFor(notes, g.types, g.quality).map((n) => {
+    const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : []);
+    const unused = typeNotes.some((n) => n.unused);
+    const pinned: Row[] = typeNotes.map((n) => {
       const o = noteOutline(n.note);
       return { text: o.head, tone: 'pinned', ...(o.items.length ? { children: o.items.map((text) => ({ text })) } : {}) };
     });
@@ -88,12 +109,12 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const empty: EmptyState | undefined = g.hits.length
       ? undefined
       : {
-          title: '쓸모있는 옵션 없음',
+          title: g.ruleCount || unused ? NO_OPTIONS : UNREGISTERED,
           description: g.ruleCount
             ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
-            : g.unique
-              ? '등록된 규칙 없음 (쓸모 판단 기준 없음).'
-              : '이 아이템·등급에 대한 규칙이 없습니다.',
+            : unused
+              ? '사용하는 것 없음 (확정).'
+              : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
           sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
         };
     return {
