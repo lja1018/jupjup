@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { TypeNote } from '@jupjup/core';
-import { appraiseScreen } from '@jupjup/ui-core';
+import { appraiseScreen, fcrScreen } from '@jupjup/ui-core';
 import { userRules } from '../../../packages/core/src/rules/load-rules.test-helper';
 import notes from '../../../packages/rules/notes.json';
 import { catalog } from './data';
-import { emptyMarkdown, itemMarkdown } from './render';
+import { emptyMarkdown, fcrMarkdown, itemMarkdown } from './render';
 
 const group = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'item')!;
 
@@ -39,5 +39,17 @@ describe('raycast markdown', () => {
     expect(md).toContain('\n\n**뼈대**\n- ');
     expect(md).toContain('- **콜로서스 블레이드 · 노멀** — 에테 + 6소켓 (죽숨)');
     expect(md.replace(/`[^`]*`/g, '')).not.toMatch(/[^\\]~/); // 코드 조각 밖만
+  });
+});
+
+describe('광패 markdown', () => {
+  const screen = fcrScreen('ko');
+  it('설명 원문 + 광패 뜻, "~" 는 취소선이 되지 않게', () => {
+    const md = fcrMarkdown(screen, screen.rows.find((r) => r.title === '어쌔')!);
+    expect(md).toContain('## 어쌔 패캐 17\n\n어쌔신\n\n15도 사용하지만 광패라고 부르지 않음. 17\\~18을 많이 찾음.');
+    expect(md).toContain('고정 5\\~10 + 접사 10 = 15\\~20');
+  });
+  it('워록: 설명 없이 이름·수치만', () => {
+    expect(fcrMarkdown(screen, screen.rows.find((r) => r.title === '워록')!)).toMatch(/^## 워록 패캐 20\n\n악마술사\n\n---/);
   });
 });

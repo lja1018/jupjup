@@ -1,9 +1,9 @@
 import { List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { LOOT_FILTER_TEXT } from '@jupjup/ui-core';
+import { FCR_TEXT, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
 
 /** 명령 하나("줍줍") 안의 기능 전환 — 검색창 옆 드롭다운 */
-export type MenuValue = 'appraise' | 'loot-filter';
+export type MenuValue = 'appraise' | 'loot-filter' | 'fcr';
 
 export interface ViewProps {
   repoPath: string;
@@ -16,6 +16,7 @@ export function MenuDropdown({ value, onChange }: { value: MenuValue; onChange: 
     <List.Dropdown tooltip="메뉴" value={value} onChange={(x) => onChange(x as MenuValue)}>
       <List.Dropdown.Item title="아이템 감정" value="appraise" />
       <List.Dropdown.Item title={LOOT_FILTER_TEXT.title} value="loot-filter" />
+      <List.Dropdown.Item title={FCR_TEXT.title} value="fcr" />
     </List.Dropdown>
   );
 }
