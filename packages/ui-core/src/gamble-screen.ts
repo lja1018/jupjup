@@ -31,18 +31,27 @@ export const GAMBLE_TEXT = {
   items: '도박할 아이템',
 } as const;
 
-/** 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름 */
+/**
+ * 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름.
+ * 설명의 레벨 = 그 접사가 붙을 수 없는 결과가 절대 안 나오는 최소 캐릭터 레벨. 계산 확인은 gamble-screen.real.test.ts
+ */
 const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
   {
     code: 'amu', name: '아뮬', note: '목걸이',
-    // 레벨 = 2스킬(직업 전체 +2, 접사 레벨 90)이 붙을 수 없는 결과가 절대 안 나오는 최소 캐릭터 레벨. 계산 확인은 gamble-screen.real.test.ts
     info: [{
       text: '중요한 접사',
       value: '2스킬 (숨렙 90)',
       children: [{ text: '레어 아뮬', value: '95레벨 이상' }, { text: '크래프트 재료용', value: '93레벨 이상' }],
     }],
   },
-  { code: 'rin' },
+  {
+    code: 'rin',
+    info: [{
+      text: '중요한 접사',
+      value: '듀얼링 마흡 (숨렙 86, 반지 접사 중 최고)',
+      children: [{ text: '레어 반지', value: '91레벨 이상' }, { text: '크래프트 재료용', value: '89레벨 이상' }],
+    }],
+  },
   { code: 'ci0' },
   { code: 'mgl', note: '넉백장' },
   { code: 'vgl', note: '강타장' },
