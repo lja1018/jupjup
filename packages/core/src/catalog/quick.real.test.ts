@@ -126,13 +126,22 @@ describe('set / unique name search', () => {
     const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}`);
     expect(names('마수')).toEqual(['마수/unique']);
     expect(names('메피장')).toEqual(['마수/unique']);
-    for (const q of ['트랑장', '트랑울 장갑', '트랑 장갑']) expect(names(q), q).toEqual(['트래그울의 발톱/set']);
+    expect(names('트랑장')).toEqual(['트래그울의 발톱/set']);
     expect([names('데스웹'), names('호우먼'), names('호문클루스'), names('다크포스')]).toEqual([['죽음의 거미줄/unique'], ['호문쿨루스/unique'], ['호문쿨루스/unique'], ['어둠의 종자/unique']]);
     expect(names('트랑')).toHaveLength(5);
     const claws = quickAppraise(catalog, userRules, '트랑장').groups[0]!;
     expect(claws.hits).toHaveLength(1);
     expect(claws.unique).toBeDefined();
     expect(names('유니크 장갑')).toEqual(['장갑/unique']);
+  });
+  it('세트 이름 + 부위 → 그 세트의 그 부위만', () => {
+    const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}/${g.hits.length}`);
+    for (const q of ['트랑방패', '트랑 방패', '트랑울 방패', '트래그울 방패', '세트 트랑방패']) expect(names(q), q).toEqual(['트래그울의 날개/set/1']);
+    for (const q of ['트랑장갑', '트랑울 장갑']) expect(names(q), q).toEqual(['트래그울의 발톱/set/1']);
+    expect(names('트랑 벨트')).toEqual(['트래그울의 끈/set/1']);
+    for (const q of ['트랑', '트랑 세트', '트래그울 셋트']) expect(names(q), q).toHaveLength(5);
+    expect(names('트랑 반지')).toEqual([]);
+    expect(names('유니크 트랑방패')).toEqual([]);
   });
 });
 
