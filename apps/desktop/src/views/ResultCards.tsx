@@ -127,6 +127,30 @@ export function ItemCard({ group, selected, onSelect }: { group: ResultGroup; se
   );
 }
 
+/** 크래프트 조합법 카드: 이름 / 재료 / 가능한 베이스·종류 / 고정 옵션 / 참고 */
+export function CraftCard({ item }: { item: ResultItem }) {
+  const [materials, choices] = section(item.detail, 'materials')?.rows ?? [];
+  const fixed = section(item.detail, 'fixed');
+  return (
+    <div className="card craft">
+      <b>{item.title}</b>
+      <div className="materials">{materials?.tags?.map((x) => x.text).join(' + ')}</div>
+      {choices && (
+        <div className="muted">
+          {choices.text}: {choices.tags?.map((x) => x.text).join(' · ')}
+        </div>
+      )}
+      <div className="muted">{fixed?.title}</div>
+      {fixed && <TooltipLines s={fixed} />}
+      {section(item.detail, 'notes')?.rows.map((r) => (
+        <div key={r.text} className="hint">
+          {r.text}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** 룬워드 카드: 이름·소켓·종류·패치 / 룬 / 옵션 / 뼈대 */
 export function RunewordCard({ item }: { item: ResultItem }) {
   const [socket, ...types] = section(item.detail, 'sockets')?.rows[0]?.tags ?? [];

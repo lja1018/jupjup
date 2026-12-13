@@ -3,8 +3,10 @@ import type { DisplayMode } from '@jupjup/core';
 import { appraiseScreen, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
+import { Fcr } from './fcr';
+import { Gamble } from './gamble';
 import { LootFilter } from './loot-filter';
-import { LanguageAction, MenuDropdown, type MenuValue, type ViewProps } from './menu';
+import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { REPO_PATH } from './repo-path.generated';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, nodeRuleStore } from './rule-store';
@@ -65,7 +67,7 @@ function metadataRow(r: Row, key: string) {
   );
 }
 
-/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치 */
+/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치, 조합법은 이름·재료 */
 function metadata(group: ResultGroup, sections: Section[]) {
   const item = group.kind === 'item';
   return (
@@ -85,34 +87,34 @@ function metadata(group: ResultGroup, sections: Section[]) {
   );
 }
 
-function actions(list: LayoutAction[], languageAction: ViewProps['languageAction']) {
+function actions(list: LayoutAction[], menuActions: ViewProps['menuActions']) {
   const copy = list.filter((a) => a.id === 'copy');
   return (
     <ActionPanel>
       {copy.map((a) => (
         <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} />
       ))}
-      {languageAction}
+      {menuActions}
     </ActionPanel>
   );
 }
 
-function resultItem(group: ResultGroup, x: ResultItem, languageAction: ViewProps['languageAction']) {
+function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions']) {
   const tooltip = x.tooltip ?? x.title;
   return (
     <List.Item
       key={x.key}
-      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : {})}
+      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : group.kind === 'crafts' ? { icon: Icon.Hammer } : {})}
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
       detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail)} />}
-      actions={actions(x.actions, languageAction)}
+      actions={actions(x.actions, menuActions)}
     />
   );
 }
 
-/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터 전환 */
+/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
@@ -121,17 +123,23 @@ export default function Command() {
   const [switched, setSwitched] = useState(false);
   const mode = switched ? languageSwitch(baseMode).mode : baseMode;
   const [menu, setMenu] = useState<MenuValue>('appraise');
-  const dropdown = <MenuDropdown value={menu} onChange={setMenu} />;
-  const languageAction = <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />;
-  return menu === 'appraise' ? (
-    <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} languageAction={languageAction} />
-  ) : (
-    <LootFilter repoPath={repoPath} mode={mode} dropdown={dropdown} languageAction={languageAction} />
-  );
+  const props: ViewProps = {
+    repoPath,
+    mode,
+    dropdown: <MenuDropdown value={menu} onChange={setMenu} />,
+    menuActions: (
+      <>
+        <MenuActions value={menu} onChange={setMenu} />
+        <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />
+      </>
+    ),
+  };
+  const View = { appraise: Appraise, 'loot-filter': LootFilter, gamble: Gamble, fcr: Fcr }[menu];
+  return <View {...props} />;
 }
 
 /** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
-function Appraise({ repoPath, mode, dropdown, languageAction }: ViewProps) {
+function Appraise({ repoPath, mode, dropdown, menuActions }: ViewProps) {
   const [text, setText] = useState('');
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
@@ -144,11 +152,11 @@ function Appraise({ repoPath, mode, dropdown, languageAction }: ViewProps) {
 
   const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode }) : undefined), [data, text, mode]);
 
-  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} />;
+  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
     <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
-      {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} />}
+      {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
           {g.empty ? (
@@ -156,10 +164,10 @@ function Appraise({ repoPath, mode, dropdown, languageAction }: ViewProps) {
               title={g.empty.title}
               icon={Icon.XMarkCircle}
               detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [])} />}
-              actions={actions([], languageAction)}
+              actions={actions([], menuActions)}
             />
           ) : (
-            g.items.map((x) => resultItem(g, x, languageAction))
+            g.items.map((x) => resultItem(g, x, menuActions))
           )}
         </List.Section>
       ))}

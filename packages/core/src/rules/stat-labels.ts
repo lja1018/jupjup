@@ -179,7 +179,7 @@ function procPairs(catalog: Catalog): { stat: string; param: number }[] {
 }
 
 /** item_addclassskills 의 param = 클래스 순번 */
-const CLASS_NAMES: Record<number, LocalizedText> = {
+export const CLASS_NAMES: Record<number, LocalizedText> = {
   0: { ko: '아마존', en: 'Amazon' },
   1: { ko: '소서리스', en: 'Sorceress' },
   2: { ko: '네크로맨서', en: 'Necromancer' },

@@ -1,14 +1,25 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { LANGUAGE_OPTIONS, LANGUAGE_SETTING, parseDisplayMode } from '@jupjup/ui-core';
-import { useCallback, useEffect, useState } from 'react';
+import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode } from '@jupjup/ui-core';
+import { useEffect, useState } from 'react';
 import { catalog } from './data';
 import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
-import { AppraiseView, type RuleDraft } from './views/AppraiseView';
+import { AppraiseView } from './views/AppraiseView';
+import { FcrView } from './views/FcrView';
+import { GambleView } from './views/GambleView';
 import { LootFilterView } from './views/LootFilterView';
-import { RuleEditor } from './views/RuleEditor';
 
-type Tab = 'appraise' | 'rules' | 'filter';
+/** 탭 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~). 규칙 편집기(views/RuleEditor)는 쓰지 않아 노출하지 않는다 */
+const TABS = [
+  { id: 'appraise', title: '감정' },
+  { id: 'filter', title: LOOT_FILTER_TEXT.title },
+  { id: 'gamble', title: GAMBLE_TEXT.title },
+  { id: 'fcr', title: FCR_TEXT.title },
+] as const;
+type Tab = (typeof TABS)[number]['id'];
+
+const IS_MAC = /Mac/.test(navigator.userAgent);
+const MOD_LABEL = IS_MAC ? '⌘' : 'Ctrl+';
 
 const MODE_KEY = 'jupjup.displayMode';
 
@@ -29,7 +40,6 @@ export function App() {
   const [tab, setTab] = useState<Tab>('appraise');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [draft, setDraft] = useState<RuleDraft | null>(null);
 
   useEffect(() => {
     ruleStore.load().then(setRules, (e) => setError(String(e)));
@@ -43,27 +53,30 @@ export function App() {
     }
   }, [baseMode]);
 
-  const save = useCallback(async (next: Rule[]) => {
-    await ruleStore.save(next);
-    setRules(next);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const mod = IS_MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+      if (!mod || e.shiftKey || e.altKey) return;
+      // 한글 입력 중에도 되게 글자(key)가 아닌 자판 위치(code)로 본다
+      const target = TABS[Number(/^(?:Digit|Numpad)([1-9])$/.exec(e.code)?.[1]) - 1];
+      if (!target) return;
+      e.preventDefault();
+      setTab(target.id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
-
-  const createRule = useCallback((d: RuleDraft) => {
-    setDraft(d);
-    setTab('rules');
-  }, []);
-  const consumeDraft = useCallback(() => setDraft(null), []);
 
   return (
     <>
       <header className="top">
         <h1>줍줍</h1>
         <nav>
-          <button className={tab === 'appraise' ? 'active' : ''} onClick={() => setTab('appraise')}>감정</button>
-          <button className={tab === 'rules' ? 'active' : ''} onClick={() => setTab('rules')}>
-            규칙 편집{rules ? ` (${rules.length})` : ''}
-          </button>
-          <button className={tab === 'filter' ? 'active' : ''} onClick={() => setTab('filter')}>전리품 필터</button>
+          {TABS.map((x, i) => (
+            <button key={x.id} className={tab === x.id ? 'active' : ''} title={`${MOD_LABEL}${i + 1}`} onClick={() => setTab(x.id)}>
+              {x.title}
+            </button>
+          ))}
         </nav>
         <span className="spacer" />
         <span className="meta">데이터 {catalog.patch}</span>
@@ -81,11 +94,13 @@ export function App() {
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
-        <AppraiseView mode={mode} rules={rules} onCreateRule={createRule} />
+        <AppraiseView mode={mode} rules={rules} />
       ) : tab === 'filter' ? (
         <LootFilterView mode={mode} rules={rules} />
+      ) : tab === 'gamble' ? (
+        <GambleView mode={mode} />
       ) : (
-        <RuleEditor mode={mode} rules={rules} draft={draft} onDraftConsumed={consumeDraft} onSave={save} />
+        <FcrView mode={mode} />
       )}
     </>
   );

@@ -17,7 +17,7 @@ const OPTION_ICONS: Record<string, Icon> = {
 };
 
 /** 전리품 필터 만들기 (질문 하나씩 — 흐름은 ui-core lootFilterScreen). 쓰던 필터는 클립보드에 있으면 이어 쓴다 */
-export function LootFilter({ repoPath, mode, dropdown, languageAction }: ViewProps) {
+export function LootFilter({ repoPath, mode, dropdown, menuActions }: ViewProps) {
   const [bases, setBases] = useState<LootFilterBase[]>();
   const [loaded, setLoaded] = useState(0);
   const [state, setState] = useState<LootFilterState>();
@@ -52,12 +52,12 @@ export function LootFilter({ repoPath, mode, dropdown, languageAction }: ViewPro
     [bases, state, clipboard, mode],
   );
 
-  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} />;
+  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} actions={<ActionPanel>{menuActions}</ActionPanel>} />;
   // isLoading 이면 Raycast 가 EmptyView 대신 기본 화면(No Results)을 보이므로 켜지 않고, 가운데에 진행률을 그린다
   if (!screen) {
     return (
       <List key="loading" searchBarAccessory={dropdown}>
-        <List.EmptyView icon={{ source: progressIcon(loaded), tintColor: Color.Orange }} title={`${T.loading}… ${Math.round(loaded * 100)}%`} />
+        <List.EmptyView icon={{ source: progressIcon(loaded), tintColor: Color.Orange }} title={`${T.loading}… ${Math.round(loaded * 100)}%`} actions={<ActionPanel>{menuActions}</ActionPanel>} />
       </List>
     );
   }
@@ -79,7 +79,7 @@ export function LootFilter({ repoPath, mode, dropdown, languageAction }: ViewPro
       {copyNow && copyNow !== o && <Action title={copyNow.title} icon={Icon.CopyClipboard} shortcut={{ modifiers: ['cmd', 'shift'], key: 'c' }} onAction={() => choose(copyNow)} />}
       {back && back !== o && <Action title={back.title} icon={Icon.ArrowLeft} shortcut={{ modifiers: ['cmd'], key: 'arrowLeft' }} onAction={() => choose(back)} />}
       <Action title="클립보드의 쓰던 필터 다시 읽기" icon={Icon.Clipboard} onAction={readClipboard} />
-      {languageAction}
+      {menuActions}
     </ActionPanel>
   );
   const { progress } = screen;
@@ -129,7 +129,7 @@ export function LootFilter({ repoPath, mode, dropdown, languageAction }: ViewPro
             actions={
               <ActionPanel>
                 <Action title="클립보드의 쓰던 필터 다시 읽기" icon={Icon.Clipboard} onAction={readClipboard} />
-                {languageAction}
+                {menuActions}
               </ActionPanel>
             }
           />

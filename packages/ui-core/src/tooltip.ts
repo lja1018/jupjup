@@ -1,6 +1,6 @@
 import type { Catalog, DisplayMode, LocalizedText, StatRange } from '@jupjup/core';
 import { CLASS_SKILL_KEYS, officialName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
-import type { Span } from './layout';
+import type { Row, Span } from './layout';
 
 /**
  * 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구.
@@ -21,6 +21,9 @@ export interface TooltipLine {
   /** both 모드: 영문 문구 (툴팁용) */
   full?: string;
 }
+
+/** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
+export const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, ...(l.full ? { full: l.full } : {}) });
 
 /** 한쪽만 정해진 값 (규칙 조건용): min = "20+", max = "≤-15" */
 type Open = 'min' | 'max';

@@ -1,5 +1,5 @@
 import type { NotValuableEntry, Rule, TypeNote } from '@jupjup/core';
-import type { ResultGroup, ResultItem, Row, Section } from '@jupjup/ui-core';
+import type { FcrRow, FcrScreen, ResultGroup, ResultItem, Row, Section } from '@jupjup/ui-core';
 
 /**
  * 화면 구성(@jupjup/ui-core 레이아웃) → Raycast 상세 패널 마크다운.
@@ -62,4 +62,9 @@ export function itemMarkdown(group: ResultGroup, item: ResultItem): string {
 /** 성립하는 규칙이 없는 그룹: 이유 → 세트·고정 옵션 → 참고 */
 export function emptyMarkdown(group: ResultGroup): string {
   return blocks([group.empty?.description, ...[...group.sections, ...(group.empty?.sections ?? [])].filter(isMarkdownSection).map(sectionBlock)]);
+}
+
+/** 광패: 직업 이름·수치 → 사용자 설명 → 광패가 무엇인지 */
+export function fcrMarkdown(screen: FcrScreen, row: FcrRow): string {
+  return blocks([`## ${row.title} ${row.value}`, row.fullName, row.note, '---', `**${screen.title}** ${screen.description}`]);
 }

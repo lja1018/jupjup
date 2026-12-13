@@ -80,7 +80,9 @@ export type SectionRole =
   | 'sockets'
   | 'patch'
   | 'options' // 룬워드 옵션 (게임 툴팁 문구, look: 'tooltip')
-  | 'bases'; // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
+  | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
+  // 크래프트 조합법 상세 (name → materials → fixed → notes)
+  | 'materials'; // 재료 + 첫 재료로 쓸 수 있는 베이스·종류 (태그 줄)
 
 export interface Section {
   role: SectionRole;
@@ -120,10 +122,10 @@ export interface ResultItem {
   actions: Action[];
 }
 
-/** 결과 묶음 (아이템 × 등급 하나, 또는 룬워드 목록) */
+/** 결과 묶음 (아이템 × 등급 하나, 또는 룬워드·크래프트 조합법 목록) */
 export interface ResultGroup {
   key: string;
-  kind: 'item' | 'runewords';
+  kind: 'item' | 'runewords' | 'crafts';
   /** 제목 "모너크 · 매직", 부제 = 베이스 등급, 태그 = [아이템 이름] [등급] [베이스 등급] */
   header: { title: string; subtitle?: string; tags: Tag[] };
   items: ResultItem[];
@@ -136,7 +138,7 @@ export interface ResultGroup {
 
 export interface AppraiseScreen {
   query: string;
-  /** 룬워드(있으면 먼저) → 아이템 × 등급 */
+  /** 룬워드(있으면 먼저) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 맨 앞, 아니면 맨 뒤 */
   groups: ResultGroup[];
   /** groups 가 비었을 때 */
   empty?: EmptyState;
