@@ -5,7 +5,7 @@ import type { Rule } from '../rules/rule';
 import { appraise, type AppraisedRule } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
-import { searchItems, TYPE_ALIASES, baseAliases, type ItemSearchResult } from './type-labels';
+import { searchItems, typeLabel, TYPE_ALIASES, baseAliases, type ItemSearchResult } from './type-labels';
 import { squash } from '../i18n/text';
 import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
 import { splitCraftFamily } from './crafts';
@@ -90,6 +90,19 @@ export function pickItems(catalog: Catalog, text: string, limit = 6): ItemSearch
   return picked.filter((f) => f.kind === 'type' || !types.has(f.typeCode!)).slice(0, limit);
 }
 
+/**
+ * 하위 종류로 나눠 보여 주는 종류: "부적" 은 크기마다 붙는 옵션과 최대치가 달라 규칙이 모두 하위 종류(작은·큰·거대)에 있다.
+ * 검색어가 종류 이름과 같은지(isExactItem)는 나누기 전의 이름으로 봐야 해서 pickItems 가 아니라 그 뒤에 나눈다
+ */
+const SPLIT_TYPES: Record<string, string[]> = { char: ['scha', 'mcha', 'lcha'] };
+
+export function splitTypes(catalog: Catalog, items: ItemSearchResult[]): ItemSearchResult[] {
+  const out = items.flatMap((i): ItemSearchResult[] =>
+    (i.kind === 'type' && SPLIT_TYPES[i.code]?.map((code) => ({ kind: 'type' as const, code, label: typeLabel(catalog, code) }))) || [i],
+  );
+  return [...new Map(out.map((i) => [`${i.kind}:${i.code}`, i])).values()];
+}
+
 export interface QuickGroup {
   item: ItemSearchResult;
   quality: ItemQuality;
@@ -124,9 +137,10 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   const fixedKinds = query.quality === 'set' || query.quality === 'unique' ? [query.quality] : query.quality ? [] : (['set', 'unique'] as const);
   // 정확히 맞는 이름·은어가 먼저, 베이스·종류도 안 잡히면 부분 일치 ("트래그" → 트래그울 세트)
   let uniques = fixedKinds.length ? searchUniques(catalog, query.text, [...fixedKinds], { exactOnly: true }) : [];
-  const items = uniques.length ? [] : pickItems(catalog, query.text, opts.itemLimit ?? 6);
+  const picked = uniques.length ? [] : pickItems(catalog, query.text, opts.itemLimit ?? 6);
+  const items = splitTypes(catalog, picked);
   // 줄임말 ("상악벨트", "강타장") → 규칙 용도(use)에 그 이름이 있는 규칙만. 아이템·룬워드 이름과 똑같은 검색어면 그 결과로 충분
-  const named = uniques.length > 0 || items.some((i) => isExactItem(i, query.text)) || searchRunewords(catalog, input).length > 0;
+  const named = uniques.length > 0 || picked.some((i) => isExactItem(i, query.text)) || searchRunewords(catalog, input).length > 0;
   let aliases = named ? [] : searchRuleNames(catalog, rules, query.text, 'strong', query.quality);
   if (!uniques.length && !items.length && fixedKinds.length) uniques = searchUniques(catalog, query.text, [...fixedKinds]);
   if (!named && !items.length && !uniques.length && !aliases.length) aliases = searchRuleNames(catalog, rules, query.text, 'weak', query.quality);
