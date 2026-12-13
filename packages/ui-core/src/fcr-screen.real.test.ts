@@ -14,6 +14,15 @@ describe('광패 화면', () => {
     expect(rows.filter((r) => !r.note).map((r) => r.title)).toEqual(['워록']);
   });
 
+  it('직업 검색: 그 직업만', () => {
+    const find = (q: string) => fcrScreen('ko', q).rows.map((r) => r.title);
+    for (const q of ['바바', '바바리안', 'barb', 'ㅂㅂ', '바바15', '바바 15']) expect(find(q)).toEqual(['바바']);
+    expect(find('19')).toEqual(['아마', '드루']);
+    expect(find('악마술사')).toEqual(['워록']);
+    expect(find('없는직업')).toEqual([]);
+    expect(find('')).toHaveLength(8);
+  });
+
   it('표시 언어', () => {
     const first = (mode: 'ko' | 'both' | 'en') => fcrScreen(mode).rows[0]!;
     expect(first('ko')).toMatchObject({ title: '바바', fullName: '바바리안' });
