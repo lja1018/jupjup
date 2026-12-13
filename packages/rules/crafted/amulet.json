@@ -168,6 +168,30 @@
     ]
   },
   {
+    "id": "crafted-amulet-caster-warlock2-fcr20",
+    "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "param": 7, "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "광패아뮬 · 워록",
+    "note": "라회 9~10: 라회 세팅 옵션 / 네크,팔라 등이 특정 상황의 PK에서 사용. 중감75: 고가 옵션 (25, 50 중감은 값어치 없음). 민20피60이면 값어치 높음.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "hpregen", "min": 9, "best": 10 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
     "id": "crafted-amulet-caster-gold-ml",
     "target": { "types": ["amul"], "qualities": ["crafted"], "crafts": ["caster"] },
     "wanted": [{ "stat": "manadrainmindam", "min": 1, "best": 8 }, { "stat": "item_goldbonus", "min": 80, "best": 80 }],

@@ -196,10 +196,12 @@ describe('crafted rules', () => {
     const g = itemGroup(screen('크랩 목걸이').groups);
     const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     const fcr = (c: string) => tags(`광패아뮬 · ${c}`, 'core').find((x) => x.startsWith('패캐'));
-    expect(g.items).toHaveLength(8);
-    expect(['바바', '어쌔', '아마', '드루', '네크', '팔라', '소서'].map(fcr)).toEqual(['패캐 15+ (20)', '패캐 17+ (20)', '패캐 19+ (20)', '패캐 19+ (20)', '패캐 20', '패캐 20', '패캐 20']);
+    expect(g.items).toHaveLength(9);
+    expect(['바바', '어쌔', '아마', '드루', '네크', '팔라', '소서', '워록'].map(fcr)).toEqual(['패캐 15+ (20)', '패캐 17+ (20)', '패캐 19+ (20)', '패캐 19+ (20)', '패캐 20', '패캐 20', '패캐 20', '패캐 20']);
     expect(tags('광패아뮬 · 소서', 'core')).toEqual(['캐스터', '패캐 20', '소서리스 기술 2']);
     expect(tags('광패아뮬 · 소서', 'extras')).toEqual(['라회 9+ (10)', '중감 75', '힘 30', '민 20', '피 60']);
+    expect(tags('광패아뮬 · 워록', 'core')).toEqual(['캐스터', '패캐 20', '악마술사 기술 2']);
+    expect(tags('광패아뮬 · 워록', 'extras')).toEqual(tags('광패아뮬 · 소서', 'extras'));
     expect([tags('삥 아뮬', 'core'), tags('삥 아뮬', 'extras')]).toEqual([['캐스터', '마흡', '삥 80'], ['바바리안 기술 2', '힘 30', '민 20', '패캐 17+ (20)', '라흡 6']]);
   });
   it('크랩 벨트: required + preferred options, one tag per option', () => {
