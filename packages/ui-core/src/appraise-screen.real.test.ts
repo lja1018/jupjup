@@ -244,7 +244,7 @@ describe('crafted rules', () => {
     const g = itemGroup(screen('크랩 신발').groups);
     const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(g.items.map((x) => x.title).sort()).toEqual(['라회 부츠', '레지 부츠', '마쟁 신발 · 마나 신발', '삥 부츠']);
-    expect([tags('마쟁 신발 · 마나 신발', 'core'), tags('마쟁 신발 · 마나 신발', 'extras')]).toEqual([['캐스터', '라레 40', '달려 30'], ['파레 40', '포레 40', '중감 25', '패힛 10', '민 9', '빙감']]);
+    expect([tags('마쟁 신발 · 마나 신발', 'core'), tags('마쟁 신발 · 마나 신발', 'extras')]).toEqual([['캐스터', '라레 40', '달려 30'], ['파레 40', '포레 40', '중감 25', '패힛 10', '민 9', '마나 60', '빙감']]);
     expect([tags('레지 부츠', 'core'), tags('레지 부츠', 'extras')]).toEqual([['블러드', '레지합 80+ (120)', '달려 30'], ['라레 30+ (40)', '파레 30+ (40)', '포레 30+ (40)']]);
     expect([tags('라회 부츠', 'core'), tags('라회 부츠', 'extras')]).toEqual([['블러드', '라회 15', '달려 30', '패힛 10'], ['라레 40', '파레 40', '포레 40', '라흡 3']]);
     expect([tags('삥 부츠', 'core'), tags('삥 부츠', 'extras')]).toEqual([['블러드', '레지합(라레·콜레·포레)', '달려 30', '삥 80'], ['민 9', '매찬 25']]);

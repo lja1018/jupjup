@@ -89,6 +89,7 @@
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_fastergethitrate", "min": 10, "best": 10 },
           { "stat": "dexterity", "min": 9, "best": 9 },
+          { "stat": "maxmana", "min": 60, "best": 60 },
           { "stat": "item_halffreezeduration", "min": 1 }
         ]
       }
