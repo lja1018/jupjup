@@ -455,11 +455,11 @@ export function createFormatter(catalog: Catalog) {
   function ruleConditions(rule: Rule, mode: DisplayMode, check?: RuleCheck, apart?: Set<string>): ConditionLine[] {
     const out: ConditionLine[] = [];
     const members: ModCondition[][] = [];
-    // 같은 접사 하나가 채우는 조건은 한 줄로 ("막기의": 막기 확률 20 / 막기 속도 30 — 원래 붙어 나오는 쌍)
+    // 같은 접사(또는 같은 접두 + 접미)가 채우는 조건은 한 줄로 ("막기의": 막기 확률 20 / 막기 속도 30 — 원래 붙어 나오는 쌍)
     const byAffix = new Map<string, number>();
     rule.wanted.forEach((c, i) => {
       const src = check?.assignment?.[i];
-      const key = src?.kind === 'affix' && !src.plus && !src.fixed ? `${src.affix.affix.id}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : undefined;
+      const key = src?.kind === 'affix' && !src.fixed ? `${src.affix.affix.id}${src.plus ? `+${src.plus.affix.affix.id}` : ''}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : undefined;
       const unmet = check?.unmet.includes(i) ?? false;
       const at = key !== undefined ? byAffix.get(key) : undefined;
       if (at !== undefined) members[at]!.push(c);

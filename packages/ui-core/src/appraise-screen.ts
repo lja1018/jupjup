@@ -101,6 +101,9 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   function itemGroup(g: QuickGroup): ResultGroup {
     const tier = fmt.baseTier(g.item);
     const quality = t(QUALITY_LABEL[g.quality]!, mode);
+    // 매직으로만 나오는 종류(부적)는 등급이 하나뿐이라 안 보여 준다 (사용자 2026-12-13)
+    const itemType = g.item.kind === 'type' ? g.item.code : g.item.typeCode;
+    const magicOnly = g.quality === 'magic' && !!itemType && !!catalog.itemType(itemType)?.alwaysMagic && !catalog.itemType(itemType)?.canBeRare;
     const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : []);
     const unused = typeNotes.some((n) => n.unused);
     const pinned: Row[] = typeNotes.map((n) => {
@@ -127,11 +130,11 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       key: `${g.item.kind}:${g.item.code}:${g.quality}`,
       kind: 'item',
       header: {
-        title: `${t(g.item.label, mode)} · ${quality}`,
+        title: magicOnly ? t(g.item.label, mode) : `${t(g.item.label, mode)} · ${quality}`,
         ...(tier ? { subtitle: tier } : {}),
         tags: [
           { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
-          { text: quality, tone: `quality.${g.quality}` },
+          ...(magicOnly ? [] : [{ text: quality, tone: `quality.${g.quality}` as const }]),
           ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
         ],
       },

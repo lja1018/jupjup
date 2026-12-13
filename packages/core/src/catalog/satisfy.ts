@@ -129,11 +129,22 @@ export function conditionSources(possible: PossibleAffixesResult, c: ModConditio
   const rest: ModCondition = { ...c };
   if (c.min !== undefined) rest.min = c.min - base.max;
   if (c.max !== undefined) rest.max = c.max - base.min;
+  if (c.best !== undefined) rest.best = c.best - base.max;
   return affixSources(possible, rest).map((s) => (s.kind === 'affix' ? { ...s, fixed: base } : s));
 }
 
 function affixSources(possible: PossibleAffixesResult, c: ModCondition): ConditionSource[] {
   const out: ConditionSource[] = [];
+  // 수치 무관(min 1)인데 으뜸이 접사 하나로는 안 나오는 값이면 접두 + 접미가 둘 다 붙은 것을 말한다
+  // (라뎀참 2-99 = 접두 1-71 + 접미 1-28). 하나만 붙은 것은 다른 조건이므로 후보에서 뺀다
+  if (c.min !== undefined && c.min <= 1 && c.max === undefined && c.best !== undefined && !c.colored) {
+    const of = (list: PossibleAffix[]) => list.flatMap((affix) => flattenStats(affix.mods).filter((s) => matches(s, c)).slice(0, 1).map((stat) => ({ affix, stat })));
+    const [pre, suf] = [of(possible.prefixes), of(possible.suffixes)];
+    const top = (xs: { stat: StatRange }[]) => Math.max(0, ...xs.map((x) => x.stat.max));
+    if (top([...pre, ...suf, ...of([...possible.autoMods, ...possible.superiorMods])]) < c.best && top(pre) + top(suf) >= c.best && pre.length && suf.length) {
+      return pre.flatMap((p) => suf.map((plus): ConditionSource => ({ kind: 'affix', ...p, plus })));
+    }
+  }
   for (const affix of [...possible.prefixes, ...possible.suffixes, ...possible.autoMods, ...possible.superiorMods]) {
     if (c.colored && !affix.affix.transformColor) continue;
     const stat = flattenStats(affix.mods).find((s) => matches(s, c));
