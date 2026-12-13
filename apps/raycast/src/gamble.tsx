@@ -1,6 +1,6 @@
-import { Icon, List } from '@raycast/api';
+import { List } from '@raycast/api';
 import { GAMBLE_TEXT as T, gambleScreen, QUALITY_COLOR, type GambleScreen } from '@jupjup/ui-core';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { catalog } from './data';
 import type { ViewProps } from './menu';
 
@@ -24,20 +24,14 @@ function qualityDetail(screen: GambleScreen) {
   );
 }
 
-/** 도박 정보 (내용은 모두 ui-core gambleScreen) */
+/** 도박 정보 (내용은 모두 ui-core gambleScreen). 목록이 짧아 검색은 Raycast 기본 필터 */
 export function Gamble({ mode, dropdown }: Pick<ViewProps, 'mode' | 'dropdown'>) {
-  const [text, setText] = useState('');
-  const screen = useMemo(() => gambleScreen(catalog, { query: text, mode }), [text, mode]);
+  const screen = useMemo(() => gambleScreen(catalog, mode), [mode]);
   const detail = qualityDetail(screen);
   return (
-    <List key="gamble" filtering={false} onSearchTextChange={setText} isShowingDetail={!screen.empty} navigationTitle={`${T.title} ${screen.count}`} searchBarPlaceholder={T.placeholder} searchBarAccessory={dropdown}>
-      {screen.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} />}
-      {screen.groups.map((g) => (
-        <List.Section key={g.key} title={g.title}>
-          {g.items.map((x) => (
-            <List.Item key={x.key} title={x.title} detail={detail} />
-          ))}
-        </List.Section>
+    <List key="gamble" filtering isShowingDetail navigationTitle={T.title} searchBarPlaceholder={T.placeholder} searchBarAccessory={dropdown}>
+      {screen.items.map((x) => (
+        <List.Item key={x.key} title={x.title} {...(x.note ? { subtitle: x.note } : {})} keywords={x.keywords} detail={detail} />
       ))}
     </List>
   );

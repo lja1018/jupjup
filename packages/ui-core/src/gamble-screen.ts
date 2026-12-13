@@ -1,58 +1,69 @@
-import { displayText, gambleQualityChances, gambleTypeCode, searchGamble, typeLabel, type Catalog, type DisplayMode } from '@jupjup/core';
+import { baseAliases, displayText, gambleBases, gambleQualityChances, type Catalog, type DisplayMode } from '@jupjup/core';
 import { QUALITY_LABEL } from './format';
-import type { EmptyState, Row } from './layout';
+import type { Row } from './layout';
 
 /**
- * 도박 정보 화면: 등급 확률 + 살 수 있는 베이스 목록. 확률은 등급 확률만 보인다 (사용자 결정 2026-12-13).
+ * 도박 정보 화면: 등급 확률 + 도박할 만한 베이스 (둘 다 사용자 결정 2026-12-13 — 다른 확률·나머지 베이스는 넣지 않는다).
  * 감정과 별개인 정보 전용 화면 — 규칙(packages/rules)을 쓰지 않는다 (사용자 결정 2026-12-12).
  */
+export interface GambleItem {
+  key: string;
+  title: string;
+  /** 무엇을 노리고 사는지 ("넉백장") 또는 다른 이름 */
+  note?: string;
+  /** 검색어 (한글·영문·은어) */
+  keywords: string[];
+}
+
 export interface GambleScreen {
   /** 등급 확률: text = 등급, value = 확률, aside = "2,000번에 1번" */
   quality: Row[];
-  /** 살 수 있는 베이스, 아이템 종류별 */
-  groups: { key: string; title: string; items: { key: string; title: string }[] }[];
-  /** "121종" 또는 검색 결과 "3/121종" */
-  count: string;
-  /** groups 가 비었을 때 */
-  empty?: EmptyState;
+  items: GambleItem[];
 }
 
 /** 플러그인이 직접 쓰는 공통 문구 */
 export const GAMBLE_TEXT = {
   title: '도박',
-  placeholder: '써클릿, 장갑, 모너크 …',
+  placeholder: '도박할 아이템 검색',
   quality: '등급 확률',
-  bases: '살 수 있는 베이스',
+  items: '도박할 아이템',
 } as const;
 
-export function gambleScreen(catalog: Catalog, input: { query: string; mode: DisplayMode }): GambleScreen {
-  const { query, mode } = input;
+/** 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름 */
+const PICKS: { code: string; name?: string; note?: string }[] = [
+  { code: 'amu', name: '아뮬', note: '목걸이' },
+  { code: 'rin' },
+  { code: 'ci0' },
+  { code: 'mgl', note: '넉백장' },
+  { code: 'vgl', note: '강타장' },
+  { code: 'vbl', note: '패캐 벨트(캐스터 벨트)' },
+  { code: 'mbl', note: '상악 벨트(블러드 벨트)' },
+  { code: 'lbt', note: '마쟁 신발(캐스터 신발)' },
+];
+
+export function gambleScreen(catalog: Catalog, mode: DisplayMode): GambleScreen {
   // 난이도 셋의 값이 같아서 나누지 않는다 (같은지는 gamble-screen.real.test.ts 가 확인)
   const odds = catalog.data.gamble?.odds[0];
   const chances = odds && gambleQualityChances(odds);
-  const quality: Row[] = chances
-    ? (['unique', 'set', 'rare', 'magic'] as const).map((q) => ({
-        text: displayText(QUALITY_LABEL[q]!, mode === 'en' ? 'en' : 'ko'),
-        value: `${Number((chances[q] * 100).toFixed(2))}%`,
-        ...(q === 'magic' ? {} : { aside: `${Math.round(1 / chances[q]).toLocaleString('en-US')}번에 1번` }),
-        tone: `quality.${q}` as const,
-      }))
-    : [];
-
-  const found = searchGamble(catalog, query);
-  const total = searchGamble(catalog, '').length;
-  const groups = new Map<string, GambleScreen['groups'][number]>();
-  for (const base of found) {
-    const type = gambleTypeCode(catalog, base);
-    const group = groups.get(type) ?? { key: type, title: displayText(typeLabel(catalog, type), mode), items: [] };
-    groups.set(type, group);
-    group.items.push({ key: base.code, title: displayText(base.name, mode) });
-  }
-
+  const bases = new Map(gambleBases(catalog).map((b) => [b.code, b]));
   return {
-    quality,
-    groups: [...groups.values()],
-    count: found.length === total ? `${total}종` : `${found.length}/${total}종`,
-    ...(groups.size ? {} : { empty: { title: '도박 목록에 없습니다' } }),
+    quality: chances
+      ? (['unique', 'set', 'rare', 'magic'] as const).map((q) => ({
+          text: displayText(QUALITY_LABEL[q]!, mode === 'en' ? 'en' : 'ko'),
+          value: `${Number((chances[q] * 100).toFixed(2))}%`,
+          ...(q === 'magic' ? {} : { aside: `${Math.round(1 / chances[q]).toLocaleString('en-US')}번에 1번` }),
+          tone: `quality.${q}` as const,
+        }))
+      : [],
+    items: PICKS.flatMap(({ code, name, note }) => {
+      const base = bases.get(code);
+      if (!base) return [];
+      return [{
+        key: code,
+        title: displayText({ ko: name ?? base.name.ko, en: base.name.en }, mode),
+        ...(note ? { note } : {}),
+        keywords: [base.name.ko, base.name.en, ...baseAliases(code, base.name), ...(note ? note.split(/[\s()]+/).filter(Boolean) : [])],
+      }];
+    }),
   };
 }

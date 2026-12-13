@@ -1,8 +1,6 @@
 import type { GambleOdds, ItemBaseRecord } from '@jupjup/data';
-import { matchesQuery } from '../i18n/search';
 import type { Catalog } from './catalog';
 import { MAX_LEVEL } from './item-level';
-import { baseAliases, TYPE_ALIASES, TYPE_LABELS_KO, typeLabel } from './type-labels';
 
 /**
  * 도박. 목록과 확률 값은 게임 데이터(Gamble.txt, DifficultyLevels.txt), 결과 ilvl 과 계산 방식은
@@ -48,18 +46,4 @@ export function gambleTierChances(
   const upgraded = roll(base.uberCode, odds.uber);
   const elite = upgraded * roll(base.ultraCode, odds.ultra);
   return { normal: 1 - upgraded, exceptional: upgraded - elite, elite };
-}
-
-/** 표시할 종류: 한글 이름이 없는 종류(shie)는 이름이 있는 상위 종류(shld 방패) */
-export function gambleTypeCode(catalog: Catalog, base: ItemBaseRecord): string {
-  return catalog.typeChain(base.type).find((c) => TYPE_LABELS_KO[c]) ?? base.type;
-}
-
-/** 도박 목록 검색: 베이스 이름, 종류 이름, 승급 결과 이름 ("아콘 플레이트"·"아칸" → 라이트 플레이트: 무엇을 사야 하는지) */
-export function searchGamble(catalog: Catalog, query: string): ItemBaseRecord[] {
-  return gambleBases(catalog).filter(
-    (b) =>
-      [b, catalog.base(b.uberCode ?? ''), catalog.base(b.ultraCode ?? '')].some((x) => x && matchesQuery(x.name, query, baseAliases(x.code, x.name))) ||
-      catalog.typeChain(b.type).some((c) => TYPE_LABELS_KO[c] && matchesQuery(typeLabel(catalog, c), query, TYPE_ALIASES[c])),
-  );
 }
