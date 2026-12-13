@@ -1,5 +1,6 @@
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import {
+  CRAFT_FAMILY_NAMES,
   displayText,
   flattenStats,
   resolveMod,
@@ -51,12 +52,7 @@ export const QUALITY_LABEL: Record<string, LocalizedText> = {
 };
 
 /** 크래프트 종류 */
-export const CRAFT_LABEL: Record<CraftFamily, LocalizedText> = {
-  hitpower: { ko: '히트파워', en: 'Hit Power' },
-  blood: { ko: '블러드', en: 'Blood' },
-  caster: { ko: '캐스터', en: 'Caster' },
-  safety: { ko: '세이프티', en: 'Safety' },
-};
+export const CRAFT_LABEL: Record<CraftFamily, LocalizedText> = CRAFT_FAMILY_NAMES;
 
 /** 접사 transformcolor 코드 → 표시 이름 (색 이름은 근사) */
 export const COLOR_LABEL: Record<string, string> = {
