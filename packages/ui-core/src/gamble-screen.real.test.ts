@@ -45,7 +45,7 @@ describe('도박 정보 화면', () => {
       ['헤비 글러브 계열', '강타장'],
       ['라이트 벨트 계열', '패캐 벨트(캐스터 벨트)'],
       ['벨트 계열', '상악 벨트(블러드 벨트)'],
-      ['부츠', '마쟁 신발(캐스터 신발)'],
+      ['부츠 계열', '마쟁 신발(캐스터 신발)'],
     ]);
   });
 
@@ -81,14 +81,15 @@ describe('도박 정보 화면', () => {
   });
 
   it.each([
-    { key: 'mgl', family: 'hitpower', type: 'glov', str: 15, level: 59, codes: ['mgl', 'xmg', 'umg'], lines: [['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']] },
-    { key: 'vgl', family: 'blood', type: 'glov', str: 15, level: 59, codes: ['vgl', 'xvg', 'uvg'], lines: [['헤비 글러브', '74레벨 이상'], ['샤크스킨 글러브', '81레벨 이상'], ['뱀파이어본 글러브', '82레벨 이상']] },
-    { key: 'mbl', family: 'blood', type: 'belt', str: 30, level: 71, codes: ['mbl', 'zmb', 'umc'], lines: [['벨트', '80레벨 이상'], ['메쉬 벨트', '88레벨 이상'], ['미스릴 코일', '88레벨 이상']] },
-    { key: 'vbl', family: 'caster', type: 'belt', str: 30, level: 71, codes: ['vbl', 'zvb', 'uvc'], lines: [['라이트 벨트', '77레벨 이상'], ['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
-  ])('$key $family 설명의 레벨: 크래프트 결과에 힘 $str 가능 + 랜덤 접사 4개 확정', ({ key, family, type, str, level, codes, lines }) => {
+    { key: 'mgl', family: 'hitpower', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['mgl', 'xmg', 'umg'], lines: [['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']] },
+    { key: 'vgl', family: 'blood', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['vgl', 'xvg', 'uvg'], lines: [['헤비 글러브', '74레벨 이상'], ['샤크스킨 글러브', '81레벨 이상'], ['뱀파이어본 글러브', '82레벨 이상']] },
+    { key: 'mbl', family: 'blood', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['mbl', 'zmb', 'umc'], lines: [['벨트', '80레벨 이상'], ['메쉬 벨트', '88레벨 이상'], ['미스릴 코일', '88레벨 이상']] },
+    { key: 'vbl', family: 'caster', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['vbl', 'zvb', 'uvc'], lines: [['라이트 벨트', '77레벨 이상'], ['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
+    { key: 'lbt', family: 'caster', type: 'boot', option: '마나', property: 'mana', best: 40, level: 52, codes: ['lbt', 'xlb', 'ulb'], lines: [['부츠', '74레벨 이상'], ['데몬하이드 부츠', '74레벨 이상'], ['웜하이드 부츠', '79레벨 이상']] },
+  ])('$key $family 설명의 레벨: 크래프트 결과에 $option $best 가능 + 랜덤 접사 4개 확정', ({ key, family, type, option, property, best, level, codes, lines }) => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === key)!.info;
-    expect([info!.text, info!.value]).toEqual(['최고 숨렙', `힘 ${str} (${level})`]);
-    expect(affixesOn(type).filter((a) => a.mods.some((m) => m.property === 'str' && m.max === str)).map((a) => a.level)).toEqual([level]);
+    expect([info!.text, info!.value]).toEqual(['최고 숨렙', `${option} ${best} (${level})`]);
+    expect(affixesOn(type).filter((a) => a.rare && a.kind !== 'auto' && a.mods.some((m) => m.property === property && m.max === best)).map((a) => a.level)).toEqual([level]);
     const expected = codes.map((code) => {
       const base = catalog.base(code)!;
       const [recipe] = craftRecipesFor(catalog, code);

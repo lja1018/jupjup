@@ -33,7 +33,7 @@ export const GAMBLE_TEXT = {
 
 /**
  * 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름.
- * 최고 숨렙 = 그 아이템에 붙는 접사 중 가장 높은 접사 레벨 (넉백장·강타장은 노리는 옵션 중 최고).
+ * 최고 숨렙 = 그 아이템에 붙는 접사 중 가장 높은 접사 레벨 (장갑·부츠는 노리는 옵션 중 최고).
  * 설명의 레벨 = 그 접사가 붙을 수 없는 결과가 절대 안 나오는 최소 캐릭터 레벨. 계산 확인은 gamble-screen.real.test.ts
  */
 const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
@@ -106,7 +106,16 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
       ],
     }],
   },
-  { code: 'lbt', note: '마쟁 신발(캐스터 신발)' },
+  {
+    code: 'lbt', name: '부츠 계열', note: '마쟁 신발(캐스터 신발)',
+    // 크래프트 재료용 (마쟁 = 캐스터 고정 옵션). 마나 40 가능 + 랜덤 접사 4개 확정.
+    // 라회 3~5(숨렙 70)가 더 높지만 라회는 블러드 부츠에서 노리는 옵션이라 기준에서 뺐다 (사용자 2026-12-13)
+    info: [{
+      text: '최고 숨렙',
+      value: '마나 40 (52)',
+      children: [{ text: '부츠', value: '74레벨 이상' }, { text: '데몬하이드 부츠', value: '74레벨 이상' }, { text: '웜하이드 부츠', value: '79레벨 이상' }],
+    }],
+  },
 ];
 
 export function gambleScreen(catalog: Catalog, mode: DisplayMode): GambleScreen {
