@@ -25,6 +25,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
 packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 원칙 + React·Raycast API 금지). 실제 렌더링은 각 플러그인
                 format.ts = 표시 문구 (createFormatter: 조건 문구·은어·슬롯 줄 제목·룬워드/유니크 표시)
                 language.ts = 기본 언어 선택지·언어 전환 문구 (데스크톱 = 누르는 동안, Raycast = ⌘L 토글)
+                copy.ts = 아이템 이름·옵션을 누르면 복사 (복사할 글자는 Tag.copy·Row.copy, 보이는 언어 그대로). 플러그인은 클립보드·알림만
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
