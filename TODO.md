@@ -159,7 +159,17 @@
     - 규칙 변경 흐름 = 개발 환경에서 편집 → 커밋 → 릴리스 → 각 앱 업데이트 (→ 업데이트가 사용자 규칙 파일을 덮어쓰는 문제 자체가 없음)
   - [ ] ① **앱 업데이트**: GitHub Releases 의 버전을 기준으로 플러그인마다 새 버전(코드·게임 데이터·규칙)을 받아 갱신
     - Tauri: 공식 업데이터 플러그인 + 릴리스에 올린 `latest.json` (업데이트 서명 키로 서명)
-    - Raycast: Tauri 같은 자체 업데이터가 없음 → **조사 필요**: Store 없이 GitHub Releases 버전 확인·새 버전 알림·재설치(받기 → 빌드 → 등록)를 어디까지 자동화할 수 있는지
+    - Raycast: 릴리스의 `.rayext`(zip)를 받아 풀고, Raycast 의 Import Extension 을 열어 **사용자가 폴더를 선택** (사용자 결정 2026-12-13)
+      - `.rayext` 를 그대로 여는 방식은 불가: Raycast 2.16.2 공개판은 "Extension bundles are only available in internal builds" 로 거부하고 파일 연결도 없음 (앱 코드로 확인). 폴더 가져오기는 허용
+      - 작성자·이름이 같은 확장을 교체하는 방식이라 **개발용 확장도 덮어쓴다** (코드로 확인) → 다시 `pnpm dev:raycast` 하면 돌아옴. Raycast 로그인 필요
+    - [x] 규칙 번들·읽기 전용, 버전 통일(루트 `package.json`, 0.1.0 부터), 공통 확인 로직 + 앱별 구현, 앱 안 버전 표시 (2026-12-13)
+    - [ ] 사용자가 준비: GitHub 공개 저장소(→ `packages/core/src/update/source.json` 의 `repository` 에 `계정/이름`), Tauri 업데이트 서명 키
+      - 공개하기 전에 커밋 이력·태그(`backup/pre-reorg-2026-12-11` 포함)에 올리면 안 되는 내용이 있는지 점검
+    - [ ] **릴리스 자동화**: `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드
+      - `tauri.windows.conf.json` 에 `bundle.targets: ["nsis"]`·`createUpdaterArtifacts: true`·`plugins.updater.pubkey` (Mac 빌드는 키 없이 되게 분리). 개인 키는 Actions 비밀 값으로만
+      - 앱이 찾는 파일 이름: `latest.json`(데스크톱), `*.rayext`(Raycast). 없으면 새 버전으로 알리지 않음
+      - `.rayext` 는 Actions 에서 만든다 — 소스맵에 빌드한 컴퓨터의 경로가 남음
+    - [ ] 실제로 시험: Windows 에서 설치 → 재시작, Raycast 폴더 가져오기(개발용 확장을 덮어쓰므로 사용자 확인 후), Windows 용 Raycast
   - [ ] ② **새 게임 버전 감지 → 데이터 업데이트**: D2R 패치가 나오면 감지해서 게임 데이터를 갱신
     - 감지 방법 후보: 앱 시작 시 설치된 게임 버전(또는 Battle.net 버전 표시) 확인, 게임 데이터의 `meta.patch` 와 비교
     - 새 버전 데이터는 **사용자가 게임이 있는 데스크톱에서 추출 → `build:data` → GitHub 에 올림** → 릴리스 → ①로 각 앱에 반영 (이전 버전 `packages/data/game/<패치>/` 유지, 규칙의 `patch` 필드와 대조)
@@ -314,8 +324,8 @@
 
 ## 데스크톱/Raycast (2026-12-07)
 
-- [ ] Tauri 앱의 규칙 폴더는 빌드 시점 저장소 경로로 고정 — 저장소를 옮기면 다시 빌드. 필요하면 설정에서 바꾸게
-  - 릴리스 앱은 바꿀 예정 (2026-12-11 결정): 빌드 당시 규칙을 **앱에 번들·읽기 전용**, 저장소 경로 읽기·규칙 저장은 개발 환경에서만. Raycast 도 같음 (개발 모드만 워크트리 규칙 읽기·쓰기) — 위 '배포·업데이트 (GitHub 기준)' 참고
+- [x] 빌드한 앱이 빌드한 컴퓨터의 저장소 경로에서 규칙을 읽던 문제 (2026-12-13)
+  - 2026-12-11 결정대로: 빌드 당시 규칙을 **앱에 번들·읽기 전용**, 저장소 경로 읽기·규칙 저장은 개발 환경에서만. Raycast 도 같음 (개발 모드만 워크트리 규칙 읽기·쓰기) — 위 '배포·업데이트 (GitHub 기준)' 참고
 - (지속 운영) 키워드 단어 목록(core/catalog/quick.ts QUALITY_KEYWORDS·ETHEREAL_KEYWORDS) — 자주 쓰는 줄임말(콜블 등)은 사용자가 주기적으로 추가 (2026-12-11 결정): 아이템 별칭으로 `packages/core/src/rules/terms.json` 에 수시로 추가
 - [x] 사용자가 티어를 말하지 않은 규칙은 A (note 에서 "임시 A" 문구는 제거함, 2026-12-07). 사용자가 티어를 따로 정하지 않기로 함 (2026-12-11)
 - 접사 frequency 0(클래식 v0 등)은 드랍되지 않으므로 "붙을 수 있는 옵션"에서 제외 (2026-12-07). 이로 인해 옛 수치로 잡혀 있던 레어 규칙 27개 기준을 실제 최대치로 낮추고, 레어 신발 힘 규칙 2개 삭제(레어 신발엔 힘이 안 붙음)
