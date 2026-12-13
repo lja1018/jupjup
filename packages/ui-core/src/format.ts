@@ -337,6 +337,19 @@ export function createFormatter(catalog: Catalog) {
     return `${parts.join(', ')} — 합계 ${c.min ?? 0}점 이상`;
   }
 
+  /** 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨) */
+  const isAnyValue = (c: ModCondition) => c.min !== undefined && c.min <= 1 && c.max === undefined;
+
+  /**
+   * 수치 무관 조건의 최대치 (화면 값). 화면에서는 이름 뒤에 괄호로: "피 (20)" / "Life (20)" (사용자 2026-12-13).
+   * 최대치를 모르거나 1 뿐이면(기술 트리 +1), 또는 스킬 발동이면 undefined = 이름만
+   */
+  function anyValueBest(c: ModCondition): number | undefined {
+    if (!isAnyValue(c) || c.best === undefined || formatProc(c, 'ko') !== undefined) return undefined;
+    const best = poisonValue(c.stat, c.best);
+    return best > 1 ? best : undefined;
+  }
+
   /**
    * 조건의 값 → 영어 문구에 넣을 값. 수치 무관이면 undefined (이름만).
    * 으뜸만 = 그 값 / 더 낮은 값도 인정 = 범위 "20~30" / 으뜸을 모르면 "20+" / 리콰 "≤-15"
@@ -348,7 +361,7 @@ export function createFormatter(catalog: Catalog) {
     if (c.min !== undefined && c.max !== undefined) return span(shown(c.min), shown(c.max));
     if (c.max !== undefined) return best !== undefined ? span(best, shown(c.max)) : { ...span(shown(c.max), shown(c.max)), open: 'max' };
     if (c.min === undefined) return undefined;
-    // 수치 무관: 화면은 이름만, 정확한 명칭은 범위까지 ("+1~20 to Life")
+    // 수치 무관: 화면은 이름 + 최대치 괄호(anyValueBest), 정확한 명칭은 범위까지 ("+1~20 to Life")
     if (c.min <= 1) return !short && best !== undefined && best > 1 ? span(1, best) : undefined;
     return best !== undefined ? span(shown(c.min), best) : { ...span(shown(c.min), shown(c.min)), open: 'min' };
   }
@@ -359,7 +372,9 @@ export function createFormatter(catalog: Catalog) {
    */
   function officialCondition(c: ModCondition, short: boolean): string {
     const value = officialValue(c, short);
+    const best = short ? anyValueBest(c) : undefined;
     const tail = [
+      best !== undefined ? ` (${best})` : '',
       c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : '',
       c.colored ? ' (색 변경)' : '',
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'en')).join(', ')} 제외)` : '',
@@ -414,14 +429,15 @@ export function createFormatter(catalog: Catalog) {
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
     // 더 낮은 값도 인정하면 최대치를 괄호로: 화면 "힘 20+ (30)", 툴팁 "힘 20+ (으뜸 30)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
-    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 숫자를 붙이지 않는다 — "피 1+" 가 아니라 "피".
-    // 화면(short)은 이름만, 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
-    // 색 변경 조건도 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
-    const anyValue = c.min !== undefined && c.min <= 1 && c.max === undefined;
+    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 하한은 쓰지 않는다 — "피 1+" 가 아니라 "피".
+    // 최대치를 알면 화면(short)은 "피 (20)", 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
+    // "피 20" 은 20 만 인정하는 것처럼 보여서 쓰지 않는다. 색 변경 조건은 색이 바뀌는 단계면 인정
+    const anyValue = isAnyValue(c);
     const best = c.best !== undefined ? poisonValue(c.stat, c.best) : undefined;
-    const bestNote = best !== undefined && best > 1 ? `으뜸 ${best}` : undefined;
+    const top = anyValueBest(c);
+    const bestNote = top !== undefined ? `으뜸 ${top}` : undefined;
     const tail = anyValue
-      ? short ? '' : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
+      ? short ? (top !== undefined ? ` (${top})` : '') : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
       : best !== undefined && !perfect ? (short ? ` (${best})` : ` (으뜸 ${best})`) : '';
     const v = anyValue
       ? ''
@@ -517,8 +533,13 @@ export function createFormatter(catalog: Catalog) {
       const values = cs.map((c) => formatCondition(c, mode === 'en' ? 'ko' : mode, true).split(' ').slice(1).join(' '));
       const same = values.every((v) => v === values[0]);
       // 영어에는 조합 은어가 없다: 네 저항이 같으면 공식 문구("All Resistances +15"), 아니면 공식 문구를 나란히
-      const official = () => (combo.label === '올레' && same ? tooltip.allResistancesEn(officialValue(cs[0]!, true)) : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
-      const text = mode === 'en' ? official() : combo.sameValue && same ? `${combo.label} ${values[0]}` : combo.label;
+      const allResEn = () => {
+        const text = tooltip.allResistancesEn(officialValue(cs[0]!, true));
+        const best = anyValueBest(cs[0]!);
+        return text && best !== undefined ? `${text} (${best})` : text;
+      };
+      const official = () => (combo.label === '올레' && same ? allResEn() : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
+      const text = mode === 'en' ? official() : combo.sameValue && same && values[0] ? `${combo.label} ${values[0]}` : combo.label;
       return { text, full, name, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
     }
     return { text: cs.map((c) => formatCondition(c, mode, true)).join(' / '), full, name, ...(element ? { element } : {}) };
