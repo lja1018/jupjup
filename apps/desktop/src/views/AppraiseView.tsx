@@ -28,7 +28,7 @@ import { catalog } from '../data';
 
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
-import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatMods, formatStat, QUALITY_LABEL, baseTier, t } from '../format';
+import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, QUALITY_LABEL, baseTier, t } from '../format';
 import { ItemCard, QualityBadge, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
@@ -234,16 +234,16 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                   ))}
                   {rule.target.items && <span>[{rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join(', ')}] </span>}
                   {rule.target.crafts && <span> + {rule.target.crafts.map((f) => t(CRAFT_LABEL[f], mode)).join('/')}</span>}
-                  {rule.target.ethereal && <span title="에테리얼"> + 에테</span>}
+                  {rule.target.ethereal && <span title={formatEthereal(mode)}> + {formatEthereal(mode, true)}</span>}
                   {rule.defense && (
                     <span className={check.uniques?.some((u) => u.defenseOk) === false ? 'err' : ''}>
-                      {' '}+ 방어 {rule.defense.min}+{rule.defense.upgraded ? ' (업그레이드 후)' : ''}
+                      {' '}+ {formatDefense(`${rule.defense.min}+`, mode)}{rule.defense.upgraded ? ' (업그레이드 후)' : ''}
                       {check.uniques?.map((u) => u.defense && ` [${u.defense.min}~${u.defense.max}]`)}
                     </span>
                   )}
                   {rule.sockets?.min !== undefined && (
                     <span className={check.socketsOk === false ? 'err' : ''}>
-                      {' '}+ {rule.sockets.orNone ? '노솟 또는 ' : ''}{rule.sockets.min}{rule.sockets.max !== undefined && rule.sockets.max !== rule.sockets.min ? `~${rule.sockets.max}` : ''}소켓{check.socketsVia === 'larzuk' ? ' (라르주크)' : check.socketsVia === 'normal' ? ' (드랍 소켓/라르주크)' : ''}
+                      {' '}+ {formatSockets(rule.sockets, mode)}{check.socketsVia === 'larzuk' ? ' (라르주크)' : check.socketsVia === 'normal' ? ' (드랍 소켓/라르주크)' : ''}
                     </span>
                   )}
                 </div>
@@ -264,10 +264,10 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                       <b>{t(u.name, mode)}</b>
                       {u.setName && <span className="tag"> ({t(u.setName, mode)})</span>}{' '}
                       <span className="muted">{t(catalog.base(u.baseCode)?.name ?? { ko: u.baseCode, en: u.baseCode }, mode)} · 요구 레벨 {u.levelReq}</span>
-                      <div className="hint">{uniqueStats(catalog, u).map((s) => formatStat(s, mode)).join(', ')}</div>
+                      <div className="hint">{formatStats(uniqueStats(catalog, u), mode)}</div>
                       {d && (
                         <div className="hint">
-                          방어 {d.min}~{d.max}
+                          {formatDefense(`${d.min}~${d.max}`, mode)}
                           {up && up.baseCode !== u.baseCode && ` · 업그레이드(${t(catalog.base(up.baseCode)!.name, mode)}) ${up.min}~${up.max}`}
                           {eth && ` · 에테+업글 ${eth.min}~${eth.max}`}
                         </div>

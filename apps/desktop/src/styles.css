@@ -24,6 +24,9 @@ header.top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; 
 header.top h1 { font-size: 18px; margin: 0; }
 header.top nav { display: flex; gap: 4px; }
 header.top nav button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+header.top .language { display: flex; align-items: center; gap: 6px; }
+header.top .hold-language { user-select: none; -webkit-user-select: none; touch-action: none; }
+header.top .hold-language.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
 header.top .spacer { flex: 1; }
 header.top .meta { color: var(--muted); font-size: 12px; }
 main.layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px 20px; align-items: start; }
