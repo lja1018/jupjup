@@ -275,6 +275,7 @@ describe('줄임말 검색', () => {
     expect(recipes('상악 벨트')).toEqual(['블러드 허리띠']);
     expect(recipes('강타장')).toEqual(['블러드 장갑']);
     expect(recipes('블러드 강타장')).toEqual(['블러드 장갑']);
+    expect(screen('블러드 강타장').groups.map((g) => g.kind)).toEqual(['item', 'crafts']);
     expect(recipes('넉백장')).toEqual(['히트파워 장갑']);
     expect(recipes('광패아뮬')).toEqual(['캐스터 목걸이']);
     // 크래프트가 아닌 줄임말, 줄임말이 아닌 아이템 검색에는 안 붙는다
