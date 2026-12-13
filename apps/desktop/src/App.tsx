@@ -1,12 +1,14 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
+import { FCR_TEXT } from '@jupjup/ui-core';
 import { useCallback, useEffect, useState } from 'react';
 import { catalog } from './data';
 import { ruleStore } from './store';
 import { AppraiseView, type RuleDraft } from './views/AppraiseView';
+import { FcrView } from './views/FcrView';
 import { LootFilterView } from './views/LootFilterView';
 import { RuleEditor } from './views/RuleEditor';
 
-type Tab = 'appraise' | 'rules' | 'filter';
+type Tab = 'appraise' | 'rules' | 'filter' | 'fcr';
 
 const MODE_KEY = 'jupjup.displayMode';
 
@@ -60,6 +62,7 @@ export function App() {
             규칙 편집{rules ? ` (${rules.length})` : ''}
           </button>
           <button className={tab === 'filter' ? 'active' : ''} onClick={() => setTab('filter')}>전리품 필터</button>
+          <button className={tab === 'fcr' ? 'active' : ''} onClick={() => setTab('fcr')}>{FCR_TEXT.title}</button>
         </nav>
         <span className="spacer" />
         <span className="meta">데이터 {catalog.patch}</span>
@@ -76,6 +79,8 @@ export function App() {
         <AppraiseView mode={mode} rules={rules} onCreateRule={createRule} />
       ) : tab === 'filter' ? (
         <LootFilterView mode={mode} rules={rules} />
+      ) : tab === 'fcr' ? (
+        <FcrView mode={mode} />
       ) : (
         <RuleEditor mode={mode} rules={rules} draft={draft} onDraftConsumed={consumeDraft} onSave={save} />
       )}
