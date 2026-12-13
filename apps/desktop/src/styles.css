@@ -107,3 +107,12 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .filter-wizard .controls { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
 .filter-item.on { background: var(--ok-bg); color: var(--text); }
+/* 광패 정보 */
+.fcr-info { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+.fcr-info table { width: 100%; border-collapse: collapse; }
+.fcr-info th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.fcr-info td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.fcr-info tbody tr:last-child td { border-bottom: none; }
+.fcr-info .name, .fcr-info .value { white-space: nowrap; font-weight: 600; }
+.fcr-info .name small { display: block; font-weight: 400; color: var(--muted); }
+.fcr-info .value { color: var(--accent); }
