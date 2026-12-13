@@ -84,7 +84,7 @@ describe('도박 정보 화면', () => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === 'mgl')!.info;
     expect([info!.text, info!.value]).toEqual(['최고 숨렙', '힘 15 (59)']);
     expect(affixesOn('glov').filter((a) => a.mods.some((m) => m.property === 'str' && m.max === 15)).map((a) => a.level)).toEqual([59]);
-    const expected = ['mgl', 'xmg'].map((code) => {
+    const expected = ['mgl', 'xmg', 'umg'].map((code) => {
       const base = catalog.base(code)!;
       const [recipe] = craftRecipesFor(catalog, code);
       expect(craftFamily(recipe!)).toBe('hitpower');
@@ -94,7 +94,7 @@ describe('도박 정보 화면', () => {
       return [base.name.ko, `${Math.max(strength, fourAffixes)}레벨 이상`];
     });
     expect(info!.children!.map((r) => [r.text, r.value])).toEqual(expected);
-    expect(expected).toEqual([['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상']]);
+    expect(expected).toEqual([['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']]);
   });
 
   it.each([['amul', 90], ['ring', 86], ['circ', 90]])('%s 에 붙는 접사 중 최고 레벨은 %i', (type, level) => {

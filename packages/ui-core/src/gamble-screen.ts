@@ -67,7 +67,7 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
     info: [{
       text: '최고 숨렙',
       value: '힘 15 (59)',
-      children: [{ text: '체인 글러브', value: '74레벨 이상' }, { text: '헤비 브레이서', value: '82레벨 이상' }],
+      children: [{ text: '체인 글러브', value: '74레벨 이상' }, { text: '헤비 브레이서', value: '82레벨 이상' }, { text: '뱀브레이스', value: '82레벨 이상' }],
     }],
   },
   { code: 'vgl', note: '강타장' },
