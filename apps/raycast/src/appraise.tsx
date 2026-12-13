@@ -1,6 +1,6 @@
-import { Action, ActionPanel, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
+import { Action, ActionPanel, Clipboard, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { appraiseScreen, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
 import { Fcr } from './fcr';
@@ -43,24 +43,32 @@ function toneColor(tone: Tone): TagColor | undefined {
   return TONE_COLOR[tone];
 }
 
-/** 태그 하나 — 정확한 명칭이 있으면 클릭해서 알림으로 */
+async function copyTag(copy: string, full?: string) {
+  await Clipboard.copy(copy);
+  await showToast({ style: Toast.Style.Success, ...copyNotice(copy, full) });
+}
+
+/** 태그 하나 — 아이템 이름·옵션은 클릭하면 복사(알림에 정확한 명칭도), 그 외에는 정확한 명칭이 있으면 알림으로 */
 function tagItem(x: Tag, i: number) {
   const color = toneColor(x.tone);
+  const { copy, full } = x;
+  const onAction = copy ? () => copyTag(copy, full) : full ? () => showToast({ style: Toast.Style.Success, title: full }) : undefined;
   return (
     <List.Item.Detail.Metadata.TagList.Item
       key={`${i}-${x.text}`}
       text={x.text}
       {...(color ? { color } : {})}
-      {...(x.full ? { onAction: () => showToast({ style: Toast.Style.Success, title: x.full! }) } : {})}
+      {...(onAction ? { onAction } : {})}
     />
   );
 }
 
-/** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨 */
+/** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨. 라벨은 클릭할 수 없어서 복사할 이름은 태그로 그린다 */
 function metadataRow(r: Row, key: string) {
-  return r.tags ? (
+  const tags = r.tags ?? (r.copy && r.value ? [{ text: r.value, tone: 'name' as const, copy: r.copy }] : undefined);
+  return tags ? (
     <List.Item.Detail.Metadata.TagList key={key} title={r.text}>
-      {r.tags.map(tagItem)}
+      {tags.map(tagItem)}
     </List.Item.Detail.Metadata.TagList>
   ) : (
     <List.Item.Detail.Metadata.Label key={key} title={r.text} {...(r.value ? { text: r.value } : {})} />
