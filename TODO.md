@@ -166,6 +166,8 @@
     - **목표 흐름** (사용자 2026-12-13): Mac 노트북에서 개발·확인 → GitHub PR 로 머지 → 다음 버전 릴리스 → 실제로 쓰는 Windows 데스크탑에서 업데이트
     - [ ] 사용자가 준비: GitHub 공개 저장소(→ `packages/core/src/update/source.json` 의 `repository` 에 `계정/이름`), Tauri 업데이트 서명 키
       - 공개하기 전에 커밋 이력·태그(`backup/pre-reorg-2026-12-11` 포함)에 올리면 안 되는 내용이 있는지 점검
+    - 이름 바꾸기: 저장소 이름·계정은 나중에 바꿔도 됨 (GitHub 가 옛 주소를 넘겨 주고, 앱도 새 이름의 파일을 받음). 단 **옛 이름으로 새 저장소를 만들지 않는다** — 넘겨 주기가 끊긴다. 바꾼 뒤 `source.json` 도 고친다
+      - 첫 릴리스 전에 확정할 것: Windows 앱 이름(`productName`)·`identifier`, Raycast `name`·`author`. 나중에 바꾸면 다른 앱으로 설치되어 설정이 이어지지 않는다
     - [ ] **릴리스 자동화**: `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드
       - `tauri.windows.conf.json` 에 `bundle.targets: ["nsis"]`·`createUpdaterArtifacts: true`·`plugins.updater.pubkey` (Mac 빌드는 키 없이 되게 분리). 개인 키는 Actions 비밀 값으로만
       - 앱이 찾는 파일 이름: `latest.json`(데스크톱), `*.rayext`(Raycast). 없으면 새 버전으로 알리지 않음
