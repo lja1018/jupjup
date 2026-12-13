@@ -1,0 +1,3 @@
+name	letter	code	helmMod1Code	helmMod1Param	helmMod1Min	helmMod1Max	helmMod2Code	helmMod2Param	helmMod2Min	helmMod2Max	shieldMod1Code	shieldMod1Param	shieldMod1Min	shieldMod1Max
+Chipped Amethyst		gcv	hp	0	3	3					ac%	0	8	8
+El Rune	r01L	r01	hp		1	1	ac%		15	15	ac%		20	20
