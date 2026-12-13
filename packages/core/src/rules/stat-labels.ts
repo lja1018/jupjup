@@ -97,13 +97,51 @@ export function trimProcTemplate(template: string, omit: { chance?: boolean; lev
   return out;
 }
 
+/**
+ * 공식 문구 → 정식 옵션명: 값 자리와 값에 딸린 말(확률·레벨·지속시간·충전 수)만 빼고 낱말은 그대로.
+ * "괴물에게서 얻는 금화 %d%% 증가" → "괴물에게서 얻는 금화 증가", "Adds %d-%d fire damage" → "Adds fire damage"
+ */
+export function optionName(template: LocalizedText, skill?: LocalizedText): LocalizedText {
+  const clean = (s: string) =>
+    officialName(
+      s
+        .replace(/%d\s*-\s*%d/g, ' ')
+        .replace(/\s*\(%d초(에 걸쳐|마다)\)|\s+(over|in) %d seconds/g, '')
+        .replace(/%d\/%d회?/g, '')
+        .replace(/%d 레벨 |level %d /gi, '')
+        .replace('의 %+d%%만큼', '만큼')
+        .replace(/%\d(%%)?/g, ' '),
+    )
+      .replace(/\s+of$/, '')
+      .replace(/\s*-$/, '')
+      .replace(/\(\s+/g, '(')
+      .replace(/\s+\)/g, ')');
+  // %s 는 stripTemplate 이 지우므로 스킬 이름 자리를 먼저 표시해 둔다
+  const fill = (s: string, name = '') => clean(s.replace('%s', '\u0001')).replace('\u0001', name).replace(/\s+/g, ' ').trim();
+  return { ko: fill(template.ko, skill?.ko), en: fill(template.en, skill?.en) };
+}
+
+/**
+ * 옵션의 정식 이름 (한글·영어 모두 게임 문구에서). statLabel 의 한글은 줍줍이 붙인 이름도 있어서("추가 골드") 복사에는 이것을 쓴다.
+ * 게임 문구가 없으면 (스킬을 정하지 않은 기술 조건 등) undefined
+ */
+export function officialStatLabel(catalog: Catalog, stat: string, param?: string | number): LocalizedText | undefined {
+  const p = typeof param === 'string' && /^\d+$/.test(param) ? Number(param) : param;
+  const skill = p === undefined ? undefined : typeof p === 'number' ? catalog.skill(p) : catalog.skillByName(p);
+  if (stat === 'item_addskill_tab') return typeof p === 'number' ? skillTab(catalog, p)?.name : undefined;
+  if (stat === 'item_singleskill' || stat === 'item_nonclassskill') return skill?.name;
+  const desc = catalog.stat(stat)?.desc;
+  const key = stat === 'item_addclassskills' ? CLASS_SKILL_KEYS[Number(p ?? -1)] : STAT_TEXT_KEYS[stat];
+  if (stat === 'item_addclassskills' && !key) return undefined;
+  const template = catalog.text(key ?? '') ?? desc?.pos ?? desc?.neg;
+  if (!template) return undefined;
+  const name = optionName(template, skill?.name);
+  return desc?.str2 ? { ko: `${name.ko} ${desc.str2.ko}`, en: `${name.en} ${desc.str2.en}` } : name;
+}
+
 /** 스탯의 공식 영어 이름 (없으면 '') */
 function officialStatName(catalog: Catalog, stat: string): string {
-  if (NEEDS_PARAM.has(stat)) return '';
-  const desc = catalog.stat(stat)?.desc;
-  const en = catalog.text(STAT_TEXT_KEYS[stat] ?? '')?.en ?? (desc?.pos ?? desc?.neg)?.en;
-  if (!en) return '';
-  return officialName(`${trimProcTemplate(en, { chance: true, level: true })}${desc?.str2 ? ` ${desc.str2.en}` : ''}`);
+  return NEEDS_PARAM.has(stat) ? '' : (officialStatLabel(catalog, stat)?.en ?? '');
 }
 
 function skillTab(catalog: Catalog, param: number): SkillTabRecord | undefined {
