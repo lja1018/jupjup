@@ -54,6 +54,14 @@ describe('game tooltip lines', () => {
     expect(opts).toContain('곰의 징표');
     expect(opts).toContain('늑대의 징표');
   });
+  it('무작위 기술: min~max 는 클래스·스킬 번호 범위, 레벨은 3 고정 (사용자 확인 2026-12-13)', () => {
+    const line = (ko: string, mode: 'ko' | 'en', has: RegExp) => fmt.uniqueOptions(unique(ko), mode).find((l) => has.test(l.text))!;
+    expect(line('지옥불 횃불', 'ko', /무작위/)).toMatchObject({ text: '무작위 직업의 기술 레벨 +3', name: '무작위 직업의 기술 레벨' });
+    expect(line('지옥불 횃불', 'en', /Random/).text).toBe("+3 to a Random Class' Skill Levels");
+    expect(line('오르무스의 장포', 'ko', /무작위/).text).toBe('+3 무작위 원소술사 기술 (원소술사 전용)');
+    expect(line('오르무스의 장포', 'en', /random/).text).toBe('+3 to a random Sorceress Skill (Sorceress Only)');
+    for (const u of ['지옥불 횃불', '오르무스의 장포']) expect(fmt.uniqueOptions(unique(u), 'ko').map((l) => l.text).join()).not.toMatch(/0~7|36~60/);
+  });
   it('both 모드: 한글 문구 + 영문은 full', () => {
     const l = fmt.uniqueOptions(unique('전쟁 여행자'), 'both').find((x) => x.text.startsWith('방어력'))!;
     expect(l.full).toBe('+150~190% Enhanced Defense');

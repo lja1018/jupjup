@@ -230,6 +230,8 @@ export function createFormatter(catalog: Catalog) {
   /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)". 영어는 공식 문구 "+15% Increased Attack Speed" */
   function formatStat(s: StatRange, mode: DisplayMode): string {
     if (mode === 'en') return officialStats([s]) || `${t(statLabel(catalog, s.stat, s.param), mode)} ${range(s.min, s.max)}`;
+    // 무작위 기술은 스탯 이름만으로는 무엇인지 알 수 없어 공식 문구로
+    if (s.random) return tooltip.lines([s], mode).map((l) => l.text).join(', ');
     const name = t(statLabel(catalog, s.stat, s.param), mode);
     // 레벨 비례 옵션은 사실상 고정이라 계수만 표시 (사용자 2026-12-11). 예) 폭풍막이 방어력 30 → 레벨당 3.75
     const perMin = perLevelValue(catalog, s.stat, s.min);

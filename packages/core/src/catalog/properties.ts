@@ -13,6 +13,8 @@ export interface StatRange {
   chance?: number;
   /** 충전 스킬(func 19): 충전 횟수 */
   charges?: number;
+  /** 무작위로 하나 붙는 param 의 범위: 클래스 번호(지옥불 횃불) 또는 스킬 ID(오르무스의 장포). 이때 param 은 없다 */
+  random?: { from: number; to: number };
 }
 
 export type ResolvedMod =
@@ -97,6 +99,12 @@ function resolveProperty(
         break;
       case 19: // 충전 스킬: param = 스킬, min = 충전 수, max = 레벨
         push(withParam({ stat, min: max, max, charges: min }, param));
+        break;
+      case 12: // 무작위 스킬: param = 레벨, min~max = 스킬 ID 범위
+        if (typeof param === 'number') push({ stat, min: param, max: param, random: { from: min, to: max } });
+        break;
+      case 36: // 무작위 클래스 스킬: Properties 의 val = 레벨, min~max = 클래스 번호 범위
+        if (entry.val !== undefined) push({ stat, min: entry.val, max: entry.val, random: { from: min, to: max } });
         break;
       case 15: // 고정 최소값 (원소 최소 피해)
         push({ stat, min, max: min });

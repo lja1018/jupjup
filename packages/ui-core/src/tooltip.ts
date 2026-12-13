@@ -134,6 +134,11 @@ const CLASS_ONLY_KEYS: Record<string, string> = {
   ama: 'AmaOnly', sor: 'SorOnly', nec: 'NecOnly', pal: 'PalOnly', bar: 'BarOnly', dru: 'DruOnly', ass: 'AssOnly', war: 'WarOnly',
 };
 
+/** 클래스 코드 → 직업 이름 문자열 키 */
+const CLASS_NAME_KEYS: Record<string, string> = {
+  ama: 'amazo', sor: 'sorce', nec: 'necro', pal: 'palad', bar: 'barbh', dru: 'druid', ass: 'assas', war: 'warlo',
+};
+
 /** 원소 피해 묶음: 최소·최대 스탯 → 범위 문구 / 같은 값 문구 */
 const ELEMENT_DAMAGE: { min: string; max: string; range: string; single: string; drop?: string }[] = [
   { min: 'firemindam', max: 'firemaxdam', range: 'strModFireDamageRange', single: 'strModFireDamage' },
@@ -157,11 +162,24 @@ export function createTooltip(catalog: Catalog) {
   const num = (s: { min: number; max: number; open?: Open }): Arg => ({ kind: 'num', min: s.min, max: s.max, ...(s.open ? { open: s.open } : {}) });
   const priority = (stat: string) => catalog.stat(stat)?.descPriority ?? 0;
 
+  /** 무작위 기술: "무작위 직업의 기술 레벨 +3" (지옥불 횃불) / "+3 무작위 원소술사 기술 (원소술사 전용)" (오르무스의 장포) */
+  function randomLine(s: StatValue, random: NonNullable<StatRange['random']>, p: number): Line | undefined {
+    if (s.stat === 'item_addclassskills') {
+      const template = str('ChronicleRandomClassSkillLevel');
+      return template && { priority: p, template, args: [num(s)] };
+    }
+    const code = catalog.skill(random.from)?.classCode;
+    const template = str('ChronicleItemModifierClassSkillRandom');
+    const name = code && str(CLASS_NAME_KEYS[code] ?? '');
+    return template && name ? { priority: p, template, args: [num(s), { kind: 'text', text: name }, { kind: 'text', text: classOnly(code) }] } : undefined;
+  }
+
   /** 스탯 하나 → 줄 (문구가 없으면 undefined) */
   function statLine(s: StatValue): Line | undefined {
     const rec = catalog.stat(s.stat);
     const desc = rec?.desc;
     const p = rec?.descPriority ?? 0;
+    if (s.random) return randomLine(s, s.random, p);
     // 스킬 옵션인데 스킬이 없으면 (속성 묶음 일부) 문구를 만들 수 없음
     if ([15, 16, 24, 27, 28].includes(rec?.descFunc ?? 0) && s.param === undefined) return undefined;
     switch (rec?.descFunc) {
@@ -338,7 +356,7 @@ export function createTooltip(catalog: Catalog) {
     const sockets = take('item_numsockets');
     for (const s of stats) {
       const l = statLine(s);
-      if (l) out.push({ ...l, name: officialStatLabel(catalog, s.stat, s.param) });
+      if (l) out.push(s.random ? l : { ...l, name: officialStatLabel(catalog, s.stat, s.param) });
     }
     // 정렬: descpriority 내림차순 (같으면 원래 순서). 소켓은 게임처럼 맨 끝
     const sorted = out.map((l, i) => [l, i] as const).sort((a, b) => b[0].priority - a[0].priority || a[1] - b[1]).map(([l]) => l);
