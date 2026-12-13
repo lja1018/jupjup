@@ -5,6 +5,7 @@ import {
   notesFor,
   QUALITY_KEYWORDS,
   quickAppraise,
+  searchCraftRecipes,
   searchRunewords,
   type Catalog,
   type DisplayMode,
@@ -16,7 +17,8 @@ import {
   type TypeNote,
 } from '@jupjup/core';
 import { createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
-import type { TooltipLine } from './tooltip';
+import { craftRecipeGroup } from './craft-recipes';
+import { tooltipRow } from './tooltip';
 import type { AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
 
 export interface AppraiseInput {
@@ -46,9 +48,6 @@ export function noteOutline(note: string): { head: string; items: string[] } {
   return items.length > 1 ? { head: text.slice(0, i).trim(), items } : { head: text, items: [] };
 }
 
-/** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
-const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, ...(l.full ? { full: l.full } : {}) });
-
 /** 레어·크래프트: 접두·접미 여러 개라 종류 구분 안 함 (매직은 1/1 이라 구분 의미 있음) */
 const BY_SLOT_OFF = new Set(['rare', 'crafted']);
 
@@ -56,11 +55,11 @@ const NO_OPTIONS = '쓸모있는 옵션 없음';
 /** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다 */
 const UNREGISTERED = '밸류 판별 규칙 미등록';
 
-/** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 */
+/** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
   const { query, rules, notes, mode } = input;
   if (!query.trim()) {
-    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑' } };
+    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트' } };
   }
   const fmt = createFormatter(catalog);
   const quick = input.quick ?? quickAppraise(catalog, rules, query);
@@ -71,14 +70,18 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runewordItem), sections: [], actions: [] });
   }
   for (const g of quick.groups) groups.push(itemGroup(g));
+  const crafts = searchCraftRecipes(catalog, query);
+  if (crafts.recipes.length) groups[crafts.exact ? 'unshift' : 'push'](craftRecipeGroup(catalog, crafts.recipes, mode));
 
   const empty: EmptyState | undefined = groups.length
     ? undefined
-    : quick.items.length === 0 && runewords.length === 0
-      ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
-      : anyKnown()
-        ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-        : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
+    : crafts.missing
+      ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
+      : quick.items.length === 0 && runewords.length === 0
+        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
+        : anyKnown()
+          ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
+          : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
   return { query, groups, ...(empty ? { empty } : {}) };
 
   /** 찾은 아이템 중 어떤 등급이든 규칙이 있거나 사용 안 함이 확정된 것이 있는지 */

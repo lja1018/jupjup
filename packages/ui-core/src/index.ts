@@ -5,6 +5,7 @@
 export * from './format';
 export * from './layout';
 export * from './appraise-screen';
+export * from './craft-recipes';
 export * from './tooltip';
 export * from './loot-filter-screen';
 export * from './gamble-screen';

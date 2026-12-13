@@ -32,6 +32,13 @@ describe('raycast markdown', () => {
   it('empty group explains no rule hit', () => {
     expect(emptyMarkdown(group('레어 모너크'))).toMatch(/사용하는 것 없음 \(확정\)[\s\S]*레어 일반 방패는 사용하는 것 없음/);
   });
+  it('크래프트 조합법: 고정 옵션만 마크다운 (재료는 메타데이터), 확인 전 참고', () => {
+    const g = appraiseScreen(catalog, { query: '블러드 무기', rules: userRules, notes: [], mode: 'ko' }).groups[0]!;
+    const md = itemMarkdown(g, g.items[0]!);
+    expect(md).toMatch(/^\*\*고정 옵션\*\*\n- /);
+    expect(md).toContain('**참고**');
+    expect(md).not.toContain('최상급 루비');
+  });
   it('runeword: 옵션 → 뼈대, "~" escaped', () => {
     const rw = appraiseScreen(catalog, { query: '죽숨', rules: userRules, notes: [], mode: 'ko' }).groups[0]!;
     const md = itemMarkdown(rw, rw.items[0]!);
