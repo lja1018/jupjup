@@ -112,3 +112,12 @@ main.gamble { padding: 16px 20px 0; }
 .gamble .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
 .gamble .card { margin: 0; }
 .gamble footer { position: sticky; bottom: 0; display: flex; gap: 16px; align-items: center; margin: 16px -20px 0; padding: 8px 20px; background: var(--panel); border-top: 1px solid var(--line); white-space: nowrap; overflow-x: auto; }
+/* 광패 정보 */
+.fcr-info { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+.fcr-info table { width: 100%; border-collapse: collapse; }
+.fcr-info th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.fcr-info td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.fcr-info tbody tr:last-child td { border-bottom: none; }
+.fcr-info .name, .fcr-info .value { white-space: nowrap; font-weight: 600; }
+.fcr-info .name small { display: block; font-weight: 400; color: var(--muted); }
+.fcr-info .value { color: var(--accent); }

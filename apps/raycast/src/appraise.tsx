@@ -3,6 +3,7 @@ import type { DisplayMode } from '@jupjup/core';
 import { appraiseScreen, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
+import { Fcr } from './fcr';
 import { Gamble } from './gamble';
 import { LootFilter } from './loot-filter';
 import { MenuDropdown, type MenuValue, type ViewProps } from './menu';
@@ -112,7 +113,7 @@ function resultItem(group: ResultGroup, x: ResultItem) {
   );
 }
 
-/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박 전환 */
+/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
@@ -123,6 +124,8 @@ export default function Command() {
   if (menu === 'gamble') return <Gamble mode={mode} dropdown={dropdown} />;
   return menu === 'appraise' ? (
     <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} />
+  ) : menu === 'fcr' ? (
+    <Fcr repoPath={repoPath} mode={mode} dropdown={dropdown} />
   ) : (
     <LootFilter repoPath={repoPath} mode={mode} dropdown={dropdown} />
   );

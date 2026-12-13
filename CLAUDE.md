@@ -29,13 +29,14 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
                 loot-filter-screen.ts = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
+                fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침 (README 참고)
 apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스)
 apps/desktop/src-tauri  Tauri 셸. read_rule_files / write_rule_files 명령, 규칙 폴더 = 빌드 시점 저장소 경로 (vite define)
-apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx) 전환. appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = Node fs RuleStore
+apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환. appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = Node fs RuleStore
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).

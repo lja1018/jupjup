@@ -17,6 +17,7 @@ export * from './catalog/type-labels';
 export * from './catalog/eligibility';
 export * from './catalog/uniques';
 export * from './rules/glossary';
+export * from './rules/fcr';
 export * from './rules/files';
 export * from './rules/not-valuable';
 export * from './rules/notes';

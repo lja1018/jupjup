@@ -1,13 +1,15 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
+import { FCR_TEXT } from '@jupjup/ui-core';
 import { useCallback, useEffect, useState } from 'react';
 import { catalog } from './data';
 import { ruleStore } from './store';
 import { AppraiseView, type RuleDraft } from './views/AppraiseView';
+import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
 import { LootFilterView } from './views/LootFilterView';
 import { RuleEditor } from './views/RuleEditor';
 
-type Tab = 'appraise' | 'rules' | 'filter' | 'gamble';
+type Tab = 'appraise' | 'rules' | 'filter' | 'gamble' | 'fcr';
 
 const MODE_KEY = 'jupjup.displayMode';
 
@@ -62,6 +64,7 @@ export function App() {
           </button>
           <button className={tab === 'filter' ? 'active' : ''} onClick={() => setTab('filter')}>전리품 필터</button>
           <button className={tab === 'gamble' ? 'active' : ''} onClick={() => setTab('gamble')}>도박</button>
+          <button className={tab === 'fcr' ? 'active' : ''} onClick={() => setTab('fcr')}>{FCR_TEXT.title}</button>
         </nav>
         <span className="spacer" />
         <span className="meta">데이터 {catalog.patch}</span>
@@ -80,6 +83,8 @@ export function App() {
         <LootFilterView mode={mode} rules={rules} />
       ) : tab === 'gamble' ? (
         <GambleView mode={mode} />
+      ) : tab === 'fcr' ? (
+        <FcrView mode={mode} />
       ) : (
         <RuleEditor mode={mode} rules={rules} draft={draft} onDraftConsumed={consumeDraft} onSave={save} />
       )}

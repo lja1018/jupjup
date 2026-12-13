@@ -8,3 +8,4 @@ export * from './appraise-screen';
 export * from './tooltip';
 export * from './loot-filter-screen';
 export * from './gamble-screen';
+export * from './fcr-screen';
