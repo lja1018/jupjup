@@ -1,0 +1,2 @@
+mod1code	mod1param	mod1min	mod1max	mod2code	mod2param	mod2min	mod2max	armor	weapon	shield
+ac%	0	5	15		0			1	0	1

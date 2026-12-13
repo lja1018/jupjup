@@ -1,0 +1,490 @@
+[
+  {
+    "id": "magic-gloves-strength",
+    "target": {
+      "types": [
+        "glov"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "자벨마(투창 아마존)가 사용하니 요구 힘이 너무 높으면 값어치가 떨어짐.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-barb-helm-look",
+    "target": {
+      "types": [
+        "phlm"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "룩은 슬레이어 가드 류 선호 (필수 아님).",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-claw-base",
+    "target": {
+      "types": [
+        "h2h"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "공속이 빠른 그레이터 탤런 / 루닉 탤런 류 선호. 그레이터 탤런이 요구 스탯이 낮아 더 선호.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-ring-usage",
+    "target": {
+      "types": [
+        "ring"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "실질적으로는 매찬링, 패캐+@(특히 올레)링을 주로 사용. 어레+@ 반지는 레이븐 프로스트가 있어 잘 안 쓰임. 불꽃 모양(그래픽)이 가장 인기.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-druid-pelt-look",
+    "target": {
+      "types": [
+        "pelt"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "룩은 앤틀러스, 헌터스 가이즈, 어스 스피리트 계열 선호.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "charm-quality",
+    "target": {
+      "types": [
+        "scha",
+        "mcha",
+        "lcha"
+      ]
+    },
+    "note": "부적(참)류는 모두 매직이라 등급은 사실상 의미 없음.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-armor-amazon-bases",
+    "target": {
+      "types": [
+        "tors"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "주로 아마존이 사용하고 요구 힘이 낮은 걸 선호 → 더스크 슈라우드, 와이어 플리스, 웜하이드, 아콘 플레이트 선호. 100피 갑옷은 세이크리드 아머도 가능. (극딮 갑옷은 별개 — 기본 방어 높은 베이스)",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-shield-monarch",
+    "target": {
+      "types": [
+        "shie"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "4소켓 방패는 워드, 이지스, 모너크가 가능하지만 이 중 요구 힘이 제일 낮은 모너크를 제일 선호.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "magic-boots-none",
+    "target": {
+      "types": [
+        "boot"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 신발: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-belt-none",
+    "target": {
+      "types": [
+        "belt"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 허리띠(벨트): 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-throwing-axe-none",
+    "target": {
+      "types": [
+        "taxe"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 투척 도끼: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-javelin-none",
+    "target": {
+      "types": [
+        "jave"
+      ],
+      "qualities": [
+        "magic"
+      ],
+      "excludeTypes": [
+        "ajav"
+      ]
+    },
+    "note": "매직 투창(일반): 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-spear-none",
+    "target": {
+      "types": [
+        "spea"
+      ],
+      "qualities": [
+        "magic"
+      ],
+      "excludeTypes": [
+        "jave",
+        "aspe"
+      ]
+    },
+    "note": "매직 창 (투창 제외): 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-amazon-spear-none",
+    "target": {
+      "types": [
+        "aspe"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 아마존 창: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-polearm-none",
+    "target": {
+      "types": [
+        "pole"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 미늘창: 밸류 판별 규칙 미등록.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-2h-axe-none",
+    "target": {
+      "types": [
+        "axe"
+      ],
+      "qualities": [
+        "magic"
+      ],
+      "excludeTypes": [
+        "taxe"
+      ]
+    },
+    "note": "매직 양손 도끼(라지 액스·배틀 액스·그레이트 액스 등): 밸류 판별 규칙 미등록. 한손 도끼는 근접 무기 규칙(300증뎀+40공속 등) 대상.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-2h-hammer-none",
+    "target": {
+      "types": [
+        "hamm"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 양손 망치(마울·그레이트 마울·오우거 마울·썬더 마울 등): 밸류 판별 규칙 미등록. 한손 망치는 근접 무기 규칙 대상.",
+    "source": "사용자, 2026-12-06 · 2026-12-13"
+  },
+  {
+    "id": "magic-wand-low",
+    "target": {
+      "types": [
+        "wand"
+      ],
+      "qualities": [
+        "magic"
+      ]
+    },
+    "note": "매직 원드는 순백(룬워드)의 하위 호환이라 선호도 매우 낮음. 3독뼈 + 3뼈 창 + 3뼈 영혼 + 20패캐 정도는 되어야 소장 가치.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-wand-none",
+    "target": {
+      "types": [
+        "wand"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 원드는 순백(룬워드)의 하위 호환이라 값어치 없음.",
+    "source": "사용자, 2026-12-06",
+    "unused": true
+  },
+  {
+    "id": "unique-wand-suicide-branch",
+    "target": {
+      "types": [
+        "wand"
+      ],
+      "qualities": [
+        "unique"
+      ],
+      "items": [
+        "Suicide Branch"
+      ]
+    },
+    "note": "자해의 가지: 높은 패캐(50) + 소켓 활용이 장점, PK 엘리드루·조폭네크가 사용. 변동 옵션이 없어 저렴 (규칙 없음).",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "paladin-shield-bases",
+    "target": {
+      "types": [
+        "ashd"
+      ]
+    },
+    "note": "팔라 방패는 기본적으로 엘리트 등급이어야 값어치 (레어 이상은 업그레이드 가능해 괜찮음). 최고 세이크리드 타아지, PK 에선 볼텍스 쉴드도 인기, 가성비 세이크리드 론다쉬, 익셉셔널은 로얄 쉴드 정도.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "normal-paladin-shield-useless",
+    "target": {
+      "types": [
+        "ashd"
+      ],
+      "qualities": [
+        "normal"
+      ]
+    },
+    "note": "노멀 팔라 방패: 2소켓 이하와 에테 3소켓은 쓸모 없음.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-boots-resist-users",
+    "target": {
+      "types": [
+        "boot"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레지 부츠 사용처 — 자벨마: 레이븐링(콜레) 사용해 콜레 비선호, 라레·파레 선호 / 소서: 불사조 사용 시 파레 비선호, 라레·콜레 선호 / 본넥: 딱히 안 따짐, 영혼 사용 시 파레 선호.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-amulet-vs-craft",
+    "target": {
+      "types": [
+        "amul"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 목걸이: 대부분 마라의 만화경이나 크래프트 목걸이에 밀림 → 크래프트 목걸이 옵션과 비교해서 판단.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-belt-vs-craft",
+    "target": {
+      "types": [
+        "belt"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 벨트: 크래프트 캐스터/상악 벨트에 밀림 — 패힛 벨트(패힛 24·힘 30·피 60·레지 2줄) 정도여야 값어치.",
+    "source": "사용자, 2026-12-06"
+  },
+  {
+    "id": "rare-shield-none",
+    "target": {
+      "types": [
+        "shld"
+      ],
+      "qualities": [
+        "rare"
+      ],
+      "excludeTypes": [
+        "ashd",
+        "head",
+        "grim"
+      ]
+    },
+    "note": "레어 일반 방패는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-amazon-javelin-none",
+    "target": {
+      "types": [
+        "ajav"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 아마존 투창은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-javelin-none",
+    "target": {
+      "types": [
+        "jave"
+      ],
+      "qualities": [
+        "rare"
+      ],
+      "excludeTypes": [
+        "ajav"
+      ]
+    },
+    "note": "레어 투창(일반)은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-throwing-knife-none",
+    "target": {
+      "types": [
+        "tkni"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 투척 단검은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "rare-throwing-axe-none",
+    "target": {
+      "types": [
+        "taxe"
+      ],
+      "qualities": [
+        "rare"
+      ]
+    },
+    "note": "레어 투척 도끼는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-gloves-none",
+    "target": {
+      "types": [
+        "glov"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 장갑은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-boots-none",
+    "target": {
+      "types": [
+        "boot"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 신발은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-belt-none",
+    "target": {
+      "types": [
+        "belt"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 벨트는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-circlet-none",
+    "target": {
+      "types": [
+        "circ"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 써클릿은 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  },
+  {
+    "id": "normal-grimoire-none",
+    "target": {
+      "types": [
+        "grim"
+      ],
+      "qualities": [
+        "normal",
+        "superior"
+      ]
+    },
+    "note": "노멀·상급 마법서는 사용하는 것 없음.",
+    "source": "사용자, 2026-12-13",
+    "unused": true
+  }
+]

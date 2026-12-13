@@ -1,0 +1,125 @@
+[
+  {
+    "id": "crafted-gloves-blood-ias20-cb10",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "item_crushingblow", "min": 10, "best": 10 }
+    ],
+    "tier": "A",
+    "use": "강타장",
+    "note": "거의 지존(으뜸)급 매물: 20피 30파레 13힘 20공속 5라흡 10강타. 거의 지존(으뜸)급 매물: 2활/보우 20공속 20피 3라흡 3마흡 10강타. 거의 지존(으뜸)급 매물: 13마나 12피 15민첩 14힘 20공속 2라흡 10강타. 거의 지존(으뜸)급 매물: 20공속 10강타 3라흡 15힘 15민 20피 200방상. 거의 지존(으뜸)급 매물: 20공속 10강타 3라흡 15힘or민 20피 단일저항30*2. 거의 지존(으뜸)급 매물: 부분2스킬 20공속 3라흡 10강타 15힘or민 20피 단일저항30.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "maxhp", "min": 20, "best": 20 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-gloves-caster-bow2-ias20",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "param": 0, "min": 2, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "item_manaafterkill", "min": 3, "best": 3 }
+    ],
+    "tier": "A",
+    "use": "원소마",
+    "note": "단일저항은 특히 라레.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_halffreezeduration", "min": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-gloves-caster-jav2-ias20",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "param": 2, "min": 2, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "item_manaafterkill", "min": 3, "best": 3 }
+    ],
+    "tier": "A",
+    "use": "자벨마",
+    "note": "단일저항은 특히 라레. 실제 예시 1: 2투창 20공속 18마나 2민 3마상 6마쟁 28라레. 실제 예시 2: 2투창 20공속 15마나 29라레 3마상 10마쟁 (마쟁/마상 으뜸에 높은 라레, 굉장히 비쌈). 실제 예시 3: 2투창 20공속 19마나 29파레 3마흡 3마상 6마쟁 (라레가 없지만 거의 으뜸인 파레와 마나, 심지어 마흡도 있음, 굉장히 비쌈).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "manadrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_halffreezeduration", "min": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-gloves-caster-res3",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [
+      { "stat": "item_manaafterkill", "min": 3, "best": 3 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "sumMinCount": 3,
+        "min": 1
+      }
+    ],
+    "tier": "A",
+    "use": "레지 장갑",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "item_halffreezeduration", "min": 1 }] }]
+  },
+  {
+    "id": "crafted-gloves-hitpower-ias20",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["hitpower"] },
+    "wanted": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }],
+    "tier": "A",
+    "use": "넉백장",
+    "note": "거의 활 아마존만 PvP에서 사용.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "item_addskill_tab", "param": 1, "min": 2, "best": 2 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  }
+]

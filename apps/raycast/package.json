@@ -1,0 +1,76 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "jupjup-raycast",
+  "title": "줍줍",
+  "description": "D2R 아이템 감정 — 부위·등급을 고르면 값어치 있는 옵션 조합(내 규칙)을 보여 준다",
+  "icon": "icon.png",
+  "author": "jupjup",
+  "license": "MIT",
+  "private": true,
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "commands": [
+    {
+      "name": "appraise",
+      "title": "줍줍",
+      "subtitle": "아이템 감정 · 전리품 필터 · 도박 · 광패",
+      "description": "아이템 감정(부위·등급 → 값어치 있는 옵션)과 전리품 필터 만들기, 도박·광패 정보",
+      "mode": "view",
+      "keywords": [
+        "감정",
+        "아이템 감정",
+        "전리품 필터",
+        "필터",
+        "도박",
+        "광패",
+        "jupjup"
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "displayMode",
+      "title": "기본 언어",
+      "description": "옵션 문구와 이름을 보여 줄 언어. 화면에서 ⌘L 로 반대 언어로 바꿔 볼 수 있다 (다시 열면 기본 언어)",
+      "type": "dropdown",
+      "required": false,
+      "default": "ko",
+      "data": [
+        {
+          "title": "한글",
+          "value": "ko"
+        },
+        {
+          "title": "한글 (English)",
+          "value": "both"
+        },
+        {
+          "title": "English",
+          "value": "en"
+        }
+      ]
+    }
+  ],
+  "scripts": {
+    "dev": "node scripts/gen-build.mjs dev && node scripts/dev.mjs",
+    "build": "node scripts/gen-build.mjs release && ray build -e dist -o dist",
+    "bundle": "node scripts/gen-build.mjs release && ray bundle -o dist/jupjup-raycast.rayext",
+    "typecheck": "node scripts/gen-build.mjs dev && tsc -p ."
+  },
+  "dependencies": {
+    "@jupjup/core": "workspace:*",
+    "@jupjup/data": "workspace:*",
+    "@jupjup/ui-core": "workspace:*",
+    "@raycast/api": "^2.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}

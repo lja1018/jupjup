@@ -1,0 +1,140 @@
+[
+  {
+    "id": "normal-claw-ls-mb",
+    "target": { "types": ["h2h2"], "qualities": ["normal"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 271 },
+      { "stat": "item_singleskill", "min": 3, "param": 273 }
+    ],
+    "tier": "A",
+    "use": "드라마 클러",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 275 },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 279 }], "use": "쉐라마 클러" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 263 }], "use": "웨라마 클러" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 277 }], "use": "블라마 클러" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-claw-3os",
+    "target": {
+      "types": ["h2h2"],
+      "qualities": ["normal"],
+      "bases": ["9tw", "9lw", "9qr", "7tw", "7lw", "7qr", "7ar", "7wb"]
+    },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "모자이크",
+    "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 280 },
+          { "stat": "item_singleskill", "min": 3, "param": 269 },
+          { "stat": "item_singleskill", "min": 3, "param": 274 }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 263 },
+          { "stat": "item_singleskill", "min": 3, "param": 279 },
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 270 }],
+            "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기. 3용의 꼬리: 간혹."
+          },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 267 }], "use": "역병" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-claw-3os-mosaic-fade",
+    "target": {
+      "types": ["h2h2"],
+      "qualities": ["normal"],
+      "bases": ["9tw", "9lw", "9qr", "7tw", "7lw", "7qr", "7ar", "7wb"]
+    },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 267 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "모자이크",
+    "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "use": "역병",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 278 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-claw-3os-mb",
+    "target": {
+      "types": ["h2h2"],
+      "qualities": ["normal"],
+      "bases": ["9tw", "9lw", "9qr", "7tw", "7lw", "7qr", "7ar", "7wb"]
+    },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 273 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "원한/혼돈",
+    "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기. 혼돈은 주로 수웨이야.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 271 }],
+            "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기. 번개 파수기: 1티어."
+          },
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 263 }],
+            "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기. 무기 막기: 1티어."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-claw-3os-ls",
+    "target": {
+      "types": ["h2h2"],
+      "qualities": ["normal"],
+      "bases": ["9tw", "9lw", "9qr", "7tw", "7lw", "7qr", "7ar", "7wb"]
+    },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 271 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "역병 · 트랩씬",
+    "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 276 },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 1, "param": 267 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 }
+        ]
+      }
+    ]
+  }
+]

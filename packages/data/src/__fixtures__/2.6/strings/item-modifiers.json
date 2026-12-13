@@ -1,0 +1,11 @@
+﻿[
+  { "id": 20, "Key": "ModStr1a", "enUS": "to Strength", "koKR": "힘" },
+  { "id": 21, "Key": "ModStr1u", "enUS": "to Life", "koKR": "생명력" },
+  { "id": 22, "Key": "ModStr1j", "enUS": "Fire Resist", "koKR": "화염 저항" },
+  { "id": 23, "Key": "ModStr1l", "enUS": "Lightning Resist", "koKR": "번개 저항" },
+  { "id": 24, "Key": "ModStr1k", "enUS": "Cold Resist", "koKR": "냉기 저항" },
+  { "id": 25, "Key": "ModStr1m", "enUS": "Poison Resist", "koKR": "독 저항" },
+  { "id": 26, "Key": "strModAllResistances", "enUS": "All Resistances", "koKR": "모든 저항" },
+  { "id": 27, "Key": "ModStr4m", "enUS": "Increased Attack Speed", "koKR": "공격 속도 증가" },
+  { "id": 28, "Key": "jew", "enUS": "Jewel (override)", "koKR": "주얼 (덮어씀)" }
+]

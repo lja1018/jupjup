@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rare-druid-pelt-dru2-tornado3",
+    "target": { "types": ["pelt"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 245 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 250 },
+          { "stat": "maxhp", "min": 40, "best": 40 },
+          { "sockets": { "min": 2 } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-druid-pelt-ele2-tornado3",
+    "target": { "types": ["pelt"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 17, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 245 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 250 },
+          { "stat": "maxhp", "min": 40, "best": 40 },
+          { "sockets": { "min": 2 } }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "unique-paladin-shield-herald-eth-def867",
+    "target": { "types": ["ashd"], "qualities": ["unique"], "items": ["Herald of Zakarum"], "ethereal": true },
+    "wanted": [{ "stat": "item_armor_percent", "min": 200 }],
+    "defense": { "min": 867, "upgraded": true },
+    "tier": "S",
+    "note": "업그레이드(자카룸 쉴드) 후 867방이 으뜸.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "unique-paladin-shield-alma-eth-pal2",
+    "target": { "types": ["ashd"], "qualities": ["unique"], "items": ["Alma Negra"], "ethereal": true },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 3 }],
+    "tier": "B",
+    "note": "주로 질딘PK(비주류).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 70 },
+              { "stat": "item_tohit_percent", "min": 70 },
+              { "stat": "item_armor_percent", "min": 200 }
+            ],
+            "note": "주로 질딘PK(비주류). 상급(고가): 피해·명중 % 70 이상 + 방상 200 이상."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "magic-amazon-javelin-6jav-ias40",
+    "target": { "types": ["ajav"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 6, "param": 2 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "tier": "A",
+    "note": "일반 투창 제외.",
+    "patch": "3.4.95032"
+  }
+]

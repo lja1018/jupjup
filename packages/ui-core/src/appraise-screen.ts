@@ -1,0 +1,278 @@
+import {
+  appraise,
+  baseDefenseTable,
+  groupHits,
+  notesFor,
+  QUALITY_KEYWORDS,
+  quickAppraise,
+  searchCraftRecipes,
+  aliasCraftRecipes,
+  searchRunewords,
+  type Catalog,
+  type DisplayMode,
+  type HitFamily,
+  type ItemQuality,
+  type QuickGroup,
+  type QuickResult,
+  type Rule,
+  type TypeNote,
+} from '@jupjup/core';
+import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import { craftRecipeGroup } from './craft-recipes';
+import { tooltipRow } from './tooltip';
+import type { AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
+
+export interface AppraiseInput {
+  /** 키워드 한 줄 ("매직 모너크", "죽숨") */
+  query: string;
+  rules: Rule[];
+  /** 아이템 종류 공통 설명 (notes.json) */
+  notes: TypeNote[];
+  mode: DisplayMode;
+  /** 이미 계산한 quickAppraise 결과 (없으면 여기서 계산) */
+  quick?: QuickResult;
+}
+
+/** 참고 문장을 항목으로 ("A. B." → ["A", "B"]) */
+export function noteLines(note?: string): string[] {
+  return (note ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+}
+
+/**
+ * 목록형 메모 "제목 — 가 / 나 / 다" → 제목 + 항목 (한 줄로 이어 쓰면 읽기 어려워서 줄을 나눈다).
+ * 그 꼴이 아니면 items 가 비고 head = 메모 그대로. 끝 마침표는 뺀다
+ */
+export function noteOutline(note: string): { head: string; items: string[] } {
+  const text = note.trim().replace(/\.$/, '');
+  const i = text.indexOf(' — ');
+  const items = i < 0 ? [] : text.slice(i + 3).split(' / ').map((x) => x.trim()).filter(Boolean);
+  return items.length > 1 ? { head: text.slice(0, i).trim(), items } : { head: text, items: [] };
+}
+
+/** 레어·크래프트: 접두·접미 여러 개라 종류 구분 안 함 (매직은 1/1 이라 구분 의미 있음) */
+const BY_SLOT_OFF = new Set(['rare', 'crafted']);
+
+const NO_OPTIONS = '쓸모있는 옵션 없음';
+/** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다 */
+const UNREGISTERED = '밸류 판별 규칙 미등록';
+
+/** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
+export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
+  const { query, rules, notes, mode } = input;
+  if (!query.trim()) {
+    return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
+  }
+  const fmt = createFormatter(catalog);
+  const quick = input.quick ?? quickAppraise(catalog, rules, query);
+  const runewords = searchRunewords(catalog, query).slice(0, 8).map((rw) => fmt.runewordView(rw, rules, mode));
+
+  const groups: ResultGroup[] = [];
+  if (runewords.length) {
+    groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map((v) => runewordItem(v, fmt.formatSockets({ min: v.sockets }, mode))), sections: [], actions: [] });
+  }
+  for (const g of quick.groups) groups.push(itemGroup(g));
+  const crafts = searchCraftRecipes(catalog, query);
+  // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
+  const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
+  if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
+
+  const empty: EmptyState | undefined = groups.length
+    ? undefined
+    : crafts.missing
+      ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
+      : quick.items.length === 0 && runewords.length === 0
+        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
+        : anyKnown()
+          ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
+          : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
+  return { query, groups, ...(empty ? { empty } : {}) };
+
+  /** 찾은 아이템 중 어떤 등급이든 규칙이 있거나 사용 안 함이 확정된 것이 있는지 */
+  function anyKnown(): boolean {
+    return quick.items.some((item) =>
+      (Object.keys(QUALITY_KEYWORDS) as ItemQuality[]).some((quality) => {
+        const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
+        return res.rules.length > 0 || notesFor(notes, res.possible.types, quality).some((n) => n.unused);
+      }),
+    );
+  }
+
+  /** 아이템 × 등급 하나 */
+  function itemGroup(g: QuickGroup): ResultGroup {
+    const tier = fmt.baseTier(g.item);
+    const quality = t(QUALITY_LABEL[g.quality]!, mode);
+    const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : []);
+    const unused = typeNotes.some((n) => n.unused);
+    const pinned: Row[] = typeNotes.map((n) => {
+      const o = noteOutline(n.note);
+      return { text: o.head, tone: 'pinned', ...(o.items.length ? { children: o.items.map((text) => ({ text })) } : {}) };
+    });
+    const sections: Section[] = [];
+    if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
+    if (g.unique) {
+      sections.push({ role: 'fixed', title: '고정 옵션', note: `요구 레벨 ${g.unique.levelReq}`, look: 'tooltip', rows: fmt.uniqueOptions(g.unique, mode).map(tooltipRow) });
+    }
+    const empty: EmptyState | undefined = g.hits.length
+      ? undefined
+      : {
+          title: g.ruleCount || unused ? NO_OPTIONS : UNREGISTERED,
+          description: g.ruleCount
+            ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
+            : unused
+              ? '사용하는 것 없음 (확정).'
+              : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
+          sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
+        };
+    return {
+      key: `${g.item.kind}:${g.item.code}:${g.quality}`,
+      kind: 'item',
+      header: {
+        title: `${t(g.item.label, mode)} · ${quality}`,
+        ...(tier ? { subtitle: tier } : {}),
+        tags: [
+          { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
+          { text: quality, tone: `quality.${g.quality}` },
+          ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
+        ],
+      },
+      items: groupHits(g.hits).map((f) => familyItem(g, f, pinned)),
+      sections,
+      ...(empty ? { empty } : {}),
+      actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }],
+    };
+  }
+
+  /**
+   * 최종 방어표: 방어 조건이 있는 규칙을 종류로 찾았을 때, 대상 베이스마다 조건을 모두 갖췄을 때의 최대 방어 (높은 순).
+   * 기준 미달 베이스는 muted. 베이스 하나로 찾았으면 표 없이 조건 태그의 정확한 명칭("이 아이템 최대 N")으로 충분
+   */
+  function defenseSection(g: QuickGroup, rule?: Rule): Section | undefined {
+    if (!rule?.defense || g.quality === 'set' || g.quality === 'unique' || g.item.kind !== 'type') return undefined;
+    const table = baseDefenseTable(catalog, rule, { typeCode: g.item.code, quality: g.quality });
+    if (table.length < 2) return undefined;
+    const min = rule.defense.min;
+    return {
+      role: 'defense',
+      title: '최종 방어',
+      note: `조건을 모두 갖췄을 때 · 기준 ${min}+`,
+      look: 'table',
+      rows: table.map((x) => {
+        const b = catalog.base(x.code);
+        return { text: b ? t(b.name, mode) : x.code, value: String(x.defense), ...(x.defense < min ? { tone: 'muted' as const } : {}) };
+      }),
+    };
+  }
+
+  /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 */
+  function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
+    const lines = fmt.familyLines(f, mode);
+    const coreText = lines.core.map((c) => c.text).join(' + ');
+    const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
+    const subtitle = [use ? coreText : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
+    const all = [...(f.root ? [f.root] : []), ...f.variants];
+    const bySlot = !BY_SLOT_OFF.has(g.quality);
+    const rooted = !!f.root;
+    const slotLines = (rows: SlotRow[], part: 'core' | 'extra'): Row[] =>
+      rows.map((r) => ({
+        text: slotRowTitle(r, part, rooted),
+        tone: `slot.${r.slot}`,
+        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: x.name, tone: x.element ? `element.${x.element}` : `slot.${r.slot}` })),
+      }));
+
+    const detail: Section[] = [];
+    const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
+    if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
+    // 필수는 한 줄: [방상 200] [내회] [라르주크 2소켓] [에테].
+    // 접두·접미는 글자 대신 affix 로 (자주 나와서 매번 쓰면 길다), 드문 종류(오토·상급·스태프·라르주크·조합)는 앞에 글자로
+    const coreRows = slotRows(lines.core.map((c) => [c]), { bySlot });
+    const coreTags = coreRows.flatMap((r) => {
+      const affix = r.slot === 'prefix' || r.slot === 'suffix' ? r.slot : undefined;
+      const prefix = r.label && !affix ? `${r.label} ` : '';
+      return r.items.map((x): Tag => ({
+        text: `${prefix}${x.text}`,
+        full: r.label ? `${r.label}: ${x.full}` : x.full,
+        copy: x.name,
+        tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
+        ...(affix ? { affix } : {}),
+      }));
+    });
+    const core: Row[] = coreTags.length ? [{ text: '필수', ...(coreRows.length === 1 ? { tone: `slot.${coreRows[0]!.slot}` as const } : {}), tags: coreTags }] : [];
+    // 필수가 가중 합계 하나뿐이고 메모(계산법)가 있으면 필수 줄은 생략 — 공식은 부제, 풀이는 참고에 이미 있다 (전투링)
+    const root = f.root?.rule;
+    const weightedOnly = !!root?.note && lines.core.length === 1 && root.wanted.length === 1 && !!root.wanted[0]!.sumWeights;
+    if (core.length && !weightedOnly) detail.push({ role: 'core', rows: core });
+    const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
+    if (extras.length) detail.push({ role: 'extras', rows: extras });
+    // 일부 조합에만 있는 메모는 조합 이름 아래로 묶음
+    const noteRows: Row[] = [];
+    const byOf = new Map<string, string[]>();
+    for (const n of lines.notes) {
+      if (!n.of) noteRows.push({ text: n.text });
+      else (byOf.get(n.of) ?? byOf.set(n.of, []).get(n.of)!).push(n.text);
+    }
+    // 같은 메모를 가진 조합끼리 한 줄로 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
+    const byTexts = new Map<string, string[]>();
+    for (const [of, texts] of byOf) (byTexts.get(texts.join('\n')) ?? byTexts.set(texts.join('\n'), []).get(texts.join('\n'))!).push(of.replace(/^★ /, ''));
+    for (const [texts, ofs] of byTexts) noteRows.push({ text: ofs.join(' · '), children: texts.split('\n').map((text) => ({ text })) });
+    noteRows.push(...pinned);
+    if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
+    const defense = defenseSection(g, all.find((h) => h.rule.defense)?.rule);
+    if (defense) detail.push(defense);
+
+    const n = f.variants.length;
+    return {
+      key: (f.root ?? f.variants[0]!).rule.id,
+      title: use ?? coreText,
+      ...(subtitle ? { subtitle } : {}),
+      tooltip: lines.core.map((c) => c.full).join(' + '),
+      // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
+      accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
+      detail,
+      actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }],
+    };
+  }
+}
+
+/** 룬워드 하나: 룬·소켓·종류·추가 패치·옵션·뼈대 */
+function runewordItem(v: RunewordView, sockets: string): ResultItem {
+  const runes = v.runes.join(' ');
+  const detail: Section[] = [
+    { role: 'name', rows: [{ text: '룬워드', value: v.name, copy: v.copyName }] },
+    { role: 'runes', rows: [{ text: '룬', tags: v.runes.map((text, i) => ({ text, tone: 'rune', copy: v.runeNames[i]! })) }] },
+    {
+      role: 'sockets',
+      rows: [
+        {
+          text: '소켓 · 종류',
+          tags: [
+            { text: sockets, tone: 'socket' },
+            ...v.types.map((text): Tag => ({ text, tone: 'itemType' })),
+            ...v.excluded.map((x): Tag => ({ text: `${x} 제외`, tone: 'muted' })),
+          ],
+        },
+      ],
+    },
+    ...(v.patch ? [{ role: 'patch' as const, rows: [{ text: '추가 패치', value: v.patch }] }] : []),
+    { role: 'options', title: '옵션', look: 'tooltip', rows: v.options.map(tooltipRow) },
+    {
+      role: 'bases',
+      title: '뼈대',
+      rows: v.bases.map((b) => ({
+        text: [b.item, b.quality].filter(Boolean).join(' · '),
+        value: b.conditions.join(' + ') || '조건 없음',
+        full: b.full,
+        ...(b.use && !b.use.includes(v.name) ? { aside: b.use } : {}),
+        ...(b.note ? { children: noteLines(b.note).map((text) => ({ text })) } : {}),
+      })),
+      empty: `등록된 뼈대 규칙 없음 — ${v.types.join('·')}${v.excluded.length ? `(${v.excluded.join('·')} 제외)` : ''} ${v.sockets}소켓이면 가능`,
+    },
+  ];
+  return {
+    key: v.key, // 언어를 바꿔도 같은 줄 (목록 선택 위치 유지)
+    title: v.name,
+    tooltip: `${v.name} — ${runes}`,
+    accessories: [{ text: `${v.sockets}솟`, full: runes, tone: 'muted' }],
+    detail,
+    actions: [{ id: 'copy', label: '룬 순서 복사', payload: runes }],
+  };
+}

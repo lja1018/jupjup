@@ -1,0 +1,23 @@
+/**
+ * 용어 변환 데이터 (terms.json) — 거래 은어·줄임말 ↔ 정식 명칭.
+ * - display: 화면에 보일 짧은 이름 (스탯 → "파레", "스탯/스킬id" → "앰플")
+ * - combos: 같은 접사의 묶음 은어 (올레·쌍패·풀스옵)
+ * - types / bases: 아이템 검색 별칭 (종류 코드 / 베이스 코드 → 은어)
+ * - uniques / sets: 세트·유니크 아이템 / 세트 이름 검색 별칭 (영문 키 → 은어)
+ * - runewords: 룬워드 검색 별칭 (영문 이름 → 은어). 단어 첫 글자 줄임말(명굴·정손)은 자동
+ * - stats: 옵션 검색 용어집 (은어 → 스탯)
+ */
+import data from './terms.json';
+
+export interface TermsData {
+  display: Record<string, string>;
+  combos: { stats: string[]; label: string; sameValue?: boolean }[];
+  types: Record<string, string[]>;
+  bases: Record<string, string[]>;
+  runewords: Record<string, string[]>;
+  uniques: Record<string, string[]>;
+  sets: Record<string, string[]>;
+  stats: { term: string; meaning: string; stats: { stat: string; param?: number }[] }[];
+}
+
+export const TERMS: TermsData = data;

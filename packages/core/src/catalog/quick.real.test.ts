@@ -1,0 +1,193 @@
+import { bundledCatalog } from '../bundled';
+import { describe, expect, it } from 'vitest';
+import { storedRules, userRules } from '../rules/load-rules.test-helper';
+import { appraise } from './appraise';
+import { parseKeywords, quickAppraise } from './quick';
+
+const catalog = bundledCatalog();
+
+describe('parseKeywords', () => {
+  it('splits quality / ethereal words, spaced or attached', () => {
+    expect(parseKeywords('매직 모너크')).toEqual({ quality: 'magic', ethereal: false, text: '모너크' });
+    expect(parseKeywords('매직모너크')).toEqual({ quality: 'magic', ethereal: false, text: '모너크' });
+    expect(parseKeywords('노멀 에테 콜로서스 블레이드')).toEqual({ quality: 'normal', ethereal: true, text: '콜로서스 블레이드' });
+    expect(parseKeywords('에테콜로서스 블레이드')).toEqual({ ethereal: true, text: '콜로서스 블레이드' });
+    expect(parseKeywords('rare ring')).toEqual({ quality: 'rare', ethereal: false, text: 'ring' });
+    expect(parseKeywords('크랩 목걸이')).toEqual({ quality: 'crafted', ethereal: false, text: '목걸이' });
+    expect(parseKeywords('크랩목걸이')).toEqual({ quality: 'crafted', ethereal: false, text: '목걸이' });
+    expect(parseKeywords('세트')).toEqual({ quality: 'set', ethereal: false, text: '' });
+  });
+});
+
+describe('quickAppraise', () => {
+  it('매직 모너크 → only monarch, magic, with valuable rules', () => {
+    const r = quickAppraise(catalog, userRules, '매직 모너크');
+    expect(r.items.map((i) => i.code)).toEqual(['uit']);
+    expect(r.groups).toHaveLength(1);
+    expect(r.groups[0]!.quality).toBe('magic');
+    expect(r.groups[0]!.hits.length).toBeGreaterThan(0);
+  });
+  it('모너크 without quality → every quality that has hits (normal 4os etc.)', () => {
+    const qs = quickAppraise(catalog, userRules, '모너크').groups.map((g) => g.quality);
+    expect(qs).toContain('normal');
+    expect(qs).toContain('magic');
+  });
+  it('ethereal is just another condition: shown without typing 에테', () => {
+    const plain = quickAppraise(catalog, userRules, '노멀 콜로서스 블레이드').groups[0]!.hits.map((h) => h.rule.id);
+    const eth = quickAppraise(catalog, userRules, '노멀 에테 콜로서스 블레이드').groups[0]!.hits.map((h) => h.rule.id);
+    expect(plain).toContain('normal-colossus-blade-5os-eth');
+    expect(eth).toContain('normal-colossus-blade-5os-eth');
+    expect(quickAppraise(catalog, userRules, '매직 뚜껑').groups[0]!.hits.map((h) => h.rule.id)).toContain('magic-helm-max-def-eth');
+  });
+  it('explicit quality with nothing useful still returns an empty group', () => {
+    const r = quickAppraise(catalog, userRules, '레어 모너크');
+    expect(r.groups).toHaveLength(1);
+  });
+  it('반지 → one item (type wins over same-named base)', () => {
+    expect(quickAppraise(catalog, userRules, '레어 반지').items).toHaveLength(1);
+  });
+});
+
+describe('groupHits', () => {
+  it('레어 반지 → a few families (core + variants)', async () => {
+    const { groupHits } = await import('./quick');
+    const g = quickAppraise(catalog, userRules, '레어 반지').groups[0]!;
+    const fams = groupHits(g.hits);
+    expect(fams.length).toBeLessThan(10);
+    expect(fams.reduce((n, f) => n + 1 + f.variants.length, 0)).toBe(g.hits.length);
+    const ml = fams.find((f) => f.root?.rule.use === '패캐마흡링')!;
+    expect(ml.root!.rule.wanted.map((w) => w.stat)).toEqual(['item_fastercastrate', 'manadrainmindam']);
+    expect(ml.variants.length).toBe(g.hits.filter((h) => h.rule.use === '패캐마흡링').length - 1);
+  });
+});
+
+describe('groupHits clusters standalone rules', () => {
+  it('매직 모너크 → one row: 4소켓 + one of several', async () => {
+    const { groupHits } = await import('./quick');
+    const g = quickAppraise(catalog, userRules, '매직 모너크').groups[0]!;
+    const fams = groupHits(g.hits);
+    expect(fams).toHaveLength(1);
+    expect(fams[0]!.root).toBeUndefined();
+    expect(fams[0]!.variants).toHaveLength(g.hits.length);
+  });
+});
+
+describe('에테 콜블 / colored / superior best', () => {
+  it('specific rule hides a same-condition general one', () => {
+    const normal = quickAppraise(catalog, userRules, '노멀 에테 콜블').groups.find((g) => g.quality === 'normal')!;
+    const eth6 = normal.hits.filter((h) => h.rule.sockets?.min === 6 && h.rule.target.ethereal);
+    expect(eth6.map((h) => h.rule.use)).toEqual(['죽숨']);
+  });
+});
+
+describe('극딮 뚜껑 (defense 711+ = 에테 + 방상 200 의 최종 방어)', () => {
+  const has = (q: string) => quickAppraise(catalog, userRules, q).groups.flatMap((g) => g.hits).find((h) => h.rule.id === 'magic-helm-max-def-eth');
+  it('only 코로나 · 스파이어드 헬름 · 본 비지즈', () => {
+    expect(has('매직 코로나')?.check.defenseMax).toBe(747);
+    expect(has('매직 스파이어드 헬름')?.check.defenseMax).toBe(720);
+    expect(has('매직 본 비지즈')?.check.defenseMax).toBe(711);
+    expect(has('매직 데몬헤드')).toBeUndefined();
+    expect(has('매직 샤코')).toBeUndefined();
+  });
+  it('type search: best of target bases, excluded types (바바·드루 투구) ignored', () => {
+    expect(has('매직 뚜껑')?.check.defenseMax).toBe(747);
+  });
+});
+
+describe('item slang search', () => {
+  it('콜블·페블·아칸·세크갑·뚜껑', () => {
+    const first = (q: string) => quickAppraise(catalog, userRules, q).items.map((i) => i.label.ko);
+    expect(first('레어 콜블')).toEqual(['콜로서스 블레이드']);
+    expect(first('페블')).toEqual(['페이즈 블레이드']);
+    expect(first('매직 아칸')).toEqual(['아콘 플레이트']);
+    expect(first('세크갑')).toEqual(['세이크리드 아머']);
+    expect(first('석궁')).toEqual(['쇠뇌']);
+    expect(first('와플')).toEqual(['와이어 플리스']);
+    expect(first('뚜껑')).toEqual(['투구']);
+    expect(first('헬멧')).toEqual(['투구']);
+    expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
+    expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
+    expect(first('레어 다뎀')).toEqual(['다이어뎀']);
+  });
+});
+
+describe('runewords', () => {
+  it('죽숨·고뇌·명굴 search', async () => {
+    const { searchRunewords } = await import('./runewords');
+    const [rw] = searchRunewords(catalog, '죽숨');
+    expect(rw?.name.ko).toBe('죽어가는 자의 숨결');
+    expect(searchRunewords(catalog, '고뇌')[0]?.name.ko).toBe('슬픔');
+    expect(searchRunewords(catalog, '명굴')[0]?.name.ko).toBe('명예의 굴레');
+    expect(searchRunewords(catalog, '반지')).toEqual([]);
+  });
+});
+
+describe('set / unique name search', () => {
+  it('이름·은어로 세트·유니크 아이템 찾기', () => {
+    const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}`);
+    expect(names('마수')).toEqual(['마수/unique']);
+    expect(names('메피장')).toEqual(['마수/unique']);
+    expect(names('트랑장')).toEqual(['트래그울의 발톱/set']);
+    expect([names('데스웹'), names('호우먼'), names('호문클루스'), names('다크포스')]).toEqual([['죽음의 거미줄/unique'], ['호문쿨루스/unique'], ['호문쿨루스/unique'], ['어둠의 종자/unique']]);
+    expect(names('트랑')).toHaveLength(5);
+    const claws = quickAppraise(catalog, userRules, '트랑장').groups[0]!;
+    expect(claws.hits).toHaveLength(1);
+    expect(claws.unique).toBeDefined();
+    expect(names('유니크 장갑')).toEqual(['장갑/unique']);
+  });
+  it('세트 이름 + 부위 → 그 세트의 그 부위만', () => {
+    const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}/${g.hits.length}`);
+    for (const q of ['트랑방패', '트랑 방패', '트랑울 방패', '트래그울 방패', '세트 트랑방패']) expect(names(q), q).toEqual(['트래그울의 날개/set/1']);
+    for (const q of ['트랑장갑', '트랑울 장갑']) expect(names(q), q).toEqual(['트래그울의 발톱/set/1']);
+    expect(names('트랑 벨트')).toEqual(['트래그울의 끈/set/1']);
+    for (const q of ['트랑', '트랑 세트', '트래그울 셋트']) expect(names(q), q).toHaveLength(5);
+    expect(names('트랑 반지')).toEqual([]);
+    expect(names('유니크 트랑방패')).toEqual([]);
+  });
+});
+
+describe('registered set/unique rules show up', () => {
+  it('세트 벨트 (트랑 벨트 업그레이드 방어) / 유니크 부츠 (골수걸음)', () => {
+    expect(quickAppraise(catalog, userRules, '세트 벨트').groups[0]!.hits).toHaveLength(1);
+    expect(quickAppraise(catalog, userRules, '유니크 부츠').groups[0]!.hits).toHaveLength(1);
+    expect(quickAppraise(catalog, userRules, '골수걸음').groups[0]!.hits).toHaveLength(1);
+    expect(quickAppraise(catalog, userRules, '마수').groups[0]!.hits.map((h) => h.rule.defense)).toEqual([{ min: 98, upgraded: true }]);
+  });
+});
+
+describe('set/unique ordering and notes', () => {
+  it('그리스: registered item first; no base-type notes on set items', async () => {
+    const { notesFor } = await import('../rules/notes');
+    const groups = quickAppraise(catalog, userRules, '그리스').groups;
+    expect(groups[0]!.item.label.ko).toBe('그리스월드의 명예');
+    const note = { id: 'n', target: { types: ['ashd'] }, note: '베이스 고르는 법' };
+    expect(notesFor([note], ['ashd', 'shld'], 'set')).toEqual([]);
+    expect(notesFor([note], ['ashd', 'shld'], 'magic')).toHaveLength(1);
+  });
+});
+
+describe('normal paladin scepter (war/divine scepter, caduceus · no socket or 4~5)', () => {
+  it('FoH 2+ and hammer 2+ conc 1+ cores on war scepter, none on grand scepter', () => {
+    const ids = quickAppraise(catalog, userRules, '노말 워 셉터').groups[0]!.hits.map((h) => h.rule.id);
+    expect(ids).toContain('normal-scepter-foh~1.1');
+    expect(ids).toContain('normal-scepter-hammer-conc~3.3');
+    const gsc = quickAppraise(catalog, userRules, '노말 그랜드 셉터').groups.flatMap((g) => g.hits.map((x) => x.rule.id));
+    expect(gsc.filter((id) => id.startsWith('normal-scepter-foh'))).toEqual([]);
+  });
+});
+
+describe('hidden rules', () => {
+  const hidden = storedRules.filter((r) => r.hidden);
+  it('저장만 하고 감정 결과에는 없음 (원래 있던 규칙은 그대로)', () => {
+    expect(hidden.map((r) => r.id).sort()).toEqual(['magic-belt-ed200-life100', 'magic-boots-frw40-mana40', 'magic-gloves-ed200', 'magic-spear-eth-ed300-repair']);
+    for (const q of ['매직 신발', '매직 벨트', '매직 창']) expect(quickAppraise(catalog, storedRules, q).groups[0], q).toMatchObject({ hits: [], ruleCount: 0 });
+    expect(quickAppraise(catalog, storedRules, '매직 장갑').groups[0]!.hits.map((h) => h.rule.id)).toEqual(['magic-gloves-3jav-ias20']);
+  });
+  it('숨긴 규칙도 실제로 나올 수 있는 조합', () => {
+    for (const { hidden: _, ...r } of hidden) {
+      const hits = appraise(catalog, [r], { typeCode: r.target.types![0]!, quality: 'magic' }).rules;
+      expect(hits.length, r.id).toBeGreaterThan(0);
+      for (const h of hits) expect(h.check.ok, h.rule.id).toBe(true);
+    }
+  });
+});

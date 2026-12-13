@@ -1,0 +1,3 @@
+index	*ID	version	disabled	spawnable	rarity	lvl	lvl req	code	*ItemName	prop1	par1	min1	max1	prop2	par2	min2	max2
+Expansion
+Kira's Guardian	0	100		1	1	77	67	ci1	Tiara	res-all		50	70	hp		10	20

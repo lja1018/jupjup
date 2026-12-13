@@ -1,0 +1,118 @@
+[
+  {
+    "id": "magic-jewel-ed",
+    "target": { "types": ["jewl"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 40, "best": 40 }],
+    "tier": "A",
+    "note": "주얼은 으뜸(맥스치)만 취급.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fasterattackrate", "min": 15, "best": 15 },
+          { "stat": "maxdamage", "min": 15, "best": 15 },
+          { "stat": "mindamage", "min": 10, "best": 10 },
+          { "stat": "item_req_percent", "max": -15, "best": -15 },
+          { "stat": "strength", "min": 9, "best": 9 },
+          { "stat": "dexterity", "min": 9, "best": 9 },
+          { "stat": "item_goldbonus", "min": 30, "best": 30 },
+          { "stat": "maxhp", "min": 20, "best": 20 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-jewel-ias",
+    "target": { "types": ["jewl"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fasterattackrate", "min": 15, "best": 15 }],
+    "tier": "A",
+    "note": "주얼은 으뜸(맥스치)만 취급.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "maxdamage", "min": 15, "best": 15 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 15 },
+              { "stat": "lightresist", "min": 15 },
+              { "stat": "coldresist", "min": 15 },
+              { "stat": "poisonresist", "min": 15 }
+            ]
+          },
+          { "wanted": [{ "stat": "fireresist", "min": 30, "best": 30 }], "note": "단일 저항 중엔 거의 파레만. 주얼은 으뜸(맥스치)만 취급." },
+          { "stat": "tohit", "min": 100, "best": 100 },
+          { "stat": "mindamage", "min": 8 },
+          { "stat": "item_manaafterkill", "min": 3, "best": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-jewel-ar",
+    "target": { "types": ["jewl"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "tohit", "min": 100, "best": 100 }],
+    "tier": "A",
+    "note": "주얼은 으뜸(맥스치)만 취급.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_req_percent", "max": -15, "best": -15 },
+          { "stat": "maxdamage", "min": 15, "best": 15 },
+          { "stat": "mindamage", "min": 10, "best": 10 },
+          { "stat": "strength", "min": 9, "best": 9 },
+          { "stat": "dexterity", "min": 9, "best": 9 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-jewel-max",
+    "target": { "types": ["jewl"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxdamage", "min": 15, "best": 15 }],
+    "tier": "A",
+    "note": "주얼은 으뜸(맥스치)만 취급.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_req_percent", "max": -15, "best": -15 },
+          { "stat": "mindamage", "min": 10, "best": 10 },
+          { "stat": "strength", "min": 9, "best": 9 },
+          { "stat": "dexterity", "min": 9, "best": 9 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 15 },
+              { "stat": "lightresist", "min": 15 },
+              { "stat": "coldresist", "min": 15 },
+              { "stat": "poisonresist", "min": 15 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-jewel-fhr-allres",
+    "target": { "types": ["jewl"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 7, "best": 7 },
+      { "stat": "fireresist", "min": 15 },
+      { "stat": "lightresist", "min": 15 },
+      { "stat": "coldresist", "min": 15 },
+      { "stat": "poisonresist", "min": 15 }
+    ],
+    "tier": "A",
+    "note": "주얼은 으뜸(맥스치)만 취급.",
+    "patch": "3.4.95032"
+  }
+]

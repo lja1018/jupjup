@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "windows": { "nsis": { "languages": ["Korean"] } }
+  },
+  "plugins": {
+    "updater": { "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU4QTFDQUYxQzQzOEU5NUUKUldSZTZUakU4Y3FoNkl0emoxUUlIMzJOR0pXUU1KcEhRUEl3WXdQM0V3NVlSUFJselRWdVpHMzgK" }
+  }
+}

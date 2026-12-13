@@ -1,0 +1,242 @@
+[
+  {
+    "param": 0,
+    "classCode": "ama",
+    "tree": 1,
+    "nameKey": "StrSklTabItem3",
+    "name": {
+      "ko": "활과 쇠뇌 기술",
+      "en": "Bow and Crossbow Skills"
+    }
+  },
+  {
+    "param": 1,
+    "classCode": "ama",
+    "tree": 2,
+    "nameKey": "StrSklTabItem2",
+    "name": {
+      "ko": "지속 효과와 마법 기술",
+      "en": "Passive and Magic Skills"
+    }
+  },
+  {
+    "param": 2,
+    "classCode": "ama",
+    "tree": 3,
+    "nameKey": "StrSklTabItem1",
+    "name": {
+      "ko": "투창과 창 기술",
+      "en": "Javelin and Spear Skills"
+    }
+  },
+  {
+    "param": 3,
+    "classCode": "sor",
+    "tree": 1,
+    "nameKey": "StrSklTabItem15",
+    "name": {
+      "ko": "화염 기술",
+      "en": "Fire Skills"
+    }
+  },
+  {
+    "param": 4,
+    "classCode": "sor",
+    "tree": 2,
+    "nameKey": "StrSklTabItem14",
+    "name": {
+      "ko": "번개 기술",
+      "en": "Lightning Skills"
+    }
+  },
+  {
+    "param": 5,
+    "classCode": "sor",
+    "tree": 3,
+    "nameKey": "StrSklTabItem13",
+    "name": {
+      "ko": "냉기 기술",
+      "en": "Cold Skills"
+    }
+  },
+  {
+    "param": 6,
+    "classCode": "nec",
+    "tree": 1,
+    "nameKey": "StrSklTabItem8",
+    "name": {
+      "ko": "저주",
+      "en": "Curses"
+    }
+  },
+  {
+    "param": 7,
+    "classCode": "nec",
+    "tree": 2,
+    "nameKey": "StrSklTabItem7",
+    "name": {
+      "ko": "독과 뼈 기술",
+      "en": "Poison and Bone Skills"
+    }
+  },
+  {
+    "param": 8,
+    "classCode": "nec",
+    "tree": 3,
+    "nameKey": "StrSklTabItem9",
+    "name": {
+      "ko": "소환 기술",
+      "en": "Summoning Skills"
+    }
+  },
+  {
+    "param": 9,
+    "classCode": "pal",
+    "tree": 1,
+    "nameKey": "StrSklTabItem6",
+    "name": {
+      "ko": "전투 기술",
+      "en": "Combat Skills"
+    }
+  },
+  {
+    "param": 10,
+    "classCode": "pal",
+    "tree": 2,
+    "nameKey": "StrSklTabItem5",
+    "name": {
+      "ko": "공격 오라",
+      "en": "Offensive Auras"
+    }
+  },
+  {
+    "param": 11,
+    "classCode": "pal",
+    "tree": 3,
+    "nameKey": "StrSklTabItem4",
+    "name": {
+      "ko": "방어 오라",
+      "en": "Defensive Auras"
+    }
+  },
+  {
+    "param": 12,
+    "classCode": "bar",
+    "tree": 1,
+    "nameKey": "StrSklTabItem11",
+    "name": {
+      "ko": "전투 기술",
+      "en": "Combat Skills"
+    }
+  },
+  {
+    "param": 13,
+    "classCode": "bar",
+    "tree": 2,
+    "nameKey": "StrSklTabItem12",
+    "name": {
+      "ko": "숙련",
+      "en": "Masteries"
+    }
+  },
+  {
+    "param": 14,
+    "classCode": "bar",
+    "tree": 3,
+    "nameKey": "StrSklTabItem10",
+    "name": {
+      "ko": "함성",
+      "en": "Warcries"
+    }
+  },
+  {
+    "param": 15,
+    "classCode": "dru",
+    "tree": 1,
+    "nameKey": "StrSklTabItem16",
+    "name": {
+      "ko": "소환 기술",
+      "en": "Summoning Skills"
+    }
+  },
+  {
+    "param": 16,
+    "classCode": "dru",
+    "tree": 2,
+    "nameKey": "StrSklTabItem17",
+    "name": {
+      "ko": "변신 기술",
+      "en": "Shape Shifting Skills"
+    }
+  },
+  {
+    "param": 17,
+    "classCode": "dru",
+    "tree": 3,
+    "nameKey": "StrSklTabItem18",
+    "name": {
+      "ko": "원소 기술",
+      "en": "Elemental Skills"
+    }
+  },
+  {
+    "param": 18,
+    "classCode": "ass",
+    "tree": 1,
+    "nameKey": "StrSklTabItem19",
+    "name": {
+      "ko": "덫",
+      "en": "Traps"
+    }
+  },
+  {
+    "param": 19,
+    "classCode": "ass",
+    "tree": 2,
+    "nameKey": "StrSklTabItem20",
+    "name": {
+      "ko": "그림자 단련",
+      "en": "Shadow Disciplines"
+    }
+  },
+  {
+    "param": 20,
+    "classCode": "ass",
+    "tree": 3,
+    "nameKey": "StrSklTabItem21",
+    "name": {
+      "ko": "무술",
+      "en": "Martial Arts"
+    }
+  },
+  {
+    "param": 21,
+    "classCode": "war",
+    "tree": 1,
+    "nameKey": "StrSklTabItem24",
+    "name": {
+      "ko": "악마 기술",
+      "en": "Demon Skills"
+    }
+  },
+  {
+    "param": 22,
+    "classCode": "war",
+    "tree": 2,
+    "nameKey": "StrSklTabItem22",
+    "name": {
+      "ko": "기괴 기술",
+      "en": "Eldritch Skills"
+    }
+  },
+  {
+    "param": 23,
+    "classCode": "war",
+    "tree": 3,
+    "nameKey": "StrSklTabItem23",
+    "name": {
+      "ko": "혼돈 기술",
+      "en": "Chaos Skills"
+    }
+  }
+]

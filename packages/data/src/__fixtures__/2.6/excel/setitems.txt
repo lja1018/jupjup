@@ -1,0 +1,2 @@
+index	*ID	set	disabled	spawnable	item	*ItemName	lvl	lvl req	prop1	par1	min1	max1	add func	aprop1a	apar1a	amin1a	amax1a	aprop1b	apar1b	amin1b	amax1b	aprop2a	apar2a	amin2a	amax2a
+Test Circlet	0	Test Set		1	ci0	Circlet	10	8	str		5	10	2	ac%		50	50					res-fire		10	20

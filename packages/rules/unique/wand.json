@@ -1,0 +1,27 @@
+[
+  {
+    "id": "unique-wand-boneshade-perfect",
+    "target": { "types": ["wand"], "qualities": ["unique"], "items": ["Boneshade"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 5, "param": 67 },
+      { "stat": "item_singleskill", "min": 5, "param": 68 },
+      { "stat": "item_singleskill", "min": 3, "param": 84 },
+      { "stat": "item_singleskill", "min": 2, "param": 93 },
+      { "stat": "item_singleskill", "min": 3, "param": 78 }
+    ],
+    "tier": "A",
+    "note": "본넥이 사용. 변동 스킬이 모두 으뜸(이빨 5·뼈 갑옷 5·뼈 창 3·뼈 영혼 2·뼈 벽 3)인 매물만 시세.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "unique-wand-deaths-web-pb2",
+    "target": { "types": ["wand"], "qualities": ["unique"], "items": ["Deaths's Web"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 7 },
+      { "stat": "passive_pois_pierce", "min": 40, "best": 50 }
+    ],
+    "tier": "A",
+    "note": "독넥 최고 무기. 독뼈 2스킬은 거의 필수, 독깎(독 저항 감소 40~50)은 높을수록 좋음.",
+    "patch": "3.4.95032"
+  }
+]

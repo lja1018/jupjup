@@ -1,0 +1,42 @@
+//! 줍줍 데스크톱 셸. 화면·판정·규칙은 모두 프런트(TS)에 번들되고, 여기서는 창과 업데이트 설치만 맡는다.
+
+use tauri::{AppHandle, ipc::Channel};
+
+#[cfg(windows)]
+mod update;
+
+/// 이 빌드가 스스로 업데이트할 수 있는지
+#[tauri::command]
+fn update_ready(app: AppHandle) -> bool {
+  #[cfg(windows)]
+  return update::ready(&app);
+  #[cfg(not(windows))]
+  {
+    let _ = app;
+    false
+  }
+}
+
+#[tauri::command]
+async fn install_update(app: AppHandle, on_progress: Channel<f64>) -> Result<(), String> {
+  #[cfg(windows)]
+  return update::install(app, on_progress).await;
+  #[cfg(not(windows))]
+  {
+    let _ = (app, on_progress);
+    Err("이 운영체제에서는 업데이트를 지원하지 않습니다".into())
+  }
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+  let context = tauri::generate_context!();
+  let builder = tauri::Builder::default().invoke_handler(tauri::generate_handler![update_ready, install_update]);
+  #[cfg(windows)]
+  let builder = if update::configured(context.config()) {
+    builder.plugin(tauri_plugin_updater::Builder::new().build())
+  } else {
+    builder
+  };
+  builder.run(context).expect("error while building tauri application");
+}

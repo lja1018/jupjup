@@ -1,0 +1,67 @@
+[
+  {
+    "id": "normal-berserker-axe-5os",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7wa"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "슬픔·야수",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-berserker-axe-5os-eth",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7wa"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "죽음",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-berserker-axe-6os-eth",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7wa"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "A",
+    "use": "죽숨",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-war-spike-5os",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7mp"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "고뇌",
+    "note": "비주류.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-war-spike-5os-eth",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7mp"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "죽음",
+    "note": "비주류 중 워 스파이크 에테 5솟만 약간 ok.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-elite-2h-axe-5os-eth",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7ba", "7bt", "7gi"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "죽음 · 늑드루",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-champion-axe-5os-eth",
+    "target": { "types": ["axe"], "qualities": ["normal"], "bases": ["7ga"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "죽음 · 늑드루",
+    "patch": "3.4.95032"
+  }
+]

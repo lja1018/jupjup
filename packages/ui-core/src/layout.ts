@@ -1,0 +1,148 @@
+import type { Element, ItemQuality, ItemSearchResult } from '@jupjup/core';
+import type { ConditionSlot } from './format';
+
+/**
+ * 화면 구성(정보 구조) 타입 — 무엇이 어떤 순서·역할로 나오는지만.
+ * 픽셀·칸 배치는 없다. 색은 의미(Tone)로만, 동작은 의도(Action)로만 적고
+ * 각 플러그인이 지원하는 만큼 그린다 (예: Tag.full → 데스크톱 툴팁 / Raycast 태그 클릭 알림).
+ */
+
+/** 색의 의미. 실제 색은 플러그인이 정한다 */
+export type Tone =
+  /** 아이템 등급 (게임 아이템 이름 색) */
+  | `quality.${ItemQuality}`
+  /** 옵션 출처 종류 (접두·접미·오토 …, 여러 종류 조합 'combo', 출처 없음 'other', 레어처럼 구분 없음 'all') */
+  | `slot.${ConditionSlot | 'combo' | 'other' | 'all'}`
+  /** 속성 옵션 (파레·콜레·올레·피·마나 …) — 출처 색보다 우선 */
+  | `element.${Element}`
+  /** 아이템 이름 (강조) */
+  | 'name'
+  | 'rune'
+  | 'socket'
+  /** 들어갈 수 있는 아이템 종류 */
+  | 'itemType'
+  /** 아이템 종류 공통 설명 (📌) */
+  | 'pinned'
+  | 'muted'
+  | 'plain'
+  /** 굴림으로 바뀌는 수치 (고정 옵션 아이템의 변동 옵션 값 "150~190%") — 진하게 + 색. 색을 못 쓰는 곳은 진하게만 */
+  | 'variable';
+
+/** 문구 조각 — 한 줄 안에서 일부만 다른 의미일 때 (tone 없으면 보통 글자) */
+export interface Span {
+  text: string;
+  tone?: Tone;
+}
+
+/** 짧은 표시 + 정확한 명칭 */
+export interface Tag {
+  text: string;
+  /** 정확한 명칭·설명 (툴팁 등) */
+  full?: string;
+  tone: Tone;
+  /** 접두·접미 — 글자로 쓰면 길어져서 표시 방식으로 구분 (데스크톱: 밑줄 색, Raycast: 태그 색·클릭 알림) */
+  affix?: 'prefix' | 'suffix';
+  /** 누르면 복사할 정식 이름 (아이템·옵션, 값 없이). 없으면 복사 대상이 아님 */
+  copy?: string;
+}
+
+/** 섹션 안의 한 줄 */
+export interface Row {
+  /** 줄 제목 또는 본문 */
+  text: string;
+  /** 제목 옆 값 ("추가 패치: 2.6", 뼈대 "콜로서스 블레이드 — 에테 + 6소켓") */
+  value?: string;
+  /** 정확한 명칭 (툴팁) */
+  full?: string;
+  /** 누르면 복사할 정식 이름 (룬워드·조합법 이름, 고정 옵션 줄의 옵션명) */
+  copy?: string;
+  /** 덧붙임 (괄호 안 보조 정보) */
+  aside?: string;
+  tone?: Tone;
+  /** 태그 줄 ("필수 접미: [쌍패] [파레 30]") */
+  tags?: Tag[];
+  /** 하위 항목 (조합 이름 아래 메모 등) */
+  children?: Row[];
+  /** text 를 조각으로 나눈 것 (이으면 text). 지원하는 플러그인은 text 대신 이걸 그린다 */
+  spans?: Span[];
+}
+
+export type SectionRole =
+  // 아이템 묶음 상세
+  | 'use' // 용도
+  | 'core' // 필수(핵심) 옵션 — 출처 종류별 태그 줄
+  | 'extras' // 추가 옵션 — 출처 종류별 태그 줄
+  | 'notes' // 참고 메모 (규칙 메모 + 종류 공통 설명)
+  | 'defense' // 최종 방어표 (방어 조건 규칙: 베이스별 조건을 모두 갖췄을 때의 최대 방어, look: 'table')
+  // 아이템 그룹 (세트·유니크로 찾은 경우)
+  | 'set' // 세트 이름
+  | 'fixed' // 고정 옵션 (게임 툴팁 문구, look: 'tooltip')
+  // 룬워드 상세
+  | 'name'
+  | 'runes'
+  | 'sockets'
+  | 'patch'
+  | 'options' // 룬워드 옵션 (게임 툴팁 문구, look: 'tooltip')
+  | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
+  // 크래프트 조합법 상세 (name → materials → fixed → notes)
+  | 'materials'; // 재료 + 첫 재료로 쓸 수 있는 베이스·종류 (태그 줄)
+
+export interface Section {
+  role: SectionRole;
+  title?: string;
+  /** 제목 옆 보조 ("요구 레벨 60") */
+  note?: string;
+  rows: Row[];
+  /** rows 가 비었을 때 보여 줄 문구 */
+  empty?: string;
+  /** 표시 모양 힌트. 'tooltip' = 게임 아이템 툴팁처럼 한 줄에 옵션 하나 (불릿 없이), 'table' = 2열 표 (text | value) */
+  look?: 'tooltip' | 'table';
+}
+
+/** 동작 의도. 플러그인이 지원하는 것만 연결한다 */
+export type Action =
+  | { id: 'copy'; label: string; payload: string }
+  /** 이 아이템·등급의 전체 옵션 보기 (데스크톱 오른쪽 패널) */
+  | { id: 'select'; label: string; payload: { item: ItemSearchResult; quality: ItemQuality } };
+
+export interface EmptyState {
+  title: string;
+  description?: string;
+  sections?: Section[];
+}
+
+/** 결과 한 줄 (규칙 묶음 하나, 룬워드 하나) */
+export interface ResultItem {
+  key: string;
+  title: string;
+  subtitle?: string;
+  /** 제목·부제의 정확한 명칭 */
+  tooltip?: string;
+  /** 줄 끝 보조 표시 ("+3", "6솟") */
+  accessories: Tag[];
+  /** 상세: 묶음 = 용도 → 필수 → 추가 옵션 → 참고, 룬워드 = 이름 → 룬 → 소켓·종류 → 패치 → 옵션 → 뼈대 */
+  detail: Section[];
+  actions: Action[];
+}
+
+/** 결과 묶음 (아이템 × 등급 하나, 또는 룬워드·크래프트 조합법 목록) */
+export interface ResultGroup {
+  key: string;
+  kind: 'item' | 'runewords' | 'crafts';
+  /** 제목 "모너크 · 매직", 부제 = 베이스 등급, 태그 = [아이템 이름] [등급] [베이스 등급] */
+  header: { title: string; subtitle?: string; tags: Tag[] };
+  items: ResultItem[];
+  /** 그룹 공통 (세트 이름·고정 옵션) — 항목마다 상세 끝에 붙여도 된다 */
+  sections: Section[];
+  /** 성립하는 규칙이 없을 때 (items 가 빔) */
+  empty?: EmptyState;
+  actions: Action[];
+}
+
+export interface AppraiseScreen {
+  query: string;
+  /** 룬워드(있으면 먼저) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 맨 앞, 아니면 맨 뒤 */
+  groups: ResultGroup[];
+  /** groups 가 비었을 때 */
+  empty?: EmptyState;
+}

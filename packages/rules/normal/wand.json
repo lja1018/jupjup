@@ -1,0 +1,21 @@
+[
+  {
+    "id": "normal-wand-spear3",
+    "target": { "types": ["wand"], "qualities": ["normal"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 84 }],
+    "sockets": { "min": 2, "max": 2 },
+    "tier": "A",
+    "use": "본넥 · 순백 재료",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 87 },
+          { "stat": "item_singleskill", "min": 3, "param": 93 },
+          { "stat": "item_singleskill", "min": 3, "param": 79 }
+        ]
+      }
+    ]
+  }
+]

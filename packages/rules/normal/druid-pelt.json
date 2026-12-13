@@ -1,0 +1,66 @@
+[
+  {
+    "id": "normal-druid-pelt-3os-tornado",
+    "target": { "types": ["pelt"], "qualities": ["normal"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 245 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "착란 · 엘리드루",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 250 },
+          { "stat": "item_singleskill", "min": 1, "param": 247 },
+          { "stat": "item_singleskill", "min": 1, "param": 241 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-druid-pelt-3os-armageddon",
+    "target": { "types": ["pelt"], "qualities": ["normal"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 249 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "꺼져가는 불길 · 불드루",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 244 },
+          { "stat": "item_singleskill", "min": 1, "param": 234 },
+          { "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 239 }], "use": "꺼져가는 불길 · 파클곰드루 · 불드루" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-druid-pelt-3os",
+    "target": { "types": ["pelt"], "qualities": ["normal"] },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "탈태",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 248 }], "note": "3분노: 가장 선호." }]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 236 },
+          { "stat": "item_singleskill", "min": 3, "param": 242 },
+          { "stat": "item_singleskill", "min": 3, "param": 241 },
+          { "stat": "item_singleskill", "min": 3, "param": 247 },
+          { "stat": "item_singleskill", "min": 3, "param": 250 }
+        ]
+      }
+    ]
+  }
+]

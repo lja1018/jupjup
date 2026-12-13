@@ -1,0 +1,375 @@
+import type { Catalog, DisplayMode, LocalizedText, StatRange } from '@jupjup/core';
+import { CLASS_SKILL_KEYS, officialName, officialStatLabel, optionName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
+import type { Row, Span } from './layout';
+
+/**
+ * 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구.
+ * 문구는 게임 템플릿(stats.json desc = item-modifiers, strings.json)에 값을 넣어 만든다.
+ * 굴림 범위가 있는 값(min ≠ max)은 'variable' 조각으로 — 플러그인이 진하게·색으로 그린다.
+ *
+ * 게임 툴팁 규칙 (ItemStatCost descfunc/descpriority):
+ * - 줄 순서 = descpriority 내림차순
+ * - 최소·최대 피해 / 원소 피해 / 피해 % / 네 저항 / 네 능력치는 한 줄로 묶음
+ * - 문구가 없는 스탯(최대 내구도, 투척 피해, 냉기·독 지속시간 단독 등)은 툴팁에 안 나옴
+ */
+
+export interface TooltipLine {
+  /** 화면 문구 조각 (mode 언어) */
+  spans: Span[];
+  /** 조각을 이은 문구 */
+  text: string;
+  /** both 모드: 영문 문구 (툴팁용) */
+  full?: string;
+  /** 값을 뺀 정식 옵션명 (복사용) */
+  name: string;
+}
+
+/** 툴팁 한 줄 → Row (both 모드의 영문 문구는 full) */
+export const tooltipRow = (l: TooltipLine): Row => ({ text: l.text, spans: l.spans, copy: l.name, ...(l.full ? { full: l.full } : {}) });
+
+/** 한쪽만 정해진 값 (규칙 조건용): min = "20+", max = "≤-15" */
+type Open = 'min' | 'max';
+type Arg =
+  | { kind: 'num'; min: number; max: number; open?: Open }
+  | { kind: 'text'; text: LocalizedText }
+  | { kind: 'perlevel'; min: number; max: number; open?: Open };
+type StatValue = StatRange & { open?: Open };
+
+/** 규칙 조건 하나의 값 → 공식 문구. 값이 없으면(수치 무관) 이름만 */
+export interface ConditionValue {
+  stat: string;
+  param?: string | number;
+  chance?: number;
+  value?: { min: number; max: number; open?: Open };
+}
+
+interface Line {
+  priority: number;
+  template: LocalizedText;
+  args: Arg[];
+  /** 정식 옵션명 (없으면 template 에서) */
+  name?: LocalizedText;
+}
+
+/** "+150~190" / "15~20" / "-30~-20" */
+function numText(min: number, max: number, plus: boolean): string {
+  const sign = (v: number) => (plus && v >= 0 ? `+${v}` : `${v}`);
+  return min === max ? sign(min) : `${sign(min)}~${max}`;
+}
+
+const openText = (v: string | number, open: Open, suffix: string) => (open === 'min' ? `${v}${suffix}+` : `≤${v}${suffix}`);
+
+/** 레벨당 값 표시 (소수 셋째 자리까지) */
+export const perLevelText = (min: number, max: number) => {
+  const r = (v: number) => String(Math.round(v * 1000) / 1000);
+  return min === max ? r(max) : `${r(min)}~${r(max)}`;
+};
+
+/** 템플릿에 값 넣기: %d %+d %i %s %0 %1 … / %% */
+export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): Span[] {
+  const out: Span[] = [];
+  const push = (text: string, variable = false) => {
+    if (!text) return;
+    const last = out[out.length - 1];
+    // 템플릿에 박힌 부호도 값과 한 조각 ("적의 번개 저항 -%d%%" → "-15~20%")
+    if (variable && last && !last.tone && last.text.endsWith('-')) {
+      last.text = last.text.slice(0, -1);
+      text = `-${text}`;
+    }
+    if (last && !variable && !last.tone) last.text += text;
+    else out.push(variable ? { text, tone: 'variable' } : { text });
+  };
+  const re = /%(\+?)([dis])|%(\d)|%%/g;
+  let at = 0;
+  let next = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(template))) {
+    push(template.slice(at, m.index));
+    at = re.lastIndex;
+    if (m[0] === '%%') {
+      push('%');
+      continue;
+    }
+    const arg = m[3] !== undefined ? args[Number(m[3])] : args[next++];
+    if (!arg) continue;
+    if (arg.kind === 'text') {
+      push(arg.text[lang]);
+      continue;
+    }
+    // 값 바로 뒤의 %% 는 값과 한 조각 ("150~190%")
+    let suffix = '';
+    if (template.startsWith('%%', at)) {
+      suffix = '%';
+      at += 2;
+      re.lastIndex = at;
+    }
+    if (arg.kind === 'perlevel') {
+      const v = perLevelText(arg.min, arg.max);
+      // 강조는 수치만 ("레벨당" 은 보통 글자)
+      if (lang === 'ko') push('레벨당 ');
+      push(arg.open ? openText(v, arg.open, suffix) : `${v}${suffix}`, arg.min !== arg.max);
+      if (lang === 'en') push(' per level');
+      continue;
+    }
+    if (arg.open) {
+      // 템플릿에 박힌 "+" 는 "3+" 와 겹치므로 뺀다 ("+%d to Warlock Skills" → "3+ to Warlock Skills")
+      const prev = out[out.length - 1];
+      if (prev) prev.text = prev.text.replace(/\+$/, '');
+      push(openText(arg.min, arg.open, suffix));
+      continue;
+    }
+    push(`${numText(arg.min, arg.max, m[1] === '+')}${suffix}`, arg.min !== arg.max);
+  }
+  push(template.slice(at));
+  // 템플릿 앞뒤 공백·줄바꿈 정리
+  const first = out[0];
+  if (first) first.text = first.text.replace(/^\s+/, '');
+  const last = out[out.length - 1];
+  if (last) last.text = last.text.replace(/\s+$/, '');
+  return out.filter((s) => s.text);
+}
+
+/** 클래스 코드 → "(아마존 전용)" 문자열 키 */
+const CLASS_ONLY_KEYS: Record<string, string> = {
+  ama: 'AmaOnly', sor: 'SorOnly', nec: 'NecOnly', pal: 'PalOnly', bar: 'BarOnly', dru: 'DruOnly', ass: 'AssOnly', war: 'WarOnly',
+};
+
+/** 원소 피해 묶음: 최소·최대 스탯 → 범위 문구 / 같은 값 문구 */
+const ELEMENT_DAMAGE: { min: string; max: string; range: string; single: string; drop?: string }[] = [
+  { min: 'firemindam', max: 'firemaxdam', range: 'strModFireDamageRange', single: 'strModFireDamage' },
+  { min: 'lightmindam', max: 'lightmaxdam', range: 'strModLightningDamageRange', single: 'strModLightningDamage' },
+  { min: 'magicmindam', max: 'magicmaxdam', range: 'strModMagicDamageRange', single: 'strModMagicDamage' },
+  { min: 'coldmindam', max: 'coldmaxdam', range: 'strModColdDamageRange', single: 'strModColdDamage', drop: 'coldlength' },
+];
+
+const RESISTS = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
+const ATTRIBUTES = ['strength', 'energy', 'dexterity', 'vitality'];
+
+export function createTooltip(catalog: Catalog) {
+  const skillOf = (param: StatRange['param']) => {
+    if (param === undefined) return undefined;
+    if (typeof param === 'number' || /^\d+$/.test(param)) return catalog.skill(Number(param));
+    return catalog.skillByName(param);
+  };
+  const str = (key: string): LocalizedText | undefined => catalog.text(key);
+  const skillName = (param: StatRange['param']): LocalizedText => skillOf(param)?.name ?? { ko: String(param ?? '?'), en: String(param ?? '?') };
+  const classOnly = (code?: string): LocalizedText => (code && str(CLASS_ONLY_KEYS[code] ?? '')) || { ko: '', en: '' };
+  const num = (s: { min: number; max: number; open?: Open }): Arg => ({ kind: 'num', min: s.min, max: s.max, ...(s.open ? { open: s.open } : {}) });
+  const priority = (stat: string) => catalog.stat(stat)?.descPriority ?? 0;
+
+  /** 스탯 하나 → 줄 (문구가 없으면 undefined) */
+  function statLine(s: StatValue): Line | undefined {
+    const rec = catalog.stat(s.stat);
+    const desc = rec?.desc;
+    const p = rec?.descPriority ?? 0;
+    // 스킬 옵션인데 스킬이 없으면 (속성 묶음 일부) 문구를 만들 수 없음
+    if ([15, 16, 24, 27, 28].includes(rec?.descFunc ?? 0) && s.param === undefined) return undefined;
+    switch (rec?.descFunc) {
+      case 13: {
+        const idx = Number(s.param);
+        const key = CLASS_SKILL_KEYS[idx];
+        const template = (key && str(key)) || (() => {
+          const l = statLabel(catalog, s.stat, s.param);
+          return { ko: `${l.ko} 레벨 %+d`, en: `%+d to ${l.en} Levels` };
+        })();
+        return { priority: p, template, args: [num(s)] };
+      }
+      case 14: {
+        const tab = (catalog.data.skillTabs ?? []).find((t) => t.param === Number(s.param));
+        if (!tab) break;
+        const only = classOnly(tab.classCode);
+        return { priority: p, template: { ko: `${tab.name.ko} %+d ${only.ko}`, en: `%+d to ${tab.name.en} ${only.en}` }, args: [num(s)] };
+      }
+      case 15: // 발동: 확률, 레벨, 스킬
+        if (!desc?.pos) break;
+        return { priority: p, template: desc.pos, args: [num({ min: s.chance ?? 0, max: s.chance ?? 0 }), num(s), { kind: 'text', text: skillName(s.param) }] };
+      case 16: // 오라: 레벨, 스킬
+        if (!desc?.pos) break;
+        return { priority: p, template: desc.pos, args: [num(s), { kind: 'text', text: skillName(s.param) }] };
+      case 24: // 충전: 레벨, 스킬, 충전 수
+        if (!desc?.pos) break;
+        return {
+          priority: p,
+          template: desc.pos,
+          args: [num(s), { kind: 'text', text: skillName(s.param) }, num({ min: s.charges ?? 0, max: s.charges ?? 0 }), num({ min: s.charges ?? 0, max: s.charges ?? 0 })],
+        };
+      case 27: // 개별 기술: 값, 스킬, (클래스 전용)
+        if (!desc?.pos) break;
+        return { priority: p, template: desc.pos, args: [num(s), { kind: 'text', text: skillName(s.param) }, { kind: 'text', text: classOnly(skillOf(s.param)?.classCode) }] };
+      case 28: // 클래스 무관 기술: 값, 스킬
+        if (!desc?.pos) break;
+        return { priority: p, template: desc.pos, args: [num(s), { kind: 'text', text: skillName(s.param) }] };
+      case 23: // 처치 시 확률로 괴물 소생 — 괴물 이름 데이터 없음
+        if (!desc?.pos) break;
+        return { priority: p, template: desc.pos, args: [num(s), { kind: 'text', text: { ko: '괴물', en: 'Monster' } }] };
+      case 11: {
+        // 내구도 회복: 100 / 값 초마다 1
+        const t = str('ModStre9u');
+        if (!t) break;
+        const sec = (v: number) => Math.max(1, Math.round(100 / v));
+        return { priority: p, template: t, args: [num({ min: 1, max: 1 }), num({ min: sec(s.max), max: sec(s.min), ...(s.open ? { open: s.open === 'min' ? 'max' : 'min' } : {}) })] };
+      }
+      case 5: // 값 × 100 / 128 %
+        if (!desc?.pos) break;
+        return { priority: p, template: desc.pos, args: [num({ ...s, min: Math.round((s.min * 100) / 128), max: Math.round((s.max * 100) / 128) })] };
+      case 12: // 값 없는 문구 뒤에 값 (빙결 +3)
+        if (!desc?.pos) break;
+        return { priority: p, template: { ko: `${desc.pos.ko} %+d`, en: `${desc.pos.en} %+d` }, args: [num(s)] };
+    }
+    if (!desc?.pos) return undefined;
+    const neg = s.max < 0 && desc.neg ? desc.neg : desc.pos;
+    // 레벨 비례 스탯: "(캐릭터 레벨에 비례)" 대신 "레벨당 3.75"
+    const perMin = perLevelValue(catalog, s.stat, s.min);
+    const perMax = perLevelValue(catalog, s.stat, s.max);
+    if (perMin !== undefined && perMax !== undefined) return { priority: p, template: neg, args: [{ kind: 'perlevel', min: perMin, max: perMax, ...(s.open ? { open: s.open } : {}) }] };
+    const template = desc.str2 ? { ko: `${neg.ko} ${desc.str2.ko}`, en: `${neg.en} ${desc.str2.en}` } : neg;
+    return { priority: p, template, args: [num(s)] };
+  }
+
+  const enText = (template: string, args: Arg[]) => fillTemplate(template, args, 'en').map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
+
+  /** 규칙 조건 → 공식 영어 문구: "+30% Faster Cast Rate", "Fire Resist 20%+", "8% Chance to cast Chain Lightning on attack" */
+  function conditionEn(c: ConditionValue): string {
+    const { value } = c;
+    const desc = catalog.stat(c.stat)?.desc;
+    const descFunc = catalog.stat(c.stat)?.descFunc;
+    const skill: Arg = { kind: 'text', text: skillName(c.param) };
+    if (desc?.pos && c.param !== undefined && descFunc === 15) {
+      const template = trimProcTemplate(desc.pos.en, { chance: c.chance === undefined, level: !value });
+      return enText(template, [...(c.chance !== undefined ? [num({ min: c.chance, max: c.chance })] : []), ...(value ? [num(value)] : []), skill]);
+    }
+    // 충전: 규칙은 충전 수를 정하지 않는다
+    if (desc?.pos && c.param !== undefined && descFunc === 24 && value) return enText(trimProcTemplate(desc.pos.en, {}), [num(value), skill]);
+    if (!value) return statLabel(catalog, c.stat, c.param).en || statLabel(catalog, c.stat, c.param).ko;
+    const own = str(STAT_TEXT_KEYS[c.stat] ?? '');
+    const line = own ? { template: own, args: [num(value)] } : statLine({ stat: c.stat, ...(c.param !== undefined ? { param: c.param } : {}), ...value });
+    if (line) return enText(line.template.en, line.args);
+    const name = statLabel(catalog, c.stat, c.param);
+    return `${name.en || name.ko} ${value.open ? openText(value.min, value.open, '') : numText(value.min, value.max, false)}`;
+  }
+
+  /** 네 저항이 같은 값일 때의 공식 영어 문구: "All Resistances +15" */
+  function allResistancesEn(value?: ConditionValue['value']): string | undefined {
+    const template = catalog.stat(RESISTS[0]!)?.group?.pos?.en;
+    if (!template) return undefined;
+    return value ? enText(template, [num(value)]) : officialName(template);
+  }
+
+  /** 소켓 수: "Socketed (4~5)". 노솟도 되면 0 을 함께: "Socketed (0/4~5)" */
+  const socketsEn = (count: string) => (str('Socketable')?.en ?? 'Socketed (%i)').replace('%i', count);
+  /** 최종 방어: "Defense: 867+" */
+  const defenseEn = (value: string) => (str('ItemStats1h')?.en ?? 'Defense: %d').replace('%d', value);
+  const etherealEn = () => str('strethereal')?.en ?? 'Ethereal';
+
+  /** 옵션 목록 → 게임 툴팁 줄 (묶음·정렬·숨김 적용) */
+  function lines(input: StatRange[], mode: DisplayMode): TooltipLine[] {
+    // 같은 스탯(같은 param)은 합산 — 발동·충전은 따로
+    const stats: StatRange[] = [];
+    for (const s of input) {
+      const same = s.chance === undefined && s.charges === undefined
+        ? stats.find((x) => x.stat === s.stat && String(x.param) === String(s.param) && x.chance === undefined && x.charges === undefined)
+        : undefined;
+      if (same) {
+        same.min += s.min;
+        same.max += s.max;
+      } else stats.push({ ...s });
+    }
+    const take = (stat: string) => {
+      const i = stats.findIndex((x) => x.stat === stat);
+      return i < 0 ? undefined : stats.splice(i, 1)[0];
+    };
+    const has = (stat: string) => stats.find((x) => x.stat === stat);
+    const sameRange = (a?: StatRange, b?: StatRange) => !!a && !!b && a.min === b.min && a.max === b.max;
+    const out: Line[] = [];
+    const add = (key: string, prio: number, args: Arg[]) => {
+      const template = str(key);
+      if (template) out.push({ priority: prio, template, args });
+    };
+
+    // 피해 % (최대·최소 같으면 "피해 +X% 증가")
+    if (sameRange(has('item_maxdamage_percent'), has('item_mindamage_percent'))) {
+      const s = take('item_maxdamage_percent')!;
+      take('item_mindamage_percent');
+      add('strModEnhancedDamage', priority('item_maxdamage_percent'), [num(s)]);
+    }
+    // 최소·최대 피해: 보조(양손)·투척 피해는 같은 값이 함께 붙으므로 주 피해 하나만
+    for (const [pri, sec] of [['mindamage', 'secondary_mindamage'], ['maxdamage', 'secondary_maxdamage']] as const) {
+      const s2 = take(sec);
+      if (!has(pri) && s2) stats.push({ ...s2, stat: pri });
+    }
+    take('item_throw_mindamage');
+    take('item_throw_maxdamage');
+    if (has('mindamage') && has('maxdamage')) {
+      const lo = take('mindamage')!;
+      const hi = take('maxdamage')!;
+      if (lo.min === lo.max && hi.min === hi.max && lo.max === hi.max) add('strModMinDamage', priority('maxdamage'), [num(lo)]);
+      else add('strModMinDamageRange', priority('maxdamage'), [num(lo), num(hi)]);
+    }
+    // 원소 피해
+    for (const e of ELEMENT_DAMAGE) {
+      if (e.drop) take(e.drop);
+      if (!has(e.min) || !has(e.max)) continue;
+      const lo = take(e.min)!;
+      const hi = take(e.max)!;
+      if (lo.min === lo.max && hi.min === hi.max && lo.max === hi.max) add(e.single, priority(e.max), [num(lo)]);
+      else add(e.range, priority(e.max), [num(lo), num(hi)]);
+    }
+    // 독 피해: 내부값 × 지속 프레임 / 256, 지속 = 프레임 / 25 초
+    const plen = take('poisonlength');
+    if (has('poisonmaxdam') && plen && plen.max > 0) {
+      const lo = take('poisonmindam') ?? has('poisonmaxdam')!;
+      const hi = take('poisonmaxdam')!;
+      const shown = (v: number) => Math.round((v * plen.max) / 256);
+      const sec = Math.round(plen.max / 25);
+      const a = num({ min: shown(lo.min), max: shown(lo.max) });
+      const b = num({ min: shown(hi.min), max: shown(hi.max) });
+      if (lo.min === lo.max && hi.min === hi.max && lo.max === hi.max) add('strModPoisonDamage', priority('poisonmaxdam'), [a, num({ min: sec, max: sec })]);
+      else add('strModPoisonDamageRange', priority('poisonmaxdam'), [a, b, num({ min: sec, max: sec })]);
+    }
+    // 네 저항 / 네 능력치가 같으면 한 줄 (스탯 묶음 문구)
+    for (const group of [RESISTS, ATTRIBUTES]) {
+      const ss = group.map(has);
+      if (!ss.every((s) => sameRange(s, ss[0]))) continue;
+      const head = catalog.stat(group[0]!)?.group?.pos;
+      if (!head) continue;
+      group.forEach(take);
+      out.push({ priority: Math.max(...group.map(priority)), template: head, args: [num(ss[0]!)] });
+    }
+    const sockets = take('item_numsockets');
+    for (const s of stats) {
+      const l = statLine(s);
+      if (l) out.push({ ...l, name: officialStatLabel(catalog, s.stat, s.param) });
+    }
+    // 정렬: descpriority 내림차순 (같으면 원래 순서). 소켓은 게임처럼 맨 끝
+    const sorted = out.map((l, i) => [l, i] as const).sort((a, b) => b[0].priority - a[0].priority || a[1] - b[1]).map(([l]) => l);
+    const sock = str('Socketable');
+    if (sockets && sock) sorted.push({ priority: -1, template: sock, args: [num(sockets)] });
+
+    return sorted.map((l) => {
+      const lang = mode === 'en' ? 'en' : 'ko';
+      const spans = fillTemplate(l.template[lang], l.args, lang);
+      const text = spans.map((s) => s.text).join('');
+      const name = (l.name ?? optionName(l.template))[lang];
+      if (mode !== 'both') return { spans, text, name };
+      const full = fillTemplate(l.template.en, l.args, 'en').map((s) => s.text).join('');
+      return { spans, text, name, ...(full && full !== text ? { full } : {}) };
+    });
+  }
+
+  /** 네 저항 묶음의 정식 이름: "모든 저항" / "All Resistances" */
+  const allResistancesName = () => {
+    const template = catalog.stat(RESISTS[0]!)?.group?.pos;
+    return template && optionName(template);
+  };
+  const plainName = (key: string, fallback: LocalizedText): LocalizedText => {
+    const x = str(key) ?? fallback;
+    const cut = (v: string) => v.replace(/\s*\(.*\)$/, '').replace(/:.*$/, '');
+    return { ko: cut(x.ko), en: cut(x.en) };
+  };
+  /** 옵션이 아닌 조건의 정식 이름: 홈 있음·무형·방어력 */
+  const socketsName = () => plainName('Socketable', { ko: '홈 있음', en: 'Socketed' });
+  const etherealName = () => plainName('strethereal', { ko: '무형', en: 'Ethereal' });
+  const defenseName = () => plainName('ItemStats1h', { ko: '방어력', en: 'Defense' });
+
+  return { lines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, defenseName };
+}

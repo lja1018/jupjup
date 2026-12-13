@@ -13,6 +13,9 @@ export const devRuleStore: RuleStore = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(rules),
     });
-    if (!res.ok) throw new Error(`규칙 저장 실패: ${res.status}`);
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`규칙 저장 실패 (${res.status}): ${body}`);
+    }
   },
 };

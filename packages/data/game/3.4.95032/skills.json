@@ -1,0 +1,2882 @@
+[
+  {
+    "id": 6,
+    "skill": "Magic Arrow",
+    "name": {
+      "ko": "마법 화살",
+      "en": "Magic Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 1
+  },
+  {
+    "id": 7,
+    "skill": "Fire Arrow",
+    "name": {
+      "ko": "불꽃 화살",
+      "en": "Fire Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 1
+  },
+  {
+    "id": 8,
+    "skill": "Inner Sight",
+    "name": {
+      "ko": "내면의 시야",
+      "en": "Inner Sight"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 1
+  },
+  {
+    "id": 9,
+    "skill": "Critical Strike",
+    "name": {
+      "ko": "치명타",
+      "en": "Critical Strike"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 1
+  },
+  {
+    "id": 10,
+    "skill": "Jab",
+    "name": {
+      "ko": "찌르기",
+      "en": "Jab"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 1
+  },
+  {
+    "id": 11,
+    "skill": "Cold Arrow",
+    "name": {
+      "ko": "냉기 화살",
+      "en": "Cold Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 6
+  },
+  {
+    "id": 12,
+    "skill": "Multiple Shot",
+    "name": {
+      "ko": "다발 사격",
+      "en": "Multiple Shot"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 6
+  },
+  {
+    "id": 13,
+    "skill": "Dodge",
+    "name": {
+      "ko": "흘리기",
+      "en": "Dodge"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 6
+  },
+  {
+    "id": 14,
+    "skill": "Power Strike",
+    "name": {
+      "ko": "전기의 일격",
+      "en": "Power Strike"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 6
+  },
+  {
+    "id": 15,
+    "skill": "Poison Javelin",
+    "name": {
+      "ko": "맹독 투창",
+      "en": "Poison Javelin"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 6
+  },
+  {
+    "id": 16,
+    "skill": "Exploding Arrow",
+    "name": {
+      "ko": "폭발 화살",
+      "en": "Exploding Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 12
+  },
+  {
+    "id": 17,
+    "skill": "Slow Missiles",
+    "name": {
+      "ko": "투사체 감속",
+      "en": "Slow Missiles"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 12
+  },
+  {
+    "id": 18,
+    "skill": "Avoid",
+    "name": {
+      "ko": "회피",
+      "en": "Avoid"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 12
+  },
+  {
+    "id": 19,
+    "skill": "Impale",
+    "name": {
+      "ko": "꿰뚫기",
+      "en": "Impale"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 12
+  },
+  {
+    "id": 20,
+    "skill": "Lightning Bolt",
+    "name": {
+      "ko": "번갯불",
+      "en": "Lightning Bolt"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 12
+  },
+  {
+    "id": 21,
+    "skill": "Ice Arrow",
+    "name": {
+      "ko": "얼음 화살",
+      "en": "Ice Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 18
+  },
+  {
+    "id": 22,
+    "skill": "Guided Arrow",
+    "name": {
+      "ko": "유도 화살",
+      "en": "Guided Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 18
+  },
+  {
+    "id": 23,
+    "skill": "Penetrate",
+    "name": {
+      "ko": "간파",
+      "en": "Penetrate"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 18
+  },
+  {
+    "id": 24,
+    "skill": "Charged Strike",
+    "name": {
+      "ko": "전류의 일격",
+      "en": "Charged Strike"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 18
+  },
+  {
+    "id": 25,
+    "skill": "Plague Javelin",
+    "name": {
+      "ko": "역병 투창",
+      "en": "Plague Javelin"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 18
+  },
+  {
+    "id": 26,
+    "skill": "Strafe",
+    "name": {
+      "ko": "속사",
+      "en": "Strafe"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 24
+  },
+  {
+    "id": 27,
+    "skill": "Immolation Arrow",
+    "name": {
+      "ko": "점화 화살",
+      "en": "Immolation Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 24
+  },
+  {
+    "id": 28,
+    "skill": "Dopplezon",
+    "name": {
+      "ko": "미끼",
+      "en": "Decoy"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 24
+  },
+  {
+    "id": 29,
+    "skill": "Evade",
+    "name": {
+      "ko": "피하기",
+      "en": "Evade"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 24
+  },
+  {
+    "id": 30,
+    "skill": "Fend",
+    "name": {
+      "ko": "난격",
+      "en": "Fend"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 24
+  },
+  {
+    "id": 31,
+    "skill": "Freezing Arrow",
+    "name": {
+      "ko": "빙결 화살",
+      "en": "Freezing Arrow"
+    },
+    "classCode": "ama",
+    "tree": 1,
+    "tabParam": 0,
+    "reqLevel": 30
+  },
+  {
+    "id": 32,
+    "skill": "Valkyrie",
+    "name": {
+      "ko": "발키리",
+      "en": "Valkyrie"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 30
+  },
+  {
+    "id": 33,
+    "skill": "Pierce",
+    "name": {
+      "ko": "관통",
+      "en": "Pierce"
+    },
+    "classCode": "ama",
+    "tree": 2,
+    "tabParam": 1,
+    "reqLevel": 30
+  },
+  {
+    "id": 34,
+    "skill": "Lightning Strike",
+    "name": {
+      "ko": "번개의 일격",
+      "en": "Lightning Strike"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 30
+  },
+  {
+    "id": 35,
+    "skill": "Lightning Fury",
+    "name": {
+      "ko": "번개의 격노",
+      "en": "Lightning Fury"
+    },
+    "classCode": "ama",
+    "tree": 3,
+    "tabParam": 2,
+    "reqLevel": 30
+  },
+  {
+    "id": 36,
+    "skill": "Fire Bolt",
+    "name": {
+      "ko": "화염탄",
+      "en": "Fire Bolt"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 1
+  },
+  {
+    "id": 37,
+    "skill": "Warmth",
+    "name": {
+      "ko": "온기",
+      "en": "Warmth"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 1
+  },
+  {
+    "id": 38,
+    "skill": "Charged Bolt",
+    "name": {
+      "ko": "번개 줄기",
+      "en": "Charged Bolt"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 1
+  },
+  {
+    "id": 39,
+    "skill": "Ice Bolt",
+    "name": {
+      "ko": "얼음살",
+      "en": "Ice Bolt"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 1
+  },
+  {
+    "id": 40,
+    "skill": "Frozen Armor",
+    "name": {
+      "ko": "얼어붙은 갑옷",
+      "en": "Frozen Armor"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 1
+  },
+  {
+    "id": 41,
+    "skill": "Inferno",
+    "name": {
+      "ko": "지옥불",
+      "en": "Inferno"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 6
+  },
+  {
+    "id": 42,
+    "skill": "Static Field",
+    "name": {
+      "ko": "전자기장",
+      "en": "Static Field"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 6
+  },
+  {
+    "id": 43,
+    "skill": "Telekinesis",
+    "name": {
+      "ko": "염력",
+      "en": "Telekinesis"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 6
+  },
+  {
+    "id": 44,
+    "skill": "Frost Nova",
+    "name": {
+      "ko": "서릿발",
+      "en": "Frost Nova"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 6
+  },
+  {
+    "id": 45,
+    "skill": "Ice Blast",
+    "name": {
+      "ko": "얼음 작렬",
+      "en": "Ice Blast"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 6
+  },
+  {
+    "id": 46,
+    "skill": "Blaze",
+    "name": {
+      "ko": "불길",
+      "en": "Blaze"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 12
+  },
+  {
+    "id": 47,
+    "skill": "Fire Ball",
+    "name": {
+      "ko": "화염구",
+      "en": "Fire Ball"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 12
+  },
+  {
+    "id": 48,
+    "skill": "Nova",
+    "name": {
+      "ko": "번개 파장",
+      "en": "Nova"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 12
+  },
+  {
+    "id": 49,
+    "skill": "Lightning",
+    "name": {
+      "ko": "번개",
+      "en": "Lightning"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 12
+  },
+  {
+    "id": 50,
+    "skill": "Shiver Armor",
+    "name": {
+      "ko": "오한 갑옷",
+      "en": "Shiver Armor"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 12
+  },
+  {
+    "id": 51,
+    "skill": "Fire Wall",
+    "name": {
+      "ko": "화염벽",
+      "en": "Fire Wall"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 18
+  },
+  {
+    "id": 52,
+    "skill": "Enchant",
+    "name": {
+      "ko": "마법부여",
+      "en": "Enchant"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 18
+  },
+  {
+    "id": 53,
+    "skill": "Chain Lightning",
+    "name": {
+      "ko": "연쇄 번개",
+      "en": "Chain Lightning"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 18
+  },
+  {
+    "id": 54,
+    "skill": "Teleport",
+    "name": {
+      "ko": "순간이동",
+      "en": "Teleport"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 18
+  },
+  {
+    "id": 55,
+    "skill": "Glacial Spike",
+    "name": {
+      "ko": "빙하 가시",
+      "en": "Glacial Spike"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 18
+  },
+  {
+    "id": 56,
+    "skill": "Meteor",
+    "name": {
+      "ko": "운석 낙하",
+      "en": "Meteor"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 24
+  },
+  {
+    "id": 57,
+    "skill": "Thunder Storm",
+    "name": {
+      "ko": "뇌우",
+      "en": "Thunder Storm"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 24
+  },
+  {
+    "id": 58,
+    "skill": "Energy Shield",
+    "name": {
+      "ko": "마력 보호막",
+      "en": "Energy Shield"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 24
+  },
+  {
+    "id": 59,
+    "skill": "Blizzard",
+    "name": {
+      "ko": "눈보라",
+      "en": "Blizzard"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 24
+  },
+  {
+    "id": 60,
+    "skill": "Chilling Armor",
+    "name": {
+      "ko": "냉기 갑옷",
+      "en": "Chilling Armor"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 24
+  },
+  {
+    "id": 61,
+    "skill": "Fire Mastery",
+    "name": {
+      "ko": "화염 숙련",
+      "en": "Fire Mastery"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 30
+  },
+  {
+    "id": 62,
+    "skill": "Hydra",
+    "name": {
+      "ko": "히드라",
+      "en": "Hydra"
+    },
+    "classCode": "sor",
+    "tree": 1,
+    "tabParam": 3,
+    "reqLevel": 30
+  },
+  {
+    "id": 63,
+    "skill": "Lightning Mastery",
+    "name": {
+      "ko": "번개 숙련",
+      "en": "Lightning Mastery"
+    },
+    "classCode": "sor",
+    "tree": 2,
+    "tabParam": 4,
+    "reqLevel": 30
+  },
+  {
+    "id": 64,
+    "skill": "Frozen Orb",
+    "name": {
+      "ko": "얼음 보주",
+      "en": "Frozen Orb"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 30
+  },
+  {
+    "id": 65,
+    "skill": "Cold Mastery",
+    "name": {
+      "ko": "냉기 숙련",
+      "en": "Cold Mastery"
+    },
+    "classCode": "sor",
+    "tree": 3,
+    "tabParam": 5,
+    "reqLevel": 30
+  },
+  {
+    "id": 66,
+    "skill": "Amplify Damage",
+    "name": {
+      "ko": "피해 증폭",
+      "en": "Amplify Damage"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 1
+  },
+  {
+    "id": 67,
+    "skill": "Teeth",
+    "name": {
+      "ko": "이빨",
+      "en": "Teeth"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 1
+  },
+  {
+    "id": 68,
+    "skill": "Bone Armor",
+    "name": {
+      "ko": "뼈 갑옷",
+      "en": "Bone Armor"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 1
+  },
+  {
+    "id": 69,
+    "skill": "Skeleton Mastery",
+    "name": {
+      "ko": "해골 숙련",
+      "en": "Skeleton Mastery"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 1
+  },
+  {
+    "id": 70,
+    "skill": "Raise Skeleton",
+    "name": {
+      "ko": "해골 되살리기",
+      "en": "Raise Skeleton"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 1
+  },
+  {
+    "id": 71,
+    "skill": "Dim Vision",
+    "name": {
+      "ko": "시야 흐리기",
+      "en": "Dim Vision"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 6
+  },
+  {
+    "id": 72,
+    "skill": "Weaken",
+    "name": {
+      "ko": "약화",
+      "en": "Weaken"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 6
+  },
+  {
+    "id": 73,
+    "skill": "Poison Dagger",
+    "name": {
+      "ko": "맹독 단도",
+      "en": "Poison Dagger"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 6
+  },
+  {
+    "id": 74,
+    "skill": "Corpse Explosion",
+    "name": {
+      "ko": "시체 폭발",
+      "en": "Corpse Explosion"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 6
+  },
+  {
+    "id": 75,
+    "skill": "Clay Golem",
+    "name": {
+      "ko": "점토 골렘",
+      "en": "Clay Golem"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 6
+  },
+  {
+    "id": 76,
+    "skill": "Iron Maiden",
+    "name": {
+      "ko": "가시 박힌 철관",
+      "en": "Iron Maiden"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 12
+  },
+  {
+    "id": 77,
+    "skill": "Terror",
+    "name": {
+      "ko": "공포",
+      "en": "Terror"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 12
+  },
+  {
+    "id": 78,
+    "skill": "Bone Wall",
+    "name": {
+      "ko": "뼈의 벽",
+      "en": "Bone Wall"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 12
+  },
+  {
+    "id": 79,
+    "skill": "Golem Mastery",
+    "name": {
+      "ko": "골렘 숙련",
+      "en": "Golem Mastery"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 12
+  },
+  {
+    "id": 80,
+    "skill": "Raise Skeletal Mage",
+    "name": {
+      "ko": "해골 마법학자 되살리기",
+      "en": "Raise Skeletal Mage"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 12
+  },
+  {
+    "id": 81,
+    "skill": "Confuse",
+    "name": {
+      "ko": "혼란",
+      "en": "Confuse"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 18
+  },
+  {
+    "id": 82,
+    "skill": "Life Tap",
+    "name": {
+      "ko": "생명력 추출",
+      "en": "Life Tap"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 18
+  },
+  {
+    "id": 83,
+    "skill": "Poison Explosion",
+    "name": {
+      "ko": "맹독 폭발",
+      "en": "Poison Explosion"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 18
+  },
+  {
+    "id": 84,
+    "skill": "Bone Spear",
+    "name": {
+      "ko": "뼈 창",
+      "en": "Bone Spear"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 18
+  },
+  {
+    "id": 85,
+    "skill": "BloodGolem",
+    "name": {
+      "ko": "피 골렘",
+      "en": "Blood Golem"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 18
+  },
+  {
+    "id": 86,
+    "skill": "Attract",
+    "name": {
+      "ko": "유혹",
+      "en": "Attract"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 24
+  },
+  {
+    "id": 87,
+    "skill": "Decrepify",
+    "name": {
+      "ko": "노화",
+      "en": "Decrepify"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 24
+  },
+  {
+    "id": 88,
+    "skill": "Bone Prison",
+    "name": {
+      "ko": "뼈 감옥",
+      "en": "Bone Prison"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 24
+  },
+  {
+    "id": 89,
+    "skill": "Summon Resist",
+    "name": {
+      "ko": "소환수 저항",
+      "en": "Summon Resist"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 24
+  },
+  {
+    "id": 90,
+    "skill": "IronGolem",
+    "name": {
+      "ko": "강철 골렘",
+      "en": "Iron Golem"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 24
+  },
+  {
+    "id": 91,
+    "skill": "Lower Resist",
+    "name": {
+      "ko": "저항 감소",
+      "en": "Lower Resist"
+    },
+    "classCode": "nec",
+    "tree": 1,
+    "tabParam": 6,
+    "reqLevel": 30
+  },
+  {
+    "id": 92,
+    "skill": "Poison Nova",
+    "name": {
+      "ko": "맹독 확산",
+      "en": "Poison Nova"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 30
+  },
+  {
+    "id": 93,
+    "skill": "Bone Spirit",
+    "name": {
+      "ko": "뼈 영혼",
+      "en": "Bone Spirit"
+    },
+    "classCode": "nec",
+    "tree": 2,
+    "tabParam": 7,
+    "reqLevel": 30
+  },
+  {
+    "id": 94,
+    "skill": "FireGolem",
+    "name": {
+      "ko": "화염 골렘",
+      "en": "Fire Golem"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 30
+  },
+  {
+    "id": 95,
+    "skill": "Revive",
+    "name": {
+      "ko": "부활",
+      "en": "Revive"
+    },
+    "classCode": "nec",
+    "tree": 3,
+    "tabParam": 8,
+    "reqLevel": 30
+  },
+  {
+    "id": 96,
+    "skill": "Sacrifice",
+    "name": {
+      "ko": "희생",
+      "en": "Sacrifice"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 1
+  },
+  {
+    "id": 97,
+    "skill": "Smite",
+    "name": {
+      "ko": "강타",
+      "en": "Smite"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 1
+  },
+  {
+    "id": 98,
+    "skill": "Might",
+    "name": {
+      "ko": "위세",
+      "en": "Might"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 1
+  },
+  {
+    "id": 99,
+    "skill": "Prayer",
+    "name": {
+      "ko": "기도",
+      "en": "Prayer"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 1
+  },
+  {
+    "id": 100,
+    "skill": "Resist Fire",
+    "name": {
+      "ko": "화염 저항",
+      "en": "Resist Fire"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 1
+  },
+  {
+    "id": 101,
+    "skill": "Holy Bolt",
+    "name": {
+      "ko": "신성한 빛줄기",
+      "en": "Holy Bolt"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 6
+  },
+  {
+    "id": 102,
+    "skill": "Holy Fire",
+    "name": {
+      "ko": "신성한 불꽃",
+      "en": "Holy Fire"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 6
+  },
+  {
+    "id": 103,
+    "skill": "Thorns",
+    "name": {
+      "ko": "가시",
+      "en": "Thorns"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 6
+  },
+  {
+    "id": 104,
+    "skill": "Defiance",
+    "name": {
+      "ko": "인내",
+      "en": "Defiance"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 6
+  },
+  {
+    "id": 105,
+    "skill": "Resist Cold",
+    "name": {
+      "ko": "냉기 저항",
+      "en": "Resist Cold"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 6
+  },
+  {
+    "id": 106,
+    "skill": "Zeal",
+    "name": {
+      "ko": "열의",
+      "en": "Zeal"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 12
+  },
+  {
+    "id": 107,
+    "skill": "Charge",
+    "name": {
+      "ko": "돌진",
+      "en": "Charge"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 12
+  },
+  {
+    "id": 108,
+    "skill": "Blessed Aim",
+    "name": {
+      "ko": "축복받은 조준",
+      "en": "Blessed Aim"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 12
+  },
+  {
+    "id": 109,
+    "skill": "Cleansing",
+    "name": {
+      "ko": "정화",
+      "en": "Cleansing"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 12
+  },
+  {
+    "id": 110,
+    "skill": "Resist Lightning",
+    "name": {
+      "ko": "번개 저항",
+      "en": "Resist Lightning"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 12
+  },
+  {
+    "id": 111,
+    "skill": "Vengeance",
+    "name": {
+      "ko": "복수",
+      "en": "Vengeance"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 18
+  },
+  {
+    "id": 112,
+    "skill": "Blessed Hammer",
+    "name": {
+      "ko": "축복받은 망치",
+      "en": "Blessed Hammer"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 18
+  },
+  {
+    "id": 113,
+    "skill": "Concentration",
+    "name": {
+      "ko": "집중",
+      "en": "Concentration"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 18
+  },
+  {
+    "id": 114,
+    "skill": "Holy Freeze",
+    "name": {
+      "ko": "신성한 빙결",
+      "en": "Holy Freeze"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 18
+  },
+  {
+    "id": 115,
+    "skill": "Vigor",
+    "name": {
+      "ko": "원기",
+      "en": "Vigor"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 18
+  },
+  {
+    "id": 116,
+    "skill": "Conversion",
+    "name": {
+      "ko": "전향",
+      "en": "Conversion"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 24
+  },
+  {
+    "id": 117,
+    "skill": "Holy Shield",
+    "name": {
+      "ko": "신성한 방패",
+      "en": "Holy Shield"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 24
+  },
+  {
+    "id": 118,
+    "skill": "Holy Shock",
+    "name": {
+      "ko": "신성한 충격",
+      "en": "Holy Shock"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 24
+  },
+  {
+    "id": 119,
+    "skill": "Sanctuary",
+    "name": {
+      "ko": "성역",
+      "en": "Sanctuary"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 24
+  },
+  {
+    "id": 120,
+    "skill": "Meditation",
+    "name": {
+      "ko": "명상",
+      "en": "Meditation"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 24
+  },
+  {
+    "id": 121,
+    "skill": "Fist of the Heavens",
+    "name": {
+      "ko": "천상의 주먹",
+      "en": "Fist of the Heavens"
+    },
+    "classCode": "pal",
+    "tree": 1,
+    "tabParam": 9,
+    "reqLevel": 30
+  },
+  {
+    "id": 122,
+    "skill": "Fanaticism",
+    "name": {
+      "ko": "광신",
+      "en": "Fanaticism"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 30
+  },
+  {
+    "id": 123,
+    "skill": "Conviction",
+    "name": {
+      "ko": "선고",
+      "en": "Conviction"
+    },
+    "classCode": "pal",
+    "tree": 2,
+    "tabParam": 10,
+    "reqLevel": 30
+  },
+  {
+    "id": 124,
+    "skill": "Redemption",
+    "name": {
+      "ko": "속죄",
+      "en": "Redemption"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 30
+  },
+  {
+    "id": 125,
+    "skill": "Salvation",
+    "name": {
+      "ko": "구원",
+      "en": "Salvation"
+    },
+    "classCode": "pal",
+    "tree": 3,
+    "tabParam": 11,
+    "reqLevel": 30
+  },
+  {
+    "id": 126,
+    "skill": "Bash",
+    "name": {
+      "ko": "강격",
+      "en": "Bash"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 1
+  },
+  {
+    "id": 127,
+    "skill": "Blade Mastery",
+    "name": {
+      "ko": "칼 숙련",
+      "en": "Blade Mastery"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 1
+  },
+  {
+    "id": 128,
+    "skill": "Axe Mastery",
+    "name": {
+      "ko": "도끼 숙련",
+      "en": "Axe Mastery"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 1
+  },
+  {
+    "id": 129,
+    "skill": "Mace Mastery",
+    "name": {
+      "ko": "철퇴 숙련",
+      "en": "Mace Mastery"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 1
+  },
+  {
+    "id": 130,
+    "skill": "Howl",
+    "name": {
+      "ko": "포효",
+      "en": "Howl"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 1
+  },
+  {
+    "id": 131,
+    "skill": "Find Potion",
+    "name": {
+      "ko": "물약 발견",
+      "en": "Find Potion"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 1
+  },
+  {
+    "id": 132,
+    "skill": "Leap",
+    "name": {
+      "ko": "도약",
+      "en": "Leap"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 6
+  },
+  {
+    "id": 133,
+    "skill": "Double Swing",
+    "name": {
+      "ko": "이중 타격",
+      "en": "Double Swing"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 6
+  },
+  {
+    "id": 134,
+    "skill": "Pole Arm Mastery",
+    "name": {
+      "ko": "미늘창 숙련",
+      "en": "Polearm Mastery"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 6
+  },
+  {
+    "id": 135,
+    "skill": "Throwing Mastery",
+    "name": {
+      "ko": "투척 숙련",
+      "en": "Throwing Mastery"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 6
+  },
+  {
+    "id": 136,
+    "skill": "Spear Mastery",
+    "name": {
+      "ko": "창 숙련",
+      "en": "Spear Mastery"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 6
+  },
+  {
+    "id": 137,
+    "skill": "Taunt",
+    "name": {
+      "ko": "도발",
+      "en": "Taunt"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 6
+  },
+  {
+    "id": 138,
+    "skill": "Shout",
+    "name": {
+      "ko": "외침",
+      "en": "Shout"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 6
+  },
+  {
+    "id": 139,
+    "skill": "Stun",
+    "name": {
+      "ko": "기절",
+      "en": "Stun"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 12
+  },
+  {
+    "id": 140,
+    "skill": "Double Throw",
+    "name": {
+      "ko": "이중 투척",
+      "en": "Double Throw"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 12
+  },
+  {
+    "id": 141,
+    "skill": "Increased Stamina",
+    "name": {
+      "ko": "지구력 증가",
+      "en": "Increased Stamina"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 12
+  },
+  {
+    "id": 142,
+    "skill": "Find Item",
+    "name": {
+      "ko": "아이템 발견",
+      "en": "Find Item"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 12
+  },
+  {
+    "id": 143,
+    "skill": "Leap Attack",
+    "name": {
+      "ko": "도약 공격",
+      "en": "Leap Attack"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 18
+  },
+  {
+    "id": 144,
+    "skill": "Concentrate",
+    "name": {
+      "ko": "집중 공격",
+      "en": "Concentrate"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 18
+  },
+  {
+    "id": 145,
+    "skill": "Iron Skin",
+    "name": {
+      "ko": "철갑 피부",
+      "en": "Iron Skin"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 18
+  },
+  {
+    "id": 146,
+    "skill": "Battle Cry",
+    "name": {
+      "ko": "전투의 함성",
+      "en": "Battle Cry"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 18
+  },
+  {
+    "id": 147,
+    "skill": "Frenzy",
+    "name": {
+      "ko": "광분",
+      "en": "Frenzy"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 24
+  },
+  {
+    "id": 148,
+    "skill": "Increased Speed",
+    "name": {
+      "ko": "속도 증가",
+      "en": "Increased Speed"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 24
+  },
+  {
+    "id": 149,
+    "skill": "Battle Orders",
+    "name": {
+      "ko": "전투 지시",
+      "en": "Battle Orders"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 24
+  },
+  {
+    "id": 150,
+    "skill": "Grim Ward",
+    "name": {
+      "ko": "섬뜩한 호신부",
+      "en": "Grim Ward"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 24
+  },
+  {
+    "id": 151,
+    "skill": "Whirlwind",
+    "name": {
+      "ko": "소용돌이",
+      "en": "Whirlwind"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 30
+  },
+  {
+    "id": 152,
+    "skill": "Berserk",
+    "name": {
+      "ko": "광폭화",
+      "en": "Berserk"
+    },
+    "classCode": "bar",
+    "tree": 1,
+    "tabParam": 12,
+    "reqLevel": 30
+  },
+  {
+    "id": 153,
+    "skill": "Natural Resistance",
+    "name": {
+      "ko": "타고난 저항",
+      "en": "Natural Resistance"
+    },
+    "classCode": "bar",
+    "tree": 2,
+    "tabParam": 13,
+    "reqLevel": 30
+  },
+  {
+    "id": 154,
+    "skill": "War Cry",
+    "name": {
+      "ko": "전장의 함성",
+      "en": "War Cry"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 30
+  },
+  {
+    "id": 155,
+    "skill": "Battle Command",
+    "name": {
+      "ko": "전투 명령",
+      "en": "Battle Command"
+    },
+    "classCode": "bar",
+    "tree": 3,
+    "tabParam": 14,
+    "reqLevel": 30
+  },
+  {
+    "id": 221,
+    "skill": "Raven",
+    "name": {
+      "ko": "큰까마귀",
+      "en": "Raven"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 1
+  },
+  {
+    "id": 222,
+    "skill": "Plague Poppy",
+    "name": {
+      "ko": "맹독 덩굴",
+      "en": "Poison Creeper"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 1
+  },
+  {
+    "id": 223,
+    "skill": "Wearwolf",
+    "name": {
+      "ko": "늑대인간",
+      "en": "Werewolf"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 1
+  },
+  {
+    "id": 224,
+    "skill": "Shape Shifting",
+    "name": {
+      "ko": "변신술",
+      "en": "Lycanthropy"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 1
+  },
+  {
+    "id": 225,
+    "skill": "Firestorm",
+    "name": {
+      "ko": "화염폭풍",
+      "en": "Firestorm"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 1
+  },
+  {
+    "id": 226,
+    "skill": "Oak Sage",
+    "name": {
+      "ko": "참나무 현자",
+      "en": "Oak Sage"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 6
+  },
+  {
+    "id": 227,
+    "skill": "Summon Spirit Wolf",
+    "name": {
+      "ko": "영혼 늑대 소환",
+      "en": "Summon Spirit Wolf"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 6
+  },
+  {
+    "id": 228,
+    "skill": "Wearbear",
+    "name": {
+      "ko": "곰인간",
+      "en": "Werebear"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 6
+  },
+  {
+    "id": 229,
+    "skill": "Molten Boulder",
+    "name": {
+      "ko": "타오르는 바위",
+      "en": "Molten Boulder"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 6
+  },
+  {
+    "id": 230,
+    "skill": "Arctic Blast",
+    "name": {
+      "ko": "극지 돌풍",
+      "en": "Arctic Blast"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 6
+  },
+  {
+    "id": 231,
+    "skill": "Cycle of Life",
+    "name": {
+      "ko": "청소부 덩굴",
+      "en": "Carrion Vine"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 12
+  },
+  {
+    "id": 232,
+    "skill": "Feral Rage",
+    "name": {
+      "ko": "흉포한 격노",
+      "en": "Feral Rage"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 12
+  },
+  {
+    "id": 233,
+    "skill": "Maul",
+    "name": {
+      "ko": "후려치기",
+      "en": "Maul"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 12
+  },
+  {
+    "id": 234,
+    "skill": "Eruption",
+    "name": {
+      "ko": "균열",
+      "en": "Fissure"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 12
+  },
+  {
+    "id": 235,
+    "skill": "Cyclone Armor",
+    "name": {
+      "ko": "회오리 갑옷",
+      "en": "Cyclone Armor"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 12
+  },
+  {
+    "id": 236,
+    "skill": "Heart of Wolverine",
+    "name": {
+      "ko": "울버린의 심장",
+      "en": "Heart of Wolverine"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 18
+  },
+  {
+    "id": 237,
+    "skill": "Summon Fenris",
+    "name": {
+      "ko": "광포한 늑대 소환",
+      "en": "Summon Dire Wolf"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 18
+  },
+  {
+    "id": 238,
+    "skill": "Rabies",
+    "name": {
+      "ko": "광견병",
+      "en": "Rabies"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 18
+  },
+  {
+    "id": 239,
+    "skill": "Fire Claws",
+    "name": {
+      "ko": "화염 발톱",
+      "en": "Fire Claws"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 18
+  },
+  {
+    "id": 240,
+    "skill": "Twister",
+    "name": {
+      "ko": "돌개바람",
+      "en": "Twister"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 18
+  },
+  {
+    "id": 241,
+    "skill": "Vines",
+    "name": {
+      "ko": "태양의 덩굴",
+      "en": "Solar Creeper"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 24
+  },
+  {
+    "id": 242,
+    "skill": "Hunger",
+    "name": {
+      "ko": "굶주림",
+      "en": "Hunger"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 24
+  },
+  {
+    "id": 243,
+    "skill": "Shock Wave",
+    "name": {
+      "ko": "충격파",
+      "en": "Shock Wave"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 24
+  },
+  {
+    "id": 244,
+    "skill": "Volcano",
+    "name": {
+      "ko": "화산",
+      "en": "Volcano"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 24
+  },
+  {
+    "id": 245,
+    "skill": "Tornado",
+    "name": {
+      "ko": "회오리바람",
+      "en": "Tornado"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 24
+  },
+  {
+    "id": 246,
+    "skill": "Spirit of Barbs",
+    "name": {
+      "ko": "가시의 영혼",
+      "en": "Spirit of Barbs"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 30
+  },
+  {
+    "id": 247,
+    "skill": "Summon Grizzly",
+    "name": {
+      "ko": "회색곰 소환",
+      "en": "Summon Grizzly"
+    },
+    "classCode": "dru",
+    "tree": 1,
+    "tabParam": 15,
+    "reqLevel": 30
+  },
+  {
+    "id": 248,
+    "skill": "Fury",
+    "name": {
+      "ko": "분노",
+      "en": "Fury"
+    },
+    "classCode": "dru",
+    "tree": 2,
+    "tabParam": 16,
+    "reqLevel": 30
+  },
+  {
+    "id": 249,
+    "skill": "Armageddon",
+    "name": {
+      "ko": "아마겟돈",
+      "en": "Armageddon"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 30
+  },
+  {
+    "id": 250,
+    "skill": "Hurricane",
+    "name": {
+      "ko": "허리케인",
+      "en": "Hurricane"
+    },
+    "classCode": "dru",
+    "tree": 3,
+    "tabParam": 17,
+    "reqLevel": 30
+  },
+  {
+    "id": 251,
+    "skill": "Fire Trauma",
+    "name": {
+      "ko": "화염 작렬",
+      "en": "Fire Blast"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 1
+  },
+  {
+    "id": 252,
+    "skill": "Claw Mastery",
+    "name": {
+      "ko": "손톱 숙련",
+      "en": "Claw Mastery"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 1
+  },
+  {
+    "id": 253,
+    "skill": "Psychic Hammer",
+    "name": {
+      "ko": "정신의 망치",
+      "en": "Psychic Hammer"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 1
+  },
+  {
+    "id": 254,
+    "skill": "Tiger Strike",
+    "name": {
+      "ko": "호랑이 일격",
+      "en": "Tiger Strike"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 1
+  },
+  {
+    "id": 255,
+    "skill": "Dragon Talon",
+    "name": {
+      "ko": "용의 발톱",
+      "en": "Dragon Talon"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 1
+  },
+  {
+    "id": 256,
+    "skill": "Shock Field",
+    "name": {
+      "ko": "감전 그물",
+      "en": "Shock Web"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 6
+  },
+  {
+    "id": 257,
+    "skill": "Blade Sentinel",
+    "name": {
+      "ko": "파수꾼의 칼날",
+      "en": "Blade Sentinel"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 6
+  },
+  {
+    "id": 258,
+    "skill": "Quickness",
+    "name": {
+      "ko": "폭발적인 속도",
+      "en": "Burst of Speed"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 6
+  },
+  {
+    "id": 259,
+    "skill": "Fists of Fire",
+    "name": {
+      "ko": "화염의 주먹",
+      "en": "Fists of Fire"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 6
+  },
+  {
+    "id": 260,
+    "skill": "Dragon Claw",
+    "name": {
+      "ko": "용의 손톱",
+      "en": "Dragon Claw"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 6
+  },
+  {
+    "id": 261,
+    "skill": "Charged Bolt Sentry",
+    "name": {
+      "ko": "번개 줄기 파수기",
+      "en": "Charged Bolt Sentry"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 12
+  },
+  {
+    "id": 262,
+    "skill": "Wake of Fire Sentry",
+    "name": {
+      "ko": "불의 파동",
+      "en": "Wake of Fire"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 12
+  },
+  {
+    "id": 263,
+    "skill": "Weapon Block",
+    "name": {
+      "ko": "무기 막기",
+      "en": "Weapon Block"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 12
+  },
+  {
+    "id": 264,
+    "skill": "Cloak of Shadows",
+    "name": {
+      "ko": "그림자 망토",
+      "en": "Cloak of Shadows"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 12
+  },
+  {
+    "id": 265,
+    "skill": "Cobra Strike",
+    "name": {
+      "ko": "코브라 일격",
+      "en": "Cobra Strike"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 12
+  },
+  {
+    "id": 266,
+    "skill": "Blade Fury",
+    "name": {
+      "ko": "분노의 칼날",
+      "en": "Blade Fury"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 18
+  },
+  {
+    "id": 267,
+    "skill": "Fade",
+    "name": {
+      "ko": "흐리기",
+      "en": "Fade"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 18
+  },
+  {
+    "id": 268,
+    "skill": "Shadow Warrior",
+    "name": {
+      "ko": "그림자 전사",
+      "en": "Shadow Warrior"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 18
+  },
+  {
+    "id": 269,
+    "skill": "Claws of Thunder",
+    "name": {
+      "ko": "천둥의 손톱",
+      "en": "Claws of Thunder"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 18
+  },
+  {
+    "id": 270,
+    "skill": "Dragon Tail",
+    "name": {
+      "ko": "용의 꼬리",
+      "en": "Dragon Tail"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 18
+  },
+  {
+    "id": 271,
+    "skill": "Lightning Sentry",
+    "name": {
+      "ko": "번개 파수기",
+      "en": "Lightning Sentry"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 24
+  },
+  {
+    "id": 272,
+    "skill": "Inferno Sentry",
+    "name": {
+      "ko": "지옥불의 파동",
+      "en": "Wake of Inferno"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 24
+  },
+  {
+    "id": 273,
+    "skill": "Mind Blast",
+    "name": {
+      "ko": "정신 폭발",
+      "en": "Mind Blast"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 24
+  },
+  {
+    "id": 274,
+    "skill": "Blades of Ice",
+    "name": {
+      "ko": "얼음 칼날",
+      "en": "Blades of Ice"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 24
+  },
+  {
+    "id": 275,
+    "skill": "Dragon Flight",
+    "name": {
+      "ko": "용의 비상",
+      "en": "Dragon Flight"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 24
+  },
+  {
+    "id": 276,
+    "skill": "Death Sentry",
+    "name": {
+      "ko": "죽음 파수기",
+      "en": "Death Sentry"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 30
+  },
+  {
+    "id": 277,
+    "skill": "Blade Shield",
+    "name": {
+      "ko": "칼날 방패",
+      "en": "Blade Shield"
+    },
+    "classCode": "ass",
+    "tree": 1,
+    "tabParam": 18,
+    "reqLevel": 30
+  },
+  {
+    "id": 278,
+    "skill": "Venom",
+    "name": {
+      "ko": "맹독",
+      "en": "Venom"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 30
+  },
+  {
+    "id": 279,
+    "skill": "Shadow Master",
+    "name": {
+      "ko": "그림자 달인",
+      "en": "Shadow Master"
+    },
+    "classCode": "ass",
+    "tree": 2,
+    "tabParam": 19,
+    "reqLevel": 30
+  },
+  {
+    "id": 280,
+    "skill": "Royal Strike",
+    "name": {
+      "ko": "불사조 일격",
+      "en": "Phoenix Strike"
+    },
+    "classCode": "ass",
+    "tree": 3,
+    "tabParam": 20,
+    "reqLevel": 30
+  },
+  {
+    "id": 373,
+    "skill": "Summon Goatman",
+    "name": {
+      "ko": "염소인간 소환",
+      "en": "Summon Goatman"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 1
+  },
+  {
+    "id": 374,
+    "skill": "Demonic Mastery",
+    "name": {
+      "ko": "악마 숙련",
+      "en": "Demonic Mastery"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 1
+  },
+  {
+    "id": 375,
+    "skill": "Death Mark",
+    "name": {
+      "ko": "죽음의 징표",
+      "en": "Death Mark"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 6
+  },
+  {
+    "id": 376,
+    "skill": "Summon Tainted",
+    "name": {
+      "ko": "오염된 자 소환",
+      "en": "Summon Tainted"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 12
+  },
+  {
+    "id": 377,
+    "skill": "Summon Defiler",
+    "name": {
+      "ko": "파멸자 소환",
+      "en": "Summon Defiler"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 18
+  },
+  {
+    "id": 378,
+    "skill": "Blood Oath",
+    "name": {
+      "ko": "피의 맹세",
+      "en": "Blood Oath"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 6
+  },
+  {
+    "id": 379,
+    "skill": "Engorge",
+    "name": {
+      "ko": "포식",
+      "en": "Engorge"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 24
+  },
+  {
+    "id": 380,
+    "skill": "Blood Boil",
+    "name": {
+      "ko": "끓는 피",
+      "en": "Blood Boil"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 18
+  },
+  {
+    "id": 381,
+    "skill": "Consume",
+    "name": {
+      "ko": "소모",
+      "en": "Consume"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 30
+  },
+  {
+    "id": 382,
+    "skill": "Bind Demon",
+    "name": {
+      "ko": "악마 속박",
+      "en": "Bind Demon"
+    },
+    "classCode": "war",
+    "tree": 1,
+    "tabParam": 21,
+    "reqLevel": 30
+  },
+  {
+    "id": 383,
+    "skill": "Levitate",
+    "name": {
+      "ko": "공중 부양 숙련",
+      "en": "Levitation Mastery"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 1
+  },
+  {
+    "id": 384,
+    "skill": "Eldritch Blast",
+    "name": {
+      "ko": "기괴한 작렬",
+      "en": "Eldritch Blast"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 24
+  },
+  {
+    "id": 385,
+    "skill": "Hex Bane",
+    "name": {
+      "ko": "주술: 재앙",
+      "en": "Hex: Bane"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 1
+  },
+  {
+    "id": 386,
+    "skill": "Hex Siphon",
+    "name": {
+      "ko": "주술: 흡수",
+      "en": "Hex: Siphon"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 24
+  },
+  {
+    "id": 387,
+    "skill": "Psychic Ward",
+    "name": {
+      "ko": "정신 결계",
+      "en": "Psychic Ward"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 18
+  },
+  {
+    "id": 388,
+    "skill": "Echoing Strike",
+    "name": {
+      "ko": "메아리치는 타격",
+      "en": "Echoing Strike"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 12
+  },
+  {
+    "id": 389,
+    "skill": "Hex Purge",
+    "name": {
+      "ko": "주술: 처단",
+      "en": "Hex: Purge"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 12
+  },
+  {
+    "id": 390,
+    "skill": "Blade Warp",
+    "name": {
+      "ko": "칼날 이동",
+      "en": "Blade Warp"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 18
+  },
+  {
+    "id": 391,
+    "skill": "Cleave",
+    "name": {
+      "ko": "가르기",
+      "en": "Cleave"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 6
+  },
+  {
+    "id": 392,
+    "skill": "Mirrored Blades",
+    "name": {
+      "ko": "거울상 칼날",
+      "en": "Mirrored Blades"
+    },
+    "classCode": "war",
+    "tree": 2,
+    "tabParam": 22,
+    "reqLevel": 30
+  },
+  {
+    "id": 393,
+    "skill": "Sigil Lethargy",
+    "name": {
+      "ko": "인장: 무기력",
+      "en": "Sigil: Lethargy"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 6
+  },
+  {
+    "id": 394,
+    "skill": "Ring of Fire",
+    "name": {
+      "ko": "화염 고리",
+      "en": "Ring of Fire"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 6
+  },
+  {
+    "id": 395,
+    "skill": "Miasma Bolt",
+    "name": {
+      "ko": "독기 볼트",
+      "en": "Miasma Bolt"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 1
+  },
+  {
+    "id": 396,
+    "skill": "Sigil Rancor",
+    "name": {
+      "ko": "인장: 울분",
+      "en": "Sigil: Rancor"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 12
+  },
+  {
+    "id": 397,
+    "skill": "Enhanced Entropy",
+    "name": {
+      "ko": "향상된 엔트로피",
+      "en": "Enhanced Entropy"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 24
+  },
+  {
+    "id": 398,
+    "skill": "Flame Wave",
+    "name": {
+      "ko": "화염 파도",
+      "en": "Flame Wave"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 18
+  },
+  {
+    "id": 399,
+    "skill": "Miasma Chains",
+    "name": {
+      "ko": "독기 사슬",
+      "en": "Miasma Chain"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 12
+  },
+  {
+    "id": 400,
+    "skill": "Sigil Death",
+    "name": {
+      "ko": "인장: 죽음",
+      "en": "Sigil: Death"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 24
+  },
+  {
+    "id": 401,
+    "skill": "Apocalypse",
+    "name": {
+      "ko": "종말",
+      "en": "Apocalypse"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 30
+  },
+  {
+    "id": 402,
+    "skill": "Abyss",
+    "name": {
+      "ko": "심연",
+      "en": "Abyss"
+    },
+    "classCode": "war",
+    "tree": 3,
+    "tabParam": 23,
+    "reqLevel": 30
+  }
+]

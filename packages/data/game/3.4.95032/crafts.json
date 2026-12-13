@@ -1,0 +1,1829 @@
+[
+  {
+    "id": "c64",
+    "description": "1 Magic Full Helm + 1 Jewel + 1 Ith Rune + 1 Perfect Sapphire -> Hit Power Helm",
+    "inputs": [
+      {
+        "code": "fhl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r06",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 7
+      },
+      {
+        "property": "ac-miss",
+        "min": 25,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "id": "c65",
+    "description": "1 Magic Chain Boots + 1 Jewel + 1 Ral Rune + 1 Perfect Sapphire -> Hit Power Boots",
+    "inputs": [
+      {
+        "code": "mbt",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r08",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 7
+      },
+      {
+        "property": "ac-hth",
+        "min": 25,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "c66",
+    "description": "1 Magic Chain Gloves + 1 Jewel + 1 Ort Rune + 1 Perfect Sapphire -> Hit Power Gloves",
+    "inputs": [
+      {
+        "code": "mgl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r09",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 7
+      },
+      {
+        "property": "knock",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "c67",
+    "description": "1 Magic Heavy Belt + 1 Jewel + 1 Tal Rune + 1 Perfect Sapphire -> Hit Power Belt",
+    "inputs": [
+      {
+        "code": "tbl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r07",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 7
+      },
+      {
+        "property": "dmg-to-mana",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c68",
+    "description": "1 Magic Gothic Shield + 1 Jewel + 1 Eth Rune + 1 Perfect Sapphire -> Hit Power Shield",
+    "inputs": [
+      {
+        "code": "gts",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r05",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 10
+      },
+      {
+        "property": "block",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c69",
+    "description": "1 Magic Field Plate + 1 Jewel + 1 Nef Rune + 1 Perfect Sapphire -> Hit Power Body",
+    "inputs": [
+      {
+        "code": "fld",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r04",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 10
+      },
+      {
+        "property": "balance1",
+        "min": 10,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "id": "c70",
+    "description": "1 Magic Amulet + 1 Jewel + Thul Rune + 1 Perfect Sapphire -> Hit Power Amulet",
+    "inputs": [
+      {
+        "code": "amul",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r10",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 10
+      },
+      {
+        "property": "howl",
+        "min": 5,
+        "max": 15
+      }
+    ]
+  },
+  {
+    "id": "c71",
+    "description": "1 Magic Ring + 1 Jewel + 1 Amn Rune + 1 Perfect Sapphire -> Hit Power Ring",
+    "inputs": [
+      {
+        "code": "ring",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r11",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 6
+      },
+      {
+        "property": "dex",
+        "min": 1,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "c72",
+    "description": "1 Magic Blunt Weapon + 1 Jewel + 1 Tir Rune + 1 Perfect Sapphire -> Hit Power Weapon",
+    "inputs": [
+      {
+        "code": "blun",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r03",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpb",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "gethit-skill",
+        "min": 5,
+        "max": 4,
+        "param": "44"
+      },
+      {
+        "property": "thorns",
+        "min": 3,
+        "max": 7
+      },
+      {
+        "property": "dmg%",
+        "min": 35,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "c73",
+    "description": "1 Magic Helm + 1 Jewel + 1 Ral Rune + 1 Perfect Ruby -> Blood Helm",
+    "inputs": [
+      {
+        "code": "hlm",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r08",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "deadly",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c74",
+    "description": "1 Magic Light Plated Boots + 1 Jewel + 1 Eth Rune + 1 Perfect Ruby -> Blood Boots",
+    "inputs": [
+      {
+        "code": "tbt",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r05",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "regen",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c75",
+    "description": "1 Magic Heavy Gloves + 1 Jewel + 1 Nef Rune + 1 Perfect Ruby -> Blood Gloves",
+    "inputs": [
+      {
+        "code": "vgl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r04",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "crush",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c76",
+    "description": "1 Magic Belt + 1 Jewel + 1 Tal Rune + 1 Perfect Ruby -> Blood Belt",
+    "inputs": [
+      {
+        "code": "mbl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r07",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "openwounds",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c77",
+    "description": "1 Magic Spiked Shield + 1 Jewel + 1 Ith Rune + 1 Perfect Ruby -> Blood Shield",
+    "inputs": [
+      {
+        "code": "spk",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r06",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "thorns",
+        "min": 4,
+        "max": 7
+      }
+    ]
+  },
+  {
+    "id": "c78",
+    "description": "1 Magic Plate Mail + 1 Jewel + 1 Thul Rune + 1 Perfect Ruby -> Blood Body",
+    "inputs": [
+      {
+        "code": "plt",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r10",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "demon-heal",
+        "min": 1,
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "c79",
+    "description": "1 Magic Amulet + 1 Jewel + 1 Amn Rune + 1 Perfect Ruby -> Blood Amulet",
+    "inputs": [
+      {
+        "code": "amul",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r11",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "move1",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c80",
+    "description": "1 Magic Ring + 1 Jewel + 1 Sol Rune + 1 Perfect Ruby -> Blood Ring",
+    "inputs": [
+      {
+        "code": "ring",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r12",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "str",
+        "min": 1,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "c81",
+    "description": "1 Magic Axe + 1 Jewel + Ort Rune + 1 Perfect Ruby -> Blood Weapon",
+    "inputs": [
+      {
+        "code": "axe",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r09",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpr",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "lifesteal",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "hp",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "dmg%",
+        "min": 35,
+        "max": 60
+      }
+    ]
+  },
+  {
+    "id": "c82",
+    "description": "1 Magic Mask + 1 Jewel + Nef Rune + 1 Perfect Amethyst -> Caster Helm",
+    "inputs": [
+      {
+        "code": "msk",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r04",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "manasteal",
+        "min": 1,
+        "max": 4
+      }
+    ]
+  },
+  {
+    "id": "c83",
+    "description": "1 Magic Boots + 1 Jewel + Thul Rune + 1 Perfect Amethyst -> Caster Boots",
+    "inputs": [
+      {
+        "code": "lbt",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r10",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "mana%",
+        "min": 2,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "c84",
+    "description": "1 Magic Leather Gloves + 1 Jewel + Ort Rune + 1 Perfect Amethyst -> Caster Gloves",
+    "inputs": [
+      {
+        "code": "lgl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r09",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "mana-kill",
+        "min": 1,
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "c85",
+    "description": "1 Magic Light Belt + 1 Jewel + Ith Rune + 1 Perfect Amethyst -> Caster Belt",
+    "inputs": [
+      {
+        "code": "vbl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r06",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "cast1",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c86",
+    "description": "1 Magic Small Shield + 1 Jewel + 1 Eth Rune + 1 Perfect Amethyst -> Caster Shield",
+    "inputs": [
+      {
+        "code": "sml",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r05",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "block",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c87",
+    "description": "1 Magic Light Plate + 1 Jewel + 1 Tal Rune + 1 Perfect Amethyst -> Caster Body",
+    "inputs": [
+      {
+        "code": "ltp",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r07",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "mana-kill",
+        "min": 1,
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "c88",
+    "description": "1 Magic Amulet + 1 Jewel + 1 Ral Rune + 1 Perfect Amethyst -> Caster Amulet",
+    "inputs": [
+      {
+        "code": "amul",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r08",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "cast1",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c89",
+    "description": "1 Magic Ring + 1 Jewel + 1 Amn Rune + 1 Perfect Amethyst -> Caster Ring",
+    "inputs": [
+      {
+        "code": "ring",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r11",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "enr",
+        "min": 1,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "c90",
+    "description": "1 Magic Rod + 1 Jewel + 1 Tir Rune + 1 Perfect Amethyst -> Caster Weapon",
+    "inputs": [
+      {
+        "code": "rod",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r03",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpv",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "regen-mana",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "property": "mana%",
+        "min": 1,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "c91",
+    "description": "1 Magic Crown + 1 Jewel + 1 Ith Rune + 1 Perfect Emerald -> Safety Helm",
+    "inputs": [
+      {
+        "code": "crn",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r06",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "res-ltng",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "property": "ac%",
+        "min": 10,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "c92",
+    "description": "1 Magic Plated Boots + 1 Jewel + 1 Ort Rune + 1 Perfect Emerald -> Safety Boots",
+    "inputs": [
+      {
+        "code": "hbt",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r09",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "res-fire",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "property": "ac%",
+        "min": 10,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "c93",
+    "description": "1 Magic Gauntlets + 1 Jewel + 1 Ral Rune + 1 Perfect Emerald -> Safety Gloves",
+    "inputs": [
+      {
+        "code": "hgl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r08",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "res-cold",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "property": "ac%",
+        "min": 10,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "c94",
+    "description": "1 Magic Sash + 1 Jewel + 1 Tal Rune + 1 Perfect Emerald -> Safety Belt",
+    "inputs": [
+      {
+        "code": "lbl",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r07",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "res-pois",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "property": "ac%",
+        "min": 10,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "c95",
+    "description": "1 Magic Kite Shield + 1 Jewel + 1 Nef Rune + 1 Perfect Emerald -> Safety Shield",
+    "inputs": [
+      {
+        "code": "kit",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r04",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "res-mag",
+        "min": 5,
+        "max": 10
+      },
+      {
+        "property": "ac%",
+        "min": 10,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "c96",
+    "description": "1 Magic Breast Plate + 1 Jewel + 1 Eth Rune + 1 Perfect Emerald -> Safety Body",
+    "inputs": [
+      {
+        "code": "brs",
+        "qualifiers": [
+          "mag",
+          "upg"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r05",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "half-freeze",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "ac%",
+        "min": 10,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "id": "c97",
+    "description": "1 Magic Amulet + 1 Jewel + 1 Thul Rune + 1 Perfect Emerald -> Safety Amulet",
+    "inputs": [
+      {
+        "code": "amul",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r10",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "block",
+        "min": 1,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "id": "c98",
+    "description": "1 Magic Ring + 1 Jewel + 1 Amn Rune + 1 Perfect Emerald -> Safety Ring",
+    "inputs": [
+      {
+        "code": "ring",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r11",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "vit",
+        "min": 1,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "id": "c99",
+    "description": "1 Magic Spear + 1 Jewel + 1 Sol Rune + 1 Perfect Emerald -> Safety Weapon",
+    "inputs": [
+      {
+        "code": "spea",
+        "qualifiers": [
+          "mag"
+        ],
+        "quantity": 1
+      },
+      {
+        "code": "jew",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "r12",
+        "qualifiers": [],
+        "quantity": 1
+      },
+      {
+        "code": "gpg",
+        "qualifiers": [],
+        "quantity": 1
+      }
+    ],
+    "levelRatio": {
+      "character": 50,
+      "item": 50
+    },
+    "mods": [
+      {
+        "property": "red-dmg",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "property": "red-mag",
+        "min": 1,
+        "max": 2
+      },
+      {
+        "property": "ac%",
+        "min": 5,
+        "max": 10
+      }
+    ]
+  }
+]

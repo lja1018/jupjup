@@ -1,0 +1,29 @@
+[
+  {
+    "id": "magic-shield-4os",
+    "target": { "types": ["shie"], "qualities": ["magic"] },
+    "wanted": [],
+    "sockets": { "min": 4 },
+    "tier": "A",
+    "note": "4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ]
+          },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "item_fastergethitrate", "min": 17, "best": 17 },
+          { "stat": "item_req_percent", "max": -30, "best": -30 }
+        ]
+      }
+    ]
+  }
+]

@@ -4,5 +4,7 @@ import { devRuleStore } from './dev-rule-store';
 
 export default defineConfig({
   plugins: [react(), devRuleStore()],
-  server: { port: 5173, strictPort: true },
+  // Tauri: 개발 서버가 Rust 빌드 출력을 감시하지 않게
+  server: { port: 5173, strictPort: true, watch: { ignored: ['**/src-tauri/**'] } },
+  clearScreen: false,
 });

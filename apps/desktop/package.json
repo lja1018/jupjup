@@ -1,14 +1,16 @@
 {
   "name": "@jupjup/desktop",
-  "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "tauri": "sh ../../scripts/tauri.sh"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -17,6 +19,9 @@
   },
   "dependencies": {
     "@jupjup/core": "workspace:*",
+    "@jupjup/data": "workspace:*",
+    "@jupjup/ui-core": "workspace:*",
+    "@tauri-apps/api": "^2.13.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

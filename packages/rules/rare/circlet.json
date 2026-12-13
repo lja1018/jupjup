@@ -1,0 +1,94 @@
+[
+  {
+    "id": "rare-circlet-class2-fcr20",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "note": "2스킬: 아무 직업.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          {
+            "wanted": [
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "min": 1
+              }
+            ],
+            "note": "2스킬: 아무 직업. 레지: 붙기만 하면 인정."
+          },
+          { "sockets": { "min": 2 } },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-circlet-ama2-frw30-2os",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "아마존",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          {
+            "wanted": [
+              {
+                "stat": "fireresist",
+                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+                "min": 1
+              }
+            ],
+            "note": "레지: 붙기만 하면 인정."
+          },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-circlet-arlvl",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [{ "stat": "item_tohitpercent_perlevel", "min": 1 }],
+    "tier": "B",
+    "use": "렙당 어레",
+    "note": "질딘·바바 PK 용.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "strength", "min": 30, "best": 30 }, { "stat": "maxhp", "min": 60, "best": 60 }] },
+          { "wanted": [{ "stat": "dexterity", "min": 20, "best": 20 }, { "stat": "maxhp", "min": 60, "best": 60 }] }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 },
+          { "sockets": { "min": 2 } },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  }
+]

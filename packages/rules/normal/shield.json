@@ -1,0 +1,48 @@
+[
+  {
+    "id": "normal-monarch-4os",
+    "target": { "types": ["shie"], "qualities": ["normal"], "bases": ["uit"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "영혼·불사조",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-monarch-148-4os",
+    "target": { "types": ["shie"], "qualities": ["normal"], "bases": ["uit"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "defense": { "min": 148 },
+    "tier": "S",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-monarch-4os-eth",
+    "target": { "types": ["shie"], "qualities": ["normal"], "bases": ["uit"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "스왑용 영혼",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-troll-nest-3os",
+    "target": { "types": ["shie"], "qualities": ["normal"], "bases": ["ush"] },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "꿈",
+    "note": "수요 매우 낮음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-troll-nest-173-3os",
+    "target": { "types": ["shie"], "qualities": ["normal"], "bases": ["ush"] },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "defense": { "min": 173 },
+    "tier": "B",
+    "patch": "3.4.95032"
+  }
+]

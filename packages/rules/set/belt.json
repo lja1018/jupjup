@@ -1,0 +1,11 @@
+[
+  {
+    "id": "set-belt-trangoul-def166-mana50",
+    "target": { "types": ["belt"], "qualities": ["set"], "items": ["Trang-Oul's Girth"] },
+    "wanted": [{ "stat": "maxmana", "min": 50 }],
+    "defense": { "min": 166 },
+    "tier": "A",
+    "note": "방어 134~166, 마나 25~50.",
+    "patch": "3.4.95032"
+  }
+]

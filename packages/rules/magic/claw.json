@@ -1,0 +1,233 @@
+[
+  {
+    "id": "magic-claw-sm-fade-venom",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 279 },
+      { "stat": "item_singleskill", "min": 3, "param": 267 },
+      { "stat": "item_singleskill", "min": 3, "param": 278 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "버프 클러",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-claw-shadow3-fade",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 19, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 267 }
+    ],
+    "tier": "A",
+    "use": "버프 클러",
+    "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "note": "착용 요구 힘이 낮은 것 선호. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 278 },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 278 }], "sockets": { "min": 2 } }
+        ]
+      },
+      { "tier": "A", "any": [{ "sockets": { "min": 2 } }] }
+    ]
+  },
+  {
+    "id": "magic-claw-ass2-mb-ias40",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 273 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "PK",
+    "note": "루닉 탤런·그레이터 탤런 선호.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 271 }], "note": "최고 재료. 루닉 탤런·그레이터 탤런 선호." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-claw-trap3-ls-core",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 18, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 271 }
+    ],
+    "tier": "A",
+    "use": "극트랩씬",
+    "note": "루닉 탤런 계열이 공속이 빨라 인기.",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }] },
+      {
+        "tier": "A",
+        "note": "",
+        "any": [
+          { "sockets": { "min": 2 }, "use": "사냥 극뎀 클러" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 277 }], "sockets": { "min": 2 }, "use": "" },
+          { "wanted": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }], "sockets": { "min": 2 }, "use": "" },
+          {
+            "wanted": [
+              { "stat": "item_fasterattackrate", "min": 40, "best": 40 },
+              { "stat": "item_singleskill", "min": 3, "param": 277 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 273 },
+              { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-claw-ass2-ls-core",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 271 }
+    ],
+    "tier": "A",
+    "use": "극트랩씬",
+    "note": "루닉 탤런 계열이 공속이 빨라 인기.",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }] },
+      {
+        "tier": "A",
+        "note": "",
+        "any": [
+          { "sockets": { "min": 2 }, "use": "" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 277 }], "sockets": { "min": 2 }, "use": "" },
+          {
+            "wanted": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }],
+            "sockets": { "min": 2 },
+            "use": "사냥 극뎀 클러"
+          },
+          {
+            "wanted": [
+              { "stat": "item_fasterattackrate", "min": 40, "best": 40 },
+              { "stat": "item_singleskill", "min": 3, "param": 277 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-claw-trap3-ls2-core",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 18, "best": 3 },
+      { "stat": "item_singleskill", "min": 2, "param": 271 }
+    ],
+    "tier": "B",
+    "use": "극트랩씬",
+    "note": "루닉 탤런 계열이 공속이 빨라 인기.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-claw-fools-2os",
+    "target": { "types": ["h2h2"], "qualities": ["magic"], "bases": ["9tw", "7tw"] },
+    "wanted": [{ "stat": "item_maxdamage_perlevel", "min": 1 }, { "stat": "item_tohit_perlevel", "min": 1 }],
+    "sockets": { "min": 2 },
+    "tier": "B",
+    "use": "상악",
+    "note": "베이스: 그레이터·루닉 탤런. 2솟은 우움 작. 상처 악화 확률·명중률로 짤딜. 선호 스킬 1순위 정신 폭발 / 2순위 번개 파수기·무기 막기 / 3순위 그림자 달인 (이 외도 상황에 따라 사용). 공속 30 이상 가장 선호.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 1, "param": 273 },
+              { "stat": "item_fasterattackrate", "min": 30 }
+            ]
+          }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fasterattackrate", "min": 30 },
+          { "stat": "item_singleskill", "min": 1, "param": 273 },
+          { "stat": "item_singleskill", "min": 1, "param": 271 },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 1, "param": 271 },
+              { "stat": "item_fasterattackrate", "min": 30 }
+            ]
+          },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 1, "param": 263 },
+              { "stat": "item_fasterattackrate", "min": 30 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 1, "param": 279 },
+              { "stat": "item_fasterattackrate", "min": 30 }
+            ]
+          }
+        ]
+      },
+      { "tier": "B", "any": [{ "stat": "item_singleskill", "min": 1, "param": 279 }] }
+    ]
+  },
+  {
+    "id": "magic-claw-ass2-fade",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 267 }
+    ],
+    "tier": "A",
+    "use": "버프",
+    "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 278 },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 278 }], "sockets": { "min": 2 } }
+        ]
+      },
+      { "tier": "A", "any": [{ "sockets": { "min": 2 } }] }
+    ]
+  },
+  {
+    "id": "magic-claw-shadow3-fade2",
+    "target": { "types": ["h2h2"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 19, "best": 3 },
+      { "stat": "item_singleskill", "min": 2, "param": 267 }
+    ],
+    "tier": "B",
+    "use": "버프",
+    "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+    "patch": "3.4.95032"
+  }
+]

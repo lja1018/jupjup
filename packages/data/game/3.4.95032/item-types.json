@@ -1,0 +1,3005 @@
+[
+  {
+    "code": "none",
+    "name": "None",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "shie",
+    "name": "Shield",
+    "parents": [
+      "shld"
+    ],
+    "ancestors": [
+      "shld",
+      "armo",
+      "seco"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      3,
+      4
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "tors",
+    "name": "Armor",
+    "parents": [
+      "armo"
+    ],
+    "ancestors": [
+      "armo"
+    ],
+    "bodyLocs": [
+      "tors",
+      "tors"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "gold",
+    "name": "Gold",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "bowq",
+    "name": "Bow Quiver",
+    "parents": [
+      "misl",
+      "seco"
+    ],
+    "ancestors": [
+      "misl",
+      "seco",
+      "misc"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "xboq",
+    "name": "Crossbow Quiver",
+    "parents": [
+      "misl",
+      "seco"
+    ],
+    "ancestors": [
+      "misl",
+      "seco",
+      "misc"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "play",
+    "name": "Player Body Part",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "herb",
+    "name": "Herb",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "poti",
+    "name": "Potion",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "ring",
+    "name": "Ring",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [
+      "rrin",
+      "lrin"
+    ],
+    "alwaysMagic": true,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "elix",
+    "name": "Elixir",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "amul",
+    "name": "Amulet",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [
+      "neck",
+      "neck"
+    ],
+    "alwaysMagic": true,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "char",
+    "name": "Charm",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "boot",
+    "name": "Boots",
+    "parents": [
+      "armo"
+    ],
+    "ancestors": [
+      "armo"
+    ],
+    "bodyLocs": [
+      "feet",
+      "feet"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "glov",
+    "name": "Gloves",
+    "parents": [
+      "armo"
+    ],
+    "ancestors": [
+      "armo"
+    ],
+    "bodyLocs": [
+      "glov",
+      "glov"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "book",
+    "name": "Book",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "belt",
+    "name": "Belt",
+    "parents": [
+      "armo"
+    ],
+    "ancestors": [
+      "armo"
+    ],
+    "bodyLocs": [
+      "belt",
+      "belt"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "gem",
+    "name": "Gem",
+    "parents": [
+      "sock"
+    ],
+    "ancestors": [
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "torc",
+    "name": "Torch",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "scro",
+    "name": "Scroll",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "scep",
+    "name": "Scepter",
+    "parents": [
+      "rod"
+    ],
+    "ancestors": [
+      "rod",
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      5,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "pal",
+    "storePage": "weap"
+  },
+  {
+    "code": "wand",
+    "name": "Wand",
+    "parents": [
+      "rod"
+    ],
+    "ancestors": [
+      "rod",
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      2,
+      2
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "nec",
+    "storePage": "weap"
+  },
+  {
+    "code": "staf",
+    "name": "Staff",
+    "parents": [
+      "rod"
+    ],
+    "ancestors": [
+      "rod",
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      5,
+      6,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "sor",
+    "storePage": "weap"
+  },
+  {
+    "code": "bow",
+    "name": "Bow",
+    "parents": [
+      "miss"
+    ],
+    "ancestors": [
+      "miss",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "axe",
+    "name": "Axe",
+    "parents": [
+      "mele"
+    ],
+    "ancestors": [
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      4,
+      5,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "club",
+    "name": "Club",
+    "parents": [
+      "blun"
+    ],
+    "ancestors": [
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "swor",
+    "name": "Sword",
+    "parents": [
+      "blde"
+    ],
+    "ancestors": [
+      "blde",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "hamm",
+    "name": "Hammer",
+    "parents": [
+      "blun"
+    ],
+    "ancestors": [
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "knif",
+    "name": "Knife",
+    "parents": [
+      "blde"
+    ],
+    "ancestors": [
+      "blde",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "war",
+    "storePage": "weap"
+  },
+  {
+    "code": "spea",
+    "name": "Spear",
+    "parents": [
+      "sppl"
+    ],
+    "ancestors": [
+      "sppl",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "pole",
+    "name": "Polearm",
+    "parents": [
+      "sppl"
+    ],
+    "ancestors": [
+      "sppl",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "xbow",
+    "name": "Crossbow",
+    "parents": [
+      "miss"
+    ],
+    "ancestors": [
+      "miss",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "mace",
+    "name": "Mace",
+    "parents": [
+      "blun"
+    ],
+    "ancestors": [
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "weap"
+  },
+  {
+    "code": "helm",
+    "name": "Helm",
+    "parents": [
+      "armo"
+    ],
+    "ancestors": [
+      "armo"
+    ],
+    "bodyLocs": [
+      "head",
+      "head"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      2,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "tpot",
+    "name": "Missile Potion",
+    "parents": [
+      "thro"
+    ],
+    "ancestors": [
+      "thro",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "ques",
+    "name": "Quest",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "body",
+    "name": "Body Part",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "key",
+    "name": "Key",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "tkni",
+    "name": "Throwing Knife",
+    "parents": [
+      "comb",
+      "knif"
+    ],
+    "ancestors": [
+      "comb",
+      "knif",
+      "mele",
+      "thro",
+      "blde",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "taxe",
+    "name": "Throwing Axe",
+    "parents": [
+      "comb",
+      "axe"
+    ],
+    "ancestors": [
+      "comb",
+      "axe",
+      "mele",
+      "thro",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "jave",
+    "name": "Javelin",
+    "parents": [
+      "comb",
+      "spea"
+    ],
+    "ancestors": [
+      "comb",
+      "spea",
+      "mele",
+      "thro",
+      "sppl",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "weap",
+    "name": "Weapon",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "mele",
+    "name": "Melee Weapon",
+    "parents": [
+      "weap"
+    ],
+    "ancestors": [
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "miss",
+    "name": "Missile Weapon",
+    "parents": [
+      "weap"
+    ],
+    "ancestors": [
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "thro",
+    "name": "Thrown Weapon",
+    "parents": [
+      "weap"
+    ],
+    "ancestors": [
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "comb",
+    "name": "Combo Weapon",
+    "parents": [
+      "mele",
+      "thro"
+    ],
+    "ancestors": [
+      "mele",
+      "thro",
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "armo",
+    "name": "Any Armor",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "shld",
+    "name": "Any Shield",
+    "parents": [
+      "armo",
+      "seco"
+    ],
+    "ancestors": [
+      "armo",
+      "seco"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "misc",
+    "name": "Miscellaneous",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "sock",
+    "name": "Socket Filler",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "seco",
+    "name": "Second Hand",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "rod",
+    "name": "Staves And Rods",
+    "parents": [
+      "blun"
+    ],
+    "ancestors": [
+      "blun",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "misl",
+    "name": "Missile",
+    "parents": [
+      "misc"
+    ],
+    "ancestors": [
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "blun",
+    "name": "Blunt",
+    "parents": [
+      "mele"
+    ],
+    "ancestors": [
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "jewl",
+    "name": "Jewel",
+    "parents": [
+      "sock"
+    ],
+    "ancestors": [
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "clas",
+    "name": "Class Specific",
+    "parents": [],
+    "ancestors": [],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "amaz",
+    "name": "Amazon Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "ama"
+  },
+  {
+    "code": "barb",
+    "name": "Barbarian Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "bar"
+  },
+  {
+    "code": "necr",
+    "name": "Necromancer Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "nec"
+  },
+  {
+    "code": "pala",
+    "name": "Paladin Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "pal"
+  },
+  {
+    "code": "sorc",
+    "name": "Sorceress Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "sor"
+  },
+  {
+    "code": "assn",
+    "name": "Assassin Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "ass"
+  },
+  {
+    "code": "drui",
+    "name": "Druid Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "dru"
+  },
+  {
+    "code": "warl",
+    "name": "Warlock Item",
+    "parents": [
+      "clas"
+    ],
+    "ancestors": [
+      "clas"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "war",
+    "classCode": "war",
+    "storePage": "armo"
+  },
+  {
+    "code": "h2h",
+    "name": "Hand to Hand",
+    "parents": [
+      "mele",
+      "assn"
+    ],
+    "ancestors": [
+      "mele",
+      "assn",
+      "weap",
+      "clas"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "ass",
+    "storePage": "weap"
+  },
+  {
+    "code": "orb",
+    "name": "Orb",
+    "parents": [
+      "weap",
+      "sorc"
+    ],
+    "ancestors": [
+      "weap",
+      "sorc",
+      "clas"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "sor",
+    "classCode": "sor",
+    "storePage": "weap"
+  },
+  {
+    "code": "head",
+    "name": "Voodoo Heads",
+    "parents": [
+      "shld",
+      "necr"
+    ],
+    "ancestors": [
+      "shld",
+      "necr",
+      "armo",
+      "seco",
+      "clas"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "nec",
+    "classCode": "nec",
+    "storePage": "armo"
+  },
+  {
+    "code": "ashd",
+    "name": "Auric Shields",
+    "parents": [
+      "shld",
+      "pala"
+    ],
+    "ancestors": [
+      "shld",
+      "pala",
+      "armo",
+      "seco",
+      "clas"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      4
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "pal",
+    "storePage": "armo"
+  },
+  {
+    "code": "phlm",
+    "name": "Primal Helm",
+    "parents": [
+      "helm",
+      "barb"
+    ],
+    "ancestors": [
+      "helm",
+      "barb",
+      "armo",
+      "clas"
+    ],
+    "bodyLocs": [
+      "head",
+      "head"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "bar",
+    "classCode": "bar",
+    "storePage": "armo"
+  },
+  {
+    "code": "pelt",
+    "name": "Pelt",
+    "parents": [
+      "helm",
+      "drui"
+    ],
+    "ancestors": [
+      "helm",
+      "drui",
+      "armo",
+      "clas"
+    ],
+    "bodyLocs": [
+      "head",
+      "head"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "dru",
+    "classCode": "dru",
+    "storePage": "armo"
+  },
+  {
+    "code": "cloa",
+    "name": "Cloak",
+    "parents": [
+      "tors",
+      "assn"
+    ],
+    "ancestors": [
+      "tors",
+      "assn",
+      "armo",
+      "clas"
+    ],
+    "bodyLocs": [
+      "tors",
+      "tors"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "ass",
+    "classCode": "ass",
+    "storePage": "armo"
+  },
+  {
+    "code": "rune",
+    "name": "Rune",
+    "parents": [
+      "sock"
+    ],
+    "ancestors": [
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "circ",
+    "name": "Circlet",
+    "parents": [
+      "helm"
+    ],
+    "ancestors": [
+      "helm",
+      "armo"
+    ],
+    "bodyLocs": [
+      "head",
+      "head"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      1,
+      2,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "armo"
+  },
+  {
+    "code": "hpot",
+    "name": "Healing Potion",
+    "parents": [
+      "poti"
+    ],
+    "ancestors": [
+      "poti",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "mpot",
+    "name": "Mana Potion",
+    "parents": [
+      "poti"
+    ],
+    "ancestors": [
+      "poti",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "rpot",
+    "name": "Rejuv Potion",
+    "parents": [
+      "hpot",
+      "mpot"
+    ],
+    "ancestors": [
+      "hpot",
+      "mpot",
+      "poti",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "spot",
+    "name": "Stamina Potion",
+    "parents": [
+      "poti"
+    ],
+    "ancestors": [
+      "poti",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "apot",
+    "name": "Antidote Potion",
+    "parents": [
+      "poti"
+    ],
+    "ancestors": [
+      "poti",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "wpot",
+    "name": "Thawing Potion",
+    "parents": [
+      "poti"
+    ],
+    "ancestors": [
+      "poti",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": true,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "scha",
+    "name": "Small Charm",
+    "parents": [
+      "char"
+    ],
+    "ancestors": [
+      "char",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "mcha",
+    "name": "Medium Charm",
+    "parents": [
+      "char"
+    ],
+    "ancestors": [
+      "char",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "lcha",
+    "name": "Large Charm",
+    "parents": [
+      "char"
+    ],
+    "ancestors": [
+      "char",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "abow",
+    "name": "Amazon Bow",
+    "parents": [
+      "bow",
+      "amaz"
+    ],
+    "ancestors": [
+      "bow",
+      "amaz",
+      "miss",
+      "clas",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      5
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "ama",
+    "storePage": "weap"
+  },
+  {
+    "code": "aspe",
+    "name": "Amazon Spear",
+    "parents": [
+      "spea",
+      "amaz"
+    ],
+    "ancestors": [
+      "spea",
+      "amaz",
+      "sppl",
+      "clas",
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      3,
+      4,
+      6
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "ama",
+    "storePage": "weap"
+  },
+  {
+    "code": "ajav",
+    "name": "Amazon Javelin",
+    "parents": [
+      "jave",
+      "amaz"
+    ],
+    "ancestors": [
+      "jave",
+      "amaz",
+      "comb",
+      "spea",
+      "clas",
+      "mele",
+      "thro",
+      "sppl",
+      "weap"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": true,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "classCode": "ama",
+    "storePage": "misc"
+  },
+  {
+    "code": "h2h2",
+    "name": "Hand to Hand 2",
+    "parents": [
+      "h2h"
+    ],
+    "ancestors": [
+      "h2h",
+      "mele",
+      "assn",
+      "weap",
+      "clas"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "ass",
+    "classCode": "ass",
+    "storePage": "weap"
+  },
+  {
+    "code": "mboq",
+    "name": "Magic Bow Quiv",
+    "parents": [
+      "bowq"
+    ],
+    "ancestors": [
+      "bowq",
+      "misl",
+      "seco",
+      "misc"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": true,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "mxbq",
+    "name": "Magic Xbow Quiv",
+    "parents": [
+      "xboq"
+    ],
+    "ancestors": [
+      "xboq",
+      "misl",
+      "seco",
+      "misc"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": true,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gem0",
+    "name": "Chipped Gem",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gem1",
+    "name": "Flawed Gem",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gem2",
+    "name": "Standard Gem",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gem3",
+    "name": "Flawless Gem",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gem4",
+    "name": "Perfect Gem",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gema",
+    "name": "Amethyst",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gemd",
+    "name": "Diamond",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "geme",
+    "name": "Emerald",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gemr",
+    "name": "Ruby",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gems",
+    "name": "Sapphire",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gemt",
+    "name": "Topaz",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "gemz",
+    "name": "Skull",
+    "parents": [
+      "gem"
+    ],
+    "ancestors": [
+      "gem",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": false,
+    "alwaysNormal": true,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "blde",
+    "name": "Swords and Knives",
+    "parents": [
+      "mele"
+    ],
+    "ancestors": [
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "sppl",
+    "name": "Spears and Polearms",
+    "parents": [
+      "mele"
+    ],
+    "ancestors": [
+      "mele",
+      "weap"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ]
+  },
+  {
+    "code": "grim",
+    "name": "Grimoire",
+    "parents": [
+      "shld",
+      "warl"
+    ],
+    "ancestors": [
+      "shld",
+      "warl",
+      "armo",
+      "seco",
+      "clas"
+    ],
+    "bodyLocs": [
+      "rarm",
+      "larm"
+    ],
+    "alwaysMagic": false,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      2,
+      3,
+      3
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "staffMods": "war",
+    "classCode": "war",
+    "storePage": "armo"
+  },
+  {
+    "code": "cjwl",
+    "name": "Colossal Jewel",
+    "parents": [
+      "jewl"
+    ],
+    "ancestors": [
+      "jewl",
+      "sock",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": true,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  },
+  {
+    "code": "csch",
+    "name": "Crafted Sunder Charm",
+    "parents": [
+      "char"
+    ],
+    "ancestors": [
+      "char",
+      "misc"
+    ],
+    "bodyLocs": [],
+    "alwaysMagic": true,
+    "canBeRare": false,
+    "alwaysNormal": false,
+    "beltable": false,
+    "throwable": false,
+    "maxSockets": [
+      0,
+      0,
+      0
+    ],
+    "maxSocketsLevelThreshold": [
+      25,
+      40
+    ],
+    "storePage": "misc"
+  }
+]

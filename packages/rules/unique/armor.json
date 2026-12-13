@@ -1,0 +1,11 @@
+[
+  {
+    "id": "unique-armor-shaftstop-eth-def2422",
+    "target": { "types": ["tors"], "qualities": ["unique"], "items": ["Shaftstop"], "ethereal": true },
+    "wanted": [{ "stat": "item_armor_percent", "min": 220 }],
+    "defense": { "min": 2422, "upgraded": true },
+    "tier": "A",
+    "note": "업그레이드(본위브) 후 방어 으뜸 2422.",
+    "patch": "3.4.95032"
+  }
+]

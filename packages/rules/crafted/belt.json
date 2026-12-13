@@ -1,0 +1,68 @@
+[
+  {
+    "id": "crafted-belt-blood-fhr24-ow10",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 }
+    ],
+    "tier": "A",
+    "use": "상악 벨트",
+    "note": "스탯, 피가 많이 붙어야함. 힘 25 이상 + 저항 한 줄 20 이상. 피 50 이상 + 저항 한 줄 20 이상. 힘 20~30 + 피 40~80. 매우 비싼 조합: 라흡 3 + 방상 200 + 피 80 + 단일 저항 30. 매우 비싼 조합: 라흡 3 + 힘 30 + 피 80 + 단일 저항 30. 매우 비싼 조합: 라흡 3 + 피 80 + 저항 30 2줄. 매우 비싼 조합: 라흡 3 + 힘 30 + 저항 30 2줄.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 20, "best": 30 },
+          { "stat": "maxhp", "min": 40, "best": 80 },
+          { "stat": "fireresist", "min": 20, "best": 30 },
+          { "stat": "lightresist", "min": 20, "best": 30 },
+          { "stat": "coldresist", "min": 20, "best": 30 },
+          { "stat": "poisonresist", "min": 20, "best": 30 },
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_armor_percent", "min": 200, "best": 200 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crafted-belt-blood-fhr24-ow10-ll3-gold80",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
+      { "stat": "item_openwounds", "min": 10, "best": 10 },
+      { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 }
+    ],
+    "tier": "A",
+    "use": "삥 벨트",
+    "note": "+@",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "crafted-belt-caster-fhr17",
+    "target": { "types": ["belt"], "qualities": ["crafted"], "crafts": ["caster"] },
+    "wanted": [{ "stat": "item_fastergethitrate", "min": 17, "best": 24 }],
+    "tier": "A",
+    "use": "패캐 벨트",
+    "note": "삥은 80 에 가까울수록 좋음. 실제 비싸게 팔린 예시 1: 24패힛 57피 18마나 28힘 8패캐 7마쟁(마나재생) 7스태미너(이건 무옵으로 취급하긴 함) (28힘 57피 24패힛까지, 든든한 국밥같은 벨트). 실제 비싸게 팔린 예시 2: 17패힛 13마나 25힘 78삥 9패캐 9마쟁 (MZ 삥밥용 벨트, 벨트에서 9패캐를 분담하기에 37패캐 맞추기 용이함, 1번과 비슷한 가격). 실제 비싸게 팔린 예시 3: 13마나 25중감 25콜레 28파레 26라레 9패캐 9마쟁 (3저항뿐만 아니라 독감까지, 굉장히 비쌈, 패힛은 거의 필수지만 다른 옵션이 너무 잘붙어서 괜찮은거).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastercastrate", "min": 10, "best": 10 },
+          { "stat": "strength", "min": 20, "best": 30 },
+          { "stat": "maxhp", "min": 50, "best": 60 },
+          { "stat": "item_goldbonus", "min": 80, "best": 80 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "superior-phase-blade-4os-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7cr"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "A",
+    "use": "정의의 손길",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-phase-blade-5os-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7cr"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "슬픔 · 고뇌",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-phase-blade-6os-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7cr"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "A",
+    "use": "마지막 소원",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-zweihander-5os-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["9fb"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "슬픔 · 고뇌",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-colossus-blade-5os-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7gd"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "슬픔",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-colossus-blade-5os-eth-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7gd"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "죽음",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-colossus-blade-6os-eth-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7gd"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "S",
+    "use": "죽숨",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-grief-death-minor-5os-ed15",
+    "target": { "types": ["swor", "axe"], "qualities": ["superior"], "bases": ["7fb", "72a"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "고뇌",
+    "note": "비주류.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-grief-death-minor-5os-eth-ed15",
+    "target": { "types": ["swor", "axe"], "qualities": ["superior"], "bases": ["7fb", "72a"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "죽음",
+    "note": "비주류.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-balrog-blade-4os-eth-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7gs"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "서약",
+    "note": "수요 낮음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-plague-sword-3os-eth-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7ls", "7wd"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "S",
+    "use": "역병 · 액트5 용병",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-plague-sword-conquest-3os-eth-ed15",
+    "target": { "types": ["swor"], "qualities": ["superior"], "bases": ["7bs"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "역병 · 액트5 용병",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "superior-berserker-axe-5os-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7wa"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "슬픔·야수",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-berserker-axe-5os-eth-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7wa"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "죽음",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-berserker-axe-6os-eth-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7wa"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "S",
+    "use": "죽숨",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-war-spike-5os-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7mp"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "고뇌",
+    "note": "비주류.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-war-spike-5os-eth-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7mp"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "죽음",
+    "note": "비주류 중 워 스파이크 에테 5솟만 약간 ok.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-elite-2h-axe-5os-eth-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7ba", "7bt", "7gi"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "죽음 · 늑드루",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "superior-champion-axe-5os-eth-ed15",
+    "target": { "types": ["axe"], "qualities": ["superior"], "bases": ["7ga"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "S",
+    "use": "죽음 · 늑드루",
+    "patch": "3.4.95032"
+  }
+]

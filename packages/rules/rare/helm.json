@@ -1,0 +1,44 @@
+[
+  {
+    "id": "rare-helm-eth-rep-ed200",
+    "target": { "types": ["helm"], "qualities": ["rare"], "excludeTypes": ["circ", "pelt", "phlm"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_armor_percent", "min": 200, "best": 200 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "tier": "B",
+    "use": "질딘 PK",
+    "note": "극한의 방어력 + 원하는 룩. 효율은 별로. 써클릿·드루·바바 투구 제외.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_tohitpercent_perlevel", "min": 1 },
+              { "stat": "item_fastergethitrate", "min": 10, "best": 10 }
+            ]
+          },
+          { "wanted": [{ "stat": "item_tohitpercent_perlevel", "min": 1 }], "sockets": { "min": 2 } },
+          { "wanted": [{ "stat": "item_fastergethitrate", "min": 10, "best": 10 }], "sockets": { "min": 2 } },
+          {
+            "wanted": [
+              { "stat": "item_tohitpercent_perlevel", "min": 1 },
+              { "stat": "item_fastergethitrate", "min": 10, "best": 10 }
+            ],
+            "sockets": { "min": 2 }
+          }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_tohitpercent_perlevel", "min": 1 },
+          { "stat": "item_fastergethitrate", "min": 10, "best": 10 },
+          { "sockets": { "min": 2 } }
+        ]
+      }
+    ]
+  }
+]

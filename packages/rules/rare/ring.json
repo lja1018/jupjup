@@ -1,0 +1,218 @@
+[
+  {
+    "id": "rare-ring-fcr10",
+    "target": { "types": ["ring"], "qualities": ["rare"] },
+    "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }],
+    "tier": "B",
+    "use": "패캐링",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "manadrainmindam", "min": 4 },
+              { "stat": "fireresist", "min": 15 },
+              { "stat": "lightresist", "min": 15 },
+              { "stat": "coldresist", "min": 15 },
+              { "stat": "poisonresist", "min": 15 }
+            ],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "fireresist", "min": 30, "best": 30 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용. 레지는 파레·라레 선호."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "lightresist", "min": 30, "best": 30 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용. 레지는 파레·라레 선호."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "coldresist", "min": 30, "best": 30 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "poisonresist", "min": 30, "best": 30 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "maxmana", "min": 90, "best": 90 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "strength", "min": 20, "best": 20 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "dexterity", "min": 15, "best": 15 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "maxhp", "min": 40, "best": 40 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "maxmana", "min": 90, "best": 90 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "fireresist", "min": 15 },
+              { "stat": "lightresist", "min": 15 },
+              { "stat": "coldresist", "min": 15 },
+              { "stat": "poisonresist", "min": 15 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "fireresist", "min": 30, "best": 30 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "lightresist", "min": 30, "best": 30 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "coldresist", "min": 30, "best": 30 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "poisonresist", "min": 30, "best": 30 }
+            ],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          },
+          {
+            "wanted": [
+              { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
+              { "stat": "tohit", "min": 150 }
+            ],
+            "use": "체라링 · 어쌔",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 15 },
+              { "stat": "lightresist", "min": 15 },
+              { "stat": "coldresist", "min": 15 },
+              { "stat": "poisonresist", "min": 15 }
+            ]
+          },
+          { "stat": "strength", "min": 20, "best": 20 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "maxhp", "min": 40, "best": 40 },
+          { "stat": "maxmana", "min": 90, "best": 90 },
+          { "wanted": [{ "stat": "manadrainmindam", "min": 4 }], "use": "패캐마흡링", "note": "자벨마 주 사용." },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "strength", "min": 20, "best": 20 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "dexterity", "min": 15, "best": 15 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [{ "stat": "manadrainmindam", "min": 4 }, { "stat": "maxhp", "min": 40, "best": 40 }],
+            "use": "패캐마흡링",
+            "note": "자벨마 주 사용."
+          },
+          {
+            "wanted": [{ "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 }],
+            "use": "체라링",
+            "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-ring-dual",
+    "target": { "types": ["ring"], "qualities": ["rare"] },
+    "wanted": [{ "stat": "lifedrainmindam", "min": 5 }, { "stat": "manadrainmindam", "min": 4 }],
+    "tier": "A",
+    "use": "듀얼링 · 밀리 캐릭",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          { "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }], "note": "10패캐 = 패캐듀얼링: 수수께끼 착용 시." },
+          { "stat": "tohit", "min": 150 },
+          { "stat": "strength", "min": 20, "best": 20 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 15 },
+              { "stat": "lightresist", "min": 15 },
+              { "stat": "coldresist", "min": 15 },
+              { "stat": "poisonresist", "min": 15 }
+            ]
+          },
+          { "stat": "maxhp", "min": 40, "best": 40 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-ring-combat70",
+    "target": { "types": ["ring"], "qualities": ["rare"] },
+    "wanted": [
+      {
+        "stat": "strength",
+        "sumStats": ["strength", "dexterity", "maxhp", "tohit", "mindamage"],
+        "sumWeights": [1, 1, 0.3333333333333333, 0.2, 1.5],
+        "min": 70
+      }
+    ],
+    "tier": "A",
+    "use": "전투링 · 민뎀링 · PK 밀리",
+    "note": "계산: 힘·민 1 = 1점, 피 3 = 1점, 어레 5 = 1점, 민뎀 1 = 1.5점 → 합계 70점 이상. 예) 힘 20 + 민 15 + 피 60(20점) + 어레 75(15점) = 70점. 레이븐 프로스트(70 스탯)와 비교.",
+    "patch": "3.4.95032"
+  }
+]

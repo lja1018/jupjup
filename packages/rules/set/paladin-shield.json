@@ -1,0 +1,20 @@
+[
+  {
+    "id": "set-paladin-shield-griswold-def333",
+    "target": { "types": ["ashd"], "qualities": ["set"], "items": ["Griswold's Honor"] },
+    "wanted": [],
+    "defense": { "min": 333 },
+    "tier": "S",
+    "note": "옵션은 고정(방어 +108, 3소켓, 막기 속도 65%, 막기 20%, 올레 45) — 방어력만 베이스 방어(182~225)에 따라 290~333. 330 이상이면 비싸고, 333(으뜸)은 초고가.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "set-paladin-shield-griswold-def330",
+    "target": { "types": ["ashd"], "qualities": ["set"], "items": ["Griswold's Honor"] },
+    "wanted": [],
+    "defense": { "min": 330 },
+    "tier": "A",
+    "note": "옵션은 고정(방어 +108, 3소켓, 막기 속도 65%, 막기 20%, 올레 45) — 방어력만 베이스 방어(182~225)에 따라 290~333. 330 이상이면 비싸고, 333(으뜸)은 초고가.",
+    "patch": "3.4.95032"
+  }
+]

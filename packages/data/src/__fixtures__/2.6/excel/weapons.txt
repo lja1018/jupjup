@@ -1,0 +1,2 @@
+name	type	type2	code	namestr	version	spawnable	mindam	maxdam	1or2handed	2handed	2handmindam	2handmaxdam	minmisdam	maxmisdam	rangeadder	speed	StrBonus	DexBonus	reqstr	reqdex	durability	nodurability	level	levelreq	magic lvl	normcode	ubercode	ultracode	gemsockets	quest
+Short Sword	swor		ssd	ssd	0	1	2	7	0	0					0	0	100	0	0	0	24	0	1	0	0	ssd	9ss	7ss	2	0

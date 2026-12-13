@@ -1,0 +1,8 @@
+[
+  { "id": 1, "Key": "ssd", "enUS": "Short Sword", "koKR": "숏 소드" },
+  { "id": 2, "Key": "ci0", "enUS": "Circlet", "koKR": "서클릿" },
+  { "id": 3, "Key": "ci1", "enUS": "Coronet", "koKR": "코로넷" },
+  { "id": 4, "Key": "jew", "enUS": "Jewel", "koKR": "주얼" },
+  { "id": 5, "Key": "cm1", "enUS": "ÿc3Small Charm", "koKR": "ÿc3스몰 참" },
+  { "id": 6, "Key": "rin", "enUS": "Ring", "koKR": "반지" }
+]

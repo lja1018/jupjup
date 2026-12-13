@@ -1,0 +1,13 @@
+[
+  {
+    "id": "magic-spear-eth-ed300-repair",
+    "target": { "types": ["spea"], "qualities": ["magic"], "excludeTypes": ["jave", "aspe"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "hidden": true
+  }
+]

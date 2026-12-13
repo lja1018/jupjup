@@ -1,0 +1,158 @@
+[
+  {
+    "id": "normal-crystal-sword-4os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["crs"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "영혼",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-crystal-sword-5os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["crs"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "소집",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-crystal-sword-6os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["crs"] },
+    "wanted": [],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "B",
+    "note": "렘/이스트 박고 사용.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-phase-blade-4os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7cr"] },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "정의의 손길",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-phase-blade-5os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7cr"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "슬픔 · 고뇌",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-phase-blade-6os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7cr"] },
+    "wanted": [],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "B",
+    "use": "마지막 소원",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-zweihander-5os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["9fb"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "슬픔 · 고뇌",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-colossus-blade-5os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7gd"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "A",
+    "use": "슬픔",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-colossus-blade-5os-eth",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7gd"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "죽음",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-colossus-blade-6os-eth",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7gd"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "A",
+    "use": "죽숨",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-grief-death-minor-5os",
+    "target": { "types": ["swor", "axe"], "qualities": ["normal"], "bases": ["7fb", "72a"] },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "고뇌",
+    "note": "비주류.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-grief-death-minor-5os-eth",
+    "target": { "types": ["swor", "axe"], "qualities": ["normal"], "bases": ["7fb", "72a"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 5, "max": 5 },
+    "tier": "B",
+    "use": "죽음",
+    "note": "비주류.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-balrog-blade-4os-eth",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7gs"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "B",
+    "use": "서약",
+    "note": "수요 낮음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-war-sword-3os",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["wsd"] },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "초승달 · 체라소서",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-war-sword-3os-eth",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["wsd"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "초승달",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-plague-sword-3os-eth",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7ls", "7wd"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "역병 · 액트5 용병",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-plague-sword-conquest-3os-eth",
+    "target": { "types": ["swor"], "qualities": ["normal"], "bases": ["7bs"], "ethereal": true },
+    "wanted": [],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "역병 · 액트5 용병",
+    "patch": "3.4.95032"
+  }
+]

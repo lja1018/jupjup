@@ -1,0 +1,49 @@
+[
+  {
+    "id": "rare-boots-frw30-res80",
+    "target": { "types": ["boot"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "min": 80,
+        "best": 120
+      }
+    ],
+    "tier": "A",
+    "use": "레지 부츠",
+    "note": "+@ 패힛·스탯·중감 등.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "note": "",
+        "any": [
+          { "stat": "item_fastergethitrate", "min": 10, "best": 10 },
+          { "stat": "dexterity", "min": 9, "best": 9 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-boots-gold-frw30-gf",
+    "target": { "types": ["boot"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+      { "stat": "item_goldbonus", "min": 80, "best": 80 },
+      { "stat": "lightresist", "sumStats": ["lightresist", "coldresist", "poisonresist"], "min": 1, "best": 120 }
+    ],
+    "tier": "A",
+    "use": "삥 부츠",
+    "note": "삥은 80 에 가까울수록 좋음. 화염 제외 레지 — 왜성이 파레 담당, 많을수록 좋음. 냉기 관련 피해 옵션이 있으면 안 됨. 패힛은 의미 없음 (훨윈드는 패힛 영향 없음).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [{ "stat": "dexterity", "min": 9, "best": 9 }, { "stat": "item_magicbonus", "min": 25, "best": 25 }]
+      }
+    ]
+  }
+]

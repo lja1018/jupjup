@@ -1,0 +1,21 @@
+[
+  {
+    "id": "magic-crossbow-ed300",
+    "target": { "types": ["xbow"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 300, "best": 300 }],
+    "tier": "A",
+    "note": "활 규칙과 같음.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_skillonhit", "param": 66 },
+          { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+          { "stat": "maxdamage", "min": 63, "best": 63 }
+        ]
+      }
+    ]
+  }
+]

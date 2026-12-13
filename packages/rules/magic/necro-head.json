@@ -1,0 +1,215 @@
+[
+  {
+    "id": "magic-necro-head-pb3-pnova-eth-repair",
+    "target": { "types": ["head"], "qualities": ["magic"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-necro-head-pb3-pnova-opt",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "sockets": { "min": 2 }, "use": "사냥 독넥 극뎀 방패" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 91 }], "sockets": { "min": 2 } },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ],
+            "sockets": { "min": 2 },
+            "use": "사냥 독넥 극뎀 방패"
+          },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 1, "param": 91 }
+            ],
+            "sockets": { "min": 2 },
+            "use": "사냥 독넥 극뎀 방패"
+          },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 1, "param": 95 }
+            ],
+            "sockets": { "min": 2 }
+          },
+          { "stat": "item_singleskill", "min": 3, "param": 91 },
+          { "stat": "item_singleskill", "min": 3, "param": 95 },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ]
+          },
+          { "stat": "maxhp", "min": 60, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-necro-head-nec2-pnova-opt",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 3, "param": 91 }
+            ],
+            "sockets": { "min": 2 }
+          },
+          { "stat": "item_singleskill", "min": 3, "param": 91 },
+          { "stat": "item_singleskill", "min": 3, "param": 95 },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ]
+          },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "sockets": { "min": 2 } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-necro-head-pb3-spear-bone",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 84 }
+    ],
+    "tier": "A",
+    "use": "본넥",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 3, "param": 93 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 93 },
+              { "stat": "item_singleskill", "min": 3, "param": 88 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 1, "param": 93 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 1, "param": 87 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          },
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 93 }],
+            "sockets": { "min": 2 },
+            "use": "PK 드넥전 극뎀 방패"
+          },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ],
+            "sockets": { "min": 2 },
+            "use": "PK 어넥전 극뎀 방패"
+          },
+          { "stat": "item_singleskill", "min": 3, "param": 93 },
+          { "stat": "item_singleskill", "min": 3, "param": 87 },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ]
+          },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "sockets": { "min": 2 } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-necro-head-nec2-spear-bone",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 84 }
+    ],
+    "tier": "A",
+    "use": "본넥",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+              { "stat": "item_singleskill", "min": 3, "param": 93 }
+            ],
+            "sockets": { "min": 2 },
+            "use": ""
+          },
+          { "stat": "item_singleskill", "min": 3, "param": 93 },
+          { "stat": "item_singleskill", "min": 3, "param": 87 },
+          {
+            "wanted": [
+              { "stat": "toblock", "min": 20, "best": 20 },
+              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+            ]
+          },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "sockets": { "min": 2 } }
+        ]
+      }
+    ]
+  }
+]

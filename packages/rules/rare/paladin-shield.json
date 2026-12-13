@@ -1,0 +1,101 @@
+[
+  {
+    "id": "rare-paladin-shield-pal2-deflect-2os",
+    "target": { "types": ["ashd"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "B",
+    "note": "레어는 매물이 적어 옵션이 좀 빠져도 값어치 있음. 볼텍스 선호. 자카룸의 전령과 쓰임새 다름 — 2소켓 활용이 핵심.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 },
+              { "stat": "maxhp", "min": 40, "best": 40 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 },
+              { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 },
+              { "stat": "item_fastergethitrate", "min": 17, "best": 17 }
+            ]
+          }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 }
+            ],
+            "note": "오토 증어레: 인기. 레어는 매물이 적어 옵션이 좀 빠져도 값어치 있음. 볼텍스 선호. 자카룸의 전령과 쓰임새 다름 — 2소켓 활용이 핵심."
+          },
+          { "stat": "maxhp", "min": 40, "best": 40 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "item_fastergethitrate", "min": 17, "best": 17 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-paladin-shield-smiter-eth-rep-pal2-deflect-2os",
+    "target": { "types": ["ashd"], "qualities": ["rare"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "PK 슴딘",
+    "note": "망명이 압도적. 주로 베르베르 작. 쌍패·내회·패힛·중감이 모두 접미사라 패힛/중감은 하나만.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "S",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_percent", "min": 65, "best": 65 },
+              { "stat": "tohit", "min": 101, "best": 121 },
+              { "stat": "item_armor_percent", "min": 1 }
+            ],
+            "use": "",
+            "note": "레어는 매물이 적어 옵션이 좀 빠져도 값어치 있음. 볼텍스 선호. 자카룸의 전령과 쓰임새 다름 — 2소켓 활용이 핵심."
+          },
+          { "stat": "item_fastergethitrate", "min": 17, "best": 17 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_armor_percent", "min": 1 }],
+            "use": "",
+            "note": "에테 방상·내회: 선호. 레어는 매물이 적어 옵션이 좀 빠져도 값어치 있음. 볼텍스 선호. 자카룸의 전령과 쓰임새 다름 — 2소켓 활용이 핵심."
+          }
+        ]
+      }
+    ]
+  }
+]

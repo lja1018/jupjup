@@ -1,0 +1,16 @@
+[
+  {
+    "id": "superior-elite-polearm-4os-eth-ed15",
+    "target": {
+      "types": ["pole"],
+      "qualities": ["superior"],
+      "bases": ["7s8", "7wc", "7h7", "7pa", "7vo"],
+      "ethereal": true
+    },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 4, "max": 4 },
+    "tier": "S",
+    "use": "무공·통찰",
+    "patch": "3.4.95032"
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "mcha-life35",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxhp", "min": 1, "best": 35 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 15 },
+          { "stat": "lightresist", "min": 1, "best": 15 },
+          { "stat": "coldresist", "min": 1, "best": 15 },
+          { "stat": "poisonresist", "min": 1, "best": 15 },
+          { "stat": "maxmana", "min": 1, "best": 34 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 8 },
+              { "stat": "lightresist", "min": 1, "best": 8 },
+              { "stat": "coldresist", "min": 1, "best": 8 },
+              { "stat": "poisonresist", "min": 1, "best": 8 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 77 },
+          { "stat": "armorclass", "min": 1, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcha-gold22",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_goldbonus", "min": 1, "best": 22 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 15 },
+          { "stat": "lightresist", "min": 1, "best": 15 },
+          { "stat": "coldresist", "min": 1, "best": 15 },
+          { "stat": "poisonresist", "min": 1, "best": 15 },
+          { "stat": "maxmana", "min": 1, "best": 34 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 8 },
+              { "stat": "lightresist", "min": 1, "best": 8 },
+              { "stat": "coldresist", "min": 1, "best": 8 },
+              { "stat": "poisonresist", "min": 1, "best": 8 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 77 },
+          { "stat": "armorclass", "min": 1, "best": 60 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcha-fhr8",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastergethitrate", "min": 1, "best": 8 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 15 },
+          { "stat": "lightresist", "min": 1, "best": 15 },
+          { "stat": "coldresist", "min": 1, "best": 15 },
+          { "stat": "poisonresist", "min": 1, "best": 15 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 8 },
+              { "stat": "lightresist", "min": 1, "best": 8 },
+              { "stat": "coldresist", "min": 1, "best": 8 },
+              { "stat": "poisonresist", "min": 1, "best": 8 }
+            ]
+          },
+          { "stat": "tohit", "min": 1, "best": 77 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcha-frw5",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_fastermovevelocity", "min": 1, "best": 5 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 15 },
+          { "stat": "lightresist", "min": 1, "best": 15 },
+          { "stat": "coldresist", "min": 1, "best": 15 },
+          { "stat": "poisonresist", "min": 1, "best": 15 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 1, "best": 8 },
+              { "stat": "lightresist", "min": 1, "best": 8 },
+              { "stat": "coldresist", "min": 1, "best": 8 },
+              { "stat": "poisonresist", "min": 1, "best": 8 }
+            ]
+          },
+          { "stat": "maxmana", "min": 1, "best": 34 },
+          { "stat": "tohit", "min": 1, "best": 77 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcha-max2-res",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 2 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 1, "best": 15 },
+          { "stat": "lightresist", "min": 1, "best": 15 },
+          { "stat": "coldresist", "min": 1, "best": 15 },
+          { "stat": "poisonresist", "min": 1, "best": 15 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mcha-max8-ar48",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 6 }, { "stat": "tohit", "min": 1, "best": 48 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "maxhp", "min": 1, "best": 35 },
+          { "stat": "item_goldbonus", "min": 1, "best": 22 },
+          { "stat": "item_fastergethitrate", "min": 1, "best": 8 },
+          { "stat": "item_fastermovevelocity", "min": 1, "best": 5 }
+        ]
+      }
+    ]
+  }
+]

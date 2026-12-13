@@ -2,9 +2,20 @@
   "name": "@jupjup/core",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./bundled": "./src/bundled.ts",
+    "./rules/schema": "./src/rules/schema.ts",
+    "./rules/files": "./src/rules/files.ts",
+    "./rules/json-format": "./src/rules/json-format.ts"
+  },
   "scripts": {
     "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@jupjup/data": "workspace:*",
+    "zod": "^3.25.76"
   }
 }

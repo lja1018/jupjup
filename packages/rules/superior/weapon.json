@@ -1,0 +1,10 @@
+[
+  {
+    "id": "superior-elite-weapon-6os-eth-ed15",
+    "target": { "types": ["weap"], "qualities": ["superior"], "baseTiers": ["elite"], "ethereal": true },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
+    "sockets": { "min": 6, "max": 6 },
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

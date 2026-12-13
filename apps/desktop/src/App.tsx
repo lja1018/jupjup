@@ -1,34 +1,114 @@
-import { displayText, type DisplayMode, type Rule } from '@jupjup/core';
+import type { DisplayMode, Rule } from '@jupjup/core';
+import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, versionText } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
-import { devRuleStore } from './store/devRuleStore';
+import { version } from '../../../package.json';
+import { catalog } from './data';
+import { CopyNotice } from './Copyable';
+import { HoldLanguageButton } from './HoldLanguageButton';
+import { ruleStore } from './store';
+import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
+import { AppraiseView } from './views/AppraiseView';
+import { FcrView } from './views/FcrView';
+import { GambleView } from './views/GambleView';
+import { LootFilterView } from './views/LootFilterView';
 
-const sample = { ko: '할리퀸 크레스트', en: 'Harlequin Crest' };
+/** 탭 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~). 규칙 편집기(views/RuleEditor)는 쓰지 않아 노출하지 않는다 */
+const TABS = [
+  { id: 'appraise', title: '감정' },
+  { id: 'filter', title: LOOT_FILTER_TEXT.title },
+  { id: 'gamble', title: GAMBLE_TEXT.title },
+  { id: 'fcr', title: FCR_TEXT.title },
+] as const;
+type Tab = (typeof TABS)[number]['id'];
+
+const IS_MAC = /Mac/.test(navigator.userAgent);
+const MOD_LABEL = IS_MAC ? '⌘' : 'Ctrl+';
+
+const MODE_KEY = 'jupjup.displayMode';
+
+function loadMode(): DisplayMode {
+  try {
+    return parseDisplayMode(localStorage.getItem(MODE_KEY), 'both');
+  } catch {
+    /* 저장소 사용 불가 */
+  }
+  return 'both';
+}
 
 export function App() {
-  const [mode, setMode] = useState<DisplayMode>('both');
+  const [baseMode, setBaseMode] = useState<DisplayMode>(loadMode);
+  /** 언어 전환 버튼을 누르고 있는 동안의 반대 언어 */
+  const [heldMode, setHeldMode] = useState<DisplayMode | null>(null);
+  const mode = heldMode ?? baseMode;
+  const update = useUpdate();
+  const [tab, setTab] = useState<Tab>('appraise');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    devRuleStore.load().then(setRules, (e) => setError(String(e)));
+    ruleStore.load().then(setRules, (e) => setError(String(e)));
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MODE_KEY, baseMode);
+    } catch {
+      /* 무시 */
+    }
+  }, [baseMode]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const mod = IS_MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+      if (!mod || e.shiftKey || e.altKey) return;
+      // 한글 입력 중에도 되게 글자(key)가 아닌 자판 위치(code)로 본다
+      const target = TABS[Number(/^(?:Digit|Numpad)([1-9])$/.exec(e.code)?.[1]) - 1];
+      if (!target) return;
+      e.preventDefault();
+      setTab(target.id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: 24 }}>
-      <h1>줍줍</h1>
-      <label>
-        표시 방식{' '}
-        <select value={mode} onChange={(e) => setMode(e.target.value as DisplayMode)}>
-          <option value="ko">한글</option>
-          <option value="both">한글 (English)</option>
-          <option value="en">English</option>
-        </select>
-      </label>
-      <p>예시: {displayText(sample, mode)}</p>
-      <p>
-        규칙:{' '}
-        {error ? `오류 - ${error}` : rules === null ? '불러오는 중…' : `${rules.length}개`}
-      </p>
-    </main>
+    <>
+      <header className="top">
+        <h1>줍줍</h1>
+        <nav>
+          {TABS.map((x, i) => (
+            <button key={x.id} className={tab === x.id ? 'active' : ''} title={`${MOD_LABEL}${i + 1}`} onClick={() => setTab(x.id)}>
+              {x.title}
+            </button>
+          ))}
+        </nav>
+        <span className="spacer" />
+        <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
+        <UpdateCheckButton {...update} />
+        <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
+        <label className="language">
+          <span className="meta">{LANGUAGE_SETTING}</span>
+          <select value={baseMode} onChange={(e) => setBaseMode(parseDisplayMode(e.target.value, baseMode))}>
+            {LANGUAGE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.title}</option>
+            ))}
+          </select>
+        </label>
+      </header>
+      <UpdateBanner {...update} />
+      {error && <p className="err" style={{ padding: '0 20px' }}>규칙 불러오기 실패: {error}</p>}
+      {rules === null ? (
+        !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
+      ) : tab === 'appraise' ? (
+        <AppraiseView mode={mode} rules={rules} />
+      ) : tab === 'filter' ? (
+        <LootFilterView mode={mode} rules={rules} />
+      ) : tab === 'gamble' ? (
+        <GambleView mode={mode} />
+      ) : (
+        <FcrView mode={mode} />
+      )}
+      <CopyNotice />
+    </>
   );
 }
