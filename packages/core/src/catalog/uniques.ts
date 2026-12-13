@@ -43,6 +43,14 @@ export function upgradedBase(catalog: Catalog, code: string): ItemBaseRecord | u
   return (b.ultraCode && catalog.base(b.ultraCode)) || b;
 }
 
+/** 업그레이드할 수 있는 베이스를 단계 순서로 (노멀 → [익셉셔널, 엘리트], 익셉셔널 → [엘리트], 엘리트 → []) */
+export function upgradeSteps(catalog: Catalog, code: string): ItemBaseRecord[] {
+  const b = catalog.base(code);
+  const chain = [b?.normCode, b?.uberCode, b?.ultraCode];
+  const at = chain.indexOf(code);
+  return at < 0 ? [] : chain.slice(at + 1).flatMap((c) => (c && catalog.base(c)) || []);
+}
+
 export interface DefenseRange {
   min: number;
   max: number;
@@ -58,14 +66,16 @@ export interface DefenseRange {
  *   (보너스 방어 % 는 착용 조건부라 표시 방어력엔 곱하지 않음) 예) 불멸왕의 영혼집 (600+1) + 400 = 1001
  * - 업그레이드: 새 베이스 방어를 다시 굴림(min~max, +1 없음), 옵션은 유지
  *   예) 마수(라이트 건틀릿) (11+1) × 1.3 + 10 = 25 / 업글(배틀 건틀릿) 39~47 × 1.3 + 10 = 60~71
+ * - upgraded = 엘리트까지 한 번에, upgradedTo = 그 단계의 베이스까지만 (upgradeSteps 중 하나)
  * 검증: 그리스월드 333, 트래그울 발톱 97(업글)/띠 166/날개 271(업글), 자카룸의 전령 867(에테+업글) — 사용자 수치와 일치
  */
 export function uniqueDefense(
   catalog: Catalog,
   item: UniqueItemRecord,
-  opts: { upgraded?: boolean; ethereal?: boolean } = {},
+  opts: { upgraded?: boolean; upgradedTo?: string; ethereal?: boolean } = {},
 ): DefenseRange | undefined {
-  const base = opts.upgraded ? upgradedBase(catalog, item.baseCode) : catalog.base(item.baseCode);
+  const upgraded = opts.upgraded || opts.upgradedTo !== undefined;
+  const base = opts.upgradedTo !== undefined ? catalog.base(opts.upgradedTo) : opts.upgraded ? upgradedBase(catalog, item.baseCode) : catalog.base(item.baseCode);
   if (!base?.armor) return undefined;
   const eth = (v: number) => (opts.ethereal ? Math.floor(v * 1.5) : v);
   const stats = uniqueStats(catalog, item);
@@ -78,7 +88,7 @@ export function uniqueDefense(
     flattenStats(b.mods.map((m) => resolveMod(catalog, m))).some((s) => s.stat === 'item_armor_percent'),
   );
   // ED 가 붙은(세트 보너스 포함) 원래 베이스는 최대 방어 + 1 로 고정, 업그레이드하면 새 베이스 방어를 다시 굴림
-  const fixed = (hasEd || bonusEd) && !opts.upgraded;
+  const fixed = (hasEd || bonusEd) && !upgraded;
   const baseLo = fixed ? base.armor.maxAc + 1 : base.armor.minAc;
   const baseHi = fixed ? base.armor.maxAc + 1 : base.armor.maxAc;
   const lo = hasEd ? Math.floor((eth(baseLo) * (100 + ed.min)) / 100) : eth(baseLo);

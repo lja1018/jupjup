@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bundledCatalog } from '../bundled';
-import { defensePerLevel, runewordArmorBases, runewordDefense, superiorDefenseRange, uniqueCanBeEthereal, uniqueCanBeUpgraded, type RunewordDefenseOptions } from './defense';
-import { uniqueDefense, uniqueStats } from './uniques';
+import { defensePerLevel, runewordArmorBases, runewordDefense, superiorDefenseRange, uniqueCanBeEthereal, type RunewordDefenseOptions } from './defense';
+import { uniqueDefense, uniqueStats, upgradeSteps } from './uniques';
 
 const catalog = bundledCatalog();
 const unique = (key: string) => catalog.data.uniques!.find((u) => u.name.en === key)!;
@@ -26,9 +26,19 @@ describe('세트·유니크', () => {
     expect(uniqueCanBeEthereal(catalog, unique(key))).toBe(ok);
   });
 
-  it('이미 엘리트면 업글이 없다', () => {
-    expect(uniqueCanBeUpgraded(catalog, unique('Herald of Zakarum'))).toBe(true);
-    expect(uniqueCanBeUpgraded(catalog, unique('Harlequin Crest'))).toBe(false);
+  it('업글 단계: 노멀 2번, 익셉셔널 1번, 엘리트 0번', () => {
+    const steps = (key: string) => upgradeSteps(catalog, unique(key).baseCode).map((b) => b.name.en);
+    expect(steps('Magefist')).toEqual(['Battle Gauntlets', 'Crusader Gauntlets']);
+    expect(steps('Herald of Zakarum')).toEqual(['Zakarum Shield']);
+    expect(steps('Harlequin Crest')).toEqual([]);
+  });
+
+  it('마수 (사용자 수치): 원래 최대 25, 배틀 건틀릿 최대 71. 마지막 단계는 기존 업글과 같다', () => {
+    const magefist = unique('Magefist');
+    const [first, last] = upgradeSteps(catalog, magefist.baseCode);
+    expect(uniqueDefense(catalog, magefist)!.max).toBe(25);
+    expect(uniqueDefense(catalog, magefist, { upgradedTo: first!.code })).toMatchObject({ min: 56, max: 71 }); // 39 × 1.2 + 10 ~ 47 × 1.3 + 10
+    expect(uniqueDefense(catalog, magefist, { upgradedTo: last!.code })).toEqual(uniqueDefense(catalog, magefist, { upgraded: true }));
   });
 
   it('레벨당 방어력은 계수만', () => {

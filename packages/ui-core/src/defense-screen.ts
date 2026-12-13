@@ -11,9 +11,9 @@ import {
   superiorDefenseRange,
   typeLabel,
   uniqueCanBeEthereal,
-  uniqueCanBeUpgraded,
   uniqueDefense,
   uniqueStats,
+  upgradeSteps,
   type Catalog,
   type DisplayMode,
   type MinMax,
@@ -25,7 +25,7 @@ import { perLevelText } from './tooltip';
 /**
  * 방어력 계산기 (아이템 하나, 사용자 결정 2026-12-13: 룬워드와 세트·유니크만). 감정과 별개 — 규칙(packages/rules)을 쓰지 않는다.
  *
- *   검색 → 세트·유니크: 원래 / 에테 / 업글 / 에테+업글 을 바로 보여 준다
+ *   검색 → 세트·유니크: 원래 / 에테 / 업글 / 에테+업글 을 바로 보여 준다 (업글은 단계마다)
  *        → 룬워드: 베이스 고르기 → 계산 (에테·상급 방상 선택, 입력 칸 = 베이스 방어력)
  *
  * 흐름은 모두 여기서 정한다. 플러그인은 화면을 그리고, 입력 칸의 글자를 state.input 에 넣고, 고르면 next 로 바꾸기만 하면 된다.
@@ -115,19 +115,27 @@ function searchScreen(catalog: Catalog, query: string, mode: DisplayMode): Defen
   };
 }
 
+/** 큐브 업글은 엘리트까지 — 이미 엘리트면 빼지 않고 불가능하다고 적는다 (사용자 2026-12-13) */
+const NO_UPGRADE: Row = { text: '업글', value: '불가능', aside: '이미 엘리트', tone: 'muted' };
+
 function uniqueItem(catalog: Catalog, u: UniqueItemRecord, mode: DisplayMode): DefenseItem | undefined {
   const base = catalog.base(u.baseCode);
   const ethereal = uniqueCanBeEthereal(catalog, u);
-  const upgraded = uniqueCanBeUpgraded(catalog, u);
-  const cases: { text: string; ethereal?: boolean; upgraded?: boolean }[] = [
-    { text: '원래' },
-    ...(ethereal ? [{ text: '에테', ethereal }] : []),
-    ...(upgraded ? [{ text: '업글', upgraded }] : []),
-    ...(ethereal && upgraded ? [{ text: '에테+업글', ethereal, upgraded }] : []),
-  ];
-  const rows = cases.flatMap(({ text, ...opts }): Row[] => {
+  const steps = upgradeSteps(catalog, u.baseCode);
+  // 두 번 업글할 수 있으면(노멀 베이스) 단계마다 따로 보여 준다 (사용자 2026-12-13)
+  const cases = [
+    { text: '원래', eth: '에테', upgradedTo: undefined },
+    ...steps.map((b, i) => {
+      const text = steps.length > 1 ? `업글 ${i + 1}번` : '업글';
+      return { text, eth: `에테+${text}`, upgradedTo: b.code };
+    }),
+  ].flatMap(({ text, eth, upgradedTo }) => {
+    const opts = upgradedTo ? { upgradedTo } : {};
+    return [{ text, opts }, ...(ethereal ? [{ text: eth, opts: { ...opts, ethereal } }] : [])];
+  });
+  const rows = cases.flatMap(({ text, opts }): Row[] => {
     const d = uniqueDefense(catalog, u, opts);
-    return d ? [{ text, value: span(d), ...(opts.upgraded ? { aside: displayText(catalog.base(d.baseCode)!.name, mode) } : {}) }] : [];
+    return d ? [{ text, value: span(d), ...('upgradedTo' in opts ? { aside: displayText(catalog.base(d.baseCode)!.name, mode) } : {}) }] : [];
   });
   if (!base || !rows.length) return undefined; // 방어구가 아님
   return {
@@ -136,7 +144,7 @@ function uniqueItem(catalog: Catalog, u: UniqueItemRecord, mode: DisplayMode): D
     subtitle: displayText(base.name, mode),
     tone: `quality.${u.kind}`,
     copy: copyName(u.name, mode),
-    rows: [...rows, ...perLevelRow(defensePerLevel(catalog, uniqueStats(catalog, u)))],
+    rows: [...rows, ...(steps.length ? [] : [NO_UPGRADE]), ...perLevelRow(defensePerLevel(catalog, uniqueStats(catalog, u)))],
   };
 }
 

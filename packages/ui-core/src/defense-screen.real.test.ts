@@ -23,8 +23,14 @@ describe('방어력 화면: 검색', () => {
     expect(x!.rows[3]!.aside).toBe('자카룸 쉴드');
   });
 
+  it('노멀 베이스는 업글 두 번을 나눠서 (마수)', () => {
+    const rows = items(search('마수'))[0]!.rows;
+    expect(rows.map((r) => r.text)).toEqual(['원래', '에테', '업글 1번', '에테+업글 1번', '업글 2번', '에테+업글 2번']);
+    expect(rows[2]).toMatchObject({ value: '56~71', aside: '배틀 건틀릿' });
+  });
+
   it('에테가 안 되면 빼고, 레벨당 방어력은 따로', () => {
-    expect(items(search('폭풍막이'))[0]!.rows.map((r) => [r.text, r.value]).slice(1)).toEqual([['레벨당 방어력', '3.75']]);
+    expect(items(search('폭풍막이'))[0]!.rows.map((r) => [r.text, r.value]).slice(1)).toEqual([['업글', '불가능'], ['레벨당 방어력', '3.75']]);
     for (const x of items(search('트랑'))) expect(x.rows.some((r) => r.text.includes('에테'))).toBe(false);
   });
 

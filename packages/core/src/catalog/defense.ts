@@ -2,7 +2,7 @@ import type { AffixModRecord, ItemBaseRecord, RunewordRecord, UniqueItemRecord }
 import type { Catalog } from './catalog';
 import { flattenStats, perLevelValue, resolveMod, type StatRange } from './properties';
 import { baseCanBeEthereal, maxSocketsFor } from './satisfy';
-import { uniqueStats, upgradedBase } from './uniques';
+import { uniqueStats } from './uniques';
 
 /**
  * 방어력 계산기: 룬워드 방어력과, 세트·유니크(uniqueDefense)에서 볼 수 있는 경우(에테·업글).
@@ -26,11 +26,6 @@ export function defensePerLevel(catalog: Catalog, stats: StatRange[]): number | 
 export function uniqueCanBeEthereal(catalog: Catalog, item: UniqueItemRecord): boolean {
   const base = catalog.base(item.baseCode);
   return item.kind === 'unique' && !!base && baseCanBeEthereal(base) && !uniqueStats(catalog, item).some((s) => s.stat === 'item_indesctructible');
-}
-
-export function uniqueCanBeUpgraded(catalog: Catalog, item: UniqueItemRecord): boolean {
-  const up = upgradedBase(catalog, item.baseCode);
-  return !!up && up.code !== item.baseCode;
 }
 
 /** 이 룬워드를 만들 수 있는 방어구 베이스 (종류 + 소켓 수). 무기에만 들어가면 빈 배열. 방어력 높은 순 */
