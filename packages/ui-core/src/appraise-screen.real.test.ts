@@ -270,4 +270,11 @@ describe('줄임말 검색', () => {
   it('룬워드 이름은 룬워드 결과만 (뼈대 규칙이 거기 있음)', () => {
     expect(screen('죽숨').groups.map((g) => g.kind)).toEqual(['runewords']);
   });
+  it('크래프트 조합법과 섞이지 않는다: 줄임말엔 조합법이, 계열+부위엔 줄임말 결과가 안 붙음', () => {
+    const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
+    expect(kinds('강타장')).toEqual(['item']);
+    expect(kinds('상악벨트')).toEqual(['item']);
+    expect(kinds('블러드 벨트')).toEqual(['crafts']);
+    expect(kinds('캐스터 목걸이')).toEqual(['crafts']);
+  });
 });
