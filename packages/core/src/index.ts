@@ -19,6 +19,7 @@ export * from './catalog/uniques';
 export * from './rules/glossary';
 export * from './rules/fcr';
 export * from './rules/files';
+export * from './rules/bundle';
 export * from './rules/not-valuable';
 export * from './rules/notes';
 export * from './catalog/quick';
