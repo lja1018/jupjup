@@ -16,5 +16,5 @@ pnpm --filter jupjup-raycast bundle # 릴리스에 올릴 dist/jupjup-raycast.ra
 ```
 
 - 개발 모드: `pnpm dev:raycast` 를 실행한 워크트리의 `packages/rules/` 를 자동으로 읽는다. 다른 워크트리에서 dev 를 다시 띄우면 그쪽으로 바뀐다
-- 업데이트(빌드한 확장만): 새 릴리스가 있으면 알림 → '업데이트' → 받아서 푼 폴더를 Raycast 의 Import Extension 에서 선택하면 교체된다. 처음 설치도 `.rayext` 를 zip 으로 풀어 같은 방법으로 가져온다 (공개판 Raycast 는 `.rayext` 파일을 직접 가져오지 못함)
+- 업데이트(빌드한 확장만): 새 릴리스가 있으면 알림 → '업데이트' → 받아서 푼 폴더(`update/<버전>`)를 Raycast 의 Import Extension 에서 선택하면 교체된다. 클립보드에는 그 상위 폴더(`update`)를 복사한다 — 버전 폴더의 경로를 붙여넣으면 선택 창이 그 안으로 들어가 버려 고를 수 없음. 처음 설치도 `.rayext` 를 zip 으로 풀어 같은 방법으로 가져온다 (공개판 Raycast 는 `.rayext` 파일을 직접 가져오지 못함)
 - 목록·상세 마크다운은 `src/render.ts`, 키워드 해석·판정은 core `quickAppraise()` (Raycast 의존 없음, vitest 로 테스트)
