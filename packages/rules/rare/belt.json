@@ -21,7 +21,7 @@
   {
     "id": "rare-belt-gold-gf",
     "target": { "types": ["belt"], "qualities": ["rare"] },
-    "wanted": [{ "stat": "item_goldbonus", "min": 1, "best": 80 }],
+    "wanted": [{ "stat": "item_goldbonus", "min": 80, "best": 80 }],
     "tier": "B",
     "use": "삥 벨트",
     "note": "삥은 80 에 가까울수록 좋음. 패힛은 의미 없음(훨윈드는 패힛 영향 없음). 골드랩이 강력해 잘 안 쓰임.",
