@@ -1,6 +1,6 @@
 [package]
 name = "jupjup"
-version = "0.1.0"
+version = "0.0.0" # 쓰지 않음 — 앱 버전은 저장소 루트 package.json (tauri.conf.json 의 version 이 가리킴)
 description = "줍줍 — 아이템 감정 도구"
 authors = []
 license = "MIT"
