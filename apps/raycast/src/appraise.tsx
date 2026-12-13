@@ -4,6 +4,7 @@ import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, parseTrad
 import { useEffect, useMemo, useState } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
+import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
@@ -183,10 +184,12 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
 
   const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode, traderie }) : undefined), [data, text, mode, traderie]);
 
+  const search = useCommitHangul(text, setText, { ready: !!screen?.groups.length });
+
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
-    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
+    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle {...search} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
       {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
