@@ -105,7 +105,7 @@
     "wanted": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }],
     "tier": "A",
     "use": "넉백장",
-    "note": "거의 활 아마존만 PvP에서 사용.",
+    "note": "거의 활 아마존만 PvP에서 사용. 선호 옵션은 으뜸보다 조금 낮아도 다른 옵션이 더 잘 뜨면 값어치 있음 (정확한 수치 기준은 없음).",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -114,10 +114,10 @@
           { "stat": "dexterity", "min": 15, "best": 15 },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "item_addskill_tab", "param": 1, "min": 2, "best": 2 },
-          { "stat": "fireresist", "min": 1, "best": 30 },
-          { "stat": "lightresist", "min": 1, "best": 30 },
-          { "stat": "coldresist", "min": 1, "best": 30 },
-          { "stat": "poisonresist", "min": 1, "best": 30 }
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
         ]
       }
     ]
