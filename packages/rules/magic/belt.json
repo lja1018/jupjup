@@ -1,0 +1,10 @@
+[
+  {
+    "id": "magic-belt-ed200-life100",
+    "target": { "types": ["belt"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 200, "best": 200 }, { "stat": "maxhp", "min": 100, "best": 100 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "hidden": true
+  }
+]

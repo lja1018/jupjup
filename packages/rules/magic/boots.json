@@ -1,0 +1,13 @@
+[
+  {
+    "id": "magic-boots-frw40-mana40",
+    "target": { "types": ["boot"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_fastermovevelocity", "min": 40, "best": 40 },
+      { "stat": "maxmana", "min": 40, "best": 40 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "hidden": true
+  }
+]

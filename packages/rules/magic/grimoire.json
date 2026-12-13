@@ -18,5 +18,18 @@
     ],
     "tier": "A",
     "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-grimoire-eldritch3-block-2os",
+    "target": { "types": ["grim"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 22, "best": 3 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 387 }] }]
   }
 ]
