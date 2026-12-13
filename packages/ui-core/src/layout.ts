@@ -42,6 +42,8 @@ export interface Tag {
   tone: Tone;
   /** 접두·접미 — 글자로 쓰면 길어져서 표시 방식으로 구분 (데스크톱: 밑줄 색, Raycast: 태그 색·클릭 알림) */
   affix?: 'prefix' | 'suffix';
+  /** 누르면 복사할 글자 (아이템 이름·옵션). 없으면 복사 대상이 아님 */
+  copy?: string;
 }
 
 /** 섹션 안의 한 줄 */
@@ -52,6 +54,8 @@ export interface Row {
   value?: string;
   /** 정확한 명칭 (툴팁) */
   full?: string;
+  /** value 를 누르면 복사할 글자 (룬워드·조합법 이름) */
+  copy?: string;
   /** 덧붙임 (괄호 안 보조 정보) */
   aside?: string;
   tone?: Tone;

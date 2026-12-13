@@ -4,6 +4,7 @@
  */
 export * from './format';
 export * from './layout';
+export * from './copy';
 export * from './appraise-screen';
 export * from './craft-recipes';
 export * from './tooltip';

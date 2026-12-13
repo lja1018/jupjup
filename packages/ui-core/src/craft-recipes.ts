@@ -46,12 +46,12 @@ export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: Disp
         tone: catalog.base(i.code)?.type === 'rune' ? 'rune' : 'plain',
       })),
     ];
-    const rows: Row[] = [{ text: '재료', tags: materials }];
+    const rows: Row[] = [{ text: '재료', tags: materials.map((x) => ({ ...x, copy: x.text.replace(/ ×\d+$/, '') })) }];
     const choices = byBase ? bases.map((b) => b.name) : memberTypes;
     // 재료 이름에 이미 종류를 다 적었으면 되풀이하지 않는다
     const listed = !byBase && !own?.ko && mode !== 'en';
     if (choices.length > 1 && !ambiguous && !listed) {
-      rows.push({ text: byBase ? '가능한 베이스' : '가능한 종류', tags: choices.map((x) => ({ text: t(x, mode), tone: 'itemType' })) });
+      rows.push({ text: byBase ? '가능한 베이스' : '가능한 종류', tags: choices.map((x) => ({ text: t(x, mode), tone: 'itemType', copy: t(x, mode) })) });
     }
 
     const slot = craftSlotType(catalog, recipe);
@@ -59,7 +59,7 @@ export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: Disp
     const title = [family && t(CRAFT_FAMILY_NAMES[family], mode), slot && t(typeName(slot), mode)].filter(Boolean).join(' ');
     const materialText = materials.map((x) => x.text).join(' + ');
     const detail: Section[] = [
-      { role: 'name', rows: [{ text: '조합법', value: title }] },
+      { role: 'name', rows: [{ text: '조합법', value: title, copy: title }] },
       { role: 'materials', rows },
       { role: 'fixed', title: '고정 옵션', look: 'tooltip', rows: tooltip.lines(flattenStats(craftMods(catalog, recipe).map((m) => m.mod)), mode).map(tooltipRow) },
     ];
