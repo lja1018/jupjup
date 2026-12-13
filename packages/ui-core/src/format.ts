@@ -27,7 +27,7 @@ import {
   type StatRange,
   perLevelValue,
 } from '@jupjup/core';
-import { createTooltip, perLevelText, type TooltipLine } from './tooltip';
+import { createTooltip, perLevelText, type ConditionValue, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -180,6 +180,8 @@ export function slotRowTitle(r: SlotRow, part: 'core' | 'extra', rooted: boolean
 }
 
 export interface RunewordView {
+  /** 문자열 키 (언어와 무관) */
+  key: string;
   name: string;
   /** 룬 순서 */
   runes: string[];
@@ -207,15 +209,24 @@ export function createFormatter(catalog: Catalog) {
     return only ? BASE_TIER_LABEL[only as keyof typeof BASE_TIER_LABEL] : undefined;
   }
 
-  /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)" */
+  /** 공식 영어 문구 (함께 붙는 스탯은 게임처럼 한 줄로 묶음). 문구가 없는 스탯뿐이면 '' */
+  const officialStats = (stats: StatRange[]) => tooltip.lines(stats, 'en').map((l) => l.text).join(', ');
+
+  /** 옵션 목록을 한 줄로 */
+  function formatStats(stats: StatRange[], mode: DisplayMode): string {
+    return (mode === 'en' && officialStats(stats)) || stats.map((s) => formatStat(s, mode)).join(', ');
+  }
+
+  /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)". 영어는 공식 문구 "+15% Increased Attack Speed" */
   function formatStat(s: StatRange, mode: DisplayMode): string {
+    if (mode === 'en') return officialStats([s]) || `${t(statLabel(catalog, s.stat, s.param), mode)} ${range(s.min, s.max)}`;
     const name = t(statLabel(catalog, s.stat, s.param), mode);
     // 레벨 비례 옵션은 사실상 고정이라 계수만 표시 (사용자 2026-12-11). 예) 폭풍막이 방어력 30 → 레벨당 3.75
     const perMin = perLevelValue(catalog, s.stat, s.min);
     const perMax = perLevelValue(catalog, s.stat, s.max);
     if (perMin !== undefined && perMax !== undefined) {
       const v = perLevelText(perMin, perMax);
-      return mode === 'en' ? `${name} ${v} per level` : `${name} 레벨당 ${v}`;
+      return `${name} 레벨당 ${v}`;
     }
     if (s.chance !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.chance}%)`;
     if (s.charges !== undefined) return `${name} Lv${range(s.min, s.max)} (${s.charges}회)`;
@@ -245,20 +256,24 @@ export function createFormatter(catalog: Catalog) {
   }
 
   /** "최소 독 피해 299, 최대 독 피해 299, 지속 150" → "독 피해 175 (6초)" */
-  function formatPoison(stats: StatRange[], mode: DisplayMode): string | undefined {
+  function formatPoison(stats: StatRange[]): string | undefined {
     const max = stats.find((s) => s.stat === 'poisonmaxdam');
     const len = stats.find((s) => s.stat === 'poisonlength');
     if (!max || !len || len.max <= 0) return undefined;
-    const name = mode === 'en' ? 'Poison Damage' : '독 피해';
     const sec = Math.round((len.max / 25) * 10) / 10;
-    return `${name} ${range(poisonShown(max.min, len.max), poisonShown(max.max, len.max))} (${sec}${mode === 'en' ? 's' : '초'})`;
+    return `독 피해 ${range(poisonShown(max.min, len.max), poisonShown(max.max, len.max))} (${sec}초)`;
   }
 
   /** 한 접사의 옵션들을 한 줄로 (묶음은 "택1: a / b") */
   function formatMods(mods: ResolvedMod[], mode: DisplayMode): string {
+    // 영어: 최소·최대·지속시간이 따로 적힌 옵션도 게임처럼 한 줄로 묶이게 스탯을 모아서 넘긴다
+    const plain = mods.flatMap((m) => (m.kind === 'stats' ? m.stats : []));
+    if (mode === 'en' && plain.length && mods.length > 1) {
+      return [formatStats(plain, mode), ...mods.filter((m) => m.kind !== 'stats').map((m) => formatMods([m], mode))].join(', ');
+    }
     return mods
       .map((m) => {
-        if (m.kind === 'stats') return formatPoison(m.stats, mode) ?? m.stats.map((s) => formatStat(s, mode)).join(', ');
+        if (m.kind === 'stats') return (mode === 'en' ? undefined : formatPoison(m.stats)) ?? formatStats(m.stats, mode);
         if (m.kind === 'group') {
           const inner = m.candidates.map((c) => formatMods([c], mode)).join(' / ');
           return m.mode === 'all' ? inner : `택1: ${inner}`;
@@ -307,8 +322,68 @@ export function createFormatter(catalog: Catalog) {
     return `${parts.join(', ')} — 합계 ${c.min ?? 0}점 이상`;
   }
 
-  /** 조건 문구. short = 화면용: 은어 우선, 으뜸 생략 ("파레 30"). 아니면 정확한 명칭 ("화염 저항 30 (으뜸)") */
+  /**
+   * 조건의 값 → 영어 문구에 넣을 값. 수치 무관이면 undefined (이름만).
+   * 으뜸만 = 그 값 / 더 낮은 값도 인정 = 범위 "20~30" / 으뜸을 모르면 "20+" / 리콰 "≤-15"
+   */
+  function officialValue(c: ModCondition, short: boolean): ConditionValue['value'] {
+    const shown = (v: number) => poisonValue(c.stat, v);
+    const best = c.best !== undefined ? shown(c.best) : undefined;
+    const span = (a: number, b: number) => ({ min: Math.min(a, b), max: Math.max(a, b) });
+    if (c.min !== undefined && c.max !== undefined) return span(shown(c.min), shown(c.max));
+    if (c.max !== undefined) return best !== undefined ? span(best, shown(c.max)) : { ...span(shown(c.max), shown(c.max)), open: 'max' };
+    if (c.min === undefined) return undefined;
+    // 수치 무관: 화면은 이름만, 정확한 명칭은 범위까지 ("+1~20 to Life")
+    if (c.min <= 1) return !short && best !== undefined && best > 1 ? span(1, best) : undefined;
+    return best !== undefined ? span(shown(c.min), best) : { ...span(shown(c.min), shown(c.min)), open: 'min' };
+  }
+
+  /**
+   * 영어 조건 문구: 게임의 공식 enUS 문구. 은어 대신 정식 문구를 쓴다 ("파레 30" → "Fire Resist +30%").
+   * 게임에 없는 표현(합계·가중 합계)은 공식 이름을 기호로 잇고, 남는 덧붙임(색 변경·줄 수·제외)만 한글 (사용자 2026-12-13)
+   */
+  function officialCondition(c: ModCondition, short: boolean): string {
+    const value = officialValue(c, short);
+    const tail = [
+      c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : '',
+      c.colored ? ' (색 변경)' : '',
+      c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'en')).join(', ')} 제외)` : '',
+    ].join('');
+    if (c.sumStats) {
+      const names = c.sumStats.map((s, i) => {
+        const per = Math.round(1 / (c.sumWeights?.[i] ?? 1));
+        return `${t(statLabel(catalog, s), 'en')}${per > 1 ? `÷${per}` : ''}`;
+      });
+      const v = value ? ` ${value.open ? `${value.min}+` : range(value.min, value.max)}` : '';
+      return `${names.join(' + ')}${v}${tail}`;
+    }
+    return `${tooltip.conditionEn({
+      stat: c.stat,
+      ...(c.param !== undefined ? { param: c.param } : {}),
+      ...(c.chance !== undefined ? { chance: c.chance } : {}),
+      ...(value ? { value } : {}),
+    })}${tail}`;
+  }
+
+  /** 소켓 조건: "4소켓", "노솟 또는 4~5소켓" / "Socketed (4)", "Socketed (0/4~5)" */
+  function formatSockets(s: NonNullable<Rule['sockets']>, mode: DisplayMode): string {
+    const n = `${s.min}${s.max !== undefined && s.max !== s.min ? `~${s.max}` : ''}`;
+    if (mode === 'en') return tooltip.socketsEn(s.orNone ? `0/${n}` : n);
+    return s.orNone ? `노솟 또는 ${n}소켓` : `${n}소켓`;
+  }
+
+  /** 에테 조건: 은어 "에테" / "Ethereal" (정확한 명칭은 "에테리얼" / "Ethereal (Cannot be Repaired)") */
+  function formatEthereal(mode: DisplayMode, short = false): string {
+    if (mode === 'en') return short ? tooltip.etherealEn().replace(/\s*\(.*\)$/, '') : tooltip.etherealEn();
+    return (short && SHORT_LABELS.ethereal) || '에테리얼';
+  }
+
+  /** 방어력 (아이템 최종 방어): "방어 867+" / "Defense: 867+" */
+  const formatDefense = (value: string, mode: DisplayMode) => (mode === 'en' ? tooltip.defenseEn(value) : `방어 ${value}`);
+
+  /** 조건 문구. short = 화면용: 은어 우선, 으뜸 생략 ("파레 30"). 아니면 정확한 명칭 ("화염 저항 30 (으뜸)"). 영어는 공식 문구 */
   function formatCondition(c: ModCondition, mode: DisplayMode, short = false): string {
+    if (mode === 'en') return officialCondition(c, short);
     const proc = formatProc(c, mode, short);
     if (proc) return proc;
     const label = (stat: string, param?: string | number) =>
@@ -367,11 +442,9 @@ export function createFormatter(catalog: Catalog) {
       }
     });
     members.forEach((cs, i) => Object.assign(out[i]!, describeGroup(cs, mode)));
-    if (rule.target.ethereal) out.push({ text: SHORT_LABELS.ethereal ?? '에테리얼', full: '에테리얼', unmet: false });
+    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), unmet: false });
     if (rule.sockets?.min !== undefined) {
-      const { min, max } = rule.sockets;
-      const n = `${min}${max !== undefined && max !== min ? `~${max}` : ''}소켓`;
-      const text = rule.sockets.orNone ? `노솟 또는 ${n}` : n;
+      const text = formatSockets(rule.sockets, mode);
       const socketSrc = check?.assignment?.[rule.wanted.length];
       const unmet = check?.socketsOk === false;
       if (check?.socketsVia === 'affix' && socketSrc) out.push({ text, full: text, unmet, via: sourceNames(socketSrc, mode), slots: sourceSlots(socketSrc) });
@@ -379,8 +452,8 @@ export function createFormatter(catalog: Catalog) {
       else out.push({ text, full: text, unmet });
     }
     if (rule.defense) {
-      const d = `방어 ${rule.defense.min}+${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
-      const full = check?.defenseMax !== undefined ? `최종 방어 ${rule.defense.min} 이상 (이 아이템 최대 ${check.defenseMax})` : d;
+      const d = `${formatDefense(`${rule.defense.min}+`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
+      const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}+`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
       out.push({ text: d, full, unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
@@ -406,9 +479,11 @@ export function createFormatter(catalog: Catalog) {
     const combo = SHORT_COMBOS.find((x) => x.stats.length === cs.length && x.stats.every((s) => cs.some((c) => c.stat === s)));
     if (combo) {
       // 수치가 모두 같으면 "올레 15", 아니면 "쌍패" (으뜸 여부는 툴팁)
-      const values = cs.map((c) => formatCondition(c, mode, true).split(' ').slice(1).join(' '));
+      const values = cs.map((c) => formatCondition(c, mode === 'en' ? 'ko' : mode, true).split(' ').slice(1).join(' '));
       const same = values.every((v) => v === values[0]);
-      const text = combo.sameValue && same ? `${combo.label} ${values[0]}` : combo.label;
+      // 영어에는 조합 은어가 없다: 네 저항이 같으면 공식 문구("All Resistances +15"), 아니면 공식 문구를 나란히
+      const official = () => (combo.label === '올레' && same ? tooltip.allResistancesEn(officialValue(cs[0]!, true)) : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
+      const text = mode === 'en' ? official() : combo.sameValue && same ? `${combo.label} ${values[0]}` : combo.label;
       return { text, full, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
     }
     return { text: cs.map((c) => formatCondition(c, mode, true)).join(' / '), full, ...(element ? { element } : {}) };
@@ -519,6 +594,7 @@ export function createFormatter(catalog: Catalog) {
       };
     });
     return {
+      key: rw.key,
       name: t(rw.name, mode),
       runes: rw.runes.map((c) => t(runeName(catalog, c), mode)),
       sockets: rw.runes.length,
@@ -535,5 +611,5 @@ export function createFormatter(catalog: Catalog) {
     return tooltip.lines(uniqueStats(catalog, u), mode);
   }
 
-  return { formatStat, formatMods, formatCondition, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };
+  return { formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };
 }

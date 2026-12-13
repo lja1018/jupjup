@@ -1,5 +1,5 @@
 import type { Catalog, DisplayMode, LocalizedText, StatRange } from '@jupjup/core';
-import { perLevelValue, statLabel } from '@jupjup/core';
+import { CLASS_SKILL_KEYS, officialName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
 import type { Span } from './layout';
 
 /**
@@ -22,7 +22,21 @@ export interface TooltipLine {
   full?: string;
 }
 
-type Arg = { kind: 'num'; min: number; max: number } | { kind: 'text'; text: LocalizedText } | { kind: 'perlevel'; min: number; max: number };
+/** 한쪽만 정해진 값 (규칙 조건용): min = "20+", max = "≤-15" */
+type Open = 'min' | 'max';
+type Arg =
+  | { kind: 'num'; min: number; max: number; open?: Open }
+  | { kind: 'text'; text: LocalizedText }
+  | { kind: 'perlevel'; min: number; max: number; open?: Open };
+type StatValue = StatRange & { open?: Open };
+
+/** 규칙 조건 하나의 값 → 공식 문구. 값이 없으면(수치 무관) 이름만 */
+export interface ConditionValue {
+  stat: string;
+  param?: string | number;
+  chance?: number;
+  value?: { min: number; max: number; open?: Open };
+}
 
 interface Line {
   priority: number;
@@ -35,6 +49,8 @@ function numText(min: number, max: number, plus: boolean): string {
   const sign = (v: number) => (plus && v >= 0 ? `+${v}` : `${v}`);
   return min === max ? sign(min) : `${sign(min)}~${max}`;
 }
+
+const openText = (v: string | number, open: Open, suffix: string) => (open === 'min' ? `${v}${suffix}+` : `≤${v}${suffix}`);
 
 /** 레벨당 값 표시 (소수 셋째 자리까지) */
 export const perLevelText = (min: number, max: number) => {
@@ -84,8 +100,15 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
       const v = perLevelText(arg.min, arg.max);
       // 강조는 수치만 ("레벨당" 은 보통 글자)
       if (lang === 'ko') push('레벨당 ');
-      push(`${v}${suffix}`, arg.min !== arg.max);
+      push(arg.open ? openText(v, arg.open, suffix) : `${v}${suffix}`, arg.min !== arg.max);
       if (lang === 'en') push(' per level');
+      continue;
+    }
+    if (arg.open) {
+      // 템플릿에 박힌 "+" 는 "3+" 와 겹치므로 뺀다 ("+%d to Warlock Skills" → "3+ to Warlock Skills")
+      const prev = out[out.length - 1];
+      if (prev) prev.text = prev.text.replace(/\+$/, '');
+      push(openText(arg.min, arg.open, suffix));
       continue;
     }
     push(`${numText(arg.min, arg.max, m[1] === '+')}${suffix}`, arg.min !== arg.max);
@@ -99,8 +122,6 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
   return out.filter((s) => s.text);
 }
 
-/** 클래스 기술 레벨 문구 (item_addclassskills param = 클래스 순번) */
-const CLASS_SKILL_KEYS = ['ModStr3a', 'ModStr3d', 'ModStr3c', 'ModStr3b', 'ModStr3e', 'ModStre8a', 'ModStre8b'];
 /** 클래스 코드 → "(아마존 전용)" 문자열 키 */
 const CLASS_ONLY_KEYS: Record<string, string> = {
   ama: 'AmaOnly', sor: 'SorOnly', nec: 'NecOnly', pal: 'PalOnly', bar: 'BarOnly', dru: 'DruOnly', ass: 'AssOnly', war: 'WarOnly',
@@ -126,11 +147,11 @@ export function createTooltip(catalog: Catalog) {
   const str = (key: string): LocalizedText | undefined => catalog.text(key);
   const skillName = (param: StatRange['param']): LocalizedText => skillOf(param)?.name ?? { ko: String(param ?? '?'), en: String(param ?? '?') };
   const classOnly = (code?: string): LocalizedText => (code && str(CLASS_ONLY_KEYS[code] ?? '')) || { ko: '', en: '' };
-  const num = (s: { min: number; max: number }): Arg => ({ kind: 'num', min: s.min, max: s.max });
+  const num = (s: { min: number; max: number; open?: Open }): Arg => ({ kind: 'num', min: s.min, max: s.max, ...(s.open ? { open: s.open } : {}) });
   const priority = (stat: string) => catalog.stat(stat)?.descPriority ?? 0;
 
   /** 스탯 하나 → 줄 (문구가 없으면 undefined) */
-  function statLine(s: StatRange): Line | undefined {
+  function statLine(s: StatValue): Line | undefined {
     const rec = catalog.stat(s.stat);
     const desc = rec?.desc;
     const p = rec?.descPriority ?? 0;
@@ -179,11 +200,11 @@ export function createTooltip(catalog: Catalog) {
         const t = str('ModStre9u');
         if (!t) break;
         const sec = (v: number) => Math.max(1, Math.round(100 / v));
-        return { priority: p, template: t, args: [num({ min: 1, max: 1 }), num({ min: sec(s.max), max: sec(s.min) })] };
+        return { priority: p, template: t, args: [num({ min: 1, max: 1 }), num({ min: sec(s.max), max: sec(s.min), ...(s.open ? { open: s.open === 'min' ? 'max' : 'min' } : {}) })] };
       }
       case 5: // 값 × 100 / 128 %
         if (!desc?.pos) break;
-        return { priority: p, template: desc.pos, args: [num({ min: Math.round((s.min * 100) / 128), max: Math.round((s.max * 100) / 128) })] };
+        return { priority: p, template: desc.pos, args: [num({ ...s, min: Math.round((s.min * 100) / 128), max: Math.round((s.max * 100) / 128) })] };
       case 12: // 값 없는 문구 뒤에 값 (빙결 +3)
         if (!desc?.pos) break;
         return { priority: p, template: { ko: `${desc.pos.ko} %+d`, en: `${desc.pos.en} %+d` }, args: [num(s)] };
@@ -193,10 +214,45 @@ export function createTooltip(catalog: Catalog) {
     // 레벨 비례 스탯: "(캐릭터 레벨에 비례)" 대신 "레벨당 3.75"
     const perMin = perLevelValue(catalog, s.stat, s.min);
     const perMax = perLevelValue(catalog, s.stat, s.max);
-    if (perMin !== undefined && perMax !== undefined) return { priority: p, template: neg, args: [{ kind: 'perlevel', min: perMin, max: perMax }] };
+    if (perMin !== undefined && perMax !== undefined) return { priority: p, template: neg, args: [{ kind: 'perlevel', min: perMin, max: perMax, ...(s.open ? { open: s.open } : {}) }] };
     const template = desc.str2 ? { ko: `${neg.ko} ${desc.str2.ko}`, en: `${neg.en} ${desc.str2.en}` } : neg;
     return { priority: p, template, args: [num(s)] };
   }
+
+  const enText = (template: string, args: Arg[]) => fillTemplate(template, args, 'en').map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
+
+  /** 규칙 조건 → 공식 영어 문구: "+30% Faster Cast Rate", "Fire Resist 20%+", "8% Chance to cast Chain Lightning on attack" */
+  function conditionEn(c: ConditionValue): string {
+    const { value } = c;
+    const desc = catalog.stat(c.stat)?.desc;
+    const descFunc = catalog.stat(c.stat)?.descFunc;
+    const skill: Arg = { kind: 'text', text: skillName(c.param) };
+    if (desc?.pos && c.param !== undefined && descFunc === 15) {
+      const template = trimProcTemplate(desc.pos.en, { chance: c.chance === undefined, level: !value });
+      return enText(template, [...(c.chance !== undefined ? [num({ min: c.chance, max: c.chance })] : []), ...(value ? [num(value)] : []), skill]);
+    }
+    // 충전: 규칙은 충전 수를 정하지 않는다
+    if (desc?.pos && c.param !== undefined && descFunc === 24 && value) return enText(trimProcTemplate(desc.pos.en, {}), [num(value), skill]);
+    if (!value) return statLabel(catalog, c.stat, c.param).en || statLabel(catalog, c.stat, c.param).ko;
+    const own = str(STAT_TEXT_KEYS[c.stat] ?? '');
+    const line = own ? { template: own, args: [num(value)] } : statLine({ stat: c.stat, ...(c.param !== undefined ? { param: c.param } : {}), ...value });
+    if (line) return enText(line.template.en, line.args);
+    const name = statLabel(catalog, c.stat, c.param);
+    return `${name.en || name.ko} ${value.open ? openText(value.min, value.open, '') : numText(value.min, value.max, false)}`;
+  }
+
+  /** 네 저항이 같은 값일 때의 공식 영어 문구: "All Resistances +15" */
+  function allResistancesEn(value?: ConditionValue['value']): string | undefined {
+    const template = catalog.stat(RESISTS[0]!)?.group?.pos?.en;
+    if (!template) return undefined;
+    return value ? enText(template, [num(value)]) : officialName(template);
+  }
+
+  /** 소켓 수: "Socketed (4~5)". 노솟도 되면 0 을 함께: "Socketed (0/4~5)" */
+  const socketsEn = (count: string) => (str('Socketable')?.en ?? 'Socketed (%i)').replace('%i', count);
+  /** 최종 방어: "Defense: 867+" */
+  const defenseEn = (value: string) => (str('ItemStats1h')?.en ?? 'Defense: %d').replace('%d', value);
+  const etherealEn = () => str('strethereal')?.en ?? 'Ethereal';
 
   /** 옵션 목록 → 게임 툴팁 줄 (묶음·정렬·숨김 적용) */
   function lines(input: StatRange[], mode: DisplayMode): TooltipLine[] {
@@ -292,5 +348,5 @@ export function createTooltip(catalog: Catalog) {
     });
   }
 
-  return { lines };
+  return { lines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn };
 }

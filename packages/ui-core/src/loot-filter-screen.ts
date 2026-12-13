@@ -110,16 +110,18 @@ const KIND_LABELS_KO: Record<string, string> = { shie: '일반 방패' };
 
 /** 등급 × 아이템 유형. 한손·양손이 섞인 무기(도끼·검·망치 …)는 나눠서 묻는다 */
 function questions(catalog: Catalog, bases: LootFilterBase[], mode: DisplayMode): Question[] {
-  const types = new Map<string, { oneHand: LootFilterBase[]; twoHand: LootFilterBase[] }>();
+  // 한글 이름으로 묶는다: 언어를 바꿔도 질문 수·순서가 같아야 답한 위치(resume)가 어긋나지 않는다
+  const types = new Map<string, { label: string; oneHand: LootFilterBase[]; twoHand: LootFilterBase[] }>();
   for (const b of bases) {
     const record = catalog.base(b.code)!;
     const { ko, en } = typeLabel(catalog, record.type);
-    const label = displayText({ ko: ko || (KIND_LABELS_KO[record.type] ?? ''), en }, mode === 'en' ? 'en' : 'ko');
-    const t = types.get(label) ?? { oneHand: [], twoHand: [] };
-    types.set(label, t);
+    const name = { ko: ko || (KIND_LABELS_KO[record.type] ?? ''), en };
+    const kind = displayText(name, 'ko');
+    const t = types.get(kind) ?? { label: displayText(name, mode === 'en' ? 'en' : 'ko'), oneHand: [], twoHand: [] };
+    types.set(kind, t);
     (record.weapon?.twoHanded ? t.twoHand : t.oneHand).push(b);
   }
-  const kinds = [...types].flatMap(([label, { oneHand, twoHand }]) =>
+  const kinds = [...types.values()].flatMap(({ label, oneHand, twoHand }) =>
     oneHand.length && twoHand.length
       ? [{ label: `한손 ${label}`, bases: oneHand }, { label: `양손 ${label}`, bases: twoHand }]
       : [{ label, bases: [...oneHand, ...twoHand] }],
