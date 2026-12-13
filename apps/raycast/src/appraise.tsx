@@ -1,7 +1,8 @@
 import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
+import { version } from '../../../package.json';
 import { catalog } from './data';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
@@ -9,6 +10,10 @@ import { LootFilter } from './loot-filter';
 import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, ruleStore } from './rule-store';
+import { UpdateActions, useUpdate } from './update';
+
+/** 감정 화면 제목과 모든 화면의 동작 패널에 보인다 */
+const VERSION = versionText(version, catalog.patch);
 
 interface Prefs {
   displayMode?: DisplayMode;
@@ -126,6 +131,7 @@ export default function Command() {
   const baseMode = parseDisplayMode(prefs.displayMode, 'ko');
   const [switched, setSwitched] = useState(false);
   const mode = switched ? languageSwitch(baseMode).mode : baseMode;
+  const update = useUpdate();
   const [menu, setMenu] = useState<MenuValue>('appraise');
   const props: ViewProps = {
     mode,
@@ -133,7 +139,10 @@ export default function Command() {
     menuActions: (
       <>
         <MenuActions value={menu} onChange={setMenu} />
-        <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />
+        <ActionPanel.Section title={VERSION}>
+          <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />
+        </ActionPanel.Section>
+        {update && <UpdateActions {...update} />}
       </>
     ),
   };
@@ -158,7 +167,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
-    <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
+    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
       {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
