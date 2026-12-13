@@ -55,14 +55,18 @@ async function loadState(host: UpdateHost): Promise<UpdateState> {
 /** 물어볼 때가 됐는지. 너무 먼 미래면 시계가 바뀐 것으로 보고 다시 묻는다 */
 const isDue = ({ nextCheckAt }: UpdateState, now: number) => nextCheckAt === undefined || now >= nextCheckAt || nextCheckAt - now > CHECK_INTERVAL;
 
-async function refresh(host: UpdateHost, state: UpdateState, now: number, repository: string): Promise<UpdateState> {
+/** GitHub 에 물어보고 결과를 저장한다. ok = 응답을 받았는지 */
+async function refresh(host: UpdateHost, state: UpdateState, now: number, repository: string): Promise<{ ok: boolean; state: UpdateState }> {
+  let result: { ok: boolean; state: UpdateState };
   try {
     const latest = parseGithubRelease(await host.fetchJson(latestReleaseUrl(repository)));
-    return { ...state, latest, nextCheckAt: now + (host.canInstall(latest) ? CHECK_INTERVAL : RETRY_INTERVAL) };
+    result = { ok: true, state: { ...state, latest, nextCheckAt: now + (host.canInstall(latest) ? CHECK_INTERVAL : RETRY_INTERVAL) } };
   } catch {
     // 오프라인, 릴리스 없음(404), 요청 제한 등
-    return { ...state, nextCheckAt: now + RETRY_INTERVAL };
+    result = { ok: false, state: { ...state, nextCheckAt: now + RETRY_INTERVAL } };
   }
+  await host.saveState(result.state).catch(() => {});
+  return result;
 }
 
 /**
@@ -73,15 +77,29 @@ export async function checkForUpdate(host: UpdateHost, { now = Date.now(), repos
   if (!repository) return null;
   try {
     let state = await loadState(host);
-    if (isDue(state, now)) {
-      state = await refresh(host, state, now, repository);
-      await host.saveState(state).catch(() => {});
-    }
+    if (isDue(state, now)) ({ state } = await refresh(host, state, now, repository));
     const { latest, skippedVersion } = state;
     return latest && isNewerVersion(latest.version, host.currentVersion) && latest.version !== skippedVersion && host.canInstall(latest) ? latest : null;
   } catch {
     return null;
   }
+}
+
+/** '업데이트 확인'을 직접 눌렀을 때의 결과 */
+export type UpdateCheckResult =
+  | { kind: 'available'; release: ReleaseInfo }
+  /** 새 버전은 나왔지만 이 앱의 설치 파일이 아직 안 올라옴 */
+  | { kind: 'preparing'; release: ReleaseInfo }
+  | { kind: 'latest' }
+  | { kind: 'failed' };
+
+/** 사용자가 직접 누른 확인: 확인 주기와 건너뛴 버전을 따지지 않고 지금 묻고, 새 버전이 없거나 실패해도 결과를 알려 준다 */
+export async function checkForUpdateNow(host: UpdateHost, { now = Date.now(), repository = UPDATE_REPOSITORY } = {}): Promise<UpdateCheckResult> {
+  if (!repository) return { kind: 'failed' };
+  const { ok, state } = await refresh(host, await loadState(host).catch(() => ({})), now, repository);
+  if (!ok || !state.latest) return { kind: 'failed' };
+  if (!isNewerVersion(state.latest.version, host.currentVersion)) return { kind: 'latest' };
+  return { kind: host.canInstall(state.latest) ? 'available' : 'preparing', release: state.latest };
 }
 
 /** 이 버전은 더 알리지 않는다 (더 새로운 버전이 나오면 다시 알린다) */

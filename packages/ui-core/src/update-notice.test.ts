@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { updateNotice, versionText, type UpdatePhase } from './update-notice';
+import { updateCheckNotice, updateNotice, versionText, type UpdatePhase } from './update-notice';
 
 const notice = (phase: UpdatePhase) => updateNotice({ version: '0.2.0', assets: [] }, '0.1.0', phase);
 
@@ -28,5 +28,14 @@ describe('업데이트 알림', () => {
 
   it('실패하면 이유와 함께 다시 시도할 수 있다', () => {
     expect(notice({ kind: 'failed', reason: '연결 끊김' })).toMatchObject({ tone: 'error', message: '연결 끊김', actions: [{ id: 'install', label: '다시 시도' }, { id: 'skip' }, { id: 'later' }] });
+  });
+});
+
+describe('직접 누른 확인의 결과', () => {
+  it('새 버전이 없어도 결과를 알려 주고, 닫기만 있다', () => {
+    const results: Parameters<typeof updateCheckNotice>[0][] = [{ kind: 'latest' }, { kind: 'preparing', release: { version: '0.2.0', assets: [] } }, { kind: 'failed' }];
+    const notices = results.map((r) => updateCheckNotice(r, '0.1.0'));
+    expect(notices.map((n) => n.title)).toEqual(['최신 버전입니다', '새 버전 0.2.0 준비 중', '업데이트를 확인하지 못했습니다']);
+    for (const n of notices) expect(n.actions).toEqual([{ id: 'later', label: '닫기' }]);
   });
 });
