@@ -58,28 +58,49 @@ function CopyTags({ tags = [], sep }: { tags?: Tag[]; sep: string }) {
   ));
 }
 
-/** 게임 툴팁식 옵션 줄 (look: 'tooltip'): 한 줄에 하나, 변동 수치(variable)는 진하게 + 색. both 모드 영문은 마우스 툴팁 */
+/** 옵션 한 줄의 글자: 변동 수치(variable)는 진하게 + 색 */
+const spanNodes = (r: Row) =>
+  r.spans
+    ? r.spans.map((x, j) =>
+        x.tone === 'variable' ? (
+          <b key={j} className="var">
+            {x.text}
+          </b>
+        ) : (
+          <span key={j}>{x.text}</span>
+        ),
+      )
+    : r.text;
+
+/** 게임 툴팁식 옵션 줄 (look: 'tooltip'): 한 줄에 하나. both 모드 영문은 마우스 툴팁. 하위 줄 = "다음 중 하나" 의 후보 */
 function TooltipLines({ s }: { s: Section }) {
   return (
     <ul className="opts tooltip">
-      {s.rows.map((r, i) => (
-        <li key={i}>
-          <Copyable text={r.copy ?? r.text} full={r.full}>
-            {r.spans
-              ? r.spans.map((x, j) =>
-                  x.tone === 'variable' ? (
-                    <b key={j} className="var">
-                      {x.text}
-                    </b>
-                  ) : (
-                    <span key={j}>{x.text}</span>
-                  ),
-                )
-              : r.text}
-          </Copyable>
-        </li>
-      ))}
+      {s.rows.map((r, i) =>
+        r.children?.length ? (
+          <li key={i} className="pick">
+            <span className="muted">{r.text}</span>
+            <ul>
+              {r.children.map((c, j) => (
+                <TooltipOption key={j} r={c} />
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <TooltipOption key={i} r={r} />
+        ),
+      )}
     </ul>
+  );
+}
+
+function TooltipOption({ r }: { r: Row }) {
+  return (
+    <li>
+      <Copyable text={r.copy ?? r.text} full={r.full}>
+        {spanNodes(r)}
+      </Copyable>
+    </li>
   );
 }
 
