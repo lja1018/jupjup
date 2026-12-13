@@ -46,12 +46,17 @@ describe('버전 비교', () => {
 
 describe('릴리스 읽기', () => {
   it('다른 곳을 가리키는 파일 주소는 버린다', () => {
-    const r = parseGithubRelease(release('0.2.0', [asset('0.2.0'), { ...asset('0.2.0'), browser_download_url: 'https://example.com/app.zip' }]), repository);
+    const r = parseGithubRelease(release('0.2.0', [asset('0.2.0'), { ...asset('0.2.0'), browser_download_url: 'https://example.com/app.zip' }]));
     expect(r).toEqual({ version: '0.2.0', assets: [{ name: 'app.zip', url: `https://github.com/${repository}/releases/download/v0.2.0/app.zip`, sha256: 'a'.repeat(64) }] });
   });
 });
 
 describe('업데이트 확인', () => {
+  it('저장소 이름이 바뀌어도 (파일 주소가 새 이름) 알린다', async () => {
+    const moved = { ...asset('0.2.0'), browser_download_url: 'https://github.com/new-owner/new-name/releases/download/v0.2.0/app.zip' };
+    expect((await setup(release('0.2.0', [moved])).check())?.assets[0]?.url).toContain('new-owner/new-name');
+  });
+
   it('저장소 주소가 비어 있으면 묻지 않는다', async () => {
     const { host, fetchJson } = setup(release('0.2.0'));
     expect(await checkForUpdate(host, { repository: '' })).toBeNull();

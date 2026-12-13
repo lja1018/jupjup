@@ -57,7 +57,7 @@ const isDue = ({ nextCheckAt }: UpdateState, now: number) => nextCheckAt === und
 
 async function refresh(host: UpdateHost, state: UpdateState, now: number, repository: string): Promise<UpdateState> {
   try {
-    const latest = parseGithubRelease(await host.fetchJson(latestReleaseUrl(repository)), repository);
+    const latest = parseGithubRelease(await host.fetchJson(latestReleaseUrl(repository)));
     return { ...state, latest, nextCheckAt: now + (host.canInstall(latest) ? CHECK_INTERVAL : RETRY_INTERVAL) };
   } catch {
     // 오프라인, 릴리스 없음(404), 요청 제한 등
