@@ -74,6 +74,8 @@ export interface Rule {
   extras?: RuleExtraGroup[];
   /** 필수만으로는 값어치 없음 — extras 중 하나가 더 붙어야 함 */
   extrasOnly?: true;
+  /** 저장만 하고 어디에도 쓰지 않음 (감정·검색·전리품 필터에서 없는 규칙으로 본다). 형태·의미 검증은 똑같이 한다 */
+  hidden?: true;
 }
 
 /** 추가 옵션 하나: 조건 하나(축약) 또는 여러 조건·소켓을 함께 */

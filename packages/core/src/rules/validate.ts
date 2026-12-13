@@ -3,7 +3,7 @@ import { possibleAffixes, type AffixQuality } from '../catalog/possible';
 import { flattenStats } from '../catalog/properties';
 import { allowedCrafts, conditionSources, targetMiss } from '../catalog/satisfy';
 import { checkUniqueItem, type FixedQuality } from '../catalog/uniques';
-import { expandRules } from './expand';
+import { expandRule } from './expand';
 import type { ModCondition, Rule } from './rule';
 
 /**
@@ -24,8 +24,9 @@ export interface RuleIssue {
 
 const AFFIX_QUALITIES: AffixQuality[] = ['magic', 'rare', 'crafted', 'normal', 'superior'];
 
+/** 숨긴 규칙(hidden)도 검증한다 */
 export function validateRules(catalog: Catalog, rules: Rule[]): RuleIssue[] {
-  return expandRules(rules).flatMap((r) => validateRule(catalog, r));
+  return rules.flatMap(expandRule).flatMap((r) => validateRule(catalog, r));
 }
 
 export function validateRule(catalog: Catalog, rule: Rule): RuleIssue[] {

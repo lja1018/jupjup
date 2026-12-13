@@ -93,6 +93,7 @@ export const RuleSchema = z
     patch: z.string().optional(),
     extras: z.array(RuleExtraGroupSchema).nonempty().optional(),
     extrasOnly: z.literal(true).optional(),
+    hidden: z.literal(true).optional(),
   })
   .strict()
   .refine((r) => !r.extrasOnly || (r.extras?.length ?? 0) > 0, { message: 'extrasOnly 는 extras 가 있어야 함', path: ['extrasOnly'] })
