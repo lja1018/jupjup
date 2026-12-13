@@ -81,14 +81,31 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
   },
   {
     code: 'vbl', name: '라이트 벨트 계열', note: '패캐 벨트(캐스터 벨트)',
-    // 크래프트 재료용 (패캐 = 캐스터 고정 옵션). 힘 30 가능 + 랜덤 접사 4개 확정
+    // 크래프트 재료용 (패캐 = 캐스터 고정 옵션). 힘 30 가능 + 랜덤 접사 4개 확정.
+    // 칸 수 = 게임 툴팁 표기 (기본 4칸에 더하는 칸, Armor.txt·Belts.txt — 게임 데이터 JSON 에는 없음). 크래프트는 재료 베이스를 유지한다
     info: [{
       text: '최고 숨렙',
       value: '힘 30 (71)',
-      children: [{ text: '라이트 벨트', value: '77레벨 이상' }, { text: '샤크스킨 벨트', value: '88레벨 이상' }, { text: '뱀파이어팽 벨트', value: '88레벨 이상' }],
+      children: [
+        { text: '라이트 벨트', value: '77레벨 이상', struck: true, aside: '+4칸이라 사용 X' },
+        { text: '샤크스킨 벨트', value: '88레벨 이상 (+12칸)' },
+        { text: '뱀파이어팽 벨트', value: '88레벨 이상 (+12칸)' },
+      ],
     }],
   },
-  { code: 'mbl', note: '상악 벨트(블러드 벨트)' },
+  {
+    code: 'mbl', name: '벨트 계열', note: '상악 벨트(블러드 벨트)',
+    // 크래프트 재료용 (상악 = 블러드 고정 옵션). 기준·칸 수는 패캐 벨트와 같음
+    info: [{
+      text: '최고 숨렙',
+      value: '힘 30 (71)',
+      children: [
+        { text: '벨트', value: '80레벨 이상', struck: true, aside: '+8칸이라 사용 X' },
+        { text: '메쉬 벨트', value: '88레벨 이상 (+12칸)' },
+        { text: '미스릴 코일', value: '88레벨 이상 (+12칸)' },
+      ],
+    }],
+  },
   { code: 'lbt', note: '마쟁 신발(캐스터 신발)' },
 ];
 

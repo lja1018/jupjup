@@ -23,7 +23,8 @@ export function GambleView({ mode }: { mode: DisplayMode }) {
                     <ul>
                       {r.children?.map((c) => (
                         <li key={c.text}>
-                          {c.text}: <b>{c.value}</b>
+                          {c.text}: {c.struck ? <s className="muted">{c.value}</s> : <b>{c.value}</b>}
+                          {c.aside && <span className="hint"> {c.aside}</span>}
                         </li>
                       ))}
                     </ul>
