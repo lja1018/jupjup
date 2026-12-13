@@ -1,8 +1,8 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import { searchRunewords } from '@jupjup/core';
+import { searchRunewords, uniqueMeets, uniqueSplitStats } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { createFormatter } from './format';
-import { fillTemplate, type TooltipLine } from './tooltip';
+import { fillTemplate, tooltipRow, type TooltipLine } from './tooltip';
 
 const catalog = bundledCatalog();
 const fmt = createFormatter(catalog);
@@ -84,5 +84,67 @@ describe('game tooltip lines', () => {
       { text: '1~1.5', tone: 'variable' },
       { text: ' per level to Life' },
     ]);
+  });
+});
+
+describe('무작위 옵션 (다음 중 하나)', () => {
+  const tree = (ko: string, mode: 'ko' | 'both' | 'en') => fmt.uniqueOptions(unique(ko), mode);
+  const pick = (ko: string, mode: 'ko' | 'both' | 'en') => tree(ko, mode).find((l) => l.children)!;
+
+  it('오팔맥: 게임 순서 자리에 묶고, 후보마다 한 줄', () => {
+    expect(marked(tree('오팔맥', 'ko'))).toEqual([
+      '공격 시 2% 확률로 15 레벨 화염 파도 시전',
+      '시전 속도 +10%',
+      '다음 중 하나',
+      '모든 저항 **+6~8**',
+      '적 처치 시 생명력 **+1~3**',
+      '적 처치 시 마나 **+1~3**',
+    ]);
+    expect(marked(pick('오팔맥', 'ko').children!)).toEqual([
+      '피해 **+20~40%** 증가',
+      '마법 기술 피해 **+3~5%**',
+      '화염 기술 피해 **+3~5%**',
+      '냉기 기술 피해 **+3~5%**',
+      '번개 기술 피해 **+3~5%**',
+      '독 기술 피해 **+3~5%**',
+    ]);
+  });
+  it('오팔맥 en·both: 공식 문구 그대로', () => {
+    const en = ['+20~40% Enhanced Damage', ...['Magic', 'Fire', 'Cold', 'Lightning', 'Poison'].map((x) => `+3~5% to ${x} Skill Damage`)];
+    expect(pick('오팔맥', 'en').children!.map((l) => l.text)).toEqual(en);
+    const both = pick('오팔맥', 'both').children!;
+    expect(both.map((l) => l.full)).toEqual(en);
+    expect(both[1]!.text).toBe('마법 기술 피해 +3~5%');
+  });
+  it('망령걸음: param 범위(21~23)의 세 기술 트리', () => {
+    expect(pick('망령걸음', 'ko').children!.map((l) => l.text)).toEqual(['악마', '기괴', '혼돈'].map((x) => `${x} 기술 +1 (악마술사 전용)`));
+    expect(pick('망령걸음', 'en').children!.map((l) => l.text)).toEqual(['Demon', 'Eldritch', 'Chaos'].map((x) => `+1 to ${x} Skills (Warlock Only)`));
+    expect(pick('망령걸음', 'both').children![0]!.full).toBe('+1 to Demon Skills (Warlock Only)');
+  });
+  it('망령걸음: 기술 옵션은 게임처럼 맨 위', () => {
+    expect(tree('망령걸음', 'ko').map((l) => l.text)).toEqual(['다음 중 하나', '달리기/걷기 속도 +30%', '타격 회복 속도 +20%', '방어력 +40~60', '민첩 +10~15', '마력 +10~15']);
+  });
+  it('망령걸음 판정: 세 트리 모두 가능하지만 합산해서 +2 가 되지는 않는다', () => {
+    const stats = uniqueSplitStats(catalog, unique('망령걸음'));
+    for (const param of [21, 22, 23]) expect(uniqueMeets(stats, { stat: 'item_addskill_tab', param, min: 1 })).toBe(true);
+    expect(uniqueMeets(stats, { stat: 'item_addskill_tab', min: 2 })).toBe(false);
+  });
+  it('도적의 활: 어떤 기술인지 데이터에 없어 묶음을 숨긴다 (빈 "다음 중 하나" 없음)', () => {
+    for (const mode of ['ko', 'both', 'en'] as const) expect(tree('도적의 활', mode).some((l) => l.children || l.text === '다음 중 하나')).toBe(false);
+    expect(tree('도적의 활', 'ko')).toHaveLength(6);
+  });
+  it('무작위 묶음이 없는 세트·유니크·룬워드에는 하위 줄이 없다', () => {
+    const picked = catalog.data.uniques!.filter((u) => u.spawnable && fmt.uniqueOptions(u, 'ko').some((l) => l.children));
+    expect(picked.map((u) => u.name.ko).sort()).toEqual(['망령걸음', '오팔맥']);
+    expect(catalog.data.runewords!.some((rw) => fmt.runewordView(rw, [], 'ko').options.some((l) => l.children))).toBe(false);
+  });
+  it('Row: 묶음 제목은 복사 이름이 없고 후보 줄은 정식 옵션명', () => {
+    const row = tooltipRow(pick('오팔맥', 'ko'));
+    expect(row.copy).toBeUndefined();
+    expect(row.children!.map((c) => c.copy)).toEqual(['피해 증가', '마법 기술 피해', '화염 기술 피해', '냉기 기술 피해', '번개 기술 피해', '독 기술 피해']);
+  });
+  it('데스크톱 전체 옵션 패널의 한 줄 표시', () => {
+    expect(fmt.uniqueSummary(unique('오팔맥'), 'ko')).toMatch(/적 처치 시 마나 1~3 · 다음 중 하나: 피해 \+20~40% 증가 \/ 마법 기술 피해/);
+    expect(fmt.uniqueSummary(unique('도적의 활'), 'ko')).not.toContain('다음 중 하나');
   });
 });

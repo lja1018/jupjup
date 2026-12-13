@@ -149,16 +149,23 @@ function resolveGroup(catalog: Catalog, mod: AffixModRecord, seen = new Set<stri
     mode: group.pickMode === 0 ? 'all' : 'pick',
     pickMode: group.pickMode,
     picks: { min: mod.min, max: mod.max },
-    candidates: group.options.map((o) => {
-      const param = o.paramMin;
+    candidates: group.options.flatMap((o) => {
       // 묶음 안에 다시 묶음이 올 수 있다 (Prop# 은 properties 또는 PropertyGroups 코드)
       const inner =
         !catalog.property(o.property) && catalog.propertyGroup(o.property)
           ? resolveGroup(catalog, { property: o.property, propertyGroup: true, min: o.min, max: o.max }, seen)
-          : resolveProperty(catalog, o.property, o.min, o.max, param);
-      return { ...inner, chance: o.chance };
+          : undefined;
+      if (inner) return [{ ...inner, chance: o.chance }];
+      // param 범위(망령걸음: 기술 탭 21~23) = 그중 하나 → 후보를 나누고 가중치도 나눈다
+      const params = group.pickMode === 0 ? [o.paramMin] : paramRange(o.paramMin, o.paramMax);
+      return params.map((param) => ({ ...resolveProperty(catalog, o.property, o.min, o.max, param), chance: o.chance / params.length }));
     }),
   };
+}
+
+function paramRange(min: number | undefined, max: number | undefined): (number | undefined)[] {
+  if (min === undefined || max === undefined || max <= min) return [min];
+  return Array.from({ length: max - min + 1 }, (_, i) => min + i);
 }
 
 function withParam(r: StatRange, param: string | number | undefined): StatRange {
@@ -170,4 +177,29 @@ export function flattenStats(mods: ResolvedMod[]): StatRange[] {
   return mods.flatMap((m) =>
     m.kind === 'stats' ? m.stats : m.kind === 'group' ? flattenStats(m.candidates) : [],
   );
+}
+
+/** 옵션 목록을 항상 붙는 것과 무작위로 하나만 붙는 것으로 나눈 것 */
+export interface SplitStats {
+  fixed: StatRange[];
+  /** 묶음마다: 후보 목록 (후보 하나 = 함께 붙는 스탯들). 묶음 하나에서 후보 하나만 붙는다 */
+  picks: StatRange[][][];
+}
+
+/**
+ * 무작위 묶음(mode 'pick')을 고정 옵션과 분리한다. mode 'all' 은 전부 적용이라 고정.
+ * 묶음 mod 의 min/max 가 1~1 이 아니면 몇 개가 붙는지 모르므로(TODO.md) 나누지 않고 고정 쪽에 펼친다
+ */
+export function splitPicks(mods: ResolvedMod[]): SplitStats {
+  const out: SplitStats = { fixed: [], picks: [] };
+  for (const m of mods) {
+    if (m.kind === 'group' && m.mode === 'pick' && m.picks.min === 1 && m.picks.max === 1) {
+      out.picks.push(m.candidates.map((c) => flattenStats([c])));
+    } else if (m.kind === 'group' && m.mode === 'all') {
+      const inner = splitPicks(m.candidates);
+      out.fixed.push(...inner.fixed);
+      out.picks.push(...inner.picks);
+    } else out.fixed.push(...flattenStats([m]));
+  }
+  return out;
 }

@@ -1,18 +1,27 @@
 import type { ItemBaseRecord, UniqueItemRecord } from '@jupjup/data';
 import type { ModCondition, Rule } from '../rules/rule';
 import type { Catalog } from './catalog';
-import { flattenStats, resolveMod, type StatRange } from './properties';
+import { flattenStats, resolveMod, splitPicks, type SplitStats, type StatRange } from './properties';
 
 export type FixedQuality = 'set' | 'unique';
 
-/** 세트/유니크 아이템의 고정 옵션 (굴림 범위 포함) */
+/** 유니크/세트 파일은 스킬을 이름으로 적는다 (예: "Bone Spear") → 스킬 ID 로 (접사·규칙과 같은 형태) */
+function skillParamToId(catalog: Catalog, st: StatRange): StatRange {
+  if (typeof st.param !== 'string') return st;
+  const id = catalog.skillByName(st.param)?.id;
+  return id === undefined ? st : { ...st, param: id };
+}
+
+/** 세트/유니크 아이템의 옵션 전부 (굴림 범위 포함, 무작위 묶음은 후보 전부) */
 export function uniqueStats(catalog: Catalog, item: UniqueItemRecord): StatRange[] {
-  // 유니크/세트 파일은 스킬을 이름으로 적는다 (예: "Bone Spear") → 스킬 ID 로 (접사·규칙과 같은 형태)
-  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => {
-    if (typeof st.param !== 'string') return st;
-    const id = catalog.skillByName(st.param)?.id;
-    return id === undefined ? st : { ...st, param: id };
-  });
+  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => skillParamToId(catalog, st));
+}
+
+/** 세트/유니크 아이템의 옵션을 고정 옵션과 무작위 옵션(묶음마다 후보 중 하나)으로 */
+export function uniqueSplitStats(catalog: Catalog, item: UniqueItemRecord): SplitStats {
+  const { fixed, picks } = splitPicks(item.mods.map((m) => resolveMod(catalog, m)));
+  const ids = (list: StatRange[]) => list.map((st) => skillParamToId(catalog, st));
+  return { fixed: ids(fixed), picks: picks.map((candidates) => candidates.map(ids)) };
 }
 
 /** 이 베이스(또는 타입)에 나오는 세트/유니크 아이템 */
@@ -90,13 +99,19 @@ function matches(s: StatRange, c: ModCondition): boolean {
   return s.stat === c.stat && (c.param === undefined || String(s.param) === String(c.param)) && (c.chance === undefined || (s.chance ?? 0) >= c.chance);
 }
 
-/** 조건 하나를 이 아이템의 고정 옵션(같은 스탯 합산)으로 채울 수 있는가 */
-export function uniqueMeets(stats: StatRange[], c: ModCondition): boolean {
-  const hit = stats.filter((s) => matches(s, c));
-  if (hit.length === 0) return false;
-  const max = hit.reduce((a, s) => a + s.max, 0);
-  const min = hit.reduce((a, s) => a + s.min, 0);
-  return (c.min === undefined || max >= c.min) && (c.max === undefined || min <= c.max);
+/** 조건 하나를 이 아이템의 옵션(같은 스탯 합산, 무작위 묶음은 후보 하나만)으로 채울 수 있는가 */
+export function uniqueMeets({ fixed, picks }: SplitStats, c: ModCondition): boolean {
+  let combos = [fixed.filter((s) => matches(s, c))];
+  for (const candidates of picks) {
+    const hits = candidates.map((stats) => stats.filter((s) => matches(s, c)));
+    if (hits.some((h) => h.length)) combos = combos.flatMap((a) => hits.map((h) => [...a, ...h]));
+  }
+  return combos.some((hit) => {
+    if (hit.length === 0) return false;
+    const max = hit.reduce((a, s) => a + s.max, 0);
+    const min = hit.reduce((a, s) => a + s.min, 0);
+    return (c.min === undefined || max >= c.min) && (c.max === undefined || min <= c.max);
+  });
 }
 
 export interface UniqueCheck {
@@ -110,7 +125,7 @@ export interface UniqueCheck {
 
 /** 규칙을 세트/유니크 아이템 하나에 대해 판정 */
 export function checkUniqueItem(catalog: Catalog, rule: Rule, item: UniqueItemRecord): UniqueCheck {
-  const stats = uniqueStats(catalog, item);
+  const stats = uniqueSplitStats(catalog, item);
   const unmet = rule.wanted.flatMap((c, i) => (uniqueMeets(stats, c) ? [] : [i]));
   const out: UniqueCheck = { item, ok: unmet.length === 0, unmet };
   if (rule.defense) {

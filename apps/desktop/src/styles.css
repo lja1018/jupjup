@@ -102,6 +102,9 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 /* 게임 툴팁식 옵션 줄: 불릿 없이 가운데, 변동 수치는 진하게 + 마법 옵션 색 */
 .card .opts.tooltip { list-style: none; padding: 6px 8px; text-align: center; background: var(--bg); border-radius: 6px; line-height: 1.5; }
 .opts.tooltip .var { color: var(--magic); }
+/* 무작위 옵션 묶음 ("다음 중 하나" + 후보 줄) */
+.opts.tooltip .pick { margin-top: 4px; }
+.opts.tooltip .pick ul { list-style: none; margin: 0; padding: 0; }
 /* 최종 방어표 (결과 카드 안, 접어 둠) */
 .family .defense { margin: 2px 0 0 8px; font-size: 12px; }
 .family .defense table { border-collapse: collapse; margin-top: 2px; }

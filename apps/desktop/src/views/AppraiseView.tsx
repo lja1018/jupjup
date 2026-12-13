@@ -28,7 +28,7 @@ import { catalog } from '../data';
 
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
-import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t } from '../format';
+import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t, uniqueSummary } from '../format';
 import { Copyable } from '../Copyable';
 import { CraftCard, ItemCard, OpenLinks, QualityBadge, RunewordCard } from './ResultCards';
 
@@ -291,7 +291,7 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
                       {u.setName && <span className="tag"> ({t(u.setName, mode)})</span>}{' '}
                       <span className="muted">{t(catalog.base(u.baseCode)?.name ?? { ko: u.baseCode, en: u.baseCode }, mode)} · 요구 레벨 {u.levelReq}</span>
                       <OpenLinks actions={traderieActions(u, traderie, mode)} />
-                      <div className="hint"><Copyable text={statNames(uniqueStats(catalog, u), mode)}>{formatStats(uniqueStats(catalog, u), mode)}</Copyable></div>
+                      <div className="hint"><Copyable text={statNames(uniqueStats(catalog, u), mode)}>{uniqueSummary(u, mode)}</Copyable></div>
                       {d && (
                         <div className="hint">
                           {formatDefense(`${d.min}~${d.max}`, mode)}
