@@ -36,7 +36,7 @@ packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침 (README 참고)
 apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스)
 apps/desktop/src-tauri  Tauri 셸. read_rule_files / write_rule_files 명령, 규칙 폴더 = 빌드 시점 저장소 경로 (vite define)
-apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환. appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = Node fs RuleStore
+apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = Node fs RuleStore
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
