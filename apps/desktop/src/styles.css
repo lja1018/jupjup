@@ -23,6 +23,7 @@ input[type='number'] { width: 70px; }
 header.top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
 header.top h1 { font-size: 18px; margin: 0; }
 header.top nav { display: flex; gap: 4px; }
+header.top nav button { cursor: pointer; }
 header.top nav button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 header.top .spacer { flex: 1; }
 header.top .meta { color: var(--muted); font-size: 12px; }
@@ -88,6 +89,9 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .el.all { color: #b0309a; }
 [title] { cursor: help; }
 .card.runeword .runes { margin: 4px 0; font-weight: 600; color: #c26e00; }
+.quick .card.craft { cursor: default; }
+.quick .card.craft:hover { background: none; }
+.card.craft .materials { margin: 4px 0; font-weight: 600; }
 .card .opts, .card.runeword .opts { margin: 4px 0 8px; padding-left: 18px; }
 /* 게임 툴팁식 옵션 줄: 불릿 없이 가운데, 변동 수치는 진하게 + 마법 옵션 색 */
 .card .opts.tooltip { list-style: none; padding: 6px 8px; text-align: center; background: var(--bg); border-radius: 6px; line-height: 1.5; }
@@ -107,3 +111,17 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .filter-wizard .controls { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
 .filter-item.on { background: var(--ok-bg); color: var(--text); }
+/* 도박: 아이템 카드 격자 + 등급 확률은 창 맨 아래 한 줄 고정 */
+main.gamble { padding: 16px 20px 0; }
+.gamble .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.gamble .card { margin: 0; }
+.gamble footer { position: sticky; bottom: 0; display: flex; gap: 16px; align-items: center; margin: 16px -20px 0; padding: 8px 20px; background: var(--panel); border-top: 1px solid var(--line); white-space: nowrap; overflow-x: auto; }
+/* 광패 정보 */
+.fcr-info { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+.fcr-info table { width: 100%; border-collapse: collapse; }
+.fcr-info th { text-align: left; font-size: 12px; font-weight: 500; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.fcr-info td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+.fcr-info tbody tr:last-child td { border-bottom: none; }
+.fcr-info .name, .fcr-info .value { white-space: nowrap; font-weight: 600; }
+.fcr-info .name small { display: block; font-weight: 400; color: var(--muted); }
+.fcr-info .value { color: var(--accent); }

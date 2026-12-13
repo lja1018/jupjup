@@ -29,7 +29,7 @@ import { catalog } from '../data';
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
 import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatMods, formatStat, QUALITY_LABEL, baseTier, t } from '../format';
-import { ItemCard, QualityBadge, RunewordCard } from './ResultCards';
+import { CraftCard, ItemCard, QualityBadge, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
   types: string[];
@@ -40,7 +40,8 @@ export interface RuleDraft {
 interface Props {
   mode: DisplayMode;
   rules: Rule[];
-  onCreateRule(draft: RuleDraft): void;
+  /** 있을 때만 '규칙+' 버튼을 보인다 (지금은 규칙 편집기를 노출하지 않아 넘기지 않음) */
+  onCreateRule?: (draft: RuleDraft) => void;
 }
 
 const QUALITIES: ItemQuality[] = ['magic', 'rare', 'crafted', 'normal', 'superior', 'set', 'unique'];
@@ -58,6 +59,17 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, quick }), [query, rules, mode, quick]);
   const runewords = screen.groups.filter((g) => g.kind === 'runewords').flatMap((g) => g.items);
   const groups = screen.groups.filter((g) => g.kind === 'item');
+  // 크래프트 조합법 — 계열 이름을 다 쓰면 맨 앞, 아니면 맨 뒤 (순서는 ui-core 가 정한다)
+  const crafts = screen.groups.find((g) => g.kind === 'crafts');
+  const craftCards = crafts && (
+    <div className="quick">
+      <h3>{crafts.header.title}</h3>
+      {crafts.items.map((x) => (
+        <CraftCard key={x.key} item={x} />
+      ))}
+    </div>
+  );
+  const craftsFirst = screen.groups[0] === crafts;
   const found = useMemo(() => (quick.query.text ? searchItems(catalog, quick.query.text) : []), [quick.query.text]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
@@ -110,23 +122,25 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           {p.itemLevel && <div>ilvl {p.itemLevel.min}+</div>}
         </td>
         <td>
-          <button
-            className="link"
-            title="이 옵션으로 규칙 만들기"
-            onClick={() =>
-              onCreateRule({
-                types: ruleTypes,
-                qualities: [quality],
-                wanted: stats.map((s) => ({
-                  stat: s.stat,
-                  min: s.max,
-                  ...(s.param !== undefined ? { param: s.param } : {}),
-                })),
-              })
-            }
-          >
-            규칙+
-          </button>
+          {onCreateRule && (
+            <button
+              className="link"
+              title="이 옵션으로 규칙 만들기"
+              onClick={() =>
+                onCreateRule({
+                  types: ruleTypes,
+                  qualities: [quality],
+                  wanted: stats.map((s) => ({
+                    stat: s.stat,
+                    min: s.max,
+                    ...(s.param !== undefined ? { param: s.param } : {}),
+                  })),
+                })
+              }
+            >
+              규칙+
+            </button>
+          )}
         </td>
       </tr>
     );
@@ -140,6 +154,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           <label>등급 + 아이템 (예: 매직 모너크, 레어 반지, 노멀 에테 콜로서스 블레이드)</label>
           <input autoFocus placeholder="매직 모너크" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
+        {craftsFirst && craftCards}
         {runewords.length > 0 && (
           <div className="quick">
             {runewords.map((x) => (
@@ -164,6 +179,12 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
               );
             })}
           </div>
+        )}
+        {!craftsFirst && craftCards}
+        {screen.empty && quick.query.text && quick.items.length === 0 && (
+          <p className="muted">
+            {screen.empty.title} {screen.empty.description}
+          </p>
         )}
         {quick.groups.length === 0 && quick.query.text && quick.items.length > 0 && (
           <p className="muted">{screen.empty?.title ?? '쓸모있는 옵션 없음'} — 아래에서 아이템을 골라 전체 옵션을 볼 수 있습니다.</p>
@@ -323,18 +344,20 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                           </td>
                           <td />
                           <td>
-                            <button
-                              className="link"
-                              onClick={() =>
-                                onCreateRule({
-                                  types: ruleTypes,
-                                  qualities: [quality],
-                                  wanted: [{ stat: 'item_singleskill', param: sk.id, min: 3 }],
-                                })
-                              }
-                            >
-                              규칙+
-                            </button>
+                            {onCreateRule && (
+                              <button
+                                className="link"
+                                onClick={() =>
+                                  onCreateRule({
+                                    types: ruleTypes,
+                                    qualities: [quality],
+                                    wanted: [{ stat: 'item_singleskill', param: sk.id, min: 3 }],
+                                  })
+                                }
+                              >
+                                규칙+
+                              </button>
+                            )}
                           </td>
                         </tr>
                       );

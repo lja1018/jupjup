@@ -46,6 +46,8 @@
     {"stats": ["item_maxdamage_perlevel", "item_tohit_perlevel"], "label": "풀스옵"}
   ],
   "types": {
+    "ring": ["링"],
+    "amul": ["아뮬"],
     "boot": ["부츠"],
     "belt": ["벨트"],
     "circ": ["서클릿", "서클렛"],
@@ -63,6 +65,7 @@
     "h2h2": ["클러"]
   },
   "bases": {
+    "rin": ["링"],
     "uar": ["세크갑", "세크"],
     "utp": ["아칸"],
     "utu": ["와플"],
