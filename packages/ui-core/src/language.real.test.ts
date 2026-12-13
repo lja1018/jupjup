@@ -53,7 +53,7 @@ describe('english conditions use the official enUS text', () => {
   it('no official text: official names joined by symbols, leftovers stay korean', () => {
     const res = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
     expect(en({ stat: 'fireresist', sumStats: res, min: 80, sumMinCount: 2 })).toBe('Fire Resist + Lightning Resist + Cold Resist + Poison Resist 80+ (2줄 이상)');
-    expect(en({ stat: 'strength', sumStats: ['strength', 'dexterity', 'maxhp', 'tohit'], sumWeights: [1, 1, 1 / 3, 1 / 5], min: 70 })).toBe('Strength + Dexterity + Life÷3 + Attack Rating÷5 70+');
+    expect(en({ stat: 'strength', sumStats: ['strength', 'dexterity', 'maxhp', 'tohit', 'mindamage'], sumWeights: [1, 1, 1 / 3, 1 / 5, 1.5], min: 70 })).toBe('Strength + Dexterity + Life÷3 + Attack Rating÷5 + Minimum Damage×1.5 70+');
     expect(en({ stat: 'firemaxdam', min: 1, colored: true })).toBe('Maximum Fire Damage (색 변경)');
   });
   it('sockets, ethereal, defense', () => {

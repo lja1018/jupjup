@@ -313,21 +313,26 @@ export function createFormatter(catalog: Catalog) {
     return `${t(proc, mode)}${chance} ${t(skill.name, mode)}${level}${c.colored ? ' (색 변경)' : ''}`;
   }
 
+  /** 가중치 표시: 1/3 → "÷3", 1.5 → "×1.5", 1 → 없음 */
+  function weightMark(w = 1): string {
+    return w > 1 ? `×${w}` : w < 1 ? `÷${Math.round(1 / w)}` : '';
+  }
+
   /**
-   * 가중 합계 (전투링): 표시 "힘+민+피÷3+어레÷5 70+",
-   * 정확한 명칭 "힘·민 1당 1점, 생명력 3당 1점, 명중률 5당 1점 — 합계 70점 이상"
+   * 가중 합계 (전투링): 표시 "힘+민+피÷3+어레÷5+민뎀×1.5 70+",
+   * 정확한 명칭 "힘·민 1당 1점, 생명력 3당 1점, 명중률 5당 1점, 최소 피해 1당 1.5점 — 합계 70점 이상"
    */
   function formatWeighted(c: ModCondition, mode: DisplayMode, short: boolean): string {
     const ws = c.sumWeights!;
     const lab = (s: string) => (short ? (SHORT_LABELS[s] ?? t(statLabel(catalog, s), mode)) : t(statLabel(catalog, s), mode));
-    const per = (w: number) => (w >= 1 ? 1 : Math.round(1 / w));
     if (short) {
-      const terms = c.sumStats!.map((s, i) => `${lab(s)}${per(ws[i] ?? 1) > 1 ? `÷${per(ws[i] ?? 1)}` : ''}`);
+      const terms = c.sumStats!.map((s, i) => `${lab(s)}${weightMark(ws[i])}`);
       return `${terms.join('+')} ${c.min ?? 0}+`;
     }
-    const byPer = new Map<number, string[]>();
-    c.sumStats!.forEach((s, i) => (byPer.get(per(ws[i] ?? 1)) ?? byPer.set(per(ws[i] ?? 1), []).get(per(ws[i] ?? 1))!).push(lab(s)));
-    const parts = [...byPer].map(([n, names]) => `${names.join('·')} ${n}당 1점`);
+    const score = (w = 1) => (w >= 1 ? `1당 ${w}점` : `${Math.round(1 / w)}당 1점`);
+    const byScore = new Map<string, string[]>();
+    c.sumStats!.forEach((s, i) => (byScore.get(score(ws[i])) ?? byScore.set(score(ws[i]), []).get(score(ws[i]))!).push(lab(s)));
+    const parts = [...byScore].map(([x, names]) => `${names.join('·')} ${x}`);
     return `${parts.join(', ')} — 합계 ${c.min ?? 0}점 이상`;
   }
 
@@ -359,10 +364,7 @@ export function createFormatter(catalog: Catalog) {
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'en')).join(', ')} 제외)` : '',
     ].join('');
     if (c.sumStats) {
-      const names = c.sumStats.map((s, i) => {
-        const per = Math.round(1 / (c.sumWeights?.[i] ?? 1));
-        return `${t(statLabel(catalog, s), 'en')}${per > 1 ? `÷${per}` : ''}`;
-      });
+      const names = c.sumStats.map((s, i) => `${t(statLabel(catalog, s), 'en')}${weightMark(c.sumWeights?.[i])}`);
       const v = value ? ` ${value.open ? `${value.min}+` : range(value.min, value.max)}` : '';
       return `${names.join(' + ')}${v}${tail}`;
     }

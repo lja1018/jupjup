@@ -40,7 +40,7 @@ export interface ModCondition {
   excludeParams?: (string | number)[];
   /** 합계 조건: 이 스탯들의 합이 min 이상 (예: 레지합 = 화·번·냉·독 저항 합 80+). stat 은 대표(표시용) */
   sumStats?: string[];
-  /** 합계 가중치 (sumStats 순서, 기본 1). 예: 전투링 = 힘 1 + 민첩 1 + 피 1/3 + 어레 1/5 */
+  /** 합계 가중치 (sumStats 순서, 기본 1). 예: 전투링 = 힘 1 + 민첩 1 + 피 1/3 + 어레 1/5 + 민뎀 1.5 */
   sumWeights?: number[];
   /** 합계 조건에서 최소 몇 줄(서로 다른 스탯)이 붙어야 하는지. 예: 레지 2줄 */
   sumMinCount?: number;

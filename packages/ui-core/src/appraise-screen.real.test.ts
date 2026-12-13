@@ -129,7 +129,7 @@ describe('레어 반지 details', () => {
   const items = () => itemGroup(screen('레어 반지').groups).items;
   it('전투링: weighted sum only → no core row (formula in subtitle, calculation in notes)', () => {
     const it = items().find((x) => x.title.startsWith('전투링'))!;
-    expect(it.subtitle).toBe('힘+민+피÷3+어레÷5 70+');
+    expect(it.subtitle).toBe('힘+민+피÷3+어레÷5+민뎀×1.5 70+');
     expect(section(it.detail, 'core')).toBeUndefined();
     expect(section(it.detail, 'notes')!.rows[0]!.text).toMatch(/^계산:/);
   });
