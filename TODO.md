@@ -168,13 +168,17 @@
     - [x] GitHub 공개 저장소 `lja1018/jupjup` (2026-12-13, 주소 설정 = `packages/core/src/update/source.json`). 올릴 이력 점검함 — 비밀 값·개인 경로·원본 게임 파일 없음
       - 백업 태그(`backup/…`)는 올리지 않는다 (`git push --tags` 금지, 브랜치와 버전 태그만 이름을 적어 푸시)
       - 커밋 작성자를 GitHub 계정(비공개용 이메일)으로 다시 씀 → 2026-12-13 이전에 적어 둔 커밋 번호는 맞지 않음
-    - [ ] Tauri 업데이트 서명 키 (생성·보관은 사용자와 정한 뒤)
+    - [ ] Tauri 업데이트 서명 키: 사용자가 직접 만들어 원본·비밀번호는 비밀번호 관리자에, Actions 비밀 값 `TAURI_SIGNING_PRIVATE_KEY`·`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` 로 등록 (사용자 2026-12-13). 공개 키만 `tauri.windows.conf.json` 에
+      - 이 키를 잃으면 이미 설치된 데스크톱 앱은 업데이트를 못 받는다 (새 키로 다시 설치해야 함)
     - 이름 바꾸기: 저장소 이름·계정은 나중에 바꿔도 됨 (GitHub 가 옛 주소를 넘겨 주고, 앱도 새 이름의 파일을 받음). 단 **옛 이름으로 새 저장소를 만들지 않는다** — 넘겨 주기가 끊긴다. 바꾼 뒤 `source.json` 도 고친다
-      - 첫 릴리스 전에 확정할 것: Windows 앱 이름(`productName`)·`identifier`, Raycast `name`·`author`. 나중에 바꾸면 다른 앱으로 설치되어 설정이 이어지지 않는다
-    - [ ] **릴리스 자동화**: `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드
-      - `tauri.windows.conf.json` 에 `bundle.targets: ["nsis"]`·`createUpdaterArtifacts: true`·`plugins.updater.pubkey` (Mac 빌드는 키 없이 되게 분리). 개인 키는 Actions 비밀 값으로만
+      - 지금 값으로 확정 (사용자 2026-12-13): Windows 앱 이름(`productName`) `줍줍`·`identifier` `dev.jupjup.desktop`, Raycast `name` `jupjup-raycast`·`author` `jupjup`. 나중에 바꾸면 다른 앱으로 설치되어 설정이 이어지지 않는다
+    - [x] **릴리스 자동화** (`.github/workflows/release.yml`, 2026-12-13): `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드. 태그와 버전이 다르면 실패
+      - 시험용 빌드 = Actions 화면에서 직접 실행(workflow_dispatch). 같은 키·설정으로 빌드하고 릴리스 없이 실행 결과(artifact)로만 남긴다. 실행 버튼은 워크플로가 `main` 에 있어야 나온다
+      - 설치 파일은 영문 이름(`jupjup_<버전>_x64-setup.exe`)으로 바꿔 올린다 (`scripts/windows-release.mjs` — `latest.json` 도 여기서 만들고, 서명이 앱의 공개 키와 맞는지 확인)
+      - Windows 설정(nsis·업데이트 서명·공개 키)은 `tauri.windows.conf.json` 에만 있어 Mac 빌드는 키 없이 된다. Windows 에서 직접 빌드하려면 개인 키가 필요
       - 앱이 찾는 파일 이름: `latest.json`(데스크톱), `*.rayext`(Raycast). 없으면 새 버전으로 알리지 않음
-      - `.rayext` 는 Actions 에서 만든다 — 소스맵에 빌드한 컴퓨터의 경로가 남음
+      - `.rayext` 는 Actions 에서 만든다 — 소스맵에 빌드한 컴퓨터의 경로가 남음. `ray bundle` 은 Raycast 로그인 없이 된다 (2026-12-13 Mac 에서 확인)
+    - [ ] **첫 공개 릴리스 = 1.0.0** (사용자 2026-12-13, 0.1.0 은 공개하지 않음): develop → main PR → 시험용 빌드(0.1.0) → Windows·Raycast 에 설치해 확인 → 1.0.0 버전 커밋 PR → 태그·릴리스 → 설치해 둔 0.1.0 에서 '업데이트 확인'으로 1.0.0 까지 확인 → main 을 develop 에 반영
     - [ ] 실제로 시험: Windows 에서 설치 → 재시작, Raycast 폴더 가져오기(개발용 확장을 덮어쓰므로 사용자 확인 후), Windows 용 Raycast
   - [ ] ② **새 게임 버전 감지 → 데이터 업데이트**: D2R 패치가 나오면 감지해서 게임 데이터를 갱신
     - 감지 방법 후보: 앱 시작 시 설치된 게임 버전(또는 Battle.net 버전 표시) 확인, 게임 데이터의 `meta.patch` 와 비교
