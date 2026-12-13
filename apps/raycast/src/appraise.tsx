@@ -142,8 +142,8 @@ export default function Command() {
         <MenuActions value={menu} onChange={setMenu} />
         <ActionPanel.Section title={VERSION}>
           <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />
+          {update && <UpdateActions {...update} />}
         </ActionPanel.Section>
-        {update && <UpdateActions {...update} />}
       </>
     ),
   };

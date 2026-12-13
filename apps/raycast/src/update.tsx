@@ -1,17 +1,19 @@
-import { Action, ActionPanel, Icon, showToast, Toast } from '@raycast/api';
-import { checkForUpdate, skipUpdate, type ReleaseInfo } from '@jupjup/core';
-import { updateNotice, type UpdateActionId, type UpdatePhase } from '@jupjup/ui-core';
+import { Action, Icon, showToast, Toast } from '@raycast/api';
+import { checkForUpdate, checkForUpdateNow, skipUpdate, type ReleaseInfo } from '@jupjup/core';
+import { UPDATE_CHECK_TEXT, updateCheckNotice, updateNotice, type UpdateActionId, type UpdatePhase } from '@jupjup/ui-core';
 import { useCallback, useEffect, useState } from 'react';
 import { updateHost as host } from './update-host';
 
 const STYLE = { info: Toast.Style.Success, progress: Toast.Style.Animated, success: Toast.Style.Success, error: Toast.Style.Failure } as const;
 
 export interface UpdateProps {
-  release: ReleaseInfo;
+  /** 설치할 새 버전 (없으면 '업데이트 확인'만) */
+  release?: ReleaseInfo;
   run: (id: UpdateActionId) => void;
+  check: () => void;
 }
 
-/** 새 버전이 있으면 알림(토스트)을 띄우고, 토스트가 사라진 뒤에도 쓸 수 있게 동작 패널용 값을 돌려준다 */
+/** 새 버전이 있으면 알림(토스트)을 띄우고, 토스트가 사라진 뒤에도 쓸 수 있게 동작 패널용 값을 돌려준다. 개발 빌드면 undefined */
 export function useUpdate(): UpdateProps | undefined {
   const [release, setRelease] = useState<ReleaseInfo>();
 
@@ -47,28 +49,37 @@ export function useUpdate(): UpdateProps | undefined {
     return { style: STYLE[notice.tone], title: notice.title, message: notice.message, primaryAction: action('install'), secondaryAction: action('skip') };
   }
 
+  async function offer(found: ReleaseInfo) {
+    setRelease(found);
+    await showToast(toastOptions(found, { kind: 'available' }));
+  }
+
   useEffect(() => {
-    if (!host) return;
-    void checkForUpdate(host).then(async (found) => {
-      if (!found) return;
-      setRelease(found);
-      await showToast(toastOptions(found, { kind: 'available' }));
-    });
+    if (host) void checkForUpdate(host).then((found) => found && offer(found));
   }, []);
 
-  return release && { release, run: (id) => void run(release, id) };
+  /** 직접 누른 확인 — 새 버전이 없거나 실패해도 결과를 알린다 */
+  async function check() {
+    if (!host) return;
+    await showToast({ style: Toast.Style.Animated, title: UPDATE_CHECK_TEXT.checking });
+    const result = await checkForUpdateNow(host);
+    if (result.kind === 'available') return offer(result.release);
+    const notice = updateCheckNotice(result, host.currentVersion);
+    await showToast({ style: STYLE[notice.tone], title: notice.title, message: notice.message });
+  }
+
+  return host ? { release, run: (id) => void (release && run(release, id)), check: () => void check() } : undefined;
 }
 
-/** 모든 항목의 동작 패널 끝 (새 버전이 있을 때만) */
-export function UpdateActions({ release, run }: UpdateProps) {
-  const notice = updateNotice(release, host!.currentVersion, { kind: 'available' });
+/** 모든 항목의 동작 패널 끝, 버전 묶음 안: 새 버전이 있으면 업데이트·건너뛰기, 그리고 항상 '업데이트 확인' */
+export function UpdateActions({ release, run, check }: UpdateProps) {
+  const actions = release ? updateNotice(release, host!.currentVersion, { kind: 'available' }).actions.filter((a) => a.id !== 'later') : [];
   return (
-    <ActionPanel.Section title={notice.title}>
-      {notice.actions
-        .filter((a) => a.id !== 'later')
-        .map((a) => (
-          <Action key={a.id} title={a.label} icon={a.id === 'install' ? Icon.Download : Icon.XMarkCircle} onAction={() => run(a.id)} />
-        ))}
-    </ActionPanel.Section>
+    <>
+      {actions.map((a) => (
+        <Action key={a.id} title={a.id === 'install' ? `${release!.version} ${a.label}` : a.label} icon={a.id === 'install' ? Icon.Download : Icon.XMarkCircle} onAction={() => run(a.id)} />
+      ))}
+      <Action title={UPDATE_CHECK_TEXT.label} icon={Icon.ArrowClockwise} onAction={check} />
+    </>
   );
 }

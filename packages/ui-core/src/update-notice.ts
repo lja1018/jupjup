@@ -1,4 +1,4 @@
-import type { InstallResult, ReleaseInfo } from '@jupjup/core';
+import type { InstallResult, ReleaseInfo, UpdateCheckResult } from '@jupjup/core';
 
 /** 지금 쓰는 앱·게임 데이터 버전. 개발 빌드의 버전은 마지막으로 릴리스한 번호라서 (버전은 릴리스할 때만 올린다) '개발 중'을 붙여 구분한다 */
 export const versionText = (appVersion: string, patch: string | undefined, development: boolean) => [`버전 ${appVersion}${development ? ' (개발 중)' : ''}`, ...(patch ? [`데이터 ${patch}`] : [])].join(' · ');
@@ -38,6 +38,22 @@ export function pickFolderGuide(os: 'macos' | 'windows'): { title: string; messa
 
 const SKIP = { id: 'skip', label: '이 버전 건너뛰기' } as const;
 const LATER = { id: 'later', label: '나중에' } as const;
+
+/** '업데이트 확인' 버튼 */
+export const UPDATE_CHECK_TEXT = { label: '업데이트 확인', checking: '업데이트 확인 중' } as const;
+
+/** 직접 누른 확인에서 설치할 새 버전이 없을 때의 알림 (있으면 updateNotice) */
+export function updateCheckNotice(result: Exclude<UpdateCheckResult, { kind: 'available' }>, currentVersion: string): UpdateNotice {
+  const actions: UpdateNotice['actions'] = [{ id: 'later', label: '닫기' }];
+  switch (result.kind) {
+    case 'latest':
+      return { tone: 'success', title: '최신 버전입니다', message: `지금 버전 ${currentVersion}`, actions };
+    case 'preparing':
+      return { tone: 'info', title: `새 버전 ${result.release.version} 준비 중`, message: '설치 파일이 아직 올라오지 않았습니다. 잠시 뒤 다시 확인해 주세요', actions };
+    case 'failed':
+      return { tone: 'error', title: '업데이트를 확인하지 못했습니다', message: '인터넷 연결을 확인하고 다시 눌러 주세요', actions };
+  }
+}
 
 /** 새 버전 알림. 설치는 사용자가 '업데이트'를 눌러야 시작한다 */
 export function updateNotice(release: ReleaseInfo, currentVersion: string, phase: UpdatePhase): UpdateNotice {

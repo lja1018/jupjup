@@ -6,7 +6,7 @@ import { catalog } from './data';
 import { CopyNotice } from './Copyable';
 import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
-import { UpdateBanner } from './update/UpdateBanner';
+import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
 import { AppraiseView } from './views/AppraiseView';
 import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
@@ -40,6 +40,7 @@ export function App() {
   /** 언어 전환 버튼을 누르고 있는 동안의 반대 언어 */
   const [heldMode, setHeldMode] = useState<DisplayMode | null>(null);
   const mode = heldMode ?? baseMode;
+  const update = useUpdate();
   const [tab, setTab] = useState<Tab>('appraise');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -83,6 +84,7 @@ export function App() {
         </nav>
         <span className="spacer" />
         <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
+        <UpdateCheckButton {...update} />
         <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
         <label className="language">
           <span className="meta">{LANGUAGE_SETTING}</span>
@@ -93,7 +95,7 @@ export function App() {
           </select>
         </label>
       </header>
-      <UpdateBanner />
+      <UpdateBanner {...update} />
       {error && <p className="err" style={{ padding: '0 20px' }}>규칙 불러오기 실패: {error}</p>}
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { parseGithubRelease, type ReleaseInfo } from './release';
-import { CHECK_INTERVAL, checkForUpdate, RETRY_INTERVAL, skipUpdate, type UpdateHost } from './update';
+import { CHECK_INTERVAL, checkForUpdate, checkForUpdateNow, RETRY_INTERVAL, skipUpdate, type UpdateHost } from './update';
 import { isNewerVersion } from './version';
 
 const repository = 'owner/repo';
@@ -117,5 +117,32 @@ describe('업데이트 확인', () => {
     const fail = async () => { throw new Error('disk'); };
     expect((await setup(release('0.2.0'), { saveState: fail }).check())?.version).toBe('0.2.0');
     expect(await setup(release('0.2.0'), { loadState: fail }).check()).toBeNull();
+  });
+});
+
+describe('직접 누른 업데이트 확인', () => {
+  const now = (host: UpdateHost, at = NOW) => checkForUpdateNow(host, { now: at, repository });
+
+  it('확인 주기 안이어도 바로 묻고, 건너뛴 버전도 보여 준다', async () => {
+    const { host, fetchJson, check } = setup(release('0.2.0'));
+    await skipUpdate(host, (await check())!);
+    expect(await now(host, NOW + 1)).toMatchObject({ kind: 'available', release: { version: '0.2.0' } });
+    expect(fetchJson).toHaveBeenCalledTimes(2);
+    // 자동 알림은 계속 건너뛴다
+    expect(await check(NOW + 2)).toBeNull();
+  });
+
+  it('최신 버전·설치 파일 준비 중·실패를 구분한다', async () => {
+    expect(await now(setup(release('0.1.0')).host)).toEqual({ kind: 'latest' });
+    expect(await now(setup(release('0.2.0', [])).host)).toMatchObject({ kind: 'preparing', release: { version: '0.2.0' } });
+    expect(await now(setup(new Error('offline')).host)).toEqual({ kind: 'failed' });
+    expect(await checkForUpdateNow(setup(release('0.2.0')).host, { repository: '' })).toEqual({ kind: 'failed' });
+  });
+
+  it('예전에 본 릴리스가 있어도 이번 확인이 실패하면 실패로 알린다', async () => {
+    const { host, fetchJson, check } = setup(release('0.1.0'));
+    await check();
+    fetchJson.mockRejectedValue(new Error('offline'));
+    expect(await now(host, NOW + 1)).toEqual({ kind: 'failed' });
   });
 });
