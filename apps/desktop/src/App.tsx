@@ -1,7 +1,9 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { FCR_TEXT, GAMBLE_TEXT, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
+import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
 import { catalog } from './data';
+import { CopyNotice } from './Copyable';
+import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
 import { AppraiseView } from './views/AppraiseView';
 import { FcrView } from './views/FcrView';
@@ -24,8 +26,7 @@ const MODE_KEY = 'jupjup.displayMode';
 
 function loadMode(): DisplayMode {
   try {
-    const v = localStorage.getItem(MODE_KEY);
-    if (v === 'ko' || v === 'both' || v === 'en') return v;
+    return parseDisplayMode(localStorage.getItem(MODE_KEY), 'both');
   } catch {
     /* 저장소 사용 불가 */
   }
@@ -33,7 +34,10 @@ function loadMode(): DisplayMode {
 }
 
 export function App() {
-  const [mode, setMode] = useState<DisplayMode>(loadMode);
+  const [baseMode, setBaseMode] = useState<DisplayMode>(loadMode);
+  /** 언어 전환 버튼을 누르고 있는 동안의 반대 언어 */
+  const [heldMode, setHeldMode] = useState<DisplayMode | null>(null);
+  const mode = heldMode ?? baseMode;
   const [tab, setTab] = useState<Tab>('appraise');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -44,11 +48,11 @@ export function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(MODE_KEY, mode);
+      localStorage.setItem(MODE_KEY, baseMode);
     } catch {
       /* 무시 */
     }
-  }, [mode]);
+  }, [baseMode]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -77,11 +81,15 @@ export function App() {
         </nav>
         <span className="spacer" />
         <span className="meta">데이터 {catalog.patch}</span>
-        <select value={mode} onChange={(e) => setMode(e.target.value as DisplayMode)} title="표시 언어">
-          <option value="ko">한글</option>
-          <option value="both">한글 (English)</option>
-          <option value="en">English</option>
-        </select>
+        <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
+        <label className="language">
+          <span className="meta">{LANGUAGE_SETTING}</span>
+          <select value={baseMode} onChange={(e) => setBaseMode(parseDisplayMode(e.target.value, baseMode))}>
+            {LANGUAGE_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.title}</option>
+            ))}
+          </select>
+        </label>
       </header>
       {error && <p className="err" style={{ padding: '0 20px' }}>규칙 불러오기 실패: {error}</p>}
       {rules === null ? (
@@ -95,6 +103,7 @@ export function App() {
       ) : (
         <FcrView mode={mode} />
       )}
+      <CopyNotice />
     </>
   );
 }

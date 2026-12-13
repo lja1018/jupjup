@@ -28,6 +28,11 @@ export interface LocalizedText {
  */
 export type DisplayMode = 'ko' | 'both' | 'en';
 
+/** 언어 전환 버튼을 누르는 동안의 반대 언어. 한글이 섞인 표시(ko·both)의 반대는 영어, 영어의 반대는 한글 */
+export function oppositeMode(mode: DisplayMode): DisplayMode {
+  return mode === 'en' ? 'ko' : 'en';
+}
+
 export function displayText(text: LocalizedText, mode: DisplayMode): string {
   switch (mode) {
     case 'ko':

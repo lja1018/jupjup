@@ -1,12 +1,12 @@
-import { Action, ActionPanel, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
+import { Action, ActionPanel, Clipboard, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { appraiseScreen, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
 import { LootFilter } from './loot-filter';
-import { MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
+import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { REPO_PATH } from './repo-path.generated';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, nodeRuleStore } from './rule-store';
@@ -43,24 +43,32 @@ function toneColor(tone: Tone): TagColor | undefined {
   return TONE_COLOR[tone];
 }
 
-/** 태그 하나 — 정확한 명칭이 있으면 클릭해서 알림으로 */
+async function copyTag(copy: string, full?: string) {
+  await Clipboard.copy(copy);
+  await showToast({ style: Toast.Style.Success, ...copyNotice(copy, full) });
+}
+
+/** 태그 하나 — 아이템 이름·옵션은 클릭하면 복사(알림에 정확한 명칭도), 그 외에는 정확한 명칭이 있으면 알림으로 */
 function tagItem(x: Tag, i: number) {
   const color = toneColor(x.tone);
+  const { copy, full } = x;
+  const onAction = copy ? () => copyTag(copy, full) : full ? () => showToast({ style: Toast.Style.Success, title: full }) : undefined;
   return (
     <List.Item.Detail.Metadata.TagList.Item
       key={`${i}-${x.text}`}
       text={x.text}
       {...(color ? { color } : {})}
-      {...(x.full ? { onAction: () => showToast({ style: Toast.Style.Success, title: x.full! }) } : {})}
+      {...(onAction ? { onAction } : {})}
     />
   );
 }
 
-/** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨 */
+/** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨. 라벨은 클릭할 수 없어서 복사할 이름은 태그로 그린다 */
 function metadataRow(r: Row, key: string) {
-  return r.tags ? (
+  const tags = r.tags ?? (r.copy && r.value ? [{ text: r.value, tone: 'name' as const, copy: r.copy }] : undefined);
+  return tags ? (
     <List.Item.Detail.Metadata.TagList key={key} title={r.text}>
-      {r.tags.map(tagItem)}
+      {tags.map(tagItem)}
     </List.Item.Detail.Metadata.TagList>
   ) : (
     <List.Item.Detail.Metadata.Label key={key} title={r.text} {...(r.value ? { text: r.value } : {})} />
@@ -119,13 +127,20 @@ export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
   const repoPath = environment.isDevelopment ? REPO_PATH : prefs.repoPath?.trim() || REPO_PATH;
-  const mode = prefs.displayMode ?? 'ko';
+  const baseMode = parseDisplayMode(prefs.displayMode, 'ko');
+  const [switched, setSwitched] = useState(false);
+  const mode = switched ? languageSwitch(baseMode).mode : baseMode;
   const [menu, setMenu] = useState<MenuValue>('appraise');
   const props: ViewProps = {
     repoPath,
     mode,
     dropdown: <MenuDropdown value={menu} onChange={setMenu} />,
-    menuActions: <MenuActions value={menu} onChange={setMenu} />,
+    menuActions: (
+      <>
+        <MenuActions value={menu} onChange={setMenu} />
+        <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />
+      </>
+    ),
   };
   const View = { appraise: Appraise, 'loot-filter': LootFilter, gamble: Gamble, fcr: Fcr }[menu];
   return <View {...props} />;

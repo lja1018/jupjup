@@ -24,7 +24,7 @@ import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 
 const NOTES = notesJson as TypeNote[];
-import { CRAFT_LABEL, formatCondition, QUALITY_LABEL, range, t } from '../format';
+import { CRAFT_LABEL, formatCondition, formatSockets, QUALITY_LABEL, range, t } from '../format';
 import type { RuleDraft } from './AppraiseView';
 import { PinnedNote } from './PinnedNote';
 
@@ -363,7 +363,7 @@ export function RuleEditor({ mode, rules, draft, onDraftConsumed, onSave }: Prop
                         .map((raw) => {
                           const o = extraOption(raw);
                           const parts = (o.wanted ?? []).map((c) => formatCondition(c, mode));
-                          if (o.sockets?.min !== undefined) parts.push(`${o.sockets.min}소켓`);
+                          if (o.sockets?.min !== undefined) parts.push(formatSockets(o.sockets, mode));
                           return parts.join(' + ') + (o.tier && o.tier !== g.tier ? ` (${o.tier})` : '');
                         })
                         .join(' / ')}

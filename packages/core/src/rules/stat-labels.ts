@@ -12,7 +12,7 @@ import { glossaryMatches } from './glossary';
  */
 
 export interface StatAlias {
-  /** 표시용 짧은 이름 (없으면 템플릿에서 만든 이름) */
+  /** 표시용 짧은 한글 이름 (없으면 템플릿에서 만든 이름). en 은 검색용 — 영어 표시는 공식 문구(officialStatName)만 쓴다 */
   label?: LocalizedText;
   /** 검색어 (약어, 커뮤니티 은어) */
   aliases: string[];
@@ -72,6 +72,78 @@ function templateLabel(catalog: Catalog, stat: string): LocalizedText | undefine
   return ko || en ? { ko, en } : undefined;
 }
 
+/** 공식 문구가 ItemStatCost 에 다르게 적힌 스탯: 피해 % 는 최소·최대가 함께 붙어 게임이 이 한 줄로 보여 준다 */
+export const STAT_TEXT_KEYS: Record<string, string> = { item_maxdamage_percent: 'strModEnhancedDamage' };
+
+/** 클래스 기술 레벨 문구 (item_addclassskills param = 클래스 순번) */
+export const CLASS_SKILL_KEYS = ['ModStr3a', 'ModStr3d', 'ModStr3c', 'ModStr3b', 'ModStr3e', 'ModStre8a', 'ModStre8b', 'ModStrge9'];
+
+/** param(기술·트리·클래스)이 있어야 뜻이 정해지는 스탯 — param 없이는 공식 영어 이름이 없다 */
+const NEEDS_PARAM = new Set(['item_addskill_tab', 'item_singleskill', 'item_nonclassskill', 'item_addclassskills']);
+
+/**
+ * 공식 영어 문구에서 값 자리를 뺀 이름: "%+d to Strength" → "Strength", "Poison Length Reduced by %d%%" → "Poison Length Reduced".
+ * 낱말은 바꾸지 않고, 값이 빠져서 남는 앞뒤의 부호·to·by 만 뗀다
+ */
+export function officialName(template: string): string {
+  return stripTemplate(template).replace(/^-\s*/, '').replace(/^to\s+/, '').replace(/\s+by$/, '');
+}
+
+/** 발동·충전 문구에서 비어 있는 자리 빼기: "%d%% Chance to cast level %d %s on attack" → "Chance to cast %s on attack". 충전 수는 규칙이 정하지 않아 늘 뺀다 */
+export function trimProcTemplate(template: string, omit: { chance?: boolean; level?: boolean }): string {
+  let out = template.replace('%d/%d ', '');
+  if (omit.chance) out = out.replace(/^%d%% /, '');
+  if (omit.level) out = out.replace(/level %d /i, '');
+  return out;
+}
+
+/**
+ * 공식 문구 → 정식 옵션명: 값 자리와 값에 딸린 말(확률·레벨·지속시간·충전 수)만 빼고 낱말은 그대로.
+ * "괴물에게서 얻는 금화 %d%% 증가" → "괴물에게서 얻는 금화 증가", "Adds %d-%d fire damage" → "Adds fire damage"
+ */
+export function optionName(template: LocalizedText, skill?: LocalizedText): LocalizedText {
+  const clean = (s: string) =>
+    officialName(
+      s
+        .replace(/%d\s*-\s*%d/g, ' ')
+        .replace(/\s*\(%d초(에 걸쳐|마다)\)|\s+(over|in) %d seconds/g, '')
+        .replace(/%d\/%d회?/g, '')
+        .replace(/%d 레벨 |level %d /gi, '')
+        .replace('의 %+d%%만큼', '만큼')
+        .replace(/%\d(%%)?/g, ' '),
+    )
+      .replace(/\s+of$/, '')
+      .replace(/\s*-$/, '')
+      .replace(/\(\s+/g, '(')
+      .replace(/\s+\)/g, ')');
+  // %s 는 stripTemplate 이 지우므로 스킬 이름 자리를 먼저 표시해 둔다
+  const fill = (s: string, name = '') => clean(s.replace('%s', '\u0001')).replace('\u0001', name).replace(/\s+/g, ' ').trim();
+  return { ko: fill(template.ko, skill?.ko), en: fill(template.en, skill?.en) };
+}
+
+/**
+ * 옵션의 정식 이름 (한글·영어 모두 게임 문구에서). statLabel 의 한글은 줍줍이 붙인 이름도 있어서("추가 골드") 복사에는 이것을 쓴다.
+ * 게임 문구가 없으면 (스킬을 정하지 않은 기술 조건 등) undefined
+ */
+export function officialStatLabel(catalog: Catalog, stat: string, param?: string | number): LocalizedText | undefined {
+  const p = typeof param === 'string' && /^\d+$/.test(param) ? Number(param) : param;
+  const skill = p === undefined ? undefined : typeof p === 'number' ? catalog.skill(p) : catalog.skillByName(p);
+  if (stat === 'item_addskill_tab') return typeof p === 'number' ? skillTab(catalog, p)?.name : undefined;
+  if (stat === 'item_singleskill' || stat === 'item_nonclassskill') return skill?.name;
+  const desc = catalog.stat(stat)?.desc;
+  const key = stat === 'item_addclassskills' ? CLASS_SKILL_KEYS[Number(p ?? -1)] : STAT_TEXT_KEYS[stat];
+  if (stat === 'item_addclassskills' && !key) return undefined;
+  const template = catalog.text(key ?? '') ?? desc?.pos ?? desc?.neg;
+  if (!template) return undefined;
+  const name = optionName(template, skill?.name);
+  return desc?.str2 ? { ko: `${name.ko} ${desc.str2.ko}`, en: `${name.en} ${desc.str2.en}` } : name;
+}
+
+/** 스탯의 공식 영어 이름 (없으면 '') */
+function officialStatName(catalog: Catalog, stat: string): string {
+  return NEEDS_PARAM.has(stat) ? '' : (officialStatLabel(catalog, stat)?.en ?? '');
+}
+
 function skillTab(catalog: Catalog, param: number): SkillTabRecord | undefined {
   return (catalog.data.skillTabs ?? []).find((t) => t.param === param);
 }
@@ -93,13 +165,23 @@ export function statLabel(catalog: Catalog, stat: string, param?: string | numbe
   const proc = SKILL_PROC_LABELS[stat];
   if (proc && typeof p === 'number') {
     const sk = catalog.skill(p);
-    if (sk) return { ko: `${proc.ko} ${sk.name.ko}`, en: `${sk.name.en} ${proc.en}` };
+    if (sk) {
+      const en = catalog.stat(stat)?.desc?.pos?.en;
+      return {
+        ko: `${proc.ko} ${sk.name.ko}`,
+        en: en ? officialName(trimProcTemplate(en, { chance: true, level: true }).replace('%s', sk.name.en)) : sk.name.en,
+      };
+    }
   }
   if (stat === 'item_addclassskills' && typeof p === 'number') {
     const cls = CLASS_NAMES[p];
-    if (cls) return { ko: `${cls.ko} 기술`, en: `${cls.en} Skills` };
+    if (cls) return { ko: `${cls.ko} 기술`, en: officialName(catalog.text(CLASS_SKILL_KEYS[p] ?? '')?.en ?? `${cls.en} Skills`) };
   }
-  return STAT_ALIASES[stat]?.label ?? templateLabel(catalog, stat) ?? { ko: stat, en: stat };
+  const alias = STAT_ALIASES[stat]?.label;
+  const en = officialStatName(catalog, stat);
+  if (alias) return { ko: alias.ko, en };
+  const label = templateLabel(catalog, stat);
+  return label ? { ko: label.ko, en } : { ko: stat, en: stat };
 }
 
 /** 스킬 발동·충전 스탯 (param = 스킬 id) → "피격 시 번개 파장" */
@@ -170,7 +252,7 @@ export function searchStats(catalog: Catalog, query: string, limit = 50): StatSe
     const label = statLabel(catalog, s.stat);
     const alias = STAT_ALIASES[s.stat];
     if (!alias && !s.desc) continue; // 표시 문구 없는 내부 스탯은 제외
-    if (matchesQuery(label, query, [s.stat, ...(alias?.aliases ?? [])])) out.push({ stat: s.stat, label });
+    if (matchesQuery(label, query, [s.stat, ...(alias?.label ? [alias.label.en] : []), ...(alias?.aliases ?? [])])) out.push({ stat: s.stat, label });
   }
   const tabAliases = STAT_ALIASES.item_addskill_tab!.aliases;
   for (const t of catalog.data.skillTabs ?? []) {

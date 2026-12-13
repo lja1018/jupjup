@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { FCR_TEXT, GAMBLE_TEXT, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
+import { FCR_TEXT, GAMBLE_TEXT, languageSwitch, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
 
 /** 명령 하나("줍줍") 안의 기능 전환 — 검색창 옆 드롭다운 또는 단축키. 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~) */
 const MENUS = [
@@ -15,7 +15,7 @@ export interface ViewProps {
   repoPath: string;
   mode: DisplayMode;
   dropdown: React.ReactElement<List.Dropdown.Props>;
-  /** 메뉴 전환 단축키. Raycast 단축키는 선택된 항목의 ActionPanel 에만 걸려서 모든 항목·빈 화면의 패널 끝에 넣는다 */
+  /** 메뉴·언어 전환 단축키. Raycast 단축키는 선택된 항목의 ActionPanel 에만 걸려서 모든 항목·빈 화면의 패널 끝에 넣는다 */
   menuActions: React.ReactElement;
 }
 
@@ -48,5 +48,20 @@ export function MenuActions({ value, onChange }: MenuProps) {
         />
       ))}
     </ActionPanel.Section>
+  );
+}
+
+/**
+ * 반대 언어로 전환 (⌘L). Raycast 는 키·버튼을 떼는 순간을 알려 주지 않아 "누르고 있는 동안"을 만들 수 없으므로 누를 때마다 바뀐다.
+ * 저장하지 않는다 — 명령을 다시 열면 설정의 기본 언어
+ */
+export function LanguageAction({ mode, onSwitch }: { mode: DisplayMode; onSwitch: () => void }) {
+  return (
+    <Action
+      title={languageSwitch(mode).toggle}
+      icon={Icon.Globe}
+      shortcut={{ macOS: { modifiers: ['cmd'], key: 'l' }, Windows: { modifiers: ['ctrl'], key: 'l' } }}
+      onAction={onSwitch}
+    />
   );
 }
