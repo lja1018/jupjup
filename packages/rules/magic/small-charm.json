@@ -2,32 +2,23 @@
   {
     "id": "scha-light",
     "target": { "types": ["scha"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "lightmaxdam", "min": 1, "best": 71 }],
+    "wanted": [{ "stat": "lightmindam", "min": 1, "best": 2 }, { "stat": "lightmaxdam", "min": 1, "best": 99 }],
     "tier": "A",
-    "patch": "3.4.95032",
-    "extrasOnly": true,
-    "extras": [
-      {
-        "tier": "A",
-        "any": [{ "stat": "lightmindam", "min": 1, "best": 1 }, { "stat": "maxhp", "min": 1, "best": 20 }]
-      }
-    ]
+    "patch": "3.4.95032"
   },
   {
     "id": "scha-fire-26-42",
     "target": { "types": ["scha"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "firemindam", "min": 1, "best": 19 }, { "stat": "firemaxdam", "min": 1, "best": 29 }],
+    "wanted": [{ "stat": "firemindam", "min": 1, "best": 26 }, { "stat": "firemaxdam", "min": 1, "best": 42 }],
     "tier": "A",
-    "patch": "3.4.95032",
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1, "best": 20 }] }]
+    "patch": "3.4.95032"
   },
   {
     "id": "scha-cold-15-29",
     "target": { "types": ["scha"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "coldmindam", "min": 1, "best": 10 }, { "stat": "coldmaxdam", "min": 1, "best": 20 }],
+    "wanted": [{ "stat": "coldmindam", "min": 1, "best": 15 }, { "stat": "coldmaxdam", "min": 1, "best": 29 }],
     "tier": "A",
-    "patch": "3.4.95032",
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1, "best": 20 }] }]
+    "patch": "3.4.95032"
   },
   {
     "id": "scha-maxar-life",
@@ -85,6 +76,11 @@
           { "stat": "tohit", "min": 1, "best": 36 },
           { "stat": "armorclass", "min": 1, "best": 30 },
           { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }] },
+          {
+            "wanted": [{ "stat": "lightmindam", "min": 1, "best": 1 }, { "stat": "lightmaxdam", "min": 1, "best": 71 }]
+          },
+          { "wanted": [{ "stat": "firemindam", "min": 1, "best": 19 }, { "stat": "firemaxdam", "min": 1, "best": 29 }] },
+          { "wanted": [{ "stat": "coldmindam", "min": 1, "best": 10 }, { "stat": "coldmaxdam", "min": 1, "best": 20 }] },
           { "stat": "poisonmaxdam", "min": 1, "best": 299 }
         ]
       }

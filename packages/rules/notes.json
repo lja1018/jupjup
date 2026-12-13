@@ -65,18 +65,6 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "charm-quality",
-    "target": {
-      "types": [
-        "scha",
-        "mcha",
-        "lcha"
-      ]
-    },
-    "note": "부적(참)류는 모두 매직이라 등급은 사실상 의미 없음.",
-    "source": "사용자, 2026-12-06"
-  },
-  {
     "id": "magic-armor-amazon-bases",
     "target": {
       "types": [

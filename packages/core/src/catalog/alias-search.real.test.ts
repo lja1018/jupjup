@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bundledCatalog } from '../bundled';
 import { storedRules, userRules } from '../rules/load-rules.test-helper';
-import { pickItems, quickAppraise } from './quick';
+import { pickItems, quickAppraise, splitTypes } from './quick';
 import { runewordAliases, searchRunewords } from './runewords';
 import { TYPE_ALIASES, TYPE_LABELS_KO } from './type-labels';
 
@@ -86,7 +86,7 @@ describe('기존 검색은 그대로', () => {
       for (const n of [rw.name.ko, ...runewordAliases(rw)]) {
         const r = search(n);
         // 줄임말로 찾은 것은 items 에도 들어가므로, 이름으로 찾은 아이템 말고는 없어야 한다
-        expect(r.items, n).toEqual(r.groups.some((g) => g.unique) ? [] : pickItems(catalog, n));
+        expect(r.items, n).toEqual(r.groups.some((g) => g.unique) ? [] : splitTypes(catalog, pickItems(catalog, n)));
       }
   });
   it('일부만 맞은 아이템은 앞에 그대로, 줄임말은 그 뒤에', () => {

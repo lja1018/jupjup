@@ -40,8 +40,9 @@ describe('english conditions use the official enUS text', () => {
     expect(en({ stat: 'item_addclassskills', param: 7, min: 2 })).toBe('2+ to Warlock Skills');
     expect(en({ stat: 'item_req_percent', max: -20 })).toBe('Requirements ≤-20%');
   });
-  it('any value: name only, never "1+"', () => {
-    expect(en({ stat: 'maxhp', min: 1, best: 20 })).toBe('Life');
+  it('any value: name with the best in parentheses, never "1+"', () => {
+    expect(en({ stat: 'maxhp', min: 1, best: 20 })).toBe('Life (20)');
+    expect(en({ stat: 'maxhp', min: 1 })).toBe('Life');
     expect(en({ stat: 'maxhp', min: 1, best: 20 }, false)).toBe('+1~20 to Life');
     expect(en({ stat: 'item_poisonlengthresist', min: 1 })).toBe('Poison Length Reduced');
   });
