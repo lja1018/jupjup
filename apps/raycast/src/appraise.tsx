@@ -1,9 +1,10 @@
-import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
+import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, parseTraderieFilter, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
+import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
@@ -18,6 +19,8 @@ const VERSION = versionText(version, catalog.patch, REPO_PATH !== null);
 
 interface Prefs {
   displayMode?: DisplayMode;
+  traderieLadder?: string;
+  traderieMode?: string;
 }
 
 type TagColor = Color | { light: string; dark: string };
@@ -79,8 +82,11 @@ function metadataRow(r: Row, key: string) {
   );
 }
 
-/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치, 조합법은 이름·재료 */
-function metadata(group: ResultGroup, sections: Section[]) {
+const isOpen = (a: LayoutAction): a is Extract<LayoutAction, { id: 'open' }> => a.id === 'open';
+
+/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치, 조합법은 이름·재료. 끝에 링크(트레더리) */
+function metadata(group: ResultGroup, sections: Section[], list: LayoutAction[]) {
+  const links = list.filter(isOpen);
   const item = group.kind === 'item';
   return (
     <List.Item.Detail.Metadata>
@@ -95,16 +101,24 @@ function metadata(group: ResultGroup, sections: Section[]) {
           ...(item ? [<List.Item.Detail.Metadata.Separator key={`${s.role}-sep`} />] : []),
           ...s.rows.map((r, i) => metadataRow(r, `${s.role}-${i}`)),
         ])}
+      {links.length > 0 && <List.Item.Detail.Metadata.Separator />}
+      {links.map((a, i) => (
+        <List.Item.Detail.Metadata.Link key={a.payload} title={i ? '' : '판매 목록'} text={a.label} target={a.payload} />
+      ))}
     </List.Item.Detail.Metadata>
   );
 }
 
 function actions(list: LayoutAction[], menuActions: ViewProps['menuActions']) {
   const copy = list.filter((a) => a.id === 'copy');
+  const open = list.filter(isOpen);
   return (
     <ActionPanel>
       {copy.map((a) => (
         <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} />
+      ))}
+      {open.map((a, i) => (
+        <Action.OpenInBrowser key={a.payload} title={a.label} url={a.payload} {...(i ? {} : { shortcut: Keyboard.Shortcut.Common.Open })} />
       ))}
       {menuActions}
     </ActionPanel>
@@ -113,6 +127,7 @@ function actions(list: LayoutAction[], menuActions: ViewProps['menuActions']) {
 
 function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions']) {
   const tooltip = x.tooltip ?? x.title;
+  const list = [...x.actions, ...group.actions];
   return (
     <List.Item
       key={x.key}
@@ -120,8 +135,8 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
-      detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail)} />}
-      actions={actions(x.actions, menuActions)}
+      detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail, list)} />}
+      actions={actions(list, menuActions)}
     />
   );
 }
@@ -154,6 +169,10 @@ export default function Command() {
 /** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
 function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const [text, setText] = useState('');
+  const traderie = useMemo(() => {
+    const { traderieLadder: ladder, traderieMode: mode } = getPreferenceValues<Prefs>();
+    return parseTraderieFilter({ ladder, mode });
+  }, []);
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
 
@@ -163,12 +182,14 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
       .catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
   }, []);
 
-  const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode }) : undefined), [data, text, mode]);
+  const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode, traderie }) : undefined), [data, text, mode, traderie]);
+
+  const search = useCommitHangul(text, setText, { ready: !!screen?.groups.length });
 
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
-    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
+    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle {...search} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
       {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
@@ -176,8 +197,8 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
             <List.Item
               title={g.empty.title}
               icon={Icon.XMarkCircle}
-              detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [])} />}
-              actions={actions([], menuActions)}
+              detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [], g.actions)} />}
+              actions={actions(g.actions, menuActions)}
             />
           ) : (
             g.items.map((x) => resultItem(g, x, menuActions))

@@ -35,14 +35,15 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 loot-filter-screen.ts = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
                 fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
+                traderie.ts = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
                 update-notice.ts = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침, 숨긴 규칙(hidden)은 여기서 빠짐 (README 참고)
 apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
-apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.windows.conf 에 plugins.updater 공개 키가 있을 때만 켜짐)
-apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
+apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.windows.conf 에 plugins.updater 공개 키가 있을 때만 켜짐) + opener 플러그인 (target=_blank 링크를 브라우저로. 여는 주소를 늘리면 capabilities/default.json 에도 허용)
+apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), commit-hangul.ts = 입력이 멈추면 한글 조합을 끝내 첫 클릭이 먹히지 않게 (macOS), render.ts = 상세 마크다운 조립만, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).

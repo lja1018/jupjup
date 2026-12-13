@@ -17,10 +17,12 @@ import {
   type Rule,
   type TypeNote,
 } from '@jupjup/core';
+import type { RunewordRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
 import { craftRecipeGroup } from './craft-recipes';
 import { tooltipRow } from './tooltip';
-import type { AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
+import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
+import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
 
 export interface AppraiseInput {
   /** 키워드 한 줄 ("매직 모너크", "죽숨") */
@@ -31,6 +33,8 @@ export interface AppraiseInput {
   mode: DisplayMode;
   /** 이미 계산한 quickAppraise 결과 (없으면 여기서 계산) */
   quick?: QuickResult;
+  /** 트레더리 판매 목록 조건 (설정, 없으면 전체) */
+  traderie?: TraderieFilter;
 }
 
 /** 참고 문장을 항목으로 ("A. B." → ["A", "B"]) */
@@ -58,17 +62,17 @@ const UNREGISTERED = '밸류 판별 규칙 미등록';
 
 /** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
-  const { query, rules, notes, mode } = input;
+  const { query, rules, notes, mode, traderie = DEFAULT_TRADERIE_FILTER } = input;
   if (!query.trim()) {
     return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
   const quick = input.quick ?? quickAppraise(catalog, rules, query);
-  const runewords = searchRunewords(catalog, query).slice(0, 8).map((rw) => fmt.runewordView(rw, rules, mode));
+  const runewords = searchRunewords(catalog, query).slice(0, 8);
 
   const groups: ResultGroup[] = [];
   if (runewords.length) {
-    groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map((v) => runewordItem(v, fmt.formatSockets({ min: v.sockets }, mode))), sections: [], actions: [] });
+    groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
   for (const g of quick.groups) groups.push(itemGroup(g));
   const crafts = searchCraftRecipes(catalog, query);
@@ -86,6 +90,11 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
           ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
           : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
   return { query, groups, ...(empty ? { empty } : {}) };
+
+  function runeword(rw: RunewordRecord): ResultItem {
+    const v = fmt.runewordView(rw, rules, mode);
+    return runewordItem(v, fmt.formatSockets({ min: v.sockets }, mode), traderieActions(rw, traderie, mode));
+  }
 
   /** 찾은 아이템 중 어떤 등급이든 규칙이 있거나 사용 안 함이 확정된 것이 있는지 */
   function anyKnown(): boolean {
@@ -141,7 +150,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       items: groupHits(g.hits).map((f) => familyItem(g, f, pinned)),
       sections,
       ...(empty ? { empty } : {}),
-      actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }],
+      actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
     };
   }
 
@@ -164,6 +173,16 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         return { text: b ? t(b.name, mode) : x.code, value: String(x.defense), ...(x.defense < min ? { tone: 'muted' as const } : {}) };
       }),
     };
+  }
+
+  /** 부위·베이스로 찾은 세트·유니크("유니크 장갑"): 규칙이 가리키는 아이템마다. 이름으로 찾았으면 그룹 동작에 이미 있다 */
+  function familyLinks(g: QuickGroup, rules: Rule[]): Action[] {
+    if (g.unique) return [];
+    const keys = new Set(rules.flatMap((r) => r.target.items ?? []));
+    return [...keys].flatMap((key) => {
+      const u = catalog.data.uniques?.find((x) => x.key === key && x.kind === g.quality);
+      return u ? traderieActions(u, traderie, mode, true) : [];
+    });
   }
 
   /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 */
@@ -234,13 +253,13 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
       accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
-      actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }],
+      actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }, ...familyLinks(g, all.map((h) => h.rule))],
     };
   }
 }
 
 /** 룬워드 하나: 룬·소켓·종류·추가 패치·옵션·뼈대 */
-function runewordItem(v: RunewordView, sockets: string): ResultItem {
+function runewordItem(v: RunewordView, sockets: string, links: Action[]): ResultItem {
   const runes = v.runes.join(' ');
   const detail: Section[] = [
     { role: 'name', rows: [{ text: '룬워드', value: v.name, copy: v.copyName }] },
@@ -279,6 +298,6 @@ function runewordItem(v: RunewordView, sockets: string): ResultItem {
     tooltip: `${v.name} — ${runes}`,
     accessories: [{ text: `${v.sockets}솟`, full: runes, tone: 'muted' }],
     detail,
-    actions: [{ id: 'copy', label: '룬 순서 복사', payload: runes }],
+    actions: [{ id: 'copy', label: '룬 순서 복사', payload: runes }, ...links],
   };
 }

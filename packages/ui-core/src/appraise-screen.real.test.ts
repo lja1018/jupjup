@@ -194,7 +194,7 @@ describe('runewords', () => {
       ['무기', 'itemType'],
     ]);
     expect(section(rw.detail, 'bases')!.rows.find((r) => r.text.startsWith('콜로서스 블레이드'))?.value).toBe('에테 + 6소켓');
-    expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }]);
+    expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }, expect.objectContaining({ id: 'open' })]);
   });
 });
 

@@ -1,0 +1,53 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+/**
+ * 한글 조합을 끝내 첫 클릭이 먹히지 않게 한다 (macOS).
+ *
+ * 마지막 글자가 조합 중이면 첫 클릭이 글자 확정에만 쓰이고 상세의 링크·태그에는 전달되지 않는다.
+ * Raycast 는 조합 상태를 알려 주지 않지만, 확장이 검색어를 '지금과 다른 값'으로 바꾸면 입력칸에 다시 써서 조합이 끝난다
+ * (같은 값은 무시). 그래서 입력이 멈추면 안 보이는 글자를 잠깐 붙였다가 뗀다.
+ * 바꾸는 사이 사용자가 더 입력했으면 Raycast 가 이 변경을 무시한다 (입력 횟수를 비교함).
+ */
+const MARK = '​';
+/** 입력이 멈췄다고 보는 시간. 검색어 알림 자체가 throttle 로 약 250ms 늦게 온다 */
+const IDLE_MS = 400;
+const ENABLED = process.platform === 'darwin';
+
+interface Options {
+  /** 누를 결과가 있을 때만 확정한다 — 없으면 아직 쓰는 중일 때가 많다 */
+  ready: boolean;
+}
+
+/** List 의 searchText·onSearchTextChange 에 넣을 값과, 안 보이는 글자를 뺀 검색어 */
+export function useCommitHangul(text: string, setText: (x: string) => void, { ready }: Options) {
+  /** 입력칸에 쓸 값. 평소에는 undefined (입력칸을 건드리지 않음) */
+  const [field, setField] = useState<string>();
+  /** 이미 확정한 검색어 — 되풀이하지 않게 */
+  const committed = useRef<string>(undefined);
+
+  const onSearchTextChange = useCallback(
+    (raw: string) => {
+      const clean = raw.replaceAll(MARK, '');
+      // 붙인 글자가 끝에 그대로면 떼어 낸다. 뒤에 더 입력했으면 그 글자를 조합 중이므로 입력칸은 두고 검색에서만 뺀다
+      setField(raw === clean + MARK ? clean : undefined);
+      setText(clean);
+    },
+    [setText],
+  );
+
+  useEffect(() => {
+    if (!ENABLED || !ready || committed.current === text || !/[가-힣]$/.test(text)) return;
+    const id = setTimeout(() => {
+      committed.current = text;
+      setField(text + MARK);
+    }, IDLE_MS);
+    return () => clearTimeout(id);
+  }, [text, ready]);
+
+  // 다른 검색어로 바뀌면 다음에 같은 검색어를 다시 쳐도 확정한다
+  useEffect(() => {
+    if (committed.current !== text) committed.current = undefined;
+  }, [text]);
+
+  return { onSearchTextChange, ...(field !== undefined ? { searchText: field } : {}) };
+}
