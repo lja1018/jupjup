@@ -1,0 +1,90 @@
+import { z } from 'zod';
+import { latestReleaseUrl, parseGithubRelease, UPDATE_REPOSITORY, type ReleaseInfo } from './release';
+import { isNewerVersion } from './version';
+
+const HOUR = 60 * 60 * 1000;
+/** 확인에 성공하면 다음 확인까지 */
+export const CHECK_INTERVAL = 24 * HOUR;
+/** 확인에 실패했거나 설치 파일이 아직 안 올라왔으면 */
+export const RETRY_INTERVAL = HOUR;
+
+/** 앱이 저장해 두는 업데이트 상태 */
+export interface UpdateState {
+  /** 다음에 GitHub 에 물어볼 시각 (ms) */
+  nextCheckAt?: number;
+  /** "이 버전 건너뛰기" 한 버전 */
+  skippedVersion?: string;
+  /** 마지막으로 확인한 릴리스 — 다음 확인 전에 앱을 다시 열어도 알릴 수 있게 */
+  latest?: ReleaseInfo;
+}
+
+/**
+ * - restarting: 설치가 시작됐고 앱이 스스로 다시 켜진다
+ * - needs-user-confirm: 받아 두었고, 사용자가 확인해야 설치가 끝난다
+ */
+export type InstallResult = 'restarting' | 'needs-user-confirm';
+
+/** 실행 환경별로 주입하는 구현 (RuleStore 와 같은 방식) */
+export interface UpdateHost {
+  currentVersion: string;
+  /** GET 으로 JSON 받기. 응답이 정상이 아니면 던진다 */
+  fetchJson(url: string): Promise<unknown>;
+  /** 저장된 상태 그대로 (없거나 깨졌어도 됨 — 검증은 core 가 한다) */
+  loadState(): Promise<unknown>;
+  saveState(state: UpdateState): Promise<void>;
+  /** 이 앱이 설치할 수 있는 파일이 릴리스에 있는지 */
+  canInstall(release: ReleaseInfo): boolean;
+  /** 받아서 설치. onProgress = 받은 비율 0~1 (크기를 모르면 안 부름) */
+  install(release: ReleaseInfo, onProgress?: (ratio: number) => void): Promise<InstallResult>;
+}
+
+const stateSchema = z.object({
+  nextCheckAt: z.number().optional().catch(undefined),
+  skippedVersion: z.string().optional().catch(undefined),
+  latest: z
+    .object({ version: z.string(), assets: z.array(z.object({ name: z.string(), url: z.string(), sha256: z.string().optional() })) })
+    .optional()
+    .catch(undefined),
+});
+
+async function loadState(host: UpdateHost): Promise<UpdateState> {
+  const parsed = stateSchema.safeParse(await host.loadState());
+  return parsed.success ? parsed.data : {};
+}
+
+/** 물어볼 때가 됐는지. 너무 먼 미래면 시계가 바뀐 것으로 보고 다시 묻는다 */
+const isDue = ({ nextCheckAt }: UpdateState, now: number) => nextCheckAt === undefined || now >= nextCheckAt || nextCheckAt - now > CHECK_INTERVAL;
+
+async function refresh(host: UpdateHost, state: UpdateState, now: number, repository: string): Promise<UpdateState> {
+  try {
+    const latest = parseGithubRelease(await host.fetchJson(latestReleaseUrl(repository)), repository);
+    return { ...state, latest, nextCheckAt: now + (host.canInstall(latest) ? CHECK_INTERVAL : RETRY_INTERVAL) };
+  } catch {
+    // 오프라인, 릴리스 없음(404), 요청 제한 등
+    return { ...state, nextCheckAt: now + RETRY_INTERVAL };
+  }
+}
+
+/**
+ * 알릴 새 버전이 있으면 그 릴리스, 없으면 null.
+ * 실패해도 던지지 않는다 — 업데이트 확인이 앱 사용을 방해하지 않게
+ */
+export async function checkForUpdate(host: UpdateHost, { now = Date.now(), repository = UPDATE_REPOSITORY } = {}): Promise<ReleaseInfo | null> {
+  if (!repository) return null;
+  try {
+    let state = await loadState(host);
+    if (isDue(state, now)) {
+      state = await refresh(host, state, now, repository);
+      await host.saveState(state).catch(() => {});
+    }
+    const { latest, skippedVersion } = state;
+    return latest && isNewerVersion(latest.version, host.currentVersion) && latest.version !== skippedVersion && host.canInstall(latest) ? latest : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 이 버전은 더 알리지 않는다 (더 새로운 버전이 나오면 다시 알린다) */
+export async function skipUpdate(host: UpdateHost, release: ReleaseInfo): Promise<void> {
+  await host.saveState({ ...(await loadState(host)), skippedVersion: release.version });
+}

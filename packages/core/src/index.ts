@@ -32,3 +32,6 @@ export * from './catalog/unique-search';
 export * from './catalog/alias-search';
 export * from './filter/format';
 export * from './filter/build';
+export * from './update/version';
+export * from './update/release';
+export * from './update/update';
