@@ -27,11 +27,14 @@ export interface UpdateNotice {
   actions: { id: UpdateActionId; label: string }[];
 }
 
-/** 받은 폴더를 사용자가 직접 골라야 하는 플러그인(Raycast)이 선택 창을 열기 전에 보여 주는 안내 */
-export function pickFolderGuide(os: 'macos' | 'windows'): { title: string; message: string; confirm: string } {
+/**
+ * 받은 폴더를 사용자가 직접 골라야 하는 플러그인(Raycast)이 선택 창을 열기 전에 보여 주는 안내.
+ * 복사해 두는 경로는 folderName 의 상위 폴더 — 골라야 할 폴더의 경로를 붙여넣으면 그 안으로 들어가 버려서 고를 수 없다
+ */
+export function pickFolderGuide(os: 'macos' | 'windows', folderName: string): { title: string; message: string; confirm: string } {
   return {
-    title: '받은 폴더를 선택하세요',
-    message: `폴더 경로를 복사해 두었습니다. 선택 창에서 ${os === 'macos' ? '⌘⇧G 를 누르고 붙여넣은 뒤 Enter' : '주소 줄에 붙여넣고 Enter'} → 그 폴더를 선택하면 지금 확장이 새 버전으로 바뀝니다.`,
+    title: `${folderName} 폴더를 선택하세요`,
+    message: `받은 위치를 복사해 두었습니다. 선택 창에서 ${os === 'macos' ? '⌘⇧G 를 누르고 붙여넣은 뒤 Enter' : '주소 줄에 붙여넣고 Enter'} → 안에 보이는 ${folderName} 폴더를 선택하면 지금 확장이 새 버전으로 바뀝니다.`,
     confirm: '선택 창 열기',
   };
 }
@@ -72,7 +75,7 @@ export function updateNotice(release: ReleaseInfo, currentVersion: string, phase
     case 'installed':
       return phase.result === 'restarting'
         ? { tone: 'success', title: `${release.version} 설치 중`, message: '끝나면 앱이 다시 열립니다', actions: [] }
-        : { tone: 'success', title: `${release.version} 받음 — 폴더를 선택하면 설치됩니다`, message: '폴더 경로를 복사해 두었습니다', actions: [] };
+        : { tone: 'success', title: `${release.version} 받음 — ${release.version} 폴더를 선택하면 설치됩니다`, message: '받은 위치를 복사해 두었습니다', actions: [] };
     case 'failed':
       return { tone: 'error', title: '업데이트 실패', message: phase.reason, actions: [{ id: 'install', label: '다시 시도' }, SKIP, LATER] };
   }

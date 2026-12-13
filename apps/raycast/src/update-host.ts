@@ -1,4 +1,4 @@
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { Clipboard, confirmAlert, environment, LocalStorage, open } from '@raycast/api';
 import type { ReleaseInfo, UpdateHost } from '@jupjup/core';
 import { pickFolderGuide } from '@jupjup/ui-core';
@@ -32,8 +32,9 @@ export const updateHost: UpdateHost | null = REPO_PATH
           extensionName: environment.extensionName,
           onProgress,
         });
-        await Clipboard.copy(folder);
-        const guide = pickFolderGuide(process.platform === 'win32' ? 'windows' : 'macos');
+        // 상위 폴더를 복사한다 — folder 를 붙여넣으면 선택 창이 그 안으로 들어가서 정작 folder 를 고를 수 없다
+        await Clipboard.copy(dirname(folder));
+        const guide = pickFolderGuide(process.platform === 'win32' ? 'windows' : 'macos', basename(folder));
         const go = await confirmAlert({ title: guide.title, message: guide.message, primaryAction: { title: guide.confirm } });
         if (go) await open(IMPORT_EXTENSION);
         return 'needs-user-confirm';
