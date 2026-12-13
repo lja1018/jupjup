@@ -1,4 +1,4 @@
-import { List } from '@raycast/api';
+import { ActionPanel, List } from '@raycast/api';
 import { GAMBLE_TEXT as T, gambleScreen, type GambleItem } from '@jupjup/ui-core';
 import { useMemo } from 'react';
 import { catalog } from './data';
@@ -20,12 +20,13 @@ function itemDetail(x: GambleItem) {
 }
 
 /** 도박 정보 (내용은 모두 ui-core gambleScreen). 목록이 짧아 검색은 Raycast 기본 필터. 등급 확률은 창 맨 아래 제목 줄에 고정 */
-export function Gamble({ mode, dropdown }: Pick<ViewProps, 'mode' | 'dropdown'>) {
+export function Gamble({ mode, dropdown, menuActions }: ViewProps) {
   const screen = useMemo(() => gambleScreen(catalog, mode), [mode]);
   return (
     <List key="gamble" filtering isShowingDetail navigationTitle={screen.qualityLine} searchBarPlaceholder={T.placeholder} searchBarAccessory={dropdown}>
+      <List.EmptyView title="검색 결과 없음" actions={<ActionPanel>{menuActions}</ActionPanel>} />
       {screen.items.map((x) => (
-        <List.Item key={x.key} title={x.title} {...(x.note ? { subtitle: x.note } : {})} keywords={x.keywords} detail={itemDetail(x)} />
+        <List.Item key={x.key} title={x.title} {...(x.note ? { subtitle: x.note } : {})} keywords={x.keywords} detail={itemDetail(x)} actions={<ActionPanel>{menuActions}</ActionPanel>} />
       ))}
     </List>
   );
