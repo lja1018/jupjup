@@ -25,7 +25,8 @@
           },
           { "stat": "tohit", "min": 1, "best": 132 },
           { "stat": "armorclass", "min": 1, "best": 100 },
-          { "stat": "item_addskill_tab", "min": 1, "best": 1 }
+          { "stat": "item_addskill_tab", "min": 1, "best": 1 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }] }
         ]
       }
     ]
@@ -56,7 +57,8 @@
           },
           { "stat": "tohit", "min": 1, "best": 132 },
           { "stat": "armorclass", "min": 1, "best": 100 },
-          { "stat": "item_addskill_tab", "min": 1, "best": 1 }
+          { "stat": "item_addskill_tab", "min": 1, "best": 1 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }] }
         ]
       }
     ]
@@ -86,7 +88,8 @@
             ]
           },
           { "stat": "tohit", "min": 1, "best": 132 },
-          { "stat": "armorclass", "min": 1, "best": 100 }
+          { "stat": "armorclass", "min": 1, "best": 100 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }] }
         ]
       }
     ]
@@ -116,7 +119,8 @@
           },
           { "stat": "tohit", "min": 1, "best": 132 },
           { "stat": "armorclass", "min": 1, "best": 100 },
-          { "stat": "item_addskill_tab", "min": 1, "best": 1 }
+          { "stat": "item_addskill_tab", "min": 1, "best": 1 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }] }
         ]
       }
     ]
@@ -124,20 +128,8 @@
   {
     "id": "lcha-max14-ar76",
     "target": { "types": ["lcha"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }],
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 14 }, { "stat": "tohit", "min": 1, "best": 76 }],
     "tier": "A",
-    "patch": "3.4.95032",
-    "extras": [
-      {
-        "tier": "A",
-        "any": [
-          { "stat": "maxhp", "min": 1, "best": 45 },
-          { "stat": "item_goldbonus", "min": 1, "best": 40 },
-          { "stat": "item_fastergethitrate", "min": 1, "best": 12 },
-          { "stat": "item_fastermovevelocity", "min": 1, "best": 7 },
-          { "stat": "maxhp", "min": 1, "best": 45 }
-        ]
-      }
-    ]
+    "patch": "3.4.95032"
   }
 ]

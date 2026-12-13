@@ -24,7 +24,8 @@
             ]
           },
           { "stat": "tohit", "min": 1, "best": 77 },
-          { "stat": "armorclass", "min": 1, "best": 60 }
+          { "stat": "armorclass", "min": 1, "best": 60 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 6 }, { "stat": "tohit", "min": 1, "best": 48 }] }
         ]
       }
     ]
@@ -54,7 +55,8 @@
             ]
           },
           { "stat": "tohit", "min": 1, "best": 77 },
-          { "stat": "armorclass", "min": 1, "best": 60 }
+          { "stat": "armorclass", "min": 1, "best": 60 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 6 }, { "stat": "tohit", "min": 1, "best": 48 }] }
         ]
       }
     ]
@@ -82,7 +84,8 @@
               { "stat": "poisonresist", "min": 1, "best": 8 }
             ]
           },
-          { "stat": "tohit", "min": 1, "best": 77 }
+          { "stat": "tohit", "min": 1, "best": 77 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 6 }, { "stat": "tohit", "min": 1, "best": 48 }] }
         ]
       }
     ]
@@ -111,7 +114,8 @@
             ]
           },
           { "stat": "maxmana", "min": 1, "best": 34 },
-          { "stat": "tohit", "min": 1, "best": 77 }
+          { "stat": "tohit", "min": 1, "best": 77 },
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 6 }, { "stat": "tohit", "min": 1, "best": 48 }] }
         ]
       }
     ]
@@ -138,19 +142,8 @@
   {
     "id": "mcha-max8-ar48",
     "target": { "types": ["mcha"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 6 }, { "stat": "tohit", "min": 1, "best": 48 }],
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 8 }, { "stat": "tohit", "min": 1, "best": 48 }],
     "tier": "A",
-    "patch": "3.4.95032",
-    "extras": [
-      {
-        "tier": "A",
-        "any": [
-          { "stat": "maxhp", "min": 1, "best": 35 },
-          { "stat": "item_goldbonus", "min": 1, "best": 22 },
-          { "stat": "item_fastergethitrate", "min": 1, "best": 8 },
-          { "stat": "item_fastermovevelocity", "min": 1, "best": 5 }
-        ]
-      }
-    ]
+    "patch": "3.4.95032"
   }
 ]
