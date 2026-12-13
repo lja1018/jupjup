@@ -81,30 +81,33 @@ describe('game tooltip lines', () => {
 
 describe('무작위 옵션 (다음 중 하나)', () => {
   const tree = (ko: string, mode: 'ko' | 'both' | 'en') => fmt.uniqueOptions(unique(ko), mode);
-  const last = (ko: string, mode: 'ko' | 'both' | 'en') => tree(ko, mode).at(-1)!;
+  const pick = (ko: string, mode: 'ko' | 'both' | 'en') => tree(ko, mode).find((l) => l.children)!;
 
-  it('오팔맥: 고정 옵션 아래에 묶고, 속성만 다른 기술 피해는 한 줄', () => {
+  it('오팔맥: 게임 순서 자리에 묶고, 속성만 다른 기술 피해는 한 줄', () => {
     expect(marked(tree('오팔맥', 'ko'))).toEqual([
       '공격 시 2% 확률로 15 레벨 화염 파도 시전',
       '시전 속도 +10%',
+      '다음 중 하나',
       '모든 저항 **+6~8**',
       '적 처치 시 생명력 **+1~3**',
       '적 처치 시 마나 **+1~3**',
-      '다음 중 하나',
     ]);
-    expect(marked(last('오팔맥', 'ko').children!)).toEqual(['피해 **+20~40%** 증가', '마법 · 화염 · 냉기 · 번개 · 독 기술 피해 **+3~5%**']);
+    expect(marked(pick('오팔맥', 'ko').children!)).toEqual(['피해 **+20~40%** 증가', '마법 · 화염 · 냉기 · 번개 · 독 기술 피해 **+3~5%**']);
   });
   it('오팔맥 en·both: 공식 문구에서 다른 단어만 잇는다', () => {
     const en = ['+20~40% Enhanced Damage', '+3~5% to Magic · Fire · Cold · Lightning · Poison Skill Damage'];
-    expect(last('오팔맥', 'en').children!.map((l) => l.text)).toEqual(en);
-    const both = last('오팔맥', 'both').children!;
+    expect(pick('오팔맥', 'en').children!.map((l) => l.text)).toEqual(en);
+    const both = pick('오팔맥', 'both').children!;
     expect(both.map((l) => l.full)).toEqual(en);
     expect(both[1]!.text).toBe('마법 · 화염 · 냉기 · 번개 · 독 기술 피해 +3~5%');
   });
   it('망령걸음: param 범위(21~23)의 세 기술 트리', () => {
-    expect(last('망령걸음', 'ko').children!.map((l) => l.text)).toEqual(['악마 · 기괴 · 혼돈 기술 +1 (악마술사 전용)']);
-    expect(last('망령걸음', 'en').children!.map((l) => l.text)).toEqual(['+1 to Demon · Eldritch · Chaos Skills (Warlock Only)']);
-    expect(last('망령걸음', 'both').children![0]!.full).toBe('+1 to Demon · Eldritch · Chaos Skills (Warlock Only)');
+    expect(pick('망령걸음', 'ko').children!.map((l) => l.text)).toEqual(['악마 · 기괴 · 혼돈 기술 +1 (악마술사 전용)']);
+    expect(pick('망령걸음', 'en').children!.map((l) => l.text)).toEqual(['+1 to Demon · Eldritch · Chaos Skills (Warlock Only)']);
+    expect(pick('망령걸음', 'both').children![0]!.full).toBe('+1 to Demon · Eldritch · Chaos Skills (Warlock Only)');
+  });
+  it('망령걸음: 기술 옵션은 게임처럼 맨 위', () => {
+    expect(tree('망령걸음', 'ko').map((l) => l.text)).toEqual(['다음 중 하나', '달리기/걷기 속도 +30%', '타격 회복 속도 +20%', '방어력 +40~60', '민첩 +10~15', '마력 +10~15']);
   });
   it('망령걸음 판정: 세 트리 모두 가능하지만 합산해서 +2 가 되지는 않는다', () => {
     const stats = uniqueSplitStats(catalog, unique('망령걸음'));
@@ -121,7 +124,7 @@ describe('무작위 옵션 (다음 중 하나)', () => {
     expect(catalog.data.runewords!.some((rw) => fmt.runewordView(rw, [], 'ko').options.some((l) => l.children))).toBe(false);
   });
   it('Row: 묶음 제목은 복사 이름이 없고 후보 줄은 정식 옵션명', () => {
-    const row = tooltipRow(last('오팔맥', 'ko'));
+    const row = tooltipRow(pick('오팔맥', 'ko'));
     expect(row.copy).toBeUndefined();
     expect(row.children!.map((c) => c.copy)).toEqual(['피해 증가', '마법 · 화염 · 냉기 · 번개 · 독 기술 피해']);
   });

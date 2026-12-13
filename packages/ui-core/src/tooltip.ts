@@ -299,14 +299,21 @@ export function createTooltip(catalog: Catalog) {
   /** 옵션 목록 → 게임 툴팁 줄 (묶음·정렬·숨김 적용) */
   const lines = (input: StatRange[], mode: DisplayMode): TooltipLine[] => toLines(input).map((l) => render(l, mode));
 
-  /** 고정 옵션 줄 + 무작위 묶음마다 "다음 중 하나" 줄 (후보는 children). 문구를 만들 수 있는 후보가 없으면 묶음을 숨긴다 */
+  /**
+   * 고정 옵션 줄 + 무작위 묶음마다 "다음 중 하나" 줄 (후보는 children). 문구를 만들 수 있는 후보가 없으면 묶음을 숨긴다.
+   * 묶음 자리도 게임 순서(descpriority)대로 — 후보 중 가장 높은 값 기준 (사용자 2026-12-13)
+   */
   function optionLines({ fixed, picks }: SplitStats, mode: DisplayMode): TooltipLine[] {
-    const groups = picks.map((candidates) => pickLines(candidates, mode)).filter((children) => children.length);
-    return [...lines(fixed, mode), ...groups.map((children) => ({ spans: [{ text: PICK_ONE }], text: PICK_ONE, children }))];
+    const rows = toLines(fixed).map((l) => ({ priority: l.priority, line: render(l, mode) }));
+    for (const candidates of picks) {
+      const { priority, children } = pickLines(candidates, mode);
+      if (children.length) rows.push({ priority, line: { spans: [{ text: PICK_ONE }], text: PICK_ONE, children } });
+    }
+    return rows.sort((a, b) => b.priority - a.priority).map((r) => r.line);
   }
 
   /** 무작위 묶음의 후보 → 후보마다 한 줄. 값이 같고 속성만 다른 후보는 한 줄로 합친다 */
-  function pickLines(candidates: StatRange[][], mode: DisplayMode): TooltipLine[] {
+  function pickLines(candidates: StatRange[][], mode: DisplayMode): { priority: number; children: TooltipLine[] } {
     // 후보끼리는 함께 붙지 않으므로 스탯을 모으지 않고 후보마다 따로 줄을 만든다
     const groups: Line[][][] = [];
     for (const stats of candidates) {
@@ -316,10 +323,10 @@ export function createTooltip(catalog: Catalog) {
       if (same) same.push(ls);
       else groups.push([ls]);
     }
-    return groups
+    const sorted = groups
       .map((g) => (g.length > 1 ? [mergeLines(g.map((x) => x[0]!))!] : g[0]!))
-      .sort((a, b) => b[0]!.priority - a[0]!.priority)
-      .map((ls) => joinLines(ls.map((l) => render(l, mode))));
+      .sort((a, b) => b[0]!.priority - a[0]!.priority);
+    return { priority: sorted[0]?.[0]?.priority ?? 0, children: sorted.map((ls) => joinLines(ls.map((l) => render(l, mode)))) };
   }
 
   /** 값이 같고 문구 일부만 다른 줄들 → 한 줄. 한글·영문 모두 합쳐질 때만 */
