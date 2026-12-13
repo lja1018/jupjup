@@ -29,7 +29,7 @@ export async function loadAllRules(): Promise<unknown[]> {
 
 /**
  * 개발 서버 전용 규칙 저장소.
- * Tauri 를 붙이기 전까지 브라우저에서 packages/rules/<등급>/<부위>.json 을 읽고 쓴다.
+ * 브라우저(pnpm dev)와 Tauri 개발 창(pnpm dev:tauri)이 packages/rules/<등급>/<부위>.json 을 읽고 쓴다.
  * 저장 시 규칙마다 파일을 다시 배치하고, 비게 된 파일은 지운다.
  */
 export function devRuleStore(): Plugin {

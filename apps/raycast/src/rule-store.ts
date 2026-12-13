@@ -1,23 +1,22 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { formatRulesJson, groupRulesByFile, parseRules, type NotValuableEntry, type Rule, type RuleStore, type TypeNote } from '@jupjup/core';
+import { bundledRuleStore, formatRulesJson, groupRulesByFile, parseRuleFiles, type NotValuableEntry, type RuleFiles, type RuleStore, type TypeNote } from '@jupjup/core';
+import { REPO_PATH, RULE_BUNDLE } from './build.generated';
 
-/** Raycast(Node) 용 RuleStore: <저장소>/packages/rules/<등급>/<부위>.json */
-export function nodeRuleStore(repoPath: string): RuleStore {
-  const dir = join(repoPath, 'packages', 'rules');
+const rulesDir = (repoPath: string) => join(repoPath, 'packages', 'rules');
+
+/** 개발용 RuleStore: <저장소>/packages/rules/<등급>/<부위>.json 을 직접 읽고 쓴다 */
+function nodeRuleStore(repoPath: string): RuleStore {
+  const dir = rulesDir(repoPath);
   return {
     async load() {
-      const out: Rule[] = [];
-      const errors: string[] = [];
-      for (const q of (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
-        for (const f of (await readdir(join(dir, q))).filter((n) => n.endsWith('.json')).sort()) {
-          const parsed = parseRules(JSON.parse(await readFile(join(dir, q, f), 'utf8')));
-          if (parsed.ok) out.push(...parsed.rules);
-          else errors.push(...parsed.errors.map((e) => `${q}/${f} ${e}`));
+      const files: RuleFiles = {};
+      for (const q of (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name)) {
+        for (const f of (await readdir(join(dir, q))).filter((n) => n.endsWith('.json'))) {
+          files[`${q}/${f}`] = JSON.parse(await readFile(join(dir, q, f), 'utf8'));
         }
       }
-      if (errors.length) throw new Error(`규칙 파일 오류:\n${errors.slice(0, 5).join('\n')}`);
-      return out;
+      return parseRuleFiles(files);
     },
     async save(rules) {
       for (const [file, list] of groupRulesByFile(rules)) {
@@ -27,9 +26,13 @@ export function nodeRuleStore(repoPath: string): RuleStore {
   };
 }
 
+/** 개발(ray develop) = dev 를 띄운 워크트리의 규칙, 릴리스 빌드 = 번들된 규칙 (읽기 전용) */
+export const ruleStore: RuleStore = REPO_PATH ? nodeRuleStore(REPO_PATH) : bundledRuleStore(async () => RULE_BUNDLE!.rules);
+
 /** 공통 설명(notes.json)·값어치 없음(not-valuable.json) */
-export async function loadSideFiles(repoPath: string): Promise<{ notes: TypeNote[]; notValuable: NotValuableEntry[] }> {
-  const dir = join(repoPath, 'packages', 'rules');
+export async function loadSideFiles(): Promise<{ notes: TypeNote[]; notValuable: NotValuableEntry[] }> {
+  if (!REPO_PATH) return { notes: RULE_BUNDLE!.notes, notValuable: RULE_BUNDLE!.notValuable };
+  const dir = rulesDir(REPO_PATH);
   const read = async <T>(f: string): Promise<T[]> => {
     try {
       return JSON.parse(await readFile(join(dir, f), 'utf8')) as T[];

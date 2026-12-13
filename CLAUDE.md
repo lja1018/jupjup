@@ -19,6 +19,8 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                 catalog/ = createCatalog(게임 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
                            appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
+                           bundle.ts = 릴리스에 넣는 규칙 묶음 (bundledRuleStore() = 읽기 전용)
+                update/  = 앱 업데이트 공통 로직: checkForUpdate(UpdateHost) (하루 한 번·건너뛰기·실패하면 조용히) · 저장소 주소는 source.json 한 곳 (비면 확인 안 함, Rust 도 같은 파일을 읽음)
                 filter/  = 전리품 필터: lootFilterBases()(규칙 → 베이스×등급 기본값, 규칙 없는 유형은 보임) · buildLootFilter()(기본값 + 사용자가 고른 제외·추가) · mergeLootFilter()(쓰던 필터의 장비 외 규칙 유지) · parse/formatLootFilter()(게임 클립보드 JSON)
                 Vite 설정 등 Node 가 직접 읽는 곳에서는 `@jupjup/core/rules/schema` 만 import (index 는 확장자 없는 import 라 Node 로 못 읽음)
                 `@jupjup/core/bundled` = bundledCatalog() (번들된 게임 데이터로 만든 카탈로그 — 앱·실데이터 테스트 공용, index 에는 없음)
@@ -33,17 +35,20 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 loot-filter-screen.ts = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
                 fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
+                update-notice.ts = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침, 숨긴 규칙(hidden)은 여기서 빠짐 (README 참고)
-apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스)
-apps/desktop/src-tauri  Tauri 셸. read_rule_files / write_rule_files 명령, 규칙 폴더 = 빌드 시점 저장소 경로 (vite define)
-apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = Node fs RuleStore
+apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
+apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.conf 에 plugins.updater 공개 키가 있을 때만 켜짐)
+apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), render.ts = 상세 마크다운 조립만, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
-  구현: desktop dev → Vite 미들웨어, desktop Tauri → Tauri fs, raycast → Node fs, web → IndexedDB + 가져오기/내보내기.
+  구현: 개발 = 저장소의 규칙 읽기·쓰기 (desktop → Vite 미들웨어, Tauri 개발 창도 같음 / raycast → Node fs), 릴리스 = 번들된 규칙 읽기 전용.
+  업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts).
+- 앱 버전은 루트 `package.json` 의 `version` 한 곳 (tauri.conf.json 이 가리키고, 앱 화면은 import).
 - 평가 엔진은 UI 가 아닌 데이터(`AppraiseQuery`, `ObservedItem`)를 입력으로 받는다.
 
 ## 데이터 소스 (D2R, CascView 로 추출)
@@ -62,7 +67,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 - [x] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트) — 게임 규칙 검증은 `TODO.md`
 - [x] 3. 규칙 스키마(zod) 검증 + 한글 stat 별칭 + 사용자 규칙 (매직 단검 3개) — rules/{schema,validate,stat-labels}.ts
 - [x] 4. UI: 감정 화면(필터 → 결과), 규칙 편집기(옵션 검색, 가능 범위 표시, 실시간 미리보기, 결과에서 "이걸로 규칙 만들기"), 한영 전환
-- [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 규칙 파일 입출력만, 릴리스는 크기 우선 프로필 ≈3.5MB)
+- [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 창과 업데이트 설치만, 릴리스는 크기 우선 프로필 ≈3.5MB)
 - [x] 세트/유니크: game/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
 - [x] 크래프트 레시피·도박 목록/확률: 데이터 + core (core/catalog/{crafts,gamble}.ts). 도박 화면 있음 (ui-core/gamble-screen.ts), 크래프트 조합법은 감정 화면 검색("블러드 벨트")으로 표시. 도박은 감정과 별개인 정보 전용 기능
 - [x] Raycast 확장 (apps/raycast) · 키워드 감정 `quickAppraise()` ("매직 모너크" → 등급·에테 단어 분리 → 성립 규칙만) — 데스크톱 감정 화면도 같은 방식
@@ -86,11 +91,17 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 ## 브랜치·커밋
 
-- 주요 브랜치는 `main`, `develop` 두 개.
-  - `main` = 실제 배포용. 배포 전까지는 첫 커밋(스캐폴드)에 그대로 둔다. 배포 준비 때 `develop` → `main` 머지.
-  - `develop` = 개발용. 작업은 (특별한 경우 빼고) `develop` 에서 브랜치를 따서(`feat/…`, `fix/…`, `rules/…`, `docs/…`) 작업한 뒤 `develop` 으로 머지 (`--no-ff`).
-- `main` 에 직접 커밋하지 않는다.
+- 주요 브랜치는 `main`(배포용), `develop`(개발용) 두 개. GitHub: `lja1018/jupjup`.
+- **작업 흐름** (사용자 2026-12-13 — 정식 릴리스 전에 쓰던 '로컬에서 바로 develop 에 머지'는 더 이상 하지 않는다):
+  1. `develop` 에서 브랜치를 따서(`feat/…`, `fix/…`, `rules/…`, `docs/…`) 작업한다.
+  2. 작업이 끝나면 **PR 로** `develop` 에 머지한다.
+  3. `develop` 에 작업이 쌓이면(1개만 있어도 됨) `develop` → `main` 도 **PR 로** 머지한다.
+  4. 3 을 한 뒤에 버전만 올리는 커밋을 따로 만들어, 이것도 **PR 로** `main` 에 머지한다.
+  5. 배포해서 새 버전을 릴리스한다.
+  6. `main` 을 `develop` 에 반영한다 (PR) — 개발 빌드에 보이는 번호가 마지막 릴리스와 맞게.
+- `main`·`develop` 에 직접 커밋하지 않는다. 버전 커밋도 예외가 아니다.
 - 커밋은 작업 단위로 끊는다. 여러 작업을 한 커밋에 뭉개지 않고, 코드·규칙 데이터(`packages/rules`)·문서도 섞지 않는다.
+- **버전을 올리는(릴리스하는) 커밋은 작업과 따로** 진행한다 (사용자 2026-12-13). 작업 브랜치에서는 루트 `package.json` 의 `version` 을 건드리지 않는다 — 릴리스할 때 버전만 바꾸는 커밋을 별도로 만든다. 그때까지 개발 빌드는 '버전 1.0.0 (개발 중)' 처럼 마지막 릴리스 번호로 보인다.
 - 2026-12-11 이전 이력(stage-1/stage-2, 166 커밋)은 이 방식으로 재정리했다. 원본은 태그 `backup/pre-reorg-2026-12-11` 로 보존.
 
 ## 명령
@@ -99,8 +110,9 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 pnpm env:check   # 개발환경 점검 (Node·pnpm / Xcode CLT·Rust·tauri / Raycast·ray)
 pnpm dev         # apps/desktop 개발 서버 (localhost:5173, 브라우저)
 pnpm dev:tauri   # 데스크톱 창 (Rust ~/.cargo 자동 인식, scripts/tauri.sh)
-pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리, 저장소 경로 설정은 무시. core·ui-core·게임 데이터가 바뀌면 자동 재빌드)
+pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리. core·ui-core·게임 데이터가 바뀌면 자동 재빌드)
 pnpm build:tauri # 줍줍.app (src-tauri/target/release/bundle/macos)
+pnpm build:raycast # apps/raycast/dist (설치된 개발용 확장은 건드리지 않음). 릴리스용 .rayext 는 pnpm --filter jupjup-raycast bundle
 pnpm test:rust   # src-tauri 단위 테스트
 pnpm test        # vitest (packages/*/src/**/*.test.ts)
 pnpm typecheck

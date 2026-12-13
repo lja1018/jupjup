@@ -1,10 +1,12 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode } from '@jupjup/ui-core';
+import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, versionText } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
+import { version } from '../../../package.json';
 import { catalog } from './data';
 import { CopyNotice } from './Copyable';
 import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
+import { UpdateBanner } from './update/UpdateBanner';
 import { AppraiseView } from './views/AppraiseView';
 import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
@@ -80,7 +82,7 @@ export function App() {
           ))}
         </nav>
         <span className="spacer" />
-        <span className="meta">데이터 {catalog.patch}</span>
+        <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
         <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
         <label className="language">
           <span className="meta">{LANGUAGE_SETTING}</span>
@@ -91,6 +93,7 @@ export function App() {
           </select>
         </label>
       </header>
+      <UpdateBanner />
       {error && <p className="err" style={{ padding: '0 20px' }}>규칙 불러오기 실패: {error}</p>}
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>

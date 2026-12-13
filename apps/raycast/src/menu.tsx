@@ -12,7 +12,6 @@ const MENUS = [
 export type MenuValue = (typeof MENUS)[number]['value'];
 
 export interface ViewProps {
-  repoPath: string;
   mode: DisplayMode;
   dropdown: React.ReactElement<List.Dropdown.Props>;
   /** 메뉴·언어 전환 단축키. Raycast 단축키는 선택된 항목의 ActionPanel 에만 걸려서 모든 항목·빈 화면의 패널 끝에 넣는다 */

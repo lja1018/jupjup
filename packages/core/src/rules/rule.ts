@@ -106,12 +106,12 @@ export interface RuleExtraGroup {
 
 /**
  * 규칙 저장소. 실행 환경별로 구현을 주입한다.
- * - desktop(dev): Vite dev server 를 통한 파일 저장
- * - desktop(Tauri): Tauri fs
- * - raycast: Node fs
+ * - 개발 환경: 저장소의 packages/rules 를 읽고 쓴다 (desktop = Vite 개발 서버, raycast = Node fs)
+ * - 릴리스: 빌드 당시 규칙을 번들한 읽기 전용 (rules/bundle.ts)
  * - web: IndexedDB + 가져오기/내보내기
  */
 export interface RuleStore {
   load(): Promise<Rule[]>;
-  save(rules: Rule[]): Promise<void>;
+  /** 없으면 읽기 전용 */
+  save?(rules: Rule[]): Promise<void>;
 }
