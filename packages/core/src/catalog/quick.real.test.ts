@@ -126,7 +126,7 @@ describe('set / unique name search', () => {
     const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}`);
     expect(names('마수')).toEqual(['마수/unique']);
     expect(names('메피장')).toEqual(['마수/unique']);
-    expect(names('트랑장')).toEqual(['트래그울의 발톱/set']);
+    for (const q of ['트랑장', '트랑울 장갑', '트랑 장갑']) expect(names(q), q).toEqual(['트래그울의 발톱/set']);
     expect([names('데스웹'), names('호우먼'), names('호문클루스'), names('다크포스')]).toEqual([['죽음의 거미줄/unique'], ['호문쿨루스/unique'], ['호문쿨루스/unique'], ['어둠의 종자/unique']]);
     expect(names('트랑')).toHaveLength(5);
     const claws = quickAppraise(catalog, userRules, '트랑장').groups[0]!;
@@ -141,6 +141,7 @@ describe('registered set/unique rules show up', () => {
     expect(quickAppraise(catalog, userRules, '세트 벨트').groups[0]!.hits).toHaveLength(1);
     expect(quickAppraise(catalog, userRules, '유니크 부츠').groups[0]!.hits).toHaveLength(1);
     expect(quickAppraise(catalog, userRules, '골수걸음').groups[0]!.hits).toHaveLength(1);
+    expect(quickAppraise(catalog, userRules, '마수').groups[0]!.hits.map((h) => h.rule.defense)).toEqual([{ min: 98, upgraded: true }]);
   });
 });
 
