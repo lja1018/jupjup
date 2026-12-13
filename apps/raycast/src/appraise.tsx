@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Clipboard, Color, Detail, environment, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
+import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
 import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState } from 'react';
@@ -7,12 +7,10 @@ import { Fcr } from './fcr';
 import { Gamble } from './gamble';
 import { LootFilter } from './loot-filter';
 import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
-import { REPO_PATH } from './repo-path.generated';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
-import { loadSideFiles, nodeRuleStore } from './rule-store';
+import { loadSideFiles, ruleStore } from './rule-store';
 
 interface Prefs {
-  repoPath?: string;
   displayMode?: DisplayMode;
 }
 
@@ -125,14 +123,11 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
 /** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
-  // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
-  const repoPath = environment.isDevelopment ? REPO_PATH : prefs.repoPath?.trim() || REPO_PATH;
   const baseMode = parseDisplayMode(prefs.displayMode, 'ko');
   const [switched, setSwitched] = useState(false);
   const mode = switched ? languageSwitch(baseMode).mode : baseMode;
   const [menu, setMenu] = useState<MenuValue>('appraise');
   const props: ViewProps = {
-    repoPath,
     mode,
     dropdown: <MenuDropdown value={menu} onChange={setMenu} />,
     menuActions: (
@@ -147,20 +142,20 @@ export default function Command() {
 }
 
 /** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
-function Appraise({ repoPath, mode, dropdown, menuActions }: ViewProps) {
+function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const [text, setText] = useState('');
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
 
   useEffect(() => {
-    Promise.all([nodeRuleStore(repoPath).load(), loadSideFiles(repoPath)])
+    Promise.all([ruleStore.load(), loadSideFiles()])
       .then(([rules, side]) => setData({ rules, ...side }))
       .catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
-  }, [repoPath]);
+  }, []);
 
   const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode }) : undefined), [data, text, mode]);
 
-  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
+  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
     <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>

@@ -1,14 +1,14 @@
 // ray develop + 공유 패키지 감시.
 // ray develop 은 apps/raycast/src 만 지켜봐서 packages/{core,ui-core} 코드·용어집(terms.json)이나
 // 번들된 게임 데이터(packages/data/game)가 바뀌어도 다시 빌드하지 않는다.
-// 그쪽이 바뀌면 src/repo-path.generated.ts 의 수정 시각을 갱신해 ray 가 다시 빌드하게 한다.
+// 그쪽이 바뀌면 src/build.generated.ts 의 수정 시각을 갱신해 ray 가 다시 빌드하게 한다.
 // (규칙 packages/rules 는 실행 중에 읽으므로 감시하지 않는다)
 import { spawn } from 'node:child_process';
 import { utimesSync, watch } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = (p) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
-const trigger = fileURLToPath(new URL('../src/repo-path.generated.ts', import.meta.url));
+const trigger = fileURLToPath(new URL('../src/build.generated.ts', import.meta.url));
 const dirs = ['packages/core/src', 'packages/ui-core/src', 'packages/data/game'];
 
 let timer;

@@ -4,7 +4,7 @@ import { LOOT_FILTER_TEXT as T, lootFilterScreen, parseLootFilterState, serializ
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
 import type { ViewProps } from './menu';
-import { nodeRuleStore } from './rule-store';
+import { ruleStore } from './rule-store';
 
 const STATE_KEY = 'lootFilter.state';
 const PROGRESS_ICONS = [Icon.Circle, Icon.CircleProgress25, Icon.CircleProgress50, Icon.CircleProgress75, Icon.CircleProgress100];
@@ -17,7 +17,7 @@ const OPTION_ICONS: Record<string, Icon> = {
 };
 
 /** 전리품 필터 만들기 (질문 하나씩 — 흐름은 ui-core lootFilterScreen). 쓰던 필터는 클립보드에 있으면 이어 쓴다 */
-export function LootFilter({ repoPath, mode, dropdown, menuActions }: ViewProps) {
+export function LootFilter({ mode, dropdown, menuActions }: ViewProps) {
   const [bases, setBases] = useState<LootFilterBase[]>();
   const [loaded, setLoaded] = useState(0);
   const [state, setState] = useState<LootFilterState>();
@@ -28,7 +28,7 @@ export function LootFilter({ repoPath, mode, dropdown, menuActions }: ViewProps)
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      const rules = await nodeRuleStore(repoPath).load();
+      const rules = await ruleStore.load();
       const work = eachLootFilterBase(catalog, rules);
       let r = work.next();
       for (; !r.done; r = work.next()) {
@@ -45,14 +45,14 @@ export function LootFilter({ repoPath, mode, dropdown, menuActions }: ViewProps)
     return () => {
       cancelled = true;
     };
-  }, [repoPath]);
+  }, []);
 
   const screen = useMemo(
     () => (bases && state ? lootFilterScreen(catalog, { bases, state, existingText: clipboard, mode }) : undefined),
     [bases, state, clipboard, mode],
   );
 
-  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} actions={<ActionPanel>{menuActions}</ActionPanel>} />;
+  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={<ActionPanel>{menuActions}</ActionPanel>} />;
   // isLoading 이면 Raycast 가 EmptyView 대신 기본 화면(No Results)을 보이므로 켜지 않고, 가운데에 진행률을 그린다
   if (!screen) {
     return (
