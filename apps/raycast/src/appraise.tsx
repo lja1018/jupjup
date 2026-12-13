@@ -67,7 +67,7 @@ function metadataRow(r: Row, key: string) {
   );
 }
 
-/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치 */
+/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치, 조합법은 이름·재료 */
 function metadata(group: ResultGroup, sections: Section[]) {
   const item = group.kind === 'item';
   return (
@@ -104,7 +104,7 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
   return (
     <List.Item
       key={x.key}
-      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : {})}
+      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : group.kind === 'crafts' ? { icon: Icon.Hammer } : {})}
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
