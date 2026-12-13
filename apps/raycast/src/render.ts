@@ -13,9 +13,9 @@ export interface Loaded {
 }
 
 /** 마크다운에 들어가는 섹션 (나머지는 메타데이터) */
-const MARKDOWN_ROLES = new Set<Section['role']>(['use', 'matches', 'notes', 'defense', 'set', 'fixed', 'options', 'bases']);
+const MARKDOWN_ROLES = new Set<Section['role']>(['use', 'notes', 'defense', 'set', 'fixed', 'options', 'bases']);
 /** 한 줄로 이어 쓰는 섹션: "**용도** a / b" */
-const INLINE: Partial<Record<Section['role'], string>> = { use: ' / ', matches: ', ', set: ', ' };
+const INLINE: Partial<Record<Section['role'], string>> = { use: ' / ', set: ', ' };
 
 export const isMarkdownSection = (s: Section) => MARKDOWN_ROLES.has(s.role);
 

@@ -163,7 +163,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     };
   }
 
-  /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 해당 아이템 → 참고 */
+  /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 */
   function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
     const lines = fmt.familyLines(f, mode);
     const coreText = lines.core.map((c) => c.text).join(' + ');
@@ -203,8 +203,6 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     if (core.length && !weightedOnly) detail.push({ role: 'core', rows: core });
     const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
     if (extras.length) detail.push({ role: 'extras', rows: extras });
-    const matches = [...new Set(all.filter((h) => h.check.uniques).map((h) => fmt.ruleHow(h.check, mode)))];
-    if (matches.length) detail.push({ role: 'matches', title: '해당 아이템', rows: matches.map((text) => ({ text })) });
     // 일부 조합에만 있는 메모는 조합 이름 아래로 묶음
     const noteRows: Row[] = [];
     const byOf = new Map<string, string[]>();

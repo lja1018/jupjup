@@ -35,5 +35,19 @@
     "tier": "A",
     "use": "삥바바",
     "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-amulet-eldritch3",
+    "target": { "types": ["amul"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 22, "best": 3 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "item_charged_skill", "param": 54 }, { "stat": "strength", "min": 30, "best": 30 }]
+      }
+    ]
   }
 ]

@@ -8,5 +8,20 @@
     ],
     "tier": "A",
     "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-gloves-ed200",
+    "target": { "types": ["glov"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_armor_percent", "min": 200, "best": 200 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "hidden": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "strength", "min": 15, "best": 15 }, { "stat": "manadrainmindam", "min": 3, "best": 3 }]
+      }
+    ]
   }
 ]

@@ -62,7 +62,9 @@ describe('rule families', () => {
   });
   it('세트 헤비 브레이서: matching set item, set name and fixed options as group sections', () => {
     const g = itemGroup(screen('세트 헤비 브레이서').groups);
-    expect(section(g.items[0]!.detail, 'matches')?.rows.map((r) => r.text).join()).toContain('트래그울의 발톱');
+    // 아이템 이름은 필수 줄에만 (따로 '해당 아이템' 으로 반복하지 않는다)
+    expect(rowsOf(section(g.items[0]!.detail, 'core'))).toEqual([['필수', ['트래그울의 발톱', '방어 97+ (업그레이드 후)']]]);
+    expect(g.items[0]!.detail.map((s) => s.role)).toEqual(['core', 'notes']);
     const claws = itemGroup(screen('트랑장').groups);
     expect(section(claws.sections, 'set')?.rows[0]?.text).toBeTruthy();
     expect(section(claws.sections, 'fixed')?.note).toMatch(/^요구 레벨 \d+$/);
@@ -127,7 +129,7 @@ describe('레어 반지 details', () => {
   const items = () => itemGroup(screen('레어 반지').groups).items;
   it('전투링: weighted sum only → no core row (formula in subtitle, calculation in notes)', () => {
     const it = items().find((x) => x.title.startsWith('전투링'))!;
-    expect(it.subtitle).toBe('힘+민+피÷3+어레÷5 70+');
+    expect(it.subtitle).toBe('힘+민+피÷3+어레÷5+민뎀×1.5 70+');
     expect(section(it.detail, 'core')).toBeUndefined();
     expect(section(it.detail, 'notes')!.rows[0]!.text).toMatch(/^계산:/);
   });

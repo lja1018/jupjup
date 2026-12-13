@@ -30,8 +30,8 @@ describe('rule conditions', () => {
     expect(lines.find((l) => l.text.startsWith('피 '))?.element).toBe('life');
     expect(lines.find((l) => l.text.startsWith('마흡'))?.element).toBe('mana');
     const combat = lines.find((l) => l.text.startsWith('힘+민'))!;
-    expect(combat.text).toBe('힘+민+피÷3+어레÷5 70+');
-    expect(combat.full).toBe('힘·민첩 1당 1점, 생명력 3당 1점, 명중률 5당 1점 — 합계 70점 이상');
+    expect(combat.text).toBe('힘+민+피÷3+어레÷5+민뎀×1.5 70+');
+    expect(combat.full).toBe('힘·민첩 1당 1점, 생명력 3당 1점, 명중률 5당 1점, 최소 피해 1당 1.5점 — 합계 70점 이상');
     const boots = quickAppraise(catalog, userRules, '레어 신발').groups[0]!.hits.flatMap((h) => fmt.ruleConditions(h.rule, 'ko', h.check));
     expect(boots.map((l) => l.text)).toContain('레지합 80+ (120)');
     expect(boots.find((l) => l.text.startsWith('레지합('))?.text).toBe('레지합(라레·콜레·포레)');

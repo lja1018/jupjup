@@ -15,10 +15,6 @@ describe('raycast markdown', () => {
     expect(md).toContain('**참고**\n- 4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐');
     expect(md).not.toContain('**필수'); // 옵션 태그 줄은 메타데이터
   });
-  it('세트 장갑: names the matching set item', () => {
-    const g = group('세트 헤비 브레이서');
-    expect(itemMarkdown(g, g.items[0]!)).toContain('**해당 아이템** 트래그울의 발톱');
-  });
   it('세트 이름으로 찾으면 세트·고정 옵션이 상세 끝에', () => {
     const g = group('트랑장');
     expect(itemMarkdown(g, g.items[0]!)).toMatch(/\*\*세트\*\* .+\n\n\*\*고정 옵션\*\* \(요구 레벨 \d+\)\n- /);

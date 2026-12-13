@@ -1,0 +1,11 @@
+[
+  {
+    "id": "set-helm-guillaume-def349",
+    "target": { "types": ["helm"], "qualities": ["set"], "items": ["Guillaume's Face"] },
+    "wanted": [],
+    "defense": { "min": 349, "upgraded": true },
+    "tier": "A",
+    "note": "업그레이드(스파이어드 헬름) 후 방어 으뜸 349.",
+    "patch": "3.4.95032"
+  }
+]

@@ -23,7 +23,7 @@ export const QUALITY_KEYWORDS: Record<ItemQuality, string[]> = {
   crafted: ['크래프트', '크래프티드', '크랩', '제작', 'crafted', 'craft'],
   normal: ['노멀', '노말', '일반', 'normal'],
   superior: ['상급', '슈페리어', 'superior', 'sup'],
-  set: ['세트', '셋', 'set'],
+  set: ['세트', '셋트', '셋', 'set'],
   unique: ['유니크', '유닉', 'unique'],
 };
 export const ETHEREAL_KEYWORDS = ['에테리얼', '에테', 'ethereal', 'eth'];

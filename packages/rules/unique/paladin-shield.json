@@ -2,7 +2,7 @@
   {
     "id": "unique-paladin-shield-herald-eth-def867",
     "target": { "types": ["ashd"], "qualities": ["unique"], "items": ["Herald of Zakarum"], "ethereal": true },
-    "wanted": [],
+    "wanted": [{ "stat": "item_armor_percent", "min": 200 }],
     "defense": { "min": 867, "upgraded": true },
     "tier": "S",
     "note": "업그레이드(자카룸 쉴드) 후 867방이 으뜸.",

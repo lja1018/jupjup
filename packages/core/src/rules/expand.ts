@@ -50,11 +50,11 @@ export function expandRule(rule: Rule): Rule[] {
 
 const cache = new WeakMap<Rule[], Rule[]>();
 
-/** 규칙 목록 전체를 펼친다 (같은 배열이면 결과 재사용) */
+/** 규칙 목록 전체를 펼친다 (같은 배열이면 결과 재사용). 숨긴 규칙(hidden)은 뺀다 — 감정·검색·전리품 필터가 모두 이 함수를 거친다 */
 export function expandRules(rules: Rule[]): Rule[] {
   const hit = cache.get(rules);
   if (hit) return hit;
-  const out = rules.some((r) => r.extras?.length || r.extrasOnly) ? rules.flatMap(expandRule) : rules;
+  const out = rules.some((r) => r.extras?.length || r.extrasOnly || r.hidden) ? rules.filter((r) => !r.hidden).flatMap(expandRule) : rules;
   cache.set(rules, out);
   return out;
 }
