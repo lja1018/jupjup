@@ -82,6 +82,8 @@
       {
         "tier": "A",
         "any": [
+          { "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 },
+          { "sockets": { "min": 2 } },
           { "stat": "strength", "min": 30, "best": 30 },
           { "stat": "dexterity", "min": 20, "best": 20 },
           { "stat": "maxhp", "min": 60, "best": 60 }
