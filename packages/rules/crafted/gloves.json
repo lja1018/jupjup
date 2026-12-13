@@ -98,5 +98,28 @@
     "use": "레지 장갑",
     "patch": "3.4.95032",
     "extras": [{ "tier": "A", "any": [{ "stat": "item_halffreezeduration", "min": 1 }] }]
+  },
+  {
+    "id": "crafted-gloves-hitpower-ias20",
+    "target": { "types": ["glov"], "qualities": ["crafted"], "crafts": ["hitpower"] },
+    "wanted": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }],
+    "tier": "A",
+    "use": "넉백장",
+    "note": "거의 활 아마존만 PvP에서 사용.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "item_addskill_tab", "param": 1, "min": 2, "best": 2 },
+          { "stat": "fireresist", "min": 1, "best": 30 },
+          { "stat": "lightresist", "min": 1, "best": 30 },
+          { "stat": "coldresist", "min": 1, "best": 30 },
+          { "stat": "poisonresist", "min": 1, "best": 30 }
+        ]
+      }
+    ]
   }
 ]
