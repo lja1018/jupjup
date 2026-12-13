@@ -11,6 +11,8 @@ export interface GambleItem {
   title: string;
   /** 무엇을 노리고 사는지 ("넉백장") 또는 다른 이름 */
   note?: string;
+  /** 설명: text = 항목, value = 값, children = 하위 항목 */
+  info: Row[];
   /** 검색어 (한글·영문·은어) */
   keywords: string[];
 }
@@ -30,8 +32,16 @@ export const GAMBLE_TEXT = {
 } as const;
 
 /** 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름 */
-const PICKS: { code: string; name?: string; note?: string }[] = [
-  { code: 'amu', name: '아뮬', note: '목걸이' },
+const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
+  {
+    code: 'amu', name: '아뮬', note: '목걸이',
+    // 레벨 = 2스킬(직업 전체 +2, 접사 레벨 90)이 붙을 수 없는 결과가 절대 안 나오는 최소 캐릭터 레벨. 계산 확인은 gamble-screen.real.test.ts
+    info: [{
+      text: '중요한 접사',
+      value: '2스킬 (숨렙 90)',
+      children: [{ text: '레어 아뮬', value: '95레벨 이상' }, { text: '크래프트 재료용', value: '93레벨 이상' }],
+    }],
+  },
   { code: 'rin' },
   { code: 'ci0' },
   { code: 'mgl', note: '넉백장' },
@@ -55,13 +65,14 @@ export function gambleScreen(catalog: Catalog, mode: DisplayMode): GambleScreen 
           tone: `quality.${q}` as const,
         }))
       : [],
-    items: PICKS.flatMap(({ code, name, note }) => {
+    items: PICKS.flatMap(({ code, name, note, info }) => {
       const base = bases.get(code);
       if (!base) return [];
       return [{
         key: code,
         title: displayText({ ko: name ?? base.name.ko, en: base.name.en }, mode),
         ...(note ? { note } : {}),
+        info: info ?? [],
         keywords: [base.name.ko, base.name.en, ...baseAliases(code, base.name), ...(note ? note.split(/[\s()]+/).filter(Boolean) : [])],
       }];
     }),

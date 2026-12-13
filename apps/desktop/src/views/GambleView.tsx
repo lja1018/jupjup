@@ -15,6 +15,22 @@ export function GambleView({ mode }: { mode: DisplayMode }) {
         {screen.items.map((x) => (
           <div key={x.key} className="card">
             <b>{x.title}</b> {x.note && <span className="muted">{x.note}</span>}
+            {x.info.length > 0 && (
+              <ul className="opts">
+                {x.info.map((r) => (
+                  <li key={r.text}>
+                    {r.text}: <b>{r.value}</b>
+                    <ul>
+                      {r.children?.map((c) => (
+                        <li key={c.text}>
+                          {c.text}: <b>{c.value}</b>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </section>
