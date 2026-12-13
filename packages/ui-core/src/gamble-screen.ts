@@ -33,26 +33,34 @@ export const GAMBLE_TEXT = {
 
 /**
  * 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름.
+ * 최고 숨렙 = 그 아이템에 붙는 접사 중 가장 높은 접사 레벨.
  * 설명의 레벨 = 그 접사가 붙을 수 없는 결과가 절대 안 나오는 최소 캐릭터 레벨. 계산 확인은 gamble-screen.real.test.ts
  */
 const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
   {
     code: 'amu', name: '아뮬', note: '목걸이',
     info: [{
-      text: '중요한 접사',
-      value: '2스킬 (숨렙 90)',
+      text: '최고 숨렙',
+      value: '2스킬 (90)',
       children: [{ text: '레어 아뮬', value: '95레벨 이상' }, { text: '크래프트 재료용', value: '93레벨 이상' }],
     }],
   },
   {
     code: 'rin',
     info: [{
-      text: '중요한 접사',
-      value: '듀얼링 마흡 (숨렙 86, 반지 접사 중 최고)',
+      text: '최고 숨렙',
+      value: '듀얼링 마흡 (86)',
       children: [{ text: '레어 반지', value: '91레벨 이상' }, { text: '크래프트 재료용', value: '89레벨 이상' }],
     }],
   },
-  { code: 'ci0' },
+  {
+    code: 'ci0',
+    info: [{
+      text: '최고 숨렙',
+      value: '2스킬 (90)',
+      children: [{ text: '써클릿', value: '92레벨 이상 (숨렙 가중치 3)' }, { text: '코로니트', value: '87레벨 이상 (숨렙 가중치 8)' }],
+    }],
+  },
   { code: 'mgl', note: '넉백장' },
   { code: 'vgl', note: '강타장' },
   { code: 'vbl', note: '패캐 벨트(캐스터 벨트)' },

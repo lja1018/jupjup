@@ -11,6 +11,15 @@ const affixesOn = (type: string) => {
   return catalog.data.affixes.filter((a) => a.spawnable && a.frequency > 0 && has(a.includeTypes) && !has(a.excludeTypes));
 };
 
+/** 도박 결과가 무엇이든 접사 레벨이 level 이상인 최소 캐릭터 레벨 */
+const safeFrom = (level: number, alvl: (character: number, gambled: number) => number) => {
+  const ok = (c: number) => {
+    const { min, max } = gambleItemLevels(c);
+    return Array.from({ length: max - min + 1 }, (_, i) => min + i).every((ilvl) => alvl(c, ilvl) >= level);
+  };
+  return Array.from({ length: 99 }, (_, i) => i + 1).find(ok);
+};
+
 describe('도박 정보 화면', () => {
   it('난이도 셋의 확률이 같다 (다르면 화면을 난이도별로 나눠야 함)', () => {
     const values = catalog.data.gamble!.odds.map(({ difficulty: _, ...v }) => JSON.stringify(v));
@@ -41,33 +50,37 @@ describe('도박 정보 화면', () => {
   });
 
   it.each([
-    { code: 'amu', affix: "Arch-Angel's", level: 90, value: '2스킬 (숨렙 90)', rare: ['레어 아뮬', 95], craft: 93 },
-    { code: 'rin', affix: 'of the Vampire', level: 86, value: '듀얼링 마흡 (숨렙 86, 반지 접사 중 최고)', rare: ['레어 반지', 91], craft: 89 },
+    { code: 'amu', affix: "Arch-Angel's", level: 90, value: '2스킬 (90)', rare: ['레어 아뮬', 95], craft: 93 },
+    { code: 'rin', affix: 'of the Vampire', level: 86, value: '듀얼링 마흡 (86)', rare: ['레어 반지', 91], craft: 89 },
   ])('$code 설명의 레벨 = 그 접사 레벨이 항상 되는 최소 캐릭터 레벨', ({ code, affix, level, value, rare, craft }) => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === code)!.info;
-    expect([info!.text, info!.value]).toEqual(['중요한 접사', value]);
+    expect([info!.text, info!.value]).toEqual(['최고 숨렙', value]);
     expect(info!.children!.map((r) => [r.text, r.value])).toEqual([[rare[0], `${rare[1]}레벨 이상`], ['크래프트 재료용', `${craft}레벨 이상`]]);
 
     const base = catalog.base(code)!;
     const fits = affixesOn(base.type).filter((a) => a.name.en === affix);
     expect(fits.map((a) => a.level)).toEqual([level]);
-    const safeFrom = (alvl: (character: number, gambled: number) => number) => {
-      const ok = (c: number) => {
-        const { min, max } = gambleItemLevels(c);
-        return Array.from({ length: max - min + 1 }, (_, i) => min + i).every((ilvl) => alvl(c, ilvl) >= level);
-      };
-      return Array.from({ length: 99 }, (_, i) => i + 1).find(ok);
-    };
-    expect(safeFrom((_, ilvl) => affixLevel(ilvl, base))).toBe(rare[1]);
+    expect(safeFrom(level, (_, ilvl) => affixLevel(ilvl, base))).toBe(rare[1]);
     const recipes = craftRecipesFor(catalog, code);
     expect(recipes).toHaveLength(4);
     for (const recipe of recipes) {
-      expect(safeFrom((c, ilvl) => affixLevel(craftResultLevel(recipe, c, ilvl, base.level), base)), recipe.description).toBe(craft);
+      expect(safeFrom(level, (c, ilvl) => affixLevel(craftResultLevel(recipe, c, ilvl, base.level), base)), recipe.description).toBe(craft);
     }
   });
 
-  it('반지에 붙는 접사 중 최고 레벨은 86', () => {
-    const levels = affixesOn('ring').map((a) => a.level);
-    expect(Math.max(...levels)).toBe(86);
+  it('써클릿 설명의 레벨: 2스킬 접사 레벨 − 베이스 가중치', () => {
+    const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === 'ci0')!.info;
+    expect([info!.text, info!.value]).toEqual(['최고 숨렙', '2스킬 (90)']);
+    expect(affixesOn('circ').filter((a) => a.name.en === "Arch-Angel's").map((a) => a.level)).toEqual([90]);
+    const expected = ['ci0', 'ci1'].map((code) => {
+      const base = catalog.base(code)!;
+      return [base.name.ko, `${safeFrom(90, (_, ilvl) => affixLevel(ilvl, base))}레벨 이상 (숨렙 가중치 ${base.magicLevel})`];
+    });
+    expect(info!.children!.map((r) => [r.text, r.value])).toEqual(expected);
+    expect(expected).toEqual([['써클릿', '92레벨 이상 (숨렙 가중치 3)'], ['코로니트', '87레벨 이상 (숨렙 가중치 8)']]);
+  });
+
+  it.each([['amul', 90], ['ring', 86], ['circ', 90]])('%s 에 붙는 접사 중 최고 레벨은 %i', (type, level) => {
+    expect(Math.max(...affixesOn(type).map((a) => a.level))).toBe(level);
   });
 });
