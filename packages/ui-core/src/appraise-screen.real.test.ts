@@ -215,13 +215,14 @@ describe('crafted rules', () => {
   });
   it('크랩 장갑: 강타장', () => {
     const g = itemGroup(screen('크랩 장갑').groups);
-    expect(g.items.map((x) => x.title)).toEqual(['강타장', '원소마', '자벨마', '레지 장갑']);
+    expect(g.items.map((x) => x.title)).toEqual(['강타장', '원소마', '자벨마', '레지 장갑', '넉백장']);
     const tags = (role: Section['role'], n = 0) => section(g.items[n]!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(tags('core')).toEqual(['블러드', '강타 10', '공속 20']);
     expect(tags('extras')).toEqual(['힘 13+ (15)', '민 15', '피 12+ (20)', '파레 30', '라레 30', '콜레 30', '포레 30']);
     expect([tags('core', 1), tags('extras', 1)]).toEqual([['캐스터', '마상 3', '활과 쇠뇌 기술 2', '공속 20'], ['힘 15', '민 15', '라흡 3', '라레', '파레', '콜레', '포레', '중감 25', '빙감']]);
     expect([tags('core', 2), tags('extras', 2)]).toEqual([['캐스터', '마상 3', '투창과 창 기술 2', '공속 20'], ['라레', '파레', '콜레', '포레', '힘 15', '민 15', '마흡 3', '빙감']]);
     expect([tags('core', 3), tags('extras', 3)]).toEqual([['캐스터', '마상 3', '레지합 (3줄 이상)'], ['빙감']]);
+    expect([tags('core', 4), tags('extras', 4)]).toEqual([['히트파워', '공속 20'], ['민 15', '힘 15', '지속 효과와 마법 기술 2', '파레', '라레', '콜레', '포레']]);
   });
   it('크랩 신발: 레지·라회·삥 부츠', () => {
     const g = itemGroup(screen('크랩 신발').groups);

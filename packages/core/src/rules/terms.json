@@ -183,6 +183,8 @@
     {"term": "2바바", "meaning": "바바리안 기술 +2", "stats": [{"stat": "item_addclassskills", "param": 4}]},
     {"term": "강타", "meaning": "강타 확률 (Crushing Blow)", "stats": [{"stat": "item_crushingblow"}]},
     {"term": "강타장", "meaning": "블러드 크래프트 장갑 공속 20 + 강타 10 (사용자, 2026-12-12)", "stats": []},
+    {"term": "넉백장", "meaning": "히트 파워 크래프트 장갑 공속 20 — 넉백은 고정 옵션 (사용자, 2026-12-13)", "stats": []},
+    {"term": "패시브", "meaning": "아마존 지속 효과와 마법 기술 (Passive and Magic, 예: 2패시브) (사용자, 2026-12-13)", "stats": [{"stat": "item_addskill_tab", "param": 1}]},
     {"term": "광패", "meaning": "직업별 필요 수치 이상을 만족하는 패캐 — 바바 15, 어쌔 17, 아마·드루 19, 네크·팔라·소서 20 (사용자, 2026-12-12)", "stats": [{"stat": "item_fastercastrate"}]},
     {"term": "광패아뮬", "meaning": "캐스터 크래프트 목걸이 직업 기술 +2 + 광패 (사용자, 2026-12-12)", "stats": []},
     {"term": "체라", "meaning": "공격 시 연쇄 번개 (Chain Lightning)", "stats": [{"stat": "item_skillonattack", "param": 53}]},
