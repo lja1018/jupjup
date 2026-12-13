@@ -33,7 +33,7 @@ export const GAMBLE_TEXT = {
 
 /**
  * 보여 줄 베이스와 순서·설명 (사용자가 정한 목록과 문구 그대로). name = 공식 이름 대신 쓸 이름.
- * 최고 숨렙 = 그 아이템에 붙는 접사 중 가장 높은 접사 레벨.
+ * 최고 숨렙 = 그 아이템에 붙는 접사 중 가장 높은 접사 레벨 (넉백장은 노리는 옵션 중 최고).
  * 설명의 레벨 = 그 접사가 붙을 수 없는 결과가 절대 안 나오는 최소 캐릭터 레벨. 계산 확인은 gamble-screen.real.test.ts
  */
 const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
@@ -61,7 +61,15 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
       children: [{ text: '써클릿', value: '92레벨 이상 (숨렙 가중치 3)' }, { text: '코로니트', value: '87레벨 이상 (숨렙 가중치 8)' }],
     }],
   },
-  { code: 'mgl', note: '넉백장' },
+  {
+    code: 'mgl', name: '체인 글러브 계열', note: '넉백장',
+    // 크래프트 재료용 (넉백 = 히트파워 고정 옵션). 힘 15 가능 + 랜덤 접사 4개 확정(결과 ilvl 71+) 이 항상 되는 레벨
+    info: [{
+      text: '최고 숨렙',
+      value: '힘 15 (59)',
+      children: [{ text: '체인 글러브', value: '74레벨 이상' }, { text: '헤비 브레이서', value: '82레벨 이상' }],
+    }],
+  },
   { code: 'vgl', note: '강타장' },
   { code: 'vbl', note: '패캐 벨트(캐스터 벨트)' },
   { code: 'mbl', note: '상악 벨트(블러드 벨트)' },

@@ -1,4 +1,4 @@
-import { affixLevel, craftRecipesFor, craftResultLevel, gambleItemLevels } from '@jupjup/core';
+import { affixLevel, craftedAffixCountChances, craftFamily, craftRecipesFor, craftResultLevel, gambleItemLevels } from '@jupjup/core';
 import { bundledCatalog } from '@jupjup/core/bundled';
 import { describe, expect, it } from 'vitest';
 import { gambleScreen } from './gamble-screen';
@@ -41,7 +41,7 @@ describe('도박 정보 화면', () => {
       ['아뮬', '목걸이'],
       ['반지', undefined],
       ['써클릿', undefined],
-      ['체인 글러브', '넉백장'],
+      ['체인 글러브 계열', '넉백장'],
       ['헤비 글러브', '강타장'],
       ['라이트 벨트', '패캐 벨트(캐스터 벨트)'],
       ['벨트', '상악 벨트(블러드 벨트)'],
@@ -78,6 +78,23 @@ describe('도박 정보 화면', () => {
     });
     expect(info!.children!.map((r) => [r.text, r.value])).toEqual(expected);
     expect(expected).toEqual([['써클릿', '92레벨 이상 (숨렙 가중치 3)'], ['코로니트', '87레벨 이상 (숨렙 가중치 8)']]);
+  });
+
+  it('넉백장 설명의 레벨: 크래프트 결과에 힘 15 가능 + 랜덤 접사 4개 확정', () => {
+    const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === 'mgl')!.info;
+    expect([info!.text, info!.value]).toEqual(['최고 숨렙', '힘 15 (59)']);
+    expect(affixesOn('glov').filter((a) => a.mods.some((m) => m.property === 'str' && m.max === 15)).map((a) => a.level)).toEqual([59]);
+    const expected = ['mgl', 'xmg'].map((code) => {
+      const base = catalog.base(code)!;
+      const [recipe] = craftRecipesFor(catalog, code);
+      expect(craftFamily(recipe!)).toBe('hitpower');
+      const result = (c: number, ilvl: number) => craftResultLevel(recipe!, c, ilvl, base.level);
+      const strength = safeFrom(59, (c, ilvl) => affixLevel(result(c, ilvl), base))!;
+      const fourAffixes = safeFrom(1, (c, ilvl) => craftedAffixCountChances(result(c, ilvl))[4])!;
+      return [base.name.ko, `${Math.max(strength, fourAffixes)}레벨 이상`];
+    });
+    expect(info!.children!.map((r) => [r.text, r.value])).toEqual(expected);
+    expect(expected).toEqual([['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상']]);
   });
 
   it.each([['amul', 90], ['ring', 86], ['circ', 90]])('%s 에 붙는 접사 중 최고 레벨은 %i', (type, level) => {
