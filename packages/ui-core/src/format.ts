@@ -1,5 +1,6 @@
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import {
+  conditionKey,
   CRAFT_FAMILY_NAMES,
   displayText,
   officialStatLabel,
@@ -336,6 +337,22 @@ export function createFormatter(catalog: Catalog) {
     return `${parts.join(', ')} — 합계 ${c.min ?? 0}점 이상`;
   }
 
+  /** 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨) */
+  const isAnyValue = (c: ModCondition) => c.min !== undefined && c.min <= 1 && c.max === undefined;
+
+  /** 합친 조건을 접사별로 나눈 몫 (splitByAffix) — 더해서 얼마인지 보이게 1 도 적는다 */
+  const affixShares = new WeakSet<ModCondition>();
+
+  /**
+   * 수치 무관 조건의 최대치 (화면 값). 화면에서는 이름 뒤에 괄호로: "피 (20)" / "Life (20)" (사용자 2026-12-13).
+   * 최대치를 모르거나 1 뿐이면(기술 트리 +1), 또는 스킬 발동이면 undefined = 이름만
+   */
+  function anyValueBest(c: ModCondition): number | undefined {
+    if (!isAnyValue(c) || c.best === undefined || formatProc(c, 'ko') !== undefined) return undefined;
+    const best = poisonValue(c.stat, c.best);
+    return best > 1 || affixShares.has(c) ? best : undefined;
+  }
+
   /**
    * 조건의 값 → 영어 문구에 넣을 값. 수치 무관이면 undefined (이름만).
    * 으뜸만 = 그 값 / 더 낮은 값도 인정 = 범위 "20~30" / 으뜸을 모르면 "20+" / 리콰 "≤-15"
@@ -347,7 +364,7 @@ export function createFormatter(catalog: Catalog) {
     if (c.min !== undefined && c.max !== undefined) return span(shown(c.min), shown(c.max));
     if (c.max !== undefined) return best !== undefined ? span(best, shown(c.max)) : { ...span(shown(c.max), shown(c.max)), open: 'max' };
     if (c.min === undefined) return undefined;
-    // 수치 무관: 화면은 이름만, 정확한 명칭은 범위까지 ("+1~20 to Life")
+    // 수치 무관: 화면은 이름 + 최대치 괄호(anyValueBest), 정확한 명칭은 범위까지 ("+1~20 to Life")
     if (c.min <= 1) return !short && best !== undefined && best > 1 ? span(1, best) : undefined;
     return best !== undefined ? span(shown(c.min), best) : { ...span(shown(c.min), shown(c.min)), open: 'min' };
   }
@@ -358,7 +375,9 @@ export function createFormatter(catalog: Catalog) {
    */
   function officialCondition(c: ModCondition, short: boolean): string {
     const value = officialValue(c, short);
+    const best = short ? anyValueBest(c) : undefined;
     const tail = [
+      best !== undefined ? ` (${best})` : '',
       c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : '',
       c.colored ? ' (색 변경)' : '',
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'en')).join(', ')} 제외)` : '',
@@ -413,14 +432,15 @@ export function createFormatter(catalog: Catalog) {
     // 화면(short)은 기본이 으뜸이라 생략, 정확한 명칭(툴팁)에만 "(으뜸)"
     // 더 낮은 값도 인정하면 최대치를 괄호로: 화면 "힘 20+ (30)", 툴팁 "힘 20+ (으뜸 30)"
     const perfect = c.best !== undefined && (c.best === c.min || c.best === c.max) && !(c.min !== undefined && c.max !== undefined);
-    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 숫자를 붙이지 않는다 — "피 1+" 가 아니라 "피".
-    // 화면(short)은 이름만, 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
-    // 색 변경 조건도 수치는 의미 없음 ("파뎀 (색 변경)") — 색이 바뀌는 단계면 인정
-    const anyValue = c.min !== undefined && c.min <= 1 && c.max === undefined;
+    // 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨): 하한은 쓰지 않는다 — "피 1+" 가 아니라 "피".
+    // 최대치를 알면 화면(short)은 "피 (20)", 정확한 명칭(툴팁)은 "생명력 (수치 무관, 으뜸 20)".
+    // "피 20" 은 20 만 인정하는 것처럼 보여서 쓰지 않는다. 색 변경 조건은 색이 바뀌는 단계면 인정
+    const anyValue = isAnyValue(c);
     const best = c.best !== undefined ? poisonValue(c.stat, c.best) : undefined;
-    const bestNote = best !== undefined && best > 1 ? `으뜸 ${best}` : undefined;
+    const top = anyValueBest(c);
+    const bestNote = top !== undefined ? `으뜸 ${top}` : undefined;
     const tail = anyValue
-      ? short ? '' : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
+      ? short ? (top !== undefined ? ` (${top})` : '') : c.colored ? (bestNote ? ` (${bestNote})` : '') : ` (${['수치 무관', bestNote].filter(Boolean).join(', ')})`
       : best !== undefined && !perfect ? (short ? ` (${best})` : ` (으뜸 ${best})`) : '';
     const v = anyValue
       ? ''
@@ -434,15 +454,15 @@ export function createFormatter(catalog: Catalog) {
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }
-  /** 규칙 조건 목록 (옵션 + 에테 + 소켓 + 방어 + 대상 아이템). 못 채운 옵션은 unmet 표시용으로 따로 */
-  function ruleConditions(rule: Rule, mode: DisplayMode, check?: RuleCheck): ConditionLine[] {
+  /** 규칙 조건 목록 (옵션 + 에테 + 소켓 + 방어 + 대상 아이템). 못 채운 옵션은 unmet 표시용으로 따로. apart = 같은 접사라도 나머지와 합치지 않을 조건 (conditionKey) */
+  function ruleConditions(rule: Rule, mode: DisplayMode, check?: RuleCheck, apart?: Set<string>): ConditionLine[] {
     const out: ConditionLine[] = [];
     const members: ModCondition[][] = [];
-    // 같은 접사 하나가 채우는 조건은 한 줄로 ("막기의": 막기 확률 20 / 막기 속도 30 — 원래 붙어 나오는 쌍)
+    // 같은 접사(또는 같은 접두 + 접미)가 채우는 조건은 한 줄로 ("막기의": 막기 확률 20 / 막기 속도 30 — 원래 붙어 나오는 쌍)
     const byAffix = new Map<string, number>();
     rule.wanted.forEach((c, i) => {
       const src = check?.assignment?.[i];
-      const key = src?.kind === 'affix' && !src.plus && !src.fixed ? src.affix.affix.id : undefined;
+      const key = src?.kind === 'affix' && !src.fixed ? `${src.affix.affix.id}${src.plus ? `+${src.plus.affix.affix.id}` : ''}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : undefined;
       const unmet = check?.unmet.includes(i) ?? false;
       const at = key !== undefined ? byAffix.get(key) : undefined;
       if (at !== undefined) members[at]!.push(c);
@@ -484,6 +504,35 @@ export function createFormatter(catalog: Catalog) {
     return sorted;
   }
 
+  /**
+   * 두 접사의 같은 옵션을 더해야 나오는 조건(라뎀 99 = 접두 71 + 접미 28)을 접사별 몫으로 나눈 조건 줄.
+   * 같은 접사가 채우는 다른 조건도 함께 묶인다 (접두 "맥뎀 (10) / 어레 (76)" · 접미 "맥뎀 (4)"). 더하는 조건이 없으면 undefined
+   */
+  function splitByAffix(rule: Rule, mode: DisplayMode, check: RuleCheck): ConditionLine[] | undefined {
+    const wanted: ModCondition[] = [];
+    const assignment: NonNullable<RuleCheck['assignment']> = [];
+    const share = (c: ModCondition, max: number): ModCondition => {
+      const s = { ...c, min: isAnyValue(c) ? 1 : max, best: max };
+      affixShares.add(s);
+      return s;
+    };
+    let split = false;
+    rule.wanted.forEach((c, i) => {
+      const src = check.assignment?.[i];
+      if (src?.kind !== 'affix' || src.fixed) return;
+      if (src.plus) {
+        split = true;
+        wanted.push(share(c, src.stat.max), share(c, src.plus.stat.max));
+        assignment.push({ kind: 'affix', affix: src.affix, stat: src.stat }, { kind: 'affix', ...src.plus });
+      } else {
+        wanted.push(c);
+        assignment.push(src);
+      }
+    });
+    if (!split) return undefined;
+    return ruleConditions({ id: rule.id, target: {}, tier: rule.tier, wanted }, mode, { ok: true, assignment, unmet: [], conflict: false });
+  }
+
   /** 조건의 정식 옵션명 (값 없이). 합계 조건은 들어가는 옵션을 모두 */
   function conditionName(c: ModCondition, mode: DisplayMode): string {
     const name = (stat: string, param?: string | number) => copyName(officialStatLabel(catalog, stat, param) ?? statLabel(catalog, stat, param), mode);
@@ -516,8 +565,13 @@ export function createFormatter(catalog: Catalog) {
       const values = cs.map((c) => formatCondition(c, mode === 'en' ? 'ko' : mode, true).split(' ').slice(1).join(' '));
       const same = values.every((v) => v === values[0]);
       // 영어에는 조합 은어가 없다: 네 저항이 같으면 공식 문구("All Resistances +15"), 아니면 공식 문구를 나란히
-      const official = () => (combo.label === '올레' && same ? tooltip.allResistancesEn(officialValue(cs[0]!, true)) : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
-      const text = mode === 'en' ? official() : combo.sameValue && same ? `${combo.label} ${values[0]}` : combo.label;
+      const allResEn = () => {
+        const text = tooltip.allResistancesEn(officialValue(cs[0]!, true));
+        const best = anyValueBest(cs[0]!);
+        return text && best !== undefined ? `${text} (${best})` : text;
+      };
+      const official = () => (combo.label === '올레' && same ? allResEn() : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
+      const text = mode === 'en' ? official() : combo.sameValue && same && values[0] ? `${combo.label} ${values[0]}` : combo.label;
       return { text, full, name, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
     }
     return { text: cs.map((c) => formatCondition(c, mode, true)).join(' / '), full, name, ...(element ? { element } : {}) };
@@ -559,14 +613,18 @@ export function createFormatter(catalog: Catalog) {
 
     /**
    * 묶음 표시용: 핵심(대표 규칙 또는 공통) 옵션 줄 + 변형마다 더해지는 옵션 줄.
-   * 같은 추가 옵션이 여러 변형에 나오면 한 번만.
+   * 같은 추가 옵션이 여러 변형에 나오면 한 번만. split = 대표 규칙의 합친 수치를 접사별로 나눈 줄
    */
   function familyLines(
     f: HitFamily,
     mode: DisplayMode,
-  ): { core: ConditionLine[]; extras: ConditionLine[][]; notes: { text: string; of?: string }[] } {
+  ): { core: ConditionLine[]; split?: ConditionLine[]; extras: ConditionLine[][]; notes: { text: string; of?: string }[] } {
     const mark = (ls: ConditionLine[], popular?: true) => (popular ? ls.map((l) => ({ ...l, popular })) : ls);
-    const lines = (h: HitFamily['variants'][number]) => ruleConditions(h.rule, mode, h.check);
+    // 대표 규칙이 없으면 공통 조건이 제목이 된다. 한 변형에서만 공통 조건이 다른 조건과 한 접사로 합쳐지면
+    // ("라뎀 / 최소 번개 피해") 문구가 달라져 공통을 못 찾으므로, 공통 조건은 따로 줄을 낸다
+    const [head, ...others] = f.variants.map((h) => new Set(h.rule.wanted.map(conditionKey)));
+    const shared = f.root ? undefined : new Set([...(head ?? [])].filter((k) => others.every((o) => o.has(k))));
+    const lines = (h: HitFamily['variants'][number]) => ruleConditions(h.rule, mode, h.check, shared);
     let core: ConditionLine[];
     if (f.root) core = mark(lines(f.root), f.root.rule.popular);
     else {
@@ -593,16 +651,17 @@ export function createFormatter(catalog: Catalog) {
     });
     // 메모: 모든 규칙에 공통이면 그대로, 일부 조합에만 있으면 "그 조합: 메모"
     const all = [...(f.root ? [f.root] : []), ...f.variants];
-    const split = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+    const sentences = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
     const notes: { text: string; of?: string }[] = [];
     const counted = new Map<string, Set<string>>();
-    for (const h of all) for (const n of split(h.rule.note)) (counted.get(n) ?? counted.set(n, new Set()).get(n)!).add(h === f.root ? '' : (extraOf.get(h) ?? ''));
+    for (const h of all) for (const n of sentences(h.rule.note)) (counted.get(n) ?? counted.set(n, new Set()).get(n)!).add(h === f.root ? '' : (extraOf.get(h) ?? ''));
     for (const [n, ofs] of counted) {
-      const owners = all.filter((h) => split(h.rule.note).includes(n));
+      const owners = all.filter((h) => sentences(h.rule.note).includes(n));
       if (owners.length === all.length || ofs.has('')) notes.push({ text: n });
       else for (const o of ofs) notes.push({ text: n, ...(o ? { of: o } : {}) });
     }
-    return { core, extras: compact, notes };
+    const split = f.root && splitByAffix(f.root.rule, mode, f.root.check);
+    return { core, ...(split ? { split } : {}), extras: compact, notes };
   }
 
   /** 룬워드 화면 데이터: 룬·소켓·종류·추가 패치·옵션 + 뼈대(용도에 이 룬워드가 적힌 규칙) */
