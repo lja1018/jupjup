@@ -87,7 +87,7 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
       text: '최고 숨렙',
       value: '힘 30 (71)',
       children: [
-        { text: '라이트 벨트', value: '77레벨 이상', struck: true, aside: '+4칸이라 사용 X' },
+        { text: '라이트 벨트', value: '+4칸이라 사용 X', tone: 'muted' },
         { text: '샤크스킨 벨트', value: '88레벨 이상 (+12칸)' },
         { text: '뱀파이어팽 벨트', value: '88레벨 이상 (+12칸)' },
       ],
@@ -100,7 +100,7 @@ const PICKS: { code: string; name?: string; note?: string; info?: Row[] }[] = [
       text: '최고 숨렙',
       value: '힘 30 (71)',
       children: [
-        { text: '벨트', value: '80레벨 이상', struck: true, aside: '+8칸이라 사용 X' },
+        { text: '벨트', value: '+8칸이라 사용 X', tone: 'muted' },
         { text: '메쉬 벨트', value: '88레벨 이상 (+12칸)' },
         { text: '미스릴 코일', value: '88레벨 이상 (+12칸)' },
       ],

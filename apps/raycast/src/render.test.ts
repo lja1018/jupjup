@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { TypeNote } from '@jupjup/core';
-import { appraiseScreen, gambleScreen } from '@jupjup/ui-core';
+import { appraiseScreen } from '@jupjup/ui-core';
 import { userRules } from '../../../packages/core/src/rules/load-rules.test-helper';
 import notes from '../../../packages/rules/notes.json';
 import { catalog } from './data';
-import { emptyMarkdown, gambleMarkdown, itemMarkdown } from './render';
+import { emptyMarkdown, itemMarkdown } from './render';
 
 const group = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'item')!;
 
@@ -39,17 +39,5 @@ describe('raycast markdown', () => {
     expect(md).toContain('\n\n**뼈대**\n- ');
     expect(md).toContain('- **콜로서스 블레이드 · 노멀** — 에테 + 6소켓 (죽숨)');
     expect(md.replace(/`[^`]*`/g, '')).not.toMatch(/[^\\]~/); // 코드 조각 밖만
-  });
-});
-
-describe('도박 markdown', () => {
-  const screen = gambleScreen(catalog, 'ko');
-  const of = (key: string) => gambleMarkdown(screen, screen.items.find((x) => x.key === key)!);
-  it('쓰지 않는 벨트는 취소선 + 이유, 나머지는 진하게', () => {
-    expect(of('mbl')).toContain('- 최고 숨렙: **힘 30 (71)**\n  - 벨트: ~~80레벨 이상~~ +8칸이라 사용 X\n  - 메쉬 벨트: **88레벨 이상 (+12칸)**');
-  });
-  it('설명 아래 등급 확률, 설명이 없으면 확률만', () => {
-    expect(of('mbl')).toContain('| 유니크 | **0.05%** | 2,000번에 1번 |');
-    expect(gambleMarkdown(screen, { key: 'x', title: 'x', info: [], keywords: [] })).toMatch(/^\*\*등급 확률\*\*/);
   });
 });

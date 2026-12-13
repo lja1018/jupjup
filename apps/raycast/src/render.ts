@@ -1,5 +1,5 @@
 import type { NotValuableEntry, Rule, TypeNote } from '@jupjup/core';
-import { GAMBLE_TEXT, type GambleItem, type GambleScreen, type ResultGroup, type ResultItem, type Row, type Section } from '@jupjup/ui-core';
+import type { ResultGroup, ResultItem, Row, Section } from '@jupjup/ui-core';
 
 /**
  * 화면 구성(@jupjup/ui-core 레이아웃) → Raycast 상세 패널 마크다운.
@@ -62,12 +62,4 @@ export function itemMarkdown(group: ResultGroup, item: ResultItem): string {
 /** 성립하는 규칙이 없는 그룹: 이유 → 세트·고정 옵션 → 참고 */
 export function emptyMarkdown(group: ResultGroup): string {
   return blocks([group.empty?.description, ...[...group.sections, ...(group.empty?.sections ?? [])].filter(isMarkdownSection).map(sectionBlock)]);
-}
-
-/** 도박 상세: 아이템 설명 → 등급 확률. 메타데이터에는 취소선이 없어서 전부 마크다운으로 (macOS·Windows 공통) */
-export function gambleMarkdown(screen: GambleScreen, item: GambleItem): string {
-  const line = (r: Row) => `${md(r.text)}: ${r.struck ? `~~${md(r.value ?? '')}~~` : `**${md(r.value ?? '')}**`}${r.aside ? ` ${md(r.aside)}` : ''}`;
-  const info = item.info.flatMap((r) => [`- ${line(r)}`, ...(r.children ?? []).map((c) => `  - ${line(c)}`)]).join('\n');
-  const odds = [`**${GAMBLE_TEXT.quality}**`, '', '| | | |', '|:--|--:|:--|', ...screen.quality.map((r) => `| ${r.text} | **${r.value}** | ${r.aside ?? ''} |`)].join('\n');
-  return [info, odds].filter(Boolean).join('\n\n---\n\n');
 }

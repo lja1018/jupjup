@@ -54,8 +54,6 @@ export interface Row {
   full?: string;
   /** 덧붙임 (괄호 안 보조 정보) */
   aside?: string;
-  /** value 에 취소선 (쓰지 않는 값, 이유는 aside). 플러그인의 기본 취소선으로 그린다 — macOS·Windows 공통 */
-  struck?: boolean;
   tone?: Tone;
   /** 태그 줄 ("필수 접미: [쌍패] [파레 30]") */
   tags?: Tag[];

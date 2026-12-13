@@ -83,8 +83,8 @@ describe('도박 정보 화면', () => {
   it.each([
     { key: 'mgl', family: 'hitpower', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['mgl', 'xmg', 'umg'], lines: [['체인 글러브', '74레벨 이상'], ['헤비 브레이서', '82레벨 이상'], ['뱀브레이스', '82레벨 이상']] },
     { key: 'vgl', family: 'blood', type: 'glov', option: '힘', property: 'str', best: 15, level: 59, codes: ['vgl', 'xvg', 'uvg'], lines: [['헤비 글러브', '74레벨 이상'], ['샤크스킨 글러브', '81레벨 이상'], ['뱀파이어본 글러브', '82레벨 이상']] },
-    { key: 'mbl', family: 'blood', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['mbl', 'zmb', 'umc'], lines: [['벨트', '80레벨 이상'], ['메쉬 벨트', '88레벨 이상'], ['미스릴 코일', '88레벨 이상']] },
-    { key: 'vbl', family: 'caster', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['vbl', 'zvb', 'uvc'], lines: [['라이트 벨트', '77레벨 이상'], ['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
+    { key: 'mbl', family: 'blood', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['zmb', 'umc'], lines: [['메쉬 벨트', '88레벨 이상'], ['미스릴 코일', '88레벨 이상']] },
+    { key: 'vbl', family: 'caster', type: 'belt', option: '힘', property: 'str', best: 30, level: 71, codes: ['zvb', 'uvc'], lines: [['샤크스킨 벨트', '88레벨 이상'], ['뱀파이어팽 벨트', '88레벨 이상']] },
     { key: 'lbt', family: 'caster', type: 'boot', option: '마나', property: 'mana', best: 40, level: 52, codes: ['lbt', 'xlb', 'ulb'], lines: [['부츠', '74레벨 이상'], ['데몬하이드 부츠', '74레벨 이상'], ['웜하이드 부츠', '79레벨 이상']] },
   ])('$key $family 설명의 레벨: 크래프트 결과에 $option $best 가능 + 랜덤 접사 4개 확정', ({ key, family, type, option, property, best, level, codes, lines }) => {
     const [info] = gambleScreen(catalog, 'ko').items.find((x) => x.key === key)!.info;
@@ -99,13 +99,13 @@ describe('도박 정보 화면', () => {
       const fourAffixes = safeFrom(1, (c, ilvl) => craftedAffixCountChances(result(c, ilvl))[4])!;
       return [base.name.ko, `${Math.max(strength, fourAffixes)}레벨 이상`];
     });
-    expect(info!.children!.map((r) => [r.text, r.value!.replace(/ \(\+\d+칸\)$/, '')])).toEqual(expected);
+    expect(info!.children!.filter((r) => r.tone !== 'muted').map((r) => [r.text, r.value!.replace(/ \(\+\d+칸\)$/, '')])).toEqual(expected);
     expect(expected).toEqual(lines);
   });
 
-  it('칸이 모자란 벨트는 레벨에 취소선 + 이유', () => {
-    const struck = gambleScreen(catalog, 'ko').items.flatMap((x) => x.info.flatMap((r) => r.children ?? [])).filter((r) => r.struck);
-    expect(struck.map((r) => [r.text, r.aside])).toEqual([['라이트 벨트', '+4칸이라 사용 X'], ['벨트', '+8칸이라 사용 X']]);
+  it('칸이 모자란 벨트는 레벨 대신 이유만', () => {
+    const unused = gambleScreen(catalog, 'ko').items.flatMap((x) => x.info.flatMap((r) => r.children ?? [])).filter((r) => r.tone === 'muted');
+    expect(unused.map((r) => [r.text, r.value])).toEqual([['라이트 벨트', '+4칸이라 사용 X'], ['벨트', '+8칸이라 사용 X']]);
   });
 
   it.each([['amul', 90], ['ring', 86], ['circ', 90]])('%s 에 붙는 접사 중 최고 레벨은 %i', (type, level) => {
