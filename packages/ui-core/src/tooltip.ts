@@ -140,30 +140,6 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
   return out.filter((s) => s.text);
 }
 
-const words = (s: string) => s.split(/\s+/).filter(Boolean);
-
-/**
- * 한 단어 구간만 다른 문구들 → 다른 부분만 이어 붙인 문구. 합칠 수 없으면 undefined.
- * "화염 기술 피해 %+d%%" + "냉기 기술 피해 %+d%%" → "화염 · 냉기 기술 피해 %+d%%"
- * 값 말고 같은 단어가 하나도 없으면(생명력 %+d / 마나 %+d) 다른 옵션으로 본다
- */
-export function mergeWording(texts: string[]): string | undefined {
-  const all = texts.map(words);
-  const first = all[0];
-  if (!first) return undefined;
-  const shortest = Math.min(...all.map((w) => w.length));
-  let head = 0;
-  while (head < shortest && all.every((w) => w[head] === first[head])) head++;
-  let tail = 0;
-  while (tail < shortest - head && all.every((w) => w[w.length - 1 - tail] === first[first.length - 1 - tail])) tail++;
-  const middles = all.map((w) => w.slice(head, w.length - tail).join(' '));
-  if (middles.some((m) => !m || m.includes('%'))) return undefined;
-  const before = first.slice(0, head);
-  const after = first.slice(first.length - tail);
-  if (![...before, ...after].some((w) => !w.includes('%'))) return undefined;
-  return [...before, middles.join(' · '), ...after].join(' ');
-}
-
 /** 클래스 코드 → "(아마존 전용)" 문자열 키 */
 const CLASS_ONLY_KEYS: Record<string, string> = {
   ama: 'AmaOnly', sor: 'SorOnly', nec: 'NecOnly', pal: 'PalOnly', bar: 'BarOnly', dru: 'DruOnly', ass: 'AssOnly', war: 'WarOnly',
@@ -312,37 +288,14 @@ export function createTooltip(catalog: Catalog) {
     return rows.sort((a, b) => b.priority - a.priority).map((r) => r.line);
   }
 
-  /** 무작위 묶음의 후보 → 후보마다 한 줄. 값이 같고 속성만 다른 후보는 한 줄로 합친다 */
+  /** 무작위 묶음의 후보 → 후보마다 한 줄. 합치면 동시에 붙는 것처럼 읽혀서 나눠 둔다 (사용자 2026-12-13) */
   function pickLines(candidates: StatRange[][], mode: DisplayMode): { priority: number; children: TooltipLine[] } {
     // 후보끼리는 함께 붙지 않으므로 스탯을 모으지 않고 후보마다 따로 줄을 만든다
-    const groups: Line[][][] = [];
-    for (const stats of candidates) {
-      const ls = toLines(stats);
-      if (!ls.length) continue;
-      const same = ls.length === 1 ? groups.find((g) => g[0]!.length === 1 && mergeLines([...g.map((x) => x[0]!), ls[0]!])) : undefined;
-      if (same) same.push(ls);
-      else groups.push([ls]);
-    }
-    const sorted = groups
-      .map((g) => (g.length > 1 ? [mergeLines(g.map((x) => x[0]!))!] : g[0]!))
+    const sorted = candidates
+      .map(toLines)
+      .filter((ls) => ls.length)
       .sort((a, b) => b[0]!.priority - a[0]!.priority);
     return { priority: sorted[0]?.[0]?.priority ?? 0, children: sorted.map((ls) => joinLines(ls.map((l) => render(l, mode)))) };
-  }
-
-  /** 값이 같고 문구 일부만 다른 줄들 → 한 줄. 한글·영문 모두 합쳐질 때만 */
-  function mergeLines(ls: Line[]): Line | undefined {
-    const first = ls[0]!;
-    if (ls.some((l) => JSON.stringify(l.args) !== JSON.stringify(first.args))) return undefined;
-    const merge = (texts: LocalizedText[]) => {
-      const ko = mergeWording(texts.map((x) => x.ko));
-      const en = mergeWording(texts.map((x) => x.en));
-      return ko && en ? { ko, en } : undefined;
-    };
-    const template = merge(ls.map((l) => l.template));
-    if (!template) return undefined;
-    const names = ls.map(lineName);
-    const join = (lang: 'ko' | 'en') => names.map((n) => n[lang]).join(' / ');
-    return { priority: Math.max(...ls.map((l) => l.priority)), template, args: first.args, name: merge(names) ?? { ko: join('ko'), en: join('en') } };
   }
 
   /** 후보 하나에 함께 붙는 옵션이 여러 줄이면 쉼표로 이어 한 줄 */
@@ -357,13 +310,11 @@ export function createTooltip(catalog: Catalog) {
     };
   }
 
-  const lineName = (l: Line): LocalizedText => l.name ?? optionName(l.template);
-
   function render(l: Line, mode: DisplayMode): TooltipLine {
     const lang = mode === 'en' ? 'en' : 'ko';
     const spans = fillTemplate(l.template[lang], l.args, lang);
     const text = spans.map((s) => s.text).join('');
-    const name = lineName(l)[lang];
+    const name = (l.name ?? optionName(l.template))[lang];
     if (mode !== 'both') return { spans, text, name };
     const full = fillTemplate(l.template.en, l.args, 'en').map((s) => s.text).join('');
     return { spans, text, name, ...(full && full !== text ? { full } : {}) };

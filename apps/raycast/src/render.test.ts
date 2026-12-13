@@ -28,7 +28,7 @@ describe('raycast markdown', () => {
   it('무작위 옵션: "다음 중 하나" 아래 하위 목록, 변동 수치 강조도 그대로', () => {
     const g = group('오팔맥');
     const md = g.empty ? emptyMarkdown(g) : itemMarkdown(g, g.items[0]!);
-    expect(md).toContain('- **다음 중 하나**\n  - 피해 **`+20~40%`** 증가\n  - 마법 · 화염 · 냉기 · 번개 · 독 기술 피해 **`+3~5%`**');
+    expect(md).toContain('- **다음 중 하나**\n  - 피해 **`+20~40%`** 증가\n  - 마법 기술 피해 **`+3~5%`**\n  - 화염 기술 피해 **`+3~5%`**');
   });
   it('empty group explains no rule hit', () => {
     expect(emptyMarkdown(group('레어 모너크'))).toMatch(/사용하는 것 없음 \(확정\)[\s\S]*레어 일반 방패는 사용하는 것 없음/);
