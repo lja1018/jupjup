@@ -40,7 +40,8 @@ export interface RuleDraft {
 interface Props {
   mode: DisplayMode;
   rules: Rule[];
-  onCreateRule(draft: RuleDraft): void;
+  /** 있을 때만 '규칙+' 버튼을 보인다 (지금은 규칙 편집기를 노출하지 않아 넘기지 않음) */
+  onCreateRule?: (draft: RuleDraft) => void;
 }
 
 const QUALITIES: ItemQuality[] = ['magic', 'rare', 'crafted', 'normal', 'superior', 'set', 'unique'];
@@ -108,23 +109,25 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           {p.itemLevel && <div>ilvl {p.itemLevel.min}+</div>}
         </td>
         <td>
-          <button
-            className="link"
-            title="이 옵션으로 규칙 만들기"
-            onClick={() =>
-              onCreateRule({
-                types: ruleTypes,
-                qualities: [quality],
-                wanted: stats.map((s) => ({
-                  stat: s.stat,
-                  min: s.max,
-                  ...(s.param !== undefined ? { param: s.param } : {}),
-                })),
-              })
-            }
-          >
-            규칙+
-          </button>
+          {onCreateRule && (
+            <button
+              className="link"
+              title="이 옵션으로 규칙 만들기"
+              onClick={() =>
+                onCreateRule({
+                  types: ruleTypes,
+                  qualities: [quality],
+                  wanted: stats.map((s) => ({
+                    stat: s.stat,
+                    min: s.max,
+                    ...(s.param !== undefined ? { param: s.param } : {}),
+                  })),
+                })
+              }
+            >
+              규칙+
+            </button>
+          )}
         </td>
       </tr>
     );
@@ -321,18 +324,20 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                           </td>
                           <td />
                           <td>
-                            <button
-                              className="link"
-                              onClick={() =>
-                                onCreateRule({
-                                  types: ruleTypes,
-                                  qualities: [quality],
-                                  wanted: [{ stat: 'item_singleskill', param: sk.id, min: 3 }],
-                                })
-                              }
-                            >
-                              규칙+
-                            </button>
+                            {onCreateRule && (
+                              <button
+                                className="link"
+                                onClick={() =>
+                                  onCreateRule({
+                                    types: ruleTypes,
+                                    qualities: [quality],
+                                    wanted: [{ stat: 'item_singleskill', param: sk.id, min: 3 }],
+                                  })
+                                }
+                              >
+                                규칙+
+                              </button>
+                            )}
                           </td>
                         </tr>
                       );

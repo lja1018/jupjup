@@ -1,18 +1,16 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
 import { FCR_TEXT, GAMBLE_TEXT, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { catalog } from './data';
 import { ruleStore } from './store';
-import { AppraiseView, type RuleDraft } from './views/AppraiseView';
+import { AppraiseView } from './views/AppraiseView';
 import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
 import { LootFilterView } from './views/LootFilterView';
-import { RuleEditor } from './views/RuleEditor';
 
-/** 탭 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~) */
+/** 탭 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~). 규칙 편집기(views/RuleEditor)는 쓰지 않아 노출하지 않는다 */
 const TABS = [
   { id: 'appraise', title: '감정' },
-  { id: 'rules', title: '규칙 편집' },
   { id: 'filter', title: LOOT_FILTER_TEXT.title },
   { id: 'gamble', title: GAMBLE_TEXT.title },
   { id: 'fcr', title: FCR_TEXT.title },
@@ -39,7 +37,6 @@ export function App() {
   const [tab, setTab] = useState<Tab>('appraise');
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [draft, setDraft] = useState<RuleDraft | null>(null);
 
   useEffect(() => {
     ruleStore.load().then(setRules, (e) => setError(String(e)));
@@ -67,17 +64,6 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const save = useCallback(async (next: Rule[]) => {
-    await ruleStore.save(next);
-    setRules(next);
-  }, []);
-
-  const createRule = useCallback((d: RuleDraft) => {
-    setDraft(d);
-    setTab('rules');
-  }, []);
-  const consumeDraft = useCallback(() => setDraft(null), []);
-
   return (
     <>
       <header className="top">
@@ -86,7 +72,6 @@ export function App() {
           {TABS.map((x, i) => (
             <button key={x.id} className={tab === x.id ? 'active' : ''} title={`${MOD_LABEL}${i + 1}`} onClick={() => setTab(x.id)}>
               {x.title}
-              {x.id === 'rules' && rules ? ` (${rules.length})` : ''}
             </button>
           ))}
         </nav>
@@ -102,15 +87,13 @@ export function App() {
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
-        <AppraiseView mode={mode} rules={rules} onCreateRule={createRule} />
+        <AppraiseView mode={mode} rules={rules} />
       ) : tab === 'filter' ? (
         <LootFilterView mode={mode} rules={rules} />
       ) : tab === 'gamble' ? (
         <GambleView mode={mode} />
-      ) : tab === 'fcr' ? (
-        <FcrView mode={mode} />
       ) : (
-        <RuleEditor mode={mode} rules={rules} draft={draft} onDraftConsumed={consumeDraft} onSave={save} />
+        <FcrView mode={mode} />
       )}
     </>
   );
