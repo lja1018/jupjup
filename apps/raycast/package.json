@@ -7,6 +7,10 @@
   "author": "jupjup",
   "license": "MIT",
   "private": true,
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
   "categories": [
     "Productivity"
   ],
