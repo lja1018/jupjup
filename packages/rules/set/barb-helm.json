@@ -1,0 +1,11 @@
+[
+  {
+    "id": "set-barb-helm-immortal-king-def293",
+    "target": { "types": ["phlm"], "qualities": ["set"], "items": ["Immortal King's Will"] },
+    "wanted": [],
+    "defense": { "min": 293, "upgraded": true },
+    "tier": "A",
+    "note": "업그레이드 2번(가디언 크라운) 후 방어 242~293.",
+    "patch": "3.4.95032"
+  }
+]
