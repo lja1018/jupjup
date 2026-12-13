@@ -4,8 +4,9 @@ import { appraiseScreen, QUALITY_COLOR, type Action as LayoutAction, type Result
 import { useEffect, useMemo, useState } from 'react';
 import { catalog } from './data';
 import { Fcr } from './fcr';
+import { Gamble } from './gamble';
 import { LootFilter } from './loot-filter';
-import { MenuDropdown, type MenuValue, type ViewProps } from './menu';
+import { MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { REPO_PATH } from './repo-path.generated';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
 import { loadSideFiles, nodeRuleStore } from './rule-store';
@@ -86,18 +87,19 @@ function metadata(group: ResultGroup, sections: Section[]) {
   );
 }
 
-function actions(list: LayoutAction[]) {
+function actions(list: LayoutAction[], menuActions: ViewProps['menuActions']) {
   const copy = list.filter((a) => a.id === 'copy');
-  return copy.length ? (
+  return (
     <ActionPanel>
       {copy.map((a) => (
         <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} />
       ))}
+      {menuActions}
     </ActionPanel>
-  ) : undefined;
+  );
 }
 
-function resultItem(group: ResultGroup, x: ResultItem) {
+function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions']) {
   const tooltip = x.tooltip ?? x.title;
   return (
     <List.Item
@@ -107,30 +109,30 @@ function resultItem(group: ResultGroup, x: ResultItem) {
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
       detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail)} />}
-      actions={actions(x.actions)}
+      actions={actions(x.actions, menuActions)}
     />
   );
 }
 
-/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·광패 전환 */
+/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   // 개발 모드(ray develop): 설정과 무관하게 dev 를 띄운 워크트리 (코드와 규칙이 같은 워크트리에서 나오게)
   const repoPath = environment.isDevelopment ? REPO_PATH : prefs.repoPath?.trim() || REPO_PATH;
   const mode = prefs.displayMode ?? 'ko';
   const [menu, setMenu] = useState<MenuValue>('appraise');
-  const dropdown = <MenuDropdown value={menu} onChange={setMenu} />;
-  return menu === 'appraise' ? (
-    <Appraise repoPath={repoPath} mode={mode} dropdown={dropdown} />
-  ) : menu === 'fcr' ? (
-    <Fcr repoPath={repoPath} mode={mode} dropdown={dropdown} />
-  ) : (
-    <LootFilter repoPath={repoPath} mode={mode} dropdown={dropdown} />
-  );
+  const props: ViewProps = {
+    repoPath,
+    mode,
+    dropdown: <MenuDropdown value={menu} onChange={setMenu} />,
+    menuActions: <MenuActions value={menu} onChange={setMenu} />,
+  };
+  const View = { appraise: Appraise, 'loot-filter': LootFilter, gamble: Gamble, fcr: Fcr }[menu];
+  return <View {...props} />;
 }
 
 /** 키워드 한 줄 감정: "매직 모너크" → 모너크·매직에서 성립하는 규칙(쓸모있는 옵션)만 */
-function Appraise({ repoPath, mode, dropdown }: ViewProps) {
+function Appraise({ repoPath, mode, dropdown, menuActions }: ViewProps) {
   const [text, setText] = useState('');
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
@@ -143,11 +145,11 @@ function Appraise({ repoPath, mode, dropdown }: ViewProps) {
 
   const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode }) : undefined), [data, text, mode]);
 
-  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} />;
+  if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n저장소 경로: \`${repoPath}\`\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
     <List isLoading={!data} filtering={false} throttle onSearchTextChange={setText} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
-      {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} />}
+      {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
           {g.empty ? (
@@ -155,9 +157,10 @@ function Appraise({ repoPath, mode, dropdown }: ViewProps) {
               title={g.empty.title}
               icon={Icon.XMarkCircle}
               detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [])} />}
+              actions={actions([], menuActions)}
             />
           ) : (
-            g.items.map((x) => resultItem(g, x))
+            g.items.map((x) => resultItem(g, x, menuActions))
           )}
         </List.Section>
       ))}

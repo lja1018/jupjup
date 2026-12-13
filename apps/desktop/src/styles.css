@@ -23,6 +23,7 @@ input[type='number'] { width: 70px; }
 header.top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
 header.top h1 { font-size: 18px; margin: 0; }
 header.top nav { display: flex; gap: 4px; }
+header.top nav button { cursor: pointer; }
 header.top nav button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 header.top .spacer { flex: 1; }
 header.top .meta { color: var(--muted); font-size: 12px; }
@@ -107,6 +108,11 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .filter-wizard .controls { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
 .filter-item.on { background: var(--ok-bg); color: var(--text); }
+/* 도박: 아이템 카드 격자 + 등급 확률은 창 맨 아래 한 줄 고정 */
+main.gamble { padding: 16px 20px 0; }
+.gamble .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.gamble .card { margin: 0; }
+.gamble footer { position: sticky; bottom: 0; display: flex; gap: 16px; align-items: center; margin: 16px -20px 0; padding: 8px 20px; background: var(--panel); border-top: 1px solid var(--line); white-space: nowrap; overflow-x: auto; }
 /* 광패 정보 */
 .fcr-info { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
 .fcr-info table { width: 100%; border-collapse: collapse; }
