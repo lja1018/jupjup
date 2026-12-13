@@ -340,6 +340,9 @@ export function createFormatter(catalog: Catalog) {
   /** 수치 무관 (min ≤ 1, 상한 없음 = 붙기만 하면 됨) */
   const isAnyValue = (c: ModCondition) => c.min !== undefined && c.min <= 1 && c.max === undefined;
 
+  /** 합친 조건을 접사별로 나눈 몫 (splitByAffix) — 더해서 얼마인지 보이게 1 도 적는다 */
+  const affixShares = new WeakSet<ModCondition>();
+
   /**
    * 수치 무관 조건의 최대치 (화면 값). 화면에서는 이름 뒤에 괄호로: "피 (20)" / "Life (20)" (사용자 2026-12-13).
    * 최대치를 모르거나 1 뿐이면(기술 트리 +1), 또는 스킬 발동이면 undefined = 이름만
@@ -347,7 +350,7 @@ export function createFormatter(catalog: Catalog) {
   function anyValueBest(c: ModCondition): number | undefined {
     if (!isAnyValue(c) || c.best === undefined || formatProc(c, 'ko') !== undefined) return undefined;
     const best = poisonValue(c.stat, c.best);
-    return best > 1 ? best : undefined;
+    return best > 1 || affixShares.has(c) ? best : undefined;
   }
 
   /**
@@ -501,6 +504,35 @@ export function createFormatter(catalog: Catalog) {
     return sorted;
   }
 
+  /**
+   * 두 접사의 같은 옵션을 더해야 나오는 조건(라뎀 99 = 접두 71 + 접미 28)을 접사별 몫으로 나눈 조건 줄.
+   * 같은 접사가 채우는 다른 조건도 함께 묶인다 (접두 "맥뎀 (10) / 어레 (76)" · 접미 "맥뎀 (4)"). 더하는 조건이 없으면 undefined
+   */
+  function splitByAffix(rule: Rule, mode: DisplayMode, check: RuleCheck): ConditionLine[] | undefined {
+    const wanted: ModCondition[] = [];
+    const assignment: NonNullable<RuleCheck['assignment']> = [];
+    const share = (c: ModCondition, max: number): ModCondition => {
+      const s = { ...c, min: isAnyValue(c) ? 1 : max, best: max };
+      affixShares.add(s);
+      return s;
+    };
+    let split = false;
+    rule.wanted.forEach((c, i) => {
+      const src = check.assignment?.[i];
+      if (src?.kind !== 'affix' || src.fixed) return;
+      if (src.plus) {
+        split = true;
+        wanted.push(share(c, src.stat.max), share(c, src.plus.stat.max));
+        assignment.push({ kind: 'affix', affix: src.affix, stat: src.stat }, { kind: 'affix', ...src.plus });
+      } else {
+        wanted.push(c);
+        assignment.push(src);
+      }
+    });
+    if (!split) return undefined;
+    return ruleConditions({ id: rule.id, target: {}, tier: rule.tier, wanted }, mode, { ok: true, assignment, unmet: [], conflict: false });
+  }
+
   /** 조건의 정식 옵션명 (값 없이). 합계 조건은 들어가는 옵션을 모두 */
   function conditionName(c: ModCondition, mode: DisplayMode): string {
     const name = (stat: string, param?: string | number) => copyName(officialStatLabel(catalog, stat, param) ?? statLabel(catalog, stat, param), mode);
@@ -581,12 +613,12 @@ export function createFormatter(catalog: Catalog) {
 
     /**
    * 묶음 표시용: 핵심(대표 규칙 또는 공통) 옵션 줄 + 변형마다 더해지는 옵션 줄.
-   * 같은 추가 옵션이 여러 변형에 나오면 한 번만.
+   * 같은 추가 옵션이 여러 변형에 나오면 한 번만. split = 대표 규칙의 합친 수치를 접사별로 나눈 줄
    */
   function familyLines(
     f: HitFamily,
     mode: DisplayMode,
-  ): { core: ConditionLine[]; extras: ConditionLine[][]; notes: { text: string; of?: string }[] } {
+  ): { core: ConditionLine[]; split?: ConditionLine[]; extras: ConditionLine[][]; notes: { text: string; of?: string }[] } {
     const mark = (ls: ConditionLine[], popular?: true) => (popular ? ls.map((l) => ({ ...l, popular })) : ls);
     // 대표 규칙이 없으면 공통 조건이 제목이 된다. 한 변형에서만 공통 조건이 다른 조건과 한 접사로 합쳐지면
     // ("라뎀 / 최소 번개 피해") 문구가 달라져 공통을 못 찾으므로, 공통 조건은 따로 줄을 낸다
@@ -619,16 +651,17 @@ export function createFormatter(catalog: Catalog) {
     });
     // 메모: 모든 규칙에 공통이면 그대로, 일부 조합에만 있으면 "그 조합: 메모"
     const all = [...(f.root ? [f.root] : []), ...f.variants];
-    const split = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+    const sentences = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
     const notes: { text: string; of?: string }[] = [];
     const counted = new Map<string, Set<string>>();
-    for (const h of all) for (const n of split(h.rule.note)) (counted.get(n) ?? counted.set(n, new Set()).get(n)!).add(h === f.root ? '' : (extraOf.get(h) ?? ''));
+    for (const h of all) for (const n of sentences(h.rule.note)) (counted.get(n) ?? counted.set(n, new Set()).get(n)!).add(h === f.root ? '' : (extraOf.get(h) ?? ''));
     for (const [n, ofs] of counted) {
-      const owners = all.filter((h) => split(h.rule.note).includes(n));
+      const owners = all.filter((h) => sentences(h.rule.note).includes(n));
       if (owners.length === all.length || ofs.has('')) notes.push({ text: n });
       else for (const o of ofs) notes.push({ text: n, ...(o ? { of: o } : {}) });
     }
-    return { core, extras: compact, notes };
+    const split = f.root && splitByAffix(f.root.rule, mode, f.root.check);
+    return { core, ...(split ? { split } : {}), extras: compact, notes };
   }
 
   /** 룬워드 화면 데이터: 룬·소켓·종류·추가 패치·옵션 + 뼈대(용도에 이 룬워드가 적힌 규칙) */

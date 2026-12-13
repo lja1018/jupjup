@@ -142,7 +142,10 @@ function affixSources(possible: PossibleAffixesResult, c: ModCondition): Conditi
     const [pre, suf] = [of(possible.prefixes), of(possible.suffixes)];
     const top = (xs: { stat: StatRange }[]) => Math.max(0, ...xs.map((x) => x.stat.max));
     if (top([...pre, ...suf, ...of([...possible.autoMods, ...possible.superiorMods])]) < c.best && top(pre) + top(suf) >= c.best && pre.length && suf.length) {
-      return pre.flatMap((p) => suf.map((plus): ConditionSource => ({ kind: 'affix', ...p, plus })));
+      // 높은 단계 조합부터 — 예시(assignment)가 으뜸이 나오는 접두·접미가 되도록
+      const rank = (x: (typeof pre)[number], y: (typeof pre)[number]) => y.stat.max - x.stat.max || y.affix.affix.level - x.affix.affix.level;
+      const sufs = [...suf].sort(rank);
+      return [...pre].sort(rank).flatMap((p) => sufs.map((plus): ConditionSource => ({ kind: 'affix', ...p, plus })));
     }
   }
   for (const affix of [...possible.prefixes, ...possible.suffixes, ...possible.autoMods, ...possible.superiorMods]) {

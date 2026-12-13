@@ -44,8 +44,12 @@ describe('부적', () => {
     ]);
   });
   it('라뎀·파뎀·콜뎀 참: 접두 + 접미가 모두 으뜸일 때의 합계', () => {
-    const tag = section(only('작은 부적').items[0]!.detail, 'core')!.rows[0]!.tags!;
-    expect(tag.map((x) => x.text)).toEqual(['조합 최소 번개 피해 (2) / 라뎀 (99)']);
+    const small = only('작은 부적');
+    // 합계 아래에 어느 접사에서 얼마씩 오는지. "조합" 이라는 글자는 쓰지 않는다
+    expect(row(small, '최소 번개 피해 (2) / 라뎀 (99)', 'core')).toEqual([['필수', ['최소 번개 피해 (2) / 라뎀 (99)']], ['접두', ['최소 번개 피해 (1) / 라뎀 (71)']], ['접미', ['최소 번개 피해 (1) / 라뎀 (28)']]]);
+    expect(row(small, '최소 화염 피해 (26) / 파뎀 (42)', 'core')!.slice(1)).toEqual([['접두', ['최소 화염 피해 (19) / 파뎀 (29)']], ['접미', ['최소 화염 피해 (7) / 파뎀 (13)']]]);
+    expect(row(small, '최소 냉기 피해 (15) / 콜뎀 (29)', 'core')!.slice(1)).toEqual([['접두', ['최소 냉기 피해 (10) / 콜뎀 (20)']], ['접미', ['최소 냉기 피해 (5) / 콜뎀 (9)']]]);
+    expect(row(only('거대 부적'), '맥뎀 (14) + 어레 (76)', 'core')).toEqual([['필수', ['어레 (76)', '맥뎀 (14)']], ['접두', ['맥뎀 (10) / 어레 (76)']], ['접미', ['맥뎀 (4)']]]);
     // 둘 다 붙어야 나오는 값이라 피(접미)와는 같이 붙지 못한다
     const rule: Rule = { id: 'c', target: { types: ['scha'], qualities: ['magic'] }, tier: 'A', wanted: [{ stat: 'lightmaxdam', min: 1, best: 99 }, { stat: 'maxhp', min: 1, best: 20 }] };
     expect(appraiseScreen(catalog, { query: '매직 작은 부적', rules: [rule], notes: [], mode: 'ko' }).groups[0]!.items).toEqual([]);
