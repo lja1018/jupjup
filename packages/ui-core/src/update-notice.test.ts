@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { updateCheckNotice, updateNotice, versionText, type UpdatePhase } from './update-notice';
+import { pickFolderGuide, updateCheckNotice, updateNotice, versionText, type UpdatePhase } from './update-notice';
 
 const notice = (phase: UpdatePhase) => updateNotice({ version: '0.2.0', assets: [] }, '0.1.0', phase);
 
@@ -23,7 +23,15 @@ describe('업데이트 알림', () => {
 
   it('끝나면 다시 열리는지, 사용자가 확인해야 하는지 알려 준다', () => {
     expect(notice({ kind: 'installed', result: 'restarting' }).message).toContain('다시 열립니다');
-    expect(notice({ kind: 'installed', result: 'needs-user-confirm' }).title).toContain('폴더를 선택');
+    expect(notice({ kind: 'installed', result: 'needs-user-confirm' }).title).toContain('0.2.0 폴더를 선택');
+  });
+
+  it('폴더를 고르는 안내에 선택할 폴더 이름이 나온다', () => {
+    for (const os of ['macos', 'windows'] as const) {
+      const guide = pickFolderGuide(os, '0.2.0');
+      expect(guide.title).toContain('0.2.0 폴더');
+      expect(guide.message).toContain('안에 보이는 0.2.0 폴더를 선택');
+    }
   });
 
   it('실패하면 이유와 함께 다시 시도할 수 있다', () => {
