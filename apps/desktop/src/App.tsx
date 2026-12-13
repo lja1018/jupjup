@@ -2,6 +2,7 @@ import type { DisplayMode, Rule } from '@jupjup/core';
 import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
 import { catalog } from './data';
+import { CopyNotice } from './Copyable';
 import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
 import { AppraiseView } from './views/AppraiseView';
@@ -102,6 +103,7 @@ export function App() {
       ) : (
         <FcrView mode={mode} />
       )}
+      <CopyNotice />
     </>
   );
 }

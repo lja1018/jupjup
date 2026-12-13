@@ -29,6 +29,7 @@ import { catalog } from '../data';
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
 import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, QUALITY_LABEL, baseTier, t } from '../format';
+import { Copyable } from '../Copyable';
 import { CraftCard, ItemCard, QualityBadge, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
@@ -102,7 +103,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
     return (
       <tr key={p.affix.id} className={valuable ? 'valuable' : ''}>
         <td className="name">
-          {t(p.affix.name, mode)}
+          <Copyable text={t(p.affix.name, mode)} />
           {p.affix.transformColor && (
             <div className="tag" title={p.affix.transformColor}>
               🎨 {COLOR_LABEL[p.affix.transformColor] ?? p.affix.transformColor}
@@ -110,7 +111,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
           )}
         </td>
         <td>
-          {formatMods(p.mods, mode)}
+          <Copyable text={formatMods(p.mods, mode)} />
           {valuable && <div className="tag ok">규칙: {valuable.join(', ')}</div>}
           {notes.map((n) => (
             <div key={n.id} className="tag muted">값어치 없음: {n.reason}</div>
@@ -230,7 +231,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
         ) : (
           <>
             <h2>
-              {t(item!.label, mode)}
+              <Copyable text={t(item!.label, mode)} />
               <QualityBadge quality={quality} text={t(QUALITY_LABEL[quality]!, mode)} />
               {baseTier(item!) && <span className="slot">{baseTier(item!)}</span>}
               {result.possible.affixLevel !== undefined && <span className="tag"> (alvl {result.possible.affixLevel})</span>}
@@ -284,10 +285,10 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                   const eth = uniqueDefense(catalog, u, { upgraded: true, ethereal: true });
                   return (
                     <div key={u.id} className="card">
-                      <b>{t(u.name, mode)}</b>
+                      <b><Copyable text={t(u.name, mode)} /></b>
                       {u.setName && <span className="tag"> ({t(u.setName, mode)})</span>}{' '}
                       <span className="muted">{t(catalog.base(u.baseCode)?.name ?? { ko: u.baseCode, en: u.baseCode }, mode)} · 요구 레벨 {u.levelReq}</span>
-                      <div className="hint">{formatStats(uniqueStats(catalog, u), mode)}</div>
+                      <div className="hint"><Copyable text={formatStats(uniqueStats(catalog, u), mode)} /></div>
                       {d && (
                         <div className="hint">
                           {formatDefense(`${d.min}~${d.max}`, mode)}
@@ -337,7 +338,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                       if (onlyValuable && !valuable) return null;
                       return (
                         <tr key={sk.id} className={valuable ? 'valuable' : ''}>
-                          <td className="name">{t(sk.name, mode)}</td>
+                          <td className="name"><Copyable text={t(sk.name, mode)} /></td>
                           <td>
                             트리 {sk.tree} · 요구 레벨 {sk.reqLevel}
                             {valuable && <div className="tag ok">규칙: {valuable.join(', ')}</div>}

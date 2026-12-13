@@ -128,3 +128,9 @@ main.gamble { padding: 16px 20px 0; }
 .fcr-info .name, .fcr-info .value { white-space: nowrap; font-weight: 600; }
 .fcr-info .name small { display: block; font-weight: 400; color: var(--muted); }
 .fcr-info .value { color: var(--accent); }
+
+/* 누르면 복사 (아이템 이름·옵션) */
+.copyable { cursor: copy; border-radius: 3px; }
+.copyable:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.copy-notice { position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 10; }
+.copy-notice > div { max-width: 80vw; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
