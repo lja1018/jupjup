@@ -2,10 +2,10 @@
   {
     "id": "unique-gloves-magefist-def98",
     "target": { "types": ["glov"], "qualities": ["unique"], "items": ["Magefist"] },
-    "wanted": [],
+    "wanted": [{ "stat": "item_armor_percent", "min": 30 }],
     "defense": { "min": 98, "upgraded": true },
     "tier": "A",
-    "note": "업그레이드 2번(크루세이더 건틀릿) 후 방어 80~98. 에테는 제외.",
+    "note": "업그레이드 2번(크루세이더 건틀릿) 후 방어 86~98. 에테는 제외. 애초에 방상 30인 것만 업그레이드 시도.",
     "patch": "3.4.95032"
   }
 ]
