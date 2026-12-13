@@ -6,7 +6,7 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 ## 확정된 결정
 
 - **대상**: D2R 공식 데이터만. 모드(PD2 등) 미지원.
-- **언어**: UI 는 한글 주. 고유명사(아이템명, 스킬명 등)는 영문 병기/전환 가능 (`DisplayMode`: ko / both / en). 검색은 한글·영문·초성·별칭 모두 매칭.
+- **언어**: UI 는 한글 주. 고유명사(아이템명, 스킬명 등)는 영문 병기/전환 가능 (`DisplayMode`: ko / both / en). 영어(en)에서는 옵션 문구도 공식 enUS 템플릿으로 — 직접 번역하지 않고, 공식 문구가 없는 덧붙임·화면 틀 글자·사용자 메모(note·use)는 한글 유지. 검색은 한글·영문·초성·별칭 모두 매칭.
 - **스택**: TypeScript 전체. pnpm 모노레포. UI 는 Vite + React. 데스크톱은 **Tauri (나중에, Rust 미설치 상태)**.
 - **가치 규칙은 사용자가 직접 채운다** → 앱 안의 **규칙 편집기**(폼/검색 기반)로 입력하게 만든다. 규칙은 사람이 읽을 수 있는 JSON 파일(`packages/rules/`)이 원본이고 git 으로 관리.
 - **게임 데이터(사실) 와 가치 규칙(의견) 을 분리**한다.
@@ -24,6 +24,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                 `@jupjup/core/bundled` = bundledCatalog() (번들된 게임 데이터로 만든 카탈로그 — 앱·실데이터 테스트 공용, index 에는 없음)
 packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 원칙 + React·Raycast API 금지). 실제 렌더링은 각 플러그인
                 format.ts = 표시 문구 (createFormatter: 조건 문구·은어·슬롯 줄 제목·룬워드/유니크 표시)
+                language.ts = 기본 언어 선택지·언어 전환 문구 (데스크톱 = 누르는 동안, Raycast = ⌘L 토글)
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
