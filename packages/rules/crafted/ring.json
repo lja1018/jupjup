@@ -1,0 +1,19 @@
+[
+  {
+    "id": "crafted-ring-blood-combat70",
+    "target": { "types": ["ring"], "qualities": ["crafted"], "crafts": ["blood"] },
+    "wanted": [
+      {
+        "stat": "strength",
+        "sumStats": ["strength", "dexterity", "maxhp", "tohit", "mindamage"],
+        "sumWeights": [1, 1, 0.3333333333333333, 0.2, 1.5],
+        "min": 70
+      }
+    ],
+    "tier": "A",
+    "use": "민뎀링 · 전투링 · PK 밀리",
+    "note": "계산: 힘·민 1 = 1점, 피 3 = 1점, 어레 5 = 1점, 민뎀 1 = 1.5점 → 합계 70점 이상. 예시: 7민뎀 119어레 3라흡 22힘 14민 20피.",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "lifedrainmindam", "min": 3, "best": 3 }] }]
+  }
+]
