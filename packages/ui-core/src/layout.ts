@@ -72,7 +72,6 @@ export type SectionRole =
   | 'use' // 용도
   | 'core' // 필수(핵심) 옵션 — 출처 종류별 태그 줄
   | 'extras' // 추가 옵션 — 출처 종류별 태그 줄
-  | 'matches' // 해당 세트·유니크 아이템
   | 'notes' // 참고 메모 (규칙 메모 + 종류 공통 설명)
   | 'defense' // 최종 방어표 (방어 조건 규칙: 베이스별 조건을 모두 갖췄을 때의 최대 방어, look: 'table')
   // 아이템 그룹 (세트·유니크로 찾은 경우)
@@ -121,7 +120,7 @@ export interface ResultItem {
   tooltip?: string;
   /** 줄 끝 보조 표시 ("+3", "6솟") */
   accessories: Tag[];
-  /** 상세: 묶음 = 용도 → 필수 → 추가 옵션 → 해당 아이템 → 참고, 룬워드 = 이름 → 룬 → 소켓·종류 → 패치 → 옵션 → 뼈대 */
+  /** 상세: 묶음 = 용도 → 필수 → 추가 옵션 → 참고, 룬워드 = 이름 → 룬 → 소켓·종류 → 패치 → 옵션 → 뼈대 */
   detail: Section[];
   actions: Action[];
 }
