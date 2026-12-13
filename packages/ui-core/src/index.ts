@@ -12,4 +12,5 @@ export * from './loot-filter-screen';
 export * from './language';
 export * from './gamble-screen';
 export * from './fcr-screen';
+export * from './defense-screen';
 export * from './update-notice';
