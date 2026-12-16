@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import type { Rule, TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { TERMS } from '../../core/src/rules/terms';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
 import type { ResultGroup, Section } from './layout';
@@ -23,6 +24,21 @@ describe('item group header', () => {
       ['엘리트', 'plain'],
     ]);
     expect(g.actions[0]).toMatchObject({ id: 'select', payload: { quality: 'magic', item: { code: 'uit' } } });
+  });
+});
+
+describe('약어가 유니크와 베이스를 함께 가리킬 때', () => {
+  it('샤코 (유니크 약어는 테스트에서만 등록): 유니크 먼저, 베이스는 그대로, 묶음 키는 겹치지 않는다', () => {
+    const base = screen('샤코').groups.map((g) => g.header.title);
+    expect(base).toEqual(['샤코 · 레어']);
+    TERMS.uniques['Harlequin Crest'] = ['샤코'];
+    try {
+      const groups = screen('샤코').groups;
+      expect(groups.map((g) => g.header.title)).toEqual(['할리퀸 관모 · 유니크', ...base]);
+      expect(new Set(groups.map((g) => g.key)).size).toBe(groups.length);
+    } finally {
+      delete TERMS.uniques['Harlequin Crest'];
+    }
   });
 });
 

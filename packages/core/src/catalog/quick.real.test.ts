@@ -1,8 +1,11 @@
 import { bundledCatalog } from '../bundled';
 import { describe, expect, it } from 'vitest';
+import { matchesQuery } from '../i18n/search';
 import { storedRules, userRules } from '../rules/load-rules.test-helper';
+import { TERMS } from '../rules/terms';
 import { appraise } from './appraise';
 import { parseKeywords, quickAppraise } from './quick';
+import { searchItems } from './type-labels';
 
 const catalog = bundledCatalog();
 
@@ -108,6 +111,65 @@ describe('item slang search', () => {
     expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
     expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
     expect(first('레어 다뎀')).toEqual(['다이어뎀']);
+  });
+});
+
+describe('약어 하나가 세트·유니크와 베이스·종류를 함께 가리킬 때', () => {
+  const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}/${g.hits.length}`);
+  /** 테스트 안에서만 유니크 약어를 등록한다 (실제 등록은 사용자가 정한다) */
+  const withAlias = (key: string, alias: string, run: () => void) => {
+    const before = TERMS.uniques[key];
+    TERMS.uniques[key] = [...(before ?? []), alias];
+    try {
+      run();
+    } finally {
+      if (before) TERMS.uniques[key] = before;
+      else delete TERMS.uniques[key];
+    }
+  };
+
+  it.each([['Harlequin Crest', '샤코', '할리퀸 관모'], ["Griffon's Eye", '다뎀', '그리폰의 눈'], ["Jalal's Mane", '토테믹', '잘랄의 갈기']])('%s = %s: 유니크 먼저, 베이스 결과는 그대로 뒤에', (key, alias, ko) => {
+    const base = names(alias);
+    const magic = names(`매직 ${alias}`);
+    expect(base.length).toBeGreaterThan(0);
+    withAlias(key, alias, () => {
+      expect(names(alias)).toEqual([`${ko}/unique/0`, ...base]);
+      expect(names(`매직 ${alias}`)).toEqual(magic);
+      expect(names(`유니크 ${alias}`)).toEqual([`${ko}/unique/0`]);
+    });
+    expect(names(alias)).toEqual(base);
+  });
+  it('세트 부위도 같다 (세트에 보인 규칙은 빼고)', () => {
+    const base = names('윙드 헬름').filter((n) => !n.includes('/set/'));
+    expect(base.length).toBeGreaterThan(0);
+    withAlias("Guillaume's Face", '윙드 헬름', () => expect(names('윙드 헬름')).toEqual([expect.stringMatching(/^기욤의 얼굴\/set\//), ...base]));
+  });
+  it('유니크에 보인 규칙은 베이스에서 되풀이하지 않는다', () => {
+    expect(names('유니크 라이트 건틀릿')).toEqual(['라이트 건틀릿/unique/1']);
+    withAlias('Magefist', '라이트 건틀릿', () => {
+      expect(names('유니크 라이트 건틀릿')).toEqual(['마수/unique/1']);
+      expect(names('라이트 건틀릿').filter((n) => n.includes('/unique/'))).toEqual(['마수/unique/1']);
+    });
+  });
+});
+
+describe('영문 약어가 엉뚱한 베이스에 걸리지 않는다', () => {
+  const codes = (q: string) => searchItems(catalog, q).map((i) => i.code);
+  it('mf (코드 amf) · cta (Runic Talons) → 없음', () => {
+    for (const q of ['mf', 'cta', 'MF', 'CTA']) {
+      expect(codes(q), q).toEqual([]);
+      expect(quickAppraise(catalog, userRules, q).groups, q).toEqual([]);
+    }
+  });
+  it('베이스 코드 전체·영문 이름·이름 일부는 그대로', () => {
+    expect(codes('amf')).toEqual(['amf']);
+    expect(codes('7tw')).toEqual(['7tw']);
+    for (const q of ['runic talons', 'RunicTalons', 'runicta', 'talons']) expect(codes(q), q).toContain('7tw');
+  });
+  it('영문 이름은 낱말 안이나 낱말 첫머리부터만', () => {
+    const name = { ko: '', en: 'Runic Talons' };
+    expect(['unic', 'runicta', 'alon', 'runic talons'].every((q) => matchesQuery(name, q))).toBe(true);
+    expect(matchesQuery(name, 'cta')).toBe(false);
   });
 });
 

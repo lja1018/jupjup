@@ -126,6 +126,7 @@ export interface QuickResult {
 /**
  * 키워드 → 아이템 × 등급별 성립 규칙.
  * 등급을 안 쓰면 모든 등급을 보고 쓸모있는 것이 있는 등급만 남긴다. 등급을 쓰면 없어도 빈 그룹을 남긴다.
+ * 세트·유니크 이름·약어가 베이스·종류에도 맞으면 세트·유니크 먼저, 그 뒤에 베이스·종류.
  * 아이템 이름이 아니면 줄임말("상악벨트")로 보고 그 이름이 적힌 규칙만 모은다 (alias-search.ts).
  * "에테" 를 쓰면 에테리얼 전용 규칙도 포함, 안 쓰면 에테리얼 전용 규칙은 뺀다 (노멀 베이스 감정에서 에테 여부가 갈림).
  */
@@ -137,7 +138,8 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   const fixedKinds = query.quality === 'set' || query.quality === 'unique' ? [query.quality] : query.quality ? [] : (['set', 'unique'] as const);
   // 정확히 맞는 이름·은어가 먼저, 베이스·종류도 안 잡히면 부분 일치 ("트래그" → 트래그울 세트)
   let uniques = fixedKinds.length ? searchUniques(catalog, query.text, [...fixedKinds], { exactOnly: true }) : [];
-  const picked = uniques.length ? [] : pickItems(catalog, query.text, opts.itemLimit ?? 6);
+  // 같은 약어가 베이스·종류도 가리키면 ("샤코" = 할리퀸 관모 · 베이스 샤코) 둘 다 — 결과는 세트·유니크가 먼저 (사용자 2026-12-16)
+  const picked = pickItems(catalog, query.text, opts.itemLimit ?? 6);
   const items = splitTypes(catalog, picked);
   // 줄임말 ("상악벨트", "강타장") → 규칙 용도(use)에 그 이름이 있는 규칙만. 아이템·룬워드 이름과 똑같은 검색어면 그 결과로 충분
   const named = uniques.length > 0 || picked.some((i) => isExactItem(i, query.text)) || searchRunewords(catalog, input).length > 0;
@@ -167,24 +169,27 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
     const applicable = res.rules.filter((r) => r.rule.target.items?.includes(u.key) || !r.rule.target.items?.length);
     groups.push({ item, quality: u.kind, hits: applicable.filter((r) => r.check.ok), ruleCount: applicable.length, types: res.possible.types, unique: u });
   }
+  // 위에서 세트·유니크로 이미 보인 규칙은 그 베이스에서 되풀이하지 않는다
+  const shown = new Set(groups.flatMap((g) => g.hits.map((h) => `${g.quality}:${h.rule.id}`)));
   const qualities = query.quality ? [query.quality] : ITEM_QUALITIES;
   for (const item of items) {
     for (const quality of qualities) {
       const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
       // 에테도 옵션의 하나: "에테" 를 안 써도 에테 조건 규칙을 보여 준다 (조건에 "+ 에테" 로 표시)
       const applicable = res.rules;
-      const ok = applicable.filter((r) => r.check.ok);
+      const ok = applicable.filter((r) => r.check.ok && !shown.has(`${quality}:${r.rule.id}`));
       // 같은 조건의 일반 규칙(엘리트 무기 에테 6솟)과 특정 베이스 규칙(콜블 에테 6솟 · 죽숨)이 함께 걸리면 특정 쪽만
       const specific = (r: AppraisedRule) => (r.rule.target.bases?.length || r.rule.target.items?.length ? 1 : 0) + (r.rule.use ? 1 : 0);
       const sameKey = (r: AppraisedRule) => [...conditionKeys(r.rule)].sort().join('|');
       const hits = ok.filter((r) => !ok.some((o) => o !== r && sameKey(o) === sameKey(r) && specific(o) > specific(r)));
-      if (hits.length || query.quality) groups.push({ item, quality, hits, ruleCount: applicable.length, types: res.possible.types });
+      // 등급을 썼으면 없어도 빈 묶음으로 알려 준다. 세트·유니크를 이미 찾았으면 필요 없음 ("유니크 샤코" → 할리퀸 관모만)
+      if (hits.length || (query.quality && !uniques.length)) groups.push({ item, quality, hits, ruleCount: applicable.length, types: res.possible.types });
     }
   }
   // 이름 일부만 맞은 아이템이 있으면 그 뒤에 (같은 아이템 × 등급이 이미 있으면 생략), 일부만 맞은 세트·유니크보다는 앞에
   const key = (g: QuickGroup) => `${g.item.kind}:${g.item.code}:${g.quality}`;
-  const shown = new Set(groups.filter((g) => !g.unique).map(key));
-  const added = aliasGroups.filter((g) => !shown.has(key(g)));
+  const listed = new Set(groups.filter((g) => !g.unique).map(key));
+  const added = aliasGroups.filter((g) => !listed.has(key(g)));
   if (!added.length) return { query, items, groups };
   const aliasItems = [...new Map(added.map((g) => [`${g.item.kind}:${g.item.code}`, g.item])).values()];
   return { query, items: items.length ? items : aliasItems, groups: items.length ? [...groups, ...added] : [...added, ...groups] };
