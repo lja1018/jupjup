@@ -41,8 +41,8 @@ describe('줄임말 검색', () => {
     expect(found('상악')).toEqual(['클로/magic: 상악', '허리띠/crafted: 상악 벨트']);
     expect(found('네크 광패아뮬')).toEqual(['목걸이/crafted: 광패아뮬 · 네크']);
     expect(found('드라마')).toEqual(['클로/normal: 드라마 클러']);
-    // 초성이 베이스 약어 '스웹벨트'(스파이더웹 새시)와 같아 그쪽이 먼저 잡힌다 (2026-12-17 약어 등록 뒤)
-    expect(found('크랩 ㅅㅇㅂㅌ')).toEqual(['스파이더웹 새시/crafted: ']);
+    // 초성이 베이스 약어 '스웹벨트'(스파이더웹 새시)와 같아도 규칙 이름 초성이 먼저
+    expect(found('크랩 ㅅㅇㅂㅌ')[0]).toBe('허리띠/crafted: 상악 벨트');
   });
 
   it('등급을 함께 쓰면 그 등급만', () => {
@@ -79,7 +79,8 @@ describe('기존 검색은 그대로', () => {
   it('종류·별칭 이름과 똑같은 검색어에는 줄임말 결과가 섞이지 않는다', () => {
     for (const q of ['벨트', '장갑', '부츠', '클러', '뚜껑', '주얼', '반지']) {
       const codes = new Set(Object.keys(TYPE_LABELS_KO).filter((c) => TYPE_LABELS_KO[c] === q || TYPE_ALIASES[c]?.includes(q)));
-      expect(search(q).groups.every((g) => codes.has(g.item.code) || g.item.label.ko === q), q).toBe(true);
+      // 같은 이름의 베이스와 그 유니크(벨트 → 밤연기)는 줄임말 결과가 아니다
+      expect(search(q).groups.every((g) => codes.has(g.item.code) || g.item.label.ko === q || (g.unique && g.unique.baseCode === pickItems(catalog, q).find((i) => i.kind === 'base')?.code)), q).toBe(true);
     }
   });
   it('룬워드 이름·은어에는 줄임말 결과가 붙지 않는다', () => {

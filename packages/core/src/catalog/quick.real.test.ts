@@ -107,7 +107,8 @@ describe('item slang search', () => {
     expect(first('석궁')).toEqual(['쇠뇌']);
     expect(first('와플')).toEqual(['와이어 플리스']);
     expect(first('뚜껑')).toEqual(['투구']);
-    expect(first('헬멧')).toEqual(['투구']);
+    // 약어 종류 + 그 종류 안에서 이름이 맞는 베이스 (2026-12-17)
+    expect(first('헬멧')).toEqual(['투구', '어썰트 헬멧', '세비지 헬멧']);
     expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
     expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
     expect(first('레어 다뎀')).toEqual(['다이어뎀']);
@@ -262,7 +263,8 @@ describe('set / unique name search', () => {
 describe('registered set/unique rules show up', () => {
   it('세트 벨트 (트랑 벨트 업그레이드 방어) / 유니크 부츠 (골수걸음)', () => {
     expect(quickAppraise(catalog, userRules, '세트 벨트').groups[0]!.hits).toHaveLength(1);
-    expect(quickAppraise(catalog, userRules, '유니크 부츠').groups[0]!.hits).toHaveLength(1);
+    // 베이스 '부츠' 의 유니크(다혈질)가 먼저, 신발 종류 묶음은 그 뒤
+    expect(quickAppraise(catalog, userRules, '유니크 부츠').groups.find((g) => g.item.code === 'boot')!.hits).toHaveLength(1);
     expect(quickAppraise(catalog, userRules, '골수걸음').groups[0]!.hits).toHaveLength(1);
     expect(quickAppraise(catalog, userRules, '마수').groups[0]!.hits.map((h) => h.rule.defense)).toEqual([{ min: 98, upgraded: true }]);
   });
@@ -302,5 +304,40 @@ describe('hidden rules', () => {
       expect(hits.length, r.id).toBeGreaterThan(0);
       for (const h of hits) expect(h.check.ok, h.rule.id).toBe(true);
     }
+  });
+});
+
+describe('약어를 등록해도 기존 결과가 사라지지 않는다 (2026-12-17)', () => {
+  const groups = (q: string) => quickAppraise(catalog, userRules, q).groups;
+  const labels = (q: string) => [...new Set(groups(q).map((g) => (g.unique ? `U:${g.unique.name.ko}` : `${g.item.kind}:${g.item.label.ko}`)))];
+  it.each([
+    ['액스', ['U:죽음의 날', 'type:도끼', 'base:액스']],
+    ['헬름', ['U:영예의 두건모', 'type:투구', 'base:헬름']],
+    ['크로스보우', ['U:신혈쐐기', 'type:쇠뇌', 'base:크로스보우']],
+    ['스피어', ['U:용창', 'type:창', 'base:스피어']],
+  ])('종류 약어와 이름이 같은 베이스: %s → 유니크, 종류, 베이스', (q, want) => {
+    expect(labels(q)).toEqual(want);
+  });
+  it('종류 약어 + 이름 일부가 맞는 베이스는 그대로 (소드 · 보우 · 아머 · 글러브 · 스태프)', () => {
+    for (const [q, base] of [['소드', '크리스탈 소드'], ['보우', '롱보우'], ['아머', '퀼티드 아머'], ['글러브', '체인 글러브'], ['스태프', '배틀 스태프']] as const) {
+      expect(labels(q)[0], q).toMatch(/^type:/);
+      expect(labels(q), q).toContain(`base:${base}`);
+    }
+    expect(groups('소드').some((g) => g.hits.some((h) => h.rule.id === 'normal-crystal-sword-6os'))).toBe(true);
+    expect(labels('유닉 소드')).toContain('U:그림자송곳니');
+  });
+  it('자벨: 투창 종류로 잡혀도 자벨마 장갑 규칙이 나온다', () => {
+    expect(groups('자벨').some((g) => g.item.code === 'glov' && g.hits.some((h) => h.rule.use === '자벨마'))).toBe(true);
+  });
+  it('피 · 유닉 피: 창 약어(스피어)에 일부 맞아도 스피어 베이스와 용창', () => {
+    expect(labels('피')).toContain('base:스피어');
+    expect(labels('유닉 피')).toContain('U:용창');
+  });
+  it('번개: 룬워드 약어(신성한 번개)에 일부만 맞아도 오브·지팡이 규칙', () => {
+    expect(labels('번개')).toEqual(['type:오브', 'type:지팡이']);
+  });
+  it('링 · 뚜껑은 전처럼 그 종류만', () => {
+    expect(labels('링')).toEqual(['type:반지']);
+    expect(labels('뚜껑')).toEqual(['type:투구']);
   });
 });
