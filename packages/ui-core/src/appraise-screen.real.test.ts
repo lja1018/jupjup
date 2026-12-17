@@ -2,7 +2,6 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import type { Rule, TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
-import { TERMS } from '../../core/src/rules/terms';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
 import type { ResultGroup, Section } from './layout';
@@ -27,18 +26,19 @@ describe('item group header', () => {
   });
 });
 
-describe('약어가 유니크와 베이스를 함께 가리킬 때', () => {
-  it('샤코 (유니크 약어는 테스트에서만 등록): 유니크 먼저, 베이스는 그대로, 묶음 키는 겹치지 않는다', () => {
-    const base = screen('샤코').groups.map((g) => g.header.title);
-    expect(base).toEqual(['샤코 · 레어']);
-    TERMS.uniques['Harlequin Crest'] = ['샤코'];
-    try {
-      const groups = screen('샤코').groups;
-      expect(groups.map((g) => g.header.title)).toEqual(['할리퀸 관모 · 유니크', ...base]);
-      expect(new Set(groups.map((g) => g.key)).size).toBe(groups.length);
-    } finally {
-      delete TERMS.uniques['Harlequin Crest'];
-    }
+describe('베이스 이름으로 그 베이스의 유니크까지', () => {
+  const titles = (q: string) => screen(q).groups.map((g) => g.header.title);
+  it('샤코: 유니크 먼저, 베이스는 뒤에, 묶음 키는 겹치지 않는다', () => {
+    expect(titles('샤코')).toEqual(['할리퀸 관모 · 유니크', '샤코 · 레어']);
+    for (const q of ['유닉 샤코', '유니크샤코']) expect(titles(q), q).toEqual(['할리퀸 관모 · 유니크']);
+    const keys = screen('유닉 페이즈 블레이드').groups.map((g) => g.key);
+    expect(new Set(keys).size).toBe(2);
+  });
+  it('규칙이 없는 유니크: 고정 옵션은 보이고, 규칙은 미등록으로 알린다', () => {
+    const g = itemGroup(screen('유닉 샤코').groups);
+    expect(section(g.sections, 'fixed')!.rows.length).toBeGreaterThan(0);
+    expect(g.items).toEqual([]);
+    expect(g.empty?.title).toBe('밸류 판별 규칙 미등록');
   });
 });
 
@@ -171,7 +171,7 @@ describe('rule families', () => {
 
 describe('empty states', () => {
   it('group with no hits explains why', () => {
-    const g = itemGroup(screen('유니크 원드').groups);
+    const g = itemGroup(screen('유니크 미니언 스컬').groups);
     expect(g.items).toEqual([]);
     expect(g.empty?.title).toBe('쓸모있는 옵션 없음');
     expect(g.empty?.description).toMatch(/^규칙 \d+개 중 성립하는 것 없음/);
@@ -193,7 +193,7 @@ describe('empty states', () => {
     expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
     expect(screen('매직 모너크').empty).toBeUndefined();
     expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
-    expect(appraiseScreen(catalog, { query: '모너크', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
+    expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
   });
 });
 

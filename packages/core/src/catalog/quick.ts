@@ -71,12 +71,15 @@ export function parseKeywords(input: string): KeywordQuery {
 }
 
 
-/** 검색어가 아이템 이름(또는 별칭)과 정확히 같은지 */
-function isExactItem(f: ItemSearchResult, text: string): boolean {
+/** 검색어가 아이템 이름(또는 별칭)·코드와 정확히 같은지 */
+const isExactItem = (f: ItemSearchResult, text: string): boolean => squash(f.code) === squash(text) || isNamedItem(f, text);
+
+/** 검색어가 아이템 이름(또는 별칭)과 정확히 같은지. 베이스 별칭에 섞여 있는 코드는 이름으로 치지 않는다 */
+function isNamedItem(f: ItemSearchResult, text: string): boolean {
   const q = squash(text);
   return (
-    squash(f.label.ko) === q || squash(f.label.en) === q || squash(f.code) === q || (f.kind === 'type' && (TYPE_ALIASES[f.code] ?? []).some((a) => squash(a) === q)) ||
-      (f.kind === 'base' && baseAliases(f.code, f.label).some((a) => squash(a) === q))
+    squash(f.label.ko) === q || squash(f.label.en) === q || (f.kind === 'type' && (TYPE_ALIASES[f.code] ?? []).some((a) => squash(a) === q)) ||
+      (f.kind === 'base' && baseAliases(f.code, f.label).some((a) => a !== f.code && squash(a) === q))
   );
 }
 
@@ -103,6 +106,19 @@ export function splitTypes(catalog: Catalog, items: ItemSearchResult[]): ItemSea
   return [...new Map(out.map((i) => [`${i.kind}:${i.code}`, i])).values()];
 }
 
+/** 그 베이스로 나오는 유니크 전부. 종류("반지")는 넓히지 않는다 */
+function uniquesOfBases(catalog: Catalog, items: ItemSearchResult[]): UniqueItemRecord[] {
+  const codes = new Set(items.filter((i) => i.kind === 'base').map((i) => i.code));
+  return codes.size ? (catalog.data.uniques ?? []).filter((u) => u.kind === 'unique' && u.spawnable && codes.has(u.baseCode)) : [];
+}
+
+/** 앞의 것 먼저, 같은 아이템은 하나만 (무지개 단면처럼 여러 행인 유니크 포함) */
+const mergeUniques = (...lists: UniqueItemRecord[][]): UniqueItemRecord[] => {
+  const byKey = new Map<string, UniqueItemRecord>();
+  for (const u of lists.flat()) if (!byKey.has(`${u.kind}:${u.key}`)) byKey.set(`${u.kind}:${u.key}`, u);
+  return [...byKey.values()];
+};
+
 export interface QuickGroup {
   item: ItemSearchResult;
   quality: ItemQuality;
@@ -127,6 +143,7 @@ export interface QuickResult {
  * 키워드 → 아이템 × 등급별 성립 규칙.
  * 등급을 안 쓰면 모든 등급을 보고 쓸모있는 것이 있는 등급만 남긴다. 등급을 쓰면 없어도 빈 그룹을 남긴다.
  * 세트·유니크 이름·약어가 베이스·종류에도 맞으면 세트·유니크 먼저, 그 뒤에 베이스·종류.
+ * 베이스 이름·약어면 그 베이스의 유니크도 먼저 보인다 ("샤코" → 할리퀸 관모 + 베이스 샤코, "유니크 샤코" → 할리퀸 관모만).
  * 아이템 이름이 아니면 줄임말("상악벨트")로 보고 그 이름이 적힌 규칙만 모은다 (alias-search.ts).
  * "에테" 를 쓰면 에테리얼 전용 규칙도 포함, 안 쓰면 에테리얼 전용 규칙은 뺀다 (노멀 베이스 감정에서 에테 여부가 갈림).
  */
@@ -141,8 +158,15 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   // 같은 약어가 베이스·종류도 가리키면 ("샤코" = 할리퀸 관모 · 베이스 샤코) 둘 다 — 결과는 세트·유니크가 먼저 (사용자 2026-12-16)
   const picked = pickItems(catalog, query.text, opts.itemLimit ?? 6);
   const items = splitTypes(catalog, picked);
+  // 베이스 이름·약어로도 그 베이스의 유니크를 찾는다 ("샤코" · "유닉 샤코" → 할리퀸 관모). 유니크마다 약어를 등록하지 않는다 (사용자 2026-12-16).
+  // 베이스 코드("amu" — 입력하다 만 amulet)로는 넓히지 않는다
+  const exactItems = picked.filter((i) => isExactItem(i, query.text));
+  if (!query.quality || query.quality === 'unique') uniques = mergeUniques(uniques, uniquesOfBases(catalog, exactItems.filter((i) => isNamedItem(i, query.text))));
+  // "유니크" 를 썼는데 정확히 맞는 것이 없으면 일부만 맞은 유니크 이름과 베이스까지 ("유닉 그리폰" · "유닉 메쉬").
+  // 등급이 없으면 넓히지 않는다 — 짧은 검색어에 유니크가 쏟아진다
+  if (query.quality === 'unique' && !uniques.length && !exactItems.length) uniques = mergeUniques(searchUniques(catalog, query.text, ['unique']), uniquesOfBases(catalog, picked));
   // 줄임말 ("상악벨트", "강타장") → 규칙 용도(use)에 그 이름이 있는 규칙만. 아이템·룬워드 이름과 똑같은 검색어면 그 결과로 충분
-  const named = uniques.length > 0 || picked.some((i) => isExactItem(i, query.text)) || searchRunewords(catalog, input).length > 0;
+  const named = uniques.length > 0 || exactItems.length > 0 || searchRunewords(catalog, input).length > 0;
   let aliases = named ? [] : searchRuleNames(catalog, rules, query.text, 'strong', query.quality);
   if (!uniques.length && !items.length && fixedKinds.length) uniques = searchUniques(catalog, query.text, [...fixedKinds]);
   if (!named && !items.length && !uniques.length && !aliases.length) aliases = searchRuleNames(catalog, rules, query.text, 'weak', query.quality);

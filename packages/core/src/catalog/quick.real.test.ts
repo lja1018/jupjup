@@ -128,28 +128,67 @@ describe('약어 하나가 세트·유니크와 베이스·종류를 함께 가�
     }
   };
 
-  it.each([['Harlequin Crest', '샤코', '할리퀸 관모'], ["Griffon's Eye", '다뎀', '그리폰의 눈'], ["Jalal's Mane", '토테믹', '잘랄의 갈기']])('%s = %s: 유니크 먼저, 베이스 결과는 그대로 뒤에', (key, alias, ko) => {
-    const base = names(alias);
-    const magic = names(`매직 ${alias}`);
-    expect(base.length).toBeGreaterThan(0);
-    withAlias(key, alias, () => {
-      expect(names(alias)).toEqual([`${ko}/unique/0`, ...base]);
-      expect(names(`매직 ${alias}`)).toEqual(magic);
-      expect(names(`유니크 ${alias}`)).toEqual([`${ko}/unique/0`]);
-    });
-    expect(names(alias)).toEqual(base);
+  it('등록한 유니크 약어가 종류 이름과 같아도: 유니크 먼저, 종류 결과는 그대로 뒤에', () => {
+    const before = names('투구');
+    expect(before.length).toBeGreaterThan(0);
+    withAlias('Harlequin Crest', '투구', () => expect(names('투구')).toEqual(['할리퀸 관모/unique/0', ...before]));
   });
   it('세트 부위도 같다 (세트에 보인 규칙은 빼고)', () => {
     const base = names('윙드 헬름').filter((n) => !n.includes('/set/'));
     expect(base.length).toBeGreaterThan(0);
     withAlias("Guillaume's Face", '윙드 헬름', () => expect(names('윙드 헬름')).toEqual([expect.stringMatching(/^기욤의 얼굴\/set\//), ...base]));
   });
+});
+
+describe('베이스 이름·약어로 그 베이스의 유니크 찾기', () => {
+  const groups = (q: string) => quickAppraise(catalog, userRules, q).groups;
+  const names = (q: string) => groups(q).map((g) => `${g.item.label.ko}/${g.quality}`);
+  const uniques = (q: string) => groups(q).filter((g) => g.unique).map((g) => g.item.label.ko);
+
+  it.each([
+    ['샤코', '할리퀸 관모', ['샤코/rare']],
+    ['다뎀', '그리폰의 눈', ['다이어뎀/magic', '다이어뎀/rare']],
+  ])('%s: 유니크 먼저 + 베이스 결과, 유닉·유니크를 붙이면 유니크만', (alias, unique, base) => {
+    expect(names(alias)).toEqual([`${unique}/unique`, ...base]);
+    for (const q of [`유닉 ${alias}`, `유니크 ${alias}`, `유닉${alias}`, `유니크${alias}`]) expect(names(q), q).toEqual([`${unique}/unique`]);
+  });
+  it('유니크가 여럿인 베이스는 모두', () => {
+    for (const q of ['페이즈 블레이드', '유닉 페이즈 블레이드']) expect(uniques(q).sort(), q).toEqual(['라이트세이버', '푸른 서슬']);
+    expect(uniques('세크갑')).toHaveLength(2);
+  });
+  it('유니크가 없는 베이스는 전과 같다', () => {
+    expect(names('크리스탈 소드')).toEqual(['크리스탈 소드/magic', '크리스탈 소드/normal']);
+    expect(names('유닉 크리스탈 소드')).toEqual(['크리스탈 소드/unique']);
+    expect(groups('유닉 크리스탈 소드')[0]!.hits).toEqual([]);
+  });
+  it('다른 등급을 쓰면 유니크는 안 나온다', () => {
+    expect(names('매직 샤코')).toEqual(['샤코/magic']);
+    expect(names('레어 샤코')).toEqual(['샤코/rare']);
+    expect(uniques('세트 샤코')).toEqual([]);
+  });
+  it('모든 베이스: 이름으로 찾으면 그 베이스의 유니크가 빠짐없이 (종류 이름과 같은 베이스 제외)', () => {
+    const all = (catalog.data.uniques ?? []).filter((u) => u.kind === 'unique' && u.spawnable);
+    for (const b of catalog.data.bases.filter((x) => x.spawnable && !x.quest)) {
+      const r = quickAppraise(catalog, [], b.name.ko);
+      if (r.items.some((i) => i.kind === 'type')) continue;
+      const found = new Set(r.groups.flatMap((g) => (g.unique ? [g.unique.key] : [])));
+      for (const u of all.filter((x) => x.baseCode === b.code)) expect(found.has(u.key), `${b.name.ko} → ${u.name.ko}`).toBe(true);
+    }
+  });
   it('유니크에 보인 규칙은 베이스에서 되풀이하지 않는다', () => {
-    expect(names('유니크 라이트 건틀릿')).toEqual(['라이트 건틀릿/unique/1']);
-    withAlias('Magefist', '라이트 건틀릿', () => {
-      expect(names('유니크 라이트 건틀릿')).toEqual(['마수/unique/1']);
-      expect(names('라이트 건틀릿').filter((n) => n.includes('/unique/'))).toEqual(['마수/unique/1']);
-    });
+    expect(names('유니크 라이트 건틀릿')).toEqual(['마수/unique']);
+    expect(names('라이트 건틀릿').filter((n) => n.endsWith('/unique'))).toEqual(['마수/unique']);
+    expect(groups('라이트 건틀릿')[0]!.hits).toHaveLength(1);
+  });
+  it('종류 이름·베이스 코드·일부만 맞은 베이스로는 넓히지 않는다', () => {
+    for (const q of ['반지', '목걸이', '유니크 반지', '유니크 장갑', 'amu', 'rin', '메쉬', '그림']) expect(uniques(q), q).toEqual([]);
+  });
+  it('유닉 + 유니크 이름, 이름·베이스의 일부', () => {
+    expect(names('유닉 할리퀸 관모')).toEqual(['할리퀸 관모/unique']);
+    expect(names('유닉 할리퀸')).toEqual(['할리퀸 관모/unique']);
+    expect(names('유닉 메피장')).toEqual(['마수/unique']);
+    expect(names('유닉 그리폰')).toEqual(['그리폰의 눈/unique']);
+    expect(uniques('유닉 메쉬').sort()).toEqual(['비단매듭', '어스름의 덫', '장대막이']);
   });
 });
 
