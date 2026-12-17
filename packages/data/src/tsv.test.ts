@@ -18,6 +18,11 @@ describe('parseTsv', () => {
     expect(t.rows[0]).toEqual({ a: '1', b: '', 'a#2': '' });
   });
 
+  it('unwraps cells quoted as a whole (Excel style), keeping inner quotes', () => {
+    const t = parseTsv('a\tb\tc\td\n"110, Previously Ladder Only"\t"x ""y"" z"\tmin(1,2)\t"\n');
+    expect(t.rows[0]).toEqual({ a: '110, Previously Ladder Only', b: 'x "y" z', c: 'min(1,2)', d: '"' });
+  });
+
   it('returns an empty table for empty input', () => {
     expect(parseTsv('').rows).toEqual([]);
   });

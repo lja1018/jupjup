@@ -1,6 +1,8 @@
 /**
  * D2 excel .txt 파서.
- * - 탭 구분, 따옴표 이스케이프 없음, CRLF/LF 모두 허용, UTF-8 BOM 제거
+ * - 탭 구분, CRLF/LF 모두 허용, UTF-8 BOM 제거
+ * - 칸 전체가 큰따옴표로 감싸이면 벗긴다 (`"110, Previously Ladder Only"` → `110, Previously Ladder Only`, 안의 `""` → `"`).
+ *   엑셀이 쉼표 든 칸을 저장할 때 붙이는 따옴표. 칸 안에 탭·줄바꿈은 없어 줄·탭 단위로 나눠도 된다
  * - 첫 줄이 헤더. 헤더 키는 소문자로 정규화한다 (D2R 패치마다 대소문자가 섞여 있음)
  * - 중복 헤더는 두 번째부터 `name#2`, `name#3` 으로 구분
  */
@@ -37,11 +39,16 @@ export function parseTsv(text: string): TsvTable {
     const row: Record<string, string> = {};
     keys.forEach((k, i) => {
       if (k === '') return;
-      row[k] = (cells[i] ?? '').trim();
+      row[k] = unquote((cells[i] ?? '').trim());
     });
     rows.push(row);
   }
   return { headers, keys, rows };
+}
+
+/** `"a,b"` → `a,b` (칸 전체를 감싼 따옴표만, `""` 는 `"` 하나로) */
+function unquote(cell: string): string {
+  return cell.length >= 2 && cell.startsWith('"') && cell.endsWith('"') ? cell.slice(1, -1).replace(/""/g, '"') : cell;
 }
 
 export function stripBom(text: string): string {
