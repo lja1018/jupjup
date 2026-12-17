@@ -197,6 +197,8 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   const shown = new Set(groups.flatMap((g) => g.hits.map((h) => `${g.quality}:${h.rule.id}`)));
   const qualities = query.quality ? [query.quality] : ITEM_QUALITIES;
   for (const item of items) {
+    // "유니크 툼 원드" = 그 베이스의 유니크만. 다른 베이스의 유니크(뼈그늘)를 노린 규칙은 덧붙이지 않는다
+    if (query.quality === 'unique' && item.kind === 'base' && uniques.some((u) => u.kind === 'unique' && u.baseCode === item.code)) continue;
     for (const quality of qualities) {
       const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
       // 에테도 옵션의 하나: "에테" 를 안 써도 에테 조건 규칙을 보여 준다 (조건에 "+ 에테" 로 표시)

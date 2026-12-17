@@ -175,6 +175,18 @@ describe('베이스 이름·약어로 그 베이스의 유니크 찾기', () => 
       for (const u of all.filter((x) => x.baseCode === b.code)) expect(found.has(u.key), `${b.name.ko} → ${u.name.ko}`).toBe(true);
     }
   });
+  it('모든 베이스: 유니크를 붙이면 그 베이스의 유니크만 (다른 베이스의 유니크를 노린 규칙도 빼고)', () => {
+    const own = new Set((catalog.data.uniques ?? []).filter((u) => u.kind === 'unique' && u.spawnable).map((u) => u.baseCode));
+    const wrong: string[] = [];
+    for (const b of catalog.data.bases.filter((x) => x.spawnable && !x.quest && own.has(x.code))) {
+      const r = quickAppraise(catalog, userRules, `유니크 ${b.name.ko}`);
+      if (r.items.some((i) => i.kind === 'type')) continue;
+      if (!r.groups.length || r.groups.some((g) => !g.unique)) wrong.push(b.name.ko);
+    }
+    expect(wrong).toEqual([]);
+    expect(names('유닉 툼 원드')).toEqual(['레오릭 왕의 팔/unique']);
+    expect(names('툼 원드')).toContain('툼 원드/unique');
+  });
   it('유니크에 보인 규칙은 베이스에서 되풀이하지 않는다', () => {
     expect(names('유니크 라이트 건틀릿')).toEqual(['마수/unique']);
     expect(names('라이트 건틀릿').filter((n) => n.endsWith('/unique'))).toEqual(['마수/unique']);
