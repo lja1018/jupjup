@@ -41,7 +41,8 @@ describe('줄임말 검색', () => {
     expect(found('상악')).toEqual(['클로/magic: 상악', '허리띠/crafted: 상악 벨트']);
     expect(found('네크 광패아뮬')).toEqual(['목걸이/crafted: 광패아뮬 · 네크']);
     expect(found('드라마')).toEqual(['클로/normal: 드라마 클러']);
-    expect(found('크랩 ㅅㅇㅂㅌ')).toEqual(['허리띠/crafted: 상악 벨트']);
+    // 초성이 베이스 약어 '스웹벨트'(스파이더웹 새시)와 같아 그쪽이 먼저 잡힌다 (2026-12-17 약어 등록 뒤)
+    expect(found('크랩 ㅅㅇㅂㅌ')).toEqual(['스파이더웹 새시/crafted: ']);
   });
 
   it('등급을 함께 쓰면 그 등급만', () => {

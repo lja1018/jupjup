@@ -17,7 +17,7 @@ export interface TermsData {
   runewords: Record<string, string[]>;
   uniques: Record<string, string[]>;
   sets: Record<string, string[]>;
-  stats: { term: string; meaning: string; stats: { stat: string; param?: number }[] }[];
+  stats: { term: string; meaning?: string; stats: { stat: string; param?: number }[] }[];
 }
 
 export const TERMS: TermsData = data;

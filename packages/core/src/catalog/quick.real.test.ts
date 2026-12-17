@@ -200,7 +200,7 @@ describe('베이스 이름·약어로 그 베이스의 유니크 찾기', () => 
     expect(names('유닉 할리퀸')).toEqual(['할리퀸 관모/unique']);
     expect(names('유닉 메피장')).toEqual(['마수/unique']);
     expect(names('유닉 그리폰')).toEqual(['그리폰의 눈/unique']);
-    expect(uniques('유닉 메쉬').sort()).toEqual(['비단매듭', '어스름의 덫', '장대막이']);
+    expect(uniques('유닉 메쉬').sort()).toEqual(['거미 그물띠', '비단매듭', '어스름의 덫', '장대막이']); // 거미 그물띠 = 약어 '아라크니드 메쉬'
   });
 });
 

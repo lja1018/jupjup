@@ -22,7 +22,7 @@ export const STAT_ALIASES: Record<string, StatAlias> = {
   item_fasterattackrate: { label: { ko: '공격 속도', en: 'Increased Attack Speed' }, aliases: ['공속', 'ias'] },
   item_fastercastrate: { label: { ko: '시전 속도', en: 'Faster Cast Rate' }, aliases: ['패캐', '캐속', 'fcr'] },
   item_fastergethitrate: { label: { ko: '타격 회복 속도', en: 'Faster Hit Recovery' }, aliases: ['패힛', 'fhr'] },
-  item_fasterblockrate: { label: { ko: '막기 속도', en: 'Faster Block Rate' }, aliases: ['패블', 'fbr'] },
+  item_fasterblockrate: { label: { ko: '막기 속도', en: 'Faster Block Rate' }, aliases: ['fbr'] },
   item_fastermovevelocity: { label: { ko: '달리기/걷기 속도', en: 'Faster Run/Walk' }, aliases: ['이속', 'frw'] },
   maxhp: { label: { ko: '생명력', en: 'Life' }, aliases: ['라이프', '피', 'life', 'hp'] },
   maxmana: { label: { ko: '마나', en: 'Mana' }, aliases: ['mana', 'mp'] },
