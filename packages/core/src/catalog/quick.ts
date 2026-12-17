@@ -127,7 +127,7 @@ export interface QuickResult {
  * 키워드 → 아이템 × 등급별 성립 규칙.
  * 등급을 안 쓰면 모든 등급을 보고 쓸모있는 것이 있는 등급만 남긴다. 등급을 쓰면 없어도 빈 그룹을 남긴다.
  * 아이템 이름이 아니면 줄임말("상악벨트")로 보고 그 이름이 적힌 규칙만 모은다 (alias-search.ts).
- * "에테" 를 쓰면 에테리얼 전용 규칙도 포함, 안 쓰면 에테리얼 전용 규칙은 뺀다 (노멀 베이스 감정에서 에테 여부가 갈림).
+ * "에테" 는 검색어에서 떼어 낼 뿐 결과는 같다 — 에테도 옵션의 하나라 안 써도 에테 조건 규칙을 보여 준다 (조건에 "+ 에테" 로 표시).
  */
 export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, opts: { itemLimit?: number } = {}): QuickResult {
   const query = parseKeywords(input);
@@ -153,8 +153,10 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
     }
   }
   // 규칙(값어치 정보)이 등록된 아이템 먼저 ("그리스" → 그리스월드의 명예가 맨 위)
-  const ruleCount = (u: UniqueItemRecord) => expandRules(rules).filter((r) => r.target.items?.includes(u.key) && (!r.target.qualities || r.target.qualities.includes(u.kind))).length;
-  uniques = [...uniques].sort((a, b) => ruleCount(b) - ruleCount(a));
+  // 개수는 정렬 전에 한 번씩만 센다 (비교할 때마다 규칙 전체를 훑지 않게)
+  const expanded = expandRules(rules);
+  const counts = new Map(uniques.map((u) => [u, expanded.filter((r) => r.target.items?.includes(u.key) && (!r.target.qualities || r.target.qualities.includes(u.kind))).length]));
+  uniques = [...uniques].sort((a, b) => counts.get(b)! - counts.get(a)!);
   const aliasGroups: QuickGroup[] = aliases.flatMap((a) => {
     const res = appraise(catalog, a.rules, { ...(a.item.kind === 'base' ? { baseCode: a.item.code } : { typeCode: a.item.code }), quality: a.quality });
     const hits = res.rules.filter((r) => r.check.ok);
@@ -176,7 +178,7 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
       const ok = applicable.filter((r) => r.check.ok);
       // 같은 조건의 일반 규칙(엘리트 무기 에테 6솟)과 특정 베이스 규칙(콜블 에테 6솟 · 죽숨)이 함께 걸리면 특정 쪽만
       const specific = (r: AppraisedRule) => (r.rule.target.bases?.length || r.rule.target.items?.length ? 1 : 0) + (r.rule.use ? 1 : 0);
-      const sameKey = (r: AppraisedRule) => [...conditionKeys(r.rule)].sort().join('|');
+      const sameKey = (r: AppraisedRule) => conditionSignature(r.rule);
       const hits = ok.filter((r) => !ok.some((o) => o !== r && sameKey(o) === sameKey(r) && specific(o) > specific(r)));
       if (hits.length || query.quality) groups.push({ item, quality, hits, ruleCount: applicable.length, types: res.possible.types });
     }
@@ -209,8 +211,24 @@ const TIER_RANK = { S: 0, A: 1, B: 2 } as const;
  */
 export const conditionKey = (w: ModCondition): string => JSON.stringify([w.stat, w.param, w.min, w.max, w.best, w.sumStats, w.sumMinCount, w.chance]);
 
-/** 규칙 조건을 비교용 키 집합으로 (옵션 + 소켓·에테·방어·대상 아이템) */
+const keysMemo = new WeakMap<Rule, Set<string>>();
+const signatureMemo = new WeakMap<Rule, string>();
+
+/** 규칙 조건을 비교용 키 집합으로 (옵션 + 소켓·에테·방어·대상 아이템). 규칙마다 한 번만 만든다 — 결과는 고쳐 쓰지 않는다 */
 function conditionKeys(r: Rule): Set<string> {
+  let keys = keysMemo.get(r);
+  if (!keys) keysMemo.set(r, (keys = makeConditionKeys(r)));
+  return keys;
+}
+
+/** 조건이 같은 규칙인지 비교하는 문자열 (키 집합을 정렬해 이은 것) */
+function conditionSignature(r: Rule): string {
+  let sig = signatureMemo.get(r);
+  if (sig === undefined) signatureMemo.set(r, (sig = [...conditionKeys(r)].sort().join('|')));
+  return sig;
+}
+
+function makeConditionKeys(r: Rule): Set<string> {
   const keys = r.wanted.map(conditionKey);
   if (r.sockets) keys.push(`sockets:${r.sockets.min}-${r.sockets.max}${r.sockets.orNone ? ':none' : ''}`);
   if (r.target.ethereal) keys.push('eth');
