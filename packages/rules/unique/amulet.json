@@ -1,0 +1,24 @@
+[
+  {
+    "id": "unique-amulet-mara",
+    "target": { "types": ["amul"], "qualities": ["unique"], "items": ["Mara's Kaleidoscope"] },
+    "wanted": [],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 30, "best": 30 },
+              { "stat": "lightresist", "min": 30, "best": 30 },
+              { "stat": "coldresist", "min": 30, "best": 30 },
+              { "stat": "poisonresist", "min": 30, "best": 30 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
