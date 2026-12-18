@@ -19,7 +19,7 @@ import {
   type PossibleAffix,
   type Rule,
 } from '@jupjup/core';
-import { appraiseScreen, copyName, traderieActions, type TraderieFilter } from '@jupjup/ui-core';
+import { appraiseScreen, copyName, traderieActions, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
 import { PinnedNote } from './PinnedNote';
 import { useEffect, useMemo, useState } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
@@ -30,7 +30,7 @@ const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
 import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t, uniqueSummary } from '../format';
 import { Copyable } from '../Copyable';
-import { CraftCard, ItemCard, OpenLinks, QualityBadge, RunewordCard } from './ResultCards';
+import { CraftCard, ItemCard, OpenLinks, QualityBadge, RuneCard, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
   types: string[];
@@ -60,19 +60,6 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
   const quick = useMemo(() => quickAppraise(catalog, rules, query), [query, rules]);
   // 화면 구성 (룬워드 → 아이템 × 등급별 규칙 묶음) — Raycast 와 같은 레이아웃
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, quick, traderie }), [query, rules, mode, quick, traderie]);
-  const runewords = screen.groups.filter((g) => g.kind === 'runewords').flatMap((g) => g.items);
-  const groups = screen.groups.filter((g) => g.kind === 'item');
-  // 크래프트 조합법 — 계열 이름을 다 쓰면 맨 앞, 아니면 맨 뒤 (순서는 ui-core 가 정한다)
-  const crafts = screen.groups.find((g) => g.kind === 'crafts');
-  const craftCards = crafts && (
-    <div className="quick">
-      <h3>{crafts.header.title}</h3>
-      {crafts.items.map((x) => (
-        <CraftCard key={x.key} item={x} />
-      ))}
-    </div>
-  );
-  const craftsFirst = screen.groups[0] === crafts;
   const found = useMemo(() => (quick.query.text ? searchItems(catalog, quick.query.text) : []), [quick.query.text]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
@@ -149,6 +136,38 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
     );
   };
 
+  /** 결과 묶음 하나 → 카드 */
+  const groupCards = (g: ResultGroup) => {
+    if (g.kind === 'item') {
+      const sel = g.actions.some((a) => a.id === 'select' && item?.kind === a.payload.item.kind && item.code === a.payload.item.code && quality === a.payload.quality);
+      return (
+        <ItemCard
+          group={g}
+          selected={sel}
+          onSelect={(s) => {
+            setItem(s.item);
+            setQuality(s.quality);
+          }}
+        />
+      );
+    }
+    const Card = { runes: RuneCard, runewords: RunewordCard, crafts: CraftCard }[g.kind];
+    return (
+      <>
+        {/* 룬워드 이름으로 찾은 묶음은 카드만으로 알아볼 수 있어 제목을 안 붙인다 */}
+        {(g.kind === 'crafts' || g.header.subtitle) && (
+          <h3>
+            {g.header.title} {g.header.subtitle}
+          </h3>
+        )}
+        {g.empty && <p className="muted">{g.empty.description}</p>}
+        {g.items.map((x) => (
+          <Card key={x.key} item={x} />
+        ))}
+      </>
+    );
+  };
+
   return (
     <main className="layout">
       <section className="panel">
@@ -157,33 +176,12 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
           <label>등급 + 아이템 (예: 매직 모너크, 레어 반지, 노멀 에테 콜로서스 블레이드)</label>
           <input autoFocus placeholder="매직 모너크" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
-        {craftsFirst && craftCards}
-        {runewords.length > 0 && (
-          <div className="quick">
-            {runewords.map((x) => (
-              <RunewordCard key={x.key} item={x} />
-            ))}
+        {/* 묶음 순서는 ui-core 가 정한다 */}
+        {screen.groups.map((g) => (
+          <div key={g.key} className="quick">
+            {groupCards(g)}
           </div>
-        )}
-        {groups.length > 0 && (
-          <div className="quick">
-            {groups.map((g) => {
-              const sel = g.actions.some((a) => a.id === 'select' && item?.kind === a.payload.item.kind && item.code === a.payload.item.code && quality === a.payload.quality);
-              return (
-                <ItemCard
-                  key={g.key}
-                  group={g}
-                  selected={sel}
-                  onSelect={(s) => {
-                    setItem(s.item);
-                    setQuality(s.quality);
-                  }}
-                />
-              );
-            })}
-          </div>
-        )}
-        {!craftsFirst && craftCards}
+        ))}
         {screen.empty && quick.query.text && quick.items.length === 0 && (
           <p className="muted">
             {screen.empty.title} {screen.empty.description}

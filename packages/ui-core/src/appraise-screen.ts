@@ -7,6 +7,7 @@ import {
   quickAppraise,
   searchCraftRecipes,
   aliasCraftRecipes,
+  searchRunes,
   searchRunewords,
   type Catalog,
   type DisplayMode,
@@ -20,6 +21,7 @@ import {
 import type { RunewordRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
 import { craftRecipeGroup } from './craft-recipes';
+import { withRuneGroups } from './rune-groups';
 import { tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
@@ -70,7 +72,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   const quick = input.quick ?? quickAppraise(catalog, rules, query);
   const runewords = searchRunewords(catalog, query).slice(0, 8);
 
-  const groups: ResultGroup[] = [];
+  let groups: ResultGroup[] = [];
   if (runewords.length) {
     groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
@@ -79,6 +81,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
   const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
   if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
+  const runes = searchRunes(catalog, query);
+  if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
 
   const empty: EmptyState | undefined = groups.length
     ? undefined
