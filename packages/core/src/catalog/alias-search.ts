@@ -77,7 +77,7 @@ function splitType(catalog: Catalog, text: string): { head: string; types: strin
 }
 
 /** 용어집의 옵션 은어가 가리키는 옵션을 규칙이 모두 요구하는지 ("지증속" → 증뎀 + 공속) */
-function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
+export function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
   const q = squash(text);
   const terms = GLOSSARY.filter(
     (g) =>
@@ -94,7 +94,7 @@ function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
 }
 
 /** 규칙 대상 → 화면에 보일 아이템. 베이스가 하나면 그 베이스, 아니면 종류. within = 이 종류(하위 포함)로 좁힘 */
-function ruleItems(catalog: Catalog, rule: Rule, within?: string[]): ItemSearchResult[] {
+export function ruleItems(catalog: Catalog, rule: Rule, within?: string[]): ItemSearchResult[] {
   const { bases, types = [] } = rule.target;
   const only = bases?.length === 1 ? catalog.base(bases[0]!) : undefined;
   if (only) {

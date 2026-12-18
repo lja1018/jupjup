@@ -116,7 +116,10 @@ function closeNames(catalog: Catalog, rules: Rule[], text: string): string[] {
 /** 결과가 없는 검색어 → 대신 찾아볼 검색어 (가까운 것 먼저, 최대 MAX_SUGGESTIONS 개). 등급·에테 단어는 앞에 남긴다 */
 export function suggestQueries(catalog: Catalog, rules: Rule[], input: string): string[] {
   const clean = stripPunctuation(input);
-  const finds = (q: string) => !searchAppraise(catalog, rules, q).notFound;
+  const finds = (q: string) => {
+    const { notFound, quick } = searchAppraise(catalog, rules, q);
+    return !notFound && !quick.combined; // 조건 + 아이템으로 알아듣기만 하고 맞는 규칙이 없는 것은 제안하지 않는다
+  };
   const converted = fromEnglishKeys(clean);
   if (converted && finds(converted)) return [converted];
 

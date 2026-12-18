@@ -8,6 +8,8 @@ import type { ItemQuality } from './possible';
 import { searchItems, typeLabel, TYPE_ALIASES, TYPE_LABELS_KO, baseAliases, type ItemSearchResult } from './type-labels';
 import { squash } from '../i18n/text';
 import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
+import { combinedSearch } from './combined-search';
+import { searchCraftRecipes } from './craft-search';
 import { splitCraftFamily } from './crafts';
 import { isRunewordName, searchRunewords } from './runewords';
 import { matchesQuery } from '../i18n/search';
@@ -76,7 +78,7 @@ export function parseKeywords(input: string): KeywordQuery {
 const isExactItem = (f: ItemSearchResult, text: string): boolean => squash(f.code) === squash(text) || isNamedItem(f, text);
 
 /** 검색어가 아이템 이름(또는 별칭)과 정확히 같은지. 베이스 별칭에 섞여 있는 코드는 이름으로 치지 않는다 */
-function isNamedItem(f: ItemSearchResult, text: string): boolean {
+export function isNamedItem(f: ItemSearchResult, text: string): boolean {
   const q = squash(text);
   return (
     squash(f.label.ko) === q || squash(f.label.en) === q || (f.kind === 'type' && (TYPE_ALIASES[f.code] ?? []).some((a) => squash(a) === q)) ||
@@ -154,7 +156,7 @@ export function subtypesWithRules(catalog: Catalog, rules: Rule[], typeCode: str
  * 이름이 같은 종류(클로 h2h·h2h2)는 등급마다 한 묶음으로 — 같은 제목이 두 번 나오지 않게. 좁은 종류를 남기고 규칙은 합친다.
  * 합쳤으면 true
  */
-function mergeSameName(catalog: Catalog, groups: QuickGroup[], g: QuickGroup): boolean {
+export function mergeSameName(catalog: Catalog, groups: QuickGroup[], g: QuickGroup): boolean {
   const i = groups.findIndex((o) => o.item.kind === 'type' && g.item.kind === 'type' && o.quality === g.quality && !!o.item.label.ko && o.item.label.ko === g.item.label.ko);
   if (i < 0) return false;
   const old = groups[i]!;
@@ -251,6 +253,8 @@ export interface QuickResult {
   query: KeywordQuery;
   items: ItemSearchResult[];
   groups: QuickGroup[];
+  /** 조건 + 아이템으로 알아들었지만 맞는 규칙이 없음 ("6솟 모너크"): items = 그 아이템, conditions = 알아들은 조건 낱말 */
+  combined?: { conditions: string[] };
 }
 
 /**
@@ -262,6 +266,16 @@ export interface QuickResult {
  * "에테" 는 검색어에서 떼어 낼 뿐 결과는 같다 — 에테도 옵션의 하나라 안 써도 에테 조건 규칙을 보여 준다 (조건에 "+ 에테" 로 표시).
  */
 export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, opts: { itemLimit?: number } = {}): QuickResult {
+  const direct = searchDirect(catalog, rules, input, opts);
+  // 아무것도 못 찾은 검색어만 조건 + 아이템으로 나눠 본다 ("쌍패 모너크", "콜블 6솟"). 룬워드·크래프트 조합법이 나오는 검색어는 그대로
+  if (direct.groups.length || direct.items.length || searchRunewords(catalog, input).length) return direct;
+  const crafts = searchCraftRecipes(catalog, input);
+  if (crafts.recipes.length || crafts.missing) return direct;
+  return combinedSearch(catalog, rules, direct.query, (text) => searchDirect(catalog, rules, text, opts)) ?? direct;
+}
+
+/** 검색어 전체를 아이템·세트·유니크·규칙 이름 하나로 보는 검색 */
+function searchDirect(catalog: Catalog, rules: Rule[], input: string, opts: { itemLimit?: number }): QuickResult {
   const query = parseKeywords(input);
   if (!query.text) return { query, items: [], groups: [] };
   let groups: QuickGroup[] = [];
