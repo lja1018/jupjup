@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bundledCatalog } from '../bundled';
 import { storedRules, userRules } from '../rules/load-rules.test-helper';
 import { pickItems, quickAppraise, splitTypes } from './quick';
-import { runewordAliases, searchRunewords } from './runewords';
+import { runewordAliases, runewordBaseRules, searchRunewords } from './runewords';
 import { TYPE_ALIASES, TYPE_LABELS_KO } from './type-labels';
 
 const catalog = bundledCatalog();
@@ -72,6 +72,35 @@ describe('줄임말 검색', () => {
     expect(search('앰플').groups.length).toBeGreaterThan(0);
     // "이 중 하나"·대표 옵션만 적힌 용어는 엉뚱한 규칙을 보이지 않는다
     expect([found('단일저항'), found('크루얼 퀴크니스')]).toEqual([[], []]);
+  });
+});
+
+describe('룬워드 이름·약어 + 종류', () => {
+  it('규칙 use 에 안 적힌 이름도 적힌 이름과 같은 결과', () => {
+    const same: [string, string[]][] = [
+      ['영혼 방패', ['스피릿 방패', '스피리트 방패', 'Spirit 방패', '스피릿방패']],
+      ['영혼 검', ['스피릿 검', '스피릿 소드']],
+      ['수수께끼 갑옷', ['에니그마 갑옷', '이니그마 갑옷']],
+      ['무공 미늘창', ['무한 미늘창', '인피 폴암']],
+      ['노멀 영혼 방패', ['노멀 스피릿 방패']],
+    ];
+    for (const [q, others] of same) {
+      expect(found(q).length, q).toBeGreaterThan(0);
+      for (const o of others) expect(found(o), o).toEqual(found(q));
+    }
+  });
+  it('뼈대 규칙이 있는 룬워드는 어느 이름으로 찾아도 결과가 같다', () => {
+    const types = ['방패', '검', '갑옷', '폴암', '활', '도끼', '뚜껑', '지팡이'];
+    const runewords = (catalog.data.runewords ?? []).filter((rw) => runewordBaseRules(rw, storedRules).length);
+    expect(runewords.length).toBeGreaterThan(20);
+    const different = runewords.flatMap((rw) =>
+      types.flatMap((type) => {
+        const want = JSON.stringify(found(`${rw.name.ko} ${type}`));
+        return [rw.name.en, ...runewordAliases(rw)].filter((n) => JSON.stringify(found(`${n} ${type}`)) !== want).map((n) => `${n} ${type}`);
+      }),
+    );
+    // 다른 아이템 이름과 겹치는 것: "죽음 검" = 죽음 세트의 검(죽음의 손길), "드림 지팡이" ⊂ 호라드림 지팡이
+    expect(different).toEqual(['Death 검', '드림 지팡이']);
   });
 });
 

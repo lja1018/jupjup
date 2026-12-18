@@ -132,7 +132,7 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
   return (
     <List.Item
       key={x.key}
-      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : group.kind === 'crafts' ? { icon: Icon.Hammer } : {})}
+      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : group.kind === 'runes' ? { icon: Icon.CircleFilled } : group.kind === 'crafts' ? { icon: Icon.Hammer } : {})}
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}

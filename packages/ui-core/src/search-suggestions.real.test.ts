@@ -18,6 +18,9 @@ describe('바로 결과가 나오는 것', () => {
   });
   it('앞뒤 문장 부호', () => {
     for (const q of ['모너크.', '모너크?', '"모너크"', '“모너크”']) expect(screen(q).groups, q).toEqual(screen('모너크').groups);
+    for (const q of ['벡스 룬?', '"벡스"']) expect(screen(q).groups, q).toEqual(screen('벡스').groups);
+    // 룬워드 이름이 정확히 맞으면 맨 앞이라는 순서도 같게
+    expect(screen('수수께끼!').groups).toEqual(screen('수수께끼').groups);
     for (const q of ['"매직 모너크"', '매직 "모너크"', '모너크, 매직']) expect(screen(q).groups, q).toEqual(screen('매직 모너크').groups);
   });
   it('전부터 결과가 있던 검색어는 그대로: 계열 이름 + 초성 부위는 조합법만 (블러드 스피리트가 덧붙지 않음)', () => {
@@ -37,6 +40,7 @@ describe('결과가 없을 때의 제안', () => {
   it('영문 자판으로 친 한글 (약어·오타 포함)', () => {
     expect(suggested('ahsjzm')).toEqual(['모너크']);
     expect(suggested('zhfqmf')).toEqual(['콜블']);
+    expect(suggested('qprtm')).toEqual(['벡스']);
     expect(suggested('ahskzm')).toEqual(['모너크']);
   });
   it('등급은 앞에 남기고, 등급이 없는 룬워드는 이름만', () => {

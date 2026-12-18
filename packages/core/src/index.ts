@@ -26,6 +26,7 @@ export * from './rules/notes';
 export * from './catalog/quick';
 export * from './rules/short-labels';
 export * from './catalog/runewords';
+export * from './catalog/rune-search';
 export * from './catalog/defense';
 export * from './catalog/crafts';
 export * from './catalog/craft-search';

@@ -204,6 +204,33 @@ export function CraftCard({ item }: { item: ResultItem }) {
   );
 }
 
+/** 룬 카드: 이름·룬워드 수 / 방어구에 박았을 때의 옵션 (투구·갑옷과 방패가 다르면 따로) / 참고 */
+export function RuneCard({ item }: { item: ResultItem }) {
+  return (
+    <div className="card runeword">
+      <b><Copyable text={section(item.detail, 'name')?.rows[0]?.copy ?? item.title}>{item.title}</Copyable></b> <span className="muted">{item.subtitle}</span>{' '}
+      {item.accessories.map((x) => (
+        <TagSpan key={x.text} tag={x} />
+      ))}
+      {item.detail
+        .filter((s) => s.role === 'options')
+        .map((s) => (
+          <Fragment key={s.note}>
+            <div className="muted">
+              {s.title} ({s.note})
+            </div>
+            <TooltipLines s={s} />
+          </Fragment>
+        ))}
+      {section(item.detail, 'notes')?.rows.map((r) => (
+        <div key={r.text} className="hint">
+          {r.text}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** 룬워드 카드: 이름·소켓·종류·패치 / 룬 / 옵션 / 뼈대 */
 export function RunewordCard({ item }: { item: ResultItem }) {
   const [socket, ...types] = section(item.detail, 'sockets')?.rows[0]?.tags ?? [];

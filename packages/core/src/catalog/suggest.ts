@@ -6,7 +6,7 @@ import { searchAppraise, stripPunctuation } from './appraise-search';
 import type { Catalog } from './catalog';
 import { CRAFT_FAMILIES, CRAFT_FAMILY_NAMES } from './crafts';
 import { ETHEREAL_KEYWORDS, parseKeywords, QUALITY_KEYWORDS } from './quick';
-import { runewordAliases } from './runewords';
+import { runeName, runewordAliases } from './runewords';
 import { baseAliases, TYPE_ALIASES, TYPE_LABELS_KO, typeLabel } from './type-labels';
 import { uniqueAliases } from './unique-search';
 
@@ -62,6 +62,10 @@ function gameNames(catalog: Catalog): Candidate[] {
     if (!b.spawnable || b.quest || !affixable(b.type)) continue;
     names.push(b.name.ko, b.name.en);
     aliases.push(...baseAliases(b.code, b.name).filter((a) => a !== b.code));
+  }
+  for (const r of catalog.data.runes ?? []) {
+    const name = runeName(catalog, r.code);
+    names.push(name.ko, name.en);
   }
   for (const r of catalog.data.runewords ?? []) {
     names.push(r.name.ko, r.name.en);
