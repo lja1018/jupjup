@@ -73,10 +73,20 @@ export function searchItems(catalog: Catalog, query: string, limit = 30): ItemSe
   // 베이스 이름이 맞거나, 종류가 맞은 베이스 (예: '단검' → 대거·더크…)
   for (const b of catalog.data.bases) {
     if (!b.spawnable || b.quest || !affixable(b.type)) continue;
+    if (sameAsMatchedAncestor(catalog, b.type, b.name, out)) continue;
     // 코드는 전체가 같을 때만 — 일부만 맞춰 보면 영문 약어가 엉뚱한 베이스에 걸린다 ("mf" → 메이트리어컬 재벌린 amf)
     if (matchedTypes.has(b.type) || b.code === q || matchesQuery(b.name, query, baseNicknames(b.code, b.name))) {
       out.push({ kind: 'base', code: b.code, label: b.name, typeCode: b.type });
     }
   }
   return out.slice(0, limit);
+}
+
+/**
+ * 이미 잡힌 상위 종류와 이름이 같은 하위 종류 베이스 — 따로 보이면 같은 이름이 두 벌 나온다.
+ * 예: '주얼' 종류(jewl) + 워록 확장 거대 주얼 베이스(cjw, 종류 cjwl ⊂ jewl). 게임 문자열에 cjw 이름이 따로 없어 이름도 '주얼'
+ */
+function sameAsMatchedAncestor(catalog: Catalog, typeCode: string, name: LocalizedText, found: ItemSearchResult[]): boolean {
+  const ancestors = catalog.itemType(typeCode)?.ancestors ?? [];
+  return found.some((f) => f.kind === 'type' && ancestors.includes(f.code) && f.label.ko === name.ko && f.label.en === name.en);
 }

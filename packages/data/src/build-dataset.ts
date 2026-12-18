@@ -7,6 +7,7 @@ import { transformGamble } from './transform/gamble.ts';
 import { createContext } from './transform/context.ts';
 import { transformQualityItems } from './transform/quality-items.ts';
 import { transformUniqueItems } from './transform/uniques.ts';
+import { transformRunes } from './transform/runes.ts';
 import { transformRunewords } from './transform/runewords.ts';
 import { transformItemTypes } from './transform/item-types.ts';
 import { deriveSkillTabs, transformItemSkills, transformSkills } from './transform/skills.ts';
@@ -26,7 +27,7 @@ export const EXCEL_FILES = [
 ] as const;
 
 /** 있으면 읽는 excel 파일 (패치에 따라 없을 수 있음) */
-export const OPTIONAL_EXCEL_FILES = ['propertygroups', 'skills', 'skilldesc', 'automagic', 'uniqueitems', 'setitems', 'qualityitems', 'runes', 'cubemain', 'gamble', 'difficultylevels'] as const;
+export const OPTIONAL_EXCEL_FILES = ['propertygroups', 'skills', 'skilldesc', 'automagic', 'uniqueitems', 'setitems', 'qualityitems', 'runes', 'gems', 'cubemain', 'gamble', 'difficultylevels'] as const;
 
 export type ExcelFileName = (typeof EXCEL_FILES)[number] | (typeof OPTIONAL_EXCEL_FILES)[number];
 
@@ -90,6 +91,7 @@ export function buildDataset(input: RawInput): Dataset {
   ];
 
   const runewords = input.excel.runes === undefined ? [] : transformRunewords(t('runes'), ctx);
+  const runes = input.excel.gems === undefined ? [] : transformRunes(t('gems'));
 
   const crafts = input.excel.cubemain === undefined ? [] : transformCrafts(t('cubemain'));
   const gamble = transformGamble(
@@ -153,6 +155,11 @@ export function buildDataset(input: RawInput): Dataset {
       else if (!propCodes.has(m.property)) ctx.warn(`crafts: ${c.id} 의 속성 "${m.property}" 없음`);
     }
   }
+  for (const r of runes) {
+    for (const m of [...r.armorMods, ...r.shieldMods]) {
+      if (!propCodes.has(m.property)) ctx.warn(`runes: ${r.code} 의 속성 "${m.property}" 없음`);
+    }
+  }
   for (const code of gamble.baseCodes) {
     if (!baseCodes.has(code)) ctx.warn(`gamble: 베이스 "${code}" 없음`);
   }
@@ -198,6 +205,7 @@ export function buildDataset(input: RawInput): Dataset {
         skillTabs: skillTabs.length,
         uniques: uniques.length,
         runewords: runewords.length,
+        runes: runes.length,
         crafts: crafts.length,
         gamble: gamble.baseCodes.length,
         strings: Object.keys(stringsRecord).length,
@@ -215,6 +223,7 @@ export function buildDataset(input: RawInput): Dataset {
     skillTabs,
     uniques,
     runewords,
+    runes,
     crafts,
     gamble,
     strings: stringsRecord,

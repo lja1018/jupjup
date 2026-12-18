@@ -1,0 +1,573 @@
+[
+  {
+    "code": "r01",
+    "armorMods": [
+      {
+        "property": "light",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "ac",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "light",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "ac",
+        "min": 15,
+        "max": 15
+      }
+    ]
+  },
+  {
+    "code": "r02",
+    "armorMods": [
+      {
+        "property": "stamdrain",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "block",
+        "min": 7,
+        "max": 7
+      }
+    ]
+  },
+  {
+    "code": "r03",
+    "armorMods": [
+      {
+        "property": "mana-kill",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "mana-kill",
+        "min": 2,
+        "max": 2
+      }
+    ]
+  },
+  {
+    "code": "r04",
+    "armorMods": [
+      {
+        "property": "ac-miss",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "ac-miss",
+        "min": 30,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "code": "r05",
+    "armorMods": [
+      {
+        "property": "regen-mana",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "regen-mana",
+        "min": 15,
+        "max": 15
+      }
+    ]
+  },
+  {
+    "code": "r06",
+    "armorMods": [
+      {
+        "property": "dmg-to-mana",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "dmg-to-mana",
+        "min": 15,
+        "max": 15
+      }
+    ]
+  },
+  {
+    "code": "r07",
+    "armorMods": [
+      {
+        "property": "res-pois",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-pois",
+        "min": 35,
+        "max": 35
+      }
+    ]
+  },
+  {
+    "code": "r08",
+    "armorMods": [
+      {
+        "property": "res-fire",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-fire",
+        "min": 35,
+        "max": 35
+      }
+    ]
+  },
+  {
+    "code": "r09",
+    "armorMods": [
+      {
+        "property": "res-ltng",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-ltng",
+        "min": 35,
+        "max": 35
+      }
+    ]
+  },
+  {
+    "code": "r10",
+    "armorMods": [
+      {
+        "property": "res-cold",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-cold",
+        "min": 35,
+        "max": 35
+      }
+    ]
+  },
+  {
+    "code": "r11",
+    "armorMods": [
+      {
+        "property": "thorns",
+        "min": 14,
+        "max": 14
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "thorns",
+        "min": 14,
+        "max": 14
+      }
+    ]
+  },
+  {
+    "code": "r12",
+    "armorMods": [
+      {
+        "property": "red-dmg",
+        "min": 7,
+        "max": 7
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "red-dmg",
+        "min": 7,
+        "max": 7
+      }
+    ]
+  },
+  {
+    "code": "r13",
+    "armorMods": [
+      {
+        "property": "balance2",
+        "min": 20,
+        "max": 20
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "block2",
+        "min": 20,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "code": "r14",
+    "armorMods": [
+      {
+        "property": "regen",
+        "min": 7,
+        "max": 7
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "regen",
+        "min": 7,
+        "max": 7
+      }
+    ]
+  },
+  {
+    "code": "r15",
+    "armorMods": [
+      {
+        "property": "ease",
+        "min": -15,
+        "max": -15
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "ease",
+        "min": -15,
+        "max": -15
+      }
+    ]
+  },
+  {
+    "code": "r16",
+    "armorMods": [
+      {
+        "property": "vit",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "vit",
+        "min": 10,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "code": "r17",
+    "armorMods": [
+      {
+        "property": "enr",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "enr",
+        "min": 10,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "code": "r18",
+    "armorMods": [
+      {
+        "property": "dex",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "dex",
+        "min": 10,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "code": "r19",
+    "armorMods": [
+      {
+        "property": "str",
+        "min": 10,
+        "max": 10
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "str",
+        "min": 10,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "code": "r20",
+    "armorMods": [
+      {
+        "property": "gold%",
+        "min": 50,
+        "max": 50
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "gold%",
+        "min": 50,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "code": "r21",
+    "armorMods": [
+      {
+        "property": "ac%",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "ac%",
+        "min": 30,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "code": "r22",
+    "armorMods": [
+      {
+        "property": "res-all",
+        "min": 15,
+        "max": 15
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-all",
+        "min": 22,
+        "max": 22
+      }
+    ]
+  },
+  {
+    "code": "r23",
+    "armorMods": [
+      {
+        "property": "red-mag",
+        "min": 7,
+        "max": 7
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "red-mag",
+        "min": 7,
+        "max": 7
+      }
+    ]
+  },
+  {
+    "code": "r24",
+    "armorMods": [
+      {
+        "property": "mag%",
+        "min": 25,
+        "max": 25
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "mag%",
+        "min": 25,
+        "max": 25
+      }
+    ]
+  },
+  {
+    "code": "r25",
+    "armorMods": [
+      {
+        "property": "res-pois-max",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-pois-max",
+        "min": 5,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "code": "r26",
+    "armorMods": [
+      {
+        "property": "res-fire-max",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-fire-max",
+        "min": 5,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "code": "r27",
+    "armorMods": [
+      {
+        "property": "res-cold-max",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-cold-max",
+        "min": 5,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "code": "r28",
+    "armorMods": [
+      {
+        "property": "res-ltng-max",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "res-ltng-max",
+        "min": 5,
+        "max": 5
+      }
+    ]
+  },
+  {
+    "code": "r29",
+    "armorMods": [
+      {
+        "property": "mana%",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "mana",
+        "min": 50,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "code": "r30",
+    "armorMods": [
+      {
+        "property": "red-dmg%",
+        "min": 8,
+        "max": 8
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "red-dmg%",
+        "min": 8,
+        "max": 8
+      }
+    ]
+  },
+  {
+    "code": "r31",
+    "armorMods": [
+      {
+        "property": "hp%",
+        "min": 5,
+        "max": 5
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "hp",
+        "min": 50,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "code": "r32",
+    "armorMods": [
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "code": "r33",
+    "armorMods": [
+      {
+        "property": "indestruct",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "shieldMods": [
+      {
+        "property": "indestruct",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  }
+]

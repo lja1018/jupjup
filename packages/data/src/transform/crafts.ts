@@ -1,9 +1,9 @@
 import type { CraftModRecord, CraftRecipeRecord, CubeInputRecord } from '../schema.ts';
 import { bool, int, numbered, optInt, optStr, str, type TsvTable } from '../tsv.ts';
 
-/** `"fhl,mag,upg"` → ['fhl', 'mag', 'upg'] (쉼표가 든 칸은 원본에 따옴표째 들어 있음) */
+/** `fhl,mag,upg` → ['fhl', 'mag', 'upg'] (원본의 감싼 따옴표는 parseTsv 가 벗김) */
 function tokens(cell: string): string[] {
-  return cell.replace(/"/g, '').split(',').map((x) => x.trim()).filter(Boolean);
+  return cell.split(',').map((x) => x.trim()).filter(Boolean);
 }
 
 function parseInput(cell: string): CubeInputRecord {
@@ -37,7 +37,7 @@ export function transformCrafts(table: TsvTable): CraftRecipeRecord[] {
     }
     const rec: CraftRecipeRecord = {
       id: `c${rowIndex}`,
-      description: str(row, 'description').replace(/^"|"$/g, ''),
+      description: str(row, 'description'),
       inputs: numbered(table, row, /^input (\d+)$/).map(parseInput),
       levelRatio: { character: int(row, 'plvl'), item: int(row, 'ilvl') },
       mods,

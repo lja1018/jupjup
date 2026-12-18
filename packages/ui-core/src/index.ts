@@ -13,4 +13,5 @@ export * from './language';
 export * from './traderie';
 export * from './gamble-screen';
 export * from './fcr-screen';
+export * from './defense-screen';
 export * from './update-notice';
