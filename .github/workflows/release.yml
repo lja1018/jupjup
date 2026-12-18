@@ -1,5 +1,5 @@
 # 릴리스 빌드.
-#   정식   = `v` + 루트 package.json 버전 태그를 푸시 → 빌드해서 GitHub 릴리스에 올린다
+#   정식   = main 의 커밋에 `v` + 루트 package.json 버전 태그를 푸시 → 빌드해서 GitHub 릴리스에 올린다
 #   시험용 = Actions 화면에서 직접 실행 → 같은 설정으로 빌드하고 실행 결과(artifact)로만 남긴다
 name: release
 
@@ -22,6 +22,15 @@ jobs:
           version="v$(jq -r .version package.json)"
           if [ "$GITHUB_REF_NAME" != "$version" ]; then
             echo "::error::태그 $GITHUB_REF_NAME 와 package.json 버전 $version 이 다릅니다"
+            exit 1
+          fi
+      # checkout 은 태그 커밋 하나만 받으므로 main 의 이력을 따로 받아서 비교한다
+      - name: 태그 커밋이 main 에 있는지 확인
+        if: github.event_name == 'push'
+        run: |
+          git fetch --no-tags --unshallow origin +refs/heads/main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor HEAD refs/remotes/origin/main; then
+            echo "::error::태그 $GITHUB_REF_NAME 의 커밋이 main 에 없습니다. main 에 머지한 커밋에 태그를 붙여 주세요"
             exit 1
           fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
