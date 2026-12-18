@@ -31,6 +31,11 @@ header.top .hold-language.active { background: var(--accent-bg); border-color: v
 header.top .spacer { flex: 1; }
 header.top .meta { color: var(--muted); font-size: 12px; }
 main.layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px 20px; align-items: start; }
+/* 좁은 화면 (웹 버전을 휴대폰으로 볼 때. 데스크톱 창은 최소 폭이 900px 이라 해당 없음) */
+@media (max-width: 700px) {
+  main.layout { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  main.layout table.affixes td { white-space: normal; overflow-wrap: anywhere; }
+}
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 .panel h2 { font-size: 15px; margin: 0 0 10px; }
 .panel h3 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); }
