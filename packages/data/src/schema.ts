@@ -299,6 +299,16 @@ export interface RunewordRecord {
   lastLadderSeason?: number;
 }
 
+/** game/<patch>/runes.json — Gems.txt 중 룬. 룬워드 mods 에는 룬 자체 옵션이 빠져 있어 따로 더해야 한다 */
+export interface RuneRecord {
+  /** misc 코드 (r01…) */
+  code: string;
+  /** helmMod — 투구·갑옷에 박았을 때 */
+  armorMods: AffixModRecord[];
+  /** shieldMod — 방패에 박았을 때 */
+  shieldMods: AffixModRecord[];
+}
+
 /** 큐브 재료 한 칸 (예: "fhl,mag,upg" → code fhl, qualifiers [mag, upg]) */
 export interface CubeInputRecord {
   /** 베이스 코드 또는 아이템 종류 코드 */
@@ -362,6 +372,7 @@ export interface Dataset {
   skillTabs: SkillTabRecord[];
   uniques: UniqueItemRecord[];
   runewords: RunewordRecord[];
+  runes: RuneRecord[];
   crafts: CraftRecipeRecord[];
   gamble: GambleRecord;
   strings: StringsRecord;
@@ -381,6 +392,7 @@ export const DATASET_FILES = {
   skillTabs: 'skill-tabs.json',
   uniques: 'uniques.json',
   runewords: 'runewords.json',
+  runes: 'runes.json',
   crafts: 'crafts.json',
   gamble: 'gamble.json',
   strings: 'strings.json',

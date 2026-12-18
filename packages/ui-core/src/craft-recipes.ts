@@ -5,7 +5,7 @@ import {
   craftMods,
   craftSlotType,
   CRAFT_FAMILY_NAMES,
-  flattenStats,
+  splitPicks,
   typeLabel,
   type Catalog,
   type DisplayMode,
@@ -62,7 +62,7 @@ export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: Disp
     const detail: Section[] = [
       { role: 'name', rows: [{ text: '조합법', value: title, copy: [family && copyName(CRAFT_FAMILY_NAMES[family], mode), slot && copyName(typeName(slot), mode)].filter(Boolean).join(' ') }] },
       { role: 'materials', rows },
-      { role: 'fixed', title: '고정 옵션', look: 'tooltip', rows: tooltip.lines(flattenStats(craftMods(catalog, recipe).map((m) => m.mod)), mode).map(tooltipRow) },
+      { role: 'fixed', title: '고정 옵션', look: 'tooltip', rows: tooltip.optionLines(splitPicks(craftMods(catalog, recipe).map((m) => m.mod)), mode).map(tooltipRow) },
     ];
     if (ambiguous) {
       const text = `무기 재료가 ${t(typeName(main!.code), mode)} 종류 전체인지 ${t(catalog.base(main!.code)!.name, mode)} 하나인지는 게임에서 확인 전`;

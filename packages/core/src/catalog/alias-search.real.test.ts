@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bundledCatalog } from '../bundled';
 import { storedRules, userRules } from '../rules/load-rules.test-helper';
 import { pickItems, quickAppraise, splitTypes } from './quick';
-import { runewordAliases, searchRunewords } from './runewords';
+import { runewordAliases, runewordBaseRules, searchRunewords } from './runewords';
 import { TYPE_ALIASES, TYPE_LABELS_KO } from './type-labels';
 
 const catalog = bundledCatalog();
@@ -41,7 +41,8 @@ describe('줄임말 검색', () => {
     expect(found('상악')).toEqual(['클로/magic: 상악', '허리띠/crafted: 상악 벨트']);
     expect(found('네크 광패아뮬')).toEqual(['목걸이/crafted: 광패아뮬 · 네크']);
     expect(found('드라마')).toEqual(['클로/normal: 드라마 클러']);
-    expect(found('크랩 ㅅㅇㅂㅌ')).toEqual(['허리띠/crafted: 상악 벨트']);
+    // 초성이 베이스 약어 '스웹벨트'(스파이더웹 새시)와 같아도 규칙 이름 초성이 먼저
+    expect(found('크랩 ㅅㅇㅂㅌ')[0]).toBe('허리띠/crafted: 상악 벨트');
   });
 
   it('등급을 함께 쓰면 그 등급만', () => {
@@ -74,11 +75,41 @@ describe('줄임말 검색', () => {
   });
 });
 
+describe('룬워드 이름·약어 + 종류', () => {
+  it('규칙 use 에 안 적힌 이름도 적힌 이름과 같은 결과', () => {
+    const same: [string, string[]][] = [
+      ['영혼 방패', ['스피릿 방패', '스피리트 방패', 'Spirit 방패', '스피릿방패']],
+      ['영혼 검', ['스피릿 검', '스피릿 소드']],
+      ['수수께끼 갑옷', ['에니그마 갑옷', '이니그마 갑옷']],
+      ['무공 미늘창', ['무한 미늘창', '인피 폴암']],
+      ['노멀 영혼 방패', ['노멀 스피릿 방패']],
+    ];
+    for (const [q, others] of same) {
+      expect(found(q).length, q).toBeGreaterThan(0);
+      for (const o of others) expect(found(o), o).toEqual(found(q));
+    }
+  });
+  it('뼈대 규칙이 있는 룬워드는 어느 이름으로 찾아도 결과가 같다', () => {
+    const types = ['방패', '검', '갑옷', '폴암', '활', '도끼', '뚜껑', '지팡이'];
+    const runewords = (catalog.data.runewords ?? []).filter((rw) => runewordBaseRules(rw, storedRules).length);
+    expect(runewords.length).toBeGreaterThan(20);
+    const different = runewords.flatMap((rw) =>
+      types.flatMap((type) => {
+        const want = JSON.stringify(found(`${rw.name.ko} ${type}`));
+        return [rw.name.en, ...runewordAliases(rw)].filter((n) => JSON.stringify(found(`${n} ${type}`)) !== want).map((n) => `${n} ${type}`);
+      }),
+    );
+    // 다른 아이템 이름과 겹치는 것: "죽음 검" = 죽음 세트의 검(죽음의 손길), "드림 지팡이" ⊂ 호라드림 지팡이
+    expect(different).toEqual(['Death 검', '드림 지팡이']);
+  });
+});
+
 describe('기존 검색은 그대로', () => {
   it('종류·별칭 이름과 똑같은 검색어에는 줄임말 결과가 섞이지 않는다', () => {
     for (const q of ['벨트', '장갑', '부츠', '클러', '뚜껑', '주얼', '반지']) {
       const codes = new Set(Object.keys(TYPE_LABELS_KO).filter((c) => TYPE_LABELS_KO[c] === q || TYPE_ALIASES[c]?.includes(q)));
-      expect(search(q).groups.every((g) => codes.has(g.item.code) || g.item.label.ko === q), q).toBe(true);
+      // 같은 이름의 베이스와 그 유니크(벨트 → 밤연기)는 줄임말 결과가 아니다
+      expect(search(q).groups.every((g) => codes.has(g.item.code) || g.item.label.ko === q || (g.unique && g.unique.baseCode === pickItems(catalog, q).find((i) => i.kind === 'base')?.code)), q).toBe(true);
     }
   });
   it('룬워드 이름·은어에는 줄임말 결과가 붙지 않는다', () => {

@@ -6,7 +6,7 @@ import { TERMS } from './terms';
 
 export interface GlossaryTerm {
   term: string;
-  meaning: string;
+  meaning?: string;
   /** 이 용어가 가리키는 스탯 (param 포함 가능) */
   stats: { stat: string; param?: number }[];
 }

@@ -4,7 +4,6 @@ import {
   CRAFT_FAMILY_NAMES,
   displayText,
   officialStatLabel,
-  flattenStats,
   resolveMod,
   runeName,
   runewordBaseRules,
@@ -16,7 +15,8 @@ import {
   statElement,
   statLabel,
   typeLabel,
-  uniqueStats,
+  splitPicks,
+  uniqueSplitStats,
   type Catalog,
   type CraftFamily,
   type DisplayMode,
@@ -30,7 +30,7 @@ import {
   type StatRange,
   perLevelValue,
 } from '@jupjup/core';
-import { createTooltip, perLevelText, type ConditionValue, type TooltipLine } from './tooltip';
+import { createTooltip, perLevelText, PICK_ONE, type ConditionValue, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -230,6 +230,8 @@ export function createFormatter(catalog: Catalog) {
   /** "공격 속도 15" / "악마 기술 2~3" / "서리 신성 Lv3 (10%)". 영어는 공식 문구 "+15% Increased Attack Speed" */
   function formatStat(s: StatRange, mode: DisplayMode): string {
     if (mode === 'en') return officialStats([s]) || `${t(statLabel(catalog, s.stat, s.param), mode)} ${range(s.min, s.max)}`;
+    // 무작위 기술은 스탯 이름만으로는 무엇인지 알 수 없어 공식 문구로
+    if (s.random) return tooltip.lines([s], mode).map((l) => l.text).join(', ');
     const name = t(statLabel(catalog, s.stat, s.param), mode);
     // 레벨 비례 옵션은 사실상 고정이라 계수만 표시 (사용자 2026-12-11). 예) 폭풍막이 방어력 30 → 레벨당 3.75
     const perMin = perLevelValue(catalog, s.stat, s.min);
@@ -696,15 +698,25 @@ export function createFormatter(catalog: Catalog) {
       types: allowed.map((x) => t(x, mode)),
       excluded: excluded.map((x) => t(x, mode)),
       ...(runewordPatch(rw) ? { patch: runewordPatch(rw)! } : {}),
-      options: tooltip.lines(flattenStats(rw.mods.map((m) => resolveMod(catalog, m))), mode),
+      options: tooltip.optionLines(splitPicks(rw.mods.map((m) => resolveMod(catalog, m))), mode),
       bases,
     };
   }
 
-  /** 세트·유니크 고정 옵션 → 게임 툴팁 줄 (굴림 범위는 variable 조각) */
+  /** 세트·유니크 옵션 → 게임 툴팁 줄 (굴림 범위는 variable 조각, 무작위 옵션은 "다음 중 하나" 아래) */
   function uniqueOptions(u: UniqueItemRecord, mode: DisplayMode): TooltipLine[] {
-    return tooltip.lines(uniqueStats(catalog, u), mode);
+    return tooltip.optionLines(uniqueSplitStats(catalog, u), mode);
   }
 
-  return { modNames, statNames, formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions };
+  /** 세트·유니크 옵션을 한 줄로 (데스크톱 전체 옵션 패널): "시전 속도 10, … · 다음 중 하나: 피해 +20~40% 증가 / …" */
+  function uniqueSummary(u: UniqueItemRecord, mode: DisplayMode): string {
+    const { fixed, picks } = uniqueSplitStats(catalog, u);
+    const groups = picks.map((p) => tooltip.optionLines({ fixed: [], picks: [p] }, mode)[0]?.children);
+    // 문구를 만들 수 없는 묶음(도적의 활)은 나누지 않고 그대로 이어 쓴다
+    const rest = picks.filter((_, i) => !groups[i]).flat(2);
+    const texts = groups.flatMap((g) => (g ? [`${PICK_ONE}: ${g.map((l) => l.text).join(' / ')}`] : []));
+    return [formatStats([...fixed, ...rest], mode), ...texts].filter(Boolean).join(' · ');
+  }
+
+  return { modNames, statNames, formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions, uniqueSummary };
 }

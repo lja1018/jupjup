@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import type { Rule, TypeNote } from '@jupjup/core';
+import { appraise, quickAppraise, runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -23,6 +23,22 @@ describe('item group header', () => {
       ['엘리트', 'plain'],
     ]);
     expect(g.actions[0]).toMatchObject({ id: 'select', payload: { quality: 'magic', item: { code: 'uit' } } });
+  });
+});
+
+describe('베이스 이름으로 그 베이스의 유니크까지', () => {
+  const titles = (q: string) => screen(q).groups.map((g) => g.header.title);
+  it('샤코: 유니크 먼저, 베이스는 뒤에, 묶음 키는 겹치지 않는다', () => {
+    expect(titles('샤코')).toEqual(['할리퀸 관모 · 유니크', '샤코 · 레어']);
+    for (const q of ['유닉 샤코', '유니크샤코']) expect(titles(q), q).toEqual(['할리퀸 관모 · 유니크']);
+    const keys = screen('유닉 페이즈 블레이드').groups.map((g) => g.key);
+    expect(new Set(keys).size).toBe(2);
+  });
+  it('규칙이 없는 유니크: 고정 옵션은 보이고, 규칙은 미등록으로 알린다', () => {
+    const g = itemGroup(screen('유닉 샤코').groups);
+    expect(section(g.sections, 'fixed')!.rows.length).toBeGreaterThan(0);
+    expect(g.items).toEqual([]);
+    expect(g.empty?.title).toBe('밸류 판별 규칙 미등록');
   });
 });
 
@@ -74,10 +90,13 @@ describe('부적', () => {
   it.each(['부적', '참', '매직 부적', 'charm'])('%s: 작은·큰·거대 부적을 모두', (query) => {
     const s = screen(query);
     expect(s.empty).toBeUndefined();
-    expect(s.groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
+    // '참' 은 룬(Cham)의 정식 이름이기도 해서 룬 묶음이 함께 나온다 (rune-groups.real.test.ts)
+    const groups = s.groups.filter((g) => g.kind === 'item');
+    expect(s.groups.length - groups.length).toBe(query === '참' ? 2 : 0);
+    expect(groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
     // 매직으로만 나오므로 등급은 제목에도 태그에도 없다
-    expect(s.groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
-    expect(s.groups).toEqual(['작은 부적', '큰 부적', '거대 부적'].map(only));
+    expect(groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
+    expect(groups).toEqual(['작은 부적', '큰 부적', '거대 부적'].map(only));
   });
   it.each([['스몰참', '작은 부적'], ['스참', '작은 부적'], ['작은참', '작은 부적'], ['라지참', '큰 부적'], ['라참', '큰 부적'], ['그랜드참', '거대 부적'], ['그참', '거대 부적']])('%s → %s', (alias, name) => {
     expect(only(alias)).toEqual(only(name));
@@ -155,7 +174,7 @@ describe('rule families', () => {
 
 describe('empty states', () => {
   it('group with no hits explains why', () => {
-    const g = itemGroup(screen('유니크 원드').groups);
+    const g = itemGroup(screen('유니크 미니언 스컬').groups);
     expect(g.items).toEqual([]);
     expect(g.empty?.title).toBe('쓸모있는 옵션 없음');
     expect(g.empty?.description).toMatch(/^규칙 \d+개 중 성립하는 것 없음/);
@@ -177,7 +196,64 @@ describe('empty states', () => {
     expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
     expect(screen('매직 모너크').empty).toBeUndefined();
     expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
-    expect(appraiseScreen(catalog, { query: '모너크', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
+    expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
+  });
+});
+
+describe('상위 종류 이름으로 검색', () => {
+  const titles = (q: string) => screen(q).groups.filter((g) => g.kind === 'item').map((g) => g.header.title);
+  const ruleIds = (q: string) => screen(q).groups.flatMap((g) => g.items.map((x) => `${g.key}/${x.key}`));
+  it.each(['방패', '쉴드', 'shield'])('%s: 일반·팔라딘·부두 머리·마도서의 규칙이 모두 나온다', (q) => {
+    const s = screen(q);
+    expect(s.empty).toBeUndefined();
+    expect([...new Set(s.groups.map((g) => g.header.tags[0]!.text))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
+    expect(ruleIds(q)).toEqual(expect.arrayContaining(['팔라딘 방패', '부두 머리', '마도서'].flatMap(ruleIds)));
+    expect(ruleIds(q)).toContain('type:shie:magic/magic-shield-4os~1.1');
+  });
+  it('등급 + 방패: 그 등급만', () => {
+    // 약어(쉴드)는 이름이 맞는 베이스(스몰 쉴드…)가 전처럼 뒤에 붙는다
+    for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+    expect(screen('매직 방패').groups.every((g) => g.items.length > 0)).toBe(true);
+    // 어디에도 규칙이 없으면 같은 안내를 하위 종류마다 되풀이하지 않는다
+    expect(titles('크래프트 방패')).toEqual(['방패 · 크래프트']);
+  });
+  it.each(['투창', '재벌린', '매직 투창', '매직 재벌린'])('%s: 아마존 투창 규칙', (q) => {
+    // 빈 '투창 · 매직' 묶음은 없다. 베이스 '재벌린' 은 전처럼 뒤에
+    expect(titles(q).filter((x) => x !== '재벌린 · 매직')).toEqual(['아마존 투창 · 매직']);
+    expect(ruleIds(q)).toEqual(ruleIds('아마존 투창'));
+  });
+  it('레어 투창: 사용 안 함 안내 하나만', () => {
+    expect(titles('레어 투창')).toEqual(['투창 · 레어']);
+  });
+  it.each(['클로', '클러', '매직 클로', '노멀 클러', '상급 클로'])('%s: 제목이 겹치지 않는다', (q) => {
+    const all = titles(q);
+    expect(new Set(all).size).toBe(all.length);
+  });
+  it('클로: 두 종류(h2h·h2h2)에 성립하는 규칙을 잃지 않는다', () => {
+    const merged = quickAppraise(catalog, userRules, '클로').groups;
+    for (const typeCode of ['h2h', 'h2h2'])
+      for (const g of merged) {
+        const ids = appraise(catalog, userRules, { typeCode, quality: g.quality }).rules.filter((r) => r.check.ok).map((r) => r.rule.id);
+        expect(g.hits.map((h) => h.rule.id), `${typeCode} ${g.quality}`).toEqual(expect.arrayContaining(ids));
+      }
+    expect(titles('클로')).toEqual(['클로 · 매직', '클로 · 레어', '클로 · 노멀']);
+  });
+  it('클로: 좁은 종류에 없는 규칙도 합친다', () => {
+    const rule: Rule = { ...userRules[0]!, id: 'katar-only', target: { types: ['h2h'], bases: ['ktr'], qualities: ['normal'] }, wanted: [], extras: undefined, sockets: undefined, defense: undefined };
+    const { groups } = quickAppraise(catalog, [...userRules, rule], '클로');
+    expect(groups.filter((g) => g.quality === 'normal')).toHaveLength(1);
+    expect(groups.find((g) => g.quality === 'normal')!.hits.map((h) => h.rule.id)).toContain('katar-only');
+  });
+  it('하위 종류에만 규칙이 있으면 "규칙이 없다" 대신 검색할 종류를 알려 준다', () => {
+    expect(screen('방어구').empty).toEqual({ title: '더 좁은 종류로 검색하세요', description: '규칙이 있는 종류: 투구 · 갑옷 · 방패 · 장갑 · 허리띠 · 신발' });
+    const magic = itemGroup(screen('매직 방어구').groups).empty!;
+    expect(magic).toMatchObject({ title: '더 좁은 종류로 검색하세요', description: '규칙이 있는 종류: 투구 · 갑옷 · 방패 · 장갑' });
+    // 안내한 이름으로 찾으면 실제로 결과가 있다
+    for (const name of magic.description!.split(': ')[1]!.split(' · ')) expect(screen(`매직 ${name}`).groups.some((g) => g.items.length), name).toBe(true);
+  });
+  it('결과가 나오던 종류는 하위 종류로 넓히지 않는다', () => {
+    const codes = (q: string) => [...new Set(quickAppraise(catalog, userRules, q).groups.map((g) => g.item.code))];
+    expect(['투구', '활', '창', '검', '도끼', '갑옷', '주얼'].map(codes)).toEqual([['helm'], ['bow'], ['spea'], ['swor'], ['axe'], ['tors'], ['jewl']]);
   });
 });
 
@@ -194,7 +270,27 @@ describe('runewords', () => {
       ['무기', 'itemType'],
     ]);
     expect(section(rw.detail, 'bases')!.rows.find((r) => r.text.startsWith('콜로서스 블레이드'))?.value).toBe('에테 + 6소켓');
-    expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }]);
+    expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }, expect.objectContaining({ id: 'open' })]);
+  });
+  const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
+  it('이름·약어가 정확히 맞으면 맨 앞', () => {
+    // '돌' 은 룬의 정식 이름이기도 해서 룬 줄만 그 앞에 온다
+    const late = (catalog.data.runewords ?? []).flatMap((rw) => [rw.name.ko, rw.name.en, ...runewordAliases(rw)].filter((n) => kinds(n).find((k) => k !== 'runes') !== 'runewords'));
+    expect(late).toEqual([]);
+  });
+  it('일부만 맞은 룬워드는 다른 결과 뒤', () => {
+    for (const q of ['오브', '핸드', '하트', '라이온', 'sc', '찬란']) {
+      const k = kinds(q);
+      expect(k.length, q).toBeGreaterThan(1);
+      expect(k.indexOf('runewords'), q).toBe(k.length - 1);
+    }
+    expect(screen('오브').groups[0]!.header.title).toBe('오브 · 매직');
+    expect(screen('sc').groups[0]!.header.title).toBe('작은 부적');
+  });
+  it('입력하다 만 룬워드 이름은 이름 일부만 맞은 세트·유니크보다 앞', () => {
+    for (const q of ['수수', '참나무']) expect(kinds(q)[0], q).toBe('runewords');
+    expect(screen('수수').groups.map((g) => g.header.title)).toEqual(['룬워드', '나즈의 수수께끼 · 세트']);
+    expect(kinds('스피')).toContain('runewords');
   });
 });
 

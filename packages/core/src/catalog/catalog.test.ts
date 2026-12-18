@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { createCatalog, type CatalogData } from './catalog';
 import { affixLevel, itemLevelRange } from './item-level';
 import { affixesConflict, craftedAffixCountChances, craftedItemLevel, possibleAffixes } from './possible';
-import { flattenStats, resolveMod } from './properties';
+import { flattenStats, resolveMod, splitPicks } from './properties';
+import { uniqueMeets } from './uniques';
 
 // ---- 작은 인라인 데이터 ----
 
@@ -189,6 +190,27 @@ describe('resolveMod', () => {
     expect(flattenStats([g]).map((s) => s.stat)).toEqual(['strength', 'strength', 'maxhp']);
     const loop = resolveMod(catalog, { property: 'loop', propertyGroup: true, min: 0, max: 0 });
     expect(loop.kind === 'group' && loop.candidates[0]).toMatchObject({ kind: 'unknown', reason: '속성 묶음 순환 참조' });
+  });
+
+  it('splitPicks: pick 이고 1~1 일 때만 "하나만" 으로 분리', () => {
+    const group = (property: string, min: number, max: number) => resolveMod(catalog, { property, propertyGroup: true, min, max });
+    const names = (x: { stat: string }[]) => x.map((s) => s.stat);
+    const one = splitPicks([r('str', 1, 1), group('one-of', 1, 1)]);
+    expect(names(one.fixed)).toEqual(['strength']);
+    expect(one.picks.map((p) => p.map(names))).toEqual([[['strength'], ['maxhp']]]);
+    // 0~1 은 몇 개가 붙는지 모름 → 나누지 않음
+    expect(splitPicks([group('one-of', 0, 1)])).toMatchObject({ fixed: [{ stat: 'strength' }, { stat: 'maxhp' }], picks: [] });
+    // mode 'all' 은 전부 적용
+    expect(splitPicks([group('all-of', 1, 1)]).fixed[0]).toMatchObject({ stat: 'strength', min: 1, max: 1 });
+  });
+
+  it('uniqueMeets: 무작위 묶음은 후보 하나만 더한다', () => {
+    const hp = (v: number) => ({ stat: 'maxhp', min: v, max: v });
+    const stats = { fixed: [hp(10)], picks: [[[hp(5)], [hp(7)], [{ stat: 'strength', min: 3, max: 3 }]]] };
+    expect(uniqueMeets(stats, { stat: 'maxhp', min: 17 })).toBe(true);
+    expect(uniqueMeets(stats, { stat: 'maxhp', min: 18 })).toBe(false);
+    expect(uniqueMeets(stats, { stat: 'strength', min: 3 })).toBe(true);
+    expect(uniqueMeets(stats, { stat: 'dexterity' })).toBe(false);
   });
 
   it('reports unknown properties', () => {

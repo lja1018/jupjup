@@ -242,6 +242,22 @@ describe('runewords (Runes.txt)', () => {
   });
 });
 
+describe('runes (Gems.txt)', () => {
+  it('keeps runes only, with armor and shield mods', () => {
+    expect(ds.runes).toEqual([
+      { code: 'r01', armorMods: [{ property: 'hp', min: 1, max: 1 }, { property: 'ac%', min: 15, max: 15 }], shieldMods: [{ property: 'ac%', min: 20, max: 20 }] },
+    ]);
+  });
+
+  it('warns on unknown properties and is optional', () => {
+    const input = loadFixture();
+    input.excel.gems = 'name\tletter\tcode\thelmMod1Code\thelmMod1Min\thelmMod1Max\nEl Rune\tr01L\tr01\tzzz\t1\t1\n';
+    expect(buildDataset(input).meta.warnings).toContain('runes: r01 의 속성 "zzz" 없음');
+    delete input.excel.gems;
+    expect(buildDataset(input).runes).toEqual([]);
+  });
+});
+
 describe('per-level stats (ItemStatCost op)', () => {
   it('keeps op / op param / op base', () => {
     expect(ds.stats.find((s) => s.stat === 'item_tohit_perlevel')).toMatchObject({ op: 2, opParam: 1, opBase: 'level' });

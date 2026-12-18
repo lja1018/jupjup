@@ -1,4 +1,4 @@
-import { toChoseong } from '../i18n/search';
+import { includesChoseong } from '../i18n/search';
 import { squash } from '../i18n/text';
 import { expandRules } from '../rules/expand';
 import { GLOSSARY } from '../rules/glossary';
@@ -6,6 +6,7 @@ import type { Rule } from '../rules/rule';
 import { SHORT_COMBOS } from '../rules/short-labels';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
+import { isRunewordName, runewordAliases, runewordBaseRules } from './runewords';
 import { TYPE_ALIASES, TYPE_LABELS_KO, typeLabel, type ItemSearchResult } from './type-labels';
 
 /**
@@ -42,7 +43,22 @@ function useMatch(use: string, text: string): number | undefined {
   if (fromWord(q) || text.split(/\s+/).filter(Boolean).every((t) => fromWord(squash(t)))) return WORD;
   if (q.length < 2) return undefined;
   const all = words.join('');
-  return all.includes(q) || (/^[ㄱ-ㅎ]+$/.test(q) && toChoseong(all).includes(q)) ? PARTIAL : undefined;
+  return all.includes(q) || includesChoseong(all, q) ? PARTIAL : undefined;
+}
+
+/**
+ * 검색어가 룬워드 이름·약어면 그 룬워드의 뼈대 규칙 용도(use) → 맞는 정도.
+ * use 에는 정식 이름(영혼)이나 은어(무공) 중 하나만 적혀 있어서, 같은 룬워드의 다른 이름(스피릿·무한)으로도 찾게 한다
+ */
+function runewordUses(catalog: Catalog, rules: Rule[], text: string): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const rw of (catalog.data.runewords ?? []).filter((r) => isRunewordName(r, text))) {
+    const names = [rw.name.ko, ...runewordAliases(rw)];
+    for (const use of new Set(runewordBaseRules(rw, rules).map((r) => r.use!))) {
+      out.set(use, Math.min(out.get(use) ?? WORD, ...names.map((n) => useMatch(use, n) ?? WORD)));
+    }
+  }
+  return out;
 }
 
 /** 검색어 끝의 아이템 종류 이름을 뗀다 ("상악 클러" → 상악 + 클로, "강타장갑" → 강타 + 장갑) */
@@ -61,7 +77,7 @@ function splitType(catalog: Catalog, text: string): { head: string; types: strin
 }
 
 /** 용어집의 옵션 은어가 가리키는 옵션을 규칙이 모두 요구하는지 ("지증속" → 증뎀 + 공속) */
-function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
+export function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
   const q = squash(text);
   const terms = GLOSSARY.filter(
     (g) =>
@@ -78,7 +94,7 @@ function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
 }
 
 /** 규칙 대상 → 화면에 보일 아이템. 베이스가 하나면 그 베이스, 아니면 종류. within = 이 종류(하위 포함)로 좁힘 */
-function ruleItems(catalog: Catalog, rule: Rule, within?: string[]): ItemSearchResult[] {
+export function ruleItems(catalog: Catalog, rule: Rule, within?: string[]): ItemSearchResult[] {
   const { bases, types = [] } = rule.target;
   const only = bases?.length === 1 ? catalog.base(bases[0]!) : undefined;
   if (only) {
@@ -120,7 +136,7 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
     }
   };
   const byUse = (t: string, max: number) => {
-    const cache = new Map<string, number | undefined>();
+    const cache = new Map<string, number | undefined>(runewordUses(catalog, all, t));
     return (r: Rule) => {
       if (!r.use) return undefined;
       if (!cache.has(r.use)) cache.set(r.use, useMatch(r.use, t));

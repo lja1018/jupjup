@@ -1,18 +1,27 @@
 import type { ItemBaseRecord, UniqueItemRecord } from '@jupjup/data';
 import type { ModCondition, Rule } from '../rules/rule';
 import type { Catalog } from './catalog';
-import { flattenStats, resolveMod, type StatRange } from './properties';
+import { flattenStats, resolveMod, splitPicks, type SplitStats, type StatRange } from './properties';
 
 export type FixedQuality = 'set' | 'unique';
 
-/** 세트/유니크 아이템의 고정 옵션 (굴림 범위 포함) */
+/** 유니크/세트 파일은 스킬을 이름으로 적는다 (예: "Bone Spear") → 스킬 ID 로 (접사·규칙과 같은 형태) */
+function skillParamToId(catalog: Catalog, st: StatRange): StatRange {
+  if (typeof st.param !== 'string') return st;
+  const id = catalog.skillByName(st.param)?.id;
+  return id === undefined ? st : { ...st, param: id };
+}
+
+/** 세트/유니크 아이템의 옵션 전부 (굴림 범위 포함, 무작위 묶음은 후보 전부) */
 export function uniqueStats(catalog: Catalog, item: UniqueItemRecord): StatRange[] {
-  // 유니크/세트 파일은 스킬을 이름으로 적는다 (예: "Bone Spear") → 스킬 ID 로 (접사·규칙과 같은 형태)
-  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => {
-    if (typeof st.param !== 'string') return st;
-    const id = catalog.skillByName(st.param)?.id;
-    return id === undefined ? st : { ...st, param: id };
-  });
+  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => skillParamToId(catalog, st));
+}
+
+/** 세트/유니크 아이템의 옵션을 고정 옵션과 무작위 옵션(묶음마다 후보 중 하나)으로 */
+export function uniqueSplitStats(catalog: Catalog, item: UniqueItemRecord): SplitStats {
+  const { fixed, picks } = splitPicks(item.mods.map((m) => resolveMod(catalog, m)));
+  const ids = (list: StatRange[]) => list.map((st) => skillParamToId(catalog, st));
+  return { fixed: ids(fixed), picks: picks.map((candidates) => candidates.map(ids)) };
 }
 
 /** 이 베이스(또는 타입)에 나오는 세트/유니크 아이템 */
@@ -43,6 +52,14 @@ export function upgradedBase(catalog: Catalog, code: string): ItemBaseRecord | u
   return (b.ultraCode && catalog.base(b.ultraCode)) || b;
 }
 
+/** 업그레이드할 수 있는 베이스를 단계 순서로 (노멀 → [익셉셔널, 엘리트], 익셉셔널 → [엘리트], 엘리트 → []) */
+export function upgradeSteps(catalog: Catalog, code: string): ItemBaseRecord[] {
+  const b = catalog.base(code);
+  const chain = [b?.normCode, b?.uberCode, b?.ultraCode];
+  const at = chain.indexOf(code);
+  return at < 0 ? [] : chain.slice(at + 1).flatMap((c) => (c && catalog.base(c)) || []);
+}
+
 export interface DefenseRange {
   min: number;
   max: number;
@@ -58,14 +75,16 @@ export interface DefenseRange {
  *   (보너스 방어 % 는 착용 조건부라 표시 방어력엔 곱하지 않음) 예) 불멸왕의 영혼집 (600+1) + 400 = 1001
  * - 업그레이드: 새 베이스 방어를 다시 굴림(min~max, +1 없음), 옵션은 유지
  *   예) 마수(라이트 건틀릿) (11+1) × 1.3 + 10 = 25 / 업글(배틀 건틀릿) 39~47 × 1.3 + 10 = 60~71
+ * - upgraded = 엘리트까지 한 번에, upgradedTo = 그 단계의 베이스까지만 (upgradeSteps 중 하나)
  * 검증: 그리스월드 333, 트래그울 발톱 97(업글)/띠 166/날개 271(업글), 자카룸의 전령 867(에테+업글) — 사용자 수치와 일치
  */
 export function uniqueDefense(
   catalog: Catalog,
   item: UniqueItemRecord,
-  opts: { upgraded?: boolean; ethereal?: boolean } = {},
+  opts: { upgraded?: boolean; upgradedTo?: string; ethereal?: boolean } = {},
 ): DefenseRange | undefined {
-  const base = opts.upgraded ? upgradedBase(catalog, item.baseCode) : catalog.base(item.baseCode);
+  const upgraded = opts.upgraded || opts.upgradedTo !== undefined;
+  const base = opts.upgradedTo !== undefined ? catalog.base(opts.upgradedTo) : opts.upgraded ? upgradedBase(catalog, item.baseCode) : catalog.base(item.baseCode);
   if (!base?.armor) return undefined;
   const eth = (v: number) => (opts.ethereal ? Math.floor(v * 1.5) : v);
   const stats = uniqueStats(catalog, item);
@@ -78,7 +97,7 @@ export function uniqueDefense(
     flattenStats(b.mods.map((m) => resolveMod(catalog, m))).some((s) => s.stat === 'item_armor_percent'),
   );
   // ED 가 붙은(세트 보너스 포함) 원래 베이스는 최대 방어 + 1 로 고정, 업그레이드하면 새 베이스 방어를 다시 굴림
-  const fixed = (hasEd || bonusEd) && !opts.upgraded;
+  const fixed = (hasEd || bonusEd) && !upgraded;
   const baseLo = fixed ? base.armor.maxAc + 1 : base.armor.minAc;
   const baseHi = fixed ? base.armor.maxAc + 1 : base.armor.maxAc;
   const lo = hasEd ? Math.floor((eth(baseLo) * (100 + ed.min)) / 100) : eth(baseLo);
@@ -90,13 +109,19 @@ function matches(s: StatRange, c: ModCondition): boolean {
   return s.stat === c.stat && (c.param === undefined || String(s.param) === String(c.param)) && (c.chance === undefined || (s.chance ?? 0) >= c.chance);
 }
 
-/** 조건 하나를 이 아이템의 고정 옵션(같은 스탯 합산)으로 채울 수 있는가 */
-export function uniqueMeets(stats: StatRange[], c: ModCondition): boolean {
-  const hit = stats.filter((s) => matches(s, c));
-  if (hit.length === 0) return false;
-  const max = hit.reduce((a, s) => a + s.max, 0);
-  const min = hit.reduce((a, s) => a + s.min, 0);
-  return (c.min === undefined || max >= c.min) && (c.max === undefined || min <= c.max);
+/** 조건 하나를 이 아이템의 옵션(같은 스탯 합산, 무작위 묶음은 후보 하나만)으로 채울 수 있는가 */
+export function uniqueMeets({ fixed, picks }: SplitStats, c: ModCondition): boolean {
+  let combos = [fixed.filter((s) => matches(s, c))];
+  for (const candidates of picks) {
+    const hits = candidates.map((stats) => stats.filter((s) => matches(s, c)));
+    if (hits.some((h) => h.length)) combos = combos.flatMap((a) => hits.map((h) => [...a, ...h]));
+  }
+  return combos.some((hit) => {
+    if (hit.length === 0) return false;
+    const max = hit.reduce((a, s) => a + s.max, 0);
+    const min = hit.reduce((a, s) => a + s.min, 0);
+    return (c.min === undefined || max >= c.min) && (c.max === undefined || min <= c.max);
+  });
 }
 
 export interface UniqueCheck {
@@ -110,7 +135,7 @@ export interface UniqueCheck {
 
 /** 규칙을 세트/유니크 아이템 하나에 대해 판정 */
 export function checkUniqueItem(catalog: Catalog, rule: Rule, item: UniqueItemRecord): UniqueCheck {
-  const stats = uniqueStats(catalog, item);
+  const stats = uniqueSplitStats(catalog, item);
   const unmet = rule.wanted.flatMap((c, i) => (uniqueMeets(stats, c) ? [] : [i]));
   const out: UniqueCheck = { item, ok: unmet.length === 0, unmet };
   if (rule.defense) {

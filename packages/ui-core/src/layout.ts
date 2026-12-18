@@ -61,7 +61,7 @@ export interface Row {
   tone?: Tone;
   /** 태그 줄 ("필수 접미: [쌍패] [파레 30]") */
   tags?: Tag[];
-  /** 하위 항목 (조합 이름 아래 메모 등) */
+  /** 하위 항목 (조합 이름 아래 메모, "다음 중 하나" 아래 무작위 옵션 후보 등) */
   children?: Row[];
   /** text 를 조각으로 나눈 것 (이으면 text). 지원하는 플러그인은 text 대신 이걸 그린다 */
   spans?: Span[];
@@ -82,7 +82,7 @@ export type SectionRole =
   | 'runes'
   | 'sockets'
   | 'patch'
-  | 'options' // 룬워드 옵션 (게임 툴팁 문구, look: 'tooltip')
+  | 'options' // 룬워드 옵션, 룬을 방어구에 박았을 때의 옵션 (게임 툴팁 문구, look: 'tooltip')
   | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
   // 크래프트 조합법 상세 (name → materials → fixed → notes)
   | 'materials'; // 재료 + 첫 재료로 쓸 수 있는 베이스·종류 (태그 줄)
@@ -102,13 +102,21 @@ export interface Section {
 /** 동작 의도. 플러그인이 지원하는 것만 연결한다 */
 export type Action =
   | { id: 'copy'; label: string; payload: string }
+  /** 브라우저로 주소 열기 (트레더리 판매 목록). 앱 안에서 요청하지 않는다 */
+  | { id: 'open'; label: string; payload: string }
+  /** 검색어를 이것으로 바꾸기 ("혹시: 모너크"). payload = 새 검색어 */
+  | { id: 'search'; label: string; payload: string }
   /** 이 아이템·등급의 전체 옵션 보기 (데스크톱 오른쪽 패널) */
   | { id: 'select'; label: string; payload: { item: ItemSearchResult; quality: ItemQuality } };
+
+export type SearchAction = Extract<Action, { id: 'search' }>;
 
 export interface EmptyState {
   title: string;
   description?: string;
   sections?: Section[];
+  /** 찾는 것이 없을 때 비슷한 이름 제안 (가까운 것 먼저). 고르면 검색어를 바꾼다 */
+  suggestions?: SearchAction[];
 }
 
 /** 결과 한 줄 (규칙 묶음 하나, 룬워드 하나) */
@@ -125,10 +133,10 @@ export interface ResultItem {
   actions: Action[];
 }
 
-/** 결과 묶음 (아이템 × 등급 하나, 또는 룬워드·크래프트 조합법 목록) */
+/** 결과 묶음 (아이템 × 등급 하나, 또는 룬·룬워드·크래프트 조합법 목록) */
 export interface ResultGroup {
   key: string;
-  kind: 'item' | 'runewords' | 'crafts';
+  kind: 'item' | 'runes' | 'runewords' | 'crafts';
   /** 제목 "모너크 · 매직", 부제 = 베이스 등급, 태그 = [아이템 이름] [등급] [베이스 등급] */
   header: { title: string; subtitle?: string; tags: Tag[] };
   items: ResultItem[];
@@ -141,7 +149,8 @@ export interface ResultGroup {
 
 export interface AppraiseScreen {
   query: string;
-  /** 룬워드(있으면 먼저) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 맨 앞, 아니면 맨 뒤 */
+  /** 룬워드(이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 맨 뒤 — 예외는 appraise-screen 의 startsRuneword) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 아이템 앞, 아니면 아이템 뒤.
+   * 룬으로 찾았으면 룬 → 그 룬이 들어가는 룬워드가 그보다 앞 (한 글자·초성은 룬만 앞, 룬워드 목록은 맨 뒤) — 이 순서대로 그린다 */
   groups: ResultGroup[];
   /** groups 가 비었을 때 */
   empty?: EmptyState;

@@ -1,3 +1,4 @@
+import type { ItemBaseRecord } from '@jupjup/data';
 import type { CraftFamily } from '../model/item';
 import type { Catalog } from './catalog';
 import { craftOptions, type CraftOption } from './crafts';
@@ -114,11 +115,28 @@ function sameStat(s: StatRange, c: ModCondition): boolean {
   return s.stat === c.stat && (c.param === undefined || String(s.param) === String(c.param));
 }
 
+/** 고정 옵션 없음 (기본값을 한 배열로 — 메모 키) */
+const NO_FIXED: StatRange[] = [];
+/** 가능 접사 결과 → 고정 옵션 → 조건(JSON) → 후보. 후보 목록은 공유하므로 고쳐 쓰지 않는다 */
+const sourcesMemo = new WeakMap<PossibleAffixesResult, WeakMap<StatRange[], Map<string, ConditionSource[]>>>();
+
 /**
  * 조건별 후보 출처. fixed = 크래프트 고정 옵션 (한 종류의 것).
  * 고정 옵션만으로 되면 그것만, 모자라면 고정 옵션의 몫을 뺀 나머지를 채울 접사를 찾는다.
  */
-export function conditionSources(possible: PossibleAffixesResult, c: ModCondition, fixed: StatRange[] = []): ConditionSource[] {
+export function conditionSources(possible: PossibleAffixesResult, c: ModCondition, fixed: StatRange[] = NO_FIXED): ConditionSource[] {
+  // 펼친 규칙들은 필수 조건을 공유해서, 한 아이템을 판정하는 동안 같은 조건의 후보를 여러 번 찾는다
+  let byFixed = sourcesMemo.get(possible);
+  if (!byFixed) sourcesMemo.set(possible, (byFixed = new WeakMap()));
+  let byCond = byFixed.get(fixed);
+  if (!byCond) byFixed.set(fixed, (byCond = new Map()));
+  const key = JSON.stringify(c);
+  let out = byCond.get(key);
+  if (!out) byCond.set(key, (out = findConditionSources(possible, c, fixed)));
+  return out;
+}
+
+function findConditionSources(possible: PossibleAffixesResult, c: ModCondition, fixed: StatRange[]): ConditionSource[] {
   if (c.sumStats) return sumSources(possible, c, fixed);
   if (c.colored) return affixSources(possible, c); // 고정 옵션은 색을 바꾸지 않음
   const alone = fixed.find((s) => matches(s, c));
@@ -271,7 +289,7 @@ function sumSources(possible: PossibleAffixesResult, c: ModCondition, fixed: Sta
  * 베이스를 알면 고른 접사들의 ilvl 범위가 겹칠 것. 한 접사가 여러 조건을 채울 수 있다 (예: 3/20/20).
  * fixed = 크래프트 고정 옵션 (한 종류의 것).
  */
-export function checkConditions(possible: PossibleAffixesResult, wanted: ModCondition[], fixed: StatRange[] = []): RuleCheck {
+export function checkConditions(possible: PossibleAffixesResult, wanted: ModCondition[], fixed: StatRange[] = NO_FIXED): RuleCheck {
   const candidates = wanted.map((c) => conditionSources(possible, c, fixed));
   const unmet = candidates.flatMap((c, i) => (c.length === 0 ? [i] : []));
   if (unmet.length > 0) return { ok: false, unmet, conflict: false };
@@ -340,6 +358,11 @@ export function effectiveConditions(rule: Rule): ModCondition[] {
   return min === undefined ? rule.wanted : [...rule.wanted, { stat: 'item_numsockets', min }];
 }
 
+/** 에테리얼은 내구도가 있는 무기·방어구만 (TODO.md: 그 외 에테리얼 불가 조건은 데이터에 없음) */
+export function baseCanBeEthereal(b: ItemBaseRecord): boolean {
+  return !b.noDurability && (b.category === 'weapon' || b.category === 'armor');
+}
+
 export type TargetMiss = 'hands' | 'excluded' | 'ethereal' | 'craft';
 
 /**
@@ -360,8 +383,7 @@ export function targetMiss(catalog: Catalog, target: Rule['target'], query: Poss
     if (target.baseTiers?.length && !target.baseTiers.includes(b.tier as 'normal')) return 'excluded';
     if (target.oneHanded && (!b.weapon || b.weapon.twoHanded)) return 'hands';
     if (target.twoHanded && !b.weapon?.twoHanded) return 'hands';
-    // 에테리얼은 내구도가 있는 무기·방어구만 (TODO.md: 그 외 에테리얼 불가 조건은 데이터에 없음)
-    if (target.ethereal && (b.noDurability || (b.category !== 'weapon' && b.category !== 'armor'))) return 'ethereal';
+    if (target.ethereal && !baseCanBeEthereal(b)) return 'ethereal';
     if (recipes && !recipes.some((o) => o.baseCodes.has(b.code))) return 'craft';
     return undefined;
   };

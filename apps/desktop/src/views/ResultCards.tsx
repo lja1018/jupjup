@@ -1,5 +1,5 @@
 import type { ItemQuality, ItemSearchResult } from '@jupjup/core';
-import { QUALITY_COLOR, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { QUALITY_COLOR, type Action, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 
 import { Fragment } from 'react';
 import { Copyable } from '../Copyable';
@@ -25,6 +25,21 @@ export function QualityBadge({ quality, text }: { quality: string; text: string 
   return (
     <span className="slot quality" style={c ? ({ '--q-light': c.light, '--q-dark': c.dark } as React.CSSProperties) : undefined}>
       {text}
+    </span>
+  );
+}
+
+/** 브라우저로 여는 버튼 (트레더리). Tauri 창에서는 opener 플러그인이 window 에서 target=_blank 클릭을 받아 연다 — stopPropagation 을 하면 열리지 않으므로 카드 쪽에서 링크 클릭을 거른다 */
+export function OpenLinks({ actions }: { actions: Action[] }) {
+  const links = actions.filter((a) => a.id === 'open');
+  if (!links.length) return null;
+  return (
+    <span className="open-links">
+      {links.map((a) => (
+        <a key={a.payload} href={a.payload} target="_blank" rel="noreferrer">
+          {a.label} ↗
+        </a>
+      ))}
     </span>
   );
 }
@@ -58,28 +73,49 @@ function CopyTags({ tags = [], sep }: { tags?: Tag[]; sep: string }) {
   ));
 }
 
-/** 게임 툴팁식 옵션 줄 (look: 'tooltip'): 한 줄에 하나, 변동 수치(variable)는 진하게 + 색. both 모드 영문은 마우스 툴팁 */
+/** 옵션 한 줄의 글자: 변동 수치(variable)는 진하게 + 색 */
+const spanNodes = (r: Row) =>
+  r.spans
+    ? r.spans.map((x, j) =>
+        x.tone === 'variable' ? (
+          <b key={j} className="var">
+            {x.text}
+          </b>
+        ) : (
+          <span key={j}>{x.text}</span>
+        ),
+      )
+    : r.text;
+
+/** 게임 툴팁식 옵션 줄 (look: 'tooltip'): 한 줄에 하나. both 모드 영문은 마우스 툴팁. 하위 줄 = "다음 중 하나" 의 후보 */
 function TooltipLines({ s }: { s: Section }) {
   return (
     <ul className="opts tooltip">
-      {s.rows.map((r, i) => (
-        <li key={i}>
-          <Copyable text={r.copy ?? r.text} full={r.full}>
-            {r.spans
-              ? r.spans.map((x, j) =>
-                  x.tone === 'variable' ? (
-                    <b key={j} className="var">
-                      {x.text}
-                    </b>
-                  ) : (
-                    <span key={j}>{x.text}</span>
-                  ),
-                )
-              : r.text}
-          </Copyable>
-        </li>
-      ))}
+      {s.rows.map((r, i) =>
+        r.children?.length ? (
+          <li key={i} className="pick">
+            <span className="muted">{r.text}</span>
+            <ul>
+              {r.children.map((c, j) => (
+                <TooltipOption key={j} r={c} />
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <TooltipOption key={i} r={r} />
+        ),
+      )}
     </ul>
+  );
+}
+
+function TooltipOption({ r }: { r: Row }) {
+  return (
+    <li>
+      <Copyable text={r.copy ?? r.text} full={r.full}>
+        {spanNodes(r)}
+      </Copyable>
+    </li>
   );
 }
 
@@ -93,6 +129,7 @@ function Family({ item }: { item: ResultItem }) {
   return (
     <div className="family" title={notesTooltip(section(item.detail, 'notes'))}>
       {use && <b>{use}</b>}
+      <OpenLinks actions={item.actions} />
       <SlotRows rows={section(item.detail, 'core')?.rows ?? []} />
       <SlotRows rows={section(item.detail, 'extras')?.rows ?? []} />
       <DefenseTable s={section(item.detail, 'defense')} />
@@ -128,11 +165,12 @@ export function ItemCard({ group, selected, onSelect }: { group: ResultGroup; se
   const set = section(group.sections, 'set');
   const fixed = section(group.sections, 'fixed');
   return (
-    <div className={`card ${selected ? 'sel' : ''}`} onClick={select ? () => onSelect(select.payload) : undefined}>
+    <div className={`card ${selected ? 'sel' : ''}`} onClick={select ? (e) => (e.target as Element).closest('a') || onSelect(select.payload) : undefined}>
       {group.header.tags.map((tag) => (
         <TagSpan key={tag.tone} tag={tag} />
       ))}
       {set && <span className="muted"> · {set.rows[0]?.text}</span>}
+      <OpenLinks actions={group.actions} />
       {group.empty && <div className="muted">{group.empty.title}</div>}
       {fixed && <TooltipLines s={fixed} />}
       {group.items.map((x) => (
@@ -166,6 +204,33 @@ export function CraftCard({ item }: { item: ResultItem }) {
   );
 }
 
+/** 룬 카드: 이름·룬워드 수 / 방어구에 박았을 때의 옵션 (투구·갑옷과 방패가 다르면 따로) / 참고 */
+export function RuneCard({ item }: { item: ResultItem }) {
+  return (
+    <div className="card runeword">
+      <b><Copyable text={section(item.detail, 'name')?.rows[0]?.copy ?? item.title}>{item.title}</Copyable></b> <span className="muted">{item.subtitle}</span>{' '}
+      {item.accessories.map((x) => (
+        <TagSpan key={x.text} tag={x} />
+      ))}
+      {item.detail
+        .filter((s) => s.role === 'options')
+        .map((s) => (
+          <Fragment key={s.note}>
+            <div className="muted">
+              {s.title} ({s.note})
+            </div>
+            <TooltipLines s={s} />
+          </Fragment>
+        ))}
+      {section(item.detail, 'notes')?.rows.map((r) => (
+        <div key={r.text} className="hint">
+          {r.text}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** 룬워드 카드: 이름·소켓·종류·패치 / 룬 / 옵션 / 뼈대 */
 export function RunewordCard({ item }: { item: ResultItem }) {
   const [socket, ...types] = section(item.detail, 'sockets')?.rows[0]?.tags ?? [];
@@ -180,6 +245,7 @@ export function RunewordCard({ item }: { item: ResultItem }) {
         <TagSpan key={x.text} tag={x} />
       ))}
       {patch && <span className="muted"> · {patch}</span>}
+      <OpenLinks actions={item.actions} />
       <div className="runes"><CopyTags tags={runes} sep=" · " /></div>
       {options && <TooltipLines s={options} />}
       <div className="muted">{bases?.title}</div>
