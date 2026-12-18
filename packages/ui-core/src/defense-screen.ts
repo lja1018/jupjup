@@ -2,12 +2,13 @@ import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/d
 import {
   defensePerLevel,
   displayText,
+  quickUniques,
   runeName,
   runewordArmorBases,
   runewordDefense,
-  searchItems,
+  searchRunewordArmor,
+  searchRunewordArmorBases,
   searchRunewords,
-  searchUniques,
   superiorDefenseRange,
   typeLabel,
   uniqueCanBeEthereal,
@@ -17,6 +18,7 @@ import {
   type Catalog,
   type DisplayMode,
   type MinMax,
+  type RunewordArmorMatch,
 } from '@jupjup/core';
 import { BASE_TIER_LABEL, copyName, QUALITY_LABEL, range } from './format';
 import type { Row, Tone } from './layout';
@@ -27,6 +29,7 @@ import { perLevelText } from './tooltip';
  *
  *   검색 → 세트·유니크: 원래 / 에테 / 업글 / 에테+업글 을 바로 보여 준다 (업글은 단계마다)
  *        → 룬워드: 베이스 고르기 → 계산 (에테·상급 방상 선택, 입력 칸 = 베이스 방어력)
+ *        → 룬워드 + 베이스 ("인내 세크"): 최대 베이스 방어력일 때의 값을 바로, 고르면 계산으로
  *
  * 흐름은 모두 여기서 정한다. 플러그인은 화면을 그리고, 입력 칸의 글자를 state.input 에 넣고, 고르면 next 로 바꾸기만 하면 된다.
  */
@@ -81,6 +84,7 @@ export const INITIAL_DEFENSE_STATE: DefenseState = { step: 'search', input: '' }
 /** 플러그인이 직접 쓰는 공통 문구 */
 export const DEFENSE_TEXT = { title: '방어력', pickBase: '베이스 고르기', calculate: '계산하기', copyName: '이름 복사' } as const;
 
+const MAX_BASE_TITLE = '베이스 (최대 방어력일 때)';
 const span = (r: MinMax) => range(r.min, r.max);
 const labelMode = (mode: DisplayMode): DisplayMode => (mode === 'en' ? 'en' : 'ko');
 const perLevelRow = (v: number | undefined): Row[] => (v === undefined ? [] : [{ text: '레벨당 방어력', value: perLevelText(v, v), aside: '위 수치에 안 들어감', tone: 'muted' }]);
@@ -93,16 +97,19 @@ export function defenseScreen(catalog: Catalog, state: DefenseState, mode: Displ
 }
 
 function searchScreen(catalog: Catalog, query: string, mode: DisplayMode): DefenseScreen {
-  const uniques = searchUniques(catalog, query).flatMap((u) => uniqueItem(catalog, u, mode) ?? []);
+  // 등급·에테 단어와 베이스 이름·약어는 감정과 같은 검색으로 ("유니크 샤코" → 할리퀸 관모)
+  const uniques = quickUniques(catalog, query).flatMap((u) => uniqueItem(catalog, u, mode) ?? []);
   const runewords = searchRunewords(catalog, query).filter((r) => runewordArmorBases(catalog, r).length > 0);
+  const armors = searchRunewordArmor(catalog, query);
   const groups = [
+    { key: 'runeword-bases', title: MAX_BASE_TITLE, items: armors.map((m) => runewordArmorItem(catalog, m, mode)) },
     { key: 'runewords', title: displayText(QUALITY_LABEL.runeword!, labelMode(mode)), items: runewords.map((r) => runewordItem(catalog, r, mode)) },
     { key: 'uniques', title: (['set', 'unique'] as const).map((q) => displayText(QUALITY_LABEL[q]!, labelMode(mode))).join('·'), items: uniques },
   ].filter((g) => g.items.length > 0);
   return {
     key: 'search',
     title: DEFENSE_TEXT.title,
-    input: { label: '아이템', placeholder: '룬워드, 세트·유니크 방어구 이름' },
+    input: { label: '아이템', placeholder: '룬워드(+ 베이스), 세트·유니크 방어구 이름' },
     groups,
     choices: [],
     ...(groups.length
@@ -110,7 +117,7 @@ function searchScreen(catalog: Catalog, query: string, mode: DisplayMode): Defen
       : {
           empty: query.trim()
             ? { title: '찾는 방어구가 없습니다', description: `"${query.trim()}"` }
-            : { title: '방어력을 볼 아이템을 입력하세요', description: '예: 수수께끼 · 인내 · 자카룸의 전령 · 폭풍막이 · 트랑장' },
+            : { title: '방어력을 볼 아이템을 입력하세요', description: '예: 수수께끼 · 인내 세이크리드 아머 · 자카룸의 전령 · 폭풍막이 · 트랑장' },
         }),
   };
 }
@@ -161,16 +168,12 @@ function runewordItem(catalog: Catalog, r: RunewordRecord, mode: DisplayMode): D
 }
 
 function baseScreen(catalog: Catalog, r: RunewordRecord, query: string, mode: DisplayMode): DefenseScreen {
-  // 이름·은어·초성·종류는 감정과 같은 검색으로. 종류가 맞으면 하위 종류까지 ("방패" → 일반·팔라딘 방패 …)
-  const found = searchItems(catalog, query, Infinity);
-  const bases = new Set(found.flatMap((x) => (x.kind === 'base' ? [x.code] : [])));
-  const types = found.flatMap((x) => (x.kind === 'type' ? [x.code] : []));
-  const items = runewordArmorBases(catalog, r).filter((b) => bases.has(b.code) || types.some((t) => catalog.baseTypes(b).has(t)));
+  const items = searchRunewordArmorBases(catalog, r, query);
   return {
     key: `base-${r.key}`,
     title: `${displayText(r.name, mode)} — ${DEFENSE_TEXT.pickBase}`,
     input: { label: '베이스', placeholder: '베이스 이름 또는 종류' },
-    groups: items.length ? [{ key: 'bases', title: '베이스 (최대 방어력일 때)', items: items.map((b) => baseItem(catalog, r, b, mode)) }] : [],
+    groups: items.length ? [{ key: 'bases', title: MAX_BASE_TITLE, items: items.map((b) => baseItem(catalog, r, b, mode)) }] : [],
     choices: [],
     back: { title: '다른 아이템', next: INITIAL_DEFENSE_STATE },
     ...(items.length ? {} : { empty: { title: '이 룬워드가 들어가는 베이스가 없습니다', description: `"${query.trim()}"` } }),
@@ -189,6 +192,22 @@ function baseItem(catalog: Catalog, r: RunewordRecord, b: ItemBaseRecord, mode: 
     value: span(runewordDefense(catalog, r, b)!),
     rows: [],
     next: { step: 'calc', input: '', runeword: r.key, base: b.code, ethereal: false, superior: 0 },
+  };
+}
+
+/** 룬워드 + 베이스 한 번에 찾은 것: 값은 원래·에테 둘 다, 고르면 계산 화면 ("에테" 를 썼으면 에테로) */
+function runewordArmorItem(catalog: Catalog, { runeword: r, base: b, ethereal }: RunewordArmorMatch, mode: DisplayMode): DefenseItem {
+  const item = baseItem(catalog, r, b, mode);
+  const cases = [{ text: '원래', ethereal: false }, ...(b.noDurability ? [] : [{ text: '에테', ethereal: true }])];
+  return {
+    ...item,
+    key: `${r.key}-${b.code}`,
+    title: `${displayText(r.name, mode)} · ${item.title}`,
+    tone: 'rune',
+    copy: copyName(r.name, mode),
+    value: span(runewordDefense(catalog, r, b, { ethereal })!),
+    rows: cases.map((c) => ({ text: c.text, value: span(runewordDefense(catalog, r, b, c)!) })),
+    next: { step: 'calc', input: '', runeword: r.key, base: b.code, ethereal, superior: 0 },
   };
 }
 

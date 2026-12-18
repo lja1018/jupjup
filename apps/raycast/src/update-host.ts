@@ -22,8 +22,8 @@ export const updateHost: UpdateHost | null = REPO_PATH
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       },
-      loadState: async () => JSON.parse((await LocalStorage.getItem<string>(STATE_KEY)) ?? 'null') as unknown,
-      saveState: (state) => LocalStorage.setItem(STATE_KEY, JSON.stringify(state)),
+      loadState: () => LocalStorage.getItem<string>(STATE_KEY),
+      saveState: (text) => LocalStorage.setItem(STATE_KEY, text),
       canInstall: (release) => !!bundle(release),
       async install(release, onProgress) {
         const folder = await downloadExtension(bundle(release)!, {
