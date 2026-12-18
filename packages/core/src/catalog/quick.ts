@@ -5,7 +5,7 @@ import type { ModCondition, Rule } from '../rules/rule';
 import { appraise, type AppraisedRule } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
-import { searchItems, typeLabel, TYPE_ALIASES, baseAliases, type ItemSearchResult } from './type-labels';
+import { searchItems, typeLabel, TYPE_ALIASES, TYPE_LABELS_KO, baseAliases, type ItemSearchResult } from './type-labels';
 import { squash } from '../i18n/text';
 import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
 import { splitCraftFamily } from './crafts';
@@ -114,16 +114,71 @@ export function pickItems(catalog: Catalog, text: string, limit = 6): ItemSearch
 }
 
 /**
- * 하위 종류로 나눠 보여 주는 종류: "부적" 은 크기마다 붙는 옵션과 최대치가 달라 규칙이 모두 하위 종류(작은·큰·거대)에 있다.
+ * 하위 종류로 나눠 보여 주는 종류: 규칙이 하위 종류에만 있어 상위 종류로 판정하면 하나도 안 걸리는 것.
+ * "부적" 은 크기마다 붙는 옵션과 최대치가 다르고, "방패" 는 일반·팔라딘·부두 머리·마도서, "투창" 은 아마존 투창에 규칙이 있다.
  * 검색어가 종류 이름과 같은지(isExactItem)는 나누기 전의 이름으로 봐야 해서 pickItems 가 아니라 그 뒤에 나눈다
  */
-const SPLIT_TYPES: Record<string, string[]> = { char: ['scha', 'mcha', 'lcha'] };
+const SPLIT_TYPES: Record<string, string[]> = {
+  char: ['scha', 'mcha', 'lcha'],
+  shld: ['shie', 'ashd', 'head', 'grim'],
+  jave: ['jave', 'ajav'],
+};
+
+/** 나눈 하위 종류의 이름. 한글 이름이 없으면(일반 방패 shie) 나누기 전 종류의 한글 이름으로 */
+const partLabel = (catalog: Catalog, code: string, parent: ItemSearchResult) => {
+  const label = typeLabel(catalog, code);
+  return label.ko ? label : { ...label, ko: parent.label.ko };
+};
 
 export function splitTypes(catalog: Catalog, items: ItemSearchResult[]): ItemSearchResult[] {
   const out = items.flatMap((i): ItemSearchResult[] =>
-    (i.kind === 'type' && SPLIT_TYPES[i.code]?.map((code) => ({ kind: 'type' as const, code, label: typeLabel(catalog, code) }))) || [i],
+    (i.kind === 'type' && SPLIT_TYPES[i.code]?.map((code) => ({ kind: 'type' as const, code, label: partLabel(catalog, code, i) }))) || [i],
   );
   return [...new Map(out.map((i) => [`${i.kind}:${i.code}`, i])).values()];
+}
+
+/**
+ * 규칙이 성립하는 하위 종류를 검색할 수 있는 이름으로 ("방어구" → 투구·갑옷·방패…).
+ * 그 종류 자체에는 규칙이 없을 때 "규칙이 없다" 대신 어디에 있는지 알려 주는 용도. 바로 아래 단계의 이름만 (팔라딘 방패가 아니라 방패)
+ */
+export function subtypesWithRules(catalog: Catalog, rules: Rule[], typeCode: string, qualities: ItemQuality[] = ITEM_QUALITIES): ItemSearchResult[] {
+  const below = (code: string, top: string) => code !== top && catalog.typeChain(code).includes(top);
+  const named = Object.keys(TYPE_LABELS_KO).filter((c) => below(c, typeCode));
+  const outer = named.filter((c) => !named.some((o) => below(c, o)));
+  const hasHit = (code: string) => qualities.some((quality) => appraise(catalog, rules, { typeCode: code, quality }).rules.some((r) => r.check.ok));
+  const within = (top: string) => catalog.data.itemTypes.filter((t) => catalog.typeChain(t.code).includes(top));
+  return outer.filter((c) => within(c).some((t) => hasHit(t.code))).map((code) => ({ kind: 'type', code, label: typeLabel(catalog, code) }));
+}
+
+/**
+ * 이름이 같은 종류(클로 h2h·h2h2)는 등급마다 한 묶음으로 — 같은 제목이 두 번 나오지 않게. 좁은 종류를 남기고 규칙은 합친다.
+ * 합쳤으면 true
+ */
+function mergeSameName(catalog: Catalog, groups: QuickGroup[], g: QuickGroup): boolean {
+  const i = groups.findIndex((o) => o.item.kind === 'type' && g.item.kind === 'type' && o.quality === g.quality && !!o.item.label.ko && o.item.label.ko === g.item.label.ko);
+  if (i < 0) return false;
+  const old = groups[i]!;
+  const [narrow, wide] = catalog.typeChain(g.item.code).includes(old.item.code) ? [g, old] : [old, g];
+  const ids = new Set(narrow.hits.map((h) => h.rule.id));
+  groups[i] = { ...narrow, hits: [...narrow.hits, ...wide.hits.filter((h) => !ids.has(h.rule.id))], ruleCount: Math.max(narrow.ruleCount, wide.ruleCount) };
+  return true;
+}
+
+/**
+ * 등급을 쓴 검색에서 나눈 종류의 빈 묶음 정리.
+ * - 어느 하위 종류에도 성립하는 규칙이 없고 사정이 같으면 나누기 전 종류 하나로 ("크래프트 방패" → 같은 안내가 네 번 나오지 않게)
+ * - 하위 종류에 결과가 있으면 그 상위의 빈 묶음은 뺀다 ("매직 투창" → 아마존 투창만)
+ */
+function tidyParts(catalog: Catalog, rules: Rule[], groups: QuickGroup[], parent: ItemSearchResult, quality: ItemQuality): QuickGroup[] {
+  const codes = parent.kind === 'type' ? SPLIT_TYPES[parent.code] : undefined;
+  const parts = groups.filter((g) => g.item.kind === 'type' && codes?.includes(g.item.code));
+  if (!parts.length) return groups;
+  const found = parts.filter((g) => g.hits.length);
+  if (found.length) return groups.filter((g) => !parts.includes(g) || g.hits.length || !found.some((f) => catalog.typeChain(f.item.code).includes(g.item.code)));
+  const res = appraise(catalog, rules, { typeCode: parent.code, quality });
+  if (parts.some((g) => g.ruleCount !== res.rules.length)) return groups;
+  const whole: QuickGroup = { item: parent, quality, hits: [], ruleCount: res.rules.length, types: res.possible.types };
+  return groups.flatMap((g) => (g === parts[0] ? [whole] : parts.includes(g) ? [] : [g]));
 }
 
 /** 그 베이스로 나오는 유니크 전부. 종류("반지")는 넓히지 않는다 */
@@ -170,7 +225,7 @@ export interface QuickResult {
 export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, opts: { itemLimit?: number } = {}): QuickResult {
   const query = parseKeywords(input);
   if (!query.text) return { query, items: [], groups: [] };
-  const groups: QuickGroup[] = [];
+  let groups: QuickGroup[] = [];
   // 세트·유니크 이름·은어 ("마수", "트랑장", "트랑") → 그 아이템 하나씩 (규칙은 그 아이템을 대상으로 한 것만)
   const fixedKinds = query.quality === 'set' || query.quality === 'unique' ? [query.quality] : query.quality ? [] : (['set', 'unique'] as const);
   // 정확히 맞는 이름·은어가 먼저, 베이스·종류도 안 잡히면 부분 일치 ("트래그" → 트래그울 세트)
@@ -194,7 +249,7 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   // 초성만 쓴 검색어는 아이템(베이스 약어의 초성 등)이 잡혀도 세트·유니크와 규칙 이름의 초성 결과를 함께 본다 ("크랩 ㅅㅇㅂㅌ" → 상악 벨트 먼저, 스웹벨트와 초성이 같음)
   const choseong = /^[ㄱ-ㅎ\s]+$/.test(query.text);
   if (!uniques.length && (!items.length || choseong) && fixedKinds.length) uniques = searchUniques(catalog, query.text, [...fixedKinds]);
-  const aliasTypeCodes = items.filter((i) => isAliasType(i, query.text)).map((i) => i.code);
+  const aliasTypeCodes = splitTypes(catalog, picked.filter((i) => isAliasType(i, query.text))).map((i) => i.code);
   const nameItems = items.filter((i) => !aliasTypeCodes.includes(i.code));
   if (!named && (choseong || !nameItems.length) && !uniques.length && !aliases.length) aliases = searchRuleNames(catalog, rules, query.text, 'weak', query.quality);
   // 약어로 잡힌 종류 안의 규칙 이름 결과는 그 종류 묶음과 겹치므로 뺀다 ("벨트" → 상악 벨트는 허리띠 묶음에 이미 있음). 다른 종류는 그대로 ("자벨" → 자벨마 장갑)
@@ -242,9 +297,13 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
       const hits = ok.filter((r) => !ok.some((o) => o !== r && sameKey(o) === sameKey(r) && specific(o) > specific(r)));
       // 등급을 썼으면 없어도 빈 묶음으로 알려 준다. 세트·유니크를 이미 찾았으면 필요 없음 ("유니크 샤코" → 할리퀸 관모만)
       // 약어로 잡은 종류는 세트·유니크를 찾았어도 빈 묶음을 남긴다 ("유닉 뚜껑" → 투구 묶음 + 이름에 뚜껑이 든 유니크)
-      if (hits.length || (query.quality && (!uniques.length || aliasTypeCodes.includes(item.code)))) groups.push({ item, quality, hits, ruleCount: applicable.length, types: res.possible.types });
+      if (hits.length || (query.quality && (!uniques.length || aliasTypeCodes.includes(item.code)))) {
+        const group: QuickGroup = { item, quality, hits, ruleCount: applicable.length, types: res.possible.types };
+        if (!mergeSameName(catalog, groups, group)) groups.push(group);
+      }
     }
   }
+  if (query.quality) for (const parent of picked) groups = tidyParts(catalog, rules, groups, parent, query.quality);
   // 이름 일부만 맞은 아이템이 있으면 그 뒤에 (같은 아이템 × 등급이 이미 있으면 생략), 일부만 맞은 세트·유니크보다는 앞에
   const key = (g: QuickGroup) => `${g.item.kind}:${g.item.code}:${g.quality}`;
   const listed = new Set(groups.filter((g) => !g.unique).map(key));
