@@ -29,9 +29,10 @@ export interface UpdateHost {
   currentVersion: string;
   /** GET 으로 JSON 받기. 응답이 정상이 아니면 던진다 */
   fetchJson(url: string): Promise<unknown>;
-  /** 저장된 상태 그대로 (없거나 깨졌어도 됨 — 검증은 core 가 한다) */
-  loadState(): Promise<unknown>;
-  saveState(state: UpdateState): Promise<void>;
+  /** 저장해 둔 글자 그대로 (없거나 깨졌어도 됨 — 해석·검증은 core 가 한다). 저장소를 못 읽을 때만 던진다 */
+  loadState(): Promise<string | null | undefined>;
+  /** 이 글자를 그대로 저장 */
+  saveState(text: string): Promise<void>;
   /** 이 앱이 설치할 수 있는 파일이 릴리스에 있는지 */
   canInstall(release: ReleaseInfo): boolean;
   /** 받아서 설치. onProgress = 받은 비율 0~1 (크기를 모르면 안 부름) */
@@ -47,10 +48,17 @@ const stateSchema = z.object({
     .catch(undefined),
 });
 
-async function loadState(host: UpdateHost): Promise<UpdateState> {
-  const parsed = stateSchema.safeParse(await host.loadState());
-  return parsed.success ? parsed.data : {};
+/** 저장된 글자 → 상태. 깨졌으면 빈 상태 (다시 확인하면서 새로 저장된다) */
+function parseState(text: string | null | undefined): UpdateState {
+  try {
+    return stateSchema.parse(JSON.parse(text ?? '{}'));
+  } catch {
+    return {};
+  }
 }
+
+const loadState = async (host: UpdateHost): Promise<UpdateState> => parseState(await host.loadState());
+const saveState = (host: UpdateHost, state: UpdateState) => host.saveState(JSON.stringify(state));
 
 /** 물어볼 때가 됐는지. 너무 먼 미래면 시계가 바뀐 것으로 보고 다시 묻는다 */
 const isDue = ({ nextCheckAt }: UpdateState, now: number) => nextCheckAt === undefined || now >= nextCheckAt || nextCheckAt - now > CHECK_INTERVAL;
@@ -65,7 +73,7 @@ async function refresh(host: UpdateHost, state: UpdateState, now: number, reposi
     // 오프라인, 릴리스 없음(404), 요청 제한 등
     result = { ok: false, state: { ...state, nextCheckAt: now + RETRY_INTERVAL } };
   }
-  await host.saveState(result.state).catch(() => {});
+  await saveState(host, result.state).catch(() => {});
   return result;
 }
 
@@ -104,5 +112,5 @@ export async function checkForUpdateNow(host: UpdateHost, { now = Date.now(), re
 
 /** 이 버전은 더 알리지 않는다 (더 새로운 버전이 나오면 다시 알린다) */
 export async function skipUpdate(host: UpdateHost, release: ReleaseInfo): Promise<void> {
-  await host.saveState({ ...(await loadState(host)), skippedVersion: release.version });
+  await saveState(host, { ...(await loadState(host)), skippedVersion: release.version });
 }

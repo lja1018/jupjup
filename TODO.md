@@ -172,7 +172,7 @@
       - 이 키를 잃으면 이미 설치된 데스크톱 앱은 업데이트를 못 받는다 (새 키로 다시 설치해야 함)
     - 이름 바꾸기: 저장소 이름·계정은 나중에 바꿔도 됨 (GitHub 가 옛 주소를 넘겨 주고, 앱도 새 이름의 파일을 받음). 단 **옛 이름으로 새 저장소를 만들지 않는다** — 넘겨 주기가 끊긴다. 바꾼 뒤 `source.json` 도 고친다
       - 지금 값으로 확정 (사용자 2026-12-13): Windows 앱 이름(`productName`) `줍줍`·`identifier` `dev.jupjup.desktop`, Raycast `name` `jupjup-raycast`·`author` `jupjup`. 나중에 바꾸면 다른 앱으로 설치되어 설정이 이어지지 않는다
-    - [x] **릴리스 자동화** (`.github/workflows/release.yml`, 2026-12-13): `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드. 태그와 버전이 다르면 실패
+    - [x] **릴리스 자동화** (`.github/workflows/release.yml`, 2026-12-13): `main` 의 버전 태그(`v` + 루트 package.json 버전) → GitHub Actions → 릴리스에 Windows 설치 파일·`latest.json`·`.rayext` 업로드. 태그와 버전이 다르거나 태그 커밋이 `main` 에 없으면 실패
       - 시험용 빌드 = Actions 화면에서 직접 실행(workflow_dispatch). 같은 키·설정으로 빌드하고 릴리스 없이 실행 결과(artifact)로만 남긴다. 실행 버튼은 워크플로가 `main` 에 있어야 나온다
       - 설치 파일은 영문 이름(`jupjup_<버전>_x64-setup.exe`)으로 바꿔 올린다 (`scripts/windows-release.mjs` — `latest.json` 도 여기서 만들고, 서명이 앱의 공개 키와 맞는지 확인)
       - Windows 설정(nsis·업데이트 서명·공개 키)은 `tauri.windows.conf.json` 에만 있어 Mac 빌드는 키 없이 된다. Windows 에서 직접 빌드하려면 개인 키가 필요
