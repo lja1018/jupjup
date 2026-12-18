@@ -19,6 +19,7 @@ import {
 } from '@jupjup/core';
 import type { RunewordRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
@@ -86,9 +87,9 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
         ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
-        : anyKnown()
+        : combinedEmpty(quick, mode) ?? (anyKnown()
           ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-          : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
+          : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
   return { query, groups, ...(empty ? { empty } : {}) };
 
   function runeword(rw: RunewordRecord): ResultItem {

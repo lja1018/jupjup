@@ -1,0 +1,130 @@
+import { expandRules } from '../rules/expand';
+import type { Rule } from '../rules/rule';
+import { ITEM_QUALITIES, ruleItems, searchRuleNames, termMatcher, type AliasMatch } from './alias-search';
+import { appraise } from './appraise';
+import type { Catalog } from './catalog';
+import type { ItemQuality } from './possible';
+import { isNamedItem, pickItems, QUALITY_KEYWORDS, type KeywordQuery, type QuickGroup, type QuickResult } from './quick';
+import { checkRule } from './satisfy';
+import { type ItemSearchResult } from './type-labels';
+
+/**
+ * 조건과 아이템을 섞은 검색 ("쌍패 모너크", "콜블 6솟", "링 올레").
+ * 띄어 쓴 낱말을 [옵션 은어·소켓 수 하나 이상] + [종류 또는 베이스 이름] 으로 나누고 (순서 무관), 그 아이템의 규칙 중 조건이 모두 맞는 것만 모은다.
+ * 다른 검색으로 아무것도 못 찾은 검색어에만 쓴다 — quickAppraise() 가 마지막에 부른다.
+ */
+
+/** 나눌 낱말 수 상한 (긴 문장을 붙여 넣었을 때 모든 자리를 맞춰 보지 않게) */
+const MAX_WORDS = 8;
+
+/** "4솟" · "4소켓" · "4 솟" */
+const SOCKETS = /^([1-6])(?:솟|소켓)$/;
+
+/** 알아들은 조건 묶음 */
+interface Conditions {
+  /** 규칙이 요구하는 옵션 */
+  matches: ((r: Rule) => boolean)[];
+  sockets?: number;
+}
+
+/** 낱말이 모두 옵션 은어·소켓 수일 때만. 소켓 수는 하나만 */
+function parseConditions(words: string[]): Conditions | undefined {
+  const out: Conditions = { matches: [] };
+  for (const w of words) {
+    const n = SOCKETS.exec(w)?.[1];
+    if (n) {
+      if (out.sockets !== undefined) return undefined;
+      out.sockets = Number(n);
+      continue;
+    }
+    const term = termMatcher(w);
+    if (!term) return undefined;
+    out.matches.push(term);
+  }
+  return out;
+}
+
+/** 소켓 조건이 이 개수를 받아들이는지 ("2개 이상" 은 3·4 도 맞음) */
+const socketsMatch = (r: Rule, n: number): boolean => !!r.sockets && n >= (r.sockets.min ?? 0) && n <= (r.sockets.max ?? Infinity);
+
+const ruleMatches = (r: Rule, c: Conditions): boolean => c.matches.every((m) => m(r)) && (c.sockets === undefined || socketsMatch(r, c.sockets));
+
+const itemQuery = (item: ItemSearchResult, quality: ItemQuality) => ({ ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
+
+/** 묶음에서 조건이 맞는 규칙만. "2소켓 이상" 규칙은 이 아이템이 그 소켓 수까지 나올 때만 (매직 투구는 4소켓이 없다) */
+function narrow(catalog: Catalog, group: QuickGroup, c: Conditions): QuickGroup[] {
+  const { sockets } = c;
+  const feasible = (rule: Rule) =>
+    sockets === undefined || checkRule(catalog, { ...rule, sockets: { min: sockets, max: sockets } }, itemQuery(group.item, group.quality)).ok;
+  const hits = group.hits.filter((h) => ruleMatches(h.rule, c) && feasible(h.rule));
+  return hits.length ? [{ ...group, hits }] : [];
+}
+
+/** 이름으로 찾은 규칙 → 성립하는 것만 묶음으로 */
+function toGroup(catalog: Catalog, a: AliasMatch): QuickGroup[] {
+  const res = appraise(catalog, a.rules, itemQuery(a.item, a.quality));
+  const hits = res.rules.filter((r) => r.check.ok);
+  return hits.length ? [{ item: a.item, quality: a.quality, hits, ruleCount: res.rules.length, types: res.possible.types, alias: true }] : [];
+}
+
+/** 종류로 찾을 때: 규칙 대상마다 묶는다 ("3솟 갑옷" → 갑옷 · 대상 베이스). 줄임말 검색("올레 링")과 같은 방식 */
+function inTypes(catalog: Catalog, rules: Rule[], types: string[], c: Conditions, quality?: ItemQuality): QuickGroup[] {
+  const found = new Map<string, AliasMatch>();
+  for (const rule of expandRules(rules)) {
+    if (!ruleMatches(rule, c)) continue;
+    const qualities = ITEM_QUALITIES.filter((q) => (!quality || q === quality) && (!rule.target.qualities || rule.target.qualities.includes(q)));
+    for (const item of ruleItems(catalog, rule, types)) {
+      for (const q of qualities) {
+        const key = `${item.kind}:${item.code}:${q}`;
+        const hit = found.get(key);
+        if (hit) hit.rules.push(rule);
+        else found.set(key, { item, quality: q, rules: [rule] });
+      }
+    }
+  }
+  return [...found.values()].flatMap((a) => toGroup(catalog, a)).flatMap((g) => narrow(catalog, g, c));
+}
+
+const uniqueItems = (items: ItemSearchResult[]): ItemSearchResult[] => [...new Map(items.map((i) => [`${i.kind}:${i.code}`, i])).values()];
+
+/**
+ * 조건 + 아이템으로 나뉘면 결과, 안 나뉘면 undefined.
+ * 나뉘었지만 맞는 규칙이 없으면 groups 가 비고 items = 알아들은 아이템, combined = 알아들은 조건 (안내 문구용).
+ * searchItem = 아이템 이름만으로 찾는 원래 검색 (베이스는 그 결과에서 조건이 맞는 규칙만 남긴다)
+ */
+export function combinedSearch(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult): QuickResult | undefined {
+  const words = query.text.replace(/(^|\s)([1-6])\s+(?=(?:솟|소켓)(?:\s|$))/g, '$1$2').split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > MAX_WORDS) return undefined;
+  let understood: QuickResult | undefined;
+  // 아이템 이름은 이어진 낱말. 긴 이름 먼저 ("콜로서스 블레이드 6솟")
+  for (let len = words.length - 1; len >= 1; len--) {
+    for (let start = 0; start + len <= words.length; start++) {
+      const name = words.slice(start, start + len).join(' ');
+      const rest = [...words.slice(0, start), ...words.slice(start + len)];
+      const conditions = parseConditions(rest);
+      // 조건으로 못 읽는 말은 아이템을 뒤로 돌려 규칙 이름("마나 신발")으로만 찾는다
+      if (!conditions && start !== 0) continue;
+      const items = pickItems(catalog, name).filter((i) => isNamedItem(i, name));
+      if (!items.length) continue;
+      // 종류로 잡히면 그 종류의 베이스("액스" = 도끼 · 베이스 액스)는 따로 보지 않는다
+      const typeItems = items.filter((i) => i.kind === 'type');
+      const types = typeItems.map((i) => i.code);
+
+      let groups: QuickGroup[] = [];
+      if (types.length && start === 0 && conditions?.sockets === undefined) {
+        // 어순만 반대면 바로 쓴 검색어와 같은 결과 ("링 올레" = "올레 링"). 소켓 수는 이름으로 찾지 않는다 — 용도 문구의 "4솟 인내" 에 걸린다
+        const text = [...rest, name].join(' ');
+        const strong = searchRuleNames(catalog, rules, text, 'strong', query.quality);
+        groups = (strong.length ? strong : searchRuleNames(catalog, rules, text, 'weak', query.quality)).flatMap((a) => toGroup(catalog, a));
+      }
+      if (!groups.length && conditions) {
+        groups = types.length
+          ? inTypes(catalog, rules, types, conditions, query.quality)
+          : searchItem(query.quality ? `${QUALITY_KEYWORDS[query.quality][0]} ${name}` : name).groups.flatMap((g) => narrow(catalog, g, conditions));
+      }
+      if (groups.length) return { query, items: types.length ? uniqueItems(groups.map((g) => g.item)) : items, groups };
+      if (conditions) understood ??= { query, items: types.length ? typeItems : items, groups: [], combined: { conditions: rest } };
+    }
+  }
+  return understood;
+}
