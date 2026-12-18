@@ -92,6 +92,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 - `runewords` 룬워드 검색 별칭 (죽숨·고뇌). 줄임말(명굴·정손) 자동. 룬워드 검색 결과의 **뼈대** = 규칙 `use` 에 룬워드 이름·별칭이 적힌 규칙
 - 규칙 `use` 에 적힌 이름(상악 벨트·강타장·넉백장)은 등록하지 않아도 검색된다 — `catalog/alias-search.ts` (이름 → 그 규칙만, 없으면 `stats` 의 옵션 은어로)
 - 조건(옵션 은어·`N솟`) + 종류·베이스를 띄어 쓴 검색어(`쌍패 모너크`·`콜블 6솟`·`링 올레`)는 순서와 상관없이 `catalog/combined-search.ts` 가 나눈다 — 다른 검색이 0건일 때만
+- 룬워드 + 베이스(`수수 아칸`·`콜블 죽숨`)도 순서와 상관없이 `catalog/runeword-base-search.ts` 가 나눈다 — 룬워드 + 그 베이스에서 그 룬워드에 쓰는 규칙(`use`), 만들 수 없으면 이유(종류·소켓·등급). 역시 다른 검색이 0건일 때만
 속성 색 분류는 `packages/core/src/rules/short-labels.ts` 의 `statElement()`.
 
 ## 검증 TODO
