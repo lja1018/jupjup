@@ -1,8 +1,11 @@
 import { bundledCatalog } from '../bundled';
 import { describe, expect, it } from 'vitest';
+import { matchesQuery } from '../i18n/search';
 import { storedRules, userRules } from '../rules/load-rules.test-helper';
+import { TERMS } from '../rules/terms';
 import { appraise } from './appraise';
 import { parseKeywords, quickAppraise } from './quick';
+import { searchItems } from './type-labels';
 
 const catalog = bundledCatalog();
 
@@ -104,10 +107,121 @@ describe('item slang search', () => {
     expect(first('석궁')).toEqual(['쇠뇌']);
     expect(first('와플')).toEqual(['와이어 플리스']);
     expect(first('뚜껑')).toEqual(['투구']);
-    expect(first('헬멧')).toEqual(['투구']);
+    // 약어 종류 + 그 종류 안에서 이름이 맞는 베이스 (2026-12-17)
+    expect(first('헬멧')).toEqual(['투구', '어썰트 헬멧', '세비지 헬멧']);
     expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
     expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
     expect(first('레어 다뎀')).toEqual(['다이어뎀']);
+  });
+});
+
+describe('약어 하나가 세트·유니크와 베이스·종류를 함께 가리킬 때', () => {
+  const names = (q: string) => quickAppraise(catalog, userRules, q).groups.map((g) => `${g.item.label.ko}/${g.quality}/${g.hits.length}`);
+  /** 테스트 안에서만 유니크 약어를 등록한다 (실제 등록은 사용자가 정한다) */
+  const withAlias = (key: string, alias: string, run: () => void) => {
+    const before = TERMS.uniques[key];
+    TERMS.uniques[key] = [...(before ?? []), alias];
+    try {
+      run();
+    } finally {
+      if (before) TERMS.uniques[key] = before;
+      else delete TERMS.uniques[key];
+    }
+  };
+
+  it('등록한 유니크 약어가 종류 이름과 같아도: 유니크 먼저, 종류 결과는 그대로 뒤에', () => {
+    const before = names('투구');
+    expect(before.length).toBeGreaterThan(0);
+    withAlias('Harlequin Crest', '투구', () => expect(names('투구')).toEqual(['할리퀸 관모/unique/0', ...before]));
+  });
+  it('세트 부위도 같다 (세트에 보인 규칙은 빼고)', () => {
+    const base = names('윙드 헬름').filter((n) => !n.includes('/set/'));
+    expect(base.length).toBeGreaterThan(0);
+    withAlias("Guillaume's Face", '윙드 헬름', () => expect(names('윙드 헬름')).toEqual([expect.stringMatching(/^기욤의 얼굴\/set\//), ...base]));
+  });
+});
+
+describe('베이스 이름·약어로 그 베이스의 유니크 찾기', () => {
+  const groups = (q: string) => quickAppraise(catalog, userRules, q).groups;
+  const names = (q: string) => groups(q).map((g) => `${g.item.label.ko}/${g.quality}`);
+  const uniques = (q: string) => groups(q).filter((g) => g.unique).map((g) => g.item.label.ko);
+
+  it.each([
+    ['샤코', '할리퀸 관모', ['샤코/rare']],
+    ['다뎀', '그리폰의 눈', ['다이어뎀/magic', '다이어뎀/rare']],
+  ])('%s: 유니크 먼저 + 베이스 결과, 유닉·유니크를 붙이면 유니크만', (alias, unique, base) => {
+    expect(names(alias)).toEqual([`${unique}/unique`, ...base]);
+    for (const q of [`유닉 ${alias}`, `유니크 ${alias}`, `유닉${alias}`, `유니크${alias}`]) expect(names(q), q).toEqual([`${unique}/unique`]);
+  });
+  it('유니크가 여럿인 베이스는 모두', () => {
+    for (const q of ['페이즈 블레이드', '유닉 페이즈 블레이드']) expect(uniques(q).sort(), q).toEqual(['라이트세이버', '푸른 서슬']);
+    expect(uniques('세크갑')).toHaveLength(2);
+  });
+  it('유니크가 없는 베이스는 전과 같다', () => {
+    expect(names('크리스탈 소드')).toEqual(['크리스탈 소드/magic', '크리스탈 소드/normal']);
+    expect(names('유닉 크리스탈 소드')).toEqual(['크리스탈 소드/unique']);
+    expect(groups('유닉 크리스탈 소드')[0]!.hits).toEqual([]);
+  });
+  it('다른 등급을 쓰면 유니크는 안 나온다', () => {
+    expect(names('매직 샤코')).toEqual(['샤코/magic']);
+    expect(names('레어 샤코')).toEqual(['샤코/rare']);
+    expect(uniques('세트 샤코')).toEqual([]);
+  });
+  it('모든 베이스: 이름으로 찾으면 그 베이스의 유니크가 빠짐없이 (종류 이름과 같은 베이스 제외)', () => {
+    const all = (catalog.data.uniques ?? []).filter((u) => u.kind === 'unique' && u.spawnable);
+    for (const b of catalog.data.bases.filter((x) => x.spawnable && !x.quest)) {
+      const r = quickAppraise(catalog, [], b.name.ko);
+      if (r.items.some((i) => i.kind === 'type')) continue;
+      const found = new Set(r.groups.flatMap((g) => (g.unique ? [g.unique.key] : [])));
+      for (const u of all.filter((x) => x.baseCode === b.code)) expect(found.has(u.key), `${b.name.ko} → ${u.name.ko}`).toBe(true);
+    }
+  });
+  it('모든 베이스: 유니크를 붙이면 그 베이스의 유니크만 (다른 베이스의 유니크를 노린 규칙도 빼고)', () => {
+    const own = new Set((catalog.data.uniques ?? []).filter((u) => u.kind === 'unique' && u.spawnable).map((u) => u.baseCode));
+    const wrong: string[] = [];
+    for (const b of catalog.data.bases.filter((x) => x.spawnable && !x.quest && own.has(x.code))) {
+      const r = quickAppraise(catalog, userRules, `유니크 ${b.name.ko}`);
+      if (r.items.some((i) => i.kind === 'type')) continue;
+      if (!r.groups.length || r.groups.some((g) => !g.unique)) wrong.push(b.name.ko);
+    }
+    expect(wrong).toEqual([]);
+    expect(names('유닉 툼 원드')).toEqual(['레오릭 왕의 팔/unique']);
+    expect(names('툼 원드')).toContain('툼 원드/unique');
+  });
+  it('유니크에 보인 규칙은 베이스에서 되풀이하지 않는다', () => {
+    expect(names('유니크 라이트 건틀릿')).toEqual(['마수/unique']);
+    expect(names('라이트 건틀릿').filter((n) => n.endsWith('/unique'))).toEqual(['마수/unique']);
+    expect(groups('라이트 건틀릿')[0]!.hits).toHaveLength(1);
+  });
+  it('종류 이름·베이스 코드·일부만 맞은 베이스로는 넓히지 않는다', () => {
+    for (const q of ['반지', '목걸이', '유니크 반지', '유니크 장갑', 'amu', 'rin', '메쉬', '그림']) expect(uniques(q), q).toEqual([]);
+  });
+  it('유닉 + 유니크 이름, 이름·베이스의 일부', () => {
+    expect(names('유닉 할리퀸 관모')).toEqual(['할리퀸 관모/unique']);
+    expect(names('유닉 할리퀸')).toEqual(['할리퀸 관모/unique']);
+    expect(names('유닉 메피장')).toEqual(['마수/unique']);
+    expect(names('유닉 그리폰')).toEqual(['그리폰의 눈/unique']);
+    expect(uniques('유닉 메쉬').sort()).toEqual(['거미 그물띠', '비단매듭', '어스름의 덫', '장대막이']); // 거미 그물띠 = 약어 '아라크니드 메쉬'
+  });
+});
+
+describe('영문 약어가 엉뚱한 베이스에 걸리지 않는다', () => {
+  const codes = (q: string) => searchItems(catalog, q).map((i) => i.code);
+  it('mf (코드 amf) · cta (Runic Talons) → 없음', () => {
+    for (const q of ['mf', 'cta', 'MF', 'CTA']) {
+      expect(codes(q), q).toEqual([]);
+      expect(quickAppraise(catalog, userRules, q).groups, q).toEqual([]);
+    }
+  });
+  it('베이스 코드 전체·영문 이름·이름 일부는 그대로', () => {
+    expect(codes('amf')).toEqual(['amf']);
+    expect(codes('7tw')).toEqual(['7tw']);
+    for (const q of ['runic talons', 'RunicTalons', 'runicta', 'talons']) expect(codes(q), q).toContain('7tw');
+  });
+  it('영문 이름은 낱말 안이나 낱말 첫머리부터만', () => {
+    const name = { ko: '', en: 'Runic Talons' };
+    expect(['unic', 'runicta', 'alon', 'runic talons'].every((q) => matchesQuery(name, q))).toBe(true);
+    expect(matchesQuery(name, 'cta')).toBe(false);
   });
 });
 
@@ -149,7 +263,8 @@ describe('set / unique name search', () => {
 describe('registered set/unique rules show up', () => {
   it('세트 벨트 (트랑 벨트 업그레이드 방어) / 유니크 부츠 (골수걸음)', () => {
     expect(quickAppraise(catalog, userRules, '세트 벨트').groups[0]!.hits).toHaveLength(1);
-    expect(quickAppraise(catalog, userRules, '유니크 부츠').groups[0]!.hits).toHaveLength(1);
+    // 베이스 '부츠' 의 유니크(다혈질)가 먼저, 신발 종류 묶음은 그 뒤
+    expect(quickAppraise(catalog, userRules, '유니크 부츠').groups.find((g) => g.item.code === 'boot')!.hits).toHaveLength(1);
     expect(quickAppraise(catalog, userRules, '골수걸음').groups[0]!.hits).toHaveLength(1);
     expect(quickAppraise(catalog, userRules, '마수').groups[0]!.hits.map((h) => h.rule.defense)).toEqual([{ min: 98, upgraded: true }]);
   });
@@ -189,5 +304,40 @@ describe('hidden rules', () => {
       expect(hits.length, r.id).toBeGreaterThan(0);
       for (const h of hits) expect(h.check.ok, h.rule.id).toBe(true);
     }
+  });
+});
+
+describe('약어를 등록해도 기존 결과가 사라지지 않는다 (2026-12-17)', () => {
+  const groups = (q: string) => quickAppraise(catalog, userRules, q).groups;
+  const labels = (q: string) => [...new Set(groups(q).map((g) => (g.unique ? `U:${g.unique.name.ko}` : `${g.item.kind}:${g.item.label.ko}`)))];
+  it.each([
+    ['액스', ['U:죽음의 날', 'type:도끼', 'base:액스']],
+    ['헬름', ['U:영예의 두건모', 'type:투구', 'base:헬름']],
+    ['크로스보우', ['U:신혈쐐기', 'type:쇠뇌', 'base:크로스보우']],
+    ['스피어', ['U:용창', 'type:창', 'base:스피어']],
+  ])('종류 약어와 이름이 같은 베이스: %s → 유니크, 종류, 베이스', (q, want) => {
+    expect(labels(q)).toEqual(want);
+  });
+  it('종류 약어 + 이름 일부가 맞는 베이스는 그대로 (소드 · 보우 · 아머 · 글러브 · 스태프)', () => {
+    for (const [q, base] of [['소드', '크리스탈 소드'], ['보우', '롱보우'], ['아머', '퀼티드 아머'], ['글러브', '체인 글러브'], ['스태프', '배틀 스태프']] as const) {
+      expect(labels(q)[0], q).toMatch(/^type:/);
+      expect(labels(q), q).toContain(`base:${base}`);
+    }
+    expect(groups('소드').some((g) => g.hits.some((h) => h.rule.id === 'normal-crystal-sword-6os'))).toBe(true);
+    expect(labels('유닉 소드')).toContain('U:그림자송곳니');
+  });
+  it('자벨: 투창 종류로 잡혀도 자벨마 장갑 규칙이 나온다', () => {
+    expect(groups('자벨').some((g) => g.item.code === 'glov' && g.hits.some((h) => h.rule.use === '자벨마'))).toBe(true);
+  });
+  it('피 · 유닉 피: 창 약어(스피어)에 일부 맞아도 스피어 베이스와 용창', () => {
+    expect(labels('피')).toContain('base:스피어');
+    expect(labels('유닉 피')).toContain('U:용창');
+  });
+  it('번개: 룬워드 약어(신성한 번개)에 일부만 맞아도 오브·지팡이 규칙', () => {
+    expect(labels('번개')).toEqual(['type:오브', 'type:지팡이']);
+  });
+  it('링 · 뚜껑은 전처럼 그 종류만', () => {
+    expect(labels('링')).toEqual(['type:반지']);
+    expect(labels('뚜껑')).toEqual(['type:투구']);
   });
 });

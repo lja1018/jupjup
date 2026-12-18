@@ -136,7 +136,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
           sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
         };
     return {
-      key: `${g.item.kind}:${g.item.code}:${g.quality}`,
+      // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
+      key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
       kind: 'item',
       header: {
         title: magicOnly ? t(g.item.label, mode) : `${t(g.item.label, mode)} · ${quality}`,

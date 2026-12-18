@@ -1,5 +1,5 @@
 import { TERMS } from '../rules/terms';
-import type { LocalizedText } from '../i18n/text';
+import { squash, type LocalizedText } from '../i18n/text';
 import { matchesQuery } from '../i18n/search';
 import type { Catalog } from './catalog';
 
@@ -25,11 +25,16 @@ export const TYPE_ALIASES: Record<string, string[]> = TERMS.types;
 /** 베이스 은어 (terms.json 의 bases). 단어 첫 글자 줄임말(콜블·페블)은 자동이라 거기엔 불규칙한 것만 */
 export const BASE_ALIASES: Record<string, string[]> = TERMS.bases;
 
-/** 베이스 검색 별칭: 코드 + 은어 + 단어 첫 글자 줄임말 ("콜로서스 블레이드" → "콜블") */
-export function baseAliases(code: string, name: LocalizedText): string[] {
+/** 베이스를 부르는 이름: 은어 + 단어 첫 글자 줄임말 ("콜로서스 블레이드" → "콜블") */
+function baseNicknames(code: string, name: LocalizedText): string[] {
   const words = name.ko.trim().split(/\s+/);
   const abbr = words.length >= 2 ? [words.map((w) => w[0]).join('')] : [];
-  return [code, ...(BASE_ALIASES[code] ?? []), ...abbr];
+  return [...(BASE_ALIASES[code] ?? []), ...abbr];
+}
+
+/** 베이스 검색 별칭: 코드 + 은어 + 단어 첫 글자 줄임말 */
+export function baseAliases(code: string, name: LocalizedText): string[] {
+  return [code, ...baseNicknames(code, name)];
 }
 
 export function typeLabel(catalog: Catalog, code: string): LocalizedText {
@@ -56,6 +61,7 @@ export function searchItems(catalog: Catalog, query: string, limit = 30): ItemSe
     return t !== undefined && !t.alwaysNormal;
   };
   const matchedTypes = new Set<string>();
+  const q = squash(query);
   for (const code of Object.keys(TYPE_LABELS_KO)) {
     if (!affixable(code)) continue;
     const label = typeLabel(catalog, code);
@@ -68,7 +74,8 @@ export function searchItems(catalog: Catalog, query: string, limit = 30): ItemSe
   for (const b of catalog.data.bases) {
     if (!b.spawnable || b.quest || !affixable(b.type)) continue;
     if (sameAsMatchedAncestor(catalog, b.type, b.name, out)) continue;
-    if (matchedTypes.has(b.type) || matchesQuery(b.name, query, baseAliases(b.code, b.name))) {
+    // 코드는 전체가 같을 때만 — 일부만 맞춰 보면 영문 약어가 엉뚱한 베이스에 걸린다 ("mf" → 메이트리어컬 재벌린 amf)
+    if (matchedTypes.has(b.type) || b.code === q || matchesQuery(b.name, query, baseNicknames(b.code, b.name))) {
       out.push({ kind: 'base', code: b.code, label: b.name, typeCode: b.type });
     }
   }
