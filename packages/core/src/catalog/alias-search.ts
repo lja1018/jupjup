@@ -5,6 +5,7 @@ import { FCR } from '../rules/fcr';
 import { GLOSSARY, type GlossaryTerm } from '../rules/glossary';
 import type { Rule } from '../rules/rule';
 import { SHORT_COMBOS } from '../rules/short-labels';
+import { TERMS } from '../rules/terms';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
 import { isRunewordName, runewordAliases, runewordBaseRules } from './runewords';
@@ -25,10 +26,11 @@ export interface AliasMatch {
   rules: Rule[];
 }
 
-/** 맞는 정도 (작을수록 정확): 이름 전체 → 단어 → 일부 */
+/** 맞는 정도 (작을수록 정확): 이름 전체 → 단어 → 참고에 적힌 빌드 이름 → 일부 */
 const EXACT = 0;
 const WORD = 1;
-const PARTIAL = 2;
+const NOTE = 2;
+const PARTIAL = 3;
 
 const DELIMITER = /\s*[·/]\s*/;
 
@@ -75,6 +77,12 @@ function splitType(catalog: Catalog, text: string): { head: string; types: strin
     }
   }
   return [...out].map(([head, types]) => ({ head, types }));
+}
+
+/** 빌드 이름("질딘", "조폭넥")이면 참고(note)에 그 이름이 적힌 규칙. 빌드 이름이 아닌 말로는 참고를 찾지 않는다 (사용자 2026-12-18) */
+function buildNotes(text: string): ((r: Rule) => number | undefined) | undefined {
+  const name = TERMS.builds.find((b) => squash(b) === squash(text));
+  return name ? (r) => (r.note?.includes(name) ? NOTE : undefined) : undefined;
 }
 
 /** 조건에 맞는 규칙들. 안 맞으면 빈 목록 — 보통은 그 규칙 하나이고, 기술 트리를 정하지 않은 규칙은 찾은 트리로 바꾼 것 */
@@ -187,8 +195,11 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
     };
   };
   if (strength === 'strong') {
-    collect(byUse(text, WORD));
-    for (const s of splits) collect(byUse(s.head, WORD), s.types);
+    for (const [t, within] of [[text, undefined], ...splits.map((s) => [s.head, s.types] as const)] as const) {
+      collect(byUse(t, WORD), within);
+      const notes = buildNotes(t);
+      if (notes) collect(notes, within);
+    }
   } else {
     collect(byUse(text, PARTIAL));
     if (!found.size) {
