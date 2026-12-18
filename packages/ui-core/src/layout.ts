@@ -104,13 +104,19 @@ export type Action =
   | { id: 'copy'; label: string; payload: string }
   /** 브라우저로 주소 열기 (트레더리 판매 목록). 앱 안에서 요청하지 않는다 */
   | { id: 'open'; label: string; payload: string }
+  /** 검색어를 이것으로 바꾸기 ("혹시: 모너크"). payload = 새 검색어 */
+  | { id: 'search'; label: string; payload: string }
   /** 이 아이템·등급의 전체 옵션 보기 (데스크톱 오른쪽 패널) */
   | { id: 'select'; label: string; payload: { item: ItemSearchResult; quality: ItemQuality } };
+
+export type SearchAction = Extract<Action, { id: 'search' }>;
 
 export interface EmptyState {
   title: string;
   description?: string;
   sections?: Section[];
+  /** 찾는 것이 없을 때 비슷한 이름 제안 (가까운 것 먼저). 고르면 검색어를 바꾼다 */
+  suggestions?: SearchAction[];
 }
 
 /** 결과 한 줄 (규칙 묶음 하나, 룬워드 하나) */

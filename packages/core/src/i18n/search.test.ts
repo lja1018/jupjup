@@ -20,6 +20,13 @@ describe('matchesQuery', () => {
     expect(matchesQuery(shako, 'ㄱㄱ')).toBe(false);
   });
 
+  it('초성과 완성된 글자를 섞어 쓴 검색어: 자음은 그 자리의 초성, 나머지는 글자 그대로', () => {
+    for (const q of ['할리ㅋ', 'ㅎㄹ퀸', '할ㄹ퀸 ㅋ', 'ㄹ퀸ㅋ']) expect(matchesQuery(shako, q), q).toBe(true);
+    for (const q of ['하리ㅋ', '할리ㄱ', 'ㅎㄹ킨']) expect(matchesQuery(shako, q), q).toBe(false);
+    // 초성만 맞는 앞자리를 지나 뒤에서 맞는 경우
+    expect(matchesQuery({ ko: '가나 고너크', en: '' }, 'ㄱ너')).toBe(true);
+  });
+
   it('matches aliases', () => {
     expect(matchesQuery(shako, 'shako', ['Shako', '샤코'])).toBe(true);
     expect(matchesQuery(shako, 'ㅅㅋ', ['샤코'])).toBe(true);

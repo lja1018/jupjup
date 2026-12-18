@@ -4,16 +4,15 @@ import {
   groupHits,
   notesFor,
   QUALITY_KEYWORDS,
-  quickAppraise,
-  searchCraftRecipes,
+  searchAppraise,
+  suggestQueries,
   aliasCraftRecipes,
-  searchRunewords,
+  type AppraiseSearch,
   type Catalog,
   type DisplayMode,
   type HitFamily,
   type ItemQuality,
   type QuickGroup,
-  type QuickResult,
   type Rule,
   type TypeNote,
 } from '@jupjup/core';
@@ -31,8 +30,8 @@ export interface AppraiseInput {
   /** 아이템 종류 공통 설명 (notes.json) */
   notes: TypeNote[];
   mode: DisplayMode;
-  /** 이미 계산한 quickAppraise 결과 (없으면 여기서 계산) */
-  quick?: QuickResult;
+  /** 이미 계산한 searchAppraise 결과 (없으면 여기서 계산) */
+  search?: AppraiseSearch;
   /** 트레더리 판매 목록 조건 (설정, 없으면 전체) */
   traderie?: TraderieFilter;
 }
@@ -67,15 +66,15 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
-  const quick = input.quick ?? quickAppraise(catalog, rules, query);
-  const runewords = searchRunewords(catalog, query).slice(0, 8);
+  const search = input.search ?? searchAppraise(catalog, rules, query);
+  const { quick, crafts } = search;
+  const runewords = search.runewords.slice(0, 8);
 
   const groups: ResultGroup[] = [];
   if (runewords.length) {
     groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
   for (const g of quick.groups) groups.push(itemGroup(g));
-  const crafts = searchCraftRecipes(catalog, query);
   // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
   const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
   if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
@@ -85,11 +84,16 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     : crafts.missing
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
-        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
+        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() }
         : anyKnown()
           ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
           : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
   return { query, groups, ...(empty ? { empty } : {}) };
+
+  function suggestions(): Pick<EmptyState, 'suggestions'> {
+    const found = suggestQueries(catalog, rules, query);
+    return found.length ? { suggestions: found.map((q) => ({ id: 'search', label: `혹시: ${q}`, payload: q })) } : {};
+  }
 
   function runeword(rw: RunewordRecord): ResultItem {
     const v = fmt.runewordView(rw, rules, mode);

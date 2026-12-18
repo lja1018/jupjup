@@ -14,11 +14,11 @@ const IDLE_MS = 400;
 const ENABLED = process.platform === 'darwin';
 
 interface Options {
-  /** 누를 결과가 있을 때만 확정한다 — 없으면 아직 쓰는 중일 때가 많다 */
+  /** 누를 결과(제안 포함)가 있을 때만 확정한다 — 없으면 아직 쓰는 중일 때가 많다 */
   ready: boolean;
 }
 
-/** List 의 searchText·onSearchTextChange 에 넣을 값과, 안 보이는 글자를 뺀 검색어 */
+/** List 의 searchText·onSearchTextChange 에 넣을 값(searchProps)과 검색어를 바꾸는 함수 */
 export function useCommitHangul(text: string, setText: (x: string) => void, { ready }: Options) {
   /** 입력칸에 쓸 값. 평소에는 undefined (입력칸을 건드리지 않음) */
   const [field, setField] = useState<string>();
@@ -49,5 +49,14 @@ export function useCommitHangul(text: string, setText: (x: string) => void, { re
     if (committed.current !== text) committed.current = undefined;
   }, [text]);
 
-  return { onSearchTextChange, ...(field !== undefined ? { searchText: field } : {}) };
+  /** 검색어를 통째로 바꾼다 (제안 고르기). 입력칸에도 써야 하고, Raycast 가 알려 주면 위에서 다시 입력칸을 놓아준다 */
+  const replaceText = useCallback(
+    (next: string) => {
+      setField(next);
+      setText(next);
+    },
+    [setText],
+  );
+
+  return { searchProps: { onSearchTextChange, ...(field !== undefined ? { searchText: field } : {}) }, replaceText };
 }
