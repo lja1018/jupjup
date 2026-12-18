@@ -4,10 +4,16 @@ import {
   groupHits,
   notesFor,
   QUALITY_KEYWORDS,
-  quickAppraise,
-  searchCraftRecipes,
+  searchAppraise,
+  suggestQueries,
   aliasCraftRecipes,
-  searchRunewords,
+  type AppraiseSearch,
+  includesChoseong,
+  isMixedChoseong,
+  isRunewordName,
+  searchUniques,
+  squash,
+  subtypesWithRules,
   type Catalog,
   type DisplayMode,
   type HitFamily,
@@ -21,6 +27,7 @@ import type { RunewordRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
+import { withRuneGroups } from './rune-groups';
 import { tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
@@ -32,8 +39,8 @@ export interface AppraiseInput {
   /** 아이템 종류 공통 설명 (notes.json) */
   notes: TypeNote[];
   mode: DisplayMode;
-  /** 이미 계산한 quickAppraise 결과 (없으면 여기서 계산) */
-  quick?: QuickResult;
+  /** 이미 계산한 searchAppraise 결과 (없으면 여기서 계산) */
+  search?: AppraiseSearch;
   /** 트레더리 판매 목록 조건 (설정, 없으면 전체) */
   traderie?: TraderieFilter;
 }
@@ -68,29 +75,52 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
-  const quick = input.quick ?? quickAppraise(catalog, rules, query);
-  const runewords = searchRunewords(catalog, query).slice(0, 8);
+  const search = input.search ?? searchAppraise(catalog, rules, query);
+  const { quick, crafts, runes } = search;
+  const runewords = search.runewords.slice(0, 8);
 
-  const groups: ResultGroup[] = [];
-  if (runewords.length) {
-    groups.push({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
-  }
-  for (const g of quick.groups) groups.push(itemGroup(g));
-  const crafts = searchCraftRecipes(catalog, query);
+  let groups: ResultGroup[] = quick.groups.map(itemGroup);
   // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
   const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
   if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
+  // 룬워드는 이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 다른 결과 뒤 ("오브" → 오브가 먼저, 핸드 오브 저스티스는 그 뒤)
+  if (runewords.length) {
+    const first = runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
+    groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
+  }
+  if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
 
   const empty: EmptyState | undefined = groups.length
     ? undefined
     : crafts.missing
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
-        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
-        : combinedEmpty(quick, mode) ?? (anyKnown()
-          ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-          : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
+        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() }
+        : quick.combined
+          ? { ...combinedEmpty(quick.combined, quick, mode), ...suggestions() }
+          : anyKnown()
+            ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
+            : (inSubtypes(quick.items) ?? { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
   return { query, groups, ...(empty ? { empty } : {}) };
+
+  function suggestions(): Pick<EmptyState, 'suggestions'> {
+    const found = suggestQueries(catalog, rules, query);
+    return found.length ? { suggestions: found.map((q) => ({ id: 'search', label: `혹시: ${q}`, payload: q })) } : {};
+  }
+
+  /**
+   * 다른 결과가 이름 일부만 맞은 세트·유니크뿐이고, 검색어가 룬워드 정식 이름의 앞부분인지.
+   * 이때는 입력하다 만 룬워드 이름으로 보고 룬워드를 앞에 둔다 ("수수" → 수수께끼 먼저, 나즈의 수수께끼는 그 뒤)
+   */
+  function startsRuneword(): boolean {
+    const q = squash(search.input);
+    return (
+      groups.length === quick.groups.length &&
+      quick.groups.every((g) => g.unique) &&
+      runewords.some((rw) => [rw.name.ko, rw.name.en].some((n) => squash(n).startsWith(q) || (isMixedChoseong(q) && includesChoseong(squash(n).slice(0, q.length), q)))) &&
+      !searchUniques(catalog, quick.query.text, undefined, { exactOnly: true }).length
+    );
+  }
 
   function runeword(rw: RunewordRecord): ResultItem {
     const v = fmt.runewordView(rw, rules, mode);
@@ -105,6 +135,14 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         return res.rules.length > 0 || notesFor(notes, res.possible.types, quality).some((n) => n.unused);
       }),
     );
+  }
+
+  /** 그 종류에는 규칙이 없지만 하위 종류에는 있을 때 ("방어구") — 규칙이 없다고 하지 않고 검색할 이름을 알려 준다 */
+  function inSubtypes(items: QuickResult['items'], quality?: ItemQuality): EmptyState | undefined {
+    const found = items.flatMap((i) => (i.kind === 'type' ? subtypesWithRules(catalog, rules, i.code, quality && [quality]) : []));
+    if (!found.length) return undefined;
+    const names = [...new Set(found.map((i) => t(i.label, mode)))];
+    return { title: '더 좁은 종류로 검색하세요', description: `규칙이 있는 종류: ${names.join(' · ')}` };
   }
 
   /** 아이템 × 등급 하나 */
@@ -134,6 +172,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             : unused
               ? '사용하는 것 없음 (확정).'
               : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
+          ...(g.ruleCount || unused || g.unique ? {} : inSubtypes([g.item], g.quality)),
           sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
         };
     return {

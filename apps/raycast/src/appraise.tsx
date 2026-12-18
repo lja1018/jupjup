@@ -132,7 +132,7 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
   return (
     <List.Item
       key={x.key}
-      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : group.kind === 'crafts' ? { icon: Icon.Hammer } : {})}
+      {...(group.kind === 'runewords' ? { icon: Icon.Hashtag } : group.kind === 'runes' ? { icon: Icon.CircleFilled } : group.kind === 'crafts' ? { icon: Icon.Hammer } : {})}
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
@@ -185,13 +185,32 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
 
   const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode, traderie }) : undefined), [data, text, mode, traderie]);
 
-  const search = useCommitHangul(text, setText, { ready: !!screen?.groups.length });
+  const suggestions = screen?.empty?.suggestions ?? [];
+  const { searchProps, replaceText } = useCommitHangul(text, setText, { ready: !!screen?.groups.length || suggestions.length > 0 });
 
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
-    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle {...search} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
-      {screen?.empty && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
+    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle {...searchProps} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
+      {/* 빈 화면에는 고를 줄이 없어서, 제안이 있으면 같은 안내를 묶음 제목으로 하고 제안을 줄로 */}
+      {screen?.empty && suggestions.length > 0 && (
+        <List.Section title={screen.empty.title} {...(screen.empty.description ? { subtitle: screen.empty.description } : {})}>
+          {suggestions.map((a) => (
+            <List.Item
+              key={a.payload}
+              icon={Icon.MagnifyingGlass}
+              title={a.label}
+              actions={
+                <ActionPanel>
+                  <Action title="이 검색어로 찾기" icon={Icon.MagnifyingGlass} onAction={() => replaceText(a.payload)} />
+                  {menuActions}
+                </ActionPanel>
+              }
+            />
+          ))}
+        </List.Section>
+      )}
+      {screen?.empty && !suggestions.length && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
           {g.empty ? (

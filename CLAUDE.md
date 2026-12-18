@@ -19,6 +19,8 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                 catalog/ = createCatalog(게임 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
                            appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
                            defense.ts = runewordDefense()(룬워드 방어력: 룬 자체 옵션·에테·상급 방상)·runewordArmorBases(). 세트·유니크는 uniques.ts 의 uniqueDefense()
+                           appraise-search.ts = searchAppraise()(감정 화면의 검색 전부: 아이템·룬워드·조합법. 0건일 때만 앞뒤 문장 부호를 떼고 다시) · suggest.ts = suggestQueries()(0건일 때 비슷한 이름 제안: 오타·영문 자판. 글자 도구는 i18n/typo.ts)
+                           rune-search.ts = searchRunes() 룬 이름·초성·코드 → 룬 + 그 룬이 (모두) 들어가는 룬워드. 정식 이름 전체 일치만
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
                            bundle.ts = 릴리스에 넣는 규칙 묶음 (bundledRuleStore() = 읽기 전용)
                 update/  = 앱 업데이트 공통 로직: checkForUpdate(UpdateHost) (하루 한 번·건너뛰기·실패하면 조용히) · checkForUpdateNow() ('업데이트 확인' 버튼 — 바로 묻고 결과를 항상 알림) · 저장소 주소는 source.json 한 곳 (비면 확인 안 함, Rust 도 같은 파일을 읽음)
@@ -32,11 +34,12 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
+                rune-groups.ts = withRuneGroups() 룬으로 찾은 묶음(룬의 방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
                 craft-recipes.ts = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
                 loot-filter-screen.ts = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
                 fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
-                defense-screen.ts = defenseScreen() 방어력 계산기 (아이템 하나: 룬워드, 세트·유니크만). 전리품 필터처럼 선택지마다 다음 상태를 담음. 입력 칸 하나 = 검색어 → 베이스 검색 → 베이스 방어력. 규칙을 안 씀
+                defense-screen.ts = defenseScreen() 방어력 계산기 (아이템 하나: 룬워드, 세트·유니크만). 전리품 필터처럼 선택지마다 다음 상태를 담음. 입력 칸 하나 = 검색어 → 베이스 검색 → 베이스 방어력 ("인내 세크" 처럼 룬워드 + 베이스를 한 번에 쓰면 값이 바로). 세트·유니크 검색은 감정과 공용(core quickUniques()). 규칙을 안 씀
                 traderie.ts = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
                 update-notice.ts = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
@@ -51,7 +54,8 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
   구현: 개발 = 저장소의 규칙 읽기·쓰기 (desktop → Vite 미들웨어, Tauri 개발 창도 같음 / raycast → Node fs), 릴리스 = 번들된 규칙 읽기 전용.
   업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts).
-- 릴리스: `.github/workflows/release.yml` — `v<버전>` 태그 푸시 = GitHub 릴리스(Windows 설치 파일·latest.json·.rayext), Actions 에서 직접 실행 = 시험용 빌드(artifact 만). `scripts/windows-release.mjs` = 설치 파일 영문 이름·latest.json·서명 확인. Windows 전용 설정(nsis·공개 키)은 `tauri.windows.conf.json`
+- 릴리스: `.github/workflows/release.yml` — `v<버전>` 태그 푸시 = GitHub 릴리스(Windows 설치 파일·latest.json·.rayext), Actions 에서 직접 실행 = 시험용 빌드(artifact 만). 태그 커밋이 `main` 에 없으면 실패. `scripts/windows-release.mjs` = 설치 파일 영문 이름·latest.json·서명 확인. Windows 전용 설정(nsis·공개 키)은 `tauri.windows.conf.json`
+- PR 검사: `ci.yml` = 테스트·타입 검사·빌드, `rust.yml` = `src-tauri`·`source.json` 이 바뀐 PR 만 Windows 에서 cargo test (update.rs 는 Windows 에서만 컴파일되어 Mac 의 `pnpm test:rust` 로는 검사되지 않음)
 - 앱 버전은 루트 `package.json` 의 `version` 한 곳 (tauri.conf.json 이 가리키고, 앱 화면은 import).
 - 평가 엔진은 UI 가 아닌 데이터(`AppraiseQuery`, `ObservedItem`)를 입력으로 받는다.
 

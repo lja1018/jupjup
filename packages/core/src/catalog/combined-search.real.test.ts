@@ -49,6 +49,12 @@ describe('조건 + 아이템 검색', () => {
     expect(items('무기 4솟').length).toBeGreaterThan(1);
   });
 
+  it('이름이 같은 종류(클로 둘)는 등급마다 한 묶음', () => {
+    const titles = search('클로 2소켓').groups.map((g) => `${g.item.label.ko}/${g.quality}`);
+    expect(titles.length).toBeGreaterThan(0);
+    expect(new Set(titles).size).toBe(titles.length);
+  });
+
   it('조건 여러 개·등급', () => {
     expect(shape('4솟 쌍패 모너크')).toEqual(shape('쌍패 모너크'));
     expect(shape('패캐 올레 링')).toEqual(shape('링 올레 패캐'));

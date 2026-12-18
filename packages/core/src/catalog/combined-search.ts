@@ -4,7 +4,7 @@ import { ITEM_QUALITIES, ruleItems, searchRuleNames, termMatcher, type AliasMatc
 import { appraise } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
-import { isNamedItem, pickItems, QUALITY_KEYWORDS, type KeywordQuery, type QuickGroup, type QuickResult } from './quick';
+import { isNamedItem, mergeSameName, pickItems, QUALITY_KEYWORDS, type KeywordQuery, type QuickGroup, type QuickResult } from './quick';
 import { checkRule } from './satisfy';
 import { type ItemSearchResult } from './type-labels';
 
@@ -82,7 +82,9 @@ function inTypes(catalog: Catalog, rules: Rule[], types: string[], c: Conditions
       }
     }
   }
-  return [...found.values()].flatMap((a) => toGroup(catalog, a)).flatMap((g) => narrow(catalog, g, c));
+  const out: QuickGroup[] = [];
+  for (const g of [...found.values()].flatMap((a) => toGroup(catalog, a)).flatMap((x) => narrow(catalog, x, c))) if (!mergeSameName(catalog, out, g)) out.push(g);
+  return out;
 }
 
 const uniqueItems = (items: ItemSearchResult[]): ItemSearchResult[] => [...new Map(items.map((i) => [`${i.kind}:${i.code}`, i])).values()];

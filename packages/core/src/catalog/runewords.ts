@@ -13,13 +13,18 @@ export function runewordAliases(rw: RunewordRecord): string[] {
   return [...(TERMS.runewords[rw.name.en] ?? []), ...(words.length >= 2 ? [words.map((w) => w[0]).join('')] : [])];
 }
 
+/** 검색어가 룬워드 이름(한글·영문)이나 약어와 정확히 같은지. 일부만 맞은 룬워드("오브" → 핸드 오브 저스티스)와 구분한다 */
+export function isRunewordName(rw: RunewordRecord, query: string): boolean {
+  const q = squash(query);
+  return [rw.name.ko, rw.name.en, ...runewordAliases(rw)].some((n) => squash(n) === q);
+}
 
 /** 룬워드 이름·은어로 찾기. 정확히 같은 이름/은어가 있으면 그것만 */
 export function searchRunewords(catalog: Catalog, query: string): RunewordRecord[] {
   const q = query.trim();
   if (!q) return [];
   const all = catalog.data.runewords ?? [];
-  const exact = all.filter((r) => [r.name.ko, r.name.en, ...runewordAliases(r)].some((n) => squash(n) === squash(q)));
+  const exact = all.filter((r) => isRunewordName(r, q));
   if (exact.length) return exact;
   // 부분 일치는 두 글자 이상일 때만 (한 글자로 수십 개 뜨지 않게)
   return squash(q).length >= 2 ? all.filter((r) => matchesQuery(r.name, q, runewordAliases(r))) : [];
