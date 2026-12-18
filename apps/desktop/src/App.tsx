@@ -1,5 +1,5 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
 import { version } from '../../../package.json';
 import { catalog } from './data';
@@ -8,6 +8,7 @@ import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
 import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
 import { AppraiseView } from './views/AppraiseView';
+import { DefenseView } from './views/DefenseView';
 import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
 import { LootFilterView } from './views/LootFilterView';
@@ -18,6 +19,7 @@ const TABS = [
   { id: 'filter', title: LOOT_FILTER_TEXT.title },
   { id: 'gamble', title: GAMBLE_TEXT.title },
   { id: 'fcr', title: FCR_TEXT.title },
+  { id: 'defense', title: DEFENSE_TEXT.title },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -134,6 +136,8 @@ export function App() {
         <LootFilterView mode={mode} rules={rules} />
       ) : tab === 'gamble' ? (
         <GambleView mode={mode} />
+      ) : tab === 'defense' ? (
+        <DefenseView mode={mode} />
       ) : (
         <FcrView mode={mode} />
       )}

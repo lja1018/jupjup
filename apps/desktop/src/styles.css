@@ -135,6 +135,17 @@ main.gamble { padding: 16px 20px 0; }
 .fcr-info .name small { display: block; font-weight: 400; color: var(--muted); }
 .fcr-info .value { color: var(--accent); }
 
+/* 방어력 계산기 */
+.defense-calc { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+.defense-calc .card { margin: 0 0 6px; }
+.defense-calc .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.defense-calc .head .value { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.defense-calc .card.result .head .value { font-size: 20px; color: var(--accent); }
+.defense-calc table { border-collapse: collapse; margin-top: 4px; }
+.defense-calc td { padding: 2px 14px 2px 0; }
+.defense-calc td.num { font-weight: 600; font-variant-numeric: tabular-nums; }
+.defense-calc .choices button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
 /* 누르면 복사 (아이템 이름·옵션) */
 .copyable { cursor: copy; border-radius: 3px; }
 .copyable:hover { background: color-mix(in srgb, currentColor 14%, transparent); }

@@ -19,6 +19,7 @@
       "setitems.txt",
       "qualityitems.txt",
       "runes.txt",
+      "gems.txt",
       "cubemain.txt",
       "gamble.txt",
       "difficultylevels.txt"
@@ -44,6 +45,7 @@
     "skillTabs": 24,
     "uniques": 564,
     "runewords": 99,
+    "runes": 33,
     "crafts": 36,
     "gamble": 121,
     "strings": 5668

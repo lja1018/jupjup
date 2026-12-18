@@ -13,9 +13,10 @@ import type { LocalizedText } from '../i18n/text';
 import type { Slot } from '../model/item';
 
 /** 카탈로그가 필요로 하는 게임 데이터 (packages/data/game) (meta 는 선택) */
-export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'itemSkills' | 'skillTabs' | 'uniques' | 'runewords' | 'crafts' | 'gamble'> & {
+export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'itemSkills' | 'skillTabs' | 'uniques' | 'runewords' | 'runes' | 'crafts' | 'gamble'> & {
   uniques?: Dataset['uniques'];
   runewords?: Dataset['runewords'];
+  runes?: Dataset['runes'];
   meta?: Dataset['meta'];
   skills?: SkillRecord[];
   itemSkills?: ItemSkillRecord[];
