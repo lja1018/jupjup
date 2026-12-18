@@ -1,7 +1,7 @@
 import { includesChoseong } from '../i18n/search';
 import { squash } from '../i18n/text';
 import { expandRules } from '../rules/expand';
-import { GLOSSARY } from '../rules/glossary';
+import { GLOSSARY, type GlossaryTerm } from '../rules/glossary';
 import type { Rule } from '../rules/rule';
 import { SHORT_COMBOS } from '../rules/short-labels';
 import type { Catalog } from './catalog';
@@ -76,21 +76,49 @@ function splitType(catalog: Catalog, text: string): { head: string; types: strin
   return [...out].map(([head, types]) => ({ head, types }));
 }
 
-/** 용어집의 옵션 은어가 가리키는 옵션을 규칙이 모두 요구하는지 ("지증속" → 증뎀 + 공속) */
-export function termMatcher(text: string): ((r: Rule) => boolean) | undefined {
+/** 조건에 맞는 규칙들. 안 맞으면 빈 목록 — 보통은 그 규칙 하나이고, 기술 트리를 정하지 않은 규칙은 찾은 트리로 바꾼 것 */
+export type RuleMatch = (r: Rule) => Rule[];
+
+const ANY_TREE = 'item_addskill_tab';
+const treeMemo = new WeakMap<Rule, Map<number, Rule>>();
+
+/** "기술 트리 아무거나 +1" 규칙(거대 부적)을 찾은 트리로 좁힌 것. 같은 규칙·트리면 같은 객체 */
+function withTree(rule: Rule, param: number): Rule {
+  let byParam = treeMemo.get(rule);
+  if (!byParam) treeMemo.set(rule, (byParam = new Map()));
+  let out = byParam.get(param);
+  if (!out) {
+    out = { ...rule, id: `${rule.id}@tab${param}`, wanted: rule.wanted.map((w) => (w.stat === ANY_TREE && w.param === undefined ? { ...w, param } : w)) };
+    byParam.set(param, out);
+  }
+  return out;
+}
+
+/**
+ * 용어집의 옵션 은어가 가리키는 옵션을 규칙이 모두 요구하는지 ("지증속" → 증뎀 + 공속).
+ * within = 함께 쓴 아이템 종류 ("함성참" 의 참). 종류를 썼을 때만 기술 트리를 정하지 않은 규칙도 그 트리로 찾고, 종류가 정해진 은어(types)를 쓴다
+ */
+export function termMatcher(catalog: Catalog, text: string, within?: string[]): RuleMatch | undefined {
   const q = squash(text);
   const terms = GLOSSARY.filter(
     (g) =>
       squash(g.term) === q &&
       g.stats.length > 0 &&
+      (!g.types || !!within?.some((w) => g.types!.some((t) => catalog.typeChain(w).includes(t)))) &&
       // 띄어 쓴 용어(크루얼 퀴크니스)는 아이템 이름이고 stats 는 대표 옵션뿐이라 그것만으로 찾으면 엉뚱한 규칙이 섞인다
       !/\s/.test(g.term) &&
       // 셋 이상은 "이 중 하나"(단일저항)·합계(레지합)라는 뜻. 모두 붙는 묶음은 combos 에 있는 것(올레)뿐
       (g.stats.length <= 2 || SHORT_COMBOS.some((c) => c.label === g.term)),
   );
   if (!terms.length) return undefined;
-  return (r) =>
-    terms.some((g) => g.stats.every((s) => r.wanted.some((w) => w.stat === s.stat && !w.sumStats && (s.param === undefined || String(w.param) === String(s.param)))));
+  return (r) => {
+    const requires = (g: GlossaryTerm) =>
+      g.stats.every((s) => r.wanted.some((w) => w.stat === s.stat && !w.sumStats && (s.param === undefined || String(w.param) === String(s.param))));
+    if (terms.some(requires)) return [r];
+    if (!within || !r.wanted.some((w) => w.stat === ANY_TREE && w.param === undefined)) return [];
+    const trees = terms.flatMap((g) => (g.stats.length === 1 && g.stats[0]!.stat === ANY_TREE && g.stats[0]!.param !== undefined ? [g.stats[0]!.param] : []));
+    return [...new Set(trees)].map((t) => withTree(r, t));
+  };
 }
 
 /** 규칙 대상 → 화면에 보일 아이템. 베이스가 하나면 그 베이스, 아니면 종류. within = 이 종류(하위 포함)로 좁힘 */
@@ -118,8 +146,11 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
   const all = expandRules(rules).filter((r) => !quality || !r.target.qualities || r.target.qualities.includes(quality));
   const splits = splitType(catalog, text);
   const found = new Map<string, AliasMatch & { level: number }>();
-  const collect = (match: (r: Rule) => number | undefined, within?: string[]) => {
-    for (const rule of all) {
+  // 원래 순서 (찾은 트리로 바꾼 규칙은 원래 규칙의 자리)
+  const order = new Map<Rule, number>();
+  const collect = (match: (r: Rule) => number | undefined, within?: string[], narrow: RuleMatch = (r) => [r]) => {
+    for (const [i, rule] of all.flatMap((r, n) => narrow(r).map((x) => [n, x] as const))) {
+      order.set(rule, i);
       const level = match(rule);
       if (level === undefined) continue;
       for (const item of ruleItems(catalog, rule, within)) {
@@ -151,13 +182,12 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
     collect(byUse(text, PARTIAL));
     if (!found.size) {
       for (const [t, within] of [[text, undefined], ...splits.map((s) => [s.head, s.types] as const)] as const) {
-        const term = termMatcher(t);
-        if (term) collect((r) => (term(r) ? WORD : undefined), within);
+        const term = termMatcher(catalog, t, within);
+        if (term) collect(() => WORD, within, term);
       }
     }
   }
   // 이름이 맞은 규칙은 원래 순서대로 (splits 로 나중에 더해진 것 포함)
-  const order = new Map(all.map((r, i) => [r, i]));
   return [...found.values()]
     .sort((a, b) => a.level - b.level)
     .map(({ item, quality: q, rules: rs }) => ({ item, quality: q, rules: rs.sort((a, b) => order.get(a)! - order.get(b)!) }));

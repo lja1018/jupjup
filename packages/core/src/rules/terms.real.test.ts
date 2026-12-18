@@ -71,6 +71,8 @@ const SHARED: Record<string, string[]> = {
   자카럼: ['bases:pae', 'uniques:Herald of Zakarum'],
   그리폰: ['bases:dr7', "uniques:Griffon's Eye"],
   스피어: ['types:spea', 'stats:item_singleskill/84'],
+  스킬: ['stats:item_addclassskills', 'stats:item_addskill_tab'],
+  자벨: ['types:jave', 'stats:item_addskill_tab/2'],
   민: ['stats:mindamage', 'stats:dexterity'],
   뎀감: ['stats:damageresist', 'stats:normal_damage_reduction'],
   매흡: ['stats:item_absorbmagic', 'stats:item_absorbmagic_percent'],

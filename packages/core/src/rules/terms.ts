@@ -5,7 +5,7 @@
  * - types / bases: 아이템 검색 별칭 (종류 코드 / 베이스 코드 → 은어)
  * - uniques / sets: 세트·유니크 아이템 / 세트 이름 검색 별칭 (영문 키 → 은어)
  * - runewords: 룬워드 검색 별칭 (영문 이름 → 은어). 단어 첫 글자 줄임말(명굴·정손)은 자동
- * - stats: 옵션 검색 용어집 (은어 → 스탯)
+ * - stats: 옵션 검색 용어집 (은어 → 스탯). types 가 있으면 그 종류와 함께 썼을 때만 ("스킬참")
  */
 import data from './terms.json';
 
@@ -17,7 +17,7 @@ export interface TermsData {
   runewords: Record<string, string[]>;
   uniques: Record<string, string[]>;
   sets: Record<string, string[]>;
-  stats: { term: string; meaning?: string; stats: { stat: string; param?: number }[] }[];
+  stats: { term: string; meaning?: string; stats: { stat: string; param?: number }[]; types?: string[] }[];
 }
 
 export const TERMS: TermsData = data;
