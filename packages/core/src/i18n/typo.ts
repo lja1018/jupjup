@@ -27,6 +27,13 @@ const COMPOUND: Record<string, string> = {
   ㅗㅏ: 'ㅘ', ㅗㅐ: 'ㅙ', ㅗㅣ: 'ㅚ', ㅜㅓ: 'ㅝ', ㅜㅔ: 'ㅞ', ㅜㅣ: 'ㅟ', ㅡㅣ: 'ㅢ',
   ㄱㅅ: 'ㄳ', ㄴㅈ: 'ㄵ', ㄴㅎ: 'ㄶ', ㄹㄱ: 'ㄺ', ㄹㅁ: 'ㄻ', ㄹㅂ: 'ㄼ', ㄹㅅ: 'ㄽ', ㄹㅌ: 'ㄾ', ㄹㅍ: 'ㄿ', ㄹㅎ: 'ㅀ', ㅂㅅ: 'ㅄ',
 };
+const SPLIT = new Map(Object.entries(COMPOUND).map(([pair, one]) => [one, pair]));
+
+/** 자판을 누른 순서대로 푼 낱자. 겹홀소리·겹받침도 나눈다 ("과" → ㄱㅗㅏ) — 쓰다 만 글자가 앞부분인지 비교할 때 */
+export function toKeystrokes(input: string): string {
+  return [...toJamo(input)].map((c) => SPLIT.get(c) ?? c).join('');
+}
+
 const isVowel = (c: string | undefined): boolean => !!c && JUNG.includes(c);
 
 /** 낱자 나열 → 음절. 음절이 되지 못하고 남는 낱자가 있으면 undefined */

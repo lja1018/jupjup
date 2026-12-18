@@ -40,3 +40,5 @@ export * from './filter/build';
 export * from './update/version';
 export * from './update/release';
 export * from './update/update';
+export * from './history/history';
+export * from './history/store';
