@@ -183,7 +183,7 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
             {groupCards(g)}
           </div>
         ))}
-        {screen.empty && query.trim() && quick.items.length === 0 && (
+        {screen.empty && query.trim() && (quick.items.length === 0 || quick.runewordBase?.miss) && (
           <p className="muted">
             {screen.empty.title} {screen.empty.description}
           </p>
@@ -197,7 +197,7 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
             ))}
           </div>
         )}
-        {quick.groups.length === 0 && quick.query.text && quick.items.length > 0 && (
+        {quick.groups.length === 0 && quick.query.text && quick.items.length > 0 && !quick.runewordBase?.miss && (
           <p className="muted">{screen.empty?.title ?? '쓸모있는 옵션 없음'} — 아래에서 아이템을 골라 전체 옵션을 볼 수 있습니다.</p>
         )}
         {found.length > 0 && quick.groups.length === 0 && (

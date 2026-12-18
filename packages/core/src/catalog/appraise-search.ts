@@ -27,7 +27,8 @@ function searchOnce(catalog: Catalog, rules: Rule[], input: string): AppraiseSea
     return { input, quick: { query: parseKeywords(input), items: [], groups: [] }, runewords: [], crafts, notFound: false };
   }
   const quick = quickAppraise(catalog, rules, input);
-  const runewords = searchRunewords(catalog, input);
+  // 만들 수 없는 룬워드 + 베이스는 이유만 알리고 룬워드는 보이지 않는다
+  const runewords = quick.runewordBase ? (quick.runewordBase.miss ? [] : quick.runewordBase.runewords) : searchRunewords(catalog, input);
   const runes = searchRunes(catalog, input);
   const notFound = !runes && !quick.groups.length && !quick.items.length && !runewords.length && !crafts.recipes.length && !crafts.missing;
   return { input, quick, runewords, crafts, ...(runes ? { runes } : {}), notFound };

@@ -30,6 +30,7 @@ import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, ty
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { withRuneGroups } from './rune-groups';
+import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
@@ -96,9 +97,9 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
   const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
   if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
-  // 룬워드는 이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 다른 결과 뒤 ("오브" → 오브가 먼저, 핸드 오브 저스티스는 그 뒤)
+  // 룬워드는 이름·약어가 정확히 맞거나 베이스와 함께 썼으면("수수 아칸") 맨 앞, 일부만 맞으면 다른 결과 뒤 ("오브" → 오브가 먼저, 핸드 오브 저스티스는 그 뒤)
   if (runewords.length) {
-    const first = runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
+    const first = !!quick.runewordBase || runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
     groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
   if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
@@ -109,11 +110,13 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
         ? (itemNameMissing(query) ?? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() })
-        : quick.combined
-          ? { ...combinedEmpty(quick.combined, quick, mode), ...suggestions() }
-          : anyKnown()
-            ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-            : (inSubtypes(quick.items) ?? { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
+        : quick.runewordBase?.miss
+          ? { ...runewordMissEmpty(catalog, quick.runewordBase.miss, mode), ...suggestions() }
+          : quick.combined
+            ? { ...combinedEmpty(quick.combined, quick, mode), ...suggestions() }
+            : anyKnown()
+              ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
+              : (inSubtypes(quick.items) ?? { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
   return { query, groups, ...(empty ? { empty } : {}) };
 
   function suggestions(): Pick<EmptyState, 'suggestions'> {
@@ -178,16 +181,18 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     }
     const empty: EmptyState | undefined = g.hits.length
       ? undefined
-      : {
-          title: g.ruleCount || unused ? NO_OPTIONS : UNREGISTERED,
-          description: g.ruleCount
-            ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
-            : unused
-              ? '사용하는 것 없음 (확정).'
-              : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
-          ...(g.ruleCount || unused || g.unique ? {} : inSubtypes([g.item], g.quality)),
-          sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
-        };
+      : quick.runewordBase
+        ? { ...NO_RUNEWORD_RULE, sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [] }
+        : {
+            title: g.ruleCount || unused ? NO_OPTIONS : UNREGISTERED,
+            description: g.ruleCount
+              ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
+              : unused
+                ? '사용하는 것 없음 (확정).'
+                : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
+            ...(g.ruleCount || unused || g.unique ? {} : inSubtypes([g.item], g.quality)),
+            sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
+          };
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
