@@ -199,7 +199,7 @@
   - 주소는 검색 엔진에 나온 실제 주소 기준. `/product/<영문 이름>` + `prop_Mode=softcore|hardcore`·`prop_Ladder=true|false`. 트레더리는 자동 접근을 거절하므로(HTTP 402) 앱·스크립트로 요청하지 않는다
   - 이름대로가 아닌 페이지(`PAGES`): 초승달 목걸이 `crescent-moon-amulet`(룬워드와 이름이 같음), `swordguard-unique`(`swordguard` 는 [old]), 무지개 자락 8종(속성 × 사망/레벨업)
   - 사용자 확인 (2026-12-13, Raycast): 래더·모드 조건이 걸린 채 열림 ✅ · `crescent-moon` = 룬워드 ✅ · `rainbow-facet-cold-death`·`cerebus-bite`·`blood-ravens-charge`·`hellwardens-will`·`ars-aldiabolos` ✅
-  - Raycast 한글 입력 직후의 첫 클릭이 먹히던 문제 (2026-12-13 수정, 사용자 확인): 마지막 글자가 조합 중이면 첫 클릭이 글자 확정에만 쓰여 링크·태그에 전달되지 않았다 → 입력이 멈추면 안 보이는 글자를 붙였다 떼어 조합을 미리 끝낸다 (`apps/raycast/src/commit-hangul.ts`, macOS 만). 방어력 화면의 첫 엔터도 같은 원인이라 같은 처리를 붙임 (2026-12-18, 사용자 확인 전). 입력 직후 바로 누르는 엔터는 확장에서 막을 수 없음 (확장 API 에 키 입력·조합 상태가 없음). 글자 중간에 0.6초 넘게 멈추면 받침이 떨어질 수 있음 — 불편하면 `IDLE_MS` 조절
+  - Raycast 한글 입력 직후의 첫 클릭이 먹히던 문제 (2026-12-13 수정, 사용자 확인): 마지막 글자가 조합 중이면 첫 클릭이 글자 확정에만 쓰여 링크·태그에 전달되지 않았다 → 입력이 멈추면 안 보이는 글자를 붙였다 떼어 조합을 미리 끝낸다 (`apps/raycast/src/commit-hangul.ts`, macOS 만). 방어력 화면의 첫 엔터도 같은 원인이라 같은 처리를 붙임 (2026-12-18, 사용자 확인). 입력 직후 바로 누르는 엔터는 확장에서 막을 수 없음 (확장 API 에 키 입력·조합 상태가 없음). 글자 중간에 0.6초 넘게 멈추면 받침이 떨어질 수 있음 — 불편하면 `IDLE_MS` 조절
   - 추가 후보 (미정): 플랫폼(`prop_Platform=PC`)·게임 버전(`prop_Game+version=reign+of+the+warlock`) 조건도 실제 주소에 있음
   - Windows 앱에서 링크가 열리는지는 미확인 (Tauri opener 플러그인, 허용 주소는 `capabilities/default.json`)
 - [ ] **Mac 릴리스 빌드** (보류 — 쓸 일 거의 없음, 2026-12-11): 필요해지면 GitHub Actions 에 macOS 빌드 추가. 지금 Mac 에서는 `pnpm build:tauri`·`pnpm dev:raycast` 로 충분
