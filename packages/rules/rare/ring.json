@@ -13,10 +13,10 @@
           {
             "wanted": [
               { "stat": "manadrainmindam", "min": 4 },
-              { "stat": "fireresist", "min": 15 },
-              { "stat": "lightresist", "min": 15 },
-              { "stat": "coldresist", "min": 15 },
-              { "stat": "poisonresist", "min": 15 }
+              { "stat": "fireresist", "min": 11, "best": 11 },
+              { "stat": "lightresist", "min": 11, "best": 11 },
+              { "stat": "coldresist", "min": 11, "best": 11 },
+              { "stat": "poisonresist", "min": 11, "best": 11 }
             ],
             "use": "패캐마흡링",
             "note": "자벨마 주 사용."
@@ -81,10 +81,10 @@
           {
             "wanted": [
               { "stat": "item_skillonattack", "param": 53, "min": 1, "chance": 8 },
-              { "stat": "fireresist", "min": 15 },
-              { "stat": "lightresist", "min": 15 },
-              { "stat": "coldresist", "min": 15 },
-              { "stat": "poisonresist", "min": 15 }
+              { "stat": "fireresist", "min": 11, "best": 11 },
+              { "stat": "lightresist", "min": 11, "best": 11 },
+              { "stat": "coldresist", "min": 11, "best": 11 },
+              { "stat": "poisonresist", "min": 11, "best": 11 }
             ],
             "use": "체라링",
             "note": "PK 어쌔·슴딘 스턴락. 연쇄 번개 8%: 레벨 무관."
@@ -136,10 +136,10 @@
         "any": [
           {
             "wanted": [
-              { "stat": "fireresist", "min": 15 },
-              { "stat": "lightresist", "min": 15 },
-              { "stat": "coldresist", "min": 15 },
-              { "stat": "poisonresist", "min": 15 }
+              { "stat": "fireresist", "min": 11, "best": 11 },
+              { "stat": "lightresist", "min": 11, "best": 11 },
+              { "stat": "coldresist", "min": 11, "best": 11 },
+              { "stat": "poisonresist", "min": 11, "best": 11 }
             ]
           },
           { "stat": "strength", "min": 20, "best": 20 },
@@ -188,10 +188,10 @@
           { "stat": "dexterity", "min": 15, "best": 15 },
           {
             "wanted": [
-              { "stat": "fireresist", "min": 15 },
-              { "stat": "lightresist", "min": 15 },
-              { "stat": "coldresist", "min": 15 },
-              { "stat": "poisonresist", "min": 15 }
+              { "stat": "fireresist", "min": 11, "best": 11 },
+              { "stat": "lightresist", "min": 11, "best": 11 },
+              { "stat": "coldresist", "min": 11, "best": 11 },
+              { "stat": "poisonresist", "min": 11, "best": 11 }
             ]
           },
           { "stat": "maxhp", "min": 40, "best": 40 }
