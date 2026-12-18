@@ -19,6 +19,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                 catalog/ = createCatalog(게임 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
                            appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
                            defense.ts = runewordDefense()(룬워드 방어력: 룬 자체 옵션·에테·상급 방상)·runewordArmorBases(). 세트·유니크는 uniques.ts 의 uniqueDefense()
+                           rune-search.ts = searchRunes() 룬 이름·초성·코드 → 룬 + 그 룬이 (모두) 들어가는 룬워드. 정식 이름 전체 일치만
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
                            bundle.ts = 릴리스에 넣는 규칙 묶음 (bundledRuleStore() = 읽기 전용)
                 update/  = 앱 업데이트 공통 로직: checkForUpdate(UpdateHost) (하루 한 번·건너뛰기·실패하면 조용히) · checkForUpdateNow() ('업데이트 확인' 버튼 — 바로 묻고 결과를 항상 알림) · 저장소 주소는 source.json 한 곳 (비면 확인 안 함, Rust 도 같은 파일을 읽음)
@@ -32,6 +33,7 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
+                rune-groups.ts = withRuneGroups() 룬으로 찾은 묶음(룬의 방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
                 craft-recipes.ts = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
                 loot-filter-screen.ts = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
