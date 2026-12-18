@@ -9,7 +9,7 @@ import { searchItems, typeLabel, TYPE_ALIASES, baseAliases, type ItemSearchResul
 import { squash } from '../i18n/text';
 import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
 import { splitCraftFamily } from './crafts';
-import { runewordAliases, searchRunewords } from './runewords';
+import { isRunewordName, searchRunewords } from './runewords';
 import { matchesQuery } from '../i18n/search';
 
 /**
@@ -188,7 +188,7 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   if (query.quality === 'unique' && !uniques.length && !exactItems.length) uniques = mergeUniques(searchUniques(catalog, query.text, ['unique']), uniquesOfBases(catalog, picked));
   // 줄임말 ("상악벨트", "강타장") → 규칙 용도(use)에 그 이름이 있는 규칙만. 아이템·룬워드 이름과 똑같은 검색어면 그 결과로 충분
   // 룬워드는 이름·약어가 정확히 같거나 이름 일부가 맞을 때만. 약어 일부만 맞은 것("번개" → 신성한 번개)으로 다른 결과를 가리지 않는다
-  const runewordNamed = searchRunewords(catalog, input).some((r) => matchesQuery(r.name, input) || [r.name.ko, r.name.en, ...runewordAliases(r)].some((n) => squash(n) === squash(input)));
+  const runewordNamed = searchRunewords(catalog, input).some((r) => matchesQuery(r.name, input) || isRunewordName(r, input));
   const named = uniques.length > 0 || exactItems.length > 0 || runewordNamed;
   let aliases = named ? [] : searchRuleNames(catalog, rules, query.text, 'strong', query.quality);
   // 초성만 쓴 검색어는 아이템(베이스 약어의 초성 등)이 잡혀도 세트·유니크와 규칙 이름의 초성 결과를 함께 본다 ("크랩 ㅅㅇㅂㅌ" → 상악 벨트 먼저, 스웹벨트와 초성이 같음)

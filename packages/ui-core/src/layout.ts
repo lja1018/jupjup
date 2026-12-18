@@ -143,7 +143,7 @@ export interface ResultGroup {
 
 export interface AppraiseScreen {
   query: string;
-  /** 룬워드(있으면 먼저) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 맨 앞, 아니면 맨 뒤 */
+  /** 룬워드(이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 맨 뒤 — 예외는 appraise-screen 의 startsRuneword) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 아이템 앞, 아니면 아이템 뒤 */
   groups: ResultGroup[];
   /** groups 가 비었을 때 */
   empty?: EmptyState;

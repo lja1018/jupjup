@@ -72,7 +72,21 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
       ))}
     </div>
   );
-  const craftsFirst = screen.groups[0] === crafts;
+  const firstItem = screen.groups.findIndex((g) => g.kind === 'item');
+  const beforeItems = (kind: 'runewords' | 'crafts') => {
+    const i = screen.groups.findIndex((g) => g.kind === kind);
+    return i >= 0 && (firstItem < 0 || i < firstItem);
+  };
+  const craftsFirst = beforeItems('crafts');
+  // 룬워드 — 이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 맨 뒤 (순서는 ui-core 가 정한다)
+  const runewordCards = runewords.length > 0 && (
+    <div className="quick">
+      {runewords.map((x) => (
+        <RunewordCard key={x.key} item={x} />
+      ))}
+    </div>
+  );
+  const runewordsFirst = beforeItems('runewords');
   const found = useMemo(() => (quick.query.text ? searchItems(catalog, quick.query.text) : []), [quick.query.text]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
@@ -157,14 +171,8 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
           <label>등급 + 아이템 (예: 매직 모너크, 레어 반지, 노멀 에테 콜로서스 블레이드)</label>
           <input autoFocus placeholder="매직 모너크" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
+        {runewordsFirst && runewordCards}
         {craftsFirst && craftCards}
-        {runewords.length > 0 && (
-          <div className="quick">
-            {runewords.map((x) => (
-              <RunewordCard key={x.key} item={x} />
-            ))}
-          </div>
-        )}
         {groups.length > 0 && (
           <div className="quick">
             {groups.map((g) => {
@@ -184,6 +192,7 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
           </div>
         )}
         {!craftsFirst && craftCards}
+        {!runewordsFirst && runewordCards}
         {screen.empty && quick.query.text && quick.items.length === 0 && (
           <p className="muted">
             {screen.empty.title} {screen.empty.description}

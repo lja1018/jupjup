@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import type { Rule, TypeNote } from '@jupjup/core';
+import { runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -211,6 +211,25 @@ describe('runewords', () => {
     ]);
     expect(section(rw.detail, 'bases')!.rows.find((r) => r.text.startsWith('콜로서스 블레이드'))?.value).toBe('에테 + 6소켓');
     expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }, expect.objectContaining({ id: 'open' })]);
+  });
+  const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
+  it('이름·약어가 정확히 맞으면 맨 앞', () => {
+    const late = (catalog.data.runewords ?? []).flatMap((rw) => [rw.name.ko, rw.name.en, ...runewordAliases(rw)].filter((n) => kinds(n)[0] !== 'runewords'));
+    expect(late).toEqual([]);
+  });
+  it('일부만 맞은 룬워드는 다른 결과 뒤', () => {
+    for (const q of ['오브', '핸드', '하트', '라이온', 'sc', '찬란']) {
+      const k = kinds(q);
+      expect(k.length, q).toBeGreaterThan(1);
+      expect(k.indexOf('runewords'), q).toBe(k.length - 1);
+    }
+    expect(screen('오브').groups[0]!.header.title).toBe('오브 · 매직');
+    expect(screen('sc').groups[0]!.header.title).toBe('작은 부적');
+  });
+  it('입력하다 만 룬워드 이름은 이름 일부만 맞은 세트·유니크보다 앞', () => {
+    for (const q of ['수수', '참나무']) expect(kinds(q)[0], q).toBe('runewords');
+    expect(screen('수수').groups.map((g) => g.header.title)).toEqual(['룬워드', '나즈의 수수께끼 · 세트']);
+    expect(kinds('스피')).toContain('runewords');
   });
 });
 
