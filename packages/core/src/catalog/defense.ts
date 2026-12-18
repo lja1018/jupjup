@@ -1,7 +1,12 @@
 import type { AffixModRecord, ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import type { Catalog } from './catalog';
 import { flattenStats, perLevelValue, resolveMod, type StatRange } from './properties';
+import { squash } from '../i18n/text';
+import { parseKeywords } from './quick';
+import { runewordAliases, searchRunewords } from './runewords';
 import { baseCanBeEthereal, maxSocketsFor } from './satisfy';
+import { searchItems } from './type-labels';
+import { searchUniques } from './unique-search';
 import { uniqueStats } from './uniques';
 
 /**
@@ -41,6 +46,43 @@ export function runewordArmorBases(catalog: Catalog, rw: RunewordRecord): ItemBa
       );
     })
     .sort((a, b) => b.armor!.maxAc - a.armor!.maxAc);
+}
+
+/** 룬워드를 만들 수 있는 방어구 베이스를 이름·은어·초성·종류로 찾기 (감정과 같은 검색). 종류가 맞으면 하위 종류까지 ("방패" → 일반·팔라딘 방패 …) */
+export function searchRunewordArmorBases(catalog: Catalog, rw: RunewordRecord, query: string): ItemBaseRecord[] {
+  const found = searchItems(catalog, query, Infinity);
+  const bases = new Set(found.flatMap((x) => (x.kind === 'base' ? [x.code] : [])));
+  const types = found.flatMap((x) => (x.kind === 'type' ? [x.code] : []));
+  return runewordArmorBases(catalog, rw).filter((b) => bases.has(b.code) || types.some((t) => catalog.baseTypes(b).has(t)));
+}
+
+export interface RunewordArmorMatch {
+  runeword: RunewordRecord;
+  base: ItemBaseRecord;
+  /** "에테" 라고 썼는지 */
+  ethereal: boolean;
+}
+
+/**
+ * 룬워드 + 베이스를 한 번에 ("인내 세크", "수수 아칸", "에테 인내 세크"). 띄어 쓴 것만 보고,
+ * 앞쪽은 룬워드 이름·약어와 같거나 이름의 앞부분(두 글자부터)이어야 한다. 뒤쪽은 베이스 이름·약어·초성·종류.
+ * 검색어 전체가 베이스나 세트·유니크 이름이면 조합으로 보지 않는다 ("드림 스피리트" ≠ 꿈 + 스피리트).
+ */
+export function searchRunewordArmor(catalog: Catalog, input: string): RunewordArmorMatch[] {
+  const { text, quality, ethereal } = parseKeywords(input);
+  if (quality && quality !== 'normal') return []; // 유니크 등은 룬워드가 아니고, 상급은 방상 % 를 골라야 한다
+  const whole = squash(text);
+  if (catalog.data.bases.some((b) => squash(b.name.ko) === whole || squash(b.name.en) === whole) || searchUniques(catalog, text, undefined, { exactOnly: true }).length) return [];
+  const words = text.split(' ');
+  for (let i = words.length - 1; i > 0; i--) {
+    const name = words.slice(0, i).join(' ');
+    const q = squash(name);
+    const found = searchRunewords(catalog, name)
+      .filter((r) => [r.name.ko, r.name.en].some((n) => q.length >= 2 && squash(n).startsWith(q)) || [r.name.ko, r.name.en, ...runewordAliases(r)].some((n) => squash(n) === q))
+      .flatMap((runeword) => searchRunewordArmorBases(catalog, runeword, words.slice(i).join(' ')).map((base) => ({ runeword, base, ethereal: ethereal && baseCanBeEthereal(base) })));
+    if (found.length) return found;
+  }
+  return [];
 }
 
 /** 상급 방상 굴림 범위 (QualityItems.txt: 5~15) */

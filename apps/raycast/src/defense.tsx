@@ -1,6 +1,7 @@
 import { Action, ActionPanel, Clipboard, Color, Icon, List, showToast, Toast } from '@raycast/api';
 import { copyNotice, DEFENSE_TEXT as T, defenseScreen, INITIAL_DEFENSE_STATE, type DefenseItem, type DefenseState, type Row } from '@jupjup/ui-core';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import type { ViewProps } from './menu';
 
@@ -16,6 +17,8 @@ export function Defense({ mode, dropdown, menuActions }: ViewProps) {
   const [state, setState] = useState<DefenseState>(INITIAL_DEFENSE_STATE);
   const screen = useMemo(() => defenseScreen(catalog, state, mode), [state, mode]);
   const { back } = screen;
+  const setInput = useCallback((input: string) => setState((s) => ({ ...s, input })), []);
+  const search = useCommitHangul(state.input, setInput, { ready: screen.groups.length > 0 });
 
   const panel = (first?: React.ReactElement) => (
     <ActionPanel>
@@ -61,7 +64,7 @@ export function Defense({ mode, dropdown, menuActions }: ViewProps) {
       navigationTitle={screen.title}
       searchBarPlaceholder={screen.input.placeholder}
       searchBarAccessory={dropdown}
-      onSearchTextChange={(input) => setState((s) => ({ ...s, input }))}
+      {...search}
     >
       {screen.empty && <List.EmptyView icon={Icon.Shield} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={panel()} />}
       {screen.error && (

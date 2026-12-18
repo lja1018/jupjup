@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import { runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
+import { appraise, quickAppraise, runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -194,6 +194,63 @@ describe('empty states', () => {
     expect(screen('매직 모너크').empty).toBeUndefined();
     expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
     expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
+  });
+});
+
+describe('상위 종류 이름으로 검색', () => {
+  const titles = (q: string) => screen(q).groups.filter((g) => g.kind === 'item').map((g) => g.header.title);
+  const ruleIds = (q: string) => screen(q).groups.flatMap((g) => g.items.map((x) => `${g.key}/${x.key}`));
+  it.each(['방패', '쉴드', 'shield'])('%s: 일반·팔라딘·부두 머리·마도서의 규칙이 모두 나온다', (q) => {
+    const s = screen(q);
+    expect(s.empty).toBeUndefined();
+    expect([...new Set(s.groups.map((g) => g.header.tags[0]!.text))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
+    expect(ruleIds(q)).toEqual(expect.arrayContaining(['팔라딘 방패', '부두 머리', '마도서'].flatMap(ruleIds)));
+    expect(ruleIds(q)).toContain('type:shie:magic/magic-shield-4os~1.1');
+  });
+  it('등급 + 방패: 그 등급만', () => {
+    // 약어(쉴드)는 이름이 맞는 베이스(스몰 쉴드…)가 전처럼 뒤에 붙는다
+    for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+    expect(screen('매직 방패').groups.every((g) => g.items.length > 0)).toBe(true);
+    // 어디에도 규칙이 없으면 같은 안내를 하위 종류마다 되풀이하지 않는다
+    expect(titles('크래프트 방패')).toEqual(['방패 · 크래프트']);
+  });
+  it.each(['투창', '재벌린', '매직 투창', '매직 재벌린'])('%s: 아마존 투창 규칙', (q) => {
+    // 빈 '투창 · 매직' 묶음은 없다. 베이스 '재벌린' 은 전처럼 뒤에
+    expect(titles(q).filter((x) => x !== '재벌린 · 매직')).toEqual(['아마존 투창 · 매직']);
+    expect(ruleIds(q)).toEqual(ruleIds('아마존 투창'));
+  });
+  it('레어 투창: 사용 안 함 안내 하나만', () => {
+    expect(titles('레어 투창')).toEqual(['투창 · 레어']);
+  });
+  it.each(['클로', '클러', '매직 클로', '노멀 클러', '상급 클로'])('%s: 제목이 겹치지 않는다', (q) => {
+    const all = titles(q);
+    expect(new Set(all).size).toBe(all.length);
+  });
+  it('클로: 두 종류(h2h·h2h2)에 성립하는 규칙을 잃지 않는다', () => {
+    const merged = quickAppraise(catalog, userRules, '클로').groups;
+    for (const typeCode of ['h2h', 'h2h2'])
+      for (const g of merged) {
+        const ids = appraise(catalog, userRules, { typeCode, quality: g.quality }).rules.filter((r) => r.check.ok).map((r) => r.rule.id);
+        expect(g.hits.map((h) => h.rule.id), `${typeCode} ${g.quality}`).toEqual(expect.arrayContaining(ids));
+      }
+    expect(titles('클로')).toEqual(['클로 · 매직', '클로 · 레어', '클로 · 노멀']);
+  });
+  it('클로: 좁은 종류에 없는 규칙도 합친다', () => {
+    const rule: Rule = { ...userRules[0]!, id: 'katar-only', target: { types: ['h2h'], bases: ['ktr'], qualities: ['normal'] }, wanted: [], extras: undefined, sockets: undefined, defense: undefined };
+    const { groups } = quickAppraise(catalog, [...userRules, rule], '클로');
+    expect(groups.filter((g) => g.quality === 'normal')).toHaveLength(1);
+    expect(groups.find((g) => g.quality === 'normal')!.hits.map((h) => h.rule.id)).toContain('katar-only');
+  });
+  it('하위 종류에만 규칙이 있으면 "규칙이 없다" 대신 검색할 종류를 알려 준다', () => {
+    expect(screen('방어구').empty).toEqual({ title: '더 좁은 종류로 검색하세요', description: '규칙이 있는 종류: 투구 · 갑옷 · 방패 · 장갑 · 허리띠 · 신발' });
+    const magic = itemGroup(screen('매직 방어구').groups).empty!;
+    expect(magic).toMatchObject({ title: '더 좁은 종류로 검색하세요', description: '규칙이 있는 종류: 투구 · 갑옷 · 방패 · 장갑' });
+    // 안내한 이름으로 찾으면 실제로 결과가 있다
+    for (const name of magic.description!.split(': ')[1]!.split(' · ')) expect(screen(`매직 ${name}`).groups.some((g) => g.items.length), name).toBe(true);
+  });
+  it('결과가 나오던 종류는 하위 종류로 넓히지 않는다', () => {
+    const codes = (q: string) => [...new Set(quickAppraise(catalog, userRules, q).groups.map((g) => g.item.code))];
+    expect(['투구', '활', '창', '검', '도끼', '갑옷', '주얼'].map(codes)).toEqual([['helm'], ['bow'], ['spea'], ['swor'], ['axe'], ['tors'], ['jewl']]);
   });
 });
 

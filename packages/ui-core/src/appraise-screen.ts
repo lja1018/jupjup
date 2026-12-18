@@ -11,6 +11,7 @@ import {
   searchRunewords,
   searchUniques,
   squash,
+  subtypesWithRules,
   type Catalog,
   type DisplayMode,
   type HitFamily,
@@ -92,7 +93,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
         : anyKnown()
           ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-          : { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' };
+          : (inSubtypes(quick.items) ?? { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
   return { query, groups, ...(empty ? { empty } : {}) };
 
   /**
@@ -124,6 +125,14 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     );
   }
 
+  /** 그 종류에는 규칙이 없지만 하위 종류에는 있을 때 ("방어구") — 규칙이 없다고 하지 않고 검색할 이름을 알려 준다 */
+  function inSubtypes(items: QuickResult['items'], quality?: ItemQuality): EmptyState | undefined {
+    const found = items.flatMap((i) => (i.kind === 'type' ? subtypesWithRules(catalog, rules, i.code, quality && [quality]) : []));
+    if (!found.length) return undefined;
+    const names = [...new Set(found.map((i) => t(i.label, mode)))];
+    return { title: '더 좁은 종류로 검색하세요', description: `규칙이 있는 종류: ${names.join(' · ')}` };
+  }
+
   /** 아이템 × 등급 하나 */
   function itemGroup(g: QuickGroup): ResultGroup {
     const tier = fmt.baseTier(g.item);
@@ -151,6 +160,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             : unused
               ? '사용하는 것 없음 (확정).'
               : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
+          ...(g.ruleCount || unused || g.unique ? {} : inSubtypes([g.item], g.quality)),
           sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
         };
     return {
