@@ -3,6 +3,7 @@ import {
   flattenStats,
   notValuableFor,
   notesFor,
+  RECORD_IDLE_MS,
   searchAppraise,
   type TypeNote,
   type NotValuableEntry,
@@ -19,9 +20,9 @@ import {
   type PossibleAffix,
   type Rule,
 } from '@jupjup/core';
-import { appraiseScreen, copyName, traderieActions, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
+import { appraiseScreen, copyName, favoriteToggle, historySections, traderieActions, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
 import { PinnedNote } from './PinnedNote';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
@@ -30,6 +31,7 @@ const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
 import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t, uniqueSummary } from '../format';
 import { Copyable } from '../Copyable';
+import { FavoriteButton, HistoryList, historyStore } from '../history';
 import { CraftCard, ItemCard, OpenLinks, QualityBadge, RuneCard, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
@@ -61,6 +63,16 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
   const { quick } = search;
   // 화면 구성 (룬워드 → 아이템 × 등급별 규칙 묶음) — Raycast 와 같은 레이아웃
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, search, traderie }), [query, rules, mode, search, traderie]);
+  const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
+  const input = useRef<HTMLInputElement>(null);
+  const hasResults = screen.groups.length > 0;
+  const toggle = favoriteToggle(history, query, hasResults);
+  useEffect(() => {
+    if (!query.trim()) return historyStore.endTyping();
+    if (!hasResults) return;
+    const id = setTimeout(() => historyStore.record(query, 'idle'), RECORD_IDLE_MS);
+    return () => clearTimeout(id);
+  }, [query, hasResults]);
   const found = useMemo(() => (quick.items.length ? searchItems(catalog, quick.query.text) : []), [quick]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
@@ -175,11 +187,23 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
         <h2>감정할 아이템</h2>
         <div className="field">
           <label>등급 + 아이템 (예: 매직 모너크, 레어 반지, 노멀 에테 콜로서스 블레이드)</label>
-          <input autoFocus placeholder="매직 모너크" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <div className="search-line">
+            <input ref={input} autoFocus placeholder="매직 모너크" value={query} onChange={(e) => setQuery(e.target.value)} />
+            {toggle && <FavoriteButton {...toggle} />}
+          </div>
         </div>
+        {!query.trim() && (
+          <HistoryList
+            sections={historySections(history)}
+            onPick={(q) => {
+              setQuery(q);
+              input.current?.focus();
+            }}
+          />
+        )}
         {/* 묶음 순서는 ui-core 가 정한다 */}
         {screen.groups.map((g) => (
-          <div key={g.key} className="quick">
+          <div key={g.key} className="quick" onClick={() => historyStore.record(query, 'used')}>
             {groupCards(g)}
           </div>
         ))}

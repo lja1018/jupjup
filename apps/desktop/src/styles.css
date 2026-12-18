@@ -146,6 +146,13 @@ main.gamble { padding: 16px 20px 0; }
 .defense-calc td.num { font-weight: 600; font-variant-numeric: tabular-nums; }
 .defense-calc .choices button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
+/* 빈 검색 화면: 즐겨찾기·최근 검색 */
+.search-line { display: flex; gap: 4px; }
+.search-line input { flex: 1; min-width: 0; }
+.history h3 { display: flex; justify-content: space-between; }
+.history .entry { display: flex; gap: 4px; margin-bottom: 4px; }
+.history .entry button:first-child { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 /* 누르면 복사 (아이템 이름·옵션) */
 .copyable { cursor: copy; border-radius: 3px; }
 .copyable:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
