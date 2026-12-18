@@ -11,6 +11,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const MARK = '​';
 /** 입력이 멈췄다고 보는 시간. 검색어 알림 자체가 throttle 로 약 250ms 늦게 온다 */
 const IDLE_MS = 400;
+/** 검색어를 바꾼 뒤 이전 검색어의 늦은 알림을 무시하는 시간. throttle 250ms + 여유 */
+const ECHO_MS = 1000;
 const ENABLED = process.platform === 'darwin';
 
 interface Options {
@@ -25,9 +27,19 @@ export function useCommitHangul(text: string, setText: (x: string) => void, { re
   /** 이미 확정한 검색어 — 되풀이하지 않게 */
   const committed = useRef<string>(undefined);
 
+  /** 방금 통째로 바꾼 검색어 (제안 고르기) */
+  const replaced = useRef<{ from: string; to: string; at: number }>(undefined);
+
   const onSearchTextChange = useCallback(
     (raw: string) => {
       const clean = raw.replaceAll(MARK, '');
+      // 바꾸기 전에 일어난 변경(조합 확정)의 알림이 늦게 온 것. 받아들이면 이전 검색어로 돌아간다.
+      // 그동안 쓴 값은 Raycast 가 거절했을 수 있어(입력 횟수가 다름) 다시 쓴다 — 이 알림으로 횟수가 맞춰져 이번에는 받아들인다
+      const r = replaced.current;
+      if (r && clean === r.from && Date.now() - r.at < ECHO_MS) {
+        setField(r.to);
+        return;
+      }
       // 붙인 글자가 끝에 그대로면 떼어 낸다. 뒤에 더 입력했으면 그 글자를 조합 중이므로 입력칸은 두고 검색에서만 뺀다
       setField(raw === clean + MARK ? clean : undefined);
       setText(clean);
@@ -52,10 +64,11 @@ export function useCommitHangul(text: string, setText: (x: string) => void, { re
   /** 검색어를 통째로 바꾼다 (제안 고르기). 입력칸에도 써야 하고, Raycast 가 알려 주면 위에서 다시 입력칸을 놓아준다 */
   const replaceText = useCallback(
     (next: string) => {
+      replaced.current = { from: text, to: next, at: Date.now() };
       setField(next);
       setText(next);
     },
-    [setText],
+    [text, setText],
   );
 
   return { searchProps: { onSearchTextChange, ...(field !== undefined ? { searchText: field } : {}) }, replaceText };
