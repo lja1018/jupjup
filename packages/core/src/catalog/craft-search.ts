@@ -1,5 +1,5 @@
 import type { CraftRecipeRecord } from '@jupjup/data';
-import { toChoseong } from '../i18n/search';
+import { includesChoseong, isMixedChoseong, toChoseong } from '../i18n/search';
 import { squash } from '../i18n/text';
 import type { CraftFamily } from '../model/item';
 import type { Catalog } from './catalog';
@@ -17,7 +17,7 @@ function partialFamilies(text: string): CraftFamily[] {
   if (q.length < (/^[가-힣]+$/.test(q) ? 2 : 3)) return [];
   return CRAFT_FAMILIES.filter((f) => {
     const name = CRAFT_FAMILY_NAMES[f];
-    return [name.ko, name.en, toChoseong(name.ko)].some((n) => squash(n).startsWith(q));
+    return [name.ko, name.en, toChoseong(name.ko)].some((n) => squash(n).startsWith(q)) || (isMixedChoseong(q) && includesChoseong(name.ko.slice(0, q.length), q));
   });
 }
 

@@ -3,7 +3,7 @@ import {
   flattenStats,
   notValuableFor,
   notesFor,
-  quickAppraise,
+  searchAppraise,
   type TypeNote,
   type NotValuableEntry,
   searchItems,
@@ -57,10 +57,11 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
   const [onlyValuable, setOnlyValuable] = useState(false);
 
   // 키워드 한 줄 ("매직 모너크"): 등급·에테 단어를 떼고 아이템을 찾아 쓸모있는 옵션만
-  const quick = useMemo(() => quickAppraise(catalog, rules, query), [query, rules]);
+  const search = useMemo(() => searchAppraise(catalog, rules, query), [query, rules]);
+  const { quick } = search;
   // 화면 구성 (룬워드 → 아이템 × 등급별 규칙 묶음) — Raycast 와 같은 레이아웃
-  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, quick, traderie }), [query, rules, mode, quick, traderie]);
-  const found = useMemo(() => (quick.query.text ? searchItems(catalog, quick.query.text) : []), [quick.query.text]);
+  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, search, traderie }), [query, rules, mode, search, traderie]);
+  const found = useMemo(() => (quick.items.length ? searchItems(catalog, quick.query.text) : []), [quick]);
   useEffect(() => {
     if (quick.query.quality) setQuality(quick.query.quality);
     // 결과가 하나뿐이면 그 등급으로 ("강타장" → 크래프트 장갑)
@@ -186,6 +187,15 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
           <p className="muted">
             {screen.empty.title} {screen.empty.description}
           </p>
+        )}
+        {screen.empty?.suggestions && (
+          <div className="row">
+            {screen.empty.suggestions.map((a) => (
+              <button key={a.payload} onClick={() => setQuery(a.payload)}>
+                {a.label}
+              </button>
+            ))}
+          </div>
         )}
         {quick.groups.length === 0 && quick.query.text && quick.items.length > 0 && (
           <p className="muted">{screen.empty?.title ?? '쓸모있는 옵션 없음'} — 아래에서 아이템을 골라 전체 옵션을 볼 수 있습니다.</p>

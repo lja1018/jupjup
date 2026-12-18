@@ -4,12 +4,13 @@ import {
   groupHits,
   notesFor,
   QUALITY_KEYWORDS,
-  quickAppraise,
-  searchCraftRecipes,
+  searchAppraise,
+  suggestQueries,
   aliasCraftRecipes,
-  searchRunes,
+  type AppraiseSearch,
+  includesChoseong,
+  isMixedChoseong,
   isRunewordName,
-  searchRunewords,
   searchUniques,
   squash,
   subtypesWithRules,
@@ -37,8 +38,8 @@ export interface AppraiseInput {
   /** 아이템 종류 공통 설명 (notes.json) */
   notes: TypeNote[];
   mode: DisplayMode;
-  /** 이미 계산한 quickAppraise 결과 (없으면 여기서 계산) */
-  quick?: QuickResult;
+  /** 이미 계산한 searchAppraise 결과 (없으면 여기서 계산) */
+  search?: AppraiseSearch;
   /** 트레더리 판매 목록 조건 (설정, 없으면 전체) */
   traderie?: TraderieFilter;
 }
@@ -73,20 +74,19 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
-  const quick = input.quick ?? quickAppraise(catalog, rules, query);
-  const runewords = searchRunewords(catalog, query).slice(0, 8);
+  const search = input.search ?? searchAppraise(catalog, rules, query);
+  const { quick, crafts, runes } = search;
+  const runewords = search.runewords.slice(0, 8);
 
   let groups: ResultGroup[] = quick.groups.map(itemGroup);
-  const crafts = searchCraftRecipes(catalog, query);
   // 줄임말로 찾은 크래프트("상악 벨트")는 그 조합법도 뒤에
   const recipes = crafts.recipes.length ? crafts.recipes : aliasCraftRecipes(catalog, quick);
   if (recipes.length) groups[crafts.exact && crafts.recipes.length ? 'unshift' : 'push'](craftRecipeGroup(catalog, recipes, mode));
   // 룬워드는 이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 다른 결과 뒤 ("오브" → 오브가 먼저, 핸드 오브 저스티스는 그 뒤)
   if (runewords.length) {
-    const first = runewords.some((rw) => isRunewordName(rw, query)) || startsRuneword();
+    const first = runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
     groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
-  const runes = searchRunes(catalog, query);
   if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
 
   const empty: EmptyState | undefined = groups.length
@@ -94,22 +94,27 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     : crafts.missing
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
-        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }
+        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() }
         : anyKnown()
           ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
           : (inSubtypes(quick.items) ?? { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
   return { query, groups, ...(empty ? { empty } : {}) };
+
+  function suggestions(): Pick<EmptyState, 'suggestions'> {
+    const found = suggestQueries(catalog, rules, query);
+    return found.length ? { suggestions: found.map((q) => ({ id: 'search', label: `혹시: ${q}`, payload: q })) } : {};
+  }
 
   /**
    * 다른 결과가 이름 일부만 맞은 세트·유니크뿐이고, 검색어가 룬워드 정식 이름의 앞부분인지.
    * 이때는 입력하다 만 룬워드 이름으로 보고 룬워드를 앞에 둔다 ("수수" → 수수께끼 먼저, 나즈의 수수께끼는 그 뒤)
    */
   function startsRuneword(): boolean {
-    const q = squash(query);
+    const q = squash(search.input);
     return (
       groups.length === quick.groups.length &&
       quick.groups.every((g) => g.unique) &&
-      runewords.some((rw) => [rw.name.ko, rw.name.en].some((n) => squash(n).startsWith(q))) &&
+      runewords.some((rw) => [rw.name.ko, rw.name.en].some((n) => squash(n).startsWith(q) || (isMixedChoseong(q) && includesChoseong(squash(n).slice(0, q.length), q)))) &&
       !searchUniques(catalog, quick.query.text, undefined, { exactOnly: true }).length
     );
   }

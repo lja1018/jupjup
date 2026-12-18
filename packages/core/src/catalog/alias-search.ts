@@ -1,4 +1,4 @@
-import { toChoseong } from '../i18n/search';
+import { includesChoseong } from '../i18n/search';
 import { squash } from '../i18n/text';
 import { expandRules } from '../rules/expand';
 import { GLOSSARY } from '../rules/glossary';
@@ -43,7 +43,7 @@ function useMatch(use: string, text: string): number | undefined {
   if (fromWord(q) || text.split(/\s+/).filter(Boolean).every((t) => fromWord(squash(t)))) return WORD;
   if (q.length < 2) return undefined;
   const all = words.join('');
-  return all.includes(q) || (/^[ㄱ-ㅎ]+$/.test(q) && toChoseong(all).includes(q)) ? PARTIAL : undefined;
+  return all.includes(q) || includesChoseong(all, q) ? PARTIAL : undefined;
 }
 
 /**

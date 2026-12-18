@@ -1,6 +1,7 @@
 export * from './model/item';
 export * from './i18n/text';
 export * from './i18n/search';
+export * from './i18n/typo';
 export * from './rules/rule';
 export * from './rules/expand';
 export * from './rules/json-format';
@@ -32,6 +33,8 @@ export * from './catalog/craft-search';
 export * from './catalog/gamble';
 export * from './catalog/unique-search';
 export * from './catalog/alias-search';
+export * from './catalog/appraise-search';
+export * from './catalog/suggest';
 export * from './filter/format';
 export * from './filter/build';
 export * from './update/version';

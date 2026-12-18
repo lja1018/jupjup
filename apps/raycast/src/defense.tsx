@@ -18,7 +18,7 @@ export function Defense({ mode, dropdown, menuActions }: ViewProps) {
   const screen = useMemo(() => defenseScreen(catalog, state, mode), [state, mode]);
   const { back } = screen;
   const setInput = useCallback((input: string) => setState((s) => ({ ...s, input })), []);
-  const search = useCommitHangul(state.input, setInput, { ready: screen.groups.length > 0 });
+  const { searchProps: search } = useCommitHangul(state.input, setInput, { ready: screen.groups.length > 0 });
 
   const panel = (first?: React.ReactElement) => (
     <ActionPanel>
