@@ -79,6 +79,31 @@ describe('방어력 화면: 검색', () => {
   });
 });
 
+describe('방어력 화면: 룬워드 + 베이스 한 번에', () => {
+  const combos = (input: string) => search(input).groups.filter((g) => g.key === 'runeword-bases').flatMap((g) => g.items);
+  const titles = (input: string) => combos(input).map((x) => x.title);
+
+  it('베이스를 고르지 않아도 값이 바로 (약어·이름 앞부분·영문)', () => {
+    const [x] = combos('인내 세크');
+    expect(x).toMatchObject({ title: '인내 · 세이크리드 아머', value: '1815' });
+    expect(x!.rows.map((r) => [r.text, r.value])).toEqual([['원래', '1815'], ['에테', '2715']]);
+    expect(titles('수수 아칸')).toEqual(['수수께끼 · 아콘 플레이트']);
+    expect(titles('스피릿 모너크')).toEqual(['영혼 · 모너크']);
+    expect(titles('명예의 굴레 아칸')).toEqual(titles('명굴 아칸'));
+    expect(titles('Chains of Honor Archon Plate')).toEqual(titles('명굴 아칸'));
+  });
+
+  it('값은 룬워드 → 베이스로 고른 것과 같고, 고르면 계산 화면으로', () => {
+    expect(combos('인내 세크')[0]!.next).toEqual(calc('인내', '세이크리드 아머'));
+    expect(combos('에테 인내 세크')[0]).toMatchObject({ value: '2715', next: { step: 'calc', ethereal: true } });
+    expect(result(combos('에테 인내 세크')[0]!.next!).value).toBe('2715');
+  });
+
+  it('만들 수 없는 조합, 유니크·상급, 그 이름의 아이템이 따로 있는 검색어는 조합이 아니다', () => {
+    for (const q of ['인내 모너크', '인내 콜블', '유니크 인내 세크', '상급 인내 세크', '인내', '드림 스피리트', 'Dragon Shield', 'Spirit Ward']) expect(titles(q)).toEqual([]);
+  });
+});
+
 describe('방어력 화면: 룬워드', () => {
   it('베이스는 종류·은어·초성으로도 찾는다', () => {
     const bases = (input: string) => items(defenseScreen(catalog, { step: 'base', runeword: items(search('꿈'))[0]!.key, input }, 'ko')).map((x) => x.title);
