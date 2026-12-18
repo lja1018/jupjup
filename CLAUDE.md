@@ -72,14 +72,14 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 - [x] 0. 모노레포 뼈대 (core 타입·i18n·초성검색·RuleStore, data/rules 폴더, desktop 앱 + dev 규칙 저장소)
 - [x] 1. 데이터 추출/빌드 스크립트: 베이스, 타입 계층, 접두/접미사, 스탯/속성(+속성 묶음), 다국어 문자열 — 현재 데이터 `3.4.95032` (워록 확장 포함)
-- [x] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트) — 게임 규칙 검증은 `TODO.md`
+- [x] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트) — 게임 규칙 검증은 로컬 `TODO.md`
 - [x] 3. 규칙 스키마(zod) 검증 + 한글 stat 별칭 + 사용자 규칙 (매직 단검 3개) — rules/{schema,validate,stat-labels}.ts
 - [x] 4. UI: 감정 화면(필터 → 결과), 규칙 편집기(옵션 검색, 가능 범위 표시, 실시간 미리보기, 결과에서 "이걸로 규칙 만들기"), 한영 전환
 - [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 창과 업데이트 설치만, 릴리스는 크기 우선 프로필 ≈3.5MB)
 - [x] 세트/유니크: game/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
 - [x] 크래프트 레시피·도박 목록/확률: 데이터 + core (core/catalog/{crafts,gamble}.ts). 도박 화면 있음 (ui-core/gamble-screen.ts), 크래프트 조합법은 감정 화면 검색("블러드 벨트")으로 표시. 도박은 감정과 별개인 정보 전용 기능
 - [x] Raycast 확장 (apps/raycast) · 키워드 감정 `quickAppraise()` ("매직 모너크" → 등급·에테 단어 분리 → 성립 규칙만) — 데스크톱 감정 화면도 같은 방식
-- 이후 (우선순위 순, 2026-12-11): 전리품 필터 내보내기 (TODO.md) → … → 앱 업데이트(GitHub Releases 기준, 모든 플러그인) → 새 게임 버전 감지 → D2R 폴더 지정 데이터 추출 → 스크린샷 감정(최후순위·할지 미정: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
+- 이후 (우선순위 순, 2026-12-11): 전리품 필터 내보내기 (로컬 `TODO.md`) → … → 앱 업데이트(GitHub Releases 기준, 모든 플러그인) → 새 게임 버전 감지 → D2R 폴더 지정 데이터 추출 → 스크린샷 감정(최후순위·할지 미정: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
 - 베이스 감정(에테/소켓/ED 판정)은 하지 않음 (2026-12-10 사용자 결정)
 
 ## 거래 은어 (용어집)
@@ -96,7 +96,8 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 ## 검증 TODO
 
-게임 규칙(alvl 공식, 접사 개수 제한 등)처럼 데이터 파일이 아닌 근거로 구현한 것과 미뤄 둔 기능은 `TODO.md` 에 모은다. 새로 생기면 거기에 추가.
+게임 규칙(alvl 공식, 접사 개수 제한 등)처럼 데이터 파일이 아닌 근거로 구현한 것과 미뤄 둔 기능은 로컬 `TODO.md` 에 모은다. 새로 생기면 거기에 추가.
+`TODO.md` 는 저장소 밖 `jupjup-local/` 폴더에만 둔다 (사용자 2026-12-18) — 저장소에 다시 만들거나 커밋하지 않는다. 코드 주석의 `TODO.md` 도 이 파일을 가리킨다.
 
 ## 브랜치·커밋
 
