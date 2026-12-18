@@ -11,11 +11,21 @@ const trees = (q: string) =>
   [...new Set(search(q).groups.flatMap((g) => g.hits.flatMap((h) => h.rule.wanted.filter((w) => w.stat === 'item_addskill_tab').map((w) => w.param))))];
 
 describe('기술 부적 검색', () => {
-  it.each([['라팅참', 4], ['자벨참', 2], ['트랩참', 18], ['함성참', 14], ['엘리참', 17]] as const)('%s → 거대 부적의 그 기술 트리 규칙', (q, tree) => {
+  it.each([['라팅참', 4], ['자벨참', 2], ['트랩참', 18], ['함성참', 14], ['엘리참', 17], ['본참', 7]] as const)('%s → 거대 부적의 그 기술 트리 규칙', (q, tree) => {
     const { groups } = search(q);
     expect(groups.map((g) => `${g.item.code}/${g.quality}`)).toEqual(['lcha/magic']);
     expect(groups[0]!.hits).toHaveLength(3); // 피 · 삥 · 달려 + 기술 트리 (규칙에 있는 조합 그대로)
     expect(trees(q)).toEqual([tree]);
+  });
+
+  it('소환참 · 전참 → 두 직업을 구분해서 둘 다', () => {
+    const uses = (q: string) => [...new Set(search(q).groups.flatMap((g) => g.hits.map((h) => h.rule.use)))];
+    expect(trees('소환참')).toEqual([8, 15]);
+    expect(uses('소환참')).toEqual(['네크 소환', '드루 소환']);
+    expect(trees('전참')).toEqual([9, 12]);
+    expect(uses('전참')).toEqual(['팔라 전투', '바바 전투']);
+    // 부적이 아니면 이 뜻으로 읽지 않는다
+    for (const q of ['전 목걸이', '소환 완드', '본 목걸이']) expect(search(q).groups, q).toEqual([]);
   });
 
   it('스킬참 → 트리를 정하지 않은 규칙 그대로', () => {
@@ -40,6 +50,6 @@ describe('기술 부적 검색', () => {
   });
 
   it('바로 결과가 나온다 (제안이 아니라)', () => {
-    for (const q of ['스킬참', '라팅참', '자벨참', '트랩참', '함성참', '엘리참']) expect(searchAppraise(catalog, storedRules, q).notFound, q).toBe(false);
+    for (const q of ['스킬참', '라팅참', '자벨참', '트랩참', '함성참', '엘리참', '본참', '소환참', '전참']) expect(searchAppraise(catalog, storedRules, q).notFound, q).toBe(false);
   });
 });

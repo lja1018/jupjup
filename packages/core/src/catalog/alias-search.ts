@@ -1,6 +1,7 @@
 import { includesChoseong } from '../i18n/search';
 import { squash } from '../i18n/text';
 import { expandRules } from '../rules/expand';
+import { FCR } from '../rules/fcr';
 import { GLOSSARY, type GlossaryTerm } from '../rules/glossary';
 import type { Rule } from '../rules/rule';
 import { SHORT_COMBOS } from '../rules/short-labels';
@@ -82,13 +83,23 @@ export type RuleMatch = (r: Rule) => Rule[];
 const ANY_TREE = 'item_addskill_tab';
 const treeMemo = new WeakMap<Rule, Map<number, Rule>>();
 
-/** "기술 트리 아무거나 +1" 규칙(거대 부적)을 찾은 트리로 좁힌 것. 같은 규칙·트리면 같은 객체 */
-function withTree(rule: Rule, param: number): Rule {
+/** 직업을 붙인 트리 이름 ("네크 소환"). 트리 번호는 직업마다 셋씩 */
+function treeUse(catalog: Catalog, param: number): string | undefined {
+  const cls = FCR.classes.find((c) => c.class === Math.floor(param / 3))?.short;
+  const tree = catalog.data.skillTabs?.find((t) => t.param === param)?.name.ko.replace(/ 기술$/, '');
+  return cls && tree && `${cls} ${tree}`;
+}
+
+/**
+ * "기술 트리 아무거나 +1" 규칙(거대 부적)을 찾은 트리로 좁힌 것. 같은 규칙·트리면 같은 객체.
+ * use = 은어 하나가 여러 직업의 트리를 가리킬 때 구분할 용도 ("네크 소환" · "드루 소환" — 게임의 트리 이름은 둘 다 "소환 기술")
+ */
+function withTree(rule: Rule, param: number, use?: string): Rule {
   let byParam = treeMemo.get(rule);
   if (!byParam) treeMemo.set(rule, (byParam = new Map()));
   let out = byParam.get(param);
-  if (!out) {
-    out = { ...rule, id: `${rule.id}@tab${param}`, wanted: rule.wanted.map((w) => (w.stat === ANY_TREE && w.param === undefined ? { ...w, param } : w)) };
+  if (!out || out.use !== (use ?? rule.use)) {
+    out = { ...rule, ...(use ? { use } : {}), id: `${rule.id}@tab${param}`, wanted: rule.wanted.map((w) => (w.stat === ANY_TREE && w.param === undefined ? { ...w, param } : w)) };
     byParam.set(param, out);
   }
   return out;
@@ -117,7 +128,7 @@ export function termMatcher(catalog: Catalog, text: string, within?: string[]): 
     if (terms.some(requires)) return [r];
     if (!within || !r.wanted.some((w) => w.stat === ANY_TREE && w.param === undefined)) return [];
     const trees = terms.flatMap((g) => (g.stats.length === 1 && g.stats[0]!.stat === ANY_TREE && g.stats[0]!.param !== undefined ? [g.stats[0]!.param] : []));
-    return [...new Set(trees)].map((t) => withTree(r, t));
+    return [...new Set(trees)].map((t, _, all) => withTree(r, t, all.length > 1 ? treeUse(catalog, t) : undefined));
   };
 }
 

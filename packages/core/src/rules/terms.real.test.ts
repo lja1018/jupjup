@@ -73,6 +73,8 @@ const SHARED: Record<string, string[]> = {
   스피어: ['types:spea', 'stats:item_singleskill/84'],
   스킬: ['stats:item_addclassskills', 'stats:item_addskill_tab'],
   자벨: ['types:jave', 'stats:item_addskill_tab/2'],
+  소환: ['stats:item_addskill_tab/8', 'stats:item_addskill_tab/15'],
+  전: ['stats:item_addskill_tab/9', 'stats:item_addskill_tab/12'],
   민: ['stats:mindamage', 'stats:dexterity'],
   뎀감: ['stats:damageresist', 'stats:normal_damage_reduction'],
   매흡: ['stats:item_absorbmagic', 'stats:item_absorbmagic_percent'],

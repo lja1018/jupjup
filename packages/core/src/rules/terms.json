@@ -439,6 +439,11 @@
     {"term": "스킬", "meaning": "부적에서는 기술 트리 아무거나 +1 (스킬참)", "stats": [{"stat": "item_addskill_tab"}], "types": ["char"]},
     {"term": "라팅", "meaning": "소서 번개 기술 트리 (Lightning)", "stats": [{"stat": "item_addskill_tab", "param": 4}]},
     {"term": "자벨", "meaning": "아마존 투창과 창 기술 트리 (투창과 같음)", "stats": [{"stat": "item_addskill_tab", "param": 2}]},
-    {"term": "트랩", "meaning": "어쌔신 덫 기술 트리 (덫과 같음)", "stats": [{"stat": "item_addskill_tab", "param": 18}]}
+    {"term": "트랩", "meaning": "어쌔신 덫 기술 트리 (덫과 같음)", "stats": [{"stat": "item_addskill_tab", "param": 18}]},
+    {"term": "본", "meaning": "본참 = 네크 독과 뼈 기술 부적 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 7}], "types": ["char"]},
+    {"term": "소환", "meaning": "소환참 = 네크·드루 소환 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 8}], "types": ["char"]},
+    {"term": "소환", "meaning": "소환참 = 네크·드루 소환 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 15}], "types": ["char"]},
+    {"term": "전", "meaning": "전참 = 팔라·바바 전투 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 9}], "types": ["char"]},
+    {"term": "전", "meaning": "전참 = 팔라·바바 전투 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 12}], "types": ["char"]}
   ]
 }
