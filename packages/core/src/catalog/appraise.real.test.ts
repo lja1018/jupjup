@@ -90,6 +90,20 @@ describe('type labels & item search', () => {
     // 항상 노멀인 것(물약 등)은 안 나옴
     expect(find('포션')).toEqual([]);
   });
+
+  it('주얼 → one jewel, not the same-named colossal jewel base too (B2)', async () => {
+    const { searchItems } = await import('./type-labels');
+    const { quickAppraise } = await import('./quick');
+    const find = (q: string) => searchItems(catalog, q).map((r) => `${r.kind}:${r.code}`);
+    expect(find('주얼')).toContain('type:jewl');
+    expect(find('주얼')).not.toContain('base:cjw');
+    expect(find('jewel')).not.toContain('base:cjw');
+    // 한 등급에 '주얼' 묶음은 하나
+    const groups = quickAppraise(catalog, userRules, '주얼').groups.map((g) => `${g.item.label.ko}/${g.quality}`);
+    expect(new Set(groups).size).toBe(groups.length);
+    // 코드로는 여전히 찾힘
+    expect(find('cjw')).toContain('base:cjw');
+  });
 });
 
 describe('grimoire rules + sockets', () => {
