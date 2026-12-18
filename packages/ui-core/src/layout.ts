@@ -61,7 +61,7 @@ export interface Row {
   tone?: Tone;
   /** 태그 줄 ("필수 접미: [쌍패] [파레 30]") */
   tags?: Tag[];
-  /** 하위 항목 (조합 이름 아래 메모 등) */
+  /** 하위 항목 (조합 이름 아래 메모, "다음 중 하나" 아래 무작위 옵션 후보 등) */
   children?: Row[];
   /** text 를 조각으로 나눈 것 (이으면 text). 지원하는 플러그인은 text 대신 이걸 그린다 */
   spans?: Span[];
@@ -102,6 +102,8 @@ export interface Section {
 /** 동작 의도. 플러그인이 지원하는 것만 연결한다 */
 export type Action =
   | { id: 'copy'; label: string; payload: string }
+  /** 브라우저로 주소 열기 (트레더리 판매 목록). 앱 안에서 요청하지 않는다 */
+  | { id: 'open'; label: string; payload: string }
   /** 이 아이템·등급의 전체 옵션 보기 (데스크톱 오른쪽 패널) */
   | { id: 'select'; label: string; payload: { item: ItemSearchResult; quality: ItemQuality } };
 

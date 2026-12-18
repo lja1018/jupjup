@@ -35,7 +35,7 @@ const spanText = (r: Row) => (r.spans ? r.spans.map((x) => (x.tone === 'variable
 function rowLines(r: Row): string[] {
   const head =
     r.value !== undefined ? `**${r.text}** — ${r.value}${r.aside ? ` (${r.aside})` : ''}` : r.children?.length ? `**${r.text}**` : spanText(r);
-  return [`- ${r.tone === 'pinned' ? '📌 ' : ''}${head}`, ...(r.children ?? []).map((c) => `  - ${c.text}`)];
+  return [`- ${r.tone === 'pinned' ? '📌 ' : ''}${head}`, ...(r.children ?? []).map((c) => `  - ${spanText(c)}`)];
 }
 
 function sectionBlock(s: Section): string {

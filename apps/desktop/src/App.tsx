@@ -1,5 +1,5 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { DEFENSE_TEXT, FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, versionText } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, FCR_TEXT, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
 import { version } from '../../../package.json';
 import { catalog } from './data';
@@ -37,11 +37,22 @@ function loadMode(): DisplayMode {
   return 'both';
 }
 
+const TRADERIE_KEY = 'jupjup.traderie';
+
+function loadTraderie(): TraderieFilter {
+  try {
+    return parseTraderieFilter(JSON.parse(localStorage.getItem(TRADERIE_KEY) ?? 'null'));
+  } catch {
+    return parseTraderieFilter(null); // 저장소 사용 불가·깨진 값
+  }
+}
+
 export function App() {
   const [baseMode, setBaseMode] = useState<DisplayMode>(loadMode);
   /** 언어 전환 버튼을 누르고 있는 동안의 반대 언어 */
   const [heldMode, setHeldMode] = useState<DisplayMode | null>(null);
   const mode = heldMode ?? baseMode;
+  const [traderie, setTraderie] = useState<TraderieFilter>(loadTraderie);
   const update = useUpdate();
   const [tab, setTab] = useState<Tab>('appraise');
   const [rules, setRules] = useState<Rule[] | null>(null);
@@ -58,6 +69,14 @@ export function App() {
       /* 무시 */
     }
   }, [baseMode]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(TRADERIE_KEY, JSON.stringify(traderie));
+    } catch {
+      /* 무시 */
+    }
+  }, [traderie]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -88,7 +107,17 @@ export function App() {
         <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
         <UpdateCheckButton {...update} />
         <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
-        <label className="language">
+        {(['ladder', 'mode'] as const).map((k) => (
+          <label key={k} className="setting">
+            <span className="meta">{TRADERIE_SETTINGS[k].title}</span>
+            <select value={traderie[k]} onChange={(e) => setTraderie(parseTraderieFilter({ ...traderie, [k]: e.target.value }))}>
+              {TRADERIE_SETTINGS[k].options.map((o) => (
+                <option key={o.value} value={o.value}>{o.title}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+        <label className="setting">
           <span className="meta">{LANGUAGE_SETTING}</span>
           <select value={baseMode} onChange={(e) => setBaseMode(parseDisplayMode(e.target.value, baseMode))}>
             {LANGUAGE_OPTIONS.map((o) => (
@@ -102,7 +131,7 @@ export function App() {
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
-        <AppraiseView mode={mode} rules={rules} />
+        <AppraiseView mode={mode} rules={rules} traderie={traderie} />
       ) : tab === 'filter' ? (
         <LootFilterView mode={mode} rules={rules} />
       ) : tab === 'gamble' ? (

@@ -55,6 +55,50 @@
           "value": "en"
         }
       ]
+    },
+    {
+      "name": "traderieLadder",
+      "title": "트레더리 래더",
+      "description": "세트·유니크·룬워드의 트레더리 판매 목록을 열 때 붙일 래더 조건",
+      "type": "dropdown",
+      "required": false,
+      "default": "all",
+      "data": [
+        {
+          "title": "전체",
+          "value": "all"
+        },
+        {
+          "title": "래더",
+          "value": "ladder"
+        },
+        {
+          "title": "비래더",
+          "value": "non-ladder"
+        }
+      ]
+    },
+    {
+      "name": "traderieMode",
+      "title": "트레더리 모드",
+      "description": "세트·유니크·룬워드의 트레더리 판매 목록을 열 때 붙일 모드 조건",
+      "type": "dropdown",
+      "required": false,
+      "default": "all",
+      "data": [
+        {
+          "title": "전체",
+          "value": "all"
+        },
+        {
+          "title": "소프트코어",
+          "value": "softcore"
+        },
+        {
+          "title": "하드코어",
+          "value": "hardcore"
+        }
+      ]
     }
   ],
   "scripts": {

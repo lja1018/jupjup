@@ -19,7 +19,7 @@ import {
   type PossibleAffix,
   type Rule,
 } from '@jupjup/core';
-import { appraiseScreen, copyName } from '@jupjup/ui-core';
+import { appraiseScreen, copyName, traderieActions, type TraderieFilter } from '@jupjup/ui-core';
 import { PinnedNote } from './PinnedNote';
 import { useEffect, useMemo, useState } from 'react';
 import notValuableJson from '../../../../packages/rules/not-valuable.json';
@@ -28,9 +28,9 @@ import { catalog } from '../data';
 
 const NOT_VALUABLE = notValuableJson as NotValuableEntry[];
 const NOTES = notesJson as TypeNote[];
-import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t } from '../format';
+import { COLOR_LABEL, CRAFT_LABEL, formatCondition, formatDefense, formatEthereal, formatMods, formatSockets, formatStats, modNames, QUALITY_LABEL, baseTier, statNames, t, uniqueSummary } from '../format';
 import { Copyable } from '../Copyable';
-import { CraftCard, ItemCard, QualityBadge, RunewordCard } from './ResultCards';
+import { CraftCard, ItemCard, OpenLinks, QualityBadge, RunewordCard } from './ResultCards';
 
 export interface RuleDraft {
   types: string[];
@@ -41,13 +41,15 @@ export interface RuleDraft {
 interface Props {
   mode: DisplayMode;
   rules: Rule[];
+  /** 트레더리 판매 목록 조건 (상단 설정) */
+  traderie: TraderieFilter;
   /** 있을 때만 '규칙+' 버튼을 보인다 (지금은 규칙 편집기를 노출하지 않아 넘기지 않음) */
   onCreateRule?: (draft: RuleDraft) => void;
 }
 
 const QUALITIES: ItemQuality[] = ['magic', 'rare', 'crafted', 'normal', 'superior', 'set', 'unique'];
 
-export function AppraiseView({ mode, rules, onCreateRule }: Props) {
+export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
   const [query, setQuery] = useState('');
   const [item, setItem] = useState<ItemSearchResult | null>(null);
   const [quality, setQuality] = useState<ItemQuality>('magic');
@@ -57,7 +59,7 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
   // 키워드 한 줄 ("매직 모너크"): 등급·에테 단어를 떼고 아이템을 찾아 쓸모있는 옵션만
   const quick = useMemo(() => quickAppraise(catalog, rules, query), [query, rules]);
   // 화면 구성 (룬워드 → 아이템 × 등급별 규칙 묶음) — Raycast 와 같은 레이아웃
-  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, quick }), [query, rules, mode, quick]);
+  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, quick, traderie }), [query, rules, mode, quick, traderie]);
   const runewords = screen.groups.filter((g) => g.kind === 'runewords').flatMap((g) => g.items);
   const groups = screen.groups.filter((g) => g.kind === 'item');
   // 크래프트 조합법 — 계열 이름을 다 쓰면 맨 앞, 아니면 맨 뒤 (순서는 ui-core 가 정한다)
@@ -288,7 +290,8 @@ export function AppraiseView({ mode, rules, onCreateRule }: Props) {
                       <b><Copyable text={copyName(u.name, mode)}>{t(u.name, mode)}</Copyable></b>
                       {u.setName && <span className="tag"> ({t(u.setName, mode)})</span>}{' '}
                       <span className="muted">{t(catalog.base(u.baseCode)?.name ?? { ko: u.baseCode, en: u.baseCode }, mode)} · 요구 레벨 {u.levelReq}</span>
-                      <div className="hint"><Copyable text={statNames(uniqueStats(catalog, u), mode)}>{formatStats(uniqueStats(catalog, u), mode)}</Copyable></div>
+                      <OpenLinks actions={traderieActions(u, traderie, mode)} />
+                      <div className="hint"><Copyable text={statNames(uniqueStats(catalog, u), mode)}>{uniqueSummary(u, mode)}</Copyable></div>
                       {d && (
                         <div className="hint">
                           {formatDefense(`${d.min}~${d.max}`, mode)}

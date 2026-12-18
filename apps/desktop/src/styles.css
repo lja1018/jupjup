@@ -20,12 +20,12 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 button.link { border: none; background: none; color: var(--accent); padding: 0 4px; }
 input, select, textarea { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 8px; }
 input[type='number'] { width: 70px; }
-header.top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+header.top { display: flex; flex-wrap: wrap; white-space: nowrap; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
 header.top h1 { font-size: 18px; margin: 0; }
 header.top nav { display: flex; gap: 4px; }
 header.top nav button { cursor: pointer; }
 header.top nav button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-header.top .language { display: flex; align-items: center; gap: 6px; }
+header.top .setting { display: flex; align-items: center; gap: 6px; }
 header.top .hold-language { user-select: none; -webkit-user-select: none; touch-action: none; }
 header.top .hold-language.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
 header.top .spacer { flex: 1; }
@@ -94,11 +94,17 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .card.runeword .runes { margin: 4px 0; font-weight: 600; color: #c26e00; }
 .quick .card.craft { cursor: default; }
 .quick .card.craft:hover { background: none; }
+.open-links { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.open-links a { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 1px 8px; font-size: 12px; color: var(--accent); text-decoration: none; }
+.open-links a:hover { border-color: var(--accent); }
 .card.craft .materials { margin: 4px 0; font-weight: 600; }
 .card .opts, .card.runeword .opts { margin: 4px 0 8px; padding-left: 18px; }
 /* 게임 툴팁식 옵션 줄: 불릿 없이 가운데, 변동 수치는 진하게 + 마법 옵션 색 */
 .card .opts.tooltip { list-style: none; padding: 6px 8px; text-align: center; background: var(--bg); border-radius: 6px; line-height: 1.5; }
 .opts.tooltip .var { color: var(--magic); }
+/* 무작위 옵션 묶음 ("다음 중 하나" + 후보 줄) */
+.opts.tooltip .pick { margin-top: 4px; }
+.opts.tooltip .pick ul { list-style: none; margin: 0; padding: 0; }
 /* 최종 방어표 (결과 카드 안, 접어 둠) */
 .family .defense { margin: 2px 0 0 8px; font-size: 12px; }
 .family .defense table { border-collapse: collapse; margin-top: 2px; }
