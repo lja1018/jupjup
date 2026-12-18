@@ -3,8 +3,8 @@ import type { Catalog } from './catalog';
 import { flattenStats, perLevelValue, resolveMod, type StatRange } from './properties';
 import { squash } from '../i18n/text';
 import { parseKeywords } from './quick';
-import { runewordAliases, searchRunewords } from './runewords';
-import { baseCanBeEthereal, maxSocketsFor } from './satisfy';
+import { isRunewordName, runewordMisfit, searchRunewords, startsRunewordName } from './runewords';
+import { baseCanBeEthereal } from './satisfy';
 import { searchItems } from './type-labels';
 import { searchUniques } from './unique-search';
 import { uniqueStats } from './uniques';
@@ -36,15 +36,7 @@ export function uniqueCanBeEthereal(catalog: Catalog, item: UniqueItemRecord): b
 /** 이 룬워드를 만들 수 있는 방어구 베이스 (종류 + 소켓 수). 무기에만 들어가면 빈 배열. 방어력 높은 순 */
 export function runewordArmorBases(catalog: Catalog, rw: RunewordRecord): ItemBaseRecord[] {
   return catalog.data.bases
-    .filter((b) => {
-      if (!b.armor || !b.spawnable || b.quest) return false;
-      const types = catalog.baseTypes(b);
-      return (
-        rw.itypes.some((t) => types.has(t)) &&
-        !rw.etypes.some((t) => types.has(t)) &&
-        maxSocketsFor(catalog, { baseCode: b.code, quality: 'normal' }) >= rw.runes.length
-      );
-    })
+    .filter((b) => b.armor && b.spawnable && !b.quest && !runewordMisfit(catalog, rw, b))
     .sort((a, b) => b.armor!.maxAc - a.armor!.maxAc);
 }
 
@@ -76,9 +68,8 @@ export function searchRunewordArmor(catalog: Catalog, input: string): RunewordAr
   const words = text.split(' ');
   for (let i = words.length - 1; i > 0; i--) {
     const name = words.slice(0, i).join(' ');
-    const q = squash(name);
     const found = searchRunewords(catalog, name)
-      .filter((r) => [r.name.ko, r.name.en].some((n) => q.length >= 2 && squash(n).startsWith(q)) || [r.name.ko, r.name.en, ...runewordAliases(r)].some((n) => squash(n) === q))
+      .filter((r) => startsRunewordName(r, name) || isRunewordName(r, name))
       .flatMap((runeword) => searchRunewordArmorBases(catalog, runeword, words.slice(i).join(' ')).map((base) => ({ runeword, base, ethereal: ethereal && baseCanBeEthereal(base) })));
     if (found.length) return found;
   }
