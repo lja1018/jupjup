@@ -15,8 +15,8 @@ export async function createUpdateHost(): Promise<UpdateHost | null> {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     },
-    loadState: async () => JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as unknown,
-    saveState: async (state) => localStorage.setItem(STATE_KEY, JSON.stringify(state)),
+    loadState: async () => localStorage.getItem(STATE_KEY),
+    saveState: async (text) => localStorage.setItem(STATE_KEY, text),
     // Tauri 업데이터가 읽는 파일 (설치 파일 주소 + 서명)
     canInstall: (release) => release.assets.some((a) => a.name === 'latest.json'),
     async install(_release, onProgress) {

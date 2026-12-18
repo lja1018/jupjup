@@ -13,7 +13,7 @@ const asset = (version: string, name = 'app.zip') => ({
 const release = (version: string, assets = [asset(version)]) => ({ tag_name: `v${version}`, assets });
 
 function setup(json: unknown, over: Partial<UpdateHost> = {}) {
-  const store: { state: unknown } = { state: undefined };
+  const store: { state: string | undefined } = { state: undefined };
   const fetchJson = vi.fn(async (_url: string) => {
     if (json instanceof Error) throw json;
     return json;
@@ -22,7 +22,7 @@ function setup(json: unknown, over: Partial<UpdateHost> = {}) {
     currentVersion: '0.1.0',
     fetchJson,
     loadState: async () => store.state,
-    saveState: async (s: unknown) => void (store.state = JSON.parse(JSON.stringify(s))),
+    saveState: async (text: string) => void (store.state = text),
     canInstall: (r: ReleaseInfo) => r.assets.some((a) => a.name === 'app.zip'),
     install: async () => 'restarting',
     ...over,
@@ -111,12 +111,31 @@ describe('업데이트 확인', () => {
   it('상태가 깨졌거나 시계가 뒤로 가도 다시 묻고, 저장·읽기가 실패해도 던지지 않는다', async () => {
     const broken = setup(release('0.2.0'));
     for (const state of ['x', { nextCheckAt: 'soon', latest: 1 }, { nextCheckAt: NOW + CHECK_INTERVAL * 10 }]) {
-      broken.store.state = state;
+      broken.store.state = JSON.stringify(state);
       expect((await broken.check())?.version).toBe('0.2.0');
     }
     const fail = async () => { throw new Error('disk'); };
     expect((await setup(release('0.2.0'), { saveState: fail }).check())?.version).toBe('0.2.0');
     expect(await setup(release('0.2.0'), { loadState: fail }).check()).toBeNull();
+  });
+});
+
+describe('저장된 상태가 깨진 JSON 일 때', () => {
+  const BROKEN = ['', 'x', '{"nextCheckAt":18', '[object Object]', 'null', '[]'];
+
+  it.each(BROKEN)('%j: 다시 묻고, 새로 저장해서 다음부터는 주기를 지킨다', async (text) => {
+    const { store, fetchJson, check } = setup(release('0.2.0'));
+    store.state = text;
+    expect((await check())?.version).toBe('0.2.0');
+    expect((await check(NOW + 1))?.version).toBe('0.2.0');
+    expect(fetchJson).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(BROKEN)('%j: 건너뛰기가 던지지 않고 기억된다', async (text) => {
+    const { host, store, check } = setup(release('0.2.0'));
+    store.state = text;
+    await skipUpdate(host, parseGithubRelease(release('0.2.0')));
+    expect(await check()).toBeNull();
   });
 });
 
