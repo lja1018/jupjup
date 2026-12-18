@@ -34,7 +34,7 @@ main.layout { display: grid; grid-template-columns: 320px 1fr; gap: 16px; paddin
 /* 좁은 화면 (웹 버전을 휴대폰으로 볼 때. 데스크톱 창은 최소 폭이 900px 이라 해당 없음) */
 @media (max-width: 700px) {
   main.layout { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-  main.layout table.affixes td { white-space: normal; overflow-wrap: anywhere; }
+  main.layout table.affixes td.name { white-space: normal; }
 }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 .panel h2 { font-size: 15px; margin: 0 0 10px; }
