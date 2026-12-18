@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**
- * 한글 조합을 끝내 첫 클릭이 먹히지 않게 한다 (macOS).
+ * 한글 조합을 끝내 첫 클릭·엔터가 먹히지 않게 한다 (macOS).
  *
- * 마지막 글자가 조합 중이면 첫 클릭이 글자 확정에만 쓰이고 상세의 링크·태그에는 전달되지 않는다.
+ * 마지막 글자가 조합 중이면 첫 클릭·엔터가 글자 확정에만 쓰이고 상세의 링크·태그나 동작에는 전달되지 않는다.
  * Raycast 는 조합 상태를 알려 주지 않지만, 확장이 검색어를 '지금과 다른 값'으로 바꾸면 입력칸에 다시 써서 조합이 끝난다
  * (같은 값은 무시). 그래서 입력이 멈추면 안 보이는 글자를 잠깐 붙였다가 뗀다.
  * 바꾸는 사이 사용자가 더 입력했으면 Raycast 가 이 변경을 무시한다 (입력 횟수를 비교함).
@@ -49,5 +49,7 @@ export function useCommitHangul(text: string, setText: (x: string) => void, { re
     if (committed.current !== text) committed.current = undefined;
   }, [text]);
 
-  return { onSearchTextChange, ...(field !== undefined ? { searchText: field } : {}) };
+  // 확정하는 사이 화면이 검색어를 바꿨으면(방어력: 다음 단계로 넘어가며 비움) 예전 값을 새 입력칸에 쓰지 않는다
+  const current = field !== undefined && field.replaceAll(MARK, '') === text;
+  return { onSearchTextChange, ...(current ? { searchText: field } : {}) };
 }

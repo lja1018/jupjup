@@ -194,6 +194,45 @@ const mergeUniques = (...lists: UniqueItemRecord[][]): UniqueItemRecord[] => {
   return [...byKey.values()];
 };
 
+interface FoundUniques {
+  uniques: UniqueItemRecord[];
+  /** 찾아볼 등급 (검색어에 쓴 등급만. 세트·유니크가 아닌 등급을 썼으면 빈 목록) */
+  fixedKinds: ('set' | 'unique')[];
+  /** 검색어로 잡힌 베이스·종류 */
+  picked: ItemSearchResult[];
+  /** 그중 이름·약어·코드가 정확히 맞은 것 (약어로만 잡힌 종류 제외) */
+  exactItems: ItemSearchResult[];
+}
+
+/** 세트·유니크 이름·약어 또는 그 베이스 이름·약어 → 세트·유니크 (감정·방어력 계산기 공용) */
+function findUniques(catalog: Catalog, query: KeywordQuery, itemLimit?: number): FoundUniques {
+  const fixedKinds: FoundUniques['fixedKinds'] = query.quality === 'set' || query.quality === 'unique' ? [query.quality] : query.quality ? [] : ['set', 'unique'];
+  // 정확히 맞는 이름·은어가 먼저. 일부만 맞은 이름은 부르는 쪽에서 본다
+  let uniques = fixedKinds.length ? searchUniques(catalog, query.text, fixedKinds, { exactOnly: true }) : [];
+  const picked = pickItems(catalog, query.text, itemLimit);
+  // 베이스 이름·약어로도 그 베이스의 유니크를 찾는다 ("샤코" · "유닉 샤코" → 할리퀸 관모). 유니크마다 약어를 등록하지 않는다 (사용자 2026-12-16).
+  // 베이스 코드("amu" — 입력하다 만 amulet)로는 넓히지 않는다
+  // 약어로만 잡힌 종류는 "이름이 맞았다" 로 치지 않는다 — 일부만 맞은 유니크·규칙 이름 결과를 그대로 둔다 ("유닉 소드", "자벨")
+  const exactItems = picked.filter((i) => isExactItem(i, query.text) && !isAliasType(i, query.text));
+  if (!query.quality || query.quality === 'unique') uniques = mergeUniques(uniques, uniquesOfBases(catalog, exactItems.filter((i) => isNamedItem(i, query.text))));
+  // "유니크" 를 썼는데 정확히 맞는 것이 없으면 일부만 맞은 유니크 이름과 베이스까지 ("유닉 그리폰" · "유닉 메쉬").
+  // 등급이 없으면 넓히지 않는다 — 짧은 검색어에 유니크가 쏟아진다
+  if (query.quality === 'unique' && !uniques.length && !exactItems.length) uniques = mergeUniques(searchUniques(catalog, query.text, ['unique']), uniquesOfBases(catalog, picked));
+  return { uniques, fixedKinds, picked, exactItems };
+}
+
+/**
+ * 키워드 → 세트·유니크만 ("샤코", "유니크 샤코", "에테 마수"). 규칙을 안 쓰는 화면(방어력 계산기)용.
+ * 베이스로 넓히는 조건은 감정과 같다. 정확히 맞는 세트·유니크 이름이 없으면 이름 일부만 맞은 것도 뒤에 붙인다
+ * ("부츠" → 베이스 부츠의 다혈질, 그 뒤에 물나그네(워터워크 부츠)…).
+ */
+export function quickUniques(catalog: Catalog, input: string): UniqueItemRecord[] {
+  const query = parseKeywords(input);
+  if (!query.text) return [];
+  const { uniques, fixedKinds } = findUniques(catalog, query);
+  return fixedKinds.length ? mergeUniques(uniques, searchUniques(catalog, query.text, fixedKinds)) : [];
+}
+
 export interface QuickGroup {
   item: ItemSearchResult;
   quality: ItemQuality;
@@ -226,21 +265,12 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   const query = parseKeywords(input);
   if (!query.text) return { query, items: [], groups: [] };
   let groups: QuickGroup[] = [];
-  // 세트·유니크 이름·은어 ("마수", "트랑장", "트랑") → 그 아이템 하나씩 (규칙은 그 아이템을 대상으로 한 것만)
-  const fixedKinds = query.quality === 'set' || query.quality === 'unique' ? [query.quality] : query.quality ? [] : (['set', 'unique'] as const);
-  // 정확히 맞는 이름·은어가 먼저, 베이스·종류도 안 잡히면 부분 일치 ("트래그" → 트래그울 세트)
-  let uniques = fixedKinds.length ? searchUniques(catalog, query.text, [...fixedKinds], { exactOnly: true }) : [];
+  // 세트·유니크 이름·은어 ("마수", "트랑장", "트랑") → 그 아이템 하나씩 (규칙은 그 아이템을 대상으로 한 것만).
   // 같은 약어가 베이스·종류도 가리키면 ("샤코" = 할리퀸 관모 · 베이스 샤코) 둘 다 — 결과는 세트·유니크가 먼저 (사용자 2026-12-16)
-  const picked = pickItems(catalog, query.text, opts.itemLimit ?? 6);
+  const found = findUniques(catalog, query, opts.itemLimit);
+  const { fixedKinds, picked, exactItems } = found;
+  let { uniques } = found;
   const items = splitTypes(catalog, picked);
-  // 베이스 이름·약어로도 그 베이스의 유니크를 찾는다 ("샤코" · "유닉 샤코" → 할리퀸 관모). 유니크마다 약어를 등록하지 않는다 (사용자 2026-12-16).
-  // 베이스 코드("amu" — 입력하다 만 amulet)로는 넓히지 않는다
-  // 약어로만 잡힌 종류는 "이름이 맞았다" 로 치지 않는다 — 일부만 맞은 유니크·규칙 이름 결과를 그대로 둔다 ("유닉 소드", "자벨")
-  const exactItems = picked.filter((i) => isExactItem(i, query.text) && !isAliasType(i, query.text));
-  if (!query.quality || query.quality === 'unique') uniques = mergeUniques(uniques, uniquesOfBases(catalog, exactItems.filter((i) => isNamedItem(i, query.text))));
-  // "유니크" 를 썼는데 정확히 맞는 것이 없으면 일부만 맞은 유니크 이름과 베이스까지 ("유닉 그리폰" · "유닉 메쉬").
-  // 등급이 없으면 넓히지 않는다 — 짧은 검색어에 유니크가 쏟아진다
-  if (query.quality === 'unique' && !uniques.length && !exactItems.length) uniques = mergeUniques(searchUniques(catalog, query.text, ['unique']), uniquesOfBases(catalog, picked));
   // 줄임말 ("상악벨트", "강타장") → 규칙 용도(use)에 그 이름이 있는 규칙만. 아이템·룬워드 이름과 똑같은 검색어면 그 결과로 충분
   // 룬워드는 이름·약어가 정확히 같거나 이름 일부가 맞을 때만. 약어 일부만 맞은 것("번개" → 신성한 번개)으로 다른 결과를 가리지 않는다
   const runewordNamed = searchRunewords(catalog, input).some((r) => matchesQuery(r.name, input) || [r.name.ko, r.name.en, ...runewordAliases(r)].some((n) => squash(n) === squash(input)));

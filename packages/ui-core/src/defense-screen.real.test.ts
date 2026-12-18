@@ -34,6 +34,37 @@ describe('방어력 화면: 검색', () => {
     for (const x of items(search('트랑'))) expect(x.rows.some((r) => r.text.includes('에테'))).toBe(false);
   });
 
+  const titles = (input: string) => items(search(input)).map((x) => x.title);
+
+  it('베이스 이름·약어로 그 베이스의 유니크를', () => {
+    expect(titles('샤코')).toEqual(['할리퀸 관모']);
+    expect(titles('다뎀')).toEqual(['그리폰의 눈']);
+    expect(titles('세크')).toEqual(['티리엘의 권능', '기사단의 위세']);
+    // 일부만 맞은 베이스는 "유니크" 를 썼을 때만
+    expect(titles('메쉬')).not.toContain('장대막이');
+    expect(titles('유니크 메쉬')).toContain('장대막이');
+  });
+
+  it('종류 이름과 베이스 코드로는 넓히지 않는다', () => {
+    // 이름에 "갑옷" 이 든 유니크만
+    for (const q of ['갑옷', '유니크 갑옷']) for (const t of titles(q)) expect(t).toContain('갑옷');
+    expect(titles('uap')).toEqual([]);
+    expect(titles('유니크 uap')).toEqual([]);
+  });
+
+  it('등급·에테 단어는 떼고, 등급을 썼으면 그 등급만', () => {
+    expect(titles('유니크 샤코')).toEqual(['할리퀸 관모']);
+    expect(titles('에테 샤코')).toEqual(['할리퀸 관모']);
+    expect(search('에테 마수').groups).toEqual(search('마수').groups);
+    expect(titles('세트 트랑')).toEqual(titles('트랑'));
+    for (const q of ['유니크 트랑', '세트 마수', '세트 샤코', '매직 샤코', '유니크 인내']) expect(titles(q)).toEqual([]);
+  });
+
+  it('이름 일부만 맞은 것은 베이스로 찾은 것 뒤에 그대로', () => {
+    expect(titles('부츠')).toEqual(['다혈질', '물나그네', '알두르의 진보']);
+    expect(titles('Blade')).toEqual(['칼날 죔쇠']); // 베이스 블레이드는 무기
+  });
+
   it('방어구가 아니면 안 나온다', () => {
     expect(search('잎새').empty?.title).toBe('찾는 방어구가 없습니다');
     expect(search('할배검').groups).toEqual([]);
@@ -45,6 +76,31 @@ describe('방어력 화면: 검색', () => {
     expect(name('ko')).toEqual(['인내', '인내']);
     expect(name('both')).toEqual(['인내 (Fortitude)', '인내']);
     expect(name('en')).toEqual(['Fortitude', 'Fortitude']);
+  });
+});
+
+describe('방어력 화면: 룬워드 + 베이스 한 번에', () => {
+  const combos = (input: string) => search(input).groups.filter((g) => g.key === 'runeword-bases').flatMap((g) => g.items);
+  const titles = (input: string) => combos(input).map((x) => x.title);
+
+  it('베이스를 고르지 않아도 값이 바로 (약어·이름 앞부분·영문)', () => {
+    const [x] = combos('인내 세크');
+    expect(x).toMatchObject({ title: '인내 · 세이크리드 아머', value: '1815' });
+    expect(x!.rows.map((r) => [r.text, r.value])).toEqual([['원래', '1815'], ['에테', '2715']]);
+    expect(titles('수수 아칸')).toEqual(['수수께끼 · 아콘 플레이트']);
+    expect(titles('스피릿 모너크')).toEqual(['영혼 · 모너크']);
+    expect(titles('명예의 굴레 아칸')).toEqual(titles('명굴 아칸'));
+    expect(titles('Chains of Honor Archon Plate')).toEqual(titles('명굴 아칸'));
+  });
+
+  it('값은 룬워드 → 베이스로 고른 것과 같고, 고르면 계산 화면으로', () => {
+    expect(combos('인내 세크')[0]!.next).toEqual(calc('인내', '세이크리드 아머'));
+    expect(combos('에테 인내 세크')[0]).toMatchObject({ value: '2715', next: { step: 'calc', ethereal: true } });
+    expect(result(combos('에테 인내 세크')[0]!.next!).value).toBe('2715');
+  });
+
+  it('만들 수 없는 조합, 유니크·상급, 그 이름의 아이템이 따로 있는 검색어는 조합이 아니다', () => {
+    for (const q of ['인내 모너크', '인내 콜블', '유니크 인내 세크', '상급 인내 세크', '인내', '드림 스피리트', 'Dragon Shield', 'Spirit Ward']) expect(titles(q)).toEqual([]);
   });
 });
 
