@@ -90,10 +90,13 @@ describe('부적', () => {
   it.each(['부적', '참', '매직 부적', 'charm'])('%s: 작은·큰·거대 부적을 모두', (query) => {
     const s = screen(query);
     expect(s.empty).toBeUndefined();
-    expect(s.groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
+    // '참' 은 룬(Cham)의 정식 이름이기도 해서 룬 묶음이 함께 나온다 (rune-groups.real.test.ts)
+    const groups = s.groups.filter((g) => g.kind === 'item');
+    expect(s.groups.length - groups.length).toBe(query === '참' ? 2 : 0);
+    expect(groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
     // 매직으로만 나오므로 등급은 제목에도 태그에도 없다
-    expect(s.groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
-    expect(s.groups).toEqual(['작은 부적', '큰 부적', '거대 부적'].map(only));
+    expect(groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
+    expect(groups).toEqual(['작은 부적', '큰 부적', '거대 부적'].map(only));
   });
   it.each([['스몰참', '작은 부적'], ['스참', '작은 부적'], ['작은참', '작은 부적'], ['라지참', '큰 부적'], ['라참', '큰 부적'], ['그랜드참', '거대 부적'], ['그참', '거대 부적']])('%s → %s', (alias, name) => {
     expect(only(alias)).toEqual(only(name));
@@ -271,7 +274,8 @@ describe('runewords', () => {
   });
   const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
   it('이름·약어가 정확히 맞으면 맨 앞', () => {
-    const late = (catalog.data.runewords ?? []).flatMap((rw) => [rw.name.ko, rw.name.en, ...runewordAliases(rw)].filter((n) => kinds(n)[0] !== 'runewords'));
+    // '돌' 은 룬의 정식 이름이기도 해서 룬 줄만 그 앞에 온다
+    const late = (catalog.data.runewords ?? []).flatMap((rw) => [rw.name.ko, rw.name.en, ...runewordAliases(rw)].filter((n) => kinds(n).find((k) => k !== 'runes') !== 'runewords'));
     expect(late).toEqual([]);
   });
   it('일부만 맞은 룬워드는 다른 결과 뒤', () => {
