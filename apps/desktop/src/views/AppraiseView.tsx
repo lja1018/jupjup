@@ -183,7 +183,7 @@ export function AppraiseView({ mode, rules, traderie, onCreateRule }: Props) {
             {groupCards(g)}
           </div>
         ))}
-        {screen.empty && quick.query.text && quick.items.length === 0 && (
+        {screen.empty && query.trim() && quick.items.length === 0 && (
           <p className="muted">
             {screen.empty.title} {screen.empty.description}
           </p>

@@ -3,6 +3,7 @@ import {
   baseDefenseTable,
   groupHits,
   notesFor,
+  parseKeywords,
   QUALITY_KEYWORDS,
   searchAppraise,
   suggestQueries,
@@ -13,6 +14,7 @@ import {
   isRunewordName,
   searchUniques,
   squash,
+  stripPunctuation,
   subtypesWithRules,
   type Catalog,
   type DisplayMode,
@@ -68,6 +70,17 @@ const NO_OPTIONS = '쓸모있는 옵션 없음';
 /** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다 */
 const UNREGISTERED = '밸류 판별 규칙 미등록';
 
+/** 등급만 썼을 때 예로 들 아이템 (그 등급에 성립하는 규칙이 있는 것) */
+const EXAMPLE_ITEM: Record<ItemQuality, string> = { magic: '모너크', rare: '반지', crafted: '장갑', normal: '모너크', superior: '모너크', set: '장갑', unique: '장갑' };
+
+/** 등급·에테 단어만 있고 아이템 이름이 없는 검색어("매직", "에테")의 안내. 그런 검색어가 아니면 undefined */
+function itemNameMissing(query: string): EmptyState | undefined {
+  const { quality, ethereal, text } = parseKeywords(stripPunctuation(query));
+  if (text || (!quality && !ethereal)) return undefined;
+  const example = quality ? `${QUALITY_KEYWORDS[quality][0]} ${EXAMPLE_ITEM[quality]}` : '에테 콜로서스 블레이드';
+  return { title: '아이템 이름도 함께 입력하세요', description: `예: ${example}` };
+}
+
 /** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
   const { query, rules, notes, mode, traderie = DEFAULT_TRADERIE_FILTER } = input;
@@ -95,7 +108,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     : crafts.missing
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
-        ? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() }
+        ? (itemNameMissing(query) ?? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() })
         : quick.combined
           ? { ...combinedEmpty(quick.combined, quick, mode), ...suggestions() }
           : anyKnown()

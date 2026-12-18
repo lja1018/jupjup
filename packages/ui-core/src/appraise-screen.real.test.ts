@@ -193,6 +193,14 @@ describe('empty states', () => {
   });
   it('screen-level', () => {
     expect(screen('').empty?.title).toBe('등급 + 아이템을 입력하세요');
+    // 등급·에테만 쓰면 아이템 이름을 함께 쓰라는 안내. 예시는 쓸모있는 옵션이 나오는 검색어
+    for (const q of ['매직', 'magic', '레어', '노멀', '상급', '세트', '유니크', '에테', '매직 에테', '"매직"', '매직.']) {
+      const { groups, empty } = screen(q);
+      expect({ groups, title: empty?.title, suggestions: empty?.suggestions }, q).toEqual({ groups: [], title: '아이템 이름도 함께 입력하세요', suggestions: undefined });
+      expect(screen(empty!.description!.replace('예: ', '')).groups.some((g) => g.items.length), q).toBe(true);
+    }
+    expect(screen('매직').empty?.description).toBe('예: 매직 모너크');
+    expect(screen('에테').empty?.description).toBe('예: 에테 콜로서스 블레이드');
     expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
     expect(screen('매직 모너크').empty).toBeUndefined();
     expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
