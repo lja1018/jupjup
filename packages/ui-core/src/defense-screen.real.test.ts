@@ -34,6 +34,37 @@ describe('방어력 화면: 검색', () => {
     for (const x of items(search('트랑'))) expect(x.rows.some((r) => r.text.includes('에테'))).toBe(false);
   });
 
+  const titles = (input: string) => items(search(input)).map((x) => x.title);
+
+  it('베이스 이름·약어로 그 베이스의 유니크를', () => {
+    expect(titles('샤코')).toEqual(['할리퀸 관모']);
+    expect(titles('다뎀')).toEqual(['그리폰의 눈']);
+    expect(titles('세크')).toEqual(['티리엘의 권능', '기사단의 위세']);
+    // 일부만 맞은 베이스는 "유니크" 를 썼을 때만
+    expect(titles('메쉬')).not.toContain('장대막이');
+    expect(titles('유니크 메쉬')).toContain('장대막이');
+  });
+
+  it('종류 이름과 베이스 코드로는 넓히지 않는다', () => {
+    // 이름에 "갑옷" 이 든 유니크만
+    for (const q of ['갑옷', '유니크 갑옷']) for (const t of titles(q)) expect(t).toContain('갑옷');
+    expect(titles('uap')).toEqual([]);
+    expect(titles('유니크 uap')).toEqual([]);
+  });
+
+  it('등급·에테 단어는 떼고, 등급을 썼으면 그 등급만', () => {
+    expect(titles('유니크 샤코')).toEqual(['할리퀸 관모']);
+    expect(titles('에테 샤코')).toEqual(['할리퀸 관모']);
+    expect(search('에테 마수').groups).toEqual(search('마수').groups);
+    expect(titles('세트 트랑')).toEqual(titles('트랑'));
+    for (const q of ['유니크 트랑', '세트 마수', '세트 샤코', '매직 샤코', '유니크 인내']) expect(titles(q)).toEqual([]);
+  });
+
+  it('이름 일부만 맞은 것은 베이스로 찾은 것 뒤에 그대로', () => {
+    expect(titles('부츠')).toEqual(['다혈질', '물나그네', '알두르의 진보']);
+    expect(titles('Blade')).toEqual(['칼날 죔쇠']); // 베이스 블레이드는 무기
+  });
+
   it('방어구가 아니면 안 나온다', () => {
     expect(search('잎새').empty?.title).toBe('찾는 방어구가 없습니다');
     expect(search('할배검').groups).toEqual([]);

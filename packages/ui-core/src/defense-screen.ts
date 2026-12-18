@@ -2,12 +2,12 @@ import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/d
 import {
   defensePerLevel,
   displayText,
+  quickUniques,
   runeName,
   runewordArmorBases,
   runewordDefense,
   searchItems,
   searchRunewords,
-  searchUniques,
   superiorDefenseRange,
   typeLabel,
   uniqueCanBeEthereal,
@@ -93,7 +93,8 @@ export function defenseScreen(catalog: Catalog, state: DefenseState, mode: Displ
 }
 
 function searchScreen(catalog: Catalog, query: string, mode: DisplayMode): DefenseScreen {
-  const uniques = searchUniques(catalog, query).flatMap((u) => uniqueItem(catalog, u, mode) ?? []);
+  // 등급·에테 단어와 베이스 이름·약어는 감정과 같은 검색으로 ("유니크 샤코" → 할리퀸 관모)
+  const uniques = quickUniques(catalog, query).flatMap((u) => uniqueItem(catalog, u, mode) ?? []);
   const runewords = searchRunewords(catalog, query).filter((r) => runewordArmorBases(catalog, r).length > 0);
   const groups = [
     { key: 'runewords', title: displayText(QUALITY_LABEL.runeword!, labelMode(mode)), items: runewords.map((r) => runewordItem(catalog, r, mode)) },
