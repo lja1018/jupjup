@@ -97,7 +97,8 @@ export const RuleSchema = z
   })
   .strict()
   .refine((r) => !r.extrasOnly || (r.extras?.length ?? 0) > 0, { message: 'extrasOnly 는 extras 가 있어야 함', path: ['extrasOnly'] })
-  .refine((r) => r.wanted.length > 0 || r.defense !== undefined || r.sockets !== undefined || r.extrasOnly, { message: '조건이 하나 이상 필요 (옵션·방어력·소켓 중)', path: ['wanted'] }) satisfies z.ZodType<Rule>;
+  // 아이템 이름이 정해진 세트·유니크는 조건이 없어도 된다 (굴림과 상관없이 값어치 있음 — 조건은 선호로만)
+  .refine((r) => r.wanted.length > 0 || r.defense !== undefined || r.sockets !== undefined || r.extrasOnly || r.target.items !== undefined, { message: '조건이 하나 이상 필요 (옵션·방어력·소켓 중)', path: ['wanted'] }) satisfies z.ZodType<Rule>;
 
 export const RulesFileSchema = z.array(RuleSchema).superRefine((rules, ctx) => {
   const seen = new Set<string>();

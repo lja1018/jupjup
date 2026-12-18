@@ -83,6 +83,6 @@ describe('traderie links on the appraise screen', () => {
     expect(facet).toContain('rainbow-facet-poison-level-up');
   });
   it('no links for magic, rare, crafts, bases and charms', () => {
-    for (const q of ['매직 모너크', '레어 반지', '블러드 벨트', '노멀 에테 콜로서스 블레이드', '작은 부적']) expect(allLinks(q), q).toEqual([]);
+    for (const q of ['매직 모너크', '레어 반지', '블러드 벨트', '노멀 에테 콜로서스 블레이드', '매직 작은 부적']) expect(allLinks(q), q).toEqual([]);
   });
 });

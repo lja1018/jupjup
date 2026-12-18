@@ -35,7 +35,7 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
     expect(new Set(keys).size).toBe(2);
   });
   it('규칙이 없는 유니크: 고정 옵션은 보이고, 규칙은 미등록으로 알린다', () => {
-    const g = itemGroup(screen('유닉 샤코').groups);
+    const g = itemGroup(screen('조던').groups);
     expect(section(g.sections, 'fixed')!.rows.length).toBeGreaterThan(0);
     expect(g.items).toEqual([]);
     expect(g.empty?.title).toBe('밸류 판별 규칙 미등록');
@@ -44,8 +44,10 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
 
 describe('부적', () => {
   const row = (g: ResultGroup, title: string, role: Section['role']) => section(g.items.find((x) => x.title === title)!.detail, role)?.rows.map((r) => [r.text, r.tags!.map((x) => x.text)]);
+  /** 유니크 부적 묶음(어나이얼러스·지옥불 횃불)은 빼고 매직 부적만 */
+  const magicOnly = (groups: ResultGroup[]) => groups.filter((g) => g.kind === 'item' && !g.key.includes(':unique'));
   const only = (query: string) => {
-    const { groups } = screen(query);
+    const groups = magicOnly(screen(query).groups);
     expect(groups).toHaveLength(1);
     return groups[0]!;
   };
@@ -91,8 +93,8 @@ describe('부적', () => {
     const s = screen(query);
     expect(s.empty).toBeUndefined();
     // '참' 은 룬(Cham)의 정식 이름이기도 해서 룬 묶음이 함께 나온다 (rune-groups.real.test.ts)
-    const groups = s.groups.filter((g) => g.kind === 'item');
-    expect(s.groups.length - groups.length).toBe(query === '참' ? 2 : 0);
+    const groups = magicOnly(s.groups);
+    expect(s.groups.filter((g) => g.kind !== 'item').length).toBe(query === '참' ? 2 : 0);
     expect(groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
     // 매직으로만 나오므로 등급은 제목에도 태그에도 없다
     expect(groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
