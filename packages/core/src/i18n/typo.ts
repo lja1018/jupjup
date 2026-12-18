@@ -90,9 +90,9 @@ function swapCost(a: number, b: number): number {
   const j = b - JAMO_START;
   return i >= 0 && i < JAMO_COUNT && j >= 0 && j < JAMO_COUNT ? SWAP[i * JAMO_COUNT + j]! : 1;
 }
-/** 소리 없는 첫소리 ㅇ 은 있고 없고가 반 ("몬아크" = "모나크") */
+/** 소리 없는 첫소리 ㅇ 은 있고 없고가 반 ("몬아크" = "모나크"). 받침 ㅇ 은 소리가 나므로 다른 낱자와 같다 ("라팅" ≠ "라티") */
 const SILENT = 'ㅇ'.charCodeAt(0);
-const gapCost = (c: number): number => (c === SILENT ? 0.5 : 1);
+const gapCost = (s: string, i: number): number => (s.charCodeAt(i) === SILENT && isVowel(s[i + 1]) ? 0.5 : 1);
 
 export interface TypoDistance {
   /** 전체끼리의 거리 */
@@ -112,13 +112,14 @@ export function typoDistance(query: string, name: string, limit: number): TypoDi
   let before = new Float64Array(n + 1);
   let prev = new Float64Array(n + 1);
   let row = new Float64Array(n + 1);
-  for (let j = 1; j <= n; j++) prev[j] = prev[j - 1]! + gapCost(query.charCodeAt(j - 1));
+  const queryGap = Array.from(query, (_, j) => gapCost(query, j));
+  for (let j = 1; j <= n; j++) prev[j] = prev[j - 1]! + queryGap[j - 1]!;
   let prefix = prev[n]!;
   let prevBest = 0;
   let above = -1;
   for (let i = 1; i <= name.length; i++) {
     const c = name.charCodeAt(i - 1);
-    const gap = gapCost(c);
+    const gap = gapCost(name, i - 1);
     let best = (row[0] = prev[0]! + gap);
     let left = -1;
     for (let j = 1; j <= n; j++) {
@@ -126,7 +127,7 @@ export function typoDistance(query: string, name: string, limit: number): TypoDi
       let d = prev[j - 1]! + swapCost(q, c);
       const skipName = prev[j]! + gap;
       if (skipName < d) d = skipName;
-      const skipQuery = row[j - 1]! + gapCost(q);
+      const skipQuery = row[j - 1]! + queryGap[j - 1]!;
       if (skipQuery < d) d = skipQuery;
       if (q === above && left === c) d = Math.min(d, before[j - 2]! + 1);
       row[j] = d;
