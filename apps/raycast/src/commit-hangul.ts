@@ -40,6 +40,8 @@ export function useCommitHangul(text: string, setText: (x: string) => void, { re
         setField(r.to);
         return;
       }
+      // 빈 입력칸에서 고른 것(최근 검색)은 늦게 확정될 글자가 없으니, 바꾼 검색어를 들은 뒤의 빈 값은 사용자가 지운 것
+      if (r && !r.from && clean === r.to) replaced.current = undefined;
       // 붙인 글자가 끝에 그대로면 떼어 낸다. 뒤에 더 입력했으면 그 글자를 조합 중이므로 입력칸은 두고 검색에서만 뺀다
       setField(raw === clean + MARK ? clean : undefined);
       setText(clean);
