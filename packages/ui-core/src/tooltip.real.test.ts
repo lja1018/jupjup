@@ -28,6 +28,10 @@ describe('game tooltip lines', () => {
     for (const l of ls) expect(l.text).toBe(l.spans.map((s) => s.text).join(''));
     expect(ls.map((l) => l.text).join()).not.toMatch(/[a-z_]{5,}/);
   });
+  it('소켓 수는 베이스 상한까지만 (원본 값은 알두르의 운율 2~5, 천상의 빛 1~3, 알리바바의 칼날 3)', () => {
+    const last = (ko: string) => marked(fmt.uniqueOptions(unique(ko), 'ko')).at(-1);
+    expect(['알두르의 운율', '천상의 빛', '알리바바의 칼날', '룬 지배자'].map(last)).toEqual(['홈 있음 (**2~3**)', '홈 있음 (**1~2**)', '홈 있음 (2)', '홈 있음 (**3~5**)']);
+  });
   it('템플릿의 부호도 변동 수치 조각에 (그리폰의 눈 -15~20%)', () => {
     expect(marked(fmt.uniqueOptions(unique('그리폰의 눈'), 'ko'))).toContain('적의 번개 저항 **-15~20%**');
   });
