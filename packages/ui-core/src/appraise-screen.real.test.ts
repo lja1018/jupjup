@@ -35,7 +35,7 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
     expect(new Set(keys).size).toBe(2);
   });
   it('규칙이 없는 유니크: 고정 옵션은 보이고, 규칙은 미등록으로 알린다', () => {
-    const g = itemGroup(screen('조던').groups);
+    const g = itemGroup(appraiseScreen(catalog, { query: '조던', rules: [], notes: [], mode: 'ko' }).groups);
     expect(section(g.sections, 'fixed')!.rows.length).toBeGreaterThan(0);
     expect(g.items).toEqual([]);
     expect(g.empty?.title).toBe('밸류 판별 규칙 미등록');
@@ -44,6 +44,7 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
 
 describe('조건 없이 값어치 있는 유니크', () => {
   it.each([
+    ['조던', '요르단의 반지'],
     ['마라', '마라의 만화경'],
     ['애니', '어나이얼러스'],
     ['토치', '지옥불 횃불'],
@@ -53,6 +54,16 @@ describe('조건 없이 값어치 있는 유니크', () => {
     expect(g.items.map((x) => x.title)).toEqual([name]);
     expect(rowsOf(section(g.items[0]!.detail, 'core'))).toEqual([['필수', [name]]]);
     expect(section(g.items[0]!.detail, 'extras')).toBeUndefined();
+  });
+  it('종류로 찾아도 고정 옵션이 항목 상세에 나온다 (이름으로 찾았을 때와 같은 내용, 겹치지 않게)', () => {
+    for (const [type, name] of [['작은 부적', '애니'], ['큰 부적', '토치'], ['유니크 목걸이', '마라'], ['유니크 반지', '조던']] as const) {
+      const byType = screen(type).groups.find((g) => g.key.endsWith(':unique'))!;
+      const byName = itemGroup(screen(name).groups);
+      const fixed = section(byName.sections, 'fixed');
+      expect(fixed!.rows.length, name).toBeGreaterThan(0);
+      expect(section(byType.items.find((x) => x.title === byName.items[0]!.title)!.detail, 'fixed'), type).toEqual(fixed);
+      expect(section(byName.items[0]!.detail, 'fixed'), name).toBeUndefined();
+    }
   });
   it('부적 검색: 매직 부적 바로 뒤에 유니크 부적', () => {
     expect(screen('부적').groups.map((g) => g.header.title)).toEqual(['작은 부적', '작은 부적 · 유니크', '큰 부적', '큰 부적 · 유니크', '거대 부적']);
@@ -175,7 +186,7 @@ describe('rule families', () => {
     const g = itemGroup(screen('세트 헤비 브레이서').groups);
     // 아이템 이름은 필수 줄에만 (따로 '해당 아이템' 으로 반복하지 않는다)
     expect(rowsOf(section(g.items[0]!.detail, 'core'))).toEqual([['필수', ['트래그울의 발톱', '방어 97+ (업그레이드 후)']]]);
-    expect(g.items[0]!.detail.map((s) => s.role)).toEqual(['core', 'notes']);
+    expect(g.items[0]!.detail.map((s) => s.role)).toEqual(['core', 'notes', 'fixed']);
     const claws = itemGroup(screen('트랑장').groups);
     expect(section(claws.sections, 'set')?.rows[0]?.text).toBeTruthy();
     expect(section(claws.sections, 'fixed')?.note).toMatch(/^요구 레벨 \d+$/);

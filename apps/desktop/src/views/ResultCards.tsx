@@ -125,6 +125,7 @@ const notesTooltip = (s?: Section) =>
 
 /** 규칙 묶음: 용도 + 필수/추가 옵션 줄 */
 function Family({ item }: { item: ResultItem }) {
+  const fixed = section(item.detail, 'fixed');
   const use = section(item.detail, 'use')?.rows[0]?.text;
   return (
     <div className="family" title={notesTooltip(section(item.detail, 'notes'))}>
@@ -133,6 +134,7 @@ function Family({ item }: { item: ResultItem }) {
       <SlotRows rows={section(item.detail, 'core')?.rows ?? []} />
       <SlotRows rows={section(item.detail, 'extras')?.rows ?? []} />
       <DefenseTable s={section(item.detail, 'defense')} />
+      {fixed && <TooltipLines s={fixed} />}
     </div>
   );
 }
