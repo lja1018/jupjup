@@ -104,27 +104,38 @@ export function App() {
           ))}
         </nav>
         <span className="spacer" />
-        <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
-        <UpdateCheckButton {...update} />
         <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
-        {(['ladder', 'mode'] as const).map((k) => (
-          <label key={k} className="setting">
-            <span className="meta">{TRADERIE_SETTINGS[k].title}</span>
-            <select value={traderie[k]} onChange={(e) => setTraderie(parseTraderieFilter({ ...traderie, [k]: e.target.value }))}>
-              {TRADERIE_SETTINGS[k].options.map((o) => (
-                <option key={o.value} value={o.value}>{o.title}</option>
-              ))}
-            </select>
-          </label>
-        ))}
-        <label className="setting">
-          <span className="meta">{LANGUAGE_SETTING}</span>
-          <select value={baseMode} onChange={(e) => setBaseMode(parseDisplayMode(e.target.value, baseMode))}>
-            {LANGUAGE_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>{o.title}</option>
+        {/* 바깥을 누르면(포커스가 나가면) 닫는다. tabIndex: 패널 빈 곳을 눌러도 안 닫히게 */}
+        <details
+          className="settings"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+          }}
+        >
+          <summary>설정</summary>
+          <div className="panel" tabIndex={-1}>
+            {(['ladder', 'mode'] as const).map((k) => (
+              <label key={k} className="setting">
+                <span className="meta">{TRADERIE_SETTINGS[k].title}</span>
+                <select value={traderie[k]} onChange={(e) => setTraderie(parseTraderieFilter({ ...traderie, [k]: e.target.value }))}>
+                  {TRADERIE_SETTINGS[k].options.map((o) => (
+                    <option key={o.value} value={o.value}>{o.title}</option>
+                  ))}
+                </select>
+              </label>
             ))}
-          </select>
-        </label>
+            <label className="setting">
+              <span className="meta">{LANGUAGE_SETTING}</span>
+              <select value={baseMode} onChange={(e) => setBaseMode(parseDisplayMode(e.target.value, baseMode))}>
+                {LANGUAGE_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.title}</option>
+                ))}
+              </select>
+            </label>
+            <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
+            <UpdateCheckButton {...update} />
+          </div>
+        </details>
       </header>
       <UpdateBanner {...update} />
       {error && <p className="err" style={{ padding: '0 20px' }}>규칙 불러오기 실패: {error}</p>}
