@@ -68,8 +68,8 @@ describe('조건 + 아이템 검색', () => {
     expect(search('레어 쌍패 모너크').combined).toEqual({ conditions: ['쌍패'] });
   });
 
-  it('조건이나 아이템을 못 알아들으면 그대로 못 찾음 (수치·룬워드 + 베이스는 범위 밖)', () => {
-    for (const q of ['패캐 20 아뮬', '죽숨 콜블', '수수 아칸', '없는말 모너크', '4솟 없는말', '4솟 5솟 모너크', '쌍패 4솟']) {
+  it('조건이나 아이템을 못 알아들으면 그대로 못 찾음 (수치는 범위 밖)', () => {
+    for (const q of ['패캐 20 아뮬', '없는말 모너크', '4솟 없는말', '4솟 5솟 모너크', '쌍패 4솟']) {
       const r = search(q);
       expect([r.groups, r.items, r.combined], q).toEqual([[], [], undefined]);
     }

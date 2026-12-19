@@ -36,6 +36,11 @@ describe('parseRules', () => {
     );
   });
 
+  it('아이템 이름이 정해진 세트·유니크는 조건 없이도 된다', () => {
+    const target = { types: ['helm'], qualities: ['unique'], items: ['Harlequin Crest'] };
+    expect(parseRules([{ ...ok, target, wanted: [] }]).ok).toBe(true);
+  });
+
   it('rejects duplicate ids and non-arrays', () => {
     expect(parseRules([ok, ok])).toEqual({ ok: false, errors: ['1.id: id 중복: r1'] });
     expect(parseRules({}).ok).toBe(false);

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "unique-amulet-mara",
+    "target": { "types": ["amul"], "qualities": ["unique"], "items": ["Mara's Kaleidoscope"] },
+    "wanted": [],
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

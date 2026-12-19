@@ -24,6 +24,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
                            bundle.ts = 릴리스에 넣는 규칙 묶음 (bundledRuleStore() = 읽기 전용)
                 update/  = 앱 업데이트 공통 로직: checkForUpdate(UpdateHost) (하루 한 번·건너뛰기·실패하면 조용히) · checkForUpdateNow() ('업데이트 확인' 버튼 — 바로 묻고 결과를 항상 알림) · 저장소 주소는 source.json 한 곳 (비면 확인 안 함, Rust 도 같은 파일을 읽음)
+                history/ = 최근 검색·즐겨찾기: history.ts(목록 다루기 — 이어서 친 앞부분 합치기·개수 제한·깨진 값) · store.ts = createSearchHistoryStore(SearchHistoryStorage) (들고 있다가 바뀌면 저장, 실패해도 던지지 않음)
                 filter/  = 전리품 필터: lootFilterBases()(규칙 → 베이스×등급 기본값, 규칙 없는 유형은 보임) · buildLootFilter()(기본값 + 사용자가 고른 제외·추가) · mergeLootFilter()(쓰던 필터의 장비 외 규칙 유지) · parse/formatLootFilter()(게임 클립보드 JSON)
                 Vite 설정 등 Node 가 직접 읽는 곳에서는 `@jupjup/core/rules/schema` 만 import (index 는 확장자 없는 import 라 Node 로 못 읽음)
                 `@jupjup/core/bundled` = bundledCatalog() (번들된 게임 데이터로 만든 카탈로그 — 앱·실데이터 테스트 공용, index 에는 없음)
@@ -34,6 +35,7 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
+                history-screen.ts = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
                 rune-groups.ts = withRuneGroups() 룬으로 찾은 묶음(룬의 방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
                 craft-recipes.ts = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
                 loot-filter-screen.ts = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
@@ -46,15 +48,15 @@ packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts →
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침, 숨긴 규칙(hidden)은 여기서 빠짐 (README 참고)
-apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/ResultCards.tsx = 감정 레이아웃 → 카드 (Tone → CSS 클래스), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
+apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/AppraiseView.tsx = 검색창 + 결과 목록 | 고른 줄의 상세 (Raycast 와 같은 구성, 데스크톱 전용 정보는 두지 않음), views/ResultCards.tsx = 감정 레이아웃 → 결과 줄·상세 (Tone → CSS 클래스), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
 apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.windows.conf 에 plugins.updater 공개 키가 있을 때만 켜짐) + opener 플러그인 (target=_blank 링크를 브라우저로. 여는 주소를 늘리면 capabilities/default.json 에도 허용)
 apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx)·방어력(defense.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), commit-hangul.ts = 입력이 멈추면 한글 조합을 끝내 첫 클릭이 먹히지 않게 (macOS), render.ts = 상세 마크다운 조립만, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
   구현: 개발 = 저장소의 규칙 읽기·쓰기 (desktop → Vite 미들웨어, Tauri 개발 창도 같음 / raycast → Node fs), 릴리스 = 번들된 규칙 읽기 전용.
-  업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts).
-- 릴리스: `.github/workflows/release.yml` — `v<버전>` 태그 푸시 = GitHub 릴리스(Windows 설치 파일·latest.json·.rayext), Actions 에서 직접 실행 = 시험용 빌드(artifact 만). 태그 커밋이 `main` 에 없으면 실패. `scripts/windows-release.mjs` = 설치 파일 영문 이름·latest.json·서명 확인. Windows 전용 설정(nsis·공개 키)은 `tauri.windows.conf.json`
+  업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts). 최근 검색·즐겨찾기: `SearchHistoryStorage` (core/src/history/store.ts, 구현은 각 앱 `history.tsx`).
+- 릴리스: `.github/workflows/release.yml` — `v<버전>` 태그 푸시 = GitHub 릴리스(Windows 설치 파일·latest.json·.rayext) + 웹 버전 배포(GitHub Pages), Actions 에서 직접 실행 = 시험용 빌드(artifact 만). 태그 커밋이 `main` 에 없으면 실패. `scripts/windows-release.mjs` = 설치 파일 영문 이름·latest.json·서명 확인. Windows 전용 설정(nsis·공개 키)은 `tauri.windows.conf.json`
 - PR 검사: `ci.yml` = 테스트·타입 검사·빌드, `rust.yml` = `src-tauri`·`source.json` 이 바뀐 PR 만 Windows 에서 cargo test (update.rs 는 Windows 에서만 컴파일되어 Mac 의 `pnpm test:rust` 로는 검사되지 않음)
 - 앱 버전은 루트 `package.json` 의 `version` 한 곳 (tauri.conf.json 이 가리키고, 앱 화면은 import).
 - 평가 엔진은 UI 가 아닌 데이터(`AppraiseQuery`, `ObservedItem`)를 입력으로 받는다.
@@ -72,31 +74,35 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 - [x] 0. 모노레포 뼈대 (core 타입·i18n·초성검색·RuleStore, data/rules 폴더, desktop 앱 + dev 규칙 저장소)
 - [x] 1. 데이터 추출/빌드 스크립트: 베이스, 타입 계층, 접두/접미사, 스탯/속성(+속성 묶음), 다국어 문자열 — 현재 데이터 `3.4.95032` (워록 확장 포함)
-- [x] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트) — 게임 규칙 검증은 `TODO.md`
+- [x] 2. core: 카탈로그 + "붙을 수 있는 옵션" 계산 (+ 테스트) — 게임 규칙 검증은 로컬 `TODO.md`
 - [x] 3. 규칙 스키마(zod) 검증 + 한글 stat 별칭 + 사용자 규칙 (매직 단검 3개) — rules/{schema,validate,stat-labels}.ts
 - [x] 4. UI: 감정 화면(필터 → 결과), 규칙 편집기(옵션 검색, 가능 범위 표시, 실시간 미리보기, 결과에서 "이걸로 규칙 만들기"), 한영 전환
 - [x] 5. Tauri 래핑 (apps/desktop/src-tauri — Rust 는 창과 업데이트 설치만, 릴리스는 크기 우선 프로필 ≈3.5MB)
 - [x] 세트/유니크: game/uniques.json + 고정 옵션 범위·방어력(업글·에테) 판정 (core/catalog/uniques.ts)
 - [x] 크래프트 레시피·도박 목록/확률: 데이터 + core (core/catalog/{crafts,gamble}.ts). 도박 화면 있음 (ui-core/gamble-screen.ts), 크래프트 조합법은 감정 화면 검색("블러드 벨트")으로 표시. 도박은 감정과 별개인 정보 전용 기능
 - [x] Raycast 확장 (apps/raycast) · 키워드 감정 `quickAppraise()` ("매직 모너크" → 등급·에테 단어 분리 → 성립 규칙만) — 데스크톱 감정 화면도 같은 방식
-- 이후 (우선순위 순, 2026-12-11): 전리품 필터 내보내기 (TODO.md) → … → 앱 업데이트(GitHub Releases 기준, 모든 플러그인) → 새 게임 버전 감지 → D2R 폴더 지정 데이터 추출 → 스크린샷 감정(최후순위·할지 미정: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
+- 이후 (우선순위 순, 2026-12-11): 전리품 필터 내보내기 (로컬 `TODO.md`) → … → 앱 업데이트(GitHub Releases 기준, 모든 플러그인) → 새 게임 버전 감지 → D2R 폴더 지정 데이터 추출 → 스크린샷 감정(최후순위·할지 미정: tesseract.js 로컬 OCR → 옵션 템플릿 역매칭 → `ObservedItem` → `evaluate()`)
 - 베이스 감정(에테/소켓/ED 판정)은 하지 않음 (2026-12-10 사용자 결정)
 
 ## 거래 은어 (용어집)
 
 은어·줄임말 ↔ 정식 명칭 변환 데이터는 **`packages/core/src/rules/terms.json`** 한 곳에 모은다 (새 용어가 나오면 여기에 추가):
 - `stats` 옵션 검색 용어집 (쌍패·올레·패캐·중감 … → 스탯) — 규칙 편집기 옵션 검색
+  - 항목에 `types` 를 적으면 그 종류와 함께 쓸 때만 그 뜻 (`스킬참`·`본참`·`소환참`). 거대 부적 규칙은 기술 트리를 정하지 않으므로, 종류를 함께 쓴 검색에서만 찾은 트리로 좁혀 보여 준다 (`alias-search.ts` `termMatcher()`)
+- `builds` 빌드 이름 (질딘·조폭넥) — 규칙의 `use` 뿐 아니라 `note` 에 적힌 규칙도 찾는다. 빌드별 아이템 목록은 따로 없음
 - `display`·`combos` 화면에 보일 짧은 이름 (파레·패캐·앰플 / 올레·쌍패·풀스옵) — 정확한 명칭은 툴팁(데스크톱)·태그 클릭 알림(Raycast)
 - `types`·`bases` 아이템 검색 별칭 (뚜껑·클러 / 아칸·세크갑). 단어 첫 글자 줄임말(콜블·페블)은 자동
 - `uniques`·`sets` 세트·유니크 이름 검색 별칭 (메피장·트랑장 / 트랑 → 세트 전체). 세트 이름·별칭 + 부위(트랑방패·트랑 벨트)는 자동이라 등록하지 않는다. 이름으로 찾으면 그 아이템의 고정 옵션 + 그 아이템 대상 규칙
 - `runewords` 룬워드 검색 별칭 (죽숨·고뇌). 줄임말(명굴·정손) 자동. 룬워드 검색 결과의 **뼈대** = 규칙 `use` 에 룬워드 이름·별칭이 적힌 규칙
 - 규칙 `use` 에 적힌 이름(상악 벨트·강타장·넉백장)은 등록하지 않아도 검색된다 — `catalog/alias-search.ts` (이름 → 그 규칙만, 없으면 `stats` 의 옵션 은어로)
 - 조건(옵션 은어·`N솟`) + 종류·베이스를 띄어 쓴 검색어(`쌍패 모너크`·`콜블 6솟`·`링 올레`)는 순서와 상관없이 `catalog/combined-search.ts` 가 나눈다 — 다른 검색이 0건일 때만
+- 룬워드 + 베이스(`수수 아칸`·`콜블 죽숨`)도 순서와 상관없이 `catalog/runeword-base-search.ts` 가 나눈다 — 룬워드 + 그 베이스에서 그 룬워드에 쓰는 규칙(`use`), 만들 수 없으면 이유(종류·소켓·등급). 역시 다른 검색이 0건일 때만
 속성 색 분류는 `packages/core/src/rules/short-labels.ts` 의 `statElement()`.
 
 ## 검증 TODO
 
-게임 규칙(alvl 공식, 접사 개수 제한 등)처럼 데이터 파일이 아닌 근거로 구현한 것과 미뤄 둔 기능은 `TODO.md` 에 모은다. 새로 생기면 거기에 추가.
+게임 규칙(alvl 공식, 접사 개수 제한 등)처럼 데이터 파일이 아닌 근거로 구현한 것과 미뤄 둔 기능은 로컬 `TODO.md` 에 모은다. 새로 생기면 거기에 추가.
+`TODO.md` 는 저장소 밖 `jupjup-local/` 폴더에만 둔다 (사용자 2026-12-18) — 저장소에 다시 만들거나 커밋하지 않는다. 코드 주석의 `TODO.md` 도 이 파일을 가리킨다.
 
 ## 브랜치·커밋
 
@@ -121,6 +127,7 @@ pnpm dev         # apps/desktop 개발 서버 (localhost:5173, 브라우저)
 pnpm dev:tauri   # 데스크톱 창 (Rust ~/.cargo 자동 인식, scripts/tauri.sh)
 pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리. core·ui-core·게임 데이터가 바뀌면 자동 재빌드)
 pnpm build:tauri # 줍줍.app (src-tauri/target/release/bundle/macos)
+pnpm build:web   # 웹 버전 (apps/desktop/dist-web, 주소가 /jupjup/ 아래). Tauri 가 쓰는 dist 와 따로
 pnpm build:raycast # apps/raycast/dist (설치된 개발용 확장은 건드리지 않음). 릴리스용 .rayext 는 pnpm --filter jupjup-raycast bundle
 pnpm test:rust   # src-tauri 단위 테스트
 pnpm test        # vitest (packages/*/src/**/*.test.ts)

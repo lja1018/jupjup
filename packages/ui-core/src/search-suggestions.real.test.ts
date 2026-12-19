@@ -58,6 +58,11 @@ describe('결과가 없을 때의 제안', () => {
   it('짧은 영문 약어와 먼 이름은 제안하지 않는다', () => {
     for (const q of ['cta', 'mf', 'soj', 'hoto', 'botd', 'ias', 'fcr', '매직 cta', '휠바바', '곰소서', '가나다라', '아아아', '...']) expect(screen(q).empty?.suggestions, q).toBeUndefined();
   });
+  it('다른 뜻의 은어를 오타로 보지 않는다: 받침 ㅇ 이 다른 말 · 숫자가 붙은 말', () => {
+    for (const q of ['라팅참', '2소서', '매직 2소서', '3소서']) expect(screen(q).empty, q).toEqual({ title: '찾는 아이템이 없습니다', description: `"${q.replace('매직 ', '')}"` });
+    expect(suggested('수수깨끼')).toEqual(['수수께끼']);
+    expect(suggested('콜로서스 블래이드')).toEqual(['콜로서스 블레이드']);
+  });
   it('결과가 있으면 제안이 없다', () => {
     for (const q of ['모너크', '매직 모너크', '수수께끼', '모너크.', '']) expect(screen(q).empty?.suggestions, q).toBeUndefined();
   });

@@ -26,6 +26,11 @@ describe('typoDistance', () => {
     expect(distance('몬아크', '모너크').full).toBe(1);
     expect(distance('수수께기', '수수께끼').full).toBe(0.5);
   });
+  it('받침 ㅇ 은 소리가 나므로 다른 낱자와 같게 친다', () => {
+    expect(distance('라티', '라팅').full).toBe(1);
+    expect(distance('라팅', '라티').full).toBe(1);
+    expect(distance('라팅참', '라지참').full).toBe(2);
+  });
   it('이웃한 글자의 자리 바꿈은 1', () => {
     expect(typoDistance('monrach', 'monarch', 9).full).toBe(1);
   });

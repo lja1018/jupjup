@@ -1,6 +1,8 @@
+import { squash } from '../i18n/text';
 import { expandRules } from '../rules/expand';
+import { GLOSSARY } from '../rules/glossary';
 import type { Rule } from '../rules/rule';
-import { ITEM_QUALITIES, ruleItems, searchRuleNames, termMatcher, type AliasMatch } from './alias-search';
+import { ITEM_QUALITIES, ruleItems, searchRuleNames, termMatcher, type AliasMatch, type RuleMatch } from './alias-search';
 import { appraise } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
@@ -23,12 +25,15 @@ const SOCKETS = /^([1-6])(?:솟|소켓)$/;
 /** 알아들은 조건 묶음 */
 interface Conditions {
   /** 규칙이 요구하는 옵션 */
-  matches: ((r: Rule) => boolean)[];
+  matches: RuleMatch[];
   sockets?: number;
 }
 
-/** 낱말이 모두 옵션 은어·소켓 수일 때만. 소켓 수는 하나만 */
-function parseConditions(words: string[]): Conditions | undefined {
+/** 조건일 수 있는 낱말 (아이템을 찾기 전에 빨리 거른다) */
+const isConditionWord = (w: string): boolean => SOCKETS.test(w) || GLOSSARY.some((g) => squash(g.term) === squash(w));
+
+/** 낱말이 모두 옵션 은어·소켓 수일 때만. 소켓 수는 하나만. types = 함께 쓴 아이템 종류 */
+function parseConditions(catalog: Catalog, words: string[], types: string[]): Conditions | undefined {
   const out: Conditions = { matches: [] };
   for (const w of words) {
     const n = SOCKETS.exec(w)?.[1];
@@ -37,7 +42,7 @@ function parseConditions(words: string[]): Conditions | undefined {
       out.sockets = Number(n);
       continue;
     }
-    const term = termMatcher(w);
+    const term = termMatcher(catalog, w, types.length ? types : undefined);
     if (!term) return undefined;
     out.matches.push(term);
   }
@@ -47,7 +52,9 @@ function parseConditions(words: string[]): Conditions | undefined {
 /** 소켓 조건이 이 개수를 받아들이는지 ("2개 이상" 은 3·4 도 맞음) */
 const socketsMatch = (r: Rule, n: number): boolean => !!r.sockets && n >= (r.sockets.min ?? 0) && n <= (r.sockets.max ?? Infinity);
 
-const ruleMatches = (r: Rule, c: Conditions): boolean => c.matches.every((m) => m(r)) && (c.sockets === undefined || socketsMatch(r, c.sockets));
+/** 조건에 모두 맞는 규칙 (안 맞으면 빈 목록) */
+const matchRule = (r: Rule, c: Conditions): Rule[] =>
+  c.sockets !== undefined && !socketsMatch(r, c.sockets) ? [] : c.matches.reduce<Rule[]>((rs, m) => rs.flatMap(m), [r]);
 
 const itemQuery = (item: ItemSearchResult, quality: ItemQuality) => ({ ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
 
@@ -56,7 +63,7 @@ function narrow(catalog: Catalog, group: QuickGroup, c: Conditions): QuickGroup[
   const { sockets } = c;
   const feasible = (rule: Rule) =>
     sockets === undefined || checkRule(catalog, { ...rule, sockets: { min: sockets, max: sockets } }, itemQuery(group.item, group.quality)).ok;
-  const hits = group.hits.filter((h) => ruleMatches(h.rule, c) && feasible(h.rule));
+  const hits = group.hits.filter((h) => matchRule(h.rule, c).length > 0 && feasible(h.rule));
   return hits.length ? [{ ...group, hits }] : [];
 }
 
@@ -70,8 +77,7 @@ function toGroup(catalog: Catalog, a: AliasMatch): QuickGroup[] {
 /** 종류로 찾을 때: 규칙 대상마다 묶는다 ("3솟 갑옷" → 갑옷 · 대상 베이스). 줄임말 검색("올레 링")과 같은 방식 */
 function inTypes(catalog: Catalog, rules: Rule[], types: string[], c: Conditions, quality?: ItemQuality): QuickGroup[] {
   const found = new Map<string, AliasMatch>();
-  for (const rule of expandRules(rules)) {
-    if (!ruleMatches(rule, c)) continue;
+  for (const rule of expandRules(rules).flatMap((r) => matchRule(r, c))) {
     const qualities = ITEM_QUALITIES.filter((q) => (!quality || q === quality) && (!rule.target.qualities || rule.target.qualities.includes(q)));
     for (const item of ruleItems(catalog, rule, types)) {
       for (const q of qualities) {
@@ -103,14 +109,15 @@ export function combinedSearch(catalog: Catalog, rules: Rule[], query: KeywordQu
     for (let start = 0; start + len <= words.length; start++) {
       const name = words.slice(start, start + len).join(' ');
       const rest = [...words.slice(0, start), ...words.slice(start + len)];
-      const conditions = parseConditions(rest);
       // 조건으로 못 읽는 말은 아이템을 뒤로 돌려 규칙 이름("마나 신발")으로만 찾는다
-      if (!conditions && start !== 0) continue;
+      if (start !== 0 && !rest.every(isConditionWord)) continue;
       const items = pickItems(catalog, name).filter((i) => isNamedItem(i, name));
       if (!items.length) continue;
       // 종류로 잡히면 그 종류의 베이스("액스" = 도끼 · 베이스 액스)는 따로 보지 않는다
       const typeItems = items.filter((i) => i.kind === 'type');
       const types = typeItems.map((i) => i.code);
+      const conditions = parseConditions(catalog, rest, types);
+      if (!conditions && start !== 0) continue;
 
       let groups: QuickGroup[] = [];
       if (types.length && start === 0 && conditions?.sockets === undefined) {

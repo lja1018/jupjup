@@ -26,6 +26,9 @@ const PREFIX_MIN = 7;
 /** 가장 가까운 이름보다 이만큼 더 먼 것까지 */
 const SPREAD = 0.5;
 
+/** 숫자만 ("4솟 인내" → "4") */
+const digits = (key: string): string => key.replace(/\D/g, '');
+
 interface Candidate {
   text: string;
   key: string;
@@ -95,7 +98,9 @@ function ruleNames(rules: Rule[]): Candidate[] {
 
 /** 가까운 이름 (가까운 것 먼저, 같으면 정식 이름 먼저) */
 function closeNames(catalog: Catalog, rules: Rule[], text: string): string[] {
-  const query = toJamo(squash(text));
+  const key = squash(text);
+  const query = toJamo(key);
+  const number = digits(key);
   const limit = limitFor(query.length);
   if (limit < 0.5) return [];
   const byPrefix = query.length >= PREFIX_MIN;
@@ -104,6 +109,8 @@ function closeNames(catalog: Catalog, rules: Rule[], text: string): string[] {
     // 길이 차이만으로 넘는 것은 비교하지 않는다 (글자 하나의 최소 비용 0.5)
     const extra = c.jamo.length - query.length;
     if (-extra * 0.5 > limit || (!byPrefix && extra * 0.5 > limit)) continue;
+    // 숫자는 오타로 보지 않는다 — 빼거나 바꾸면 다른 뜻이다 ("2소서" 는 소서가 아니라 2스킬 소서)
+    if (number && !digits(c.key).startsWith(number)) continue;
     const d = typoDistance(query, c.jamo, limit);
     // 앞부분만 맞은 이름은 전체가 맞은 것 뒤로
     const distance = Math.min(d.full <= limit ? d.full : Infinity, byPrefix && d.prefix <= limit ? d.prefix + SPREAD : Infinity);
@@ -118,7 +125,7 @@ export function suggestQueries(catalog: Catalog, rules: Rule[], input: string): 
   const clean = stripPunctuation(input);
   const finds = (q: string) => {
     const { notFound, quick } = searchAppraise(catalog, rules, q);
-    return !notFound && !quick.combined; // 조건 + 아이템으로 알아듣기만 하고 맞는 규칙이 없는 것은 제안하지 않는다
+    return !notFound && !quick.combined && !quick.runewordBase?.miss; // 알아듣기만 하고 결과가 없는 것(맞는 규칙 없음·만들 수 없는 룬워드)은 제안하지 않는다
   };
   const converted = fromEnglishKeys(clean);
   if (converted && finds(converted)) return [converted];

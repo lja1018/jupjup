@@ -1,0 +1,9 @@
+[
+  {
+    "id": "unique-large-charm-torch",
+    "target": { "types": ["mcha"], "qualities": ["unique"], "items": ["Hellfire Torch"] },
+    "wanted": [],
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

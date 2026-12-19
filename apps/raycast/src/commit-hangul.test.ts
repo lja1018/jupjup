@@ -127,6 +127,25 @@ describe('useCommitHangul', () => {
     }
   });
 
+  it('빈 검색창에서 고르면(최근 검색) 그대로 남고, 고르자마자 지워도 되살아나지 않는다', () => {
+    for (const before of ['', '모']) {
+      for (const at of [300, 500, 800, 1500]) {
+        react.slots.length = 0;
+        const f = mount();
+        f.type(before);
+        f.wait(1000);
+        f.type('');
+        f.wait(260);
+        f.pick('매직 모너크');
+        f.wait(at);
+        expect([f.text(), f.shown()], `${before} ${at}`).toEqual(['매직 모너크', '매직 모너크']);
+        f.type('');
+        f.wait(3000);
+        expect([f.text(), f.shown()], `${before} ${at} 지움`).toEqual(['', '']);
+      }
+    }
+  });
+
   it('한참 뒤에 직접 이전 검색어를 다시 치면 그것으로 찾는다', () => {
     const f = mount();
     f.type('모나크');

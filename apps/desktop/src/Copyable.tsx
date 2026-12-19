@@ -3,6 +3,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 
 type Notice = { title: string; message?: string };
 let show: (n: Notice) => void = () => {};
+/** 복사 말고 다른 짧은 알림도 같은 자리에 */
+export const showNotice = (n: Notice) => show(n);
 
 /** 누르면 text 를 클립보드로 복사. 클릭은 막지 않는다 (카드 안에서는 카드 선택도 그대로) */
 export function Copyable({ text, full, className, children }: { text: string; full?: string; className?: string; children?: ReactNode }) {

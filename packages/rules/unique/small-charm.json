@@ -1,0 +1,9 @@
+[
+  {
+    "id": "unique-small-charm-annihilus",
+    "target": { "types": ["scha"], "qualities": ["unique"], "items": ["Annihilus"] },
+    "wanted": [],
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

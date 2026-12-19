@@ -1,6 +1,9 @@
 /** 실제 게임 데이터(packages/data/game) + 실제 규칙 파일(packages/rules/<등급>/<부위>.json)로 검증 (규칙 파일이 바뀌면 여기서 바로 드러난다) */
 import { describe, expect, it } from 'vitest';
 import { bundledCatalog } from '../bundled';
+import { ITEM_QUALITIES } from '../catalog/alias-search';
+import { appraise } from '../catalog/appraise';
+import { expandRules } from './expand';
 import type { Rule } from './rule';
 import { groupRulesByFile, ruleFilePath } from './files';
 import { formatRulesJson } from './json-format';
@@ -33,6 +36,22 @@ describe('packages/rules/<등급>/<부위>.json', () => {
 
   it('has no errors or warnings against current data', () => {
     expect(parsed.ok && validateRules(catalog, parsed.rules)).toEqual([]);
+  });
+
+  // validateRules() 는 조건을 하나씩만 본다. 여기서는 펼친 조합의 조건이 모두 함께 붙을 수 있는지 본다 (숨긴 규칙도 포함)
+  it('every combination is possible on at least one item', () => {
+    const all = expandRules(storedRules.map(({ hidden: _, ...r }) => r));
+    const items = [
+      ...catalog.data.itemTypes.filter((t) => !t.alwaysNormal).map((t) => ({ typeCode: t.code })),
+      ...catalog.data.bases.filter((b) => b.spawnable && !b.quest).map((b) => ({ baseCode: b.code })),
+    ];
+    const possible = new Set<string>();
+    for (const item of items) {
+      for (const quality of ITEM_QUALITIES) {
+        for (const { rule, check } of appraise(catalog, all, { ...item, quality }).rules) if (check.ok) possible.add(rule.id);
+      }
+    }
+    expect(all.map((r) => r.id).filter((id) => !possible.has(id))).toEqual([]);
   });
 });
 

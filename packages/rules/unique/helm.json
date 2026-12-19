@@ -1,0 +1,10 @@
+[
+  {
+    "id": "unique-helm-harlequin",
+    "target": { "types": ["helm"], "qualities": ["unique"], "items": ["Harlequin Crest"] },
+    "wanted": [],
+    "tier": "A",
+    "note": "방어력을 따지지 않음. 다만 으뜸인 경우 값어치가 올라감.",
+    "patch": "3.4.95032"
+  }
+]

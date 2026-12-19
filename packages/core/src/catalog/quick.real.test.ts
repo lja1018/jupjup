@@ -130,9 +130,9 @@ describe('약어 하나가 세트·유니크와 베이스·종류를 함께 가�
   };
 
   it('등록한 유니크 약어가 종류 이름과 같아도: 유니크 먼저, 종류 결과는 그대로 뒤에', () => {
-    const before = names('투구');
+    const before = names('투구').filter((n) => !n.includes('/unique/')); // 유니크에 보인 규칙은 종류 결과에서 빠진다
     expect(before.length).toBeGreaterThan(0);
-    withAlias('Harlequin Crest', '투구', () => expect(names('투구')).toEqual(['할리퀸 관모/unique/0', ...before]));
+    withAlias('Harlequin Crest', '투구', () => expect(names('투구')).toEqual([expect.stringMatching(/^할리퀸 관모\/unique\//), ...before]));
   });
   it('세트 부위도 같다 (세트에 보인 규칙은 빼고)', () => {
     const base = names('윙드 헬름').filter((n) => !n.includes('/set/'));
