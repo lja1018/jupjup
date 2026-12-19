@@ -11,6 +11,7 @@ import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
 import { combinedSearch } from './combined-search';
 import { searchCraftRecipes } from './craft-search';
 import { splitCraftFamily } from './crafts';
+import { searchRunewordBase, type RunewordBase } from './runeword-base-search';
 import { isRunewordName, searchRunewords } from './runewords';
 import { matchesQuery } from '../i18n/search';
 
@@ -255,6 +256,8 @@ export interface QuickResult {
   groups: QuickGroup[];
   /** 조건 + 아이템으로 알아들었지만 맞는 규칙이 없음 ("6솟 모너크"): items = 그 아이템, conditions = 알아들은 조건 낱말 */
   combined?: { conditions: string[] };
+  /** 룬워드 + 베이스로 알아들음 ("수수 아칸"): groups = 그 베이스에서 그 룬워드에 쓰는 규칙 (없으면 빈 묶음, 만들 수 없으면 없음) */
+  runewordBase?: RunewordBase;
 }
 
 /**
@@ -271,7 +274,13 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   if (direct.groups.length || direct.items.length || searchRunewords(catalog, input).length) return direct;
   const crafts = searchCraftRecipes(catalog, input);
   if (crafts.recipes.length || crafts.missing) return direct;
-  return combinedSearch(catalog, rules, direct.query, (text) => searchDirect(catalog, rules, text, opts)) ?? direct;
+  const searchItem = (text: string) => searchDirect(catalog, rules, text, opts);
+  const combined = combinedSearch(catalog, rules, direct.query, searchItem);
+  if (combined?.groups.length) return combined;
+  // 룬워드 + 베이스 ("수수 아칸"). 옵션 은어이기도 한 룬워드("힘")는 맞는 규칙이 있을 때만 조건 안내보다 먼저
+  const runeword = searchRunewordBase(catalog, rules, direct.query, searchItem);
+  if (runeword?.groups.some((g) => g.hits.length)) return runeword;
+  return combined ?? runeword ?? direct;
 }
 
 /** 검색어 전체를 아이템·세트·유니크·규칙 이름 하나로 보는 검색 */

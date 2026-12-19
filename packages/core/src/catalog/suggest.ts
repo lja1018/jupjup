@@ -125,7 +125,7 @@ export function suggestQueries(catalog: Catalog, rules: Rule[], input: string): 
   const clean = stripPunctuation(input);
   const finds = (q: string) => {
     const { notFound, quick } = searchAppraise(catalog, rules, q);
-    return !notFound && !quick.combined; // 조건 + 아이템으로 알아듣기만 하고 맞는 규칙이 없는 것은 제안하지 않는다
+    return !notFound && !quick.combined && !quick.runewordBase?.miss; // 알아듣기만 하고 결과가 없는 것(맞는 규칙 없음·만들 수 없는 룬워드)은 제안하지 않는다
   };
   const converted = fromEnglishKeys(clean);
   if (converted && finds(converted)) return [converted];

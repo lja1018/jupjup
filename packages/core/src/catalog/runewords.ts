@@ -1,10 +1,11 @@
-import type { RunewordRecord } from '@jupjup/data';
+import type { ItemBaseRecord, RunewordRecord } from '@jupjup/data';
 import { expandRules } from '../rules/expand';
 import { squash, type LocalizedText } from '../i18n/text';
 import { matchesQuery } from '../i18n/search';
 import type { Rule } from '../rules/rule';
 import { TERMS } from '../rules/terms';
 import type { Catalog } from './catalog';
+import { maxSocketsFor } from './satisfy';
 import { typeLabel } from './type-labels';
 
 /** 룬워드 검색 별칭: 은어(terms.json runewords) + 단어 첫 글자 줄임말 ("명예의 굴레" → "명굴") */
@@ -17,6 +18,23 @@ export function runewordAliases(rw: RunewordRecord): string[] {
 export function isRunewordName(rw: RunewordRecord, query: string): boolean {
   const q = squash(query);
   return [rw.name.ko, rw.name.en, ...runewordAliases(rw)].some((n) => squash(n) === q);
+}
+
+/** 검색어가 룬워드 정식 이름의 앞부분인지 (두 글자부터: "수수" → 수수께끼) */
+export function startsRunewordName(rw: RunewordRecord, query: string): boolean {
+  const q = squash(query);
+  return q.length >= 2 && [rw.name.ko, rw.name.en].some((n) => squash(n).startsWith(q));
+}
+
+/** 룬워드를 그 베이스에 만들 수 없는 이유: 종류가 안 맞음 / 소켓이 모자람 */
+export type RunewordMisfit = { kind: 'type' } | { kind: 'sockets'; max: number };
+
+/** 이 베이스에 만들 수 없으면 그 이유, 만들 수 있으면 undefined */
+export function runewordMisfit(catalog: Catalog, rw: RunewordRecord, base: ItemBaseRecord): RunewordMisfit | undefined {
+  const types = catalog.baseTypes(base);
+  if (!rw.itypes.some((t) => types.has(t)) || rw.etypes.some((t) => types.has(t))) return { kind: 'type' };
+  const max = maxSocketsFor(catalog, { baseCode: base.code, quality: 'normal' });
+  return max >= rw.runes.length ? undefined : { kind: 'sockets', max };
 }
 
 /** 룬워드 이름·은어로 찾기. 정확히 같은 이름/은어가 있으면 그것만 */
@@ -61,10 +79,21 @@ export function runewordTypes(catalog: Catalog, rw: RunewordRecord): { allowed: 
   return { allowed: rw.itypes.map(label), excluded: rw.etypes.map(label) };
 }
 
-/** 이 룬워드의 뼈대 규칙: 규칙 용도(use)에 룬워드 이름·은어가 단어로 들어간 것 ("슬픔 · 고뇌", "착란 재료") */
+const usePatterns = new WeakMap<RunewordRecord, RegExp>();
+
+/** 규칙 용도(use)에 룬워드 이름·은어가 단어로 들어갔는지 보는 정규식 ("슬픔 · 고뇌", "착란 재료") */
+export function runewordUsePattern(rw: RunewordRecord): RegExp {
+  let re = usePatterns.get(rw);
+  if (!re) {
+    const names = [rw.name.ko, ...runewordAliases(rw)].filter((n) => n.length >= 2 || n === rw.name.ko);
+    const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    usePatterns.set(rw, (re = new RegExp(`(^|[\\s·/])(${names.map(esc).join('|')})(?=$|[\\s·/])`)));
+  }
+  return re;
+}
+
+/** 이 룬워드의 뼈대 규칙: 규칙 용도(use)에 룬워드 이름·은어가 있는 것 */
 export function runewordBaseRules(rw: RunewordRecord, rules: Rule[]): Rule[] {
-  const names = [rw.name.ko, ...runewordAliases(rw)].filter((n) => n.length >= 2 || n === rw.name.ko);
-  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(^|[\\s·/])(${names.map(esc).join('|')})(?=$|[\\s·/])`);
+  const re = runewordUsePattern(rw);
   return expandRules(rules).filter((r) => r.use && re.test(r.use));
 }
