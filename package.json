@@ -1,6 +1,6 @@
 {
   "name": "jupjup",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -11,6 +11,7 @@
     "dev:raycast": "pnpm --filter jupjup-raycast dev",
     "build": "pnpm -r build",
     "build:tauri": "sh scripts/tauri.sh build",
+    "build:web": "pnpm --filter @jupjup/desktop build:web",
     "build:raycast": "pnpm --filter jupjup-raycast build",
     "test": "vitest run",
     "test:rust": "sh -c '[ -f \"$HOME/.cargo/env\" ] && . \"$HOME/.cargo/env\"; cd apps/desktop/src-tauri && cargo test'",

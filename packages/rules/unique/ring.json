@@ -1,0 +1,9 @@
+[
+  {
+    "id": "unique-ring-soj",
+    "target": { "types": ["ring"], "qualities": ["unique"], "items": ["The Stone of Jordan"] },
+    "wanted": [],
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]
