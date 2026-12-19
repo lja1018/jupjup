@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build",
+    "build:web": "tsc -p . && vite build --base /jupjup/ --outDir dist-web",
     "typecheck": "tsc -p .",
     "tauri": "sh ../../scripts/tauri.sh"
   },

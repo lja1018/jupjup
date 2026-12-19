@@ -25,8 +25,13 @@ import { catalog } from '../data';
 
 const NOTES = notesJson as TypeNote[];
 import { CRAFT_LABEL, formatCondition, formatSockets, QUALITY_LABEL, range, t } from '../format';
-import type { RuleDraft } from './AppraiseView';
 import { PinnedNote } from './PinnedNote';
+
+export interface RuleDraft {
+  types: string[];
+  qualities: Quality[];
+  wanted: ModCondition[];
+}
 
 interface Props {
   mode: DisplayMode;

@@ -25,7 +25,7 @@ import {
   type Rule,
   type TypeNote,
 } from '@jupjup/core';
-import type { RunewordRecord } from '@jupjup/data';
+import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
@@ -176,9 +176,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     });
     const sections: Section[] = [];
     if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
-    if (g.unique) {
-      sections.push({ role: 'fixed', title: '고정 옵션', note: `요구 레벨 ${g.unique.levelReq}`, look: 'tooltip', rows: fmt.uniqueOptions(g.unique, mode).map(tooltipRow) });
-    }
+    if (g.unique) sections.push(fixedSection(g.unique));
     const empty: EmptyState | undefined = g.hits.length
       ? undefined
       : quick.runewordBase
@@ -234,17 +232,18 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     };
   }
 
-  /** 부위·베이스로 찾은 세트·유니크("유니크 장갑"): 규칙이 가리키는 아이템마다. 이름으로 찾았으면 그룹 동작에 이미 있다 */
-  function familyLinks(g: QuickGroup, rules: Rule[]): Action[] {
-    if (g.unique) return [];
-    const keys = new Set(rules.flatMap((r) => r.target.items ?? []));
-    return [...keys].flatMap((key) => {
-      const u = catalog.data.uniques?.find((x) => x.key === key && x.kind === g.quality);
-      return u ? traderieActions(u, traderie, mode, true) : [];
-    });
+  function fixedSection(u: UniqueItemRecord): Section {
+    return { role: 'fixed', title: '고정 옵션', note: `요구 레벨 ${u.levelReq}`, look: 'tooltip', rows: fmt.uniqueOptions(u, mode).map(tooltipRow) };
   }
 
-  /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 */
+  /** 부위·베이스로 찾은 세트·유니크("유니크 장갑"): 규칙이 가리키는 아이템들. 이름으로 찾았으면 그룹에 이미 있어서 비운다 */
+  function familyUniques(g: QuickGroup, rules: Rule[]): UniqueItemRecord[] {
+    if (g.unique) return [];
+    const keys = new Set(rules.flatMap((r) => r.target.items ?? []));
+    return [...keys].flatMap((key) => catalog.data.uniques?.find((x) => x.key === key && x.kind === g.quality) ?? []);
+  }
+
+  /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 → 고정 옵션(종류로 찾은 세트·유니크) */
   function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
     const lines = fmt.familyLines(f, mode);
     const coreText = lines.core.map((c) => c.text).join(' + ');
@@ -303,6 +302,9 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const defense = defenseSection(g, all.find((h) => h.rule.defense)?.rule);
     if (defense) detail.push(defense);
 
+    const uniques = familyUniques(g, all.map((h) => h.rule));
+    detail.push(...uniques.map(fixedSection));
+
     const n = f.variants.length;
     return {
       key: (f.root ?? f.variants[0]!).rule.id,
@@ -312,7 +314,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
       accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
-      actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }, ...familyLinks(g, all.map((h) => h.rule))],
+      actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }, ...uniques.flatMap((u) => traderieActions(u, traderie, mode, true))],
     };
   }
 }

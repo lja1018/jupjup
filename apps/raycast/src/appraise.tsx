@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
-import type { DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, languageSwitch, parseDisplayMode, parseTraderieFilter, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
-import { useEffect, useMemo, useState } from 'react';
+import { RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
+import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
 import { useCommitHangul } from './commit-hangul';
@@ -9,6 +9,7 @@ import { catalog } from './data';
 import { Defense } from './defense';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
+import { FavoriteAction, historyList, historyStore } from './history';
 import { LootFilter } from './loot-filter';
 import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
@@ -51,16 +52,20 @@ function toneColor(tone: Tone): TagColor | undefined {
   return TONE_COLOR[tone];
 }
 
-async function copyTag(copy: string, full?: string) {
+/** 결과를 실제로 썼을 때 (최근 검색에 바로 남긴다). 상세의 링크는 누른 것을 알 수 없어 빠진다 */
+type OnUse = () => void;
+
+async function copyTag(copy: string, full: string | undefined, onUse: OnUse) {
+  onUse();
   await Clipboard.copy(copy);
   await showToast({ style: Toast.Style.Success, ...copyNotice(copy, full) });
 }
 
 /** 태그 하나 — 아이템 이름·옵션은 클릭하면 복사(알림에 정확한 명칭도), 그 외에는 정확한 명칭이 있으면 알림으로 */
-function tagItem(x: Tag, i: number) {
+const tagItem = (onUse: OnUse) => (x: Tag, i: number) => {
   const color = toneColor(x.tone);
   const { copy, full } = x;
-  const onAction = copy ? () => copyTag(copy, full) : full ? () => showToast({ style: Toast.Style.Success, title: full }) : undefined;
+  const onAction = copy ? () => copyTag(copy, full, onUse) : full ? () => showToast({ style: Toast.Style.Success, title: full }) : undefined;
   return (
     <List.Item.Detail.Metadata.TagList.Item
       key={`${i}-${x.text}`}
@@ -69,14 +74,14 @@ function tagItem(x: Tag, i: number) {
       {...(onAction ? { onAction } : {})}
     />
   );
-}
+};
 
 /** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨. 라벨은 클릭할 수 없어서 복사할 이름은 태그로 그린다 */
-function metadataRow(r: Row, key: string) {
+function metadataRow(r: Row, key: string, onUse: OnUse) {
   const tags = r.tags ?? (r.copy && r.value ? [{ text: r.value, tone: 'name' as const, copy: r.copy }] : undefined);
   return tags ? (
     <List.Item.Detail.Metadata.TagList key={key} title={r.text}>
-      {tags.map(tagItem)}
+      {tags.map(tagItem(onUse))}
     </List.Item.Detail.Metadata.TagList>
   ) : (
     <List.Item.Detail.Metadata.Label key={key} title={r.text} {...(r.value ? { text: r.value } : {})} />
@@ -86,21 +91,21 @@ function metadataRow(r: Row, key: string) {
 const isOpen = (a: LayoutAction): a is Extract<LayoutAction, { id: 'open' }> => a.id === 'open';
 
 /** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치, 조합법은 이름·재료. 끝에 링크(트레더리) */
-function metadata(group: ResultGroup, sections: Section[], list: LayoutAction[]) {
+function metadata(group: ResultGroup, sections: Section[], list: LayoutAction[], onUse: OnUse) {
   const links = list.filter(isOpen);
   const item = group.kind === 'item';
   return (
     <List.Item.Detail.Metadata>
       {item && (
         <List.Item.Detail.Metadata.TagList title="아이템">
-          {group.header.tags.map(tagItem)}
+          {group.header.tags.map(tagItem(onUse))}
         </List.Item.Detail.Metadata.TagList>
       )}
       {sections
         .filter((s) => !isMarkdownSection(s))
         .flatMap((s) => [
           ...(item ? [<List.Item.Detail.Metadata.Separator key={`${s.role}-sep`} />] : []),
-          ...s.rows.map((r, i) => metadataRow(r, `${s.role}-${i}`)),
+          ...s.rows.map((r, i) => metadataRow(r, `${s.role}-${i}`, onUse)),
         ])}
       {links.length > 0 && <List.Item.Detail.Metadata.Separator />}
       {links.map((a, i) => (
@@ -110,23 +115,23 @@ function metadata(group: ResultGroup, sections: Section[], list: LayoutAction[])
   );
 }
 
-function actions(list: LayoutAction[], menuActions: ViewProps['menuActions']) {
+function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], onUse?: OnUse) {
   const copy = list.filter((a) => a.id === 'copy');
   const open = list.filter(isOpen);
   return (
     <ActionPanel>
       {copy.map((a) => (
-        <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} />
+        <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} onCopy={onUse} />
       ))}
       {open.map((a, i) => (
-        <Action.OpenInBrowser key={a.payload} title={a.label} url={a.payload} {...(i ? {} : { shortcut: Keyboard.Shortcut.Common.Open })} />
+        <Action.OpenInBrowser key={a.payload} title={a.label} url={a.payload} onOpen={onUse} {...(i ? {} : { shortcut: Keyboard.Shortcut.Common.Open })} />
       ))}
       {menuActions}
     </ActionPanel>
   );
 }
 
-function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions']) {
+function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions'], onUse: OnUse) {
   const tooltip = x.tooltip ?? x.title;
   const list = [...x.actions, ...group.actions];
   return (
@@ -136,8 +141,8 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
-      detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail, list)} />}
-      actions={actions(list, menuActions)}
+      detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail, list, onUse)} />}
+      actions={actions(list, menuActions, onUse)}
     />
   );
 }
@@ -188,10 +193,31 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const suggestions = screen?.empty?.suggestions ?? [];
   const { searchProps, replaceText } = useCommitHangul(text, setText, { ready: !!screen?.groups.length || suggestions.length > 0 });
 
+  const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
+  const blank = !text.trim();
+  const hasResults = !!screen?.groups.length;
+  useEffect(() => {
+    if (blank) return historyStore.endTyping();
+    if (!hasResults) return;
+    const id = setTimeout(() => historyStore.record(text, 'idle'), RECORD_IDLE_MS);
+    return () => clearTimeout(id);
+  }, [text, blank, hasResults]);
+  const onUse = () => historyStore.record(text, 'used');
+  const past = blank ? historySections(history) : [];
+  const toggle = favoriteToggle(history, text, hasResults);
+  // 메뉴 뒤에 둔다: 다른 동작이 없는 항목에서 Enter 를 눌러도 즐겨찾기가 바뀌지 않게
+  const resultMenu = (
+    <>
+      {menuActions}
+      {toggle && <FavoriteAction {...toggle} />}
+    </>
+  );
+
   if (error) return <Detail markdown={`# 규칙을 읽지 못했습니다\n\n\`\`\`\n${error}\n\`\`\``} actions={actions([], menuActions)} />;
 
   return (
-    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data} filtering={false} throttle {...searchProps} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
+    <List navigationTitle={`줍줍 — ${VERSION}`} isLoading={!data || (blank && !history)} filtering={false} throttle {...searchProps} isShowingDetail={!!screen?.groups.length} searchBarPlaceholder="매직 모너크, 레어 반지, 에테 콜블 …" searchBarAccessory={dropdown}>
+      {historyList(past, replaceText, menuActions)}
       {/* 빈 화면에는 고를 줄이 없어서, 제안이 있으면 같은 안내를 묶음 제목으로 하고 제안을 줄로 */}
       {screen?.empty && suggestions.length > 0 && (
         <List.Section title={screen.empty.title} {...(screen.empty.description ? { subtitle: screen.empty.description } : {})}>
@@ -210,18 +236,18 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
           ))}
         </List.Section>
       )}
-      {screen?.empty && !suggestions.length && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], menuActions)} />}
+      {screen?.empty && !suggestions.length && !past.length && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], resultMenu)} />}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
           {g.empty ? (
             <List.Item
               title={g.empty.title}
               icon={Icon.XMarkCircle}
-              detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [], g.actions)} />}
-              actions={actions(g.actions, menuActions)}
+              detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [], g.actions, onUse)} />}
+              actions={actions(g.actions, resultMenu, onUse)}
             />
           ) : (
-            g.items.map((x) => resultItem(g, x, menuActions))
+            g.items.map((x) => resultItem(g, x, resultMenu, onUse))
           )}
         </List.Section>
       ))}
