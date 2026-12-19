@@ -42,17 +42,17 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
   });
 });
 
-describe('조건 없이 값어치 있는 유니크: 굴림 으뜸은 선호로만', () => {
+describe('조건 없이 값어치 있는 유니크', () => {
   it.each([
-    ['마라', '마라의 만화경', ['파레 30', '라레 30', '콜레 30', '포레 30']],
-    ['애니', '어나이얼러스', ['힘 20', '민 20', '활력 20', '에너지 20', '파레 20', '라레 20', '콜레 20', '포레 20', '경험치 획득량 10']],
-    ['토치', '지옥불 횃불', ['힘 20', '민 20', '활력 20', '에너지 20', '파레 20', '라레 20', '콜레 20', '포레 20']],
-    ['유닉 샤코', '할리퀸 관모', ['방어 141+']],
-  ])('%s', (query, name, preferred) => {
+    ['마라', '마라의 만화경'],
+    ['애니', '어나이얼러스'],
+    ['토치', '지옥불 횃불'],
+    ['유닉 샤코', '할리퀸 관모'],
+  ])('%s: 이름만, 선호 옵션 없음', (query, name) => {
     const g = itemGroup(screen(query).groups);
     expect(g.items.map((x) => x.title)).toEqual([name]);
     expect(rowsOf(section(g.items[0]!.detail, 'core'))).toEqual([['필수', [name]]]);
-    expect(rowsOf(section(g.items[0]!.detail, 'extras'))).toEqual([['선호', preferred]]);
+    expect(section(g.items[0]!.detail, 'extras')).toBeUndefined();
   });
   it('부적 검색: 매직 부적 바로 뒤에 유니크 부적', () => {
     expect(screen('부적').groups.map((g) => g.header.title)).toEqual(['작은 부적', '작은 부적 · 유니크', '큰 부적', '큰 부적 · 유니크', '거대 부적']);
