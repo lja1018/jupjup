@@ -27,7 +27,9 @@
           },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
-          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_halffreezeduration", "min": 1 }
         ]
       }
     ]
@@ -62,7 +64,9 @@
           },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
-          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_halffreezeduration", "min": 1 }
         ]
       }
     ]
@@ -97,7 +101,9 @@
           },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
-          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_halffreezeduration", "min": 1 }
         ]
       }
     ]
@@ -133,7 +139,9 @@
           },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
-          { "stat": "lifedrainmindam", "min": 3, "best": 3 }
+          { "stat": "lifedrainmindam", "min": 3, "best": 3 },
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
+          { "stat": "item_halffreezeduration", "min": 1 }
         ]
       }
     ]
