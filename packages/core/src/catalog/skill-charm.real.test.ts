@@ -13,7 +13,7 @@ const trees = (q: string) =>
 describe('기술 부적 검색', () => {
   it.each([
     ['자벨참', 2], ['보우참', 0], ['패시브참', 1],
-    ['냉기참', 5], ['화염참', 3],
+    ['번개참', 4], ['냉기참', 5], ['화염참', 3],
     ['본참', 7], ['독뼈참', 7], ['저주참', 6],
     ['함성참', 14], ['변신참', 16], ['엘리참', 17], ['원소참', 17],
     ['덫참', 18], ['트랩참', 18], ['무술참', 20],
@@ -62,7 +62,7 @@ describe('기술 부적 검색', () => {
   });
 
   it('부적을 쓰지 않으면 거대 부적 규칙은 섞이지 않는다', () => {
-    for (const q of ['함성', '엘리', '투창', '덫', '자벨', '트랩', '스킬', '변신', '보우', '원소']) expect(search(q).groups.filter((g) => g.item.code === 'lcha'), q).toEqual([]);
+    for (const q of ['함성', '엘리', '투창', '덫', '자벨', '트랩', '스킬', '번개', '변신', '보우', '원소']) expect(search(q).groups.filter((g) => g.item.code === 'lcha'), q).toEqual([]);
     expect(search('스킬 목걸이').groups.flatMap((g) => g.hits).every((h) => h.rule.wanted.some((w) => w.stat === 'item_addclassskills'))).toBe(true);
   });
 
