@@ -2,6 +2,7 @@ import type { ItemBaseRecord, UniqueItemRecord } from '@jupjup/data';
 import type { ModCondition, Rule } from '../rules/rule';
 import type { Catalog } from './catalog';
 import { flattenStats, resolveMod, splitPicks, type SplitStats, type StatRange } from './properties';
+import { baseMaxSockets } from './sockets';
 
 export type FixedQuality = 'set' | 'unique';
 
@@ -12,15 +13,27 @@ function skillParamToId(catalog: Catalog, st: StatRange): StatRange {
   return id === undefined ? st : { ...st, param: id };
 }
 
+/** 소켓 수를 베이스 상한으로 자른다 — 원본 값이 상한을 넘는 아이템이 있다 (예: 알두르의 운율 2~5, 자그드 스타 최대 3) */
+function capSockets(catalog: Catalog, item: UniqueItemRecord, st: StatRange): StatRange {
+  if (st.stat !== 'item_numsockets') return st;
+  const cap = baseMaxSockets(catalog, item.baseCode);
+  return cap === undefined || st.max <= cap ? st : { ...st, min: Math.min(st.min, cap), max: cap };
+}
+
+/** 원본 옵션 값 → 실제 아이템에 나오는 값 */
+function itemStat(catalog: Catalog, item: UniqueItemRecord, st: StatRange): StatRange {
+  return capSockets(catalog, item, skillParamToId(catalog, st));
+}
+
 /** 세트/유니크 아이템의 옵션 전부 (굴림 범위 포함, 무작위 묶음은 후보 전부) */
 export function uniqueStats(catalog: Catalog, item: UniqueItemRecord): StatRange[] {
-  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => skillParamToId(catalog, st));
+  return flattenStats(item.mods.map((m) => resolveMod(catalog, m))).map((st) => itemStat(catalog, item, st));
 }
 
 /** 세트/유니크 아이템의 옵션을 고정 옵션과 무작위 옵션(묶음마다 후보 중 하나)으로 */
 export function uniqueSplitStats(catalog: Catalog, item: UniqueItemRecord): SplitStats {
   const { fixed, picks } = splitPicks(item.mods.map((m) => resolveMod(catalog, m)));
-  const ids = (list: StatRange[]) => list.map((st) => skillParamToId(catalog, st));
+  const ids = (list: StatRange[]) => list.map((st) => itemStat(catalog, item, st));
   return { fixed: ids(fixed), picks: picks.map((candidates) => candidates.map(ids)) };
 }
 

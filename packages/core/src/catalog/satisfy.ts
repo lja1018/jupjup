@@ -11,6 +11,7 @@ import {
 } from './possible';
 import { flattenStats, type StatRange } from './properties';
 import type { ModCondition, Rule } from '../rules/rule';
+import { baseMaxSockets } from './sockets';
 import { checkUniqueItem, uniquesFor, type FixedQuality, type UniqueCheck } from './uniques';
 
 /**
@@ -28,23 +29,13 @@ export type ConditionSource =
 
 /**
  * 이 아이템이 가질 수 있는 최대 소켓 수.
- * 베이스: min(베이스 gemsockets, 타입의 ilvl 구간별 MaxSockets) — ilvl 모르면 가장 높은 구간.
+ * 베이스: baseMaxSockets().
  * 타입만: 그 타입(하위 포함) 베이스들 중 최댓값.
  * 등급(매직/레어)에 따른 소켓 제한은 데이터에 없어 반영 안 함 — TODO.md
  * only: 타입 조회일 때 이 베이스들만 (크래프트 레시피의 베이스)
  */
 export function maxSocketsFor(catalog: Catalog, query: PossibleAffixQuery, only?: ReadonlySet<string>): number {
-  const forBase = (code: string): number => {
-    const base = catalog.base(code);
-    if (!base) return 0;
-    const t = catalog.itemType(base.type);
-    if (!t) return base.maxSockets;
-    const [a, b, c] = t.maxSockets;
-    const [t1, t2] = t.maxSocketsLevelThreshold;
-    const lvl = query.itemLevel;
-    const byLevel = lvl === undefined ? Math.max(a, b, c) : lvl <= t1 ? a : lvl <= t2 ? b : c;
-    return Math.min(base.maxSockets, byLevel);
-  };
+  const forBase = (code: string): number => baseMaxSockets(catalog, code, query.itemLevel) ?? 0;
   if (query.baseCode !== undefined) return forBase(query.baseCode);
   if (query.typeCode === undefined) return 0;
   let best = 0;
