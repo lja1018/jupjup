@@ -47,7 +47,6 @@
     "tier": "A",
     "use": "소집",
     "patch": "3.4.95032",
-    "extrasOnly": true,
     "extras": [
       {
         "tier": "A",
