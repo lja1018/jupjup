@@ -121,12 +121,32 @@ jobs:
     if: github.event_name == 'push'
     needs: [web, publish]
     runs-on: ubuntu-latest
+    # 배포가 겹치면 차례로 (버전 비교도 차례가 온 뒤에 한다)
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # 예전 태그의 작업을 다시 실행해도 웹 버전이 옛 버전으로 돌아가지 않게
+      - name: 더 새 릴리스가 있는지 확인
+        id: version
+        run: |
+          latest=$(gh release view --json tagName --jq .tagName)
+          newest=$(printf '%s\n' "$latest" "$GITHUB_REF_NAME" | sort -V | tail -n 1)
+          if [ "$newest" = "$GITHUB_REF_NAME" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::더 새 버전 $latest 이 있어 $GITHUB_REF_NAME 는 웹에 배포하지 않습니다"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
       - id: deploy
+        if: steps.version.outputs.deploy == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
