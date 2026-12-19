@@ -27,7 +27,7 @@ header.top nav { display: flex; gap: 4px; }
 header.top nav button { cursor: pointer; }
 header.top nav button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 header.top .setting { display: flex; align-items: center; gap: 6px; }
-header.top .hold-language { user-select: none; -webkit-user-select: none; touch-action: none; }
+header.top .hold-language { cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
 header.top .hold-language.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
 header.top .settings { position: relative; }
 header.top .settings summary { cursor: pointer; list-style: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; }

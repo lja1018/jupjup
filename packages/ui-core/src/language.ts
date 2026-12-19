@@ -16,9 +16,9 @@ export function parseDisplayMode(value: unknown, fallback: DisplayMode): Display
 export interface LanguageSwitch {
   /** 전환했을 때의 표시 방식 */
   mode: DisplayMode;
-  /** 반대 언어 이름 ("English" / "한글") */
+  /** 반대 언어 이름 ("English" / "한글"). 데스크톱 버튼 글자 */
   language: string;
-  /** 누르고 있는 동안 바뀌는 버튼 (데스크톱) */
+  /** 누르고 있는 동안 바뀌는 버튼의 설명 (데스크톱 툴팁) */
   hold: string;
   /** 누를 때마다 바뀌는 동작 (누르고 있기를 지원하지 않는 Raycast). */
   toggle: string;
@@ -28,5 +28,5 @@ export interface LanguageSwitch {
 export function languageSwitch(current: DisplayMode): LanguageSwitch {
   const mode = oppositeMode(current);
   const language = mode === 'en' ? 'English' : '한글';
-  return { mode, language, hold: `누르는 동안 ${language}`, toggle: `${language}로 보기` };
+  return { mode, language, hold: `누르고 있으면 ${language}로 보기`, toggle: `${language}로 보기` };
 }
