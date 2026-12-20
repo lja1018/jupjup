@@ -49,3 +49,11 @@ it('아이템 그림: 이름 위 가운데에 넣고, 파일이 없으면 자리
   expect(height).toBeGreaterThan(heightOf(named) + 96);
   expect(cardSvg(font, card, 432, undefined, () => undefined)).toEqual(cardSvg(font, named, 432));
 });
+
+it("'다음 중 하나' 묶음: 제목을 단 상자 하나로 감싸고, 줄이 바뀌어도 상자는 하나", () => {
+  const choice = (n: number): Card => ({ blocks: [{ kind: 'choice', title: '다음 중 하나', items: Array.from({ length: n }, () => ({ text: '번개 저항 (11)', tone: 'required' as const })) }] });
+  const boxes = (card: Card) => [...cardSvg(font, card, 432).svg.matchAll(/<rect [^>]*height='([\d.]+)' rx='4'/g)].map((m) => Number(m[1]));
+  expect(boxes(choice(1))).toHaveLength(1);
+  expect(boxes(choice(9))).toHaveLength(1);
+  expect(boxes(choice(9))[0]).toBeGreaterThan(boxes(choice(1))[0]! + 30);
+});

@@ -34,9 +34,10 @@ import {
 } from '@jupjup/core';
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type ConditionLine, type RunewordView, type SlotItem, type SlotRow } from './format';
-import { compareCard, emptyCard, itemCard, sectionBlocks, type CardHead, type CardSource } from './item-card';
+import { compareCard, emptyCard, itemCard, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
+import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
@@ -112,7 +113,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
   // 파괴참은 이름·별칭을 다 썼으면 맨 앞, 일부만 맞으면 뒤
-  if (sunders.charms.length) groups[sunders.exact ? 'unshift' : 'push'](sunderCharmGroup(catalog, sunders.charms, mode, traderie));
+  if (sunders.charms.length) groups[sunders.exact ? 'unshift' : 'push'](sunderCharmGroup(catalog, sunders, mode, traderie));
   if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
   // 규칙 묶음이 아닌 결과(룬워드·룬·조합법)의 카드는 상세 섹션을 그대로 옮긴다
   groups = groups.map((g) => ({ ...g, items: g.items.map((x) => (x.card ? x : { ...x, card: { blocks: sectionBlocks(x.detail) } })) }));
@@ -209,7 +210,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
     const families = groupHits(g.hits).map((f) => familyItem(g, f, pinned, sections, title, tier));
-    if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), names: [{ text: title, copy: copyName(g.item.label, mode) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
+    if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
@@ -225,7 +226,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         ],
       },
       items: families.map((x) => x.item),
-      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic') } } : {}),
+      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic', nameTone(g.quality)) } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
@@ -377,10 +378,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     // 세트·유니크 하나면 게임 툴팁처럼 그 아이템의 이름·베이스·고정 옵션. 여러 개면 아이템마다 이름을 제목으로
     const shown = g.unique ? [g.unique] : uniques;
     const only = shown.length === 1 ? shown[0]! : undefined;
-    const label = { text: `${use || itemName ? t(g.item.label, mode) : groupTitle}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode) };
+    const label = { text: `${use || itemName ? t(g.item.label, mode) : groupTitle}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) };
     const named: CardHead = only ? uniqueHead(only) : { ...(shown.length ? {} : { images: itemImages(g, f.root?.rule) }), names: [label] };
     named.ethereal = isEthereal(g, all.map((h) => h.rule));
-    const head: CardHead = use ? { ...named, names: [{ text: use }, ...named.names] } : named;
+    const head: CardHead = use ? { ...named, use } : named;
     const hasCriteria = lines.core.some((c) => !c.item) || lines.extras.length > 0;
     const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode) })))
       // 내 기준이 따로 없으면 제목 없이 바로 옵션 (게임 툴팁처럼)
@@ -393,7 +394,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
       accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
-      card: itemCard(source, head, typeNotes, sectionBlocks([...(defense ? [defense] : []), ...fixed])),
+      // 이어 쓰는 후보는 비교 표처럼 병기 모드여도 한글만
+      card: itemCard(mode === 'both' && picksOne(source) ? { ...source, extras: koreanOnly(source, f).extras } : source, head, typeNotes, sectionBlocks([...(defense ? [defense] : []), ...fixed])),
       actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }, ...uniques.flatMap((u) => traderieActions(u, traderie, mode, true))],
     };
     return { item, source: mode === 'both' ? koreanOnly(source, f) : source };
@@ -404,7 +406,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
 function runewordItem(v: RunewordView, sockets: string, links: Action[]): ResultItem {
   const runes = v.runes.join(' ');
   const detail: Section[] = [
-    { role: 'name', rows: [{ text: '룬워드', value: v.name, copy: v.copyName }] },
+    { role: 'name', rows: [{ text: '룬워드', value: v.name, copy: v.copyName, tone: 'quality.unique' }] },
     { role: 'runes', rows: [{ text: '룬', tags: v.runes.map((text, i) => ({ text, tone: 'rune', copy: v.runeNames[i]! })) }] },
     {
       role: 'sockets',

@@ -67,6 +67,8 @@ export interface Row {
   children?: Row[];
   /** text 를 조각으로 나눈 것 (이으면 text). 지원하는 플러그인은 text 대신 이걸 그린다 */
   spans?: Span[];
+  /** 은어로 짧게 쓴 조각 ("달려 5~10") — "다음 중 하나" 후보를 이어 쓸 때 */
+  brief?: Span[];
 }
 
 export type SectionRole =
@@ -113,8 +115,8 @@ export type Action =
 
 export type SearchAction = Extract<Action, { id: 'search' }>;
 
-/** 카드 글자의 의미: 아이템·용도 이름 (유니크·세트는 게임의 이름 색) / 필수 옵션 / 선호 옵션 / 소제목·표의 용도 이름 / 안내 */
-export type CardTone = 'name' | 'unique' | 'set' | 'required' | 'preferred' | 'text' | 'hint';
+/** 카드 글자의 의미: 이름 (아이템은 게임처럼 등급 색 — name 은 레어와 등급이 없는 룬) / 필수 옵션 / 선호 옵션 / 소제목·표의 용도 이름 / 안내 */
+export type CardTone = 'name' | 'magic' | 'crafted' | 'unique' | 'set' | 'required' | 'preferred' | 'text' | 'hint';
 
 /** 카드의 한 줄 또는 표의 한 칸 */
 export interface CardLine {
@@ -137,6 +139,8 @@ export type CardBlock =
   | { kind: 'table'; head?: string[]; rows: CardLine[][] }
   /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
   | { kind: 'flow'; items: CardLine[]; sep?: string }
+  /** 이 중 하나만 고르는 묶음: 제목을 단 테두리 상자 안에 쉼표로 이어 쓴다. 줄이 바뀌어도 한 묶음으로 보이게 (사용자 2026-12-20) */
+  | { kind: 'choice'; title: string; items: CardLine[] }
   /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로 */
   | { kind: 'notes'; items: string[] };
 

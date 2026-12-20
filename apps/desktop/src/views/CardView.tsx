@@ -22,6 +22,7 @@ function Block({ b }: { b: CardBlock }) {
   }
   if (b.kind === 'line') return <div><Text line={b.line} /></div>;
   if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
+  if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend><Block b={{ kind: 'flow', items: b.items }} /></fieldset>;
   if (b.kind === 'flow') {
     const sep = b.sep ?? ', ';
     return (

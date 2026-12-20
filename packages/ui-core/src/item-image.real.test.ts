@@ -77,4 +77,53 @@ describe('카드의 아이템 그림', () => {
     expect(imageSize({ id: '', w: 1, h: 1 })).toEqual({ width: 49, height: 49 });
     expect(imageSize({ id: '', w: 2, h: 4 })).toEqual({ width: 48, height: 96 });
   });
+
+  it("'다음 중 하나' 후보는 은어로 이어 쓴다: 규칙의 후보, 파괴참의 묶음마다, 무작위 옵션 유니크", () => {
+    const choices = (query: string, title: string) => {
+      const { groups } = screen(query);
+      const blocks = (groups.flatMap((g) => g.items).find((x) => x.title === title)?.card ?? groups[0]!.empty!.card!).blocks;
+      return blocks.flatMap((b) => (b.kind === 'choice' ? [b.items] : []));
+    };
+    const texts = (query: string, title: string) => choices(query, title).map((g) => g.map((x) => x.text));
+    expect(texts('매직 다이어뎀', '3소켓')).toEqual([['민 30', '피 100', '달려 30', '삥 80']]);
+    expect(texts('냉파참', '새로워진 추위의 파열')).toMatchInlineSnapshot(`
+      [
+        [
+          "달려 5~10",
+          "패힛 12~24",
+          "모든 능력치 +3~8",
+        ],
+        [
+          "냉기 기술 피해 +5~15%",
+          "적의 냉기 저항 -5~10%",
+        ],
+        [
+          "피 10~65",
+          "마나 10~75",
+        ],
+        [
+          "피해 5~10 감소",
+          "마법 피해 5~10 감소",
+        ],
+        [
+          "삥 20~55",
+          "매찬 14~25",
+        ],
+      ]
+    `);
+    expect(texts('오팔맥', '오팔맥')).toMatchInlineSnapshot(`
+      [
+        [
+          "증뎀 20~40",
+          "마법 기술 피해 +3~5%",
+          "화염 기술 피해 +3~5%",
+          "냉기 기술 피해 +3~5%",
+          "번개 기술 피해 +3~5%",
+          "독 기술 피해 +3~5%",
+        ],
+      ]
+    `);
+    // 굴림 수치는 흰색, 복사는 정식 이름
+    expect(choices('냉파참', '새로워진 추위의 파열')[0]![0]).toMatchObject({ copy: '달리기/걷기 속도', spans: [{ text: '달려 ', tone: 'required' }, { text: '5~10', tone: 'text' }] });
+  });
 });

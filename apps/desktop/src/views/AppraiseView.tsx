@@ -34,8 +34,9 @@ const CARD_HINT = '클릭으로 이름 복사';
 /** 묶음 → 이름표: 전체 비교(용도가 여럿일 때) → 용도들. 보여 줄 기준이 없으면 아이템 이름이나 이유 하나 */
 function groupLines(g: ResultGroup): Line[] {
   const colorOf = (card?: Card) => {
-    const first = card?.blocks[0];
-    return CARD_COLOR[first?.kind === 'line' ? first.line.tone : 'name'];
+    // 그림이 있는 카드는 이름이 첫 조각이 아니다
+    const name = card?.blocks.find((b) => b.kind === 'line');
+    return CARD_COLOR[name ? name.line.tone : 'name'];
   };
   if (g.empty) {
     const { title, mark, card } = g.empty;

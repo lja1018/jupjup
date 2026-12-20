@@ -4,6 +4,8 @@ import type { CardTone } from './layout';
 /** 카드 글자 색 (사용자 2026-12-20 확정). 게임처럼 늘 검은 상자 위에 그려서 밝은 테마용 색은 없다 */
 export const CARD_COLOR: Record<CardTone, string> = {
   name: '#ffff80',
+  magic: '#7171ff',
+  crafted: '#ffa800',
   unique: '#c7b377',
   set: '#00ff00',
   required: '#7171ff',
@@ -11,6 +13,10 @@ export const CARD_COLOR: Record<CardTone, string> = {
   text: '#ffffff',
   hint: '#b4b4b4',
 };
+
+/** 등급 → 이름 색 (게임과 같게: 매직 파랑, 레어 노랑, 노멀·상급 흰색. 사용자 2026-12-20) */
+const NAME_TONE: Record<string, CardTone> = { normal: 'text', superior: 'text', magic: 'magic', rare: 'name', crafted: 'crafted', set: 'set', unique: 'unique' };
+export const nameTone = (quality: string): CardTone => NAME_TONE[quality] ?? 'name';
 
 /** 카드 그림: 한 칸 크기, 가장 높을 때의 높이 (이름·옵션이 화면 아래로 밀리지 않게) */
 const IMAGE_SIZE = { cell: 49, max: 96 };
