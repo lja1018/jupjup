@@ -1,9 +1,10 @@
-import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
+import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
 import { RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
+import { cardHint, cardMarkdown, COMPARE_HINT, CopyNames } from './card';
 import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import { Defense } from './defense';
@@ -12,7 +13,7 @@ import { Gamble } from './gamble';
 import { FavoriteAction, historyList, historyStore } from './history';
 import { LootFilter } from './loot-filter';
 import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
-import { emptyMarkdown, isMarkdownSection, itemMarkdown, type Loaded } from './render';
+import type { Loaded } from './render';
 import { loadSideFiles, ruleStore } from './rule-store';
 import { UpdateActions, useUpdate } from './update';
 
@@ -25,34 +26,7 @@ interface Prefs {
   traderieMode?: string;
 }
 
-type TagColor = Color | { light: string; dark: string };
-
-/** 접사 종류 뱃지 색 (그 외 종류는 회색) */
-const SLOT_COLOR: Record<string, TagColor> = { craft: Color.Orange, prefix: Color.Blue, suffix: Color.Purple, auto: Color.Orange, superior: Color.Orange, staff: Color.Green, larzuk: Color.Yellow };
-
-/** 속성 옵션 색 (파레 주황, 라레 노랑, 콜레 하늘, 포레 초록, 올레·레지합 자홍, 피·라흡 빨강, 마나·마흡 남색(콜레 하늘색과 구분)) — 접사 종류 색보다 우선 */
-const ELEMENT_COLOR: Record<string, TagColor> = {
-  fire: Color.Orange,
-  light: Color.Yellow,
-  cold: { light: '#1E9BD7', dark: '#5BC8F5' },
-  poison: Color.Green,
-  all: Color.Magenta,
-  life: Color.Red,
-  mana: { light: '#2A4FD6', dark: '#7B8CFF' },
-};
-
-const TONE_COLOR: Partial<Record<Tone, TagColor>> = { rune: Color.Orange, socket: Color.Yellow, itemType: Color.Blue, muted: Color.SecondaryText };
-
-/** 레이아웃의 색 의미 → Raycast 색 (없으면 기본) */
-function toneColor(tone: Tone): TagColor | undefined {
-  const [kind, key = ''] = tone.split('.');
-  if (kind === 'quality') return QUALITY_COLOR[key];
-  if (kind === 'slot') return SLOT_COLOR[key] ?? Color.SecondaryText;
-  if (kind === 'element') return ELEMENT_COLOR[key];
-  return TONE_COLOR[tone];
-}
-
-/** 결과를 실제로 썼을 때 (최근 검색에 바로 남긴다). 상세의 링크는 누른 것을 알 수 없어 빠진다 */
+/** 결과를 실제로 썼을 때 (최근 검색에 바로 남긴다) */
 type OnUse = () => void;
 
 async function copyTag(copy: string, full: string | undefined, onUse: OnUse) {
@@ -61,61 +35,9 @@ async function copyTag(copy: string, full: string | undefined, onUse: OnUse) {
   await showToast({ style: Toast.Style.Success, ...copyNotice(copy, full) });
 }
 
-/** 태그 하나 — 아이템 이름·옵션은 클릭하면 복사(알림에 정확한 명칭도), 그 외에는 정확한 명칭이 있으면 알림으로 */
-const tagItem = (onUse: OnUse) => (x: Tag, i: number) => {
-  const color = toneColor(x.tone);
-  const { copy, full } = x;
-  const onAction = copy ? () => copyTag(copy, full, onUse) : full ? () => showToast({ style: Toast.Style.Success, title: full }) : undefined;
-  return (
-    <List.Item.Detail.Metadata.TagList.Item
-      key={`${i}-${x.text}`}
-      text={x.text}
-      {...(color ? { color } : {})}
-      {...(onAction ? { onAction } : {})}
-    />
-  );
-};
-
-/** 메타데이터 한 줄: 태그가 있으면 태그 줄, 없으면 라벨. 라벨은 클릭할 수 없어서 복사할 이름은 태그로 그린다 */
-function metadataRow(r: Row, key: string, onUse: OnUse) {
-  const tags = r.tags ?? (r.copy && r.value ? [{ text: r.value, tone: 'name' as const, copy: r.copy }] : undefined);
-  return tags ? (
-    <List.Item.Detail.Metadata.TagList key={key} title={r.text}>
-      {tags.map(tagItem(onUse))}
-    </List.Item.Detail.Metadata.TagList>
-  ) : (
-    <List.Item.Detail.Metadata.Label key={key} title={r.text} {...(r.value ? { text: r.value } : {})} />
-  );
-}
-
 const isOpen = (a: LayoutAction): a is Extract<LayoutAction, { id: 'open' }> => a.id === 'open';
 
-/** 상세 메타데이터: 아이템 그룹은 [아이템 뱃지] ─ 필수 ─ 추가, 룬워드는 이름·룬·소켓·패치, 조합법은 이름·재료. 끝에 링크(트레더리) */
-function metadata(group: ResultGroup, sections: Section[], list: LayoutAction[], onUse: OnUse) {
-  const links = list.filter(isOpen);
-  const item = group.kind === 'item';
-  return (
-    <List.Item.Detail.Metadata>
-      {item && (
-        <List.Item.Detail.Metadata.TagList title="아이템">
-          {group.header.tags.map(tagItem(onUse))}
-        </List.Item.Detail.Metadata.TagList>
-      )}
-      {sections
-        .filter((s) => !isMarkdownSection(s))
-        .flatMap((s) => [
-          ...(item ? [<List.Item.Detail.Metadata.Separator key={`${s.role}-sep`} />] : []),
-          ...s.rows.map((r, i) => metadataRow(r, `${s.role}-${i}`, onUse)),
-        ])}
-      {links.length > 0 && <List.Item.Detail.Metadata.Separator />}
-      {links.map((a, i) => (
-        <List.Item.Detail.Metadata.Link key={a.payload} title={i ? '' : '판매 목록'} text={a.label} target={a.payload} />
-      ))}
-    </List.Item.Detail.Metadata>
-  );
-}
-
-function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], onUse?: OnUse) {
+function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], onUse?: OnUse, card?: Card) {
   const copy = list.filter((a) => a.id === 'copy');
   const open = list.filter(isOpen);
   return (
@@ -123,6 +45,7 @@ function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], on
       {copy.map((a) => (
         <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} onCopy={onUse} />
       ))}
+      {card && <CopyNames card={card} onCopy={(copy, full) => copyTag(copy, full, onUse ?? (() => {}))} />}
       {open.map((a, i) => (
         <Action.OpenInBrowser key={a.payload} title={a.label} url={a.payload} onOpen={onUse} {...(i ? {} : { shortcut: Keyboard.Shortcut.Common.Open })} />
       ))}
@@ -141,8 +64,21 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
-      detail={<List.Item.Detail markdown={itemMarkdown(group, x)} metadata={metadata(group, x.detail, list, onUse)} />}
-      actions={actions(list, menuActions, onUse)}
+      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card, cardHint(list))} />}
+      actions={actions(list, menuActions, onUse, x.card)}
+    />
+  );
+}
+
+/** 용도가 여럿일 때 맨 앞의 "전체 비교" */
+function compareItem(group: ResultGroup, compare: NonNullable<ResultGroup['compare']>, menuActions: ViewProps['menuActions'], onUse: OnUse) {
+  return (
+    <List.Item
+      key={`${group.key}:compare`}
+      title={compare.title}
+      accessories={[{ text: compare.count }]}
+      detail={<List.Item.Detail markdown={cardMarkdown(compare.card, COMPARE_HINT)} />}
+      actions={actions(group.actions, menuActions, onUse, compare.card)}
     />
   );
 }
@@ -242,12 +178,12 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
           {g.empty ? (
             <List.Item
               title={g.empty.title}
-              icon={Icon.XMarkCircle}
-              detail={<List.Item.Detail markdown={emptyMarkdown(g)} metadata={metadata(g, [], g.actions, onUse)} />}
-              actions={actions(g.actions, resultMenu, onUse)}
+              {...(g.empty.mark ? { accessories: [{ text: g.empty.mark }] } : { icon: Icon.XMarkCircle })}
+              detail={g.empty.card && <List.Item.Detail markdown={cardMarkdown(g.empty.card, cardHint(g.actions))} />}
+              actions={actions(g.actions, resultMenu, onUse, g.empty.card)}
             />
           ) : (
-            g.items.map((x) => resultItem(g, x, resultMenu, onUse))
+            [...(g.compare ? [compareItem(g, g.compare, resultMenu, onUse)] : []), ...g.items.map((x) => resultItem(g, x, resultMenu, onUse))]
           )}
         </List.Section>
       ))}

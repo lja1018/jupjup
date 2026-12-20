@@ -29,7 +29,7 @@ describe('craft recipe group', () => {
     expect(tags(crafts('캐스터 목걸이').items[0]!)).toEqual([['재료', ['매직 목걸이', '주얼', '랄 룬', '최상급 자수정']]]);
   });
   it('type group without a Korean name lists its member types', () => {
-    expect(tags(crafts('캐스터 무기').items[0]!)[0]![1]![0]).toBe('매직 완드/셉터/지팡이');
+    expect(tags(crafts('캐스터 무기').items[0]!)[0]![1]![0]).toBe('매직 원드/셉터/지팡이');
   });
   it('블러드 무기: says the axe input is unconfirmed, does not list types as usable', () => {
     const x = crafts('블러드 무기').items[0]!;

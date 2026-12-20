@@ -1,0 +1,23 @@
+import type { CardTone } from './layout';
+
+/** 카드 글자 색 (사용자 2026-12-20 확정). 게임처럼 늘 검은 상자 위에 그려서 밝은 테마용 색은 없다 */
+export const CARD_COLOR: Record<CardTone, string> = {
+  name: '#ffff80',
+  unique: '#c7b377',
+  set: '#00ff00',
+  required: '#7171ff',
+  preferred: '#9a9a9a',
+  text: '#ffffff',
+  hint: '#b4b4b4',
+};
+
+/** 메이플스토리 서체 저작권 안내 (https://maplestory.nexon.com/Media/Font 원문). 글꼴을 함께 배포하는 조건이라 앱 안에서 볼 수 있게 한다 */
+export const FONT_NOTICE = {
+  title: '이 앱에는 메이플스토리가 제공한 메이플스토리 서체가 적용되어 있습니다.',
+  body: [
+    '메이플스토리 서체의 지적 재산권을 포함한 모든 권리는 ㈜넥슨코리아에 있습니다.',
+    '메이플스토리 서체는 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로 제공되며 자유롭게 사용 및 배포하실 수 있습니다.',
+    '단, 임의로 수정, 편집 등을 할 수 없으며 배포되는 형태 그대로 사용해야 합니다.',
+    '글꼴 자체를 유료로 판매하는 것은 금지되며, 메이플스토리 서체의 본 저작권 안내를 포함해서 다른 소프트웨어와 번들하거나 임베디드 폰트로 사용하실 수 있습니다.',
+  ],
+} as const;

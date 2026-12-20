@@ -1,5 +1,5 @@
 import type { UniqueItemRecord } from '@jupjup/data';
-import { expandRules } from '../rules/expand';
+import { expandRules, originId } from '../rules/expand';
 import { searchUniques } from './unique-search';
 import type { ModCondition, Rule } from '../rules/rule';
 import { appraise, type AppraisedRule } from './appraise';
@@ -382,8 +382,9 @@ const TIER_RANK = { S: 0, A: 1, B: 2 } as const;
 /**
  * 옵션 조건 하나의 비교용 키. 최대치(best)도 넣는다 — 수치 무관(min 1) 조건은 best 로만 구분된다
  * (작은 부적 파레 11 과 올레 5 의 파레는 다른 접두라 한 아이템에 같이 붙지 않는다)
+ * 색 조건(colored)도 구분한다 — 색 이름이 붙어 문구가 달라, 같은 조건으로 묶으면 공통 조건을 제목으로 못 쓴다 (함성검 공속 40)
  */
-export const conditionKey = (w: ModCondition): string => JSON.stringify([w.stat, w.param, w.min, w.max, w.best, w.sumStats, w.sumMinCount, w.chance]);
+export const conditionKey = (w: ModCondition): string => JSON.stringify([w.stat, w.param, w.min, w.max, w.best, w.sumStats, w.sumMinCount, w.chance, w.colored]);
 
 const keysMemo = new WeakMap<Rule, Set<string>>();
 const signatureMemo = new WeakMap<Rule, string>();
@@ -415,7 +416,21 @@ function makeConditionKeys(r: Rule): Set<string> {
 const isSubset = (a: Set<string>, b: Set<string>) => a.size <= b.size && [...a].every((k) => b.has(k));
 
 /**
+ * 따로 쓴 규칙 h 가 대표 root 의 추가 옵션을 더 높은 수치로 필수로 요구하는지 (root 의 선호 "허리케인" ↔ h 의 필수 "허리케인 3").
+ * 한 묶음에 넣으면 같은 옵션이 수치만 달리 두 번 보이고, h 의 추가 옵션이 h 의 필수와 함께라는 것도 안 보인다
+ */
+function raisesExtra(h: AppraisedRule, root: AppraisedRule, hits: AppraisedRule[]): boolean {
+  const origin = originId(root.rule.id);
+  if (originId(h.rule.id) === origin) return false;
+  const base = conditionKeys(root.rule);
+  const added = (r: Rule) => r.wanted.filter((w) => !w.sumStats && !base.has(conditionKey(w)));
+  const extras = hits.filter((o) => o !== root && originId(o.rule.id) === origin && isSubset(base, conditionKeys(o.rule))).flatMap((o) => added(o.rule));
+  return added(h.rule).some((w) => extras.some((e) => e.stat === w.stat && e.param === w.param && (w.min ?? 0) > (e.min ?? 0)));
+}
+
+/**
  * 성립 규칙을 묶음으로. 용도(use 의 첫 단어)가 같고, 조건이 다른 규칙의 부분집합이면 그 규칙의 변형으로 본다.
+ * 단, 그 규칙의 추가 옵션을 더 높은 수치로 요구하는 별도 규칙은 자기 묶음의 대표가 된다 (raisesExtra).
  * 묶음 순서는 원래 순서(좋은 것 먼저)의 첫 등장 기준.
  */
 export function groupHits(hits: AppraisedRule[]): HitFamily[] {
@@ -424,6 +439,9 @@ export function groupHits(hits: AppraisedRule[]): HitFamily[] {
   const roots = hits.filter(
     (h) => !hits.some((o) => o !== h && useKey(o) === useKey(h) && isSubset(keys.get(o)!, keys.get(h)!) && keys.get(o)!.size < keys.get(h)!.size),
   );
+  const raised = hits.filter((h) => !roots.includes(h) && roots.some((r) => useKey(r) === useKey(h) && isSubset(keys.get(r)!, keys.get(h)!) && raisesExtra(h, r, hits)));
+  // 그중 조건이 가장 적은 것만 대표로 (나머지는 아래에서 그 대표의 변형이 된다)
+  roots.push(...raised.filter((h) => !raised.some((o) => o !== h && useKey(o) === useKey(h) && isSubset(keys.get(o)!, keys.get(h)!) && keys.get(o)!.size < keys.get(h)!.size)));
   const families = new Map(roots.map((r) => [r, [] as AppraisedRule[]]));
   for (const h of hits) {
     if (families.has(h)) continue;

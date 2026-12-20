@@ -12,7 +12,7 @@ export const TYPE_LABELS_KO: Record<string, string> = {
   ring: '반지', amul: '목걸이', circ: '써클릿', helm: '투구', tors: '갑옷', shld: '방패',
   glov: '장갑', belt: '허리띠', boot: '신발', weap: '무기', armo: '방어구', misc: '기타',
   knif: '단검', tkni: '투척 단검', swor: '검', axe: '도끼', taxe: '투척 도끼', club: '곤봉',
-  mace: '철퇴', hamm: '망치', scep: '셉터', wand: '완드', staf: '지팡이', bow: '활', xbow: '쇠뇌',
+  mace: '철퇴', hamm: '망치', scep: '셉터', wand: '원드', staf: '지팡이', bow: '활', xbow: '쇠뇌',
   spea: '창', pole: '미늘창', jave: '투창', orb: '오브', h2h: '클로', h2h2: '클로',
   abow: '아마존 활', aspe: '아마존 창', ajav: '아마존 투창', head: '부두 머리', ashd: '팔라딘 방패',
   phlm: '바바리안 투구', pelt: '드루이드 투구', cloa: '어쌔신 망토', grim: '마도서', rune: '룬',

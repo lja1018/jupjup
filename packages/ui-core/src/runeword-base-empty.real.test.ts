@@ -20,7 +20,7 @@ describe('룬워드 + 베이스 화면', () => {
   });
   it('만들 수 있지만 규칙이 없음: 아이템에 규칙이 없다고 하지 않는다', () => {
     const { groups } = screen('인내 콜블');
-    expect(groups.map((g) => [g.header.title, g.empty?.title])).toEqual([['룬워드', undefined], ['콜로서스 블레이드 · 노멀', '이 룬워드로 등록된 규칙 없음']]);
+    expect(groups.map((g) => [g.header.title, g.empty?.title])).toEqual([['룬워드', undefined], ['콜로서스 블레이드 · 노멀', '노멀 콜로서스 블레이드']]);
   });
   it('만들 수 없는 이유', () => {
     const empty = (q: string, mode?: DisplayMode) => {

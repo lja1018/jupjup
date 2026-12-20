@@ -1,0 +1,57 @@
+import { CARD_COLOR, type Action, type Card, type CardBlock, type CardLine } from '@jupjup/ui-core';
+import { Fragment } from 'react';
+import { Copyable } from '../Copyable';
+
+/** 카드(@jupjup/ui-core item-card) → HTML. 무엇을 어떤 순서로 보일지는 ui-core 가 정한다 */
+
+/** 글자 하나: 복사할 이름이 있으면 누르면 복사, 굴림 수치는 조각 색으로 */
+function Text({ line }: { line: CardLine }) {
+  const text = line.spans ? line.spans.map((x, i) => <span key={i} style={{ color: CARD_COLOR[x.tone] }}>{x.text}</span>) : line.text;
+  return (
+    <span style={{ color: CARD_COLOR[line.tone] }}>
+      {line.copy ? <Copyable text={line.copy} {...(line.full ? { full: line.full } : {})}>{text}</Copyable> : text}
+    </span>
+  );
+}
+
+function Block({ b }: { b: CardBlock }) {
+  if (b.kind === 'line') return <div><Text line={b.line} /></div>;
+  if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
+  if (b.kind === 'flow') {
+    const sep = b.sep ?? ', ';
+    return (
+      <div className="flow">
+        {b.items.map((x, i) => (
+          <Fragment key={i}>
+            <span className="item"><Text line={x} />{i < b.items.length - 1 && <span style={{ color: CARD_COLOR[x.tone] }}>{sep.trimEnd()}</span>}</span>{' '}
+          </Fragment>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="table">
+      <table className={b.head ? 'dense' : undefined}>
+        {b.head && <thead><tr>{b.head.map((x) => <th key={x}>{x}</th>)}</tr></thead>}
+        <tbody>
+          {b.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c.text && <Text line={c} />}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** 검은 상자 하나 + 아래 안내 줄. 판매 목록(트레더리) 링크는 안내 줄에 */
+export function CardView({ card, hint, actions }: { card: Card; hint: string; actions: Action[] }) {
+  // Tauri 창에서는 opener 플러그인이 window 에서 target=_blank 클릭을 받아 연다 — stopPropagation 을 하면 열리지 않는다
+  const links = actions.filter((a) => a.id === 'open');
+  return (
+    <article className="item-card">
+      <div className="body">{card.blocks.map((b, i) => <Block key={i} b={b} />)}</div>
+      <footer>
+        {hint}
+        {links.map((a) => <a key={a.payload} href={a.payload} target="_blank" rel="noreferrer">{a.label} ↗</a>)}
+      </footer>
+    </article>
+  );
+}

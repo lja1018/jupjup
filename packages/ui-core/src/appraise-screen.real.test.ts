@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
+import { COLOR_LABEL, ITEM_COLOR } from './format';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -34,11 +35,22 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
     const keys = screen('유닉 페이즈 블레이드').groups.map((g) => g.key);
     expect(new Set(keys).size).toBe(2);
   });
-  it('규칙이 없는 유니크: 고정 옵션은 보이고, 규칙은 미등록으로 알린다', () => {
+  it('규칙이 없는 유니크: 고정 옵션은 보이고, 안내 문장 대신 작은 표시만', () => {
     const g = itemGroup(appraiseScreen(catalog, { query: '조던', rules: [], notes: [], mode: 'ko' }).groups);
     expect(section(g.sections, 'fixed')!.rows.length).toBeGreaterThan(0);
     expect(g.items).toEqual([]);
-    expect(g.empty?.title).toBe('밸류 판별 규칙 미등록');
+    expect(g.empty).toMatchObject({ title: '요르단의 반지', mark: '기준 없음' });
+    expect(g.empty?.description).toBeUndefined();
+  });
+});
+
+describe('기존 규칙의 선호 옵션을 더 높은 수치로 요구하는 규칙', () => {
+  it.each(['노말 드루 뚜껑', '엘리드루'])('%s: 3회오리 + 3허리케인은 별도 줄, 허리케인이 한 줄에 두 번 나오지 않는다', (query) => {
+    const items = itemGroup(screen(query).groups).items.filter((x) => x.title === '착란 · 엘리드루');
+    const tags = (role: Section['role']) => items.map((x) => rowsOf(section(x.detail, role)).flatMap(([, t]) => t));
+    expect(tags('core')).toHaveLength(2);
+    expect(tags('core')).toEqual(expect.arrayContaining([['스태프 회오리바람 3+', '3소켓'], ['스태프 회오리바람 3+', '스태프 허리케인 3+', '3소켓']]));
+    expect(tags('extras')).toEqual(expect.arrayContaining([['허리케인', '회색곰 소환', '태양의 덩굴'], ['회오리 갑옷 3+']]));
   });
 });
 
@@ -182,6 +194,19 @@ describe('rule families', () => {
     const tags = g.items.flatMap((i) => i.detail.flatMap((s) => s.rows.flatMap((r) => r.tags ?? [])));
     expect(tags.find((x) => x.text === '파레 30')).toMatchObject({ tone: 'element.fire', full: '화염 저항 30 (으뜸)' });
   });
+  it('함성검: 색이 바뀌는 옵션은 그 색의 태그 (속성 색보다 우선), 나머지는 그대로', () => {
+    const tags = screen('매직 검').groups.flatMap((g) => g.items.flatMap((i) => i.detail.flatMap((s) => s.rows.flatMap((r) => r.tags ?? []))));
+    const tone = (text: string) => tags.find((x) => x.text === text)?.tone;
+    expect(tone('라흡 (Crystal Red)')).toBe('itemColor.cred');
+    expect(tone('파뎀 (Dark Red)')).toBe('itemColor.dred');
+    expect(tone('맥뎀 (Black)')).toBe('itemColor.blac');
+    expect(tone('공속 40 (Dark Yellow)')).toBe('itemColor.dyel');
+    expect(tone('공속 40')).toBe('slot.suffix');
+    expect(tone('내회')).toBe('slot.suffix');
+    // 데이터의 모든 색 코드에 이름과 태그 색이 있다
+    const codes = new Set(catalog.data.affixes.flatMap((a) => a.transformColor ?? []));
+    for (const c of codes) expect([COLOR_LABEL[c], ITEM_COLOR[c]], c).not.toContain(undefined);
+  });
   it('세트 헤비 브레이서: matching set item, set name and fixed options as group sections', () => {
     const g = itemGroup(screen('세트 헤비 브레이서').groups);
     // 아이템 이름은 필수 줄에만 (따로 '해당 아이템' 으로 반복하지 않는다)
@@ -211,9 +236,10 @@ describe('empty states', () => {
   });
   it('no rules: 미등록 (아직 모름) vs 사용 안 함 (확정)', () => {
     const empty = (q: string) => itemGroup(screen(q).groups).empty!;
-    for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).title, q).toBe('밸류 판별 규칙 미등록');
+    for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).mark, q).toBe('기준 없음');
     for (const q of ['레어 방패', '레어 모너크', '레어 원드', '레어 투창', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
       expect(empty(q), q).toMatchObject({ title: '쓸모있는 옵션 없음', description: '사용하는 것 없음 (확정).' });
+      expect(empty(q).mark, q).toBeUndefined();
     }
   });
   it('자해의 가지 설명은 그 아이템에만', () => {
@@ -234,7 +260,7 @@ describe('empty states', () => {
     expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
     expect(screen('매직 모너크').empty).toBeUndefined();
     expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
-    expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
+    expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty).toEqual({ title: '크리스탈 소드', description: '기준 없음' });
   });
 });
 
@@ -360,6 +386,16 @@ describe('pinned type notes', () => {
   });
 });
 
+describe('종류 이름이 베이스 이름과 같은 무기', () => {
+  it('노말 원드: 2소켓이 안 되는 베이스 원드 하나가 아니라 원드 종류 전체로 찾는다 (완드는 별칭)', () => {
+    for (const q of ['노말 원드', '노말 완드']) {
+      const g = itemGroup(screen(q).groups);
+      expect(g.header.title, q).toBe('원드 · 노멀');
+      expect(g.items.map((x) => x.key), q).toEqual(['normal-wand-spear3']);
+    }
+  });
+});
+
 describe('extras dedupe', () => {
   it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
     const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
@@ -368,6 +404,12 @@ describe('extras dedupe', () => {
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
     expect(tags).toContain('공속 40 + 칼날 방패 3+');
+  });
+  it('같은 종류끼리의 조합도 태그 하나로 (노말 원드: 이빨은 골렘 숙련과 함께일 때만)', () => {
+    const it = itemGroup(screen('노말 원드').groups).items[0]!;
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([
+      ['선호 스태프', ['노화 3+', '뼈 영혼 3+', '골렘 숙련 3+', '뼈 영혼 3+ + 골렘 숙련', '이빨 3+ + 골렘 숙련', '점토 골렘 3+ + 골렘 숙련 3+']],
+    ]);
   });
 });
 
@@ -494,5 +536,31 @@ describe('줄임말 검색', () => {
     const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
     expect(kinds('블러드 벨트')).toEqual(['crafts']);
     expect(kinds('캐스터 목걸이')).toEqual(['crafts']);
+  });
+});
+
+describe('PK 클러 베이스 (사용자 2026-12-20)', () => {
+  const rows = (query: string) =>
+    screen(query).groups.find((g) => g.header.title.endsWith('· 노멀'))!.items.map((i) => [i.title, rowsOf(section(i.detail, 'extras')).flatMap(([, tags]) => tags)]);
+  it('PK 규칙은 조건이 같은 혼돈·역병 줄에 합쳐지지 않고, 선호 옵션이 자기 줄에 남는다', () => {
+    expect(rows('PK 클러')).toEqual([
+      ['PK · 혼돈', ['번개 파수기', '무기 막기', '그림자 달인 3+', '칼날 방패']],
+      ['PK 트랩씬 · 혼돈', ['무기 막기', '그림자 달인']],
+      ['PK 무기막기 · 혼돈', ['그림자 달인']],
+      ['PK 버프 · 역병', ['맹독']],
+    ]);
+    expect(rows('혼돈 클러')[0]).toEqual(['혼돈', ['번개 파수기', '무기 막기', '칼날 방패']]);
+  });
+  it('증어레 참고 문구는 PK 줄마다 한 번만', () => {
+    for (const i of screen('PK 클러').groups.find((g) => g.header.title.endsWith('· 노멀'))!.items) {
+      const notes = JSON.stringify(section(i.detail, 'notes'));
+      expect(notes.split('증어레가 붙으면').length - 1, i.title).toBe(1);
+    }
+  });
+  it('수웨이야에는 혼돈만, 탤런에는 PK 도', () => {
+    const titles = (q: string) => rows(q).map(([title]) => title as string);
+    expect(titles('노멀 수웨이야')).toContain('혼돈');
+    expect(titles('노멀 수웨이야').filter((x) => x.includes('PK'))).toEqual([]);
+    for (const q of ['노멀 그레이터 탤런', '노멀 루닉 탤런']) expect(titles(q).filter((x) => x.includes('PK')), q).toHaveLength(4);
   });
 });

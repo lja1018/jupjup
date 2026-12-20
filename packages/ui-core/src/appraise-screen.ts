@@ -26,14 +26,16 @@ import {
   type TypeNote,
 } from '@jupjup/core';
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
-import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type ConditionLine, type RunewordView, type SlotItem, type SlotRow } from './format';
+import { compareCard, emptyCard, itemCard, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
+import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
-import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
+import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
 
 export interface AppraiseInput {
   /** 키워드 한 줄 ("매직 모너크", "죽숨") */
@@ -68,8 +70,8 @@ export function noteOutline(note: string): { head: string; items: string[] } {
 const BY_SLOT_OFF = new Set(['rare', 'crafted']);
 
 const NO_OPTIONS = '쓸모있는 옵션 없음';
-/** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다 */
-const UNREGISTERED = '밸류 판별 규칙 미등록';
+/** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다. 안내 문장 없이 작은 표시만 (사용자 2026-12-20) */
+const UNREGISTERED = '기준 없음';
 
 /** 등급만 썼을 때 예로 들 아이템 (그 등급에 성립하는 규칙이 있는 것) */
 const EXAMPLE_ITEM: Record<ItemQuality, string> = { magic: '모너크', rare: '반지', crafted: '장갑', normal: '모너크', superior: '모너크', set: '장갑', unique: '장갑' };
@@ -90,7 +92,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   }
   const fmt = createFormatter(catalog);
   const search = input.search ?? searchAppraise(catalog, rules, query);
-  const { quick, crafts, runes } = search;
+  const { quick, crafts, sunders, runes } = search;
   const runewords = search.runewords.slice(0, 8);
 
   let groups: ResultGroup[] = quick.groups.map(itemGroup);
@@ -102,7 +104,11 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const first = !!quick.runewordBase || runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
     groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
+  // 파괴참은 이름·별칭을 다 썼으면 맨 앞, 일부만 맞으면 뒤
+  if (sunders.charms.length) groups[sunders.exact ? 'unshift' : 'push'](sunderCharmGroup(catalog, sunders.charms, mode, traderie));
   if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
+  // 규칙 묶음이 아닌 결과(룬워드·룬·조합법)의 카드는 상세 섹션을 그대로 옮긴다
+  groups = groups.map((g) => ({ ...g, items: g.items.map((x) => (x.card ? x : { ...x, card: { blocks: sectionBlocks(x.detail) } })) }));
 
   const empty: EmptyState | undefined = groups.length
     ? undefined
@@ -116,7 +122,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             ? { ...combinedEmpty(quick.combined, quick, mode), ...suggestions() }
             : anyKnown()
               ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-              : (inSubtypes(quick.items) ?? { title: UNREGISTERED, description: '이 아이템은 어떤 등급에도 등록된 규칙이 없습니다' });
+              : (inSubtypes(quick.items) ?? { title: quick.items.slice(0, 3).map((i) => t(i.label, mode)).join(' · '), description: UNREGISTERED });
   return { query, groups, ...(empty ? { empty } : {}) };
 
   function suggestions(): Pick<EmptyState, 'suggestions'> {
@@ -170,33 +176,40 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const magicOnly = g.quality === 'magic' && !!itemType && !!catalog.itemType(itemType)?.alwaysMagic && !catalog.itemType(itemType)?.canBeRare;
     const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : []);
     const unused = typeNotes.some((n) => n.unused);
-    const pinned: Row[] = typeNotes.map((n) => {
+    // "매직 신발: 밸류 판별 규칙 미등록." 같은 메모는 UNREGISTERED 표시와 같은 말이라 뺀다 (메모 원문은 그대로)
+    const pinned: Row[] = typeNotes.filter((n) => !/밸류 판별 규칙 미등록\.?$/.test(n.note)).map((n) => {
       const o = noteOutline(n.note);
       return { text: o.head, tone: 'pinned', ...(o.items.length ? { children: o.items.map((text) => ({ text })) } : {}) };
     });
     const sections: Section[] = [];
     if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
     if (g.unique) sections.push(fixedSection(g.unique));
+    const title = `${magicOnly ? '' : `${quality} `}${t(g.item.label, mode)}`;
+    const listMode = mode === 'both' ? 'ko' : mode;
+    const compareTitle = `${magicOnly ? '' : `${t(QUALITY_LABEL[g.quality]!, listMode)} `}${t(g.item.label, listMode)}`;
+    const unknown = { title: g.unique ? t(g.unique.name, mode) : title, mark: UNREGISTERED };
     const empty: EmptyState | undefined = g.hits.length
       ? undefined
       : quick.runewordBase
-        ? { ...NO_RUNEWORD_RULE, sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [] }
+        ? { ...unknown, description: NO_RUNEWORD_RULE, sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [] }
         : {
-            title: g.ruleCount || unused ? NO_OPTIONS : UNREGISTERED,
-            description: g.ruleCount
-              ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
-              : unused
-                ? '사용하는 것 없음 (확정).'
-                : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
-            ...(g.ruleCount || unused || g.unique ? {} : inSubtypes([g.item], g.quality)),
+            // 사용 안 함으로 확정했으면 성립 안 하는 규칙 수보다 그 안내가 먼저
+            ...(unused
+              ? { title: NO_OPTIONS, description: '사용하는 것 없음 (확정).' }
+              : g.ruleCount
+                ? { title: NO_OPTIONS, description: `규칙 ${g.ruleCount}개 중 성립하는 것 없음.` }
+                : ((g.unique ? undefined : inSubtypes([g.item], g.quality)) ?? unknown)),
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
+    const families = groupHits(g.hits).map((f) => familyItem(g, f, pinned, sections, title, tier));
+    if (empty) empty.card = emptyCard(g.unique ? uniqueHead(g.unique) : { names: [{ text: title, copy: copyName(g.item.label, mode) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
       kind: 'item',
       header: {
-        title: magicOnly ? t(g.item.label, mode) : `${t(g.item.label, mode)} · ${quality}`,
+        // 묶음 제목도 병기 모드에서는 한글만 (사용자 2026-12-20)
+        title: [t(g.item.label, listMode), ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
         ...(tier ? { subtitle: tier } : {}),
         tags: [
           { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
@@ -204,11 +217,25 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
           ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
         ],
       },
-      items: groupHits(g.hits).map((f) => familyItem(g, f, pinned)),
+      items: families.map((x) => x.item),
+      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic') } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
     };
+  }
+
+  /** 카드 머리: 세트·유니크 이름 → 베이스 → 세트·요구 레벨 */
+  function uniqueHead(u: UniqueItemRecord): CardHead {
+    const base = catalog.base(u.baseCode)?.name;
+    return {
+      names: [{ text: t(u.name, mode), copy: copyName(u.name, mode), tone: u.kind }, ...(base ? [{ text: t(base, mode), copy: copyName(base, mode), tone: u.kind }] : [])],
+      details: [...(u.setName ? [`세트: ${t(u.setName, mode)}`] : []), `요구 레벨 ${u.levelReq}`],
+    };
+  }
+  /** 요구 레벨을 카드 머리에 이미 적은 고정 옵션 */
+  function bare({ note: _, ...s }: Section): Section {
+    return s;
   }
 
   /**
@@ -243,12 +270,28 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return [...keys].flatMap((key) => catalog.data.uniques?.find((x) => x.key === key && x.kind === g.quality) ?? []);
   }
 
+  /** 옵션 태그의 색: 바뀌는 아이템 색 → 속성 → 출처 종류 */
+  function tagTone(x: SlotItem, r: SlotRow): Tone {
+    return x.itemColor ? `itemColor.${x.itemColor}` : x.element ? `element.${x.element}` : `slot.${r.slot}`;
+  }
+
+  /** 전체 비교 표의 글자: 병기 모드여도 한글만 — 영문까지 쓰면 칸이 여러 줄로 접힌다 (사용자 2026-12-20). 영문은 정확한 명칭(full)과 용도별 카드에 남는다 */
+  function koreanOnly(source: CardSource, f: HitFamily): CardSource {
+    const ko = fmt.familyLines(f, 'ko');
+    const full = new Map([...source.core, ...source.extras.flat()].map((c) => [c.name, c.full]));
+    const keep = (c: ConditionLine): ConditionLine => ({ ...c, full: full.get(c.name) ?? c.full });
+    const item = ko.core.find((c) => c.item)?.text;
+    return { ...source, ...(item ? { item } : {}), core: ko.core.map(keep), extras: ko.extras.map((x) => x.map(keep)) };
+  }
+
   /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 → 고정 옵션(종류로 찾은 세트·유니크) */
-  function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
+  function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[], groupSections: Section[], groupTitle: string, tier?: string): { item: ResultItem; source: CardSource } {
     const lines = fmt.familyLines(f, mode);
     const coreText = lines.core.map((c) => c.text).join(' + ');
     const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
-    const subtitle = [use ? coreText : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
+    // 목록의 옵션 글자는 비교 표처럼 병기 모드여도 한글만 (사용자 2026-12-20). 아이템 이름은 병기 그대로
+    const listText = mode === 'both' ? [...lines.core.filter((c) => c.item), ...fmt.familyLines(f, 'ko').core.filter((c) => !c.item)].map((c) => c.text).join(' + ') : coreText;
+    const subtitle = [use ? listText : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
     const all = [...(f.root ? [f.root] : []), ...f.variants];
     const bySlot = !BY_SLOT_OFF.has(g.quality);
     const rooted = !!f.root;
@@ -256,7 +299,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       rows.map((r) => ({
         text: slotRowTitle(r, part, rooted),
         tone: `slot.${r.slot}`,
-        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: x.name, tone: x.element ? `element.${x.element}` : `slot.${r.slot}` })),
+        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: x.name, tone: tagTone(x, r) })),
       }));
 
     const detail: Section[] = [];
@@ -273,7 +316,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         text: `${prefix}${x.text}`,
         full: r.label ? `${r.label}: ${x.full}` : x.full,
         copy: x.name,
-        tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
+        tone: tagTone(x, r),
         ...(affix ? { affix } : {}),
       }));
     });
@@ -306,16 +349,31 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     detail.push(...uniques.map(fixedSection));
 
     const n = f.variants.length;
-    return {
+    const itemName = lines.core.find((c) => c.item)?.text;
+    const source: CardSource = { ...(use ? { use } : {}), ...(itemName ? { item: itemName } : {}), core: lines.core, extras: lines.extras, rooted, notes: lines.notes };
+    const typeNotes = pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]);
+    // 세트·유니크 하나면 게임 툴팁처럼 그 아이템의 이름·베이스·고정 옵션. 여러 개면 아이템마다 이름을 제목으로
+    const shown = g.unique ? [g.unique] : uniques;
+    const only = shown.length === 1 ? shown[0]! : undefined;
+    const label = { text: `${use || itemName ? t(g.item.label, mode) : groupTitle}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode) };
+    const named = only ? uniqueHead(only) : { names: [label] };
+    const head: CardHead = use ? { ...named, names: [{ text: use }, ...named.names] } : named;
+    const hasCriteria = lines.core.some((c) => !c.item) || lines.extras.length > 0;
+    const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode) })))
+      // 내 기준이 따로 없으면 제목 없이 바로 옵션 (게임 툴팁처럼)
+      .map(({ title, ...s }): Section => (only && !hasCriteria ? s : { ...s, title: title! }));
+    const item: ResultItem = {
       key: (f.root ?? f.variants[0]!).rule.id,
-      title: use ?? coreText,
+      title: use ?? listText,
       ...(subtitle ? { subtitle } : {}),
       tooltip: lines.core.map((c) => c.full).join(' + '),
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
       accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
+      card: itemCard(source, head, typeNotes, sectionBlocks([...(defense ? [defense] : []), ...fixed])),
       actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }, ...uniques.flatMap((u) => traderieActions(u, traderie, mode, true))],
     };
+    return { item, source: mode === 'both' ? koreanOnly(source, f) : source };
   }
 }
 
@@ -350,7 +408,7 @@ function runewordItem(v: RunewordView, sockets: string, links: Action[]): Result
         ...(b.use && !b.use.includes(v.name) ? { aside: b.use } : {}),
         ...(b.note ? { children: noteLines(b.note).map((text) => ({ text })) } : {}),
       })),
-      empty: `등록된 뼈대 규칙 없음 — ${v.types.join('·')}${v.excluded.length ? `(${v.excluded.join('·')} 제외)` : ''} ${v.sockets}소켓이면 가능`,
+      empty: `${v.types.join('·')}${v.excluded.length ? `(${v.excluded.join('·')} 제외)` : ''} ${v.sockets}소켓이면 가능`,
     },
   ];
   return {

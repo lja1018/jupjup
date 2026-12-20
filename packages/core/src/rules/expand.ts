@@ -8,6 +8,9 @@ export function extraOption(e: RuleExtra): RuleExtraOption {
 /** 펼친 조합 id: 규칙 id + "~" + 묶음 번호.옵션 번호 (1부터) */
 export const extraId = (ruleId: string, group: number, option: number) => `${ruleId}~${group + 1}.${option + 1}`;
 
+/** 펼친 조합이 나온 원래 규칙 id (펼치지 않은 규칙은 자기 id) */
+export const originId = (id: string) => id.replace(/~\d+\.\d+$/, '');
+
 const pick = (...vs: (string | undefined)[]) => {
   const v = vs.find((x) => x !== undefined);
   return v ? v : undefined; // "" = 없음

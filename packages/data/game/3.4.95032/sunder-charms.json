@@ -1,0 +1,64 @@
+[
+  {
+    "id": "c165",
+    "input": "PreCrafted Rotting Fissure",
+    "output": "Crafted Rotting Fissure",
+    "materials": [
+      "r18",
+      "gpg",
+      "xa1"
+    ]
+  },
+  {
+    "id": "c177",
+    "input": "PreCrafted Cold Rupture",
+    "output": "Crafted Cold Rupture",
+    "materials": [
+      "r17",
+      "gpb",
+      "xa2"
+    ]
+  },
+  {
+    "id": "c189",
+    "input": "PreCrafted Crack of the Heavens",
+    "output": "Crafted Crack of the Heavens",
+    "materials": [
+      "r19",
+      "gpy",
+      "xa3"
+    ]
+  },
+  {
+    "id": "c201",
+    "input": "PreCrafted Flame Rift",
+    "output": "Crafted Flame Rift",
+    "materials": [
+      "r16",
+      "gpr",
+      "xa4"
+    ]
+  },
+  {
+    "id": "c213",
+    "input": "PreCrafted Bone Break",
+    "output": "Crafted Bone Break",
+    "materials": [
+      "r21",
+      "gpv",
+      "xa5"
+    ]
+  },
+  {
+    "id": "c225",
+    "input": "PreCrafted Black Cleft",
+    "output": "Crafted Black Cleft",
+    "materials": [
+      "r23",
+      "gpw",
+      "xa3",
+      "xa4",
+      "xa5"
+    ]
+  }
+]

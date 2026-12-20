@@ -99,5 +99,25 @@
     "tier": "B",
     "use": "햄피딘 · 4솟 인내·정의의 손길 / 5솟 소집 재료",
     "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-scepter-vigor-redemption",
+    "target": { "types": ["scep"], "qualities": ["normal"], "bases": ["wsp", "9ws", "7ws"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 115 },
+      { "stat": "item_singleskill", "min": 3, "param": 124 }
+    ],
+    "tier": "B",
+    "use": "유틸용",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "normal-scepter-vigor-cta",
+    "target": { "types": ["scep"], "qualities": ["normal"], "bases": ["wsp", "9ws", "7ws"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 115 }],
+    "sockets": { "min": 5, "max": 5, "orNone": true },
+    "tier": "B",
+    "use": "질딘 · 5솟 소집 재료",
+    "patch": "3.4.95032"
   }
 ]

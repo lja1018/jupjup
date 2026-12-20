@@ -35,6 +35,8 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
+                item-card.ts = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 이름 → 필수 → 선호 → 고정 옵션 → 참고 메모, 게임 문구로 한 줄씩) · compareCard() 용도가 여럿일 때의 '전체 비교' 표. 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark)
+                card-style.ts = 카드 글자 색 CARD_COLOR · 글꼴 저작권 안내 FONT_NOTICE. 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
                 history-screen.ts = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
                 rune-groups.ts = withRuneGroups() 룬으로 찾은 묶음(룬의 방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
                 craft-recipes.ts = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
@@ -42,15 +44,16 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
                 fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
                 defense-screen.ts = defenseScreen() 방어력 계산기 (아이템 하나: 룬워드, 세트·유니크만). 전리품 필터처럼 선택지마다 다음 상태를 담음. 입력 칸 하나 = 검색어 → 베이스 검색 → 베이스 방어력 ("인내 세크" 처럼 룬워드 + 베이스를 한 번에 쓰면 값이 바로). 세트·유니크 검색은 감정과 공용(core quickUniques()). 규칙을 안 씀
+                sunder-charms.ts = sunderCharmGroup() 파괴참 조합법 (재료 + 새로워진 쪽·잠복하는 쪽 옵션, 가치 표시 없음). 검색은 core 의 searchSunderCharms()
                 traderie.ts = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
                 update-notice.ts = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침, 숨긴 규칙(hidden)은 여기서 빠짐 (README 참고)
-apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/AppraiseView.tsx = 검색창 + 결과 목록 | 고른 줄의 상세 (Raycast 와 같은 구성, 데스크톱 전용 정보는 두지 않음), views/ResultCards.tsx = 감정 레이아웃 → 결과 줄·상세 (Tone → CSS 클래스), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
+apps/desktop    Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules), views/AppraiseView.tsx = 검색창 + 이름표 목록 | 고른 이름표의 카드 (Raycast 와 같은 구성, 데스크톱 전용 정보는 두지 않음. 테마와 상관없이 어두운 화면), views/CardView.tsx = 카드 → HTML (누르면 이름 복사), store/ = 개발은 개발 서버·빌드는 번들된 규칙, update/ = 업데이트 구현·알림 줄
 apps/desktop/src-tauri  Tauri 셸. 창 + update.rs (Windows 전용: 받기·서명 검증·설치. tauri.windows.conf 에 plugins.updater 공개 키가 있을 때만 켜짐) + opener 플러그인 (target=_blank 링크를 브라우저로. 여는 주소를 늘리면 capabilities/default.json 에도 허용)
-apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx)·방어력(defense.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List·메타데이터 (Tone → Raycast 색), commit-hangul.ts = 입력이 멈추면 한글 조합을 끝내 첫 클릭이 먹히지 않게 (macOS), render.ts = 상세 마크다운 조립만, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
+apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx)·방어력(defense.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서). appraise.tsx = 명령 진입점 + 감정 레이아웃 → List, card-svg.ts = 카드 → SVG 그림 (글꼴 윤곽선을 opentype.js 로 읽어 그림. Raycast 는 글꼴·색을 못 바꿔서), card.tsx = 카드 그림 마크다운·이름 복사 메뉴, commit-hangul.ts = 입력이 멈추면 한글 조합을 끝내 첫 클릭이 먹히지 않게 (macOS), render.ts = 광패 상세 마크다운 조립, rule-store.ts = 개발은 Node fs·빌드는 번들된 규칙 (scripts/gen-build.mjs dev|release 가 build.generated.ts 로 정함), update-host.ts·unpack.ts·update.tsx = 업데이트 (받아서 풀고 Import Extension 으로 폴더 선택)
 ```
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
@@ -63,7 +66,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 ## 데이터 소스 (D2R, CascView 로 추출)
 
-- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트만 → crafts.json), Gamble·DifficultyLevels(→ gamble.json)
+- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트 → crafts.json, 파괴참 조합법 → sunder-charms.json), Gamble·DifficultyLevels(→ gamble.json)
   - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용
 - 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). 변환한 게임 데이터(`packages/data/game/`)는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게). 원본 raw 는 커밋하지 않는다
 - `data/local/lng/strings/*.json`: koKR/enUS 동시 포함 (item-names, item-runes, item-modifiers, skills …)
@@ -93,6 +96,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 - `display`·`combos` 화면에 보일 짧은 이름 (파레·패캐·앰플 / 올레·쌍패·풀스옵) — 정확한 명칭은 툴팁(데스크톱)·태그 클릭 알림(Raycast)
 - `types`·`bases` 아이템 검색 별칭 (뚜껑·클러 / 아칸·세크갑). 단어 첫 글자 줄임말(콜블·페블)은 자동
 - `uniques`·`sets` 세트·유니크 이름 검색 별칭 (메피장·트랑장 / 트랑 → 세트 전체). 세트 이름·별칭 + 부위(트랑방패·트랑 벨트)는 자동이라 등록하지 않는다. 이름으로 찾으면 그 아이템의 고정 옵션 + 그 아이템 대상 규칙
+- `sunders` 파괴참 검색 별칭 (냉파참·콜드 파괴참). `파괴참` = 6종 전체
 - `runewords` 룬워드 검색 별칭 (죽숨·고뇌). 줄임말(명굴·정손) 자동. 룬워드 검색 결과의 **뼈대** = 규칙 `use` 에 룬워드 이름·별칭이 적힌 규칙
 - 규칙 `use` 에 적힌 이름(상악 벨트·강타장·넉백장)은 등록하지 않아도 검색된다 — `catalog/alias-search.ts` (이름 → 그 규칙만, 없으면 `stats` 의 옵션 은어로)
 - 조건(옵션 은어·`N솟`) + 종류·베이스를 띄어 쓴 검색어(`쌍패 모너크`·`콜블 6솟`·`링 올레`)는 순서와 상관없이 `catalog/combined-search.ts` 가 나눈다 — 다른 검색이 0건일 때만

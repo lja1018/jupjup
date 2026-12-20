@@ -92,8 +92,8 @@ export function officialName(template: string): string {
 /** 발동·충전 문구에서 비어 있는 자리 빼기: "%d%% Chance to cast level %d %s on attack" → "Chance to cast %s on attack". 충전 수는 규칙이 정하지 않아 늘 뺀다 */
 export function trimProcTemplate(template: string, omit: { chance?: boolean; level?: boolean }): string {
   let out = template.replace('%d/%d ', '');
-  if (omit.chance) out = out.replace(/^%d%% /, '');
-  if (omit.level) out = out.replace(/level %d /i, '');
+  if (omit.chance) out = out.replace(/^%d%% /, '').replace('%d%% 확률로 ', '');
+  if (omit.level) out = out.replace(/level %d /i, '').replace('%d 레벨 ', '');
   return out;
 }
 

@@ -1,0 +1,206 @@
+import { CARD_COLOR as COLOR, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
+import { parse, type Font } from 'opentype.js';
+
+/**
+ * 카드(@jupjup/ui-core) → SVG. Raycast 상세는 글꼴·색·배치를 정할 수 없어서 본문을 이미지로 그린다.
+ * 글꼴을 SVG 에 통째로 넣으면 장마다 0.9MB 라, 원본 글꼴 파일에서 글자 윤곽선을 읽어 쓴 글자만 path 로 그린다.
+ */
+
+/** 밝은 테마에서도 게임 상자처럼 검게 (반투명이면 회색으로 뜬다) */
+const BOX = '#020202';
+const BORDER = '#3d3d3d';
+
+const SIZE = 21;
+const HINT_SIZE = 16;
+const LINE = 30;
+const SPACING = 0.3;
+/** 상자 안 여백. 글자가 위로 떠 보여서 위를 더 크게 */
+const PAD = { x: 18, top: 11, bottom: 9 };
+const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있는 큰 표 (폭이 모자라 줄여 그리므로 덜 줄게) */ dense: 14 };
+const FOOTER = { top: 5, bottom: 2 };
+/** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
+const NOTE = { size: 16, line: 23, top: 8, bottom: 1, bullet: '· ' };
+
+/** 원본 글꼴 파일 → 글꼴 */
+export function readFont(file: Uint8Array): Font {
+  return parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
+}
+
+interface Glyph {
+  /** 없으면 글꼴에 없는 글자 (대체 글꼴로 쓴다) */
+  index?: number;
+  char: string;
+  advance: number;
+}
+
+const FALLBACK = "-apple-system,'Apple SD Gothic Neo','Segoe UI','Malgun Gothic',sans-serif";
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const round = (n: number) => Math.round(n * 100) / 100;
+
+export interface CardImage {
+  svg: string;
+  width: number;
+  height: number;
+}
+
+/**
+ * @param width 이미지 폭. 상자는 그 안에서 가운데, 긴 줄은 이 폭에 맞춰 나누고 표가 더 넓으면 전체를 줄인다
+ * @param hint 상자 아래 안내 줄 (플러그인마다 조작이 달라서 밖에서 정한다)
+ */
+export function cardSvg(font: Font, card: Card, width: number, hint?: string): CardImage {
+  const upem = font.unitsPerEm;
+  const ascent = font.ascender;
+  const descent = font.descender;
+
+  const glyphs = (text: string): Glyph[] =>
+    [...text].map((char) => {
+      const index = font.charToGlyphIndex(char);
+      if (index) return { index, char, advance: font.glyphs.get(index).advanceWidth ?? upem };
+      return { char, advance: char === '\u00a0' ? upem * 0.3 : char === '–' ? upem * 0.55 : upem };
+    });
+  const widthOf = (text: string, size = SIZE) => glyphs(text).reduce((w, g) => w + (g.advance * size) / upem + SPACING, 0);
+
+  const used = new Map<number, string>();
+  /** 글자 한 줄. x = 왼쪽, top = 줄의 위 */
+  const draw = (text: string, x: number, top: number, color: string | string[], size = SIZE, line = LINE): string => {
+    const scale = size / upem;
+    const baseline = top + (line - (ascent - descent) * scale) / 2 + ascent * scale;
+    let at = 0;
+    const parts = glyphs(text).map((g, i) => {
+      const own = Array.isArray(color) && color[i] !== color[0] ? ` fill='${color[i]}'` : '';
+      const px = Math.round(at);
+      at += g.advance + SPACING / scale;
+      if (g.index === undefined) return g.char.trim() ? `<text x='${px}'${own} font-size='${upem}' font-family="${FALLBACK}" textLength='${g.advance}' lengthAdjust='spacingAndGlyphs'>${escape(g.char)}</text>` : '';
+      if (!used.has(g.index)) used.set(g.index, font.glyphs.get(g.index).getPath(0, 0, upem).toPathData(0));
+      return used.get(g.index) ? `<use href='#g${g.index}' x='${px}'${own}/>` : '';
+    });
+    return `<g transform='translate(${round(x)},${round(baseline)})scale(${scale})' fill='${Array.isArray(color) ? color[0] : color}'>${parts.join('')}</g>`;
+  };
+
+  /** 낱말 단위로 줄 나누기. 한 낱말이 폭을 넘으면 글자 단위로 */
+  const wrap = (words: string[], max: number, size = SIZE): string[] => {
+    const out: string[] = [];
+    let line = '';
+    for (const word of words) {
+      const next = line ? `${line} ${word}` : word;
+      if (widthOf(next, size) <= max) {
+        line = next;
+        continue;
+      }
+      if (line) out.push(line);
+      line = '';
+      for (const ch of word) {
+        if (line && widthOf(line + ch, size) > max) {
+          out.push(line);
+          line = '';
+        }
+        line += ch;
+      }
+    }
+    if (line) out.push(line);
+    return out;
+  };
+
+  // 표 폭 먼저: 표는 줄을 나누지 않고, 넘치면 전체를 줄인다
+  const tables = card.blocks.flatMap((b) => {
+    if (b.kind !== 'table') return [];
+    const rows = [...(b.head ? [b.head.map((text) => ({ text, tone: 'hint' as const }))] : []), ...b.rows];
+    const cols = Array.from({ length: Math.max(...rows.map((r) => r.length)) }, (_, i) => Math.max(0, ...rows.map((r) => widthOf(r[i]?.text ?? ''))));
+    const starts = cols.map((_, i) => cols.slice(0, i).reduce((x, w, j) => x + w + (b.head ? TABLE.dense : j ? TABLE.gap : TABLE.useGap), 0));
+    return [{ block: b, rows, starts, width: starts.at(-1)! + cols.at(-1)! }];
+  });
+  const tableWidth = Math.max(0, ...tables.map((x) => x.width));
+  const room = Math.max(width - 2 * PAD.x - 2, tableWidth);
+
+  const body: string[] = [];
+  const placed: { text: string; tone: CardTone; top: number; size: number; colors?: string[] }[] = [];
+  let y = PAD.top;
+  let inner = tableWidth;
+  const center = (text: string, tone: CardTone, colors?: string[]) => {
+    placed.push({ text, tone, top: y, size: SIZE, ...(colors ? { colors } : {}) });
+    inner = Math.max(inner, widthOf(text));
+    y += LINE;
+  };
+  const notesAt: { text: string; first: boolean; top: number }[] = [];
+  const rules: number[] = [];
+  const tablesAt: { table: (typeof tables)[number]; top: number }[] = [];
+  for (const b of card.blocks) {
+    if (b.kind === 'line') {
+      // 조각마다 색이 다르면 나눈 줄의 글자에 원래 색을 다시 붙인다 (줄을 나누며 빠지는 것은 공백뿐)
+      const chars = b.line.spans?.flatMap((s) => [...s.text].filter((c) => c !== ' ').map(() => COLOR[s.tone]));
+      let at = 0;
+      for (const text of wrap(b.line.text.split(' '), room)) center(text, b.line.tone, chars && [...text].map((c) => (c === ' ' ? COLOR[b.line.tone] : chars[at++]!)));
+    } else if (b.kind === 'flow') flowLines(b.items, tableWidth ? Math.max(Math.min(room, tableWidth), 280) : room, b.sep ?? ', ').forEach((text) => center(text, b.items[0]!.tone));
+    else if (b.kind === 'notes') {
+      if (y > PAD.top) {
+        y += PAD.bottom;
+        rules.push(y);
+        y += 1 + NOTE.top;
+      }
+      const indent = widthOf(NOTE.bullet, NOTE.size);
+      for (const item of b.items)
+        wrap(item.split(' '), room - indent, NOTE.size).forEach((text, i) => {
+          notesAt.push({ text, first: i === 0, top: y });
+          inner = Math.max(inner, indent + widthOf(text, NOTE.size));
+          y += NOTE.line;
+        });
+      y += NOTE.bottom;
+    } else {
+      const table = tables.find((x) => x.block === b)!;
+      y += TABLE.top;
+      tablesAt.push({ table, top: y });
+      y += table.rows.length * LINE + TABLE.bottom;
+    }
+  }
+  y += PAD.bottom;
+  if (hint) {
+    rules.push(y);
+    placed.push({ text: hint, tone: 'hint', top: y + 1 + FOOTER.top, size: HINT_SIZE });
+    inner = Math.max(inner, widthOf(hint, HINT_SIZE));
+    y += 1 + FOOTER.top + LINE + FOOTER.bottom;
+  }
+
+  /** 이어 쓰는 목록: 항목 중간에서 줄을 나누지 않는다 */
+  function flowLines(items: CardLine[], max: number, sep: string): string[] {
+    const out: string[] = [];
+    for (const { text } of items) {
+      const last = out.at(-1);
+      if (last !== undefined && widthOf(`${last}${sep}${text}`) <= max) out[out.length - 1] = `${last}${sep}${text}`;
+      else {
+        // 재료의 "+" 는 줄이 바뀌어도 이어지는 것이 보이게 남긴다
+        if (last !== undefined && sep.trim() === '+') out[out.length - 1] = `${last} +`;
+        out.push(text);
+      }
+    }
+    return out;
+  }
+
+  const box = inner + 2 * PAD.x + 2;
+  const canvas = Math.max(width, box);
+  const left = (canvas - box) / 2;
+  for (const p of placed) body.push(draw(p.text, (canvas - widthOf(p.text, p.size)) / 2, p.top, p.colors ?? COLOR[p.tone], p.size));
+  for (const { table, top } of tablesAt) {
+    const x0 = (canvas - table.width) / 2;
+    table.rows.forEach((r, i) => r.forEach((c, j) => c.text && body.push(draw(c.text, x0 + table.starts[j]!, top + i * LINE, COLOR[c.tone]))));
+  }
+  for (const n of notesAt) {
+    const x = left + 1 + PAD.x;
+    if (n.first) body.push(draw(NOTE.bullet, x, n.top, COLOR.hint, NOTE.size, NOTE.line));
+    body.push(draw(n.text, x + widthOf(NOTE.bullet, NOTE.size), n.top, COLOR.hint, NOTE.size, NOTE.line));
+  }
+  const height = y + 1;
+  const scale = width / canvas;
+  const defs = [...used].filter(([, d]) => d).map(([i, d]) => `<path id='g${i}' d='${d}'/>`);
+  const svg = [
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${round(height * scale)}' viewBox='0 0 ${round(canvas)} ${round(height)}'>`,
+    `<defs>${defs.join('')}</defs>`,
+    `<rect x='${round(left) + 0.5}' y='0.5' width='${round(box) - 1}' height='${round(height) - 1}' fill='${BOX}' stroke='${BORDER}'/>`,
+    ...rules.map((at) => `<path d='M${round(left)},${round(at) + 0.5}h${round(box)}' stroke='${BORDER}'/>`),
+    ...body,
+    '</svg>',
+  ].join('');
+  return { svg, width, height: round(height * scale) };
+}
+
+/** 마크다운 이미지 주소로 쓸 수 있게: 공백·괄호·꺾쇠 등만 바꿔서 base64 보다 작다 */
+export const svgDataUri = (svg: string) => `data:image/svg+xml,${svg.replace(/[%#<>"()&\\\s]|[^\x20-\x7e]/gu, (c) => (c === '(' ? '%28' : c === ')' ? '%29' : encodeURIComponent(c)))}`;

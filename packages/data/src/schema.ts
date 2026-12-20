@@ -341,6 +341,18 @@ export interface CraftRecipeRecord {
   lastLadderSeason?: number;
 }
 
+/** game/<patch>/sunder-charms.json — CubeMain.txt 중 파괴참 조합법 (잠복하는 … → 새로워진 …) */
+export interface SunderCharmRecord {
+  /** c<행번호> */
+  id: string;
+  /** 첫 재료 = 잠복하는 파괴참 (UniqueItemRecord.key) */
+  input: string;
+  /** 결과 = 새로워진 파괴참 (UniqueItemRecord.key) */
+  output: string;
+  /** 나머지 재료의 베이스 코드 (룬, 보석, 세계석 조각) */
+  materials: string[];
+}
+
 /** DifficultyLevels.txt 의 Gamble* 열 (원본 값) */
 export interface GambleOdds {
   difficulty: string;
@@ -374,6 +386,7 @@ export interface Dataset {
   runewords: RunewordRecord[];
   runes: RuneRecord[];
   crafts: CraftRecipeRecord[];
+  sunderCharms: SunderCharmRecord[];
   gamble: GambleRecord;
   strings: StringsRecord;
 }
@@ -394,6 +407,7 @@ export const DATASET_FILES = {
   runewords: 'runewords.json',
   runes: 'runes.json',
   crafts: 'crafts.json',
+  sunderCharms: 'sunder-charms.json',
   gamble: 'gamble.json',
   strings: 'strings.json',
 } as const satisfies Record<keyof Dataset, string>;

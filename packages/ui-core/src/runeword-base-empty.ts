@@ -15,7 +15,4 @@ export function runewordMissEmpty(catalog: Catalog, { runeword, item, reason }: 
 }
 
 /** 만들 수는 있지만 그 베이스에 이 룬워드로 적어 둔 규칙이 없을 때 ("인내 콜블") */
-export const NO_RUNEWORD_RULE: Pick<EmptyState, 'title' | 'description'> = {
-  title: '이 룬워드로 등록된 규칙 없음',
-  description: '만들 수는 있지만, 이 아이템에 이 룬워드 용도로 등록된 규칙이 없습니다.',
-};
+export const NO_RUNEWORD_RULE = '이 룬워드를 만들 수 있는 베이스';

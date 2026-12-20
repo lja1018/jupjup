@@ -58,6 +58,25 @@ describe('rule conditions', () => {
     expect(sup.hits.flatMap((h) => fmt.ruleConditions(h.rule, 'ko', h.check)).map((c) => c.text)).toContain('증뎀 15');
     expect(fmt.formatCondition({ stat: 'firemaxdam', min: 1, colored: true }, 'ko', true)).toBe('파뎀 (색 변경)');
   });
+  it('함성검: 색 조건 옆에 그 접미사의 색 이름', () => {
+    const look = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-2os~') && r.wanted.some((w) => w.colored));
+    const line = (mode: 'ko' | 'en') => look.map((r) => fmt.ruleConditions(r, mode)[1]!.text);
+    expect(line('ko')).toEqual([
+      '라흡 (Crystal Red)', '마흡 (Crystal Red)', '힘 (Dark Gold)',
+      '적중 시 번개 파장 (Crystal Blue)', '공격 시 얼음살 (Light Blue)', '공격 시 번개 (Crystal Blue)',
+      '맥뎀 (Black)', '민뎀 (Black)', '파뎀 (Dark Red)', '콜뎀 (Dark Blue)', '독뎀 (Dark Green)', '라뎀 (Dark Yellow)',
+    ]);
+    expect(line('en')).toContain('Maximum Fire Damage (Dark Red)');
+    // 공속 40 은 함성검에만 색 이름 (사용자 2026-12-20)
+    const ias = (id: string) => fmt.ruleConditions(userRules.find((r) => r.id === id)!, 'ko').map((l) => l.text);
+    expect(ias('magic-sword-3warcry-ias40')).toContain('공속 40 (Dark Yellow)');
+    expect(ias('magic-melee-ed300-ias40')).toContain('공속 40');
+    // '매직 검' 에서도 일반 공속 40 묶음이 아니라 함성검 묶음에 들어간다
+    const fams = groupHits(quickAppraise(catalog, userRules, '매직 검').groups[0]!.hits);
+    const fam = fams.find((f) => f.variants.some((h) => h.rule.id === 'magic-sword-3warcry-ias40'))!;
+    expect(fam.variants.every((h) => h.rule.id.startsWith('magic-sword-3warcry-'))).toBe(true);
+    expect(fmt.ruleConditions(look[0]!, 'ko')[1]!.full).toContain('(Crystal Red)');
+  });
 });
 
 describe('condition wording', () => {

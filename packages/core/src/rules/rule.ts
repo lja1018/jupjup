@@ -32,7 +32,7 @@ export interface ModCondition {
   min?: number;
   max?: number;
   param?: string | number;
-  /** 아이템 색을 바꾸는 접사(transformcolor)로 붙어야 인정 — 룩용 */
+  /** 아이템 색을 바꾸는 접사(transformcolor)로 붙어야 인정 — 룩용. 색 이름은 적지 않는다 (접사 데이터에서 구해 표시) */
   colored?: true;
   /** 으뜸(퍼펙트) 수치 — 판정에는 쓰지 않고 표시만. 판단은 사용자 (min 은 "붙기만 하면") */
   best?: number;
