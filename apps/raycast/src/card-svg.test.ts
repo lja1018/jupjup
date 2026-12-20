@@ -38,3 +38,22 @@ it('마크다운 이미지 주소: 공백·괄호 없이, 풀면 원래 SVG', ()
   expect(uri).not.toMatch(/[\s()<>"]/);
   expect(decodeURIComponent(uri.slice(uri.indexOf(',') + 1))).toBe(svg);
 });
+
+it('아이템 그림: 이름 위 가운데에 넣고, 파일이 없으면 자리도 두지 않는다', () => {
+  const named: Card = { blocks: [line('샤코')] };
+  const card: Card = { blocks: [{ kind: 'image', images: [{ id: 'cap', w: 2, h: 2 }] }, ...named.blocks] };
+  const { svg, height } = cardSvg(font, card, 432, undefined, (x) => `data:image/png;base64,${x.id}`);
+  expect(svg).toContain("<image x='168' y='14' width='96' height='96' href='data:image/png;base64,cap'/>");
+  const rings: Card = { blocks: [{ kind: 'image', images: ['a', 'b'].map((id) => ({ id, w: 1, h: 1 })) }] };
+  expect([...cardSvg(font, rings, 432, undefined, (x) => x.id).svg.matchAll(/<image x='([\d.]+)'/g)].map((m) => m[1])).toEqual(['164', '219']);
+  expect(height).toBeGreaterThan(heightOf(named) + 96);
+  expect(cardSvg(font, card, 432, undefined, () => undefined)).toEqual(cardSvg(font, named, 432));
+});
+
+it("'다음 중 하나' 묶음: 제목을 단 상자 하나로 감싸고, 줄이 바뀌어도 상자는 하나", () => {
+  const choice = (n: number): Card => ({ blocks: [{ kind: 'choice', title: '다음 중 하나', items: Array.from({ length: n }, () => ({ text: '번개 저항 (11)', tone: 'required' as const })) }] });
+  const boxes = (card: Card) => [...cardSvg(font, card, 432).svg.matchAll(/<rect [^>]*height='([\d.]+)' rx='4'/g)].map((m) => Number(m[1]));
+  expect(boxes(choice(1))).toHaveLength(1);
+  expect(boxes(choice(9))).toHaveLength(1);
+  expect(boxes(choice(9))[0]).toBeGreaterThan(boxes(choice(1))[0]! + 30);
+});

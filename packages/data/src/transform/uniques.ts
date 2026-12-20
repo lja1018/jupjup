@@ -44,6 +44,8 @@ export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['ki
       spawnable: bool(row, 'spawnable') && !bool(row, 'disabled'),
       mods,
     };
+    const invColor = optStr(row, 'invtransform');
+    if (invColor) rec.invColor = invColor;
     if (kind === 'set') {
       const setKey = str(row, 'set');
       if (setKey) {

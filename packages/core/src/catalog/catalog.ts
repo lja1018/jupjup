@@ -13,7 +13,7 @@ import type { LocalizedText } from '../i18n/text';
 import type { Slot } from '../model/item';
 
 /** 카탈로그가 필요로 하는 게임 데이터 (packages/data/game) (meta 는 선택) */
-export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'itemSkills' | 'skillTabs' | 'uniques' | 'runewords' | 'runes' | 'crafts' | 'sunderCharms' | 'gamble'> & {
+export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'itemSkills' | 'skillTabs' | 'uniques' | 'runewords' | 'runes' | 'crafts' | 'sunderCharms' | 'gamble' | 'itemImages'> & {
   uniques?: Dataset['uniques'];
   runewords?: Dataset['runewords'];
   runes?: Dataset['runes'];
@@ -24,6 +24,7 @@ export type CatalogData = Omit<Dataset, 'meta' | 'skills' | 'itemSkills' | 'skil
   crafts?: Dataset['crafts'];
   sunderCharms?: Dataset['sunderCharms'];
   gamble?: Dataset['gamble'];
+  itemImages?: Dataset['itemImages'];
 };
 
 /** 클래스 트리 스킬은 classCode 가 있고, 아이템 옵션 전용 스킬은 없다 */

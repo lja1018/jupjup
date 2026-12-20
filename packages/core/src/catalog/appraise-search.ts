@@ -6,6 +6,7 @@ import { searchCraftRecipes, type CraftSearchResult } from './craft-search';
 import { parseKeywords, quickAppraise, type QuickGroup, type QuickResult } from './quick';
 import { searchRunes, type RuneSearchResult } from './rune-search';
 import { searchRunewords } from './runewords';
+import { uniqueCanBeEthereal } from './defense';
 import { searchSunderCharms, type SunderSearchResult } from './sunder-charms';
 
 /** 감정 화면이 쓰는 검색 전부 (아이템·룬워드·룬·크래프트 조합법·파괴참 조합법) */
@@ -22,13 +23,20 @@ export interface AppraiseSearch {
   notFound: boolean;
 }
 
+/** "에테 콜블" 에 에테가 될 수 없는 세트·유니크(한아비: 파괴 불가)는 보이지 않는다. 그것만 찾았으면("에테 한아비") 그대로 둔다 */
+function dropNeverEthereal(catalog: Catalog, found: QuickResult): QuickResult {
+  if (!found.query.ethereal) return found;
+  const groups = found.groups.filter((g) => !g.unique || uniqueCanBeEthereal(catalog, g.unique));
+  return groups.length ? { ...found, groups } : found;
+}
+
 function searchOnce(catalog: Catalog, rules: Rule[], input: string): AppraiseSearch {
   const crafts = searchCraftRecipes(catalog, input);
   // "블러드 ㅂㅌ" 처럼 계열 이름 + 초성 부위로 조합법을 찾았으면 그것만. 초성이 섞인 이름("블러드 스피릿")까지 덧붙이지 않는다
   if (crafts.exact && crafts.recipes.length && isMixedChoseong(input)) {
     return { input, quick: { query: parseKeywords(input), items: [], groups: [] }, runewords: [], crafts, sunders: { charms: [], exact: false }, notFound: false };
   }
-  const found = quickAppraise(catalog, rules, input);
+  const found = dropNeverEthereal(catalog, quickAppraise(catalog, rules, input));
   const named = searchSunderCharms(catalog, input);
   // 파괴참은 조합법 쪽에 옵션까지 있으므로, 규칙 없는 '잠복하는 …' 유니크 묶음은 겹쳐 보이지 않게 뺀다
   const isSunder = (g: QuickGroup) => !g.ruleCount && named.charms.some((c) => c.latent === g.unique);

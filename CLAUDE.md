@@ -21,6 +21,7 @@ packages/core   순수 TS. DOM/브라우저/Tauri/Node API 금지 (Raycast·웹�
                            defense.ts = runewordDefense()(룬워드 방어력: 룬 자체 옵션·에테·상급 방상)·runewordArmorBases(). 세트·유니크는 uniques.ts 의 uniqueDefense()
                            appraise-search.ts = searchAppraise()(감정 화면의 검색 전부: 아이템·룬워드·조합법. 0건일 때만 앞뒤 문장 부호를 떼고 다시) · suggest.ts = suggestQueries()(0건일 때 비슷한 이름 제안: 오타·영문 자판. 글자 도구는 i18n/typo.ts)
                            rune-search.ts = searchRunes() 룬 이름·초성·코드 → 룬 + 그 룬이 (모두) 들어가는 룬워드. 정식 이름 전체 일치만
+                           item-images.ts = uniqueImages()·baseImages()·typeImages() 카드에 넣을 아이템 그림 (세트·유니크 = 전용, 베이스 = 베이스 그림, 반지·목걸이·부적·주얼 = 무작위로 나오는 모습 전부 나란히, 전용 그림이 없는 세트·유니크도. 그 밖의 종류·룬워드는 없음) · image-tint.ts = tintPng() 유니크·접사 색을 보여 줄 때 입힘 (게임 HD 셰이더와 같은 계산, 색표 PNG 의 색표만 바꿈). 매직의 색은 satisfy.ts requiredAffixColor() (접미사 색 먼저)
                 rules/   = (규칙 use = 용도·별칭, note = 조건 외 참고만) parseRules()(zod 형태 검증) · validateRules()(카탈로그 대조) · statLabel()/searchStats()(한글 이름·별칭)
                            bundle.ts = 릴리스에 넣는 규칙 묶음 (bundledRuleStore() = 읽기 전용)
                 update/  = 앱 업데이트 공통 로직: checkForUpdate(UpdateHost) (하루 한 번·건너뛰기·실패하면 조용히) · checkForUpdateNow() ('업데이트 확인' 버튼 — 바로 묻고 결과를 항상 알림) · 저장소 주소는 source.json 한 곳 (비면 확인 안 함, Rust 도 같은 파일을 읽음)
@@ -35,8 +36,8 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
-                item-card.ts = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 이름 → 필수 → 선호 → 고정 옵션 → 참고 메모, 게임 문구로 한 줄씩) · compareCard() 용도가 여럿일 때의 '전체 비교' 표. 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark)
-                card-style.ts = 카드 글자 색 CARD_COLOR · 글꼴 저작권 안내 FONT_NOTICE. 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
+                item-card.ts = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 그림 → 이름 → 필수 → 선호 → 고정 옵션 → 참고 메모, 게임 문구로 한 줄씩. '다음 중 하나' 후보만은 은어로 이어 씀 — 파괴참·무작위 옵션 유니크의 묶음도) · compareCard() 용도가 여럿일 때의 '전체 비교' 표. 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark)
+                card-style.ts = 카드 글자 색 CARD_COLOR · 아이템 그림 크기 imageSize()·에테리얼 투명도 ETHEREAL_OPACITY·저작권 안내 IMAGE_NOTICE · 글꼴 저작권 안내 FONT_NOTICE. 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
                 history-screen.ts = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
                 rune-groups.ts = withRuneGroups() 룬으로 찾은 묶음(룬의 방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
                 craft-recipes.ts = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
@@ -44,10 +45,11 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
                 fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
                 defense-screen.ts = defenseScreen() 방어력 계산기 (아이템 하나: 룬워드, 세트·유니크만). 전리품 필터처럼 선택지마다 다음 상태를 담음. 입력 칸 하나 = 검색어 → 베이스 검색 → 베이스 방어력 ("인내 세크" 처럼 룬워드 + 베이스를 한 번에 쓰면 값이 바로). 세트·유니크 검색은 감정과 공용(core quickUniques()). 규칙을 안 씀
-                sunder-charms.ts = sunderCharmGroup() 파괴참 조합법 (재료 + 새로워진 쪽·잠복하는 쪽 옵션, 가치 표시 없음). 검색은 core 의 searchSunderCharms()
+                sunder-charms.ts = sunderCharmGroup() 파괴참 (새로워진 것 = 재료 + 옵션, 잠복하는 것 = 옵션을 따로 한 항목씩, 가치 표시 없음). 검색은 core 의 searchSunderCharms()
                 traderie.ts = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
                 update-notice.ts = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
+                raw/<patch>/hd → scripts/build-images.ts → images/*.png (커밋. 원래 색 하나씩만 — 색 입힌 그림은 저장하지 않는다. 아이템 그림은 이 폴더에만 두고, 파일이 없어도 앱은 글자만으로 동작해야 한다). 아이템 → 그림 연결과 색 값은 game/<patch>/item-images.json
                 src/ = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 packages/rules  규칙 원본 JSON — <등급>/<부위>.json (예: magic/dagger.json). 배치는 core/rules/files.ts 의 ruleFilePath()
                 규칙 = 필수(wanted) + 순위별 추가 옵션 묶음(extras: [{tier, any:[…]}]) — 조합마다 규칙을 따로 쓰지 않는다. 판정 때 expandRules() 가 펼침, 숨긴 규칙(hidden)은 여기서 빠짐 (README 참고)
@@ -69,6 +71,8 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 - `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트 → crafts.json, 파괴참 조합법 → sunder-charms.json), Gamble·DifficultyLevels(→ gamble.json)
   - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용
 - 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). 변환한 게임 데이터(`packages/data/game/`)는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게). 원본 raw 는 커밋하지 않는다
+- `data/hd/items/{items,uniques,sets}.json` + `data/hd/global/ui/items/**/*.sprite`: 아이템 그림 (→ item-images.json, images/)
+- `data/global/ui/layouts/globaldatahd.json`: 유니크·접사가 그림에 입히는 색 값, 에테리얼 투명도 (→ item-images.json 의 coloring)
 - `data/local/lng/strings/*.json`: koKR/enUS 동시 포함 (item-names, item-runes, item-modifiers, skills …)
 - 옵션 문구는 `item-modifiers.json` **템플릿으로 보관** (스크린샷 감정 시 역매칭에 재사용)
 - 패치 버전별로 데이터 관리. 룬워드는 래더 전용 여부/추가 패치 필드 보존.
@@ -138,4 +142,5 @@ pnpm test        # vitest (packages/*/src/**/*.test.ts)
 pnpm typecheck
 pnpm build
 pnpm --filter @jupjup/data build:data   # raw → game (패치 지정: -- 3.4.95032)
+pnpm --filter @jupjup/data build:images -- 3.4.95032   # raw 의 아이템 그림 → images (build:data 다음에)
 ```

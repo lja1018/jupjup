@@ -60,7 +60,7 @@ export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: Disp
     const title = [family && t(CRAFT_FAMILY_NAMES[family], mode), slot && t(typeName(slot), mode)].filter(Boolean).join(' ');
     const materialText = materials.map((x) => x.text).join(' + ');
     const detail: Section[] = [
-      { role: 'name', rows: [{ text: '조합법', value: title, copy: [family && copyName(CRAFT_FAMILY_NAMES[family], mode), slot && copyName(typeName(slot), mode)].filter(Boolean).join(' ') }] },
+      { role: 'name', rows: [{ text: '조합법', value: title, copy: [family && copyName(CRAFT_FAMILY_NAMES[family], mode), slot && copyName(typeName(slot), mode)].filter(Boolean).join(' '), tone: 'quality.crafted' }] },
       { role: 'materials', rows },
       { role: 'fixed', title: '고정 옵션', look: 'tooltip', rows: tooltip.optionLines(splitPicks(craftMods(catalog, recipe).map((m) => m.mod)), mode).map(tooltipRow) },
     ];

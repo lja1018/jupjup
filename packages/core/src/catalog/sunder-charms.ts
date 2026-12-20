@@ -42,6 +42,8 @@ export interface SunderSearchResult {
   charms: SunderCharm[];
   /** 이름·별칭을 다 썼는지 (파괴참을 찾는 것이 분명함 → 화면 맨 앞) */
   exact: boolean;
+  /** 검색어가 한쪽 이름만 가리킬 때 ("잠복하는 추위의 파열"). 없으면 둘 다 */
+  only?: 'latent' | 'renewed';
 }
 
 /** 띄어 쓴 낱말의 순서를 무시한 값 ("파괴참 콜드" = "콜드 파괴참") */
@@ -49,10 +51,16 @@ const anyOrder = (text: string) => text.trim().split(/\s+/).map(squash).sort().j
 
 export function searchSunderCharms(catalog: Catalog, input: string): SunderSearchResult {
   const found = searchText(catalog, input);
-  if (found.charms.length) return found;
+  if (found.charms.length) return { ...found, ...onlySide(found.charms, input) };
   // "유니크 파괴참". 그 밖의 등급 낱말은 떼지 않는다 — "매직 파괴참" 의 매직은 속성이다
   const { quality, text } = parseKeywords(input);
   return quality === 'unique' ? searchText(catalog, text) : found;
+}
+
+function onlySide(charms: SunderCharm[], input: string): Pick<SunderSearchResult, 'only'> {
+  const latent = charms.some((c) => matchesQuery(c.latent.name, input));
+  const renewed = charms.some((c) => matchesQuery(c.renewed.name, input));
+  return latent === renewed ? {} : { only: latent ? 'latent' : 'renewed' };
 }
 
 function searchText(catalog: Catalog, input: string): SunderSearchResult {

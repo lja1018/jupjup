@@ -7,6 +7,8 @@ export * from './rules/expand';
 export * from './rules/json-format';
 export * from './catalog/catalog';
 export * from './catalog/item-level';
+export * from './catalog/item-images';
+export * from './catalog/image-tint';
 export * from './catalog/properties';
 export * from './catalog/possible';
 export * from './rules/schema';
