@@ -416,9 +416,11 @@ describe('normal quality (노멀·상급)', () => {
     const extras = (id: string) => pk.filter((r) => r.id.startsWith(`${id}~`)).map((r) => r.wanted.at(-1)).map((w) => `${w!.param}:${w!.min}`);
     expect(extras('normal-claw-3os-pk-mb')).toEqual(['271:1', '263:1', '279:3', '277:1']);
     expect(extras('normal-claw-3os-pk-mb-ls')).toEqual(['263:1', '279:1']);
+    expect(extras('normal-claw-3os-pk-mb-wb')).toEqual(['279:1']);
     expect(extras('normal-claw-3os-pk-fade')).toEqual(['278:1']);
     for (const r of pk) {
       expect(r.sockets, r.id).toEqual({ min: 3, max: 3 });
+      expect(r.note, r.id).toContain('증어레가 붙으면 오히려 인기 없음');
       for (const baseCode of ['9tw', '7tw']) expect(checkRule(catalog, r, { baseCode, quality: 'normal' }).ok, r.id).toBe(true);
       expect(checkRule(catalog, r, { baseCode: '7ar', quality: 'normal' }), r.id).toMatchObject({ ok: false, targetReason: 'excluded' });
     }

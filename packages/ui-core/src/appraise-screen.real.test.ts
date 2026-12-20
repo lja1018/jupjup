@@ -518,14 +518,21 @@ describe('PK 클러 베이스 (사용자 2026-12-20)', () => {
     expect(rows('PK 클러')).toEqual([
       ['PK · 혼돈', ['번개 파수기', '무기 막기', '그림자 달인 3+', '칼날 방패']],
       ['PK 트랩씬 · 혼돈', ['무기 막기', '그림자 달인']],
+      ['PK 무기막기 · 혼돈', ['그림자 달인']],
       ['PK 버프 · 역병', ['맹독']],
     ]);
     expect(rows('혼돈 클러')[0]).toEqual(['혼돈', ['번개 파수기', '무기 막기', '칼날 방패']]);
+  });
+  it('증어레 참고 문구는 PK 줄마다 한 번만', () => {
+    for (const i of screen('PK 클러').groups.find((g) => g.header.title.endsWith('· 노멀'))!.items) {
+      const notes = JSON.stringify(section(i.detail, 'notes'));
+      expect(notes.split('증어레가 붙으면').length - 1, i.title).toBe(1);
+    }
   });
   it('수웨이야에는 혼돈만, 탤런에는 PK 도', () => {
     const titles = (q: string) => rows(q).map(([title]) => title as string);
     expect(titles('노멀 수웨이야')).toContain('혼돈');
     expect(titles('노멀 수웨이야').filter((x) => x.includes('PK'))).toEqual([]);
-    for (const q of ['노멀 그레이터 탤런', '노멀 루닉 탤런']) expect(titles(q).filter((x) => x.includes('PK')), q).toHaveLength(3);
+    for (const q of ['노멀 그레이터 탤런', '노멀 루닉 탤런']) expect(titles(q).filter((x) => x.includes('PK')), q).toHaveLength(4);
   });
 });
