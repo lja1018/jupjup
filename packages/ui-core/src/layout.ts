@@ -15,6 +15,8 @@ export type Tone =
   | `slot.${ConditionSlot | 'combo' | 'other' | 'all'}`
   /** 속성 옵션 (파레·콜레·올레·피·마나 …) — 출처 색보다 우선 */
   | `element.${Element}`
+  /** 색이 바뀌는 옵션의 아이템 색 (transformcolor 코드, 예: itemColor.dred) — 속성 색보다 우선. 실제 색은 ITEM_COLOR */
+  | `itemColor.${string}`
   /** 아이템 이름 (강조) */
   | 'name'
   | 'rune'

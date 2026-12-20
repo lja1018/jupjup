@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
+import { COLOR_LABEL, ITEM_COLOR } from './format';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -181,6 +182,19 @@ describe('rule families', () => {
     const g = itemGroup(screen('레어 반지').groups);
     const tags = g.items.flatMap((i) => i.detail.flatMap((s) => s.rows.flatMap((r) => r.tags ?? [])));
     expect(tags.find((x) => x.text === '파레 30')).toMatchObject({ tone: 'element.fire', full: '화염 저항 30 (으뜸)' });
+  });
+  it('함성검: 색이 바뀌는 옵션은 그 색의 태그 (속성 색보다 우선), 나머지는 그대로', () => {
+    const tags = screen('매직 검').groups.flatMap((g) => g.items.flatMap((i) => i.detail.flatMap((s) => s.rows.flatMap((r) => r.tags ?? []))));
+    const tone = (text: string) => tags.find((x) => x.text === text)?.tone;
+    expect(tone('라흡 (Crystal Red)')).toBe('itemColor.cred');
+    expect(tone('파뎀 (Dark Red)')).toBe('itemColor.dred');
+    expect(tone('맥뎀 (Black)')).toBe('itemColor.blac');
+    expect(tone('공속 40 (Dark Yellow)')).toBe('itemColor.dyel');
+    expect(tone('공속 40')).toBe('slot.suffix');
+    expect(tone('내회')).toBe('slot.suffix');
+    // 데이터의 모든 색 코드에 이름과 태그 색이 있다
+    const codes = new Set(catalog.data.affixes.flatMap((a) => a.transformColor ?? []));
+    for (const c of codes) expect([COLOR_LABEL[c], ITEM_COLOR[c]], c).not.toContain(undefined);
   });
   it('세트 헤비 브레이서: matching set item, set name and fixed options as group sections', () => {
     const g = itemGroup(screen('세트 헤비 브레이서').groups);

@@ -1,4 +1,4 @@
-import { QUALITY_COLOR, type Action, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
+import { ITEM_COLOR, QUALITY_COLOR, type Action, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone } from '@jupjup/ui-core';
 import { Copyable } from '../Copyable';
 
 /** 화면 구성(@jupjup/ui-core 레이아웃) → 감정 화면의 결과 줄과 상세. 무엇을 어떤 순서로 보일지는 ui-core 가 정한다 */
@@ -8,8 +8,9 @@ const toneClass = (tone: Tone) => `t-${tone.split('.').at(-1)}`;
 
 function TagChip({ tag }: { tag: Tag }) {
   if (tag.tone.startsWith('quality.')) return <QualityBadge quality={tag.tone.slice('quality.'.length)} text={tag.text} />;
+  const c = tag.tone.startsWith('itemColor.') ? ITEM_COLOR[tag.tone.slice('itemColor.'.length)] : undefined;
   return (
-    <span className={`tagchip ${toneClass(tag.tone)}`} title={tag.full}>
+    <span className={`tagchip ${toneClass(tag.tone)}`} style={c ? ({ '--tone': `light-dark(${c.light}, ${c.dark})` } as React.CSSProperties) : undefined} title={tag.full}>
       {tag.copy ? <Copyable text={tag.copy} full={tag.full}>{tag.text}</Copyable> : tag.text}
       {tag.affix && <small>{tag.affix === 'prefix' ? '접두' : '접미'}</small>}
     </span>

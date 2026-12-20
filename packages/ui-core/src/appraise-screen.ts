@@ -26,14 +26,14 @@ import {
   type TypeNote,
 } from '@jupjup/core';
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
-import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotRow } from './format';
+import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotItem, type SlotRow } from './format';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
-import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag } from './layout';
+import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
 
 export interface AppraiseInput {
   /** 키워드 한 줄 ("매직 모너크", "죽숨") */
@@ -243,6 +243,11 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return [...keys].flatMap((key) => catalog.data.uniques?.find((x) => x.key === key && x.kind === g.quality) ?? []);
   }
 
+  /** 옵션 태그의 색: 바뀌는 아이템 색 → 속성 → 출처 종류 */
+  function tagTone(x: SlotItem, r: SlotRow): Tone {
+    return x.itemColor ? `itemColor.${x.itemColor}` : x.element ? `element.${x.element}` : `slot.${r.slot}`;
+  }
+
   /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 → 고정 옵션(종류로 찾은 세트·유니크) */
   function familyItem(g: QuickGroup, f: HitFamily, pinned: Row[]): ResultItem {
     const lines = fmt.familyLines(f, mode);
@@ -256,7 +261,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       rows.map((r) => ({
         text: slotRowTitle(r, part, rooted),
         tone: `slot.${r.slot}`,
-        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: x.name, tone: x.element ? `element.${x.element}` : `slot.${r.slot}` })),
+        tags: r.items.map((x): Tag => ({ text: x.text, full: x.full, copy: x.name, tone: tagTone(x, r) })),
       }));
 
     const detail: Section[] = [];
@@ -273,7 +278,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         text: `${prefix}${x.text}`,
         full: r.label ? `${r.label}: ${x.full}` : x.full,
         copy: x.name,
-        tone: x.element ? `element.${x.element}` : `slot.${r.slot}`,
+        tone: tagTone(x, r),
         ...(affix ? { affix } : {}),
       }));
     });

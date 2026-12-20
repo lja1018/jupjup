@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Clipboard, Color, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
 import { RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, favoriteToggle, historySections, ITEM_COLOR, languageSwitch, parseDisplayMode, parseTraderieFilter, QUALITY_COLOR, type Action as LayoutAction, type ResultGroup, type ResultItem, type Row, type Section, type Tag, type Tone, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
@@ -48,6 +48,7 @@ function toneColor(tone: Tone): TagColor | undefined {
   const [kind, key = ''] = tone.split('.');
   if (kind === 'quality') return QUALITY_COLOR[key];
   if (kind === 'slot') return SLOT_COLOR[key] ?? Color.SecondaryText;
+  if (kind === 'itemColor') return ITEM_COLOR[key];
   if (kind === 'element') return ELEMENT_COLOR[key];
   return TONE_COLOR[tone];
 }
