@@ -42,6 +42,7 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 gamble-screen.ts = gambleScreen() 도박 정보 (등급 확률 + 사용자가 정한 도박할 아이템 10종). 규칙을 안 쓰는 정보 전용 — 감정 결과에 섞지 않음
                 fcr-screen.ts = fcrScreen() 광패(직업별 필요 패캐) 정보 화면. 데이터는 core/rules/fcr.json (설명은 사용자 글 그대로)
                 defense-screen.ts = defenseScreen() 방어력 계산기 (아이템 하나: 룬워드, 세트·유니크만). 전리품 필터처럼 선택지마다 다음 상태를 담음. 입력 칸 하나 = 검색어 → 베이스 검색 → 베이스 방어력 ("인내 세크" 처럼 룬워드 + 베이스를 한 번에 쓰면 값이 바로). 세트·유니크 검색은 감정과 공용(core quickUniques()). 규칙을 안 씀
+                sunder-charms.ts = sunderCharmGroup() 파괴참 조합법 (재료 + 새로워진 쪽·잠복하는 쪽 옵션, 가치 표시 없음). 검색은 core 의 searchSunderCharms()
                 traderie.ts = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
                 update-notice.ts = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
 packages/data   raw/<patch>/{excel,strings} (gitignore) → scripts/build.ts → game/<patch>/*.json (커밋)
@@ -63,7 +64,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 ## 데이터 소스 (D2R, CascView 로 추출)
 
-- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트만 → crafts.json), Gamble·DifficultyLevels(→ gamble.json)
+- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트 → crafts.json, 파괴참 조합법 → sunder-charms.json), Gamble·DifficultyLevels(→ gamble.json)
   - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용
 - 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). 변환한 게임 데이터(`packages/data/game/`)는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게). 원본 raw 는 커밋하지 않는다
 - `data/local/lng/strings/*.json`: koKR/enUS 동시 포함 (item-names, item-runes, item-modifiers, skills …)
@@ -93,6 +94,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 - `display`·`combos` 화면에 보일 짧은 이름 (파레·패캐·앰플 / 올레·쌍패·풀스옵) — 정확한 명칭은 툴팁(데스크톱)·태그 클릭 알림(Raycast)
 - `types`·`bases` 아이템 검색 별칭 (뚜껑·클러 / 아칸·세크갑). 단어 첫 글자 줄임말(콜블·페블)은 자동
 - `uniques`·`sets` 세트·유니크 이름 검색 별칭 (메피장·트랑장 / 트랑 → 세트 전체). 세트 이름·별칭 + 부위(트랑방패·트랑 벨트)는 자동이라 등록하지 않는다. 이름으로 찾으면 그 아이템의 고정 옵션 + 그 아이템 대상 규칙
+- `sunders` 파괴참 검색 별칭 (냉파참·콜드 파괴참). `파괴참` = 6종 전체
 - `runewords` 룬워드 검색 별칭 (죽숨·고뇌). 줄임말(명굴·정손) 자동. 룬워드 검색 결과의 **뼈대** = 규칙 `use` 에 룬워드 이름·별칭이 적힌 규칙
 - 규칙 `use` 에 적힌 이름(상악 벨트·강타장·넉백장)은 등록하지 않아도 검색된다 — `catalog/alias-search.ts` (이름 → 그 규칙만, 없으면 `stats` 의 옵션 은어로)
 - 조건(옵션 은어·`N솟`) + 종류·베이스를 띄어 쓴 검색어(`쌍패 모너크`·`콜블 6솟`·`링 올레`)는 순서와 상관없이 `catalog/combined-search.ts` 가 나눈다 — 다른 검색이 0건일 때만

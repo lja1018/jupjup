@@ -31,6 +31,7 @@ export * from './catalog/rune-search';
 export * from './catalog/defense';
 export * from './catalog/crafts';
 export * from './catalog/craft-search';
+export * from './catalog/sunder-charms';
 export * from './catalog/gamble';
 export * from './catalog/unique-search';
 export * from './catalog/alias-search';

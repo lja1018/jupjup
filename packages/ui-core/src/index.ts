@@ -7,6 +7,7 @@ export * from './layout';
 export * from './copy';
 export * from './appraise-screen';
 export * from './craft-recipes';
+export * from './sunder-charms';
 export * from './rune-groups';
 export * from './tooltip';
 export * from './loot-filter-screen';

@@ -234,6 +234,14 @@
     "Last Wish": ["라스트위시"],
     "Phoenix": ["피닉스"]
   },
+  "sunders": {
+    "PreCrafted Cold Rupture": ["콜드 파괴참", "냉파참"],
+    "PreCrafted Flame Rift": ["파이어 파괴참", "화염 파괴참"],
+    "PreCrafted Crack of the Heavens": ["라이트닝 파괴참", "번파참"],
+    "PreCrafted Rotting Fissure": ["포이즌 파괴참", "독파참"],
+    "PreCrafted Bone Break": ["물리 파괴참", "물파참"],
+    "PreCrafted Black Cleft": ["매직 파괴참", "마파참"]
+  },
   "stats": [
     {"term": "쌍패", "meaning": "'차폐의'(of Deflecting) 접미사 — 막기 20% + 막기 속도 30% (사용자, 2026-12-06)", "stats": [{"stat": "toblock"}, {"stat": "item_fasterblockrate"}]},
     {"term": "쌍패", "meaning": "신발에서는 달려 30 + 패힛 10 (사용자, 2026-12-12)", "stats": [{"stat": "item_fastermovevelocity"}, {"stat": "item_fastergethitrate"}]},

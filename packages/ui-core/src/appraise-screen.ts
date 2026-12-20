@@ -29,6 +29,7 @@ import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type RunewordView, type SlotItem, type SlotRow } from './format';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
+import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { tooltipRow } from './tooltip';
@@ -90,7 +91,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   }
   const fmt = createFormatter(catalog);
   const search = input.search ?? searchAppraise(catalog, rules, query);
-  const { quick, crafts, runes } = search;
+  const { quick, crafts, sunders, runes } = search;
   const runewords = search.runewords.slice(0, 8);
 
   let groups: ResultGroup[] = quick.groups.map(itemGroup);
@@ -102,6 +103,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const first = !!quick.runewordBase || runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
     groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
   }
+  // 파괴참은 이름·별칭을 다 썼으면 맨 앞, 일부만 맞으면 뒤
+  if (sunders.charms.length) groups[sunders.exact ? 'unshift' : 'push'](sunderCharmGroup(catalog, sunders.charms, mode, traderie));
   if (runes) groups = withRuneGroups(catalog, runes, groups, runeword, mode);
 
   const empty: EmptyState | undefined = groups.length

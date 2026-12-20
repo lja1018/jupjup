@@ -11,6 +11,7 @@ import { transformRunes } from './transform/runes.ts';
 import { transformRunewords } from './transform/runewords.ts';
 import { transformItemTypes } from './transform/item-types.ts';
 import { deriveSkillTabs, transformItemSkills, transformSkills } from './transform/skills.ts';
+import { transformSunderCharms } from './transform/sunder-charms.ts';
 import { transformProperties, transformPropertyGroups, transformStats } from './transform/stats.ts';
 import { parseTsv } from './tsv.ts';
 
@@ -94,6 +95,7 @@ export function buildDataset(input: RawInput): Dataset {
   const runes = input.excel.gems === undefined ? [] : transformRunes(t('gems'));
 
   const crafts = input.excel.cubemain === undefined ? [] : transformCrafts(t('cubemain'));
+  const sunderCharms = input.excel.cubemain === undefined ? [] : transformSunderCharms(t('cubemain'), uniques);
   const gamble = transformGamble(
     input.excel.gamble === undefined ? undefined : t('gamble'),
     input.excel.difficultylevels === undefined ? undefined : t('difficultylevels'),
@@ -155,6 +157,9 @@ export function buildDataset(input: RawInput): Dataset {
       else if (!propCodes.has(m.property)) ctx.warn(`crafts: ${c.id} 의 속성 "${m.property}" 없음`);
     }
   }
+  for (const c of sunderCharms) {
+    for (const code of c.materials) if (!baseCodes.has(code)) ctx.warn(`sunderCharms: ${c.id} 의 재료 "${code}" 없음`);
+  }
   for (const r of runes) {
     for (const m of [...r.armorMods, ...r.shieldMods]) {
       if (!propCodes.has(m.property)) ctx.warn(`runes: ${r.code} 의 속성 "${m.property}" 없음`);
@@ -207,6 +212,7 @@ export function buildDataset(input: RawInput): Dataset {
         runewords: runewords.length,
         runes: runes.length,
         crafts: crafts.length,
+        sunderCharms: sunderCharms.length,
         gamble: gamble.baseCodes.length,
         strings: Object.keys(stringsRecord).length,
       },
@@ -225,6 +231,7 @@ export function buildDataset(input: RawInput): Dataset {
     runewords,
     runes,
     crafts,
+    sunderCharms,
     gamble,
     strings: stringsRecord,
   };
