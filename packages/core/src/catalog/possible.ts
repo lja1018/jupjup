@@ -30,7 +30,7 @@ export interface PossibleAffix {
 }
 
 /**
- * 스태프 모드: 클래스 무기(완드, 오브, 단검 등 ItemTypes StaffMods 가 있는 타입)에 접사와 별개로 붙는
+ * 스태프 모드: 클래스 무기(원드, 오브, 단검 등 ItemTypes StaffMods 가 있는 타입)에 접사와 별개로 붙는
  * "클래스 스킬 하나 +1~3" 옵션 (stat item_singleskill, param = 스킬 ID). 최대 3개, 같은 스킬 중복 없음.
  * 생성 규칙은 게임 코드에 있고 데이터 파일에 없다. 커뮤니티의 ilvl→스킬 단계 규칙은
  * 실제 거래 아이템과 맞지 않아 넣지 않았다 (TODO.md) → 클래스 스킬 전체를 후보로 본다.

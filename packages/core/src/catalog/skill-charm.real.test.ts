@@ -31,7 +31,7 @@ describe('기술 부적 검색', () => {
     expect(trees('전투참')).toEqual([9, 12]);
     expect(uses('전투참')).toEqual(['팔라 전투', '바바 전투']);
     // 부적이 아니면 이 뜻으로 읽지 않는다
-    for (const q of ['전투 목걸이', '독 목걸이', '소환 완드', '본 목걸이']) expect(search(q).groups, q).toEqual([]);
+    for (const q of ['전투 목걸이', '독 목걸이', '소환 원드', '본 목걸이']) expect(search(q).groups, q).toEqual([]);
   });
 
   it('독참 → 네크 기술이 아니라 독 피해 부적 (사용자 2026-12-19)', () => {
