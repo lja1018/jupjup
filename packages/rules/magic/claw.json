@@ -1,18 +1,5 @@
 [
   {
-    "id": "magic-claw-sm-fade-venom",
-    "target": { "types": ["h2h2"], "qualities": ["magic"] },
-    "wanted": [
-      { "stat": "item_singleskill", "min": 3, "param": 279 },
-      { "stat": "item_singleskill", "min": 3, "param": 267 },
-      { "stat": "item_singleskill", "min": 3, "param": 278 }
-    ],
-    "sockets": { "min": 2 },
-    "tier": "A",
-    "use": "버프 클러",
-    "patch": "3.4.95032"
-  },
-  {
     "id": "magic-claw-shadow3-fade",
     "target": { "types": ["h2h2"], "qualities": ["magic"] },
     "wanted": [
@@ -21,12 +8,12 @@
     ],
     "tier": "A",
     "use": "버프 클러",
-    "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+    "note": "착용 요구 힘이 낮은 것 선호. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
     "patch": "3.4.95032",
     "extras": [
       {
         "tier": "S",
-        "note": "착용 요구 힘이 낮은 것 선호. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+        "note": "버프 최고 클러. 착용 요구 힘이 낮은 것 선호. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼). 2솟이면 독깎 주얼작으로 맹독 데미지 극대화.",
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 278 },
           { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 278 }], "sockets": { "min": 2 } }
