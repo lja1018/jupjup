@@ -1,8 +1,11 @@
+import type { ItemImage } from '@jupjup/core';
 import type { CardTone } from './layout';
 
 /** 카드 글자 색 (사용자 2026-12-20 확정). 게임처럼 늘 검은 상자 위에 그려서 밝은 테마용 색은 없다 */
 export const CARD_COLOR: Record<CardTone, string> = {
   name: '#ffff80',
+  magic: '#7171ff',
+  crafted: '#ffa800',
   unique: '#c7b377',
   set: '#00ff00',
   required: '#7171ff',
@@ -10,6 +13,25 @@ export const CARD_COLOR: Record<CardTone, string> = {
   text: '#ffffff',
   hint: '#b4b4b4',
 };
+
+/** 등급 → 이름 색 (게임과 같게: 매직 파랑, 레어 노랑, 노멀·상급 흰색. 사용자 2026-12-20) */
+const NAME_TONE: Record<string, CardTone> = { normal: 'text', superior: 'text', magic: 'magic', rare: 'name', crafted: 'crafted', set: 'set', unique: 'unique' };
+export const nameTone = (quality: string): CardTone => NAME_TONE[quality] ?? 'name';
+
+/** 카드 그림: 한 칸 크기, 가장 높을 때의 높이 (이름·옵션이 화면 아래로 밀리지 않게) */
+const IMAGE_SIZE = { cell: 49, max: 96 };
+/** 에테리얼 그림의 불투명도 (게임 globaldatahd.json 의 etherealIconTransparency) */
+export const ETHEREAL_OPACITY = 0.5;
+/** 모습이 여러 가지일 때 그림 사이 */
+export const IMAGE_GAP = 6;
+/** 카드에 그릴 크기. 파일은 이 높이의 2배까지 들어 있다 (packages/data/scripts/build-images.ts) */
+export function imageSize({ w, h }: ItemImage): { width: number; height: number } {
+  const cell = Math.min(IMAGE_SIZE.cell, IMAGE_SIZE.max / h);
+  return { width: Math.round(w * cell), height: Math.round(h * cell) };
+}
+
+/** 아이템 그림 저작권 안내 (글꼴 안내 옆에) */
+export const IMAGE_NOTICE = '아이템 그림의 저작권은 Blizzard Entertainment 에 있고, 이 앱은 Blizzard Entertainment 와 관련이 없습니다.';
 
 /** 메이플스토리 서체 저작권 안내 (https://maplestory.nexon.com/Media/Font 원문). 글꼴을 함께 배포하는 조건이라 앱 안에서 볼 수 있게 한다 */
 export const FONT_NOTICE = {

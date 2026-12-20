@@ -33,10 +33,10 @@ describe('레어 반지', () => {
     expect(flow(c)).toEqual(['올레 11', '파레 30', '라레 30', '콜레 30', '포레 30', '마나 90', '힘 20', '민 15', '피 40', '어레 150+']);
   });
 
-  it('카드: 이름 → 종류 → 필수 → 선호 → 메모, 옵션은 게임 문구로', () => {
+  it('카드: 그림 → 이름 → 종류 → 필수 → 선호 → 메모, 옵션은 게임 문구로', () => {
     const c = card('패캐마흡링');
-    expect(c.blocks.map((b) => (b.kind === 'line' ? b.line.tone : b.kind)).filter((x, i, a) => x !== a[i - 1])).toEqual(['name', 'required', 'preferred', 'notes']);
-    expect(lines(c, 'name')).toEqual(['패캐마흡링', '반지']);
+    expect(c.blocks.map((b) => (b.kind === 'line' ? b.line.tone : b.kind)).filter((x, i, a) => x !== a[i - 1])).toEqual(['image', 'name', 'required', 'preferred', 'notes']);
+    expect(lines(c, 'name')).toEqual(['반지 · 패캐마흡링']);
     expect(memo(c)).toEqual(['자벨마 주 사용', '레지는 파레·라레 선호']);
     expect(lines(c, 'required')).toEqual(['시전 속도 +10%', '적중당 마나 4% 이상 훔침']);
     expect(lines(c, 'preferred').slice(0, 2)).toEqual(['모든 저항 +11', '화염 저항 +30%']);
@@ -105,9 +105,9 @@ describe('매직 클러', () => {
     expect(lines(pk, 'required')).toEqual(['암살자 기술 레벨 +2', '공격 속도 +40%', '정신 폭발 +3 이상 (암살자 전용)', '홈 있음 (2) · 라르주크']);
   });
 
-  it('대표 조건이 없으면 "다음 중 하나" 아래에 필수로', () => {
+  it('대표 조건이 없으면 "다음 중 하나" 상자에 필수로', () => {
     const c = g.items.find((x) => x.title === '사냥 극뎀 클러')!.card!;
-    expect(lines(c, 'text')).toContain('다음 중 하나');
+    expect(c.blocks.flatMap((b) => (b.kind === 'choice' ? [[b.title, ...b.items.map((x) => `${x.tone}: ${x.text}`)]] : []))).toEqual([['다음 중 하나', 'required: 덫 3', 'required: 어쌔신 기술 2 + 공속 40']]);
     expect(lines(c, 'preferred')).toEqual([]);
   });
 });
@@ -116,6 +116,21 @@ it('노말 셉터: 선호가 전부 공통이면 한 번만', () => {
   const g = group('노말 셉터', 'type:scep:normal');
   expect(table(g.compare!.card).rows).toHaveLength(5);
   expect(flow(g.compare!.card)).toHaveLength(11);
+});
+
+it('이름은 게임의 등급 색: 매직 파랑, 레어 노랑, 노멀 흰색, 크래프트 주황, 룬워드·유니크 금색', () => {
+  const tone = (query: string) => {
+    const g = appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups[0]!;
+    return [g.compare?.card, g.items[0]?.card, g.empty?.card].flatMap((c) => c?.blocks.find((b) => b.kind === 'line') ?? []).map((b) => b.line.tone);
+  };
+  expect(tone('작은 부적')).toEqual(['magic', 'magic']);
+  expect(tone('매직 수웨이야')).toEqual(['magic', 'magic']);
+  expect(tone('매직 신발')).toEqual(['magic']);
+  expect(tone('레어 반지')).toEqual(['name', 'name']);
+  expect(tone('노말 셉터')).toEqual(['text', 'text']);
+  expect(tone('블러드 벨트')).toEqual(['crafted']);
+  expect(tone('수수께끼')).toEqual(['unique']);
+  expect(tone('마라')).toEqual(['unique']);
 });
 
 it('용도가 1개면 전체 비교가 없다', () => {

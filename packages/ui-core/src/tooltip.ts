@@ -1,5 +1,5 @@
 import type { Catalog, DisplayMode, LocalizedText, SplitStats, StatRange } from '@jupjup/core';
-import { CLASS_SKILL_KEYS, officialName, officialStatLabel, optionName, perLevelValue, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
+import { CLASS_SKILL_KEYS, officialName, officialStatLabel, optionName, perLevelValue, SHORT_LABELS, STAT_TEXT_KEYS, statLabel, trimProcTemplate } from '@jupjup/core';
 import type { Row, Span } from './layout';
 
 /**
@@ -22,6 +22,8 @@ export interface TooltipLine {
   full?: string;
   /** 값을 뺀 정식 옵션명 (복사용). 옵션이 아닌 줄("다음 중 하나")은 없음 */
   name?: string;
+  /** 무작위 옵션의 후보를 은어로 짧게 ("달려 5~10"). 은어가 없으면 없음 */
+  brief?: Span[];
   /** 무작위 옵션의 후보 줄 ("다음 중 하나" 아래) */
   children?: TooltipLine[];
 }
@@ -32,6 +34,7 @@ export const tooltipRow = (l: TooltipLine): Row => ({
   spans: l.spans,
   ...(l.name ? { copy: l.name } : {}),
   ...(l.full ? { full: l.full } : {}),
+  ...(l.brief ? { brief: l.brief } : {}),
   ...(l.children ? { children: l.children.map(tooltipRow) } : {}),
 });
 
@@ -326,10 +329,24 @@ export function createTooltip(catalog: Catalog) {
   function pickLines(candidates: StatRange[][], mode: DisplayMode): { priority: number; children: TooltipLine[] } {
     // 후보끼리는 함께 붙지 않으므로 스탯을 모으지 않고 후보마다 따로 줄을 만든다
     const sorted = candidates
-      .map(toLines)
-      .filter((ls) => ls.length)
-      .sort((a, b) => b[0]!.priority - a[0]!.priority);
-    return { priority: sorted[0]?.[0]?.priority ?? 0, children: sorted.map((ls) => joinLines(ls.map((l) => render(l, mode)))) };
+      .map((stats) => ({ stats, ls: toLines(stats) }))
+      .filter(({ ls }) => ls.length)
+      .sort((a, b) => b.ls[0]!.priority - a.ls[0]!.priority);
+    return {
+      priority: sorted[0]?.ls[0]?.priority ?? 0,
+      children: sorted.map(({ stats, ls }) => {
+        const brief = mode === 'en' ? undefined : briefSpans(stats);
+        return { ...joinLines(ls.map((l) => render(l, mode))), ...(brief ? { brief } : {}) };
+      }),
+    };
+  }
+
+  /** 후보 → "달려 5~10". 피해 % 는 최소·최대 두 스탯이 한 옵션 */
+  function briefSpans(stats: StatRange[]): Span[] | undefined {
+    const s = stats.length === 1 ? stats[0]! : stats.length === 2 ? stats.find((x) => x.stat === 'item_maxdamage_percent') : undefined;
+    const label = s && s.param === undefined ? SHORT_LABELS[s.stat] : undefined;
+    if (!s || !label) return undefined;
+    return [{ text: `${label} ` }, { text: numText(s.min, s.max, false), ...(s.min !== s.max ? { tone: 'variable' as const } : {}) }];
   }
 
   /** 후보 하나에 함께 붙는 옵션이 여러 줄이면 쉼표로 이어 한 줄 */

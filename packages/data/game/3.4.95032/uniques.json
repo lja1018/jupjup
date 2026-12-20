@@ -122,7 +122,8 @@
         "min": 30,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u3",
@@ -222,7 +223,8 @@
         "min": 30,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u5",
@@ -257,7 +259,8 @@
         "min": 2,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "lpur"
   },
   {
     "id": "u6",
@@ -297,7 +300,8 @@
         "min": 9,
         "max": 9
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u7",
@@ -427,7 +431,8 @@
         "min": 80,
         "max": 120
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u10",
@@ -536,7 +541,8 @@
         "max": 3,
         "param": "76"
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u12",
@@ -645,7 +651,8 @@
         "max": 2,
         "param": "87"
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u14",
@@ -735,7 +742,8 @@
         "min": 70,
         "max": 80
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u16",
@@ -792,7 +800,8 @@
         "max": 3,
         "param": "103"
       }
-    ]
+    ],
+    "invColor": "lgld"
   },
   {
     "id": "u17",
@@ -846,7 +855,8 @@
         "max": 1,
         "param": "121"
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u18",
@@ -926,7 +936,8 @@
         "min": 33,
         "max": 33
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u20",
@@ -1027,7 +1038,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u22",
@@ -1072,7 +1084,8 @@
         "min": -5,
         "max": -5
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u23",
@@ -1147,7 +1160,8 @@
         "min": 150,
         "max": 250
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u25",
@@ -1192,7 +1206,8 @@
         "min": 100,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u26",
@@ -1537,7 +1552,8 @@
         "min": 70,
         "max": 80
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u33",
@@ -1623,7 +1639,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u35",
@@ -1750,7 +1767,8 @@
         "min": 80,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u38",
@@ -1830,7 +1848,8 @@
         "min": -5,
         "max": -5
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u40",
@@ -1875,7 +1894,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u41",
@@ -1951,7 +1971,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u43",
@@ -1991,7 +2012,8 @@
         "min": 3,
         "max": 6
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u44",
@@ -2076,7 +2098,8 @@
         "min": 50,
         "max": 70
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u46",
@@ -2116,7 +2139,8 @@
         "min": 40,
         "max": 40
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u47",
@@ -2177,6 +2201,7 @@
         "max": 9
       }
     ],
+    "invColor": "lgry",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -2214,6 +2239,7 @@
         "max": -8
       }
     ],
+    "invColor": "blac",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -2260,7 +2286,8 @@
         "min": 20,
         "max": 40
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u50",
@@ -2346,6 +2373,7 @@
         "max": 7
       }
     ],
+    "invColor": "lblu",
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -2402,7 +2430,8 @@
         "min": 20,
         "max": 40
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u53",
@@ -2448,6 +2477,7 @@
         "max": -20
       }
     ],
+    "invColor": "lpur",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -2502,6 +2532,7 @@
         "param": "37"
       }
     ],
+    "invColor": "lgrn",
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -2565,6 +2596,7 @@
         "max": 5
       }
     ],
+    "invColor": "cgrn",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -2683,6 +2715,7 @@
         "max": 10
       }
     ],
+    "invColor": "dred",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -2742,7 +2775,8 @@
         "min": 2,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "dyel"
   },
   {
     "id": "u59",
@@ -2793,6 +2827,7 @@
         "max": 25
       }
     ],
+    "invColor": "cblu",
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -2839,7 +2874,8 @@
         "min": 40,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u61",
@@ -2879,7 +2915,8 @@
         "min": 60,
         "max": 70
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u62",
@@ -3032,7 +3069,8 @@
         "min": 20,
         "max": 35
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u65",
@@ -3128,7 +3166,8 @@
         "max": 2,
         "param": "16"
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u67",
@@ -3379,7 +3418,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "oran"
   },
   {
     "id": "u73",
@@ -3550,7 +3590,8 @@
         "min": 33,
         "max": 33
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u77",
@@ -3606,7 +3647,8 @@
         "max": 3,
         "param": "69"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u78",
@@ -3646,7 +3688,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u79",
@@ -3691,7 +3734,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u80",
@@ -3742,6 +3786,7 @@
         "max": 1
       }
     ],
+    "invColor": "dred",
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -3798,7 +3843,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u82",
@@ -3843,7 +3889,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "lgrn"
   },
   {
     "id": "u83",
@@ -3888,7 +3935,8 @@
         "min": 70,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u84",
@@ -3928,7 +3976,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u85",
@@ -3963,7 +4012,8 @@
         "min": 30,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u86",
@@ -4003,7 +4053,8 @@
         "min": 60,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "dyel"
   },
   {
     "id": "u87",
@@ -4043,7 +4094,8 @@
         "min": 70,
         "max": 80
       }
-    ]
+    ],
+    "invColor": "lgld"
   },
   {
     "id": "u88",
@@ -4078,7 +4130,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u89",
@@ -4118,7 +4171,8 @@
         "min": 5,
         "max": 5
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u90",
@@ -4153,7 +4207,8 @@
         "min": 200,
         "max": 200
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u91",
@@ -4295,7 +4350,8 @@
         "min": 100,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u94",
@@ -4763,7 +4819,8 @@
         "min": 10,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u103",
@@ -4808,7 +4865,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "oran"
   },
   {
     "id": "u104",
@@ -4853,7 +4911,8 @@
         "min": 20,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u105",
@@ -4898,7 +4957,8 @@
         "min": 20,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u106",
@@ -4939,7 +4999,8 @@
         "min": 10,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u107",
@@ -4984,7 +5045,8 @@
         "min": 10,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u108",
@@ -5035,7 +5097,8 @@
         "max": 2,
         "param": "132"
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u109",
@@ -5080,7 +5143,8 @@
         "min": 30,
         "max": 40
       }
-    ]
+    ],
+    "invColor": "lgrn"
   },
   {
     "id": "u110",
@@ -5125,7 +5189,8 @@
         "min": 50,
         "max": 60
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u111",
@@ -5176,7 +5241,8 @@
         "max": 2,
         "param": "115"
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u112",
@@ -5211,7 +5277,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u113",
@@ -5257,7 +5324,8 @@
         "min": 50,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u114",
@@ -5302,7 +5370,8 @@
         "min": 30,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u115",
@@ -5347,7 +5416,8 @@
         "min": 50,
         "max": 80
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u116",
@@ -5397,7 +5467,8 @@
         "min": 30,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "dyel"
   },
   {
     "id": "u117",
@@ -5923,6 +5994,7 @@
         "max": 200
       }
     ],
+    "invColor": "cblu",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -5969,7 +6041,8 @@
         "min": 30,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u132",
@@ -6077,7 +6150,8 @@
         "min": 140,
         "max": 170
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u134",
@@ -6171,7 +6245,8 @@
         "min": 175,
         "max": 175
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u136",
@@ -6240,7 +6315,8 @@
         "max": 12,
         "param": "225"
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u137",
@@ -6298,7 +6374,8 @@
         "max": 5,
         "param": "38"
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u138",
@@ -6505,7 +6582,8 @@
         "max": 2,
         "param": "8"
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u142",
@@ -6636,7 +6714,8 @@
         "max": 13,
         "param": "150"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u144",
@@ -6681,7 +6760,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u145",
@@ -6744,7 +6824,8 @@
         "max": 2,
         "param": "118"
       }
-    ]
+    ],
+    "invColor": "lpur"
   },
   {
     "id": "u146",
@@ -7077,7 +7158,8 @@
         "max": 15,
         "param": "48"
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u152",
@@ -7310,6 +7392,7 @@
         "max": 20
       }
     ],
+    "invColor": "cred",
     "firstLadderSeason": 15,
     "lastLadderSeason": 15
   },
@@ -7460,7 +7543,8 @@
         "min": 5,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u159",
@@ -7548,7 +7632,8 @@
         "min": 150,
         "max": 150
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u161",
@@ -7668,6 +7753,7 @@
         "max": -20
       }
     ],
+    "invColor": "lblu",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -7810,7 +7896,8 @@
         "max": 0,
         "param": "20"
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u166",
@@ -7998,6 +8085,7 @@
         "max": 25
       }
     ],
+    "invColor": "bwht",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -8208,7 +8296,8 @@
         "max": 0,
         "param": "8"
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u173",
@@ -8272,6 +8361,7 @@
         "param": "28"
       }
     ],
+    "invColor": "lred",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -8369,7 +8459,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u176",
@@ -8473,7 +8564,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u178",
@@ -8519,7 +8611,8 @@
         "max": 3,
         "param": "13"
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u179",
@@ -8566,7 +8659,8 @@
         "min": 100,
         "max": 140
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u180",
@@ -8663,7 +8757,8 @@
         "min": 100,
         "max": 200
       }
-    ]
+    ],
+    "invColor": "lgld"
   },
   {
     "id": "u182",
@@ -8781,6 +8876,7 @@
         "param": "94"
       }
     ],
+    "invColor": "cred",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -8892,7 +8988,8 @@
         "min": 100,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u186",
@@ -8998,7 +9095,8 @@
         "min": 250,
         "max": 250
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u188",
@@ -9034,7 +9132,8 @@
         "max": 0,
         "param": "8"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u189",
@@ -9130,7 +9229,8 @@
         "min": 7,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u191",
@@ -9177,7 +9277,8 @@
         "max": 3,
         "param": "0"
       }
-    ]
+    ],
+    "invColor": "lpur"
   },
   {
     "id": "u192",
@@ -9272,7 +9373,8 @@
         "max": 0,
         "param": "2"
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u194",
@@ -9434,7 +9536,8 @@
         "min": 12,
         "max": 12
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u197",
@@ -9543,7 +9646,8 @@
         "max": 0,
         "param": "10"
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u199",
@@ -9650,7 +9754,8 @@
         "min": 632,
         "max": 632
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u202",
@@ -9843,7 +9948,8 @@
         "min": 20,
         "max": 40
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u206",
@@ -9933,7 +10039,8 @@
         "min": 80,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u208",
@@ -9978,7 +10085,8 @@
         "min": 180,
         "max": 220
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u209",
@@ -10029,7 +10137,8 @@
         "max": 22,
         "param": "100"
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u210",
@@ -10109,7 +10218,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u212",
@@ -10155,7 +10265,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u213",
@@ -10201,7 +10312,8 @@
         "min": 50,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u214",
@@ -10401,7 +10513,8 @@
         "min": 100,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "oran"
   },
   {
     "id": "u218",
@@ -10499,7 +10612,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u220",
@@ -10549,7 +10663,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u221",
@@ -10703,7 +10818,8 @@
         "max": 5,
         "param": "74"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u224",
@@ -10896,7 +11012,8 @@
         "max": 5,
         "param": "245"
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u228",
@@ -10960,7 +11077,8 @@
         "min": 40,
         "max": 40
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u229",
@@ -11010,7 +11128,8 @@
         "min": 20,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "lgrn"
   },
   {
     "id": "u230",
@@ -11118,7 +11237,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u232",
@@ -11988,7 +12108,8 @@
         "min": 2,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u250",
@@ -12054,6 +12175,7 @@
         "max": 40
       }
     ],
+    "invColor": "lgry",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -12115,7 +12237,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u252",
@@ -12156,7 +12279,8 @@
         "max": 0,
         "param": "4"
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u253",
@@ -12330,7 +12454,8 @@
         "max": 0,
         "param": "47"
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u256",
@@ -12391,7 +12516,8 @@
         "min": 100,
         "max": 100
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u257",
@@ -12451,7 +12577,8 @@
         "min": 1,
         "max": 200
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u258",
@@ -12519,7 +12646,8 @@
         "min": 50,
         "max": 200
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u259",
@@ -12575,7 +12703,8 @@
         "max": 1,
         "param": "66"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u260",
@@ -12693,7 +12822,8 @@
         "min": 5,
         "max": 7
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u262",
@@ -12754,7 +12884,8 @@
         "min": 150,
         "max": 250
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u263",
@@ -12800,7 +12931,8 @@
         "min": 50,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u264",
@@ -12835,7 +12967,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u265",
@@ -12897,7 +13030,8 @@
         "min": 27,
         "max": 27
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u266",
@@ -12944,7 +13078,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u267",
@@ -13000,7 +13135,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "dyel"
   },
   {
     "id": "u269",
@@ -13036,7 +13172,8 @@
         "min": 50,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u270",
@@ -13076,7 +13213,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "oran"
   },
   {
     "id": "u271",
@@ -13123,7 +13261,8 @@
         "min": 10,
         "max": 10
       }
-    ]
+    ],
+    "invColor": "lgld"
   },
   {
     "id": "u272",
@@ -13168,7 +13307,8 @@
         "min": 3,
         "max": 6
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u273",
@@ -13213,7 +13353,8 @@
         "min": 5,
         "max": 5
       }
-    ]
+    ],
+    "invColor": "oran"
   },
   {
     "id": "u274",
@@ -13260,7 +13401,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u275",
@@ -13305,7 +13447,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u276",
@@ -13351,7 +13494,8 @@
         "min": 150,
         "max": 250
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u277",
@@ -13397,7 +13541,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u278",
@@ -13443,7 +13588,8 @@
         "min": 12,
         "max": 12
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u280",
@@ -14090,7 +14236,8 @@
         "min": 50,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u291",
@@ -14140,7 +14287,8 @@
         "min": 1,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u292",
@@ -14233,7 +14381,8 @@
         "max": 9,
         "param": "Nova"
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u294",
@@ -14273,7 +14422,8 @@
         "min": 33,
         "max": 33
       }
-    ]
+    ],
+    "invColor": "lgrn"
   },
   {
     "id": "u295",
@@ -14365,7 +14515,8 @@
         "min": 15,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u298",
@@ -14400,7 +14551,8 @@
         "min": 10,
         "max": 18
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u299",
@@ -14466,7 +14618,8 @@
         "min": 1,
         "max": 3
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u300",
@@ -14507,7 +14660,8 @@
         "max": 2,
         "param": "7"
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u301",
@@ -14548,7 +14702,8 @@
         "max": 5,
         "param": "Oak Sage"
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u302",
@@ -14656,7 +14811,8 @@
         "min": 2,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u305",
@@ -14706,7 +14862,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u307",
@@ -14747,7 +14904,8 @@
         "min": -20,
         "max": -20
       }
-    ]
+    ],
+    "invColor": "dpur"
   },
   {
     "id": "u308",
@@ -14839,7 +14997,8 @@
         "max": 2,
         "param": "20"
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u310",
@@ -14885,7 +15044,8 @@
         "min": -20,
         "max": -20
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u311",
@@ -14932,7 +15092,8 @@
         "max": 2,
         "param": "feral rage"
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u312",
@@ -14992,7 +15153,8 @@
         "min": 20,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u313",
@@ -15033,7 +15195,8 @@
         "min": -50,
         "max": -50
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u314",
@@ -15068,7 +15231,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u315",
@@ -15160,6 +15324,7 @@
         "max": 5
       }
     ],
+    "invColor": "blac",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -15242,7 +15407,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u320",
@@ -15291,7 +15457,8 @@
         "max": 7,
         "param": "Spirit of Barbs"
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u321",
@@ -15334,7 +15501,8 @@
         "max": 11,
         "param": "Plague Javelin"
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u322",
@@ -15386,7 +15554,8 @@
         "max": 3,
         "param": "Amplify Damage"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u323",
@@ -15431,7 +15600,8 @@
         "min": 30,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u324",
@@ -15478,7 +15648,8 @@
         "min": 30,
         "max": 50
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u325",
@@ -15540,6 +15711,7 @@
         "param": "16"
       }
     ],
+    "invColor": "whit",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -15600,6 +15772,7 @@
         "max": 1
       }
     ],
+    "invColor": "dgry",
     "firstLadderSeason": 16,
     "lastLadderSeason": 16
   },
@@ -15799,7 +15972,8 @@
         "min": 40,
         "max": 75
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u331",
@@ -15847,7 +16021,8 @@
         "max": 3,
         "param": "8"
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u332",
@@ -15888,7 +16063,8 @@
         "max": 5,
         "param": "Guided Arrow"
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u333",
@@ -15930,7 +16106,8 @@
         "max": 5,
         "param": "Revive"
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u334",
@@ -15980,7 +16157,8 @@
         "min": 2,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u335",
@@ -16153,7 +16331,8 @@
         "max": 22,
         "param": "Twister"
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u339",
@@ -16206,7 +16385,8 @@
         "max": 4,
         "param": "2"
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u341",
@@ -16252,7 +16432,8 @@
         "min": 23,
         "max": 333
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u342",
@@ -16293,7 +16474,8 @@
         "min": 20,
         "max": 30
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u343",
@@ -16388,7 +16570,8 @@
         "min": -50,
         "max": -50
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u345",
@@ -16443,7 +16626,8 @@
         "min": 1,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u346",
@@ -16510,7 +16694,8 @@
         "min": -30,
         "max": -30
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u347",
@@ -16575,7 +16760,8 @@
         "min": 15,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "dgrn"
   },
   {
     "id": "u349",
@@ -16627,7 +16813,8 @@
         "max": 6,
         "param": "Iron Maiden"
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u350",
@@ -16674,7 +16861,8 @@
         "min": 40,
         "max": 80
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u351",
@@ -16721,7 +16909,8 @@
         "max": 7,
         "param": "Raven"
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u352",
@@ -16776,7 +16965,8 @@
         "max": 3,
         "param": "Bone Wall"
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u354",
@@ -16833,7 +17023,8 @@
         "max": 18,
         "param": "Inferno"
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u355",
@@ -16938,7 +17129,8 @@
         "max": 6,
         "param": "Feral Rage"
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u357",
@@ -16984,7 +17176,8 @@
         "max": 8,
         "param": "Fade"
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u358",
@@ -17019,7 +17212,8 @@
         "min": 20,
         "max": 20
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u359",
@@ -17070,7 +17264,8 @@
         "max": 60,
         "param": "3"
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u360",
@@ -17157,7 +17352,8 @@
         "min": 3,
         "max": 9
       }
-    ]
+    ],
+    "invColor": "dgry"
   },
   {
     "id": "u362",
@@ -17256,7 +17452,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "dyel"
   },
   {
     "id": "u365",
@@ -17302,7 +17499,8 @@
         "min": 10,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u366",
@@ -17354,7 +17552,8 @@
         "max": 14,
         "param": "Arctic Blast"
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u367",
@@ -17405,7 +17604,8 @@
         "max": 2,
         "param": "10"
       }
-    ]
+    ],
+    "invColor": "cgrn"
   },
   {
     "id": "u368",
@@ -17683,7 +17883,8 @@
         "min": 2,
         "max": 3
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u374",
@@ -17729,7 +17930,8 @@
         "min": 5,
         "max": 5
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u375",
@@ -17861,7 +18063,8 @@
         "min": 10,
         "max": 13
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u379",
@@ -17954,7 +18157,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u381",
@@ -18015,7 +18219,8 @@
         "min": 33,
         "max": 33
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u382",
@@ -18288,7 +18493,8 @@
         "min": 1,
         "max": 1
       }
-    ]
+    ],
+    "invColor": "dblu"
   },
   {
     "id": "u388",
@@ -18335,7 +18541,8 @@
         "min": 2,
         "max": 2
       }
-    ]
+    ],
+    "invColor": "bwht"
   },
   {
     "id": "u389",
@@ -18887,6 +19094,7 @@
         "max": -70
       }
     ],
+    "invColor": "lblu",
     "firstLadderSeason": 2,
     "lastLadderSeason": 2
   },
@@ -18914,6 +19122,7 @@
         "max": -70
       }
     ],
+    "invColor": "lred",
     "firstLadderSeason": 2,
     "lastLadderSeason": 2
   },
@@ -18941,6 +19150,7 @@
         "max": -70
       }
     ],
+    "invColor": "lyel",
     "firstLadderSeason": 2,
     "lastLadderSeason": 2
   },
@@ -18968,6 +19178,7 @@
         "max": -70
       }
     ],
+    "invColor": "lgrn",
     "firstLadderSeason": 2,
     "lastLadderSeason": 2
   },
@@ -18995,6 +19206,7 @@
         "max": -10
       }
     ],
+    "invColor": "whit",
     "firstLadderSeason": 2,
     "lastLadderSeason": 2
   },
@@ -19022,6 +19234,7 @@
         "max": -45
       }
     ],
+    "invColor": "lgry",
     "firstLadderSeason": 2,
     "lastLadderSeason": 2
   },
@@ -19086,7 +19299,8 @@
         "max": 5,
         "param": "Apocalypse"
       }
-    ]
+    ],
+    "invColor": "cred"
   },
   {
     "id": "u410",
@@ -19214,7 +19428,8 @@
         "min": 10,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "cblu"
   },
   {
     "id": "u412",
@@ -19340,7 +19555,8 @@
         "min": -33,
         "max": -33
       }
-    ]
+    ],
+    "invColor": "blac"
   },
   {
     "id": "u414",
@@ -19386,7 +19602,8 @@
         "min": 10,
         "max": 15
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u415",
@@ -19444,7 +19661,8 @@
         "min": 25,
         "max": 25
       }
-    ]
+    ],
+    "invColor": "dred"
   },
   {
     "id": "u416",
@@ -19633,7 +19851,8 @@
         "min": 44,
         "max": 75
       }
-    ]
+    ],
+    "invColor": "dgld"
   },
   {
     "id": "u420",
@@ -20016,7 +20235,8 @@
         "min": -90,
         "max": -70
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u428",
@@ -20076,7 +20296,8 @@
         "max": 1,
         "propertyGroup": true
       }
-    ]
+    ],
+    "invColor": "lblu"
   },
   {
     "id": "u429",
@@ -20101,7 +20322,8 @@
         "min": -90,
         "max": -70
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u430",
@@ -20126,7 +20348,8 @@
         "min": -90,
         "max": -70
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u431",
@@ -20151,7 +20374,8 @@
         "min": -90,
         "max": -70
       }
-    ]
+    ],
+    "invColor": "lgrn"
   },
   {
     "id": "u432",
@@ -20176,7 +20400,8 @@
         "min": -20,
         "max": -10
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u433",
@@ -20201,7 +20426,8 @@
         "min": -65,
         "max": -45
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "u434",
@@ -20256,7 +20482,8 @@
         "max": 1,
         "propertyGroup": true
       }
-    ]
+    ],
+    "invColor": "lred"
   },
   {
     "id": "u435",
@@ -20311,7 +20538,8 @@
         "max": 1,
         "propertyGroup": true
       }
-    ]
+    ],
+    "invColor": "lyel"
   },
   {
     "id": "u436",
@@ -20366,7 +20594,8 @@
         "max": 1,
         "propertyGroup": true
       }
-    ]
+    ],
+    "invColor": "lgrn"
   },
   {
     "id": "u437",
@@ -20421,7 +20650,8 @@
         "max": 1,
         "propertyGroup": true
       }
-    ]
+    ],
+    "invColor": "whit"
   },
   {
     "id": "u438",
@@ -20476,7 +20706,8 @@
         "max": 1,
         "propertyGroup": true
       }
-    ]
+    ],
+    "invColor": "lgry"
   },
   {
     "id": "s0",
@@ -20502,6 +20733,7 @@
         "max": 15
       }
     ],
+    "invColor": "lyel",
     "setKey": "Civerb's Vestments",
     "setName": {
       "ko": "시버브의 예복",
@@ -20554,6 +20786,7 @@
         "max": 4
       }
     ],
+    "invColor": "lyel",
     "setKey": "Civerb's Vestments",
     "setName": {
       "ko": "시버브의 예복",
@@ -20606,6 +20839,7 @@
         "max": 23
       }
     ],
+    "invColor": "lyel",
     "setKey": "Civerb's Vestments",
     "setName": {
       "ko": "시버브의 예복",
@@ -20649,6 +20883,7 @@
         "max": 20
       }
     ],
+    "invColor": "dred",
     "setKey": "Hsarus' Defense",
     "setName": {
       "ko": "흐사루스의 방어",
@@ -20692,6 +20927,7 @@
         "max": 10
       }
     ],
+    "invColor": "dred",
     "setKey": "Hsarus' Defense",
     "setName": {
       "ko": "흐사루스의 방어",
@@ -20735,6 +20971,7 @@
         "max": 20
       }
     ],
+    "invColor": "dred",
     "setKey": "Hsarus' Defense",
     "setName": {
       "ko": "흐사루스의 방어",
@@ -20778,6 +21015,7 @@
         "max": 50
       }
     ],
+    "invColor": "lred",
     "setKey": "Cleglaw's Brace",
     "setName": {
       "ko": "클리글로의 버팀목",
@@ -20821,6 +21059,7 @@
         "max": 75
       }
     ],
+    "invColor": "lred",
     "setKey": "Cleglaw's Brace",
     "setName": {
       "ko": "클리글로의 버팀목",
@@ -20863,6 +21102,7 @@
         "max": 25
       }
     ],
+    "invColor": "lred",
     "setKey": "Cleglaw's Brace",
     "setName": {
       "ko": "클리글로의 버팀목",
@@ -20906,6 +21146,7 @@
         "max": 75
       }
     ],
+    "invColor": "lgry",
     "setKey": "Iratha's Finery",
     "setName": {
       "ko": "이라타의 장식",
@@ -20948,6 +21189,7 @@
         "max": 1
       }
     ],
+    "invColor": "lgry",
     "setKey": "Iratha's Finery",
     "setName": {
       "ko": "이라타의 장식",
@@ -20990,6 +21232,7 @@
         "max": 30
       }
     ],
+    "invColor": "lgry",
     "setKey": "Iratha's Finery",
     "setName": {
       "ko": "이라타의 장식",
@@ -21033,6 +21276,7 @@
         "max": 5
       }
     ],
+    "invColor": "lgry",
     "setKey": "Iratha's Finery",
     "setName": {
       "ko": "이라타의 장식",
@@ -21081,6 +21325,7 @@
         "param": "10"
       }
     ],
+    "invColor": "lgld",
     "setKey": "Isenhart's Armory",
     "setName": {
       "ko": "아이젠하트의 무기고",
@@ -21126,6 +21371,7 @@
         "max": 4
       }
     ],
+    "invColor": "lgld",
     "setKey": "Isenhart's Armory",
     "setName": {
       "ko": "아이젠하트의 무기고",
@@ -21180,6 +21426,7 @@
         "max": 25
       }
     ],
+    "invColor": "lgld",
     "setKey": "Isenhart's Armory",
     "setName": {
       "ko": "아이젠하트의 무기고",
@@ -21230,6 +21477,7 @@
         "max": 5
       }
     ],
+    "invColor": "lgld",
     "setKey": "Isenhart's Armory",
     "setName": {
       "ko": "아이젠하트의 무기고",
@@ -21274,6 +21522,7 @@
         "max": 20
       }
     ],
+    "invColor": "blac",
     "setKey": "Vidala's Rig",
     "setName": {
       "ko": "비달라의 장치",
@@ -21317,6 +21566,7 @@
         "max": 30
       }
     ],
+    "invColor": "blac",
     "setKey": "Vidala's Rig",
     "setName": {
       "ko": "비달라의 장치",
@@ -21359,6 +21609,7 @@
         "max": 11
       }
     ],
+    "invColor": "blac",
     "setKey": "Vidala's Rig",
     "setName": {
       "ko": "비달라의 장치",
@@ -21412,6 +21663,7 @@
         "max": 20
       }
     ],
+    "invColor": "blac",
     "setKey": "Vidala's Rig",
     "setName": {
       "ko": "비달라의 장치",
@@ -21454,6 +21706,7 @@
         "max": 25
       }
     ],
+    "invColor": "dblu",
     "setKey": "Milabrega's Regalia",
     "setName": {
       "ko": "밀라브레가의 상징",
@@ -21511,6 +21764,7 @@
         "max": 2
       }
     ],
+    "invColor": "dblu",
     "setKey": "Milabrega's Regalia",
     "setName": {
       "ko": "밀라브레가의 상징",
@@ -21541,6 +21795,7 @@
         "max": 15
       }
     ],
+    "invColor": "dblu",
     "setKey": "Milabrega's Regalia",
     "setName": {
       "ko": "밀라브레가의 상징",
@@ -21583,6 +21838,7 @@
         "max": 2
       }
     ],
+    "invColor": "dblu",
     "setKey": "Milabrega's Regalia",
     "setName": {
       "ko": "밀라브레가의 상징",
@@ -21625,6 +21881,7 @@
         "max": 10
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Cathan's Traps",
     "setName": {
       "ko": "카탄의 덫",
@@ -21677,6 +21934,7 @@
         "max": -50
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Cathan's Traps",
     "setName": {
       "ko": "카탄의 덫",
@@ -21729,6 +21987,7 @@
         "max": 25
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Cathan's Traps",
     "setName": {
       "ko": "카탄의 덫",
@@ -21772,6 +22031,7 @@
         "max": 5
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Cathan's Traps",
     "setName": {
       "ko": "카탄의 덫",
@@ -21824,6 +22084,7 @@
         "max": 2
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Cathan's Traps",
     "setName": {
       "ko": "카탄의 덫",
@@ -21866,6 +22127,7 @@
         "max": 80
       }
     ],
+    "invColor": "dgld",
     "setKey": "Tancred's Battlegear",
     "setName": {
       "ko": "탄크레드의 전투 장비",
@@ -21918,6 +22180,7 @@
         "max": 15
       }
     ],
+    "invColor": "dgld",
     "setKey": "Tancred's Battlegear",
     "setName": {
       "ko": "탄크레드의 전투 장비",
@@ -21961,6 +22224,7 @@
         "max": 10
       }
     ],
+    "invColor": "dgld",
     "setKey": "Tancred's Battlegear",
     "setName": {
       "ko": "탄크레드의 전투 장비",
@@ -22013,6 +22277,7 @@
         "max": 1
       }
     ],
+    "invColor": "dgld",
     "setKey": "Tancred's Battlegear",
     "setName": {
       "ko": "탄크레드의 전투 장비",
@@ -22065,6 +22330,7 @@
         "max": 40
       }
     ],
+    "invColor": "dgld",
     "setKey": "Tancred's Battlegear",
     "setName": {
       "ko": "탄크레드의 전투 장비",
@@ -22107,6 +22373,7 @@
         "max": 20
       }
     ],
+    "invColor": "whit",
     "setKey": "Sigon's Complete Steel",
     "setName": {
       "ko": "시곤의 온전한 강철",
@@ -22149,6 +22416,7 @@
         "max": 25
       }
     ],
+    "invColor": "whit",
     "setKey": "Sigon's Complete Steel",
     "setName": {
       "ko": "시곤의 온전한 강철",
@@ -22192,6 +22460,7 @@
         "max": 30
       }
     ],
+    "invColor": "whit",
     "setKey": "Sigon's Complete Steel",
     "setName": {
       "ko": "시곤의 온전한 강철",
@@ -22234,6 +22503,7 @@
         "max": 40
       }
     ],
+    "invColor": "whit",
     "setKey": "Sigon's Complete Steel",
     "setName": {
       "ko": "시곤의 온전한 강철",
@@ -22286,6 +22556,7 @@
         "max": 20
       }
     ],
+    "invColor": "whit",
     "setKey": "Sigon's Complete Steel",
     "setName": {
       "ko": "시곤의 온전한 강철",
@@ -22329,6 +22600,7 @@
         "max": 20
       }
     ],
+    "invColor": "whit",
     "setKey": "Sigon's Complete Steel",
     "setName": {
       "ko": "시곤의 온전한 강철",
@@ -22359,6 +22631,7 @@
         "max": 20
       }
     ],
+    "invColor": "lyel",
     "setKey": "Infernal Tools",
     "setName": {
       "ko": "지옥불 도구",
@@ -22402,6 +22675,7 @@
         "max": 1
       }
     ],
+    "invColor": "lyel",
     "setKey": "Infernal Tools",
     "setName": {
       "ko": "지옥불 도구",
@@ -22445,6 +22719,7 @@
         "max": 20
       }
     ],
+    "invColor": "lyel",
     "setKey": "Infernal Tools",
     "setName": {
       "ko": "지옥불 도구",
@@ -22497,6 +22772,7 @@
         "max": 25
       }
     ],
+    "invColor": "dred",
     "setKey": "Berserker's Garb",
     "setName": {
       "ko": "광전사의 무기고",
@@ -22540,6 +22816,7 @@
         "max": 1
       }
     ],
+    "invColor": "dred",
     "setKey": "Berserker's Garb",
     "setName": {
       "ko": "광전사의 무기고",
@@ -22583,6 +22860,7 @@
         "max": 5
       }
     ],
+    "invColor": "dred",
     "setKey": "Berserker's Garb",
     "setName": {
       "ko": "광전사의 무기고",
@@ -22625,6 +22903,7 @@
         "max": 75
       }
     ],
+    "invColor": "lred",
     "setKey": "Death's Disguise",
     "setName": {
       "ko": "죽음의 위장",
@@ -22667,6 +22946,7 @@
         "max": 1
       }
     ],
+    "invColor": "lred",
     "setKey": "Death's Disguise",
     "setName": {
       "ko": "죽음의 위장",
@@ -22709,6 +22989,7 @@
         "max": 4
       }
     ],
+    "invColor": "lred",
     "setKey": "Death's Disguise",
     "setName": {
       "ko": "죽음의 위장",
@@ -22752,6 +23033,7 @@
         "max": 250
       }
     ],
+    "invColor": "lgry",
     "setKey": "Angelical Raiment",
     "setName": {
       "ko": "천사의 의복",
@@ -22811,6 +23093,7 @@
         "max": 40
       }
     ],
+    "invColor": "lgry",
     "setKey": "Angelical Raiment",
     "setName": {
       "ko": "천사의 의복",
@@ -22870,6 +23153,7 @@
         "max": 20
       }
     ],
+    "invColor": "lgry",
     "setKey": "Angelical Raiment",
     "setName": {
       "ko": "천사의 의복",
@@ -22925,6 +23209,7 @@
         "max": 20
       }
     ],
+    "invColor": "lgry",
     "setKey": "Angelical Raiment",
     "setName": {
       "ko": "천사의 의복",
@@ -22979,6 +23264,7 @@
         "max": 50
       }
     ],
+    "invColor": "lgld",
     "setKey": "Arctic Gear",
     "setName": {
       "ko": "극지 장비",
@@ -23033,6 +23319,7 @@
         "max": 10
       }
     ],
+    "invColor": "lgld",
     "setKey": "Arctic Gear",
     "setName": {
       "ko": "극지 장비",
@@ -23086,6 +23373,7 @@
         "max": 30
       }
     ],
+    "invColor": "lgld",
     "setKey": "Arctic Gear",
     "setName": {
       "ko": "극지 장비",
@@ -23138,6 +23426,7 @@
         "max": 10
       }
     ],
+    "invColor": "lgld",
     "setKey": "Arctic Gear",
     "setName": {
       "ko": "극지 장비",
@@ -23190,6 +23479,7 @@
         "max": 20
       }
     ],
+    "invColor": "blac",
     "setKey": "Arcanna's Tricks",
     "setName": {
       "ko": "아르카나의 속임수",
@@ -23242,6 +23532,7 @@
         "max": 25
       }
     ],
+    "invColor": "blac",
     "setKey": "Arcanna's Tricks",
     "setName": {
       "ko": "아르카나의 속임수",
@@ -23294,6 +23585,7 @@
         "max": 2
       }
     ],
+    "invColor": "blac",
     "setKey": "Arcanna's Tricks",
     "setName": {
       "ko": "아르카나의 속임수",
@@ -23347,6 +23639,7 @@
         "max": 3
       }
     ],
+    "invColor": "blac",
     "setKey": "Arcanna's Tricks",
     "setName": {
       "ko": "아르카나의 속임수",
@@ -23414,6 +23707,7 @@
         "max": 3
       }
     ],
+    "invColor": "dgry",
     "setKey": "Natalya's Odium",
     "setName": {
       "ko": "나탈랴의 혐오",
@@ -23470,6 +23764,7 @@
         "max": 200
       }
     ],
+    "invColor": "dgry",
     "setKey": "Natalya's Odium",
     "setName": {
       "ko": "나탈랴의 혐오",
@@ -23522,6 +23817,7 @@
         "max": 3
       }
     ],
+    "invColor": "dgry",
     "setKey": "Natalya's Odium",
     "setName": {
       "ko": "나탈랴의 혐오",
@@ -23573,6 +23869,7 @@
         "max": 25
       }
     ],
+    "invColor": "dgry",
     "setKey": "Natalya's Odium",
     "setName": {
       "ko": "나탈랴의 혐오",
@@ -23623,6 +23920,7 @@
         "max": 2
       }
     ],
+    "invColor": "oran",
     "setKey": "Aldur's Watchtower",
     "setName": {
       "ko": "알두르의 감시탑",
@@ -23712,6 +24010,7 @@
         "param": "17"
       }
     ],
+    "invColor": "oran",
     "setKey": "Aldur's Watchtower",
     "setName": {
       "ko": "알두르의 감시탑",
@@ -23799,6 +24098,7 @@
         "max": 5
       }
     ],
+    "invColor": "oran",
     "setKey": "Aldur's Watchtower",
     "setName": {
       "ko": "알두르의 감시탑",
@@ -23886,6 +24186,7 @@
         "max": 50
       }
     ],
+    "invColor": "oran",
     "setKey": "Aldur's Watchtower",
     "setName": {
       "ko": "알두르의 감시탑",
@@ -23969,6 +24270,7 @@
         "max": 2
       }
     ],
+    "invColor": "lgry",
     "setKey": "Immortal King",
     "setName": {
       "ko": "불멸왕",
@@ -24011,6 +24313,7 @@
         "max": 50
       }
     ],
+    "invColor": "lgry",
     "setKey": "Immortal King",
     "setName": {
       "ko": "불멸왕",
@@ -24103,6 +24406,7 @@
         "max": 25
       }
     ],
+    "invColor": "lgry",
     "setKey": "Immortal King",
     "setName": {
       "ko": "불멸왕",
@@ -24197,6 +24501,7 @@
         "param": "38"
       }
     ],
+    "invColor": "lgry",
     "setKey": "Immortal King",
     "setName": {
       "ko": "불멸왕",
@@ -24289,6 +24594,7 @@
         "max": 44
       }
     ],
+    "invColor": "lgry",
     "setKey": "Immortal King",
     "setName": {
       "ko": "불멸왕",
@@ -24387,6 +24693,7 @@
         "max": 2
       }
     ],
+    "invColor": "lgry",
     "setKey": "Immortal King",
     "setName": {
       "ko": "불멸왕",
@@ -24486,6 +24793,7 @@
         "max": 15
       }
     ],
+    "invColor": "dpur",
     "setKey": "Tal Rasha's Wrappings",
     "setName": {
       "ko": "탈 라샤의 수의",
@@ -24553,6 +24861,7 @@
         "max": 42
       }
     ],
+    "invColor": "dpur",
     "setKey": "Tal Rasha's Wrappings",
     "setName": {
       "ko": "탈 라샤의 수의",
@@ -24623,6 +24932,7 @@
         "param": "Cold Mastery"
       }
     ],
+    "invColor": "dpur",
     "setKey": "Tal Rasha's Wrappings",
     "setName": {
       "ko": "탈 라샤의 수의",
@@ -24720,6 +25030,7 @@
         "max": 400
       }
     ],
+    "invColor": "dpur",
     "setKey": "Tal Rasha's Wrappings",
     "setName": {
       "ko": "탈 라샤의 수의",
@@ -24782,6 +25093,7 @@
         "max": 10
       }
     ],
+    "invColor": "dpur",
     "setKey": "Tal Rasha's Wrappings",
     "setName": {
       "ko": "탈 라샤의 수의",
@@ -24832,6 +25144,7 @@
         "max": 5
       }
     ],
+    "invColor": "dgld",
     "setKey": "Griswold's Legacy",
     "setName": {
       "ko": "그리스월드의 유산",
@@ -24891,6 +25204,7 @@
         "max": -40
       }
     ],
+    "invColor": "dgld",
     "setKey": "Griswold's Legacy",
     "setName": {
       "ko": "그리스월드의 유산",
@@ -24936,6 +25250,7 @@
         "max": 4
       }
     ],
+    "invColor": "dgld",
     "setKey": "Griswold's Legacy",
     "setName": {
       "ko": "그리스월드의 유산",
@@ -25015,6 +25330,7 @@
         "max": 45
       }
     ],
+    "invColor": "dgld",
     "setKey": "Griswold's Legacy",
     "setName": {
       "ko": "그리스월드의 유산",
@@ -25060,6 +25376,7 @@
         "max": 5
       }
     ],
+    "invColor": "dgld",
     "setKey": "Trang-Oul's Avatar",
     "setName": {
       "ko": "트래그울의 화신",
@@ -25111,6 +25428,7 @@
         "max": 150
       }
     ],
+    "invColor": "dyel",
     "setKey": "Trang-Oul's Avatar",
     "setName": {
       "ko": "트래그울의 화신",
@@ -25189,6 +25507,7 @@
         "param": "7"
       }
     ],
+    "invColor": "dyel",
     "setKey": "Trang-Oul's Avatar",
     "setName": {
       "ko": "트래그울의 화신",
@@ -25252,6 +25571,7 @@
         "param": "6"
       }
     ],
+    "invColor": "dyel",
     "setKey": "Trang-Oul's Avatar",
     "setName": {
       "ko": "트래그울의 화신",
@@ -25319,6 +25639,7 @@
         "max": 50
       }
     ],
+    "invColor": "dyel",
     "setKey": "Trang-Oul's Avatar",
     "setName": {
       "ko": "트래그울의 화신",
@@ -25371,6 +25692,7 @@
         "max": 25
       }
     ],
+    "invColor": "whit",
     "setKey": "M'avina's Battle Hymn",
     "setName": {
       "ko": "마비나의 전투 찬가",
@@ -25456,6 +25778,7 @@
         "max": 350
       }
     ],
+    "invColor": "whit",
     "setKey": "M'avina's Battle Hymn",
     "setName": {
       "ko": "마비나의 전투 찬가",
@@ -25519,6 +25842,7 @@
         "max": 15
       }
     ],
+    "invColor": "whit",
     "setKey": "M'avina's Battle Hymn",
     "setName": {
       "ko": "마비나의 전투 찬가",
@@ -25582,6 +25906,7 @@
         "max": 5
       }
     ],
+    "invColor": "whit",
     "setKey": "M'avina's Battle Hymn",
     "setName": {
       "ko": "마비나의 전투 찬가",
@@ -25634,6 +25959,7 @@
         "max": 50
       }
     ],
+    "invColor": "whit",
     "setKey": "M'avina's Battle Hymn",
     "setName": {
       "ko": "마비나의 전투 찬가",
@@ -25708,6 +26034,7 @@
         "max": 10
       }
     ],
+    "invColor": "lblu",
     "setKey": "The Disciple",
     "setName": {
       "ko": "사도",
@@ -25754,6 +26081,7 @@
         "param": "101"
       }
     ],
+    "invColor": "lblu",
     "setKey": "The Disciple",
     "setName": {
       "ko": "사도",
@@ -25794,6 +26122,7 @@
         "max": 25
       }
     ],
+    "invColor": "lblu",
     "setKey": "The Disciple",
     "setName": {
       "ko": "사도",
@@ -25836,6 +26165,7 @@
         "param": "50"
       }
     ],
+    "invColor": "lblu",
     "setKey": "The Disciple",
     "setName": {
       "ko": "사도",
@@ -25876,6 +26206,7 @@
         "max": 15
       }
     ],
+    "invColor": "lblu",
     "setKey": "The Disciple",
     "setName": {
       "ko": "사도",
@@ -26114,6 +26445,7 @@
         "max": 15
       }
     ],
+    "invColor": "lgry",
     "setKey": "Orphan's Call",
     "setName": {
       "ko": "고아의 부름",
@@ -26154,6 +26486,7 @@
         "max": 5
       }
     ],
+    "invColor": "lgry",
     "setKey": "Orphan's Call",
     "setName": {
       "ko": "고아의 부름",
@@ -26199,6 +26532,7 @@
         "max": 100
       }
     ],
+    "invColor": "lgry",
     "setKey": "Orphan's Call",
     "setName": {
       "ko": "고아의 부름",
@@ -26244,6 +26578,7 @@
         "max": 5
       }
     ],
+    "invColor": "lgry",
     "setKey": "Orphan's Call",
     "setName": {
       "ko": "고아의 부름",
@@ -26473,6 +26808,7 @@
         "max": 5
       }
     ],
+    "invColor": "dblu",
     "setKey": "Sazabi's Grand Tribute",
     "setName": {
       "ko": "사자비의 대공물",
@@ -26518,6 +26854,7 @@
         "max": 75
       }
     ],
+    "invColor": "dblu",
     "setKey": "Sazabi's Grand Tribute",
     "setName": {
       "ko": "사자비의 대공물",
@@ -26558,6 +26895,7 @@
         "max": 20
       }
     ],
+    "invColor": "dblu",
     "setKey": "Sazabi's Grand Tribute",
     "setName": {
       "ko": "사자비의 대공물",
@@ -26598,6 +26936,7 @@
         "max": 200
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Bul-Kathos' Children",
     "setName": {
       "ko": "불카토스의 자손",
@@ -26644,6 +26983,7 @@
         "max": 200
       }
     ],
+    "invColor": "dgrn",
     "setKey": "Bul-Kathos' Children",
     "setName": {
       "ko": "불카토스의 자손",
@@ -26958,6 +27298,7 @@
         "param": "8"
       }
     ],
+    "invColor": "lpur",
     "setKey": "McAuley's Folly",
     "setName": {
       "ko": "샌더의 어리석음",
@@ -26998,6 +27339,7 @@
         "max": 10
       }
     ],
+    "invColor": "lpur",
     "setKey": "McAuley's Folly",
     "setName": {
       "ko": "샌더의 어리석음",
@@ -27039,6 +27381,7 @@
         "param": "75"
       }
     ],
+    "invColor": "lpur",
     "setKey": "McAuley's Folly",
     "setName": {
       "ko": "샌더의 어리석음",
@@ -27086,6 +27429,7 @@
         "param": "50"
       }
     ],
+    "invColor": "lpur",
     "setKey": "McAuley's Folly",
     "setName": {
       "ko": "샌더의 어리석음",
@@ -27116,6 +27460,7 @@
         "max": 45
       }
     ],
+    "invColor": "lgld",
     "setKey": "Warlord's Glory",
     "setName": {
       "ko": "군장의 영예",
@@ -27158,6 +27503,7 @@
         "max": 15
       }
     ],
+    "invColor": "lgld",
     "setKey": "Warlord's Glory",
     "setName": {
       "ko": "군장의 영예",
@@ -27207,6 +27553,7 @@
         "max": 30
       }
     ],
+    "invColor": "lgld",
     "setKey": "Warlord's Glory",
     "setName": {
       "ko": "군장의 영예",
@@ -27249,6 +27596,7 @@
         "max": 20
       }
     ],
+    "invColor": "lgld",
     "setKey": "Warlord's Glory",
     "setName": {
       "ko": "군장의 영예",
@@ -27291,6 +27639,7 @@
         "max": 25
       }
     ],
+    "invColor": "lgld",
     "setKey": "Warlord's Glory",
     "setName": {
       "ko": "군장의 영예",
@@ -27387,6 +27736,7 @@
         "max": 30
       }
     ],
+    "invColor": "dred",
     "setKey": "Bane's Garments",
     "setName": {
       "ko": "재앙의 복장",
@@ -27440,6 +27790,7 @@
         "max": 20
       }
     ],
+    "invColor": "dred",
     "setKey": "Bane's Garments",
     "setName": {
       "ko": "재앙의 복장",

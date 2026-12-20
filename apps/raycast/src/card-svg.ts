@@ -1,4 +1,5 @@
-import { CARD_COLOR as COLOR, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
+import type { ItemImage } from '@jupjup/core';
+import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
 import { parse, type Font } from 'opentype.js';
 
 /**
@@ -9,6 +10,8 @@ import { parse, type Font } from 'opentype.js';
 /** 밝은 테마에서도 게임 상자처럼 검게 (반투명이면 회색으로 뜬다) */
 const BOX = '#020202';
 const BORDER = '#3d3d3d';
+/** 카드 테두리보다 밝게 — 어느 옵션까지 한 묶음인지 먼저 보이게 */
+const CHOICE_BORDER = '#6b6b6b';
 
 const SIZE = 21;
 const HINT_SIZE = 16;
@@ -18,6 +21,10 @@ const SPACING = 0.3;
 const PAD = { x: 18, top: 11, bottom: 9 };
 const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있는 큰 표 (폭이 모자라 줄여 그리므로 덜 줄게) */ dense: 14 };
 const FOOTER = { top: 5, bottom: 2 };
+/** 아이템 그림 위아래 여백 */
+const IMAGE = { top: 3, bottom: 8 };
+/** '다음 중 하나' 상자: 제목은 위 테두리 가운데에 걸친다. out = 글자 영역보다 바깥으로 나가는 폭 */
+const CHOICE = { margin: 5, title: 22, bottom: 5, out: 8, size: 16 };
 /** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
 const NOTE = { size: 16, line: 23, top: 8, bottom: 1, bullet: '· ' };
 
@@ -45,9 +52,10 @@ export interface CardImage {
 
 /**
  * @param width 이미지 폭. 상자는 그 안에서 가운데, 긴 줄은 이 폭에 맞춰 나누고 표가 더 넓으면 전체를 줄인다
+ * @param imageUri 그림 → data URI (색을 입혀서). 없으면 그림 없이 그린다
  * @param hint 상자 아래 안내 줄 (플러그인마다 조작이 달라서 밖에서 정한다)
  */
-export function cardSvg(font: Font, card: Card, width: number, hint?: string): CardImage {
+export function cardSvg(font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined): CardImage {
   const upem = font.unitsPerEm;
   const ascent = font.ascender;
   const descent = font.descender;
@@ -122,16 +130,44 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string): C
     y += LINE;
   };
   const notesAt: { text: string; first: boolean; top: number }[] = [];
+  /** left = 가운데에서 떨어진 거리 */
+  const images: { href: string; left: number; top: number; width: number; height: number; opacity?: number }[] = [];
   const rules: number[] = [];
+  const choices: { title: string; top: number; bottom: number }[] = [];
   const tablesAt: { table: (typeof tables)[number]; top: number }[] = [];
   for (const b of card.blocks) {
-    if (b.kind === 'line') {
+    if (b.kind === 'image') {
+      const row = b.images.flatMap((x) => {
+        const href = imageUri?.(x);
+        return href ? [{ href, ...imageSize(x) }] : [];
+      });
+      if (!row.length) continue;
+      y += IMAGE.top;
+      const rowWidth = row.reduce((w, x) => w + x.width + IMAGE_GAP, -IMAGE_GAP);
+      let left = -rowWidth / 2;
+      for (const x of row) {
+        images.push({ ...x, left, top: y, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) });
+        left += x.width + IMAGE_GAP;
+      }
+      inner = Math.max(inner, rowWidth);
+      y += Math.max(...row.map((x) => x.height)) + IMAGE.bottom;
+    } else if (b.kind === 'line') {
       // 조각마다 색이 다르면 나눈 줄의 글자에 원래 색을 다시 붙인다 (줄을 나누며 빠지는 것은 공백뿐)
       const chars = b.line.spans?.flatMap((s) => [...s.text].filter((c) => c !== ' ').map(() => COLOR[s.tone]));
       let at = 0;
       for (const text of wrap(b.line.text.split(' '), room)) center(text, b.line.tone, chars && [...text].map((c) => (c === ' ' ? COLOR[b.line.tone] : chars[at++]!)));
-    } else if (b.kind === 'flow') flowLines(b.items, tableWidth ? Math.max(Math.min(room, tableWidth), 280) : room, b.sep ?? ', ').forEach((text) => center(text, b.items[0]!.tone));
-    else if (b.kind === 'notes') {
+    } else if (b.kind === 'flow') flowLines(b.items, tableWidth ? Math.max(Math.min(room, tableWidth), 280) : room, b.sep ?? ', ').forEach((l) => center(l.text, b.items[0]!.tone, l.colors));
+    else if (b.kind === 'choice') {
+      const top = y + CHOICE.margin;
+      y = top + CHOICE.title;
+      inner = Math.max(inner, widthOf(b.title, CHOICE.size) + 40);
+      // 줄 끝에도 쉼표를 남겨 다음 줄로 이어지는 것이 보이게
+      const rows = flowLines(b.items, room - widthOf(','), ', ');
+      rows.forEach((l, i) => (i < rows.length - 1 ? center(`${l.text},`, b.items[0]!.tone, [...l.colors, COLOR[b.items[0]!.tone]]) : center(l.text, b.items[0]!.tone, l.colors)));
+      y += CHOICE.bottom;
+      choices.push({ title: b.title, top: top + CHOICE.title / 2, bottom: y });
+      y += CHOICE.margin;
+    } else if (b.kind === 'notes') {
       if (y > PAD.top) {
         y += PAD.bottom;
         rules.push(y);
@@ -161,15 +197,21 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string): C
   }
 
   /** 이어 쓰는 목록: 항목 중간에서 줄을 나누지 않는다 */
-  function flowLines(items: CardLine[], max: number, sep: string): string[] {
-    const out: string[] = [];
-    for (const { text } of items) {
+  function flowLines(items: CardLine[], max: number, sep: string): { text: string; colors: string[] }[] {
+    const out: { text: string; colors: string[] }[] = [];
+    const paint = (text: string, tone: CardTone) => [...text].map(() => COLOR[tone]);
+    for (const { text, tone, spans = [{ text, tone }] } of items) {
+      const colors = spans.flatMap((s) => paint(s.text, s.tone));
       const last = out.at(-1);
-      if (last !== undefined && widthOf(`${last}${sep}${text}`) <= max) out[out.length - 1] = `${last}${sep}${text}`;
+      const add = (more: string, moreColors: string[]) => {
+        last!.text += more;
+        last!.colors.push(...moreColors);
+      };
+      if (last && widthOf(`${last.text}${sep}${text}`) <= max) add(sep + text, [...paint(sep, tone), ...colors]);
       else {
         // 재료의 "+" 는 줄이 바뀌어도 이어지는 것이 보이게 남긴다
-        if (last !== undefined && sep.trim() === '+') out[out.length - 1] = `${last} +`;
-        out.push(text);
+        if (last && sep.trim() === '+') add(' +', paint(' +', tone));
+        out.push({ text, colors });
       }
     }
     return out;
@@ -178,6 +220,15 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string): C
   const box = inner + 2 * PAD.x + 2;
   const canvas = Math.max(width, box);
   const left = (canvas - box) / 2;
+  for (const c of choices) {
+    const [x, w, titleWidth] = [left + 1 + PAD.x - CHOICE.out, inner + 2 * CHOICE.out, widthOf(c.title, CHOICE.size)];
+    body.push(
+      `<rect x='${round(x) + 0.5}' y='${c.top + 0.5}' width='${round(w) - 1}' height='${c.bottom - c.top}' rx='4' fill='none' stroke='${CHOICE_BORDER}'/>`,
+      `<rect x='${round((canvas - titleWidth) / 2 - 7)}' y='${c.top - 2}' width='${round(titleWidth + 14)}' height='5' fill='${BOX}'/>`,
+      draw(c.title, (canvas - titleWidth) / 2, c.top - CHOICE.title / 2, COLOR.text, CHOICE.size, CHOICE.title),
+    );
+  }
+  for (const i of images) body.push(`<image x='${round(canvas / 2 + i.left)}' y='${i.top}' width='${i.width}' height='${i.height}'${i.opacity ? ` opacity='${i.opacity}'` : ''} href='${i.href}'/>`);
   for (const p of placed) body.push(draw(p.text, (canvas - widthOf(p.text, p.size)) / 2, p.top, p.colors ?? COLOR[p.tone], p.size));
   for (const { table, top } of tablesAt) {
     const x0 = (canvas - table.width) / 2;

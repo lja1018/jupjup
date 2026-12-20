@@ -9,6 +9,7 @@ import { transformQualityItems } from './transform/quality-items.ts';
 import { transformUniqueItems } from './transform/uniques.ts';
 import { transformRunes } from './transform/runes.ts';
 import { transformRunewords } from './transform/runewords.ts';
+import { transformItemImages, type RawItemImages } from './transform/item-images.ts';
 import { transformItemTypes } from './transform/item-types.ts';
 import { deriveSkillTabs, transformItemSkills, transformSkills } from './transform/skills.ts';
 import { transformSunderCharms } from './transform/sunder-charms.ts';
@@ -38,6 +39,8 @@ export interface RawInput {
   excel: Partial<Record<ExcelFileName, string>>;
   /** basename → json 내용 (STRING_FILES 중 존재하는 것) */
   strings: Partial<Record<string, string>>;
+  /** 아이템 그림 (hd/, layouts/). 없으면 그림 연결 없이 만든다 */
+  images?: RawItemImages;
 }
 
 export class MissingSourceError extends Error {
@@ -114,6 +117,9 @@ export function buildDataset(input: RawInput): Dataset {
           ctx,
         )
       : [];
+
+  if (!input.images) ctx.warn('hd/ 또는 layouts/ 없음 — 아이템 그림 연결이 비어 있음');
+  const itemImages = input.images ? transformItemImages(input.images, bases, uniques, ctx) : { images: {}, variants: {}, bases: {}, uniques: {}, coloring: { ranges: {}, colors: {}, rangeOverrides: {}, colorOverrides: {} } };
 
   // ---- 상호 참조 검증 (경고만) ----
   const typeCodes = new Set(itemTypes.map((x) => x.code));
@@ -214,6 +220,7 @@ export function buildDataset(input: RawInput): Dataset {
         crafts: crafts.length,
         sunderCharms: sunderCharms.length,
         gamble: gamble.baseCodes.length,
+        itemImages: Object.keys(itemImages.images).length,
         strings: Object.keys(stringsRecord).length,
       },
       warnings: ctx.warnings,
@@ -233,6 +240,7 @@ export function buildDataset(input: RawInput): Dataset {
     crafts,
     sunderCharms,
     gamble,
+    itemImages,
     strings: stringsRecord,
   };
 }

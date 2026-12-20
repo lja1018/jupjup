@@ -84,6 +84,8 @@ export interface ItemBaseRecord {
   /** nodurability=1 → 내구도 없음 (에테 불가 판단에 쓰임) */
   noDurability: boolean;
   quest: boolean;
+  /** InvTrans — 인벤토리 그림에서 색이 바뀌는 범위의 분류. 0(안 바뀜)이면 생략 */
+  invTrans?: number;
   weapon?: {
     minDam: number;
     maxDam: number;
@@ -268,6 +270,8 @@ export interface UniqueItemRecord {
   levelReq: number;
   /** spawnable=1 이고 disabled 아님 */
   spawnable: boolean;
+  /** invtransform — 인벤토리 그림에 입히는 색 (colors.txt 코드: cgrn, lblu …) */
+  invColor?: string;
   /** 고정 옵션 (min~max 굴림). 세트 부분/전체 보너스 제외 */
   mods: AffixModRecord[];
   /** 세트 아이템: 세트 이름 */
@@ -371,6 +375,52 @@ export interface GambleRecord {
   odds: GambleOdds[];
 }
 
+/**
+ * game/<patch>/item-images.json — hd/items/*.json (아이템 → 그림). 그림 파일은 packages/data/images/<id>.png.
+ * 카드에 쓰는 것만: 무기·방어구·목걸이·반지·부적·주얼과 세트·유니크. 파일이 없어도 앱은 글자만으로 동작해야 한다
+ */
+export interface ItemImagesRecord {
+  /** 그림 id → 인벤토리 칸 수 */
+  images: Record<string, { w: number; h: number }>;
+  /**
+   * 주울 때마다 모습이 무작위인 것(반지·목걸이·부적·주얼): 대표 id → 실제 모습들의 그림 id.
+   * 대표 id 는 bases·uniques 에만 나오고 그림 파일은 없다
+   */
+  variants: Record<string, string[]>;
+  /** 베이스 코드 → 그림 id */
+  bases: Record<string, string>;
+  /** UniqueItemRecord.id → 그림 id (전용 그림이 없으면 베이스 그림) */
+  uniques: Record<string, string>;
+  /** 색 입히기 값. 색을 입힌 그림은 저장하지 않고 앱이 보여 줄 때 입힌다 (core catalog/image-tint.ts) */
+  coloring: ItemColoringRecord;
+}
+
+/** [가운데, 폭] 씩: 이 안의 색만 바꾼다 */
+export interface ColorRangeRecord {
+  hue: [number, number];
+  saturation: [number, number];
+  value: [number, number];
+}
+
+export interface ColorTransformRecord {
+  /** 색상은 더하고, 채도·명도는 (1 + 값) 배 */
+  hsv: [number, number, number];
+  /** 곱할 색 r·g·b 와 섞는 정도 */
+  tint: [number, number, number, number];
+}
+
+/** data/global/ui/layouts/globaldatahd.json 의 SpriteColoringHelper (카드에 쓰는 그림의 것만) */
+export interface ItemColoringRecord {
+  /** InvTrans → 범위. 없는 분류는 게임이 색을 입히지 않는다 */
+  ranges: Record<string, ColorRangeRecord>;
+  /** 색 코드(colors.txt) → 변환 */
+  colors: Record<string, ColorTransformRecord>;
+  /** 그림 id → 그 그림만의 범위 */
+  rangeOverrides: Record<string, ColorRangeRecord>;
+  /** 그림 id → 색 코드 → 그 그림만의 변환 */
+  colorOverrides: Record<string, Record<string, ColorTransformRecord>>;
+}
+
 export interface Dataset {
   meta: DatasetMeta;
   itemTypes: ItemTypeRecord[];
@@ -388,6 +438,7 @@ export interface Dataset {
   crafts: CraftRecipeRecord[];
   sunderCharms: SunderCharmRecord[];
   gamble: GambleRecord;
+  itemImages: ItemImagesRecord;
   strings: StringsRecord;
 }
 
@@ -409,5 +460,6 @@ export const DATASET_FILES = {
   crafts: 'crafts.json',
   sunderCharms: 'sunder-charms.json',
   gamble: 'gamble.json',
+  itemImages: 'item-images.json',
   strings: 'strings.json',
 } as const satisfies Record<keyof Dataset, string>;
