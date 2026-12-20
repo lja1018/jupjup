@@ -185,7 +185,7 @@ const joinItems = (g: ConditionLine[]): SlotItem => {
   };
 };
 
-/** 옵션 묶음들을 종류별 줄로. 한 묶음이 한 줄이면 그 종류에, 여러 줄(함께 필요한 조합)이면 '조합'에 */
+/** 옵션 묶음들을 종류별 줄로. 한 묶음 = 태그 하나, 여러 종류에 걸친 조합이면 '조합'에 */
 export function slotRows(groups: ConditionLine[][], opts: { bySlot?: boolean } = {}): SlotRow[] {
   const rows = new Map<SlotRow['slot'], SlotItem[]>();
   const add = (k: SlotRow['slot'], item: SlotItem) => {
@@ -200,9 +200,8 @@ export function slotRows(groups: ConditionLine[][], opts: { bySlot?: boolean } =
       continue;
     }
     const slots = [...new Set(g.flatMap((c) => c.slots ?? []))];
-    if (g.length === 1 || slots.length <= 1) {
-      for (const c of g) add(c.slots?.length === 1 ? c.slots[0]! : c.slots?.length ? 'combo' : 'other', joinItems([c]));
-    } else add('combo', joinItems(g));
+    // 함께 필요한 조합은 같은 종류끼리여도 태그 하나로 (나누면 하나만 있어도 되는 것처럼 보인다)
+    add(slots.length > 1 ? 'combo' : (slots[0] ?? 'other'), joinItems(g));
   }
   const LABEL: Record<SlotRow['slot'], string> = { ...SLOT_LABEL, combo: '조합', other: '', all: '' };
   return [...SLOT_ROW_ORDER, 'all' as const].filter((k) => rows.has(k)).map((k) => ({ slot: k, label: LABEL[k], items: rows.get(k)! }));

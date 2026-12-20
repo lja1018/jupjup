@@ -383,6 +383,12 @@ describe('extras dedupe', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
     expect(tags).toContain('공속 40 + 칼날 방패 3+');
   });
+  it('같은 종류끼리의 조합도 태그 하나로 (노말 완드: 이빨은 골렘 숙련과 함께일 때만)', () => {
+    const it = itemGroup(screen('노말 완드').groups).items[0]!;
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([
+      ['선호 스태프', ['노화 3+', '뼈 영혼 3+', '골렘 숙련 3+', '뼈 영혼 3+ + 골렘 숙련', '이빨 3+ + 골렘 숙련', '점토 골렘 3+ + 골렘 숙련 3+']],
+    ]);
+  });
 });
 
 describe('core row', () => {
