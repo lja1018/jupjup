@@ -1,0 +1,3367 @@
+{
+  "images": {
+    "weapon-axe-hand_axe": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-axe-axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-double_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-military_pick": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-war_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-large_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-broad_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-battle_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-great_axe": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-axe-giant_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-wand-wand": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-wand-yew_wand": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-wand-bone_wand": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-wand-grim_wand": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-club-club": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-scepter-scepter": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-scepter-grand_scepter": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-scepter-war_scepter": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-club-spiked_club": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-mace-mace": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-mace-morning_star": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-mace-flail": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-hammer-war_hammer": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-hammer-maul": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-hammer-great_maul": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-short_sword": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-scimitar": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-saber": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-falchion": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-crystal_sword": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-broad_sword": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-long_sword": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-war_sword": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-two_handed_sword": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-claymore": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-giant_sword": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-bastard_sword": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-flamberge": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-sword-great_sword": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-knife-dagger": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-knife-dirk": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-knife-kriss": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-knife-blade": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-knife-throwing_knife": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-axe-throwing_axe": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-knife-balanced_knife": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-axe-balanced_axe": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-javelin-javelin": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-javelin-pilum": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-javelin-short_spear": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-javelin-glaive": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-javelin-throwing_spear": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-spear-spear": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-spear-trident": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-spear-brandistock": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-spear-spetum": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-spear-pike": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-bardiche": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-voulge": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-scythe": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-poleaxe": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-halberd": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-war_scythe": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-staff-short_staff": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-staff-long_staff": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-staff-gnarled_staff": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-staff-battle_staff": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-staff-war_staff": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-short_bow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-hunters_bow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-long_bow": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-composite_bow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-short_battle_bow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-long_battle_bow": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-short_war_bow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-long_war_bow": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-light_crossbow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-crossbow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-heavy_crossbow": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-repeating_crossbow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-h2h-katar": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-h2h-hatchet_hands": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-h2h-claws": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-h2h-scissors_katar": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-orb-eagle_orb": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-orb-sacred_globe": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-orb-smoked_sphere": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-orb-clasped_orb": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-orb-dragon_stone": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-bow-stag_bow": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-reflex_bow": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-spear-maiden_spear": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-spear-maiden_pike": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-javelin-maiden_javelin": {
+      "w": 1,
+      "h": 3
+    },
+    "armor-helmet-cap_hat": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-skull_cap": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-full_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-great_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-crown": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-mask": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-armor-quilted_armor": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-leather_armor": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-hard_leather_armor": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-studded_leather": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-ring_mail": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-scale_mail": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-chain_mail": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-breast_plate": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-splint_mail": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-plate_mail": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-field_plate": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-gothic_plate": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-full_plate_mail": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-ancient_armor": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-light_plate": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-buckler": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-small_shield": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-large_shield": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-kite_shield": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-tower_shield": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-gothic_shield": {
+      "w": 2,
+      "h": 4
+    },
+    "armor-glove-gloves_l": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-glove-heavy_gloves": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-glove-bracers_m": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-glove-light_gauntlets": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-glove-gaunlets_h": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-boot-leather_boots": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-boot-heavy_boots": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-boot-chain_boots": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-boot-light_plate_boots": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-boot-plate_boots": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-belt-sash_l": {
+      "w": 2,
+      "h": 1
+    },
+    "armor-belt-light_belt": {
+      "w": 2,
+      "h": 1
+    },
+    "armor-belt-belt_m": {
+      "w": 2,
+      "h": 1
+    },
+    "armor-belt-heavy_belt": {
+      "w": 2,
+      "h": 1
+    },
+    "armor-belt-girdle_h": {
+      "w": 2,
+      "h": 1
+    },
+    "armor-helmet-bone_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-bone_shield": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-spiked_shield": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-pelt-wolf_head": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-pelt-hawk_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-pelt-antlers": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-pelt-falcon_mask": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-pelt-spirit_mask": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-jawbone_cap": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-fanged_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-horned_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-assault_helmet": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-avenger_guard": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-targe": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-rondache": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-heraldic_shield": {
+      "w": 2,
+      "h": 4
+    },
+    "armor-shield-aerin_shield": {
+      "w": 2,
+      "h": 4
+    },
+    "armor-shield-crown_shield": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-voodoo_head-preserved_head": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-voodoo_head-zombie_head": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-voodoo_head-unraveller_head": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-voodoo_head-gargoyle_head": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-voodoo_head-demon_head": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-circlet-circlet": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-circlet-coronet": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-circlet-tiara": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-circlet-diadem": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-oldbook": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-tome_book": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-codex": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-compendium": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-grimoire": {
+      "w": 2,
+      "h": 2
+    },
+    "misc-amulet-amulet1": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-amulet-amulet2": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-amulet-amulet3": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-ring-ring1": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-ring-ring2": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-ring-ring3": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-ring-ring4": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-ring-ring5": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-charm-charm_small1": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-charm-charm_small2": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-charm-charm_small3": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-charm-charm_medium1": {
+      "w": 1,
+      "h": 2
+    },
+    "misc-charm-charm_medium2": {
+      "w": 1,
+      "h": 2
+    },
+    "misc-charm-charm_medium3": {
+      "w": 1,
+      "h": 2
+    },
+    "misc-charm-charm_large1": {
+      "w": 1,
+      "h": 3
+    },
+    "misc-charm-charm_large2": {
+      "w": 1,
+      "h": 3
+    },
+    "misc-charm-charm_large3": {
+      "w": 1,
+      "h": 3
+    },
+    "misc-gem-perfect_diamond1": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-gem-perfect_diamond2": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-gem-perfect_diamond3": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-gem-perfect_diamond4": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-gem-perfect_diamond5": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-gem-perfect_diamond6": {
+      "w": 1,
+      "h": 1
+    },
+    "weapon-axe-the_gnasher": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-axe-deathspade": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-mindrend": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-the_chieftan": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-brainhew": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-wand-iros_torch": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-wand-gravenspine": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-club-felloak": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-club-stoutnail": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-mace-bloodrise": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-hammer-bonesob": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-sword-blood_crescent": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-krintizs_skewer": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-gleamscythe": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-griswolds_edge": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-hellplague": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-shadowfang": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-kinemils_awl": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-blacktongue": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-sword-the_patriarch": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-knife-the_jade_tan_do": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-spear-razortine": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-soul_harvest": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-staff-lazarus_spire": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-bow-piercerib": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-pullspite": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-hellclap": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-leadcrow": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-ichorsting": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-hellcast": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-doomspittle": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-helmet-war_bonnet": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-coif_of_glory": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-duskdeep": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-wormskull": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-armor-goldskin": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-victors_silk": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-pelta_lunata": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-umbral_disk": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-stormguild": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-wall_of_the_eyeless": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-swordback_hold": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-steelclash": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-bverrit_keep": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-the_ward": {
+      "w": 2,
+      "h": 4
+    },
+    "misc-amulet-viper_amulet": {
+      "w": 1,
+      "h": 1
+    },
+    "weapon-staff-staff_of_the_kings": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-staff-horadric_staff": {
+      "w": 1,
+      "h": 4
+    },
+    "weapon-hammer-hellforge_hammer": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-mace-khalim_flail": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-mace-super_khalim_flail": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-stormrider": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-axe-the_minataur": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-wand-blackhand_key": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-hammer-the_gavel_of_pain": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-hexfire": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-sword-ginthers_rift": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-plague_bearer": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-todesfaelle_flamme": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-knife-stormspike": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-spear-soulfeast_tine": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-polearm-athenas_wrath": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-staff-skullcollector": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-kuko_shakaku": {
+      "w": 2,
+      "h": 4
+    },
+    "weapon-bow-whichwild_string": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-langer_briser": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-bow-pus_spiter": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-helmet-rockstopper": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-crown_of_thieves": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-armor-ironpelt": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-armor-corpsemourn": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-mosers_blessed_circle": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-shield-stormchaser": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-lidless_wall": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-shield-lance_guard": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-sword-lightsabre": {
+      "w": 2,
+      "h": 3
+    },
+    "weapon-knife-warshrike": {
+      "w": 1,
+      "h": 2
+    },
+    "weapon-h2h-shadowkiller": {
+      "w": 1,
+      "h": 3
+    },
+    "misc-quest-mephisto_soul_stone": {
+      "w": 1,
+      "h": 1
+    },
+    "misc-torch-torch": {
+      "w": 1,
+      "h": 2
+    },
+    "armor-grimoires-ars_aldiablolos": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-measured_wrath": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-helmet-unique_warlock_helm": {
+      "w": 2,
+      "h": 2
+    },
+    "weapon-h2h-natalyas_mark": {
+      "w": 1,
+      "h": 3
+    },
+    "weapon-mace-dangoons_teaching": {
+      "w": 1,
+      "h": 3
+    },
+    "armor-shield-heavens_taebaek": {
+      "w": 2,
+      "h": 4
+    },
+    "armor-armor-haemosus_adament": {
+      "w": 2,
+      "h": 3
+    },
+    "armor-helmet-ondals_almighty": {
+      "w": 2,
+      "h": 2
+    },
+    "weapon-knife-banes_spire": {
+      "w": 1,
+      "h": 3
+    },
+    "armor-helmet-horazons_countenance": {
+      "w": 2,
+      "h": 2
+    },
+    "armor-grimoires-ars_torbaalos": {
+      "w": 2,
+      "h": 2
+    }
+  },
+  "variants": {
+    "misc-amulet-amulet": [
+      "misc-amulet-amulet1",
+      "misc-amulet-amulet2",
+      "misc-amulet-amulet3"
+    ],
+    "misc-ring-ring": [
+      "misc-ring-ring1",
+      "misc-ring-ring2",
+      "misc-ring-ring3",
+      "misc-ring-ring4",
+      "misc-ring-ring5"
+    ],
+    "misc-charm-charm_small": [
+      "misc-charm-charm_small1",
+      "misc-charm-charm_small2",
+      "misc-charm-charm_small3"
+    ],
+    "misc-charm-charm_medium": [
+      "misc-charm-charm_medium1",
+      "misc-charm-charm_medium2",
+      "misc-charm-charm_medium3"
+    ],
+    "misc-charm-charm_large": [
+      "misc-charm-charm_large1",
+      "misc-charm-charm_large2",
+      "misc-charm-charm_large3"
+    ],
+    "misc-gem-perfect_diamond": [
+      "misc-gem-perfect_diamond1",
+      "misc-gem-perfect_diamond2",
+      "misc-gem-perfect_diamond3",
+      "misc-gem-perfect_diamond4",
+      "misc-gem-perfect_diamond5",
+      "misc-gem-perfect_diamond6"
+    ]
+  },
+  "bases": {
+    "hax": "weapon-axe-hand_axe",
+    "axe": "weapon-axe-axe",
+    "2ax": "weapon-axe-double_axe",
+    "mpi": "weapon-axe-military_pick",
+    "wax": "weapon-axe-war_axe",
+    "lax": "weapon-axe-large_axe",
+    "bax": "weapon-axe-broad_axe",
+    "btx": "weapon-axe-battle_axe",
+    "gax": "weapon-axe-great_axe",
+    "gix": "weapon-axe-giant_axe",
+    "wnd": "weapon-wand-wand",
+    "ywn": "weapon-wand-yew_wand",
+    "bwn": "weapon-wand-bone_wand",
+    "gwn": "weapon-wand-grim_wand",
+    "clb": "weapon-club-club",
+    "scp": "weapon-scepter-scepter",
+    "gsc": "weapon-scepter-grand_scepter",
+    "wsp": "weapon-scepter-war_scepter",
+    "spc": "weapon-club-spiked_club",
+    "mac": "weapon-mace-mace",
+    "mst": "weapon-mace-morning_star",
+    "fla": "weapon-mace-flail",
+    "whm": "weapon-hammer-war_hammer",
+    "mau": "weapon-hammer-maul",
+    "gma": "weapon-hammer-great_maul",
+    "ssd": "weapon-sword-short_sword",
+    "scm": "weapon-sword-scimitar",
+    "sbr": "weapon-sword-saber",
+    "flc": "weapon-sword-falchion",
+    "crs": "weapon-sword-crystal_sword",
+    "bsd": "weapon-sword-broad_sword",
+    "lsd": "weapon-sword-long_sword",
+    "wsd": "weapon-sword-war_sword",
+    "2hs": "weapon-sword-two_handed_sword",
+    "clm": "weapon-sword-claymore",
+    "gis": "weapon-sword-giant_sword",
+    "bsw": "weapon-sword-bastard_sword",
+    "flb": "weapon-sword-flamberge",
+    "gsd": "weapon-sword-great_sword",
+    "dgr": "weapon-knife-dagger",
+    "dir": "weapon-knife-dirk",
+    "kri": "weapon-knife-kriss",
+    "bld": "weapon-knife-blade",
+    "tkf": "weapon-knife-throwing_knife",
+    "tax": "weapon-axe-throwing_axe",
+    "bkf": "weapon-knife-balanced_knife",
+    "bal": "weapon-axe-balanced_axe",
+    "jav": "weapon-javelin-javelin",
+    "pil": "weapon-javelin-pilum",
+    "ssp": "weapon-javelin-short_spear",
+    "glv": "weapon-javelin-glaive",
+    "tsp": "weapon-javelin-throwing_spear",
+    "spr": "weapon-spear-spear",
+    "tri": "weapon-spear-trident",
+    "brn": "weapon-spear-brandistock",
+    "spt": "weapon-spear-spetum",
+    "pik": "weapon-spear-pike",
+    "bar": "weapon-polearm-bardiche",
+    "vou": "weapon-polearm-voulge",
+    "scy": "weapon-polearm-scythe",
+    "pax": "weapon-polearm-poleaxe",
+    "hal": "weapon-polearm-halberd",
+    "wsc": "weapon-polearm-war_scythe",
+    "sst": "weapon-staff-short_staff",
+    "lst": "weapon-staff-long_staff",
+    "cst": "weapon-staff-gnarled_staff",
+    "bst": "weapon-staff-battle_staff",
+    "wst": "weapon-staff-war_staff",
+    "sbw": "weapon-bow-short_bow",
+    "hbw": "weapon-bow-hunters_bow",
+    "lbw": "weapon-bow-long_bow",
+    "cbw": "weapon-bow-composite_bow",
+    "sbb": "weapon-bow-short_battle_bow",
+    "lbb": "weapon-bow-long_battle_bow",
+    "swb": "weapon-bow-short_war_bow",
+    "lwb": "weapon-bow-long_war_bow",
+    "lxb": "weapon-bow-light_crossbow",
+    "mxb": "weapon-bow-crossbow",
+    "hxb": "weapon-bow-heavy_crossbow",
+    "rxb": "weapon-bow-repeating_crossbow",
+    "9ha": "weapon-axe-hand_axe",
+    "9ax": "weapon-axe-axe",
+    "92a": "weapon-axe-double_axe",
+    "9mp": "weapon-axe-military_pick",
+    "9wa": "weapon-axe-war_axe",
+    "9la": "weapon-axe-large_axe",
+    "9ba": "weapon-axe-broad_axe",
+    "9bt": "weapon-axe-battle_axe",
+    "9ga": "weapon-axe-great_axe",
+    "9gi": "weapon-axe-giant_axe",
+    "9wn": "weapon-wand-wand",
+    "9yw": "weapon-wand-yew_wand",
+    "9bw": "weapon-wand-bone_wand",
+    "9gw": "weapon-wand-grim_wand",
+    "9cl": "weapon-club-club",
+    "9sc": "weapon-scepter-scepter",
+    "9qs": "weapon-scepter-grand_scepter",
+    "9ws": "weapon-scepter-war_scepter",
+    "9sp": "weapon-club-spiked_club",
+    "9ma": "weapon-mace-mace",
+    "9mt": "weapon-mace-morning_star",
+    "9fl": "weapon-mace-flail",
+    "9wh": "weapon-hammer-war_hammer",
+    "9m9": "weapon-hammer-maul",
+    "9gm": "weapon-hammer-great_maul",
+    "9ss": "weapon-sword-short_sword",
+    "9sm": "weapon-sword-scimitar",
+    "9sb": "weapon-sword-saber",
+    "9fc": "weapon-sword-falchion",
+    "9cr": "weapon-sword-crystal_sword",
+    "9bs": "weapon-sword-broad_sword",
+    "9ls": "weapon-sword-long_sword",
+    "9wd": "weapon-sword-war_sword",
+    "92h": "weapon-sword-two_handed_sword",
+    "9cm": "weapon-sword-claymore",
+    "9gs": "weapon-sword-giant_sword",
+    "9b9": "weapon-sword-bastard_sword",
+    "9fb": "weapon-sword-flamberge",
+    "9gd": "weapon-sword-great_sword",
+    "9dg": "weapon-knife-dagger",
+    "9di": "weapon-knife-dirk",
+    "9kr": "weapon-knife-kriss",
+    "9bl": "weapon-knife-blade",
+    "9tk": "weapon-knife-throwing_knife",
+    "9ta": "weapon-axe-throwing_axe",
+    "9bk": "weapon-knife-balanced_knife",
+    "9b8": "weapon-axe-balanced_axe",
+    "9ja": "weapon-javelin-javelin",
+    "9pi": "weapon-javelin-pilum",
+    "9s9": "weapon-javelin-short_spear",
+    "9gl": "weapon-javelin-glaive",
+    "9ts": "weapon-javelin-throwing_spear",
+    "9sr": "weapon-spear-spear",
+    "9tr": "weapon-spear-trident",
+    "9br": "weapon-spear-brandistock",
+    "9st": "weapon-spear-spetum",
+    "9p9": "weapon-spear-pike",
+    "9b7": "weapon-polearm-bardiche",
+    "9vo": "weapon-polearm-voulge",
+    "9s8": "weapon-polearm-scythe",
+    "9pa": "weapon-polearm-poleaxe",
+    "9h9": "weapon-polearm-halberd",
+    "9wc": "weapon-polearm-war_scythe",
+    "8ss": "weapon-staff-short_staff",
+    "8ls": "weapon-staff-long_staff",
+    "8cs": "weapon-staff-gnarled_staff",
+    "8bs": "weapon-staff-battle_staff",
+    "8ws": "weapon-staff-war_staff",
+    "8sb": "weapon-bow-short_bow",
+    "8hb": "weapon-bow-hunters_bow",
+    "8lb": "weapon-bow-long_bow",
+    "8cb": "weapon-bow-composite_bow",
+    "8s8": "weapon-bow-short_battle_bow",
+    "8l8": "weapon-bow-long_battle_bow",
+    "8sw": "weapon-bow-short_war_bow",
+    "8lw": "weapon-bow-long_war_bow",
+    "8lx": "weapon-bow-light_crossbow",
+    "8mx": "weapon-bow-crossbow",
+    "8hx": "weapon-bow-heavy_crossbow",
+    "8rx": "weapon-bow-repeating_crossbow",
+    "ktr": "weapon-h2h-katar",
+    "wrb": "weapon-h2h-katar",
+    "axf": "weapon-h2h-hatchet_hands",
+    "ces": "weapon-h2h-hatchet_hands",
+    "clw": "weapon-h2h-claws",
+    "btl": "weapon-h2h-claws",
+    "skr": "weapon-h2h-scissors_katar",
+    "9ar": "weapon-h2h-katar",
+    "9wb": "weapon-h2h-katar",
+    "9xf": "weapon-h2h-hatchet_hands",
+    "9cs": "weapon-h2h-hatchet_hands",
+    "9lw": "weapon-h2h-claws",
+    "9tw": "weapon-h2h-claws",
+    "9qr": "weapon-h2h-scissors_katar",
+    "7ar": "weapon-h2h-katar",
+    "7wb": "weapon-h2h-katar",
+    "7xf": "weapon-h2h-hatchet_hands",
+    "7cs": "weapon-h2h-hatchet_hands",
+    "7lw": "weapon-h2h-claws",
+    "7tw": "weapon-h2h-claws",
+    "7qr": "weapon-h2h-scissors_katar",
+    "7ha": "weapon-axe-hand_axe",
+    "7ax": "weapon-axe-axe",
+    "72a": "weapon-axe-double_axe",
+    "7mp": "weapon-axe-military_pick",
+    "7wa": "weapon-axe-war_axe",
+    "7la": "weapon-axe-large_axe",
+    "7ba": "weapon-axe-broad_axe",
+    "7bt": "weapon-axe-battle_axe",
+    "7ga": "weapon-axe-great_axe",
+    "7gi": "weapon-axe-giant_axe",
+    "7wn": "weapon-wand-wand",
+    "7yw": "weapon-wand-yew_wand",
+    "7bw": "weapon-wand-bone_wand",
+    "7gw": "weapon-wand-grim_wand",
+    "7cl": "weapon-club-club",
+    "7sc": "weapon-scepter-scepter",
+    "7qs": "weapon-scepter-grand_scepter",
+    "7ws": "weapon-scepter-war_scepter",
+    "7sp": "weapon-club-spiked_club",
+    "7ma": "weapon-mace-mace",
+    "7mt": "weapon-mace-morning_star",
+    "7fl": "weapon-mace-flail",
+    "7wh": "weapon-hammer-war_hammer",
+    "7m7": "weapon-hammer-maul",
+    "7gm": "weapon-hammer-great_maul",
+    "7ss": "weapon-sword-short_sword",
+    "7sm": "weapon-sword-scimitar",
+    "7sb": "weapon-sword-saber",
+    "7fc": "weapon-sword-falchion",
+    "7cr": "weapon-sword-crystal_sword",
+    "7bs": "weapon-sword-broad_sword",
+    "7ls": "weapon-sword-long_sword",
+    "7wd": "weapon-sword-war_sword",
+    "72h": "weapon-sword-two_handed_sword",
+    "7cm": "weapon-sword-claymore",
+    "7gs": "weapon-sword-giant_sword",
+    "7b7": "weapon-sword-bastard_sword",
+    "7fb": "weapon-sword-flamberge",
+    "7gd": "weapon-sword-great_sword",
+    "7dg": "weapon-knife-dagger",
+    "7di": "weapon-knife-dirk",
+    "7kr": "weapon-knife-kriss",
+    "7bl": "weapon-knife-blade",
+    "7tk": "weapon-knife-throwing_knife",
+    "7ta": "weapon-axe-throwing_axe",
+    "7bk": "weapon-knife-balanced_knife",
+    "7b8": "weapon-axe-balanced_axe",
+    "7ja": "weapon-javelin-javelin",
+    "7pi": "weapon-javelin-pilum",
+    "7s7": "weapon-javelin-short_spear",
+    "7gl": "weapon-javelin-glaive",
+    "7ts": "weapon-javelin-throwing_spear",
+    "7sr": "weapon-spear-spear",
+    "7tr": "weapon-spear-trident",
+    "7br": "weapon-spear-brandistock",
+    "7st": "weapon-spear-spetum",
+    "7p7": "weapon-spear-pike",
+    "7o7": "weapon-polearm-bardiche",
+    "7vo": "weapon-polearm-voulge",
+    "7s8": "weapon-polearm-scythe",
+    "7pa": "weapon-polearm-poleaxe",
+    "7h7": "weapon-polearm-halberd",
+    "7wc": "weapon-polearm-war_scythe",
+    "6ss": "weapon-staff-short_staff",
+    "6ls": "weapon-staff-long_staff",
+    "6cs": "weapon-staff-gnarled_staff",
+    "6bs": "weapon-staff-battle_staff",
+    "6ws": "weapon-staff-war_staff",
+    "6sb": "weapon-bow-short_bow",
+    "6hb": "weapon-bow-hunters_bow",
+    "6lb": "weapon-bow-long_bow",
+    "6cb": "weapon-bow-composite_bow",
+    "6s7": "weapon-bow-short_battle_bow",
+    "6l7": "weapon-bow-long_battle_bow",
+    "6sw": "weapon-bow-short_war_bow",
+    "6lw": "weapon-bow-long_war_bow",
+    "6lx": "weapon-bow-light_crossbow",
+    "6mx": "weapon-bow-crossbow",
+    "6hx": "weapon-bow-heavy_crossbow",
+    "6rx": "weapon-bow-repeating_crossbow",
+    "ob1": "weapon-orb-eagle_orb",
+    "ob2": "weapon-orb-sacred_globe",
+    "ob3": "weapon-orb-smoked_sphere",
+    "ob4": "weapon-orb-clasped_orb",
+    "ob5": "weapon-orb-dragon_stone",
+    "am1": "weapon-bow-stag_bow",
+    "am2": "weapon-bow-reflex_bow",
+    "am3": "weapon-spear-maiden_spear",
+    "am4": "weapon-spear-maiden_pike",
+    "am5": "weapon-javelin-maiden_javelin",
+    "ob6": "weapon-orb-eagle_orb",
+    "ob7": "weapon-orb-sacred_globe",
+    "ob8": "weapon-orb-smoked_sphere",
+    "ob9": "weapon-orb-clasped_orb",
+    "oba": "weapon-orb-dragon_stone",
+    "am6": "weapon-bow-stag_bow",
+    "am7": "weapon-bow-reflex_bow",
+    "am8": "weapon-spear-maiden_spear",
+    "am9": "weapon-spear-maiden_pike",
+    "ama": "weapon-javelin-maiden_javelin",
+    "obb": "weapon-orb-eagle_orb",
+    "obc": "weapon-orb-sacred_globe",
+    "obd": "weapon-orb-smoked_sphere",
+    "obe": "weapon-orb-clasped_orb",
+    "obf": "weapon-orb-dragon_stone",
+    "amb": "weapon-bow-stag_bow",
+    "amc": "weapon-bow-reflex_bow",
+    "amd": "weapon-spear-maiden_spear",
+    "ame": "weapon-spear-maiden_pike",
+    "amf": "weapon-javelin-maiden_javelin",
+    "cap": "armor-helmet-cap_hat",
+    "skp": "armor-helmet-skull_cap",
+    "hlm": "armor-helmet-helm",
+    "fhl": "armor-helmet-full_helm",
+    "ghm": "armor-helmet-great_helm",
+    "crn": "armor-helmet-crown",
+    "msk": "armor-helmet-mask",
+    "qui": "armor-armor-quilted_armor",
+    "lea": "armor-armor-leather_armor",
+    "hla": "armor-armor-hard_leather_armor",
+    "stu": "armor-armor-studded_leather",
+    "rng": "armor-armor-ring_mail",
+    "scl": "armor-armor-scale_mail",
+    "chn": "armor-armor-chain_mail",
+    "brs": "armor-armor-breast_plate",
+    "spl": "armor-armor-splint_mail",
+    "plt": "armor-armor-plate_mail",
+    "fld": "armor-armor-field_plate",
+    "gth": "armor-armor-gothic_plate",
+    "ful": "armor-armor-full_plate_mail",
+    "aar": "armor-armor-ancient_armor",
+    "ltp": "armor-armor-light_plate",
+    "buc": "armor-shield-buckler",
+    "sml": "armor-shield-small_shield",
+    "lrg": "armor-shield-large_shield",
+    "kit": "armor-shield-kite_shield",
+    "tow": "armor-shield-tower_shield",
+    "gts": "armor-shield-gothic_shield",
+    "lgl": "armor-glove-gloves_l",
+    "vgl": "armor-glove-heavy_gloves",
+    "mgl": "armor-glove-bracers_m",
+    "tgl": "armor-glove-light_gauntlets",
+    "hgl": "armor-glove-gaunlets_h",
+    "lbt": "armor-boot-leather_boots",
+    "vbt": "armor-boot-heavy_boots",
+    "mbt": "armor-boot-chain_boots",
+    "tbt": "armor-boot-light_plate_boots",
+    "hbt": "armor-boot-plate_boots",
+    "lbl": "armor-belt-sash_l",
+    "vbl": "armor-belt-light_belt",
+    "mbl": "armor-belt-belt_m",
+    "tbl": "armor-belt-heavy_belt",
+    "hbl": "armor-belt-girdle_h",
+    "bhm": "armor-helmet-bone_helm",
+    "bsh": "armor-shield-bone_shield",
+    "spk": "armor-shield-spiked_shield",
+    "xap": "armor-helmet-cap_hat",
+    "xkp": "armor-helmet-skull_cap",
+    "xlm": "armor-helmet-helm",
+    "xhl": "armor-helmet-full_helm",
+    "xhm": "armor-helmet-great_helm",
+    "xrn": "armor-helmet-crown",
+    "xsk": "armor-helmet-mask",
+    "xui": "armor-armor-quilted_armor",
+    "xea": "armor-armor-leather_armor",
+    "xla": "armor-armor-hard_leather_armor",
+    "xtu": "armor-armor-studded_leather",
+    "xng": "armor-armor-ring_mail",
+    "xcl": "armor-armor-scale_mail",
+    "xhn": "armor-armor-chain_mail",
+    "xrs": "armor-armor-breast_plate",
+    "xpl": "armor-armor-splint_mail",
+    "xlt": "armor-armor-plate_mail",
+    "xld": "armor-armor-field_plate",
+    "xth": "armor-armor-gothic_plate",
+    "xul": "armor-armor-full_plate_mail",
+    "xar": "armor-armor-ancient_armor",
+    "xtp": "armor-armor-light_plate",
+    "xuc": "armor-shield-buckler",
+    "xml": "armor-shield-small_shield",
+    "xrg": "armor-shield-large_shield",
+    "xit": "armor-shield-kite_shield",
+    "xow": "armor-shield-tower_shield",
+    "xts": "armor-shield-gothic_shield",
+    "xlg": "armor-glove-gloves_l",
+    "xvg": "armor-glove-heavy_gloves",
+    "xmg": "armor-glove-bracers_m",
+    "xtg": "armor-glove-light_gauntlets",
+    "xhg": "armor-glove-gaunlets_h",
+    "xlb": "armor-boot-leather_boots",
+    "xvb": "armor-boot-heavy_boots",
+    "xmb": "armor-boot-chain_boots",
+    "xtb": "armor-boot-light_plate_boots",
+    "xhb": "armor-boot-plate_boots",
+    "zlb": "armor-belt-sash_l",
+    "zvb": "armor-belt-light_belt",
+    "zmb": "armor-belt-belt_m",
+    "ztb": "armor-belt-heavy_belt",
+    "zhb": "armor-belt-girdle_h",
+    "xh9": "armor-helmet-bone_helm",
+    "xsh": "armor-shield-bone_shield",
+    "xpk": "armor-shield-spiked_shield",
+    "dr1": "armor-pelt-wolf_head",
+    "dr2": "armor-pelt-hawk_helm",
+    "dr3": "armor-pelt-antlers",
+    "dr4": "armor-pelt-falcon_mask",
+    "dr5": "armor-pelt-spirit_mask",
+    "ba1": "armor-helmet-jawbone_cap",
+    "ba2": "armor-helmet-fanged_helm",
+    "ba3": "armor-helmet-horned_helm",
+    "ba4": "armor-helmet-assault_helmet",
+    "ba5": "armor-helmet-avenger_guard",
+    "pa1": "armor-shield-targe",
+    "pa2": "armor-shield-rondache",
+    "pa3": "armor-shield-heraldic_shield",
+    "pa4": "armor-shield-aerin_shield",
+    "pa5": "armor-shield-crown_shield",
+    "ne1": "armor-voodoo_head-preserved_head",
+    "ne2": "armor-voodoo_head-zombie_head",
+    "ne3": "armor-voodoo_head-unraveller_head",
+    "ne4": "armor-voodoo_head-gargoyle_head",
+    "ne5": "armor-voodoo_head-demon_head",
+    "ci0": "armor-circlet-circlet",
+    "ci1": "armor-circlet-coronet",
+    "ci2": "armor-circlet-tiara",
+    "ci3": "armor-circlet-diadem",
+    "uap": "armor-helmet-cap_hat",
+    "ukp": "armor-helmet-skull_cap",
+    "ulm": "armor-helmet-helm",
+    "uhl": "armor-helmet-full_helm",
+    "uhm": "armor-helmet-great_helm",
+    "urn": "armor-helmet-crown",
+    "usk": "armor-helmet-mask",
+    "uui": "armor-armor-quilted_armor",
+    "uea": "armor-armor-leather_armor",
+    "ula": "armor-armor-hard_leather_armor",
+    "utu": "armor-armor-studded_leather",
+    "ung": "armor-armor-ring_mail",
+    "ucl": "armor-armor-scale_mail",
+    "uhn": "armor-armor-chain_mail",
+    "urs": "armor-armor-breast_plate",
+    "upl": "armor-armor-splint_mail",
+    "ult": "armor-armor-plate_mail",
+    "uld": "armor-armor-field_plate",
+    "uth": "armor-armor-gothic_plate",
+    "uul": "armor-armor-full_plate_mail",
+    "uar": "armor-armor-ancient_armor",
+    "utp": "armor-armor-light_plate",
+    "uuc": "armor-shield-buckler",
+    "uml": "armor-shield-small_shield",
+    "urg": "armor-shield-large_shield",
+    "uit": "armor-shield-kite_shield",
+    "uow": "armor-shield-tower_shield",
+    "uts": "armor-shield-gothic_shield",
+    "ulg": "armor-glove-gloves_l",
+    "uvg": "armor-glove-heavy_gloves",
+    "umg": "armor-glove-bracers_m",
+    "utg": "armor-glove-light_gauntlets",
+    "uhg": "armor-glove-gaunlets_h",
+    "ulb": "armor-boot-leather_boots",
+    "uvb": "armor-boot-heavy_boots",
+    "umb": "armor-boot-chain_boots",
+    "utb": "armor-boot-light_plate_boots",
+    "uhb": "armor-boot-plate_boots",
+    "ulc": "armor-belt-sash_l",
+    "uvc": "armor-belt-light_belt",
+    "umc": "armor-belt-belt_m",
+    "utc": "armor-belt-heavy_belt",
+    "uhc": "armor-belt-girdle_h",
+    "uh9": "armor-helmet-bone_helm",
+    "ush": "armor-shield-bone_shield",
+    "upk": "armor-shield-spiked_shield",
+    "dr6": "armor-pelt-wolf_head",
+    "dr7": "armor-pelt-hawk_helm",
+    "dr8": "armor-pelt-antlers",
+    "dr9": "armor-pelt-falcon_mask",
+    "dra": "armor-pelt-spirit_mask",
+    "ba6": "armor-helmet-jawbone_cap",
+    "ba7": "armor-helmet-fanged_helm",
+    "ba8": "armor-helmet-horned_helm",
+    "ba9": "armor-helmet-assault_helmet",
+    "baa": "armor-helmet-avenger_guard",
+    "pa6": "armor-shield-targe",
+    "pa7": "armor-shield-rondache",
+    "pa8": "armor-shield-heraldic_shield",
+    "pa9": "armor-shield-aerin_shield",
+    "paa": "armor-shield-crown_shield",
+    "ne6": "armor-voodoo_head-preserved_head",
+    "ne7": "armor-voodoo_head-zombie_head",
+    "ne8": "armor-voodoo_head-unraveller_head",
+    "ne9": "armor-voodoo_head-gargoyle_head",
+    "nea": "armor-voodoo_head-demon_head",
+    "drb": "armor-pelt-wolf_head",
+    "drc": "armor-pelt-hawk_helm",
+    "drd": "armor-pelt-antlers",
+    "dre": "armor-pelt-falcon_mask",
+    "drf": "armor-pelt-spirit_mask",
+    "bab": "armor-helmet-jawbone_cap",
+    "bac": "armor-helmet-fanged_helm",
+    "bad": "armor-helmet-horned_helm",
+    "bae": "armor-helmet-assault_helmet",
+    "baf": "armor-helmet-avenger_guard",
+    "pab": "armor-shield-targe",
+    "pac": "armor-shield-rondache",
+    "pad": "armor-shield-heraldic_shield",
+    "pae": "armor-shield-aerin_shield",
+    "paf": "armor-shield-crown_shield",
+    "neb": "armor-voodoo_head-preserved_head",
+    "neg": "armor-voodoo_head-zombie_head",
+    "ned": "armor-voodoo_head-unraveller_head",
+    "nee": "armor-voodoo_head-gargoyle_head",
+    "nef": "armor-voodoo_head-demon_head",
+    "wa1": "armor-grimoires-oldbook",
+    "wa2": "armor-grimoires-tome_book",
+    "wa3": "armor-grimoires-codex",
+    "wa4": "armor-grimoires-compendium",
+    "wa5": "armor-grimoires-grimoire",
+    "wa6": "armor-grimoires-oldbook",
+    "wa7": "armor-grimoires-tome_book",
+    "wa8": "armor-grimoires-codex",
+    "wa9": "armor-grimoires-compendium",
+    "waa": "armor-grimoires-grimoire",
+    "wab": "armor-grimoires-oldbook",
+    "wac": "armor-grimoires-tome_book",
+    "wad": "armor-grimoires-codex",
+    "wae": "armor-grimoires-compendium",
+    "waf": "armor-grimoires-grimoire",
+    "amu": "misc-amulet-amulet",
+    "rin": "misc-ring-ring",
+    "cm1": "misc-charm-charm_small",
+    "cm2": "misc-charm-charm_medium",
+    "cm3": "misc-charm-charm_large",
+    "jew": "misc-gem-perfect_diamond"
+  },
+  "uniques": {
+    "u0": "weapon-axe-the_gnasher",
+    "u1": "weapon-axe-deathspade",
+    "u2": "weapon-axe-double_axe",
+    "u3": "weapon-axe-mindrend",
+    "u4": "weapon-axe-war_axe",
+    "u5": "weapon-axe-large_axe",
+    "u6": "weapon-axe-broad_axe",
+    "u7": "weapon-axe-the_chieftan",
+    "u8": "weapon-axe-brainhew",
+    "u9": "weapon-axe-giant_axe",
+    "u10": "weapon-wand-iros_torch",
+    "u11": "weapon-wand-yew_wand",
+    "u12": "weapon-wand-gravenspine",
+    "u13": "weapon-wand-grim_wand",
+    "u14": "weapon-club-felloak",
+    "u15": "weapon-scepter-scepter",
+    "u16": "weapon-scepter-grand_scepter",
+    "u17": "weapon-scepter-war_scepter",
+    "u18": "weapon-club-stoutnail",
+    "u19": "weapon-mace-mace",
+    "u20": "weapon-mace-bloodrise",
+    "u21": "weapon-mace-flail",
+    "u22": "weapon-hammer-war_hammer",
+    "u23": "weapon-hammer-bonesob",
+    "u24": "weapon-hammer-great_maul",
+    "u25": "weapon-sword-short_sword",
+    "u26": "weapon-sword-blood_crescent",
+    "u27": "weapon-sword-krintizs_skewer",
+    "u28": "weapon-sword-gleamscythe",
+    "u30": "weapon-sword-griswolds_edge",
+    "u31": "weapon-sword-hellplague",
+    "u32": "weapon-sword-war_sword",
+    "u33": "weapon-sword-shadowfang",
+    "u34": "weapon-sword-claymore",
+    "u35": "weapon-sword-kinemils_awl",
+    "u36": "weapon-sword-blacktongue",
+    "u37": "weapon-sword-flamberge",
+    "u38": "weapon-sword-the_patriarch",
+    "u39": "weapon-knife-dagger",
+    "u40": "weapon-knife-dirk",
+    "u41": "weapon-knife-the_jade_tan_do",
+    "u42": "weapon-knife-blade",
+    "u43": "weapon-spear-spear",
+    "u44": "weapon-spear-razortine",
+    "u45": "weapon-spear-brandistock",
+    "u46": "weapon-spear-spetum",
+    "u47": "weapon-spear-pike",
+    "u48": "weapon-polearm-bardiche",
+    "u49": "weapon-polearm-voulge",
+    "u50": "weapon-polearm-soul_harvest",
+    "u51": "weapon-polearm-poleaxe",
+    "u52": "weapon-polearm-halberd",
+    "u53": "weapon-polearm-war_scythe",
+    "u54": "weapon-staff-short_staff",
+    "u55": "weapon-staff-long_staff",
+    "u56": "weapon-staff-lazarus_spire",
+    "u57": "weapon-staff-battle_staff",
+    "u58": "weapon-staff-war_staff",
+    "u59": "weapon-bow-short_bow",
+    "u60": "weapon-bow-hunters_bow",
+    "u61": "weapon-bow-long_bow",
+    "u62": "weapon-bow-piercerib",
+    "u63": "weapon-bow-pullspite",
+    "u64": "weapon-bow-long_battle_bow",
+    "u65": "weapon-bow-hellclap",
+    "u66": "weapon-bow-long_war_bow",
+    "u67": "weapon-bow-leadcrow",
+    "u68": "weapon-bow-ichorsting",
+    "u69": "weapon-bow-hellcast",
+    "u70": "weapon-bow-doomspittle",
+    "u71": "armor-helmet-war_bonnet",
+    "u72": "armor-helmet-skull_cap",
+    "u73": "armor-helmet-coif_of_glory",
+    "u74": "armor-helmet-duskdeep",
+    "u75": "armor-helmet-wormskull",
+    "u76": "armor-helmet-great_helm",
+    "u77": "armor-helmet-crown",
+    "u78": "armor-helmet-mask",
+    "u79": "armor-armor-quilted_armor",
+    "u80": "armor-armor-leather_armor",
+    "u81": "armor-armor-hard_leather_armor",
+    "u82": "armor-armor-studded_leather",
+    "u83": "armor-armor-ring_mail",
+    "u84": "armor-armor-scale_mail",
+    "u85": "armor-armor-chain_mail",
+    "u86": "armor-armor-breast_plate",
+    "u87": "armor-armor-splint_mail",
+    "u88": "armor-armor-plate_mail",
+    "u89": "armor-armor-field_plate",
+    "u90": "armor-armor-gothic_plate",
+    "u91": "armor-armor-goldskin",
+    "u92": "armor-armor-victors_silk",
+    "u93": "armor-armor-light_plate",
+    "u94": "armor-shield-pelta_lunata",
+    "u95": "armor-shield-umbral_disk",
+    "u96": "armor-shield-stormguild",
+    "u97": "armor-shield-wall_of_the_eyeless",
+    "u98": "armor-shield-swordback_hold",
+    "u99": "armor-shield-steelclash",
+    "u100": "armor-shield-bverrit_keep",
+    "u101": "armor-shield-the_ward",
+    "u102": "armor-glove-gloves_l",
+    "u103": "armor-glove-heavy_gloves",
+    "u104": "armor-glove-bracers_m",
+    "u105": "armor-glove-light_gauntlets",
+    "u106": "armor-glove-gaunlets_h",
+    "u107": "armor-boot-leather_boots",
+    "u108": "armor-boot-heavy_boots",
+    "u109": "armor-boot-chain_boots",
+    "u110": "armor-boot-light_plate_boots",
+    "u111": "armor-boot-plate_boots",
+    "u112": "armor-belt-sash_l",
+    "u113": "armor-belt-light_belt",
+    "u114": "armor-belt-belt_m",
+    "u115": "armor-belt-heavy_belt",
+    "u116": "armor-belt-girdle_h",
+    "u117": "misc-amulet-amulet",
+    "u118": "misc-amulet-amulet",
+    "u119": "misc-amulet-amulet",
+    "u120": "misc-ring-ring",
+    "u121": "misc-ring-ring",
+    "u122": "misc-ring-ring",
+    "u123": "misc-amulet-viper_amulet",
+    "u124": "weapon-staff-staff_of_the_kings",
+    "u125": "weapon-staff-horadric_staff",
+    "u126": "weapon-hammer-hellforge_hammer",
+    "u127": "weapon-mace-khalim_flail",
+    "u128": "weapon-mace-super_khalim_flail",
+    "u130": "weapon-axe-the_gnasher",
+    "u131": "weapon-axe-deathspade",
+    "u132": "weapon-axe-double_axe",
+    "u133": "weapon-axe-mindrend",
+    "u134": "weapon-axe-war_axe",
+    "u135": "weapon-axe-large_axe",
+    "u136": "weapon-axe-broad_axe",
+    "u137": "weapon-axe-stormrider",
+    "u138": "weapon-axe-brainhew",
+    "u139": "weapon-axe-the_minataur",
+    "u140": "weapon-wand-wand",
+    "u141": "weapon-wand-yew_wand",
+    "u142": "weapon-wand-gravenspine",
+    "u143": "weapon-wand-blackhand_key",
+    "u144": "weapon-club-felloak",
+    "u145": "weapon-scepter-scepter",
+    "u146": "weapon-scepter-grand_scepter",
+    "u147": "weapon-scepter-war_scepter",
+    "u148": "weapon-club-stoutnail",
+    "u149": "weapon-mace-mace",
+    "u150": "weapon-mace-bloodrise",
+    "u151": "weapon-mace-flail",
+    "u152": "weapon-hammer-war_hammer",
+    "u153": "weapon-hammer-maul",
+    "u154": "weapon-hammer-the_gavel_of_pain",
+    "u155": "weapon-sword-short_sword",
+    "u156": "weapon-sword-blood_crescent",
+    "u157": "weapon-sword-hexfire",
+    "u158": "weapon-sword-falchion",
+    "u159": "weapon-sword-ginthers_rift",
+    "u160": "weapon-sword-broad_sword",
+    "u161": "weapon-sword-plague_bearer",
+    "u162": "weapon-sword-war_sword",
+    "u163": "weapon-sword-shadowfang",
+    "u164": "weapon-sword-claymore",
+    "u165": "weapon-sword-kinemils_awl",
+    "u166": "weapon-sword-blacktongue",
+    "u167": "weapon-sword-todesfaelle_flamme",
+    "u168": "weapon-sword-the_patriarch",
+    "u169": "weapon-knife-dagger",
+    "u170": "weapon-knife-dirk",
+    "u171": "weapon-knife-the_jade_tan_do",
+    "u172": "weapon-knife-stormspike",
+    "u173": "weapon-spear-spear",
+    "u174": "weapon-spear-razortine",
+    "u175": "weapon-spear-soulfeast_tine",
+    "u176": "weapon-spear-spetum",
+    "u177": "weapon-spear-pike",
+    "u178": "weapon-polearm-bardiche",
+    "u179": "weapon-polearm-voulge",
+    "u180": "weapon-polearm-athenas_wrath",
+    "u181": "weapon-polearm-poleaxe",
+    "u182": "weapon-polearm-halberd",
+    "u183": "weapon-polearm-war_scythe",
+    "u184": "weapon-staff-short_staff",
+    "u185": "weapon-staff-long_staff",
+    "u186": "weapon-staff-lazarus_spire",
+    "u187": "weapon-staff-battle_staff",
+    "u188": "weapon-staff-skullcollector",
+    "u189": "weapon-bow-short_bow",
+    "u190": "weapon-bow-hunters_bow",
+    "u191": "weapon-bow-kuko_shakaku",
+    "u192": "weapon-bow-piercerib",
+    "u193": "weapon-bow-whichwild_string",
+    "u194": "weapon-bow-long_battle_bow",
+    "u195": "weapon-bow-hellclap",
+    "u196": "weapon-bow-long_war_bow",
+    "u197": "weapon-bow-langer_briser",
+    "u198": "weapon-bow-pus_spiter",
+    "u199": "weapon-bow-hellcast",
+    "u200": "weapon-bow-doomspittle",
+    "u202": "armor-helmet-cap_hat",
+    "u203": "armor-helmet-rockstopper",
+    "u204": "armor-helmet-coif_of_glory",
+    "u205": "armor-helmet-duskdeep",
+    "u206": "armor-helmet-great_helm",
+    "u207": "armor-helmet-crown_of_thieves",
+    "u208": "armor-helmet-mask",
+    "u209": "armor-helmet-wormskull",
+    "u210": "armor-armor-quilted_armor",
+    "u211": "armor-armor-leather_armor",
+    "u212": "armor-armor-hard_leather_armor",
+    "u213": "armor-armor-ironpelt",
+    "u214": "armor-armor-ring_mail",
+    "u215": "armor-armor-scale_mail",
+    "u216": "armor-armor-chain_mail",
+    "u217": "armor-armor-breast_plate",
+    "u218": "armor-armor-splint_mail",
+    "u219": "armor-armor-plate_mail",
+    "u220": "armor-armor-field_plate",
+    "u221": "armor-armor-gothic_plate",
+    "u222": "armor-armor-full_plate_mail",
+    "u223": "armor-armor-corpsemourn",
+    "u224": "armor-armor-light_plate",
+    "u225": "armor-shield-pelta_lunata",
+    "u226": "armor-shield-mosers_blessed_circle",
+    "u227": "armor-shield-stormchaser",
+    "u228": "armor-shield-steelclash",
+    "u229": "armor-shield-bverrit_keep",
+    "u230": "armor-shield-the_ward",
+    "u231": "armor-shield-lidless_wall",
+    "u232": "armor-shield-lance_guard",
+    "u233": "armor-glove-gloves_l",
+    "u234": "armor-glove-heavy_gloves",
+    "u235": "armor-glove-bracers_m",
+    "u236": "armor-glove-light_gauntlets",
+    "u237": "armor-glove-gaunlets_h",
+    "u238": "armor-boot-leather_boots",
+    "u239": "armor-boot-heavy_boots",
+    "u240": "armor-boot-chain_boots",
+    "u241": "armor-boot-light_plate_boots",
+    "u242": "armor-boot-plate_boots",
+    "u243": "armor-belt-sash_l",
+    "u244": "armor-belt-light_belt",
+    "u245": "armor-belt-belt_m",
+    "u246": "armor-belt-heavy_belt",
+    "u247": "armor-belt-girdle_h",
+    "u249": "armor-helmet-cap_hat",
+    "u250": "armor-helmet-great_helm",
+    "u251": "armor-armor-studded_leather",
+    "u252": "armor-armor-splint_mail",
+    "u253": "armor-shield-umbral_disk",
+    "u254": "armor-shield-steelclash",
+    "u255": "weapon-axe-the_chieftan",
+    "u256": "weapon-axe-brainhew",
+    "u257": "weapon-mace-bloodrise",
+    "u258": "weapon-hammer-war_hammer",
+    "u259": "weapon-hammer-great_maul",
+    "u260": "weapon-sword-lightsabre",
+    "u261": "weapon-sword-blacktongue",
+    "u262": "weapon-sword-the_patriarch",
+    "u263": "weapon-knife-dagger",
+    "u265": "weapon-polearm-war_scythe",
+    "u266": "weapon-bow-long_battle_bow",
+    "u267": "weapon-bow-long_war_bow",
+    "u269": "misc-ring-ring",
+    "u270": "misc-amulet-amulet",
+    "u271": "misc-amulet-amulet",
+    "u272": "misc-amulet-amulet",
+    "u273": "misc-amulet-amulet",
+    "u274": "misc-amulet-amulet",
+    "u275": "misc-ring-ring",
+    "u276": "misc-ring-ring",
+    "u277": "misc-amulet-amulet",
+    "u278": "misc-amulet-amulet",
+    "u280": "armor-helmet-avenger_guard",
+    "u281": "armor-voodoo_head-demon_head",
+    "u282": "weapon-javelin-maiden_javelin",
+    "u283": "weapon-bow-reflex_bow",
+    "u284": "weapon-spear-maiden_pike",
+    "u285": "weapon-orb-dragon_stone",
+    "u286": "armor-shield-aerin_shield",
+    "u287": "weapon-h2h-claws",
+    "u288": "armor-pelt-spirit_mask",
+    "u289": "weapon-axe-throwing_axe",
+    "u290": "weapon-sword-hexfire",
+    "u291": "weapon-sword-blood_crescent",
+    "u292": "weapon-knife-throwing_knife",
+    "u293": "weapon-knife-warshrike",
+    "u294": "weapon-bow-doomspittle",
+    "u295": "weapon-axe-the_gnasher",
+    "u297": "weapon-club-stoutnail",
+    "u298": "armor-helmet-coif_of_glory",
+    "u299": "weapon-polearm-poleaxe",
+    "u300": "weapon-wand-grim_wand",
+    "u301": "misc-ring-ring",
+    "u302": "weapon-sword-crystal_sword",
+    "u303": "misc-amulet-amulet2",
+    "u305": "weapon-knife-the_jade_tan_do",
+    "u307": "weapon-mace-flail",
+    "u308": "weapon-hammer-war_hammer",
+    "u309": "weapon-h2h-katar",
+    "u310": "armor-boot-plate_boots",
+    "u311": "armor-pelt-wolf_head",
+    "u312": "armor-armor-victors_silk",
+    "u313": "armor-glove-bracers_m",
+    "u314": "weapon-axe-double_axe",
+    "u315": "weapon-axe-war_axe",
+    "u316": "weapon-axe-giant_axe",
+    "u317": "weapon-spear-maiden_spear",
+    "u318": "armor-armor-field_plate",
+    "u320": "misc-ring-ring",
+    "u321": "weapon-javelin-throwing_spear",
+    "u322": "weapon-axe-balanced_axe",
+    "u323": "weapon-staff-skullcollector",
+    "u324": "weapon-spear-brandistock",
+    "u325": "weapon-axe-broad_axe",
+    "u326": "armor-helmet-horned_helm",
+    "u327": "weapon-polearm-scythe",
+    "u328": "armor-pelt-antlers",
+    "u329": "weapon-bow-hellcast",
+    "u330": "armor-shield-rondache",
+    "u331": "armor-voodoo_head-demon_head",
+    "u332": "weapon-bow-hellclap",
+    "u333": "weapon-bow-hellclap",
+    "u334": "weapon-knife-blade",
+    "u335": "weapon-h2h-shadowkiller",
+    "u336": "weapon-axe-throwing_axe",
+    "u337": "armor-circlet-diadem",
+    "u338": "weapon-hammer-maul",
+    "u339": "weapon-javelin-maiden_javelin",
+    "u341": "weapon-javelin-short_spear",
+    "u342": "armor-voodoo_head-gargoyle_head",
+    "u343": "weapon-spear-pike",
+    "u344": "armor-helmet-great_helm",
+    "u345": "armor-helmet-crown",
+    "u346": "armor-helmet-mask",
+    "u348": "armor-shield-aerin_shield",
+    "u349": "armor-armor-full_plate_mail",
+    "u350": "armor-shield-bverrit_keep",
+    "u351": "armor-pelt-falcon_mask",
+    "u352": "weapon-wand-gravenspine",
+    "u354": "weapon-sword-kinemils_awl",
+    "u355": "weapon-orb-dragon_stone",
+    "u356": "armor-helmet-fanged_helm",
+    "u357": "armor-shield-the_ward",
+    "u358": "armor-circlet-tiara",
+    "u359": "armor-armor-quilted_armor",
+    "u360": "misc-charm-charm_large",
+    "u361": "weapon-mace-flail",
+    "u362": "armor-helmet-assault_helmet",
+    "u364": "armor-shield-swordback_hold",
+    "u365": "armor-glove-heavy_gloves",
+    "u366": "weapon-sword-hellplague",
+    "u367": "armor-armor-victors_silk",
+    "u368": "weapon-orb-sacred_globe",
+    "u369": "weapon-h2h-claws",
+    "u370": "armor-boot-heavy_boots",
+    "u371": "armor-boot-chain_boots",
+    "u372": "weapon-scepter-scepter",
+    "u374": "armor-belt-sash_l",
+    "u375": "armor-belt-light_belt",
+    "u376": "misc-amulet-amulet",
+    "u377": "armor-belt-belt_m",
+    "u379": "misc-ring-ring",
+    "u380": "armor-helmet-bone_helm",
+    "u381": "weapon-scepter-war_scepter",
+    "u382": "misc-quest-mephisto_soul_stone",
+    "u383": "weapon-spear-spear",
+    "u384": "weapon-axe-mindrend",
+    "u385": "weapon-club-felloak",
+    "u386": "weapon-hammer-great_maul",
+    "u387": "weapon-javelin-glaive",
+    "u388": "weapon-polearm-bardiche",
+    "u389": "weapon-staff-lazarus_spire",
+    "u390": "weapon-scepter-scepter",
+    "u391": "armor-shield-wall_of_the_eyeless",
+    "u392": "armor-glove-gaunlets_h",
+    "u393": "misc-gem-perfect_diamond",
+    "u394": "misc-gem-perfect_diamond",
+    "u395": "misc-gem-perfect_diamond",
+    "u396": "misc-gem-perfect_diamond",
+    "u397": "misc-gem-perfect_diamond",
+    "u398": "misc-gem-perfect_diamond",
+    "u399": "misc-gem-perfect_diamond",
+    "u400": "misc-gem-perfect_diamond",
+    "u401": "misc-torch-torch",
+    "u409": "armor-grimoires-ars_aldiablolos",
+    "u410": "armor-grimoires-ars_aldiablolos",
+    "u411": "armor-grimoires-ars_aldiablolos",
+    "u412": "armor-grimoires-measured_wrath",
+    "u413": "weapon-sword-two_handed_sword",
+    "u414": "armor-boot-light_plate_boots",
+    "u415": "weapon-knife-dirk",
+    "u416": "misc-ring-ring",
+    "u417": "misc-ring-ring",
+    "u418": "misc-amulet-amulet",
+    "u419": "armor-belt-heavy_belt",
+    "u420": "armor-helmet-unique_warlock_helm",
+    "u427": "misc-charm-charm_large",
+    "u429": "misc-charm-charm_large",
+    "u430": "misc-charm-charm_large",
+    "u431": "misc-charm-charm_large",
+    "u432": "misc-charm-charm_large",
+    "u433": "misc-charm-charm_large",
+    "s0": "armor-shield-stormguild",
+    "s1": "misc-amulet-amulet",
+    "s2": "weapon-scepter-grand_scepter",
+    "s3": "armor-boot-chain_boots",
+    "s4": "armor-shield-pelta_lunata",
+    "s5": "armor-belt-belt_m",
+    "s6": "weapon-sword-hellplague",
+    "s7": "armor-shield-umbral_disk",
+    "s8": "armor-glove-bracers_m",
+    "s9": "misc-amulet-amulet",
+    "s10": "armor-glove-light_gauntlets",
+    "s11": "armor-helmet-crown",
+    "s12": "armor-belt-heavy_belt",
+    "s13": "weapon-sword-griswolds_edge",
+    "s14": "armor-shield-the_ward",
+    "s15": "armor-armor-breast_plate",
+    "s16": "armor-helmet-duskdeep",
+    "s17": "weapon-bow-long_battle_bow",
+    "s18": "armor-boot-light_plate_boots",
+    "s19": "armor-armor-leather_armor",
+    "s20": "misc-amulet-amulet",
+    "s21": "armor-shield-steelclash",
+    "s22": "weapon-scepter-war_scepter",
+    "s23": "armor-helmet-crown",
+    "s24": "armor-armor-victors_silk",
+    "s25": "weapon-staff-battle_staff",
+    "s26": "armor-armor-chain_mail",
+    "s27": "armor-helmet-mask",
+    "s28": "misc-amulet-amulet",
+    "s29": "misc-ring-ring",
+    "s30": "weapon-axe-mindrend",
+    "s31": "armor-armor-goldskin",
+    "s32": "armor-boot-leather_boots",
+    "s33": "misc-amulet-amulet",
+    "s34": "armor-helmet-wormskull",
+    "s35": "armor-glove-gaunlets_h",
+    "s36": "armor-helmet-great_helm",
+    "s37": "armor-armor-gothic_plate",
+    "s38": "armor-boot-plate_boots",
+    "s39": "armor-belt-girdle_h",
+    "s40": "armor-shield-bverrit_keep",
+    "s41": "armor-helmet-war_bonnet",
+    "s42": "weapon-wand-grim_wand",
+    "s43": "armor-belt-heavy_belt",
+    "s44": "armor-helmet-coif_of_glory",
+    "s45": "armor-armor-splint_mail",
+    "s46": "weapon-axe-double_axe",
+    "s47": "armor-glove-gloves_l",
+    "s48": "armor-belt-sash_l",
+    "s49": "weapon-sword-war_sword",
+    "s50": "weapon-sword-krintizs_skewer",
+    "s51": "armor-armor-ring_mail",
+    "s52": "misc-ring-ring",
+    "s53": "misc-amulet-amulet",
+    "s54": "weapon-bow-hellclap",
+    "s55": "armor-armor-quilted_armor",
+    "s56": "armor-belt-light_belt",
+    "s57": "armor-glove-light_gauntlets",
+    "s58": "misc-amulet-amulet",
+    "s59": "weapon-staff-war_staff",
+    "s60": "armor-helmet-skull_cap",
+    "s61": "armor-armor-light_plate",
+    "s63": "armor-helmet-wormskull",
+    "s64": "weapon-h2h-natalyas_mark",
+    "s65": "armor-armor-scale_mail",
+    "s66": "armor-boot-chain_boots",
+    "s67": "armor-pelt-antlers",
+    "s68": "armor-armor-full_plate_mail",
+    "s69": "weapon-mace-bloodrise",
+    "s70": "armor-boot-light_plate_boots",
+    "s71": "armor-helmet-avenger_guard",
+    "s72": "armor-armor-victors_silk",
+    "s73": "armor-belt-girdle_h",
+    "s74": "armor-glove-gaunlets_h",
+    "s75": "armor-boot-plate_boots",
+    "s76": "weapon-hammer-maul",
+    "s77": "armor-belt-belt_m",
+    "s78": "misc-amulet-amulet",
+    "s79": "weapon-orb-dragon_stone",
+    "s80": "armor-armor-gothic_plate",
+    "s81": "armor-helmet-mask",
+    "s82": "armor-helmet-crown",
+    "s83": "armor-armor-corpsemourn",
+    "s84": "weapon-scepter-war_scepter",
+    "s85": "armor-shield-crown_shield",
+    "s86": "armor-helmet-wormskull",
+    "s87": "armor-armor-full_plate_mail",
+    "s88": "armor-voodoo_head-gargoyle_head",
+    "s89": "armor-glove-bracers_m",
+    "s90": "armor-belt-heavy_belt",
+    "s91": "armor-circlet-diadem",
+    "s92": "armor-armor-field_plate",
+    "s93": "armor-glove-light_gauntlets",
+    "s94": "armor-belt-light_belt",
+    "s95": "weapon-bow-reflex_bow",
+    "s96": "misc-amulet-amulet",
+    "s97": "armor-glove-gloves_l",
+    "s98": "armor-boot-leather_boots",
+    "s99": "armor-armor-quilted_armor",
+    "s100": "armor-belt-belt_m",
+    "s101": "weapon-mace-dangoons_teaching",
+    "s102": "armor-shield-heavens_taebaek",
+    "s103": "armor-armor-haemosus_adament",
+    "s104": "armor-helmet-ondals_almighty",
+    "s105": "armor-helmet-great_helm",
+    "s106": "armor-belt-heavy_belt",
+    "s107": "armor-glove-heavy_gloves",
+    "s108": "armor-shield-mosers_blessed_circle",
+    "s109": "armor-helmet-crown_of_thieves",
+    "s110": "armor-armor-scale_mail",
+    "s111": "armor-belt-belt_m",
+    "s112": "weapon-polearm-voulge",
+    "s113": "weapon-sword-hellplague",
+    "s114": "armor-armor-splint_mail",
+    "s115": "armor-helmet-duskdeep",
+    "s116": "weapon-sword-the_patriarch",
+    "s117": "weapon-sword-war_sword",
+    "s118": "armor-helmet-cap_hat",
+    "s119": "armor-armor-studded_leather",
+    "s120": "armor-boot-heavy_boots",
+    "s121": "weapon-staff-lazarus_spire",
+    "s122": "armor-armor-plate_mail",
+    "s123": "armor-circlet-circlet",
+    "s124": "armor-helmet-war_bonnet",
+    "s125": "armor-boot-heavy_boots",
+    "s126": "armor-glove-heavy_gloves",
+    "s127": "weapon-wand-gravenspine",
+    "s133": "weapon-knife-banes_spire",
+    "s134": "armor-armor-hard_leather_armor",
+    "s135": "armor-belt-light_belt",
+    "s136": "armor-helmet-horazons_countenance",
+    "s137": "armor-armor-splint_mail",
+    "s138": "armor-glove-gloves_l",
+    "s139": "armor-boot-light_plate_boots",
+    "s140": "armor-grimoires-ars_torbaalos"
+  },
+  "coloring": {
+    "ranges": {
+      "2": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0.14,
+          0.14
+        ],
+        "value": [
+          0.425,
+          0.54
+        ]
+      },
+      "5": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0.175,
+          0.175
+        ],
+        "value": [
+          0.4,
+          0.4
+        ]
+      },
+      "8": {
+        "hue": [
+          0.05,
+          0.06
+        ],
+        "saturation": [
+          0.5,
+          0.501
+        ],
+        "value": [
+          0.585,
+          0.415
+        ]
+      }
+    },
+    "colors": {
+      "whit": {
+        "hsv": [
+          0,
+          -0.5,
+          0.5
+        ],
+        "tint": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "lgry": {
+        "hsv": [
+          0,
+          -0.55,
+          -0.35
+        ],
+        "tint": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "dgry": {
+        "hsv": [
+          0,
+          -0.6,
+          -0.5
+        ],
+        "tint": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "blac": {
+        "hsv": [
+          0,
+          -0.65,
+          -0.65
+        ],
+        "tint": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "lblu": {
+        "hsv": [
+          -0.47,
+          0.2,
+          0.6
+        ],
+        "tint": [
+          0.595,
+          0.96,
+          0.98,
+          0.4
+        ]
+      },
+      "dblu": {
+        "hsv": [
+          -0.46,
+          0.25,
+          0.2
+        ],
+        "tint": [
+          0.473,
+          0.77,
+          0.788,
+          0.6
+        ]
+      },
+      "cblu": {
+        "hsv": [
+          0.58,
+          0.2,
+          0.5
+        ],
+        "tint": [
+          0.427,
+          0.698,
+          0.728,
+          0.5
+        ]
+      },
+      "lred": {
+        "hsv": [
+          0,
+          0.25,
+          0.55
+        ],
+        "tint": [
+          1,
+          0,
+          0,
+          0.5
+        ]
+      },
+      "dred": {
+        "hsv": [
+          0,
+          0.75,
+          -0.35
+        ],
+        "tint": [
+          1,
+          0,
+          0,
+          0.5
+        ]
+      },
+      "cred": {
+        "hsv": [
+          0,
+          1,
+          0.5
+        ],
+        "tint": [
+          0.9,
+          0.1,
+          0,
+          0.7
+        ]
+      },
+      "lgrn": {
+        "hsv": [
+          0.25,
+          0.25,
+          -0.1
+        ],
+        "tint": [
+          0,
+          1,
+          0,
+          0.3
+        ]
+      },
+      "dgrn": {
+        "hsv": [
+          0.25,
+          0,
+          -0.3
+        ],
+        "tint": [
+          0,
+          0.8,
+          0,
+          0.3
+        ]
+      },
+      "cgrn": {
+        "hsv": [
+          0.25,
+          1,
+          0.3
+        ],
+        "tint": [
+          0,
+          1,
+          0,
+          0.3
+        ]
+      },
+      "lyel": {
+        "hsv": [
+          0.065,
+          0.4,
+          0.4
+        ],
+        "tint": [
+          0.8,
+          0.68,
+          0.25,
+          0.8
+        ]
+      },
+      "dyel": {
+        "hsv": [
+          0.05,
+          0.4,
+          -0.2
+        ],
+        "tint": [
+          0.57,
+          0.49,
+          0.28,
+          0.7
+        ]
+      },
+      "lgld": {
+        "hsv": [
+          0.04,
+          0,
+          0.5
+        ],
+        "tint": [
+          0.882,
+          0.813,
+          0.71,
+          0.6
+        ]
+      },
+      "dgld": {
+        "hsv": [
+          0,
+          0,
+          0.5
+        ],
+        "tint": [
+          0.686275,
+          0.403922,
+          0.011765,
+          0.6
+        ]
+      },
+      "lpur": {
+        "hsv": [
+          -0.33,
+          0.8,
+          0.4
+        ],
+        "tint": [
+          0.553,
+          0.137,
+          0.51,
+          0.3
+        ]
+      },
+      "dpur": {
+        "hsv": [
+          -0.16,
+          0.35,
+          -0.25
+        ],
+        "tint": [
+          0.553,
+          0.137,
+          0.51,
+          0.75
+        ]
+      },
+      "oran": {
+        "hsv": [
+          0.04,
+          0.3,
+          0
+        ],
+        "tint": [
+          1,
+          0.25,
+          0,
+          0.42
+        ]
+      },
+      "bwht": {
+        "hsv": [
+          0,
+          -0.5,
+          1.05
+        ],
+        "tint": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "rangeOverrides": {
+      "armor-armor-breast_plate": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0.14,
+          0.14
+        ],
+        "value": [
+          0.425,
+          0.54
+        ]
+      },
+      "armor-helmet-helm": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-great_helm": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-crown": {
+        "hue": [
+          0.035,
+          0.042
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-quilted_armor": {
+        "hue": [
+          0.05,
+          0.08
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-leather_armor": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-hard_leather_armor": {
+        "hue": [
+          0.05,
+          0.15
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-studded_leather": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-field_plate": {
+        "hue": [
+          0,
+          0.51
+        ],
+        "saturation": [
+          0.2,
+          0.2
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-gothic_plate": {
+        "hue": [
+          0.65,
+          0.39
+        ],
+        "saturation": [
+          0.5,
+          0.501
+        ],
+        "value": [
+          0.5,
+          0.501
+        ]
+      },
+      "armor-armor-full_plate_mail": {
+        "hue": [
+          0,
+          0.51
+        ],
+        "saturation": [
+          0.2,
+          0.2
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-armor-ring_mail": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-scale_mail": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-chain_mail": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-splint_mail": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-ancient_armor": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-light_plate": {
+        "hue": [
+          0,
+          0.51
+        ],
+        "saturation": [
+          0.24,
+          0.24
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-shield-buckler": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-shield-small_shield": {
+        "hue": [
+          0.04,
+          0.05
+        ],
+        "saturation": [
+          0.65,
+          0.351
+        ],
+        "value": [
+          0.35,
+          0.3
+        ]
+      },
+      "armor-shield-gothic_shield": {
+        "hue": [
+          0.035,
+          0.035
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-glove-heavy_gloves": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-glove-light_gauntlets": {
+        "hue": [
+          0.15,
+          0.25
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-glove-gaunlets_h": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-boot-leather_boots": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-boot-heavy_boots": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-belt-sash_l": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-belt-light_belt": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-belt-heavy_belt": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-bone_helm": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-pelt-hawk_helm": {
+        "hue": [
+          0.035,
+          0.05
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-pelt-antlers": {
+        "hue": [
+          0.074,
+          0.033
+        ],
+        "saturation": [
+          0.63,
+          0.15
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-pelt-falcon_mask": {
+        "hue": [
+          0.11,
+          0.055
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-pelt-spirit_mask": {
+        "hue": [
+          0.245,
+          0.2
+        ],
+        "saturation": [
+          0.54,
+          0.46
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-pelt-wolf_head": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0.54,
+          0.46
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-helmet-jawbone_cap": {
+        "hue": [
+          0.1,
+          0.03
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-avenger_guard": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-fanged_helm": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-horned_helm": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.501
+        ]
+      },
+      "armor-helmet-cap_hat": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-helmet-coif_of_glory": {
+        "hue": [
+          0.55,
+          0.45
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0.28,
+          0.28
+        ]
+      },
+      "armor-helmet-wormskull": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0.63,
+          0.37
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-ironpelt": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-armor-victors_silk": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-shield-pelta_lunata": {
+        "hue": [
+          0.14,
+          0.14
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "armor-shield-bverrit_keep": {
+        "hue": [
+          0.01,
+          0.04
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "weapon-bow-pus_spiter": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0,
+          0.5
+        ]
+      },
+      "weapon-knife-warshrike": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0,
+          0.5
+        ],
+        "value": [
+          0.9,
+          0.1
+        ]
+      },
+      "weapon-axe-hand_axe": {
+        "hue": [
+          0,
+          0.501
+        ],
+        "saturation": [
+          0.078,
+          0.078
+        ],
+        "value": [
+          0.6,
+          0.401
+        ]
+      },
+      "weapon-scepter-scepter": {
+        "hue": [
+          0.03,
+          0.05
+        ],
+        "saturation": [
+          0,
+          0.501
+        ],
+        "value": [
+          0.6,
+          0.401
+        ]
+      },
+      "weapon-bow-whichwild_string": {
+        "hue": [
+          0.07,
+          0.04
+        ],
+        "saturation": [
+          0.76,
+          0.291
+        ],
+        "value": [
+          0.285,
+          0.335
+        ]
+      },
+      "weapon-h2h-natalyas_mark": {
+        "hue": [
+          0.5,
+          0.5
+        ],
+        "saturation": [
+          0.5,
+          0.501
+        ],
+        "value": [
+          0.16,
+          0.16
+        ]
+      },
+      "weapon-staff-skullcollector": {
+        "hue": [
+          0.08,
+          0.05
+        ],
+        "saturation": [
+          0.5,
+          0.5
+        ],
+        "value": [
+          0.585,
+          0.415
+        ]
+      },
+      "weapon-spear-soulfeast_tine": {
+        "hue": [
+          0,
+          0.5
+        ],
+        "saturation": [
+          0.5,
+          0.5
+        ],
+        "value": [
+          0.585,
+          0.415
+        ]
+      }
+    },
+    "colorOverrides": {
+      "weapon-bow-whichwild_string": {
+        "lblu": {
+          "hsv": [
+            -0.45,
+            0.16,
+            1.01
+          ],
+          "tint": [
+            0,
+            0.22,
+            0.5,
+            0.25
+          ]
+        }
+      },
+      "armor-belt-sash_l": {
+        "blac": {
+          "hsv": [
+            0,
+            -0.65,
+            -0.7
+          ],
+          "tint": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "armor-shield-gothic_shield": {
+        "cgrn": {
+          "hsv": [
+            0.17,
+            0.15,
+            0.1
+          ],
+          "tint": [
+            0,
+            1,
+            0,
+            0.3
+          ]
+        },
+        "lpur": {
+          "hsv": [
+            -0.15,
+            0.05,
+            0.25
+          ],
+          "tint": [
+            0.553,
+            0.137,
+            0.51,
+            0.3
+          ]
+        },
+        "dpur": {
+          "hsv": [
+            -0.15,
+            0.2,
+            0.2
+          ],
+          "tint": [
+            0.553,
+            0.137,
+            0.51,
+            0.75
+          ]
+        }
+      }
+    }
+  }
+}
