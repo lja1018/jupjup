@@ -272,7 +272,7 @@
     {"term": "베넘", "meaning": "어쌔 맹독 (Venom)", "stats": [{"stat": "item_singleskill", "param": 278}]},
     {"term": "클러", "meaning": "어쌔신 손톱 무기", "stats": []},
     {"term": "풀스옵", "meaning": "레벨에 따른 최대 피해 + 명중률 (접두사 \"바보의\")", "stats": [{"stat": "item_maxdamage_perlevel"}, {"stat": "item_tohit_perlevel"}]},
-    {"term": "버프 클러", "meaning": "그림자 달인·흐리기·맹독 등 버프용 스킬이 붙은 클러", "stats": []},
+    {"term": "버프 클러", "meaning": "그림자 단련·흐리기·맹독 등 버프용 스킬이 붙은 클러", "stats": []},
     {"term": "매찬", "meaning": "매직 아이템 발견 확률 (MF)", "stats": [{"stat": "item_magicbonus"}]},
     {"term": "단일저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
     {"term": "부분저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
