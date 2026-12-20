@@ -43,6 +43,16 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
   });
 });
 
+describe('기존 규칙의 선호 옵션을 더 높은 수치로 요구하는 규칙', () => {
+  it.each(['노말 드루 뚜껑', '엘리드루'])('%s: 3회오리 + 3허리케인은 별도 줄, 허리케인이 한 줄에 두 번 나오지 않는다', (query) => {
+    const items = itemGroup(screen(query).groups).items.filter((x) => x.title === '착란 · 엘리드루');
+    const tags = (role: Section['role']) => items.map((x) => rowsOf(section(x.detail, role)).flatMap(([, t]) => t));
+    expect(tags('core')).toHaveLength(2);
+    expect(tags('core')).toEqual(expect.arrayContaining([['스태프 회오리바람 3+', '3소켓'], ['스태프 회오리바람 3+', '스태프 허리케인 3+', '3소켓']]));
+    expect(tags('extras')).toEqual(expect.arrayContaining([['허리케인', '회색곰 소환', '태양의 덩굴'], ['회오리 갑옷 3+']]));
+  });
+});
+
 describe('조건 없이 값어치 있는 유니크', () => {
   it.each([
     ['조던', '요르단의 반지'],
