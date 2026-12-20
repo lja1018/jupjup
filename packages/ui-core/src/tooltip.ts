@@ -252,7 +252,9 @@ export function createTooltip(catalog: Catalog) {
     const perMax = perLevelValue(catalog, s.stat, s.max);
     if (perMin !== undefined && perMax !== undefined) return { priority: p, template: neg, args: [{ kind: 'perlevel', min: perMin, max: perMax, ...(s.open ? { open: s.open } : {}) }] };
     const template = desc.str2 ? { ko: `${neg.ko} ${desc.str2.ko}`, en: `${neg.en} ${desc.str2.en}` } : neg;
-    return { priority: p, template, args: [num(s)] };
+    // 음수 문구가 방향을 말로 쓰는 스탯("받는 물리 피해 %d%% 증가")은 부호를 빼야 뜻이 뒤집히지 않는다
+    const worded = rec?.descFunc === 29 && neg === desc.neg && !s.open;
+    return { priority: p, template, args: [num(worded ? { min: -s.max, max: -s.min } : s)] };
   }
 
   const enText = (template: string, args: Arg[]) => fillTemplate(template, args, 'en').map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
