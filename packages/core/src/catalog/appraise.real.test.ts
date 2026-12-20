@@ -315,16 +315,18 @@ describe('magic gloves', () => {
   });
 });
 
-describe('magic sword 3 warcry + Larzuk 2os (+ ethereal)', () => {
-  it('all 10 rules ok on swords: warcry prefix, suffix option, sockets via Larzuk', () => {
+describe('magic sword 3 warcry + Larzuk 2os', () => {
+  it('all 14 rules ok on swords: warcry prefix, suffix option, sockets via Larzuk', () => {
     const ids = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-')).map((r) => r.id);
-    expect(ids).toHaveLength(10);
+    expect(ids).toHaveLength(14);
     for (const id of ids) {
+      // 에테는 필수가 아님 (선호 — note)
+      expect(byId(id).target.ethereal, id).toBeUndefined();
       expect(checkRule(catalog, byId(id), { typeCode: 'swor', quality: 'magic' }), id).toMatchObject({ ok: true, socketsVia: 'larzuk' });
     }
     // 2H 검도 포함
     const twoHand = catalog.data.bases.find((b) => b.name.ko === '콜로서스 블레이드')!.code;
-    expect(checkRule(catalog, byId('magic-sword-3warcry-eth~1.1'), { baseCode: twoHand, quality: 'magic' }).ok).toBe(true);
+    expect(checkRule(catalog, byId('magic-sword-3warcry-2os~1.1'), { baseCode: twoHand, quality: 'magic' }).ok).toBe(true);
   });
 
   it('ethereal: bases without durability cannot be ethereal', () => {
@@ -335,12 +337,12 @@ describe('magic sword 3 warcry + Larzuk 2os (+ ethereal)', () => {
 
 describe('look (colour) conditions on swords', () => {
   it('colored conditions only accept colour-changing suffixes', () => {
-    // 에테 3함성 + 룩(색) 옵션: ll9 / nova / icebolt / fire / cold / poison / light
-    const lookIds = ['1.2', '1.3', '1.4', '1.6', '1.7', '1.8', '1.9'];
-    for (const k of lookIds) {
-      const c = checkRule(catalog, byId(`magic-sword-3warcry-eth~${k}`), { typeCode: 'swor', quality: 'magic' });
-      expect(c.ok, k).toBe(true);
-      for (const src of c.assignment!.slice(1)) expect(src.kind === 'affix' && src.affix.affix.transformColor, k).toBeTruthy();
+    const look = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-2os~') && r.wanted.some((w) => w.colored));
+    expect(look).toHaveLength(12);
+    for (const r of look) {
+      const c = checkRule(catalog, r, { typeCode: 'swor', quality: 'magic' });
+      expect(c.ok, r.id).toBe(true);
+      for (const src of c.assignment!.slice(1)) expect(src.kind === 'affix' && src.affix.affix.transformColor, r.id).toBeTruthy();
     }
     // 화염: 색 없는 '불의'(of Fire) 는 인정 안 됨, 색 있는 '작열의'(of Burning) 부터
     const possible = appraise(catalog, [], { typeCode: 'swor', quality: 'magic' }).possible;
@@ -349,6 +351,19 @@ describe('look (colour) conditions on swords', () => {
     expect(names).toContain('of Burning');
     expect(names).not.toContain('of Fire');
     expect(names).not.toContain('of Flame');
+  });
+  it('colour steps come from the data: life/mana leech 6+, max damage 11+, min damage 9+, strength 10+', () => {
+    const { possible } = appraise(catalog, [], { typeCode: 'swor', quality: 'magic' });
+    const lowest = (stat: string) =>
+      Math.min(...satisfyModule.conditionSources(possible, { stat, min: 1, colored: true }).map((s) => (s.kind === 'affix' ? s.stat.min : 0)));
+    expect(['lifedrainmindam', 'manadrainmindam', 'maxdamage', 'mindamage', 'strength'].map(lowest)).toEqual([6, 6, 11, 9, 10]);
+  });
+  it('the colour is that of an affix that fits with the other conditions', () => {
+    const { possible } = appraise(catalog, [], { typeCode: 'swor', quality: 'magic' });
+    const cold = { stat: 'coldmaxdam', min: 1, colored: true as const };
+    // 콜뎀은 접두사 Light Blue / 접미사 Dark Blue. 3함성(접두)과 함께면 접미사만
+    expect(satisfyModule.conditionColors(possible, [cold], 0).sort()).toEqual(['dblu', 'lblu']);
+    expect(satisfyModule.conditionColors(possible, [{ stat: 'item_addskill_tab', min: 3, param: 14 }, cold], 1)).toEqual(['dblu']);
   });
 });
 
