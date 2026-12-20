@@ -149,7 +149,7 @@
     "sockets": { "min": 3, "max": 3 },
     "tier": "B",
     "use": "PK · 혼돈",
-    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬.",
+    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬. 타격딜이 메인이 아니라 증어레가 붙으면 오히려 인기 없음.",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -157,7 +157,7 @@
         "any": [
           {
             "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 271 }],
-            "note": "베이스: 그레이터·루닉 탤런. 번개 파수기: 메인 트랩스킬. 정신 폭발: 메인 서폿스킬."
+            "note": "베이스: 그레이터·루닉 탤런. 번개 파수기: 메인 트랩스킬. 정신 폭발: 메인 서폿스킬. 타격딜이 메인이 아니라 증어레가 붙으면 오히려 인기 없음."
           },
           { "stat": "item_singleskill", "min": 1, "param": 263 },
           { "stat": "item_singleskill", "min": 3, "param": 279 },
@@ -176,7 +176,7 @@
     "sockets": { "min": 3, "max": 3 },
     "tier": "B",
     "use": "PK 트랩씬 · 혼돈",
-    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬. 번개 파수기: 메인 트랩스킬.",
+    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬. 번개 파수기: 메인 트랩스킬. 타격딜이 메인이 아니라 증어레가 붙으면 오히려 인기 없음.",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -189,13 +189,27 @@
     ]
   },
   {
+    "id": "normal-claw-3os-pk-mb-wb",
+    "target": { "types": ["h2h2"], "qualities": ["normal"], "bases": ["9tw", "7tw"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 273 },
+      { "stat": "item_singleskill", "min": 3, "param": 263 }
+    ],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "PK 무기막기 · 혼돈",
+    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬. 타격딜이 메인이 아니라 증어레가 붙으면 오히려 인기 없음.",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "item_singleskill", "min": 1, "param": 279 }] }]
+  },
+  {
     "id": "normal-claw-3os-pk-fade",
     "target": { "types": ["h2h2"], "qualities": ["normal"], "bases": ["9tw", "7tw"] },
     "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 267 }],
     "sockets": { "min": 3, "max": 3 },
     "tier": "B",
     "use": "PK 버프 · 역병",
-    "note": "베이스: 그레이터·루닉 탤런.",
+    "note": "베이스: 그레이터·루닉 탤런. 타격딜이 메인이 아니라 증어레가 붙으면 오히려 인기 없음.",
     "patch": "3.4.95032",
     "extras": [{ "tier": "A", "any": [{ "stat": "item_singleskill", "min": 1, "param": 278 }] }]
   },
