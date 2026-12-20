@@ -10,7 +10,7 @@ const shape = (q: string) => search(q).groups.map((g) => `${g.item.code}/${g.qua
 describe('빌드 이름 검색', () => {
   it('용도(use)에 적힌 규칙이 먼저, 참고(note)에 적힌 규칙이 뒤', () => {
     const { groups } = search('질딘');
-    expect(shape('질딘').slice(0, 2)).toEqual(['tors/rare', 'helm/rare']);
+    expect(shape('질딘').slice(0, 3)).toEqual(['scep/normal', 'tors/rare', 'helm/rare']);
     expect(shape('질딘')).toEqual(expect.arrayContaining(['circ/rare', 'ashd/normal', 'ashd/superior', 'ashd/unique']));
     for (const h of groups.flatMap((g) => g.hits)) expect(`${h.rule.use} ${h.rule.note}`).toContain('질딘');
   });
