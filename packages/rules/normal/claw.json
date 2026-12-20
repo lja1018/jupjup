@@ -122,7 +122,7 @@
     "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 273 }],
     "sockets": { "min": 3, "max": 3 },
     "tier": "B",
-    "use": "혼돈 · PK",
+    "use": "혼돈",
     "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기. 혼돈은 주로 수웨이야. 정신 폭발: 메인 서폿스킬.",
     "patch": "3.4.95032",
     "extras": [
@@ -141,6 +141,63 @@
         ]
       }
     ]
+  },
+  {
+    "id": "normal-claw-3os-pk-mb",
+    "target": { "types": ["h2h2"], "qualities": ["normal"], "bases": ["9tw", "7tw"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 273 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "PK · 혼돈",
+    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [{ "stat": "item_singleskill", "min": 1, "param": 271 }],
+            "note": "베이스: 그레이터·루닉 탤런. 번개 파수기: 메인 트랩스킬. 정신 폭발: 메인 서폿스킬."
+          },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 3, "param": 279 },
+          { "stat": "item_singleskill", "min": 1, "param": 277 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-claw-3os-pk-mb-ls",
+    "target": { "types": ["h2h2"], "qualities": ["normal"], "bases": ["9tw", "7tw"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 273 },
+      { "stat": "item_singleskill", "min": 3, "param": 271 }
+    ],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "PK 트랩씬 · 혼돈",
+    "note": "베이스: 그레이터·루닉 탤런. 정신 폭발: 메인 서폿스킬. 번개 파수기: 메인 트랩스킬.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "normal-claw-3os-pk-fade",
+    "target": { "types": ["h2h2"], "qualities": ["normal"], "bases": ["9tw", "7tw"] },
+    "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 267 }],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "B",
+    "use": "PK 버프 · 역병",
+    "note": "베이스: 그레이터·루닉 탤런.",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "item_singleskill", "min": 1, "param": 278 }] }]
   },
   {
     "id": "normal-claw-3os-ls",
