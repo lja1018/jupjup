@@ -236,7 +236,7 @@
   },
   "sunders": {
     "PreCrafted Cold Rupture": ["콜드 파괴참", "냉파참"],
-    "PreCrafted Flame Rift": ["파이어 파괴참"],
+    "PreCrafted Flame Rift": ["파이어 파괴참", "화염 파괴참"],
     "PreCrafted Crack of the Heavens": ["라이트닝 파괴참", "번파참"],
     "PreCrafted Rotting Fissure": ["포이즌 파괴참", "독파참"],
     "PreCrafted Bone Break": ["물리 파괴참", "물파참"],
