@@ -47,4 +47,4 @@ Mac 용 앱은 릴리스에 올리지 않습니다. 필요하면 `pnpm build:tau
 
 ## 라이선스
 
-코드와 감정 규칙은 [MIT](LICENSE) 입니다. `packages/data/game/` 의 게임 데이터는 게임 파일을 변환한 것으로 **MIT 대상이 아니며**, 권리는 Blizzard Entertainment 에 있습니다. 이 프로젝트는 Blizzard Entertainment 와 관련이 없습니다.
+코드와 감정 규칙은 [MIT](LICENSE) 입니다. `packages/data/game/` 의 게임 데이터와 `packages/data/images/` 의 아이템 그림은 게임 파일을 변환한 것으로 **MIT 대상이 아니며**, 권리는 Blizzard Entertainment 에 있습니다. 아이템 그림의 저작권은 Blizzard Entertainment 에 있고, 이 프로젝트는 Blizzard Entertainment 와 관련이 없습니다.

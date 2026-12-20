@@ -21,6 +21,7 @@ pnpm --filter jupjup-raycast bundle # 릴리스에 올릴 dist/jupjup-raycast.ra
 
 - 감정 상세는 모두 카드이고, 카드는 SVG 이미지다 (`src/card-svg.ts`, 내용은 ui-core `item-card.ts`). Raycast 는 글꼴·색·배치를 정할 수 없어서, 원본 글꼴 파일에서 글자 윤곽선을 읽어 쓴 글자만 그린다 (장당 35~90KB). 이미지 안은 누를 수 없어 이름 복사는 동작 메뉴의 '이름 복사'(⌘⇧C)로 한다
 - 메이플스토리가 제공한 메이플스토리 서체를 사용한다. 저작권 안내: `packages/ui-core/fonts/README.md` (빌드하면 확장의 `assets/` 에 글꼴과 함께 들어간다)
+- 카드의 아이템 그림은 `packages/data/images/` 의 PNG 를 (유니크·접사 색을 입혀서) SVG 안에 `<image>` 로 넣는다 (빌드할 때 `assets/items/` 로 복사, 없으면 글자만). 아이템 그림의 저작권은 Blizzard Entertainment 에 있고, 이 확장은 Blizzard Entertainment 와 관련이 없다
 - 개발 모드: `pnpm dev:raycast` 를 실행한 워크트리의 `packages/rules/` 를 자동으로 읽는다. 다른 워크트리에서 dev 를 다시 띄우면 그쪽으로 바뀐다
 - 업데이트(빌드한 확장만): 새 릴리스가 있으면 알림 → '업데이트' → 받아서 푼 폴더(`update/<버전>`)를 Raycast 의 Import Extension 에서 선택하면 교체된다. 클립보드에는 그 상위 폴더(`update`)를 복사한다 — 버전 폴더의 경로를 붙여넣으면 선택 창이 그 안으로 들어가 버려 고를 수 없음. 처음 설치도 `.rayext` 를 zip 으로 풀어 같은 방법으로 가져온다 (공개판 Raycast 는 `.rayext` 파일을 직접 가져오지 못함)
 - 광패 상세 마크다운은 `src/render.ts`, 키워드 해석·판정은 core `quickAppraise()` (Raycast 의존 없음, vitest 로 테스트)
