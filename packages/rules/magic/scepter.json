@@ -7,6 +7,7 @@
       { "stat": "item_singleskill", "min": 3, "param": 121 }
     ],
     "tier": "B",
+    "use": "피스트딘",
     "note": "피스트는 3 필수 (예: 3전투 + 1피스트는 해당 없음).",
     "patch": "3.4.95032",
     "extras": [
@@ -84,7 +85,8 @@
           { "stat": "item_singleskill", "min": 1, "param": 122 },
           { "stat": "item_singleskill", "min": 1, "param": 106 },
           { "stat": "item_fastercastrate", "min": 1 },
-          { "stat": "item_fasterattackrate", "min": 1 }
+          { "stat": "item_fasterattackrate", "min": 1 },
+          { "sockets": { "min": 2 } }
         ]
       },
       {
@@ -108,6 +110,7 @@
       { "stat": "item_singleskill", "min": 3, "param": 121 }
     ],
     "tier": "B",
+    "use": "피스트딘",
     "note": "피스트는 3 필수 (예: 3전투 + 1피스트는 해당 없음).",
     "patch": "3.4.95032",
     "extras": [
@@ -185,7 +188,8 @@
           { "stat": "item_singleskill", "min": 1, "param": 122 },
           { "stat": "item_singleskill", "min": 1, "param": 106 },
           { "stat": "item_fastercastrate", "min": 1 },
-          { "stat": "item_fasterattackrate", "min": 1 }
+          { "stat": "item_fasterattackrate", "min": 1 },
+          { "sockets": { "min": 2 } }
         ]
       },
       {
@@ -210,7 +214,8 @@
     ],
     "tier": "B",
     "use": "피스트딘",
-    "patch": "3.4.95032"
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "sockets": { "min": 2 } }] }]
   },
   {
     "id": "magic-scepter-pal2-hammer3-conc3",
@@ -228,7 +233,8 @@
       {
         "tier": "S",
         "any": [{ "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }], "note": "매우 비쌈." }]
-      }
+      },
+      { "tier": "A", "any": [{ "sockets": { "min": 2 } }] }
     ]
   }
 ]
