@@ -1,5 +1,5 @@
 import type { UniqueItemRecord } from '@jupjup/data';
-import { expandRules } from '../rules/expand';
+import { expandRules, originId } from '../rules/expand';
 import { searchUniques } from './unique-search';
 import type { ModCondition, Rule } from '../rules/rule';
 import { appraise, type AppraisedRule } from './appraise';
@@ -416,7 +416,21 @@ function makeConditionKeys(r: Rule): Set<string> {
 const isSubset = (a: Set<string>, b: Set<string>) => a.size <= b.size && [...a].every((k) => b.has(k));
 
 /**
+ * 따로 쓴 규칙 h 가 대표 root 의 추가 옵션을 더 높은 수치로 필수로 요구하는지 (root 의 선호 "허리케인" ↔ h 의 필수 "허리케인 3").
+ * 한 묶음에 넣으면 같은 옵션이 수치만 달리 두 번 보이고, h 의 추가 옵션이 h 의 필수와 함께라는 것도 안 보인다
+ */
+function raisesExtra(h: AppraisedRule, root: AppraisedRule, hits: AppraisedRule[]): boolean {
+  const origin = originId(root.rule.id);
+  if (originId(h.rule.id) === origin) return false;
+  const base = conditionKeys(root.rule);
+  const added = (r: Rule) => r.wanted.filter((w) => !w.sumStats && !base.has(conditionKey(w)));
+  const extras = hits.filter((o) => o !== root && originId(o.rule.id) === origin && isSubset(base, conditionKeys(o.rule))).flatMap((o) => added(o.rule));
+  return added(h.rule).some((w) => extras.some((e) => e.stat === w.stat && e.param === w.param && (w.min ?? 0) > (e.min ?? 0)));
+}
+
+/**
  * 성립 규칙을 묶음으로. 용도(use 의 첫 단어)가 같고, 조건이 다른 규칙의 부분집합이면 그 규칙의 변형으로 본다.
+ * 단, 그 규칙의 추가 옵션을 더 높은 수치로 요구하는 별도 규칙은 자기 묶음의 대표가 된다 (raisesExtra).
  * 묶음 순서는 원래 순서(좋은 것 먼저)의 첫 등장 기준.
  */
 export function groupHits(hits: AppraisedRule[]): HitFamily[] {
@@ -425,6 +439,9 @@ export function groupHits(hits: AppraisedRule[]): HitFamily[] {
   const roots = hits.filter(
     (h) => !hits.some((o) => o !== h && useKey(o) === useKey(h) && isSubset(keys.get(o)!, keys.get(h)!) && keys.get(o)!.size < keys.get(h)!.size),
   );
+  const raised = hits.filter((h) => !roots.includes(h) && roots.some((r) => useKey(r) === useKey(h) && isSubset(keys.get(r)!, keys.get(h)!) && raisesExtra(h, r, hits)));
+  // 그중 조건이 가장 적은 것만 대표로 (나머지는 아래에서 그 대표의 변형이 된다)
+  roots.push(...raised.filter((h) => !raised.some((o) => o !== h && useKey(o) === useKey(h) && isSubset(keys.get(o)!, keys.get(h)!) && keys.get(o)!.size < keys.get(h)!.size)));
   const families = new Map(roots.map((r) => [r, [] as AppraisedRule[]]));
   for (const h of hits) {
     if (families.has(h)) continue;

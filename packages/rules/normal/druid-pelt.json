@@ -19,6 +19,19 @@
     ]
   },
   {
+    "id": "normal-druid-pelt-3os-tornado-hurricane",
+    "target": { "types": ["pelt"], "qualities": ["normal"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 245 },
+      { "stat": "item_singleskill", "min": 3, "param": 250 }
+    ],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "착란 · 엘리드루",
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 235 }] }]
+  },
+  {
     "id": "normal-druid-pelt-3os-armageddon",
     "target": { "types": ["pelt"], "qualities": ["normal"] },
     "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 249 }],
