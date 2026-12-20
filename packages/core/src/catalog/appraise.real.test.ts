@@ -411,6 +411,21 @@ describe('normal quality (노멀·상급)', () => {
       expect(ok, r.id).toBe(true);
     }
   });
+  it('PK claws: talons only, 3 sockets; plain chaos stays on every claw base (user 2026-12-20)', () => {
+    const pk = userRules.filter((r) => r.id.startsWith('normal-claw-3os-pk-'));
+    const extras = (id: string) => pk.filter((r) => r.id.startsWith(`${id}~`)).map((r) => r.wanted.at(-1)).map((w) => `${w!.param}:${w!.min}`);
+    expect(extras('normal-claw-3os-pk-mb')).toEqual(['271:1', '263:1', '279:3', '277:1']);
+    expect(extras('normal-claw-3os-pk-mb-ls')).toEqual(['263:1', '279:1']);
+    expect(extras('normal-claw-3os-pk-fade')).toEqual(['278:1']);
+    for (const r of pk) {
+      expect(r.sockets, r.id).toEqual({ min: 3, max: 3 });
+      for (const baseCode of ['9tw', '7tw']) expect(checkRule(catalog, r, { baseCode, quality: 'normal' }).ok, r.id).toBe(true);
+      expect(checkRule(catalog, r, { baseCode: '7ar', quality: 'normal' }), r.id).toMatchObject({ ok: false, targetReason: 'excluded' });
+    }
+    for (const id of ['normal-claw-3os-mb-chaos', 'normal-claw-3os-mosaic-fade']) {
+      expect(checkRule(catalog, byId(id), { baseCode: '7ar', quality: 'normal' }).ok, id).toBe(true);
+    }
+  });
   it('bases target: only listed bases', () => {
     const r = byId('normal-paladin-shield-targe-vortex-ed-ar-4os');
     expect(checkRule(catalog, r, { baseCode: 'paf', quality: 'normal' }).ok).toBe(true);
