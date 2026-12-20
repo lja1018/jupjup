@@ -186,10 +186,11 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         ? { ...NO_RUNEWORD_RULE, sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [] }
         : {
             title: g.ruleCount || unused ? NO_OPTIONS : UNREGISTERED,
-            description: g.ruleCount
-              ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
-              : unused
-                ? '사용하는 것 없음 (확정).'
+            // 사용 안 함으로 확정했으면 성립 안 하는 규칙 수보다 그 안내가 먼저
+            description: unused
+              ? '사용하는 것 없음 (확정).'
+              : g.ruleCount
+                ? `규칙 ${g.ruleCount}개 중 성립하는 것 없음.`
                 : '등록된 규칙이 없어 아직 판단할 수 없습니다.',
             ...(g.ruleCount || unused || g.unique ? {} : inSubtypes([g.item], g.quality)),
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],

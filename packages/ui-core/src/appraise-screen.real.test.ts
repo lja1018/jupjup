@@ -374,6 +374,16 @@ describe('pinned type notes', () => {
   });
 });
 
+describe('종류 이름이 베이스 이름과 같은 무기', () => {
+  it('노말 원드: 2소켓이 안 되는 베이스 원드 하나가 아니라 원드 종류 전체로 찾는다 (완드는 별칭)', () => {
+    for (const q of ['노말 원드', '노말 완드']) {
+      const g = itemGroup(screen(q).groups);
+      expect(g.header.title, q).toBe('원드 · 노멀');
+      expect(g.items.map((x) => x.key), q).toEqual(['normal-wand-spear3']);
+    }
+  });
+});
+
 describe('extras dedupe', () => {
   it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
     const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
@@ -383,8 +393,8 @@ describe('extras dedupe', () => {
     const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
     expect(tags).toContain('공속 40 + 칼날 방패 3+');
   });
-  it('같은 종류끼리의 조합도 태그 하나로 (노말 완드: 이빨은 골렘 숙련과 함께일 때만)', () => {
-    const it = itemGroup(screen('노말 완드').groups).items[0]!;
+  it('같은 종류끼리의 조합도 태그 하나로 (노말 원드: 이빨은 골렘 숙련과 함께일 때만)', () => {
+    const it = itemGroup(screen('노말 원드').groups).items[0]!;
     expect(rowsOf(section(it.detail, 'extras'))).toEqual([
       ['선호 스태프', ['노화 3+', '뼈 영혼 3+', '골렘 숙련 3+', '뼈 영혼 3+ + 골렘 숙련', '이빨 3+ + 골렘 숙련', '점토 골렘 3+ + 골렘 숙련 3+']],
     ]);
