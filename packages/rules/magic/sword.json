@@ -46,7 +46,7 @@
     "target": { "types": ["swor"], "qualities": ["magic"] },
     "wanted": [
       { "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 },
-      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+      { "stat": "item_fasterattackrate", "min": 40, "colored": true, "best": 40 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
