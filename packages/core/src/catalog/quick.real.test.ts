@@ -289,6 +289,11 @@ describe('normal paladin scepter (war/divine scepter, caduceus · no socket or 4
     const gsc = quickAppraise(catalog, userRules, '노말 그랜드 셉터').groups.flatMap((g) => g.hits.map((x) => x.rule.id));
     expect(gsc.filter((id) => id.startsWith('normal-scepter-foh'))).toEqual([]);
   });
+  it('3원기 5솟 (소집 재료) 는 5솟 가능한 셉터 3종에만', () => {
+    const ids = (q: string) => quickAppraise(catalog, userRules, q).groups.flatMap((g) => g.hits.map((h) => h.rule.id));
+    for (const q of ['노말 워 셉터', '노말 디바인 셉터', '노말 카두세우스']) expect(ids(q), q).toContain('normal-scepter-vigor-cta');
+    expect(ids('노말 그랜드 셉터')).not.toContain('normal-scepter-vigor-cta');
+  });
 });
 
 describe('hidden rules', () => {
