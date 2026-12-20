@@ -8,6 +8,7 @@ import { CRAFT_FAMILIES, CRAFT_FAMILY_NAMES } from './crafts';
 import { ETHEREAL_KEYWORDS, parseKeywords, QUALITY_KEYWORDS } from './quick';
 import { runeName, runewordAliases } from './runewords';
 import { baseAliases, TYPE_ALIASES, TYPE_LABELS_KO, typeLabel } from './type-labels';
+import { sunderCharms } from './sunder-charms';
 import { uniqueAliases } from './unique-search';
 
 /**
@@ -78,6 +79,10 @@ function gameNames(catalog: Catalog): Candidate[] {
     if (!u.spawnable) continue;
     names.push(u.name.ko, u.name.en, ...(u.setName ? [u.setName.ko, u.setName.en] : []));
     aliases.push(...uniqueAliases(u));
+  }
+  for (const c of sunderCharms(catalog)) {
+    names.push(c.renewed.name.ko, c.renewed.name.en);
+    aliases.push('파괴참', ...c.aliases);
   }
   const parts = ['helm', 'tors', 'shld', 'glov', 'belt', 'boot', 'amul', 'ring', 'weap'].flatMap((c) => [TYPE_LABELS_KO[c]!, ...(TYPE_ALIASES[c] ?? [])]);
   for (const f of CRAFT_FAMILIES) {

@@ -4,6 +4,7 @@
  * - combos: 같은 접사의 묶음 은어 (올레·쌍패·풀스옵)
  * - types / bases: 아이템 검색 별칭 (종류 코드 / 베이스 코드 → 은어)
  * - uniques / sets: 세트·유니크 아이템 / 세트 이름 검색 별칭 (영문 키 → 은어)
+ * - sunders: 파괴참 검색 별칭 (조합 재료인 잠복하는 파괴참의 영문 키 → 은어). "파괴참" 하나로는 6종 전체
  * - runewords: 룬워드 검색 별칭 (영문 이름 → 은어). 단어 첫 글자 줄임말(명굴·정손)은 자동
  * - stats: 옵션 검색 용어집 (은어 → 스탯). types 가 있으면 그 종류와 함께 썼을 때만 ("스킬참")
  * - builds: 빌드 이름 ("질딘"). 규칙의 용도(use)는 원래 검색되고, 여기 적힌 이름은 참고(note)에 적힌 규칙도 찾는다
@@ -18,6 +19,7 @@ export interface TermsData {
   runewords: Record<string, string[]>;
   uniques: Record<string, string[]>;
   sets: Record<string, string[]>;
+  sunders: Record<string, string[]>;
   stats: { term: string; meaning?: string; stats: { stat: string; param?: number }[]; types?: string[] }[];
   builds: string[];
 }
