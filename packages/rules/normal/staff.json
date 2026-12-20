@@ -54,7 +54,8 @@
           { "stat": "item_singleskill", "min": 1, "param": 40 },
           { "stat": "item_singleskill", "min": 1, "param": 50 },
           { "stat": "item_singleskill", "min": 1, "param": 60 },
-          { "stat": "item_singleskill", "min": 1, "param": 57 }
+          { "stat": "item_singleskill", "min": 1, "param": 57 },
+          { "stat": "item_singleskill", "min": 3, "param": 52 }
         ]
       }
     ]
