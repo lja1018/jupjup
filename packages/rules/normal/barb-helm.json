@@ -19,5 +19,28 @@
         ]
       }
     ]
+  },
+  {
+    "id": "normal-barb-helm-3os-bo-find-item",
+    "target": { "types": ["phlm"], "qualities": ["normal"] },
+    "wanted": [
+      { "stat": "item_singleskill", "min": 3, "param": 149 },
+      { "stat": "item_singleskill", "min": 3, "param": 142 }
+    ],
+    "sockets": { "min": 3, "max": 3 },
+    "tier": "A",
+    "use": "삥바바",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "S", "any": [{ "stat": "item_singleskill", "min": 3, "param": 138 }] },
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 145 },
+          { "stat": "item_singleskill", "min": 3, "param": 153 },
+          { "stat": "item_singleskill", "min": 3, "param": 148 }
+        ]
+      }
+    ]
   }
 ]
