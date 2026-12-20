@@ -12,8 +12,22 @@
         "tier": "A",
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 87 },
-          { "stat": "item_singleskill", "min": 3, "param": 93 },
-          { "stat": "item_singleskill", "min": 3, "param": 79 }
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 93 }], "use": "본넥 · PK · 순백 재료" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 79 }], "use": "본넥 · 넥넥전 PK · 순백 재료" },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 93 },
+              { "stat": "item_singleskill", "min": 1, "param": 79 }
+            ],
+            "use": "본넥 · PK · 순백 재료"
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 67 },
+              { "stat": "item_singleskill", "min": 1, "param": 79 }
+            ],
+            "use": "본넥 · PK · 순백 재료"
+          }
         ]
       }
     ]
