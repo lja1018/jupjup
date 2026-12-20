@@ -382,8 +382,9 @@ const TIER_RANK = { S: 0, A: 1, B: 2 } as const;
 /**
  * 옵션 조건 하나의 비교용 키. 최대치(best)도 넣는다 — 수치 무관(min 1) 조건은 best 로만 구분된다
  * (작은 부적 파레 11 과 올레 5 의 파레는 다른 접두라 한 아이템에 같이 붙지 않는다)
+ * 색 조건(colored)도 구분한다 — 색 이름이 붙어 문구가 달라, 같은 조건으로 묶으면 공통 조건을 제목으로 못 쓴다 (함성검 공속 40)
  */
-export const conditionKey = (w: ModCondition): string => JSON.stringify([w.stat, w.param, w.min, w.max, w.best, w.sumStats, w.sumMinCount, w.chance]);
+export const conditionKey = (w: ModCondition): string => JSON.stringify([w.stat, w.param, w.min, w.max, w.best, w.sumStats, w.sumMinCount, w.chance, w.colored]);
 
 const keysMemo = new WeakMap<Rule, Set<string>>();
 const signatureMemo = new WeakMap<Rule, string>();

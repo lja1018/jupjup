@@ -67,6 +67,14 @@ describe('rule conditions', () => {
       '맥뎀 (Black)', '민뎀 (Black)', '파뎀 (Dark Red)', '콜뎀 (Dark Blue)', '독뎀 (Dark Green)', '라뎀 (Dark Yellow)',
     ]);
     expect(line('en')).toContain('Maximum Fire Damage (Dark Red)');
+    // 공속 40 은 함성검에만 색 이름 (사용자 2026-12-20)
+    const ias = (id: string) => fmt.ruleConditions(userRules.find((r) => r.id === id)!, 'ko').map((l) => l.text);
+    expect(ias('magic-sword-3warcry-ias40')).toContain('공속 40 (Dark Yellow)');
+    expect(ias('magic-melee-ed300-ias40')).toContain('공속 40');
+    // '매직 검' 에서도 일반 공속 40 묶음이 아니라 함성검 묶음에 들어간다
+    const fams = groupHits(quickAppraise(catalog, userRules, '매직 검').groups[0]!.hits);
+    const fam = fams.find((f) => f.variants.some((h) => h.rule.id === 'magic-sword-3warcry-ias40'))!;
+    expect(fam.variants.every((h) => h.rule.id.startsWith('magic-sword-3warcry-'))).toBe(true);
     expect(fmt.ruleConditions(look[0]!, 'ko')[1]!.full).toContain('(Crystal Red)');
   });
 });
