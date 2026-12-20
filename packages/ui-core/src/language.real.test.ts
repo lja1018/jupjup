@@ -76,7 +76,7 @@ describe('english conditions use the official enUS text', () => {
 
 describe('every user rule in english', () => {
   // 게임에 공식 문구가 없어 한글로 남기기로 한 것 (사용자 2026-12-13) + param 없는 기술 조건
-  const KOREAN_LEFT = /\((색 변경|업그레이드 후|\d줄 이상|.+ 제외)\)|^개별 기술|^기술 트리/g;
+  const KOREAN_LEFT = /\((업그레이드 후|\d줄 이상|.+ 제외)\)|^개별 기술|^기술 트리/g;
   it('keeps the same lines as korean and leaves no slang', () => {
     for (const rule of expandRules(userRules)) {
       const ko = fmt.ruleConditions(rule, 'ko');

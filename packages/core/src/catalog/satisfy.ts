@@ -284,7 +284,44 @@ export function checkConditions(possible: PossibleAffixesResult, wanted: ModCond
   const candidates = wanted.map((c) => conditionSources(possible, c, fixed));
   const unmet = candidates.flatMap((c, i) => (c.length === 0 ? [i] : []));
   if (unmet.length > 0) return { ok: false, unmet, conflict: false };
+  const assignment = assignSources(possible, candidates);
+  return assignment ? { ok: true, assignment, unmet: [], conflict: false } : { ok: false, unmet: [], conflict: true };
+}
 
+/**
+ * 색 조건(colored) 하나가 낼 수 있는 색 코드들 (transformcolor). 나머지 조건과 한 아이템에 같이 붙을 수 있는 접사만 본다 —
+ * 콜뎀은 접두사(lblu)와 접미사(dblu)의 색이 다른데, 3함성 매직 검은 접두 자리가 차서 dblu 뿐이다.
+ */
+export function conditionColors(possible: PossibleAffixesResult, wanted: ModCondition[], index: number, fixed: StatRange[] = NO_FIXED): string[] {
+  const candidates = wanted.map((c) => conditionSources(possible, c, fixed));
+  const colors = new Set<string>();
+  for (const src of candidates[index] ?? []) {
+    const color = src.kind === 'affix' ? src.affix.affix.transformColor : undefined;
+    if (!color || colors.has(color)) continue;
+    if (assignSources(possible, candidates.map((c, i) => (i === index ? [src] : c)))) colors.add(color);
+  }
+  return [...colors];
+}
+
+/** 규칙의 색 조건이 대상 종류(또는 베이스)·등급 전체에서 낼 수 있는 색 코드들 */
+export function ruleConditionColors(catalog: Catalog, rule: Rule, index: number): string[] {
+  const { types, bases, qualities } = rule.target;
+  const items = types?.length ? types.map((typeCode) => ({ typeCode })) : (bases ?? []).map((baseCode) => ({ baseCode }));
+  const colors = new Set<string>();
+  for (const item of items) {
+    for (const quality of qualities ?? []) {
+      if (quality !== 'magic' && quality !== 'rare' && quality !== 'crafted') continue;
+      const possible = possibleAffixes(catalog, { ...item, quality });
+      for (const fixed of allowedCrafts(possible.crafts, rule.target)?.map((o) => o.fixed) ?? [NO_FIXED]) {
+        for (const color of conditionColors(possible, rule.wanted, index, fixed)) colors.add(color);
+      }
+    }
+  }
+  return [...colors];
+}
+
+/** 조건마다 후보 하나씩 골라 한 아이템에 같이 붙는 조합 (백트래킹). 없으면 undefined */
+function assignSources(possible: PossibleAffixesResult, candidates: ConditionSource[][]): ConditionSource[] | undefined {
   const { limits } = possible;
   const staffMax = possible.staffMods?.maxCount ?? 0;
   const chosen: ConditionSource[] = [];
@@ -335,9 +372,7 @@ export function checkConditions(possible: PossibleAffixesResult, wanted: ModCond
     return false;
   };
 
-  return search(0)
-    ? { ok: true, assignment: [...chosen], unmet: [], conflict: false }
-    : { ok: false, unmet: [], conflict: true };
+  return search(0) ? [...chosen] : undefined;
 }
 
 /**
