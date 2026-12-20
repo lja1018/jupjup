@@ -32,7 +32,7 @@ export function sunderCharmGroup(catalog: Catalog, charms: SunderCharm[], mode: 
       tooltip: materialText,
       accessories: rune ? [{ text: rune.text, full: materialText, tone: 'muted' }] : [],
       detail: [
-        { role: 'name', rows: [{ text: '조합법', value: title, copy: copyName(renewed.name, mode) }] },
+        { role: 'name', rows: [{ text: '조합법', value: title, copy: copyName(renewed.name, mode), tone: 'quality.unique' }] },
         { role: 'materials', rows: [{ text: '재료', tags: materials }] },
         options(renewed),
         options(latent),

@@ -35,11 +35,12 @@ describe('베이스 이름으로 그 베이스의 유니크까지', () => {
     const keys = screen('유닉 페이즈 블레이드').groups.map((g) => g.key);
     expect(new Set(keys).size).toBe(2);
   });
-  it('규칙이 없는 유니크: 고정 옵션은 보이고, 규칙은 미등록으로 알린다', () => {
+  it('규칙이 없는 유니크: 고정 옵션은 보이고, 안내 문장 대신 작은 표시만', () => {
     const g = itemGroup(appraiseScreen(catalog, { query: '조던', rules: [], notes: [], mode: 'ko' }).groups);
     expect(section(g.sections, 'fixed')!.rows.length).toBeGreaterThan(0);
     expect(g.items).toEqual([]);
-    expect(g.empty?.title).toBe('밸류 판별 규칙 미등록');
+    expect(g.empty).toMatchObject({ title: '요르단의 반지', mark: '기준 없음' });
+    expect(g.empty?.description).toBeUndefined();
   });
 });
 
@@ -235,9 +236,10 @@ describe('empty states', () => {
   });
   it('no rules: 미등록 (아직 모름) vs 사용 안 함 (확정)', () => {
     const empty = (q: string) => itemGroup(screen(q).groups).empty!;
-    for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).title, q).toBe('밸류 판별 규칙 미등록');
+    for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).mark, q).toBe('기준 없음');
     for (const q of ['레어 방패', '레어 모너크', '레어 원드', '레어 투창', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
       expect(empty(q), q).toMatchObject({ title: '쓸모있는 옵션 없음', description: '사용하는 것 없음 (확정).' });
+      expect(empty(q).mark, q).toBeUndefined();
     }
   });
   it('자해의 가지 설명은 그 아이템에만', () => {
@@ -258,7 +260,7 @@ describe('empty states', () => {
     expect(screen('zzz없는')).toMatchObject({ groups: [], empty: { title: '찾는 아이템이 없습니다', description: '"zzz없는"' } });
     expect(screen('매직 모너크').empty).toBeUndefined();
     expect(screen('스로잉 액스').empty?.title).toBe('쓸모있는 옵션 없음'); // 노멀 규칙은 있지만 성립 안 함
-    expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty?.title).toBe('밸류 판별 규칙 미등록');
+    expect(appraiseScreen(catalog, { query: '크리스탈 소드', rules: [], notes: [], mode: 'ko' }).empty).toEqual({ title: '크리스탈 소드', description: '기준 없음' });
   });
 });
 

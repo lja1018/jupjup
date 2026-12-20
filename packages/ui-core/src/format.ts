@@ -122,6 +122,14 @@ export interface ConditionLine {
   itemColor?: string;
   /** 인기 조합(rule.popular)의 옵션 — ★ */
   popular?: true;
+  /** 게임 문구, 옵션 하나에 한 줄 ("시전 속도 +10%", "적중당 마나 4% 이상 훔침") — 아이템 카드용 */
+  game: string[];
+  /** 세트·유니크를 가리키는 조건 (옵션이 아니라 아이템 이름) */
+  item?: true;
+  /** 소켓 조건이면 개수 ("2", "0/4~5") — 비교표의 소켓 칸 */
+  sockets?: string;
+  /** 가중 합계(전투링)면 짧은 기준과 점수 풀이 (["힘·민 1 = 1점", "피 3 = 1점"]) */
+  score?: { brief: string; parts: string[] };
   unmet: boolean;
   /** 채우는 접사 이름 ("차폐의", "잔인한 + 기사의") */
   via?: string;
@@ -438,12 +446,49 @@ export function createFormatter(catalog: Catalog) {
       const v = value ? ` ${value.open ? `${value.min}+` : range(value.min, value.max)}` : '';
       return `${names.join(' + ')}${v}${tail}`;
     }
-    return `${tooltip.conditionEn({
+    return `${tooltip.conditionText({
       stat: c.stat,
       ...(c.param !== undefined ? { param: c.param } : {}),
       ...(c.chance !== undefined ? { chance: c.chance } : {}),
       ...(value ? { value } : {}),
-    })}${tail}`;
+    }, 'en')}${tail}`;
+  }
+
+  /** 가중 합계(전투링)의 점수 풀이: 같은 점수끼리 묶어 "힘·민 1 = 1점", "민뎀 1 = 1.5점" */
+  function scoreParts(c: ModCondition, mode: DisplayMode): string[] {
+    const byScore = new Map<string, string[]>();
+    c.sumStats!.forEach((s, i) => {
+      const w = c.sumWeights![i] ?? 1;
+      const score = w >= 1 ? `1 = ${w}점` : `${Math.round(1 / w)} = 1점`;
+      const name = (mode === 'en' ? undefined : SHORT_LABELS[s]) ?? t(statLabel(catalog, s), mode);
+      byScore.set(score, [...(byScore.get(score) ?? []), name]);
+    });
+    return [...byScore].map(([score, names]) => `${names.join('·')} ${score}`);
+  }
+
+  /** 조건 하나 → 게임 문구 한 줄. 수치 무관이면 이름 + 최대치 괄호, 게임에 없는 합계는 이름을 이어 쓴다 */
+  function gameCondition(c: ModCondition, mode: DisplayMode, colors?: string[]): string {
+    if (c.sumWeights) return `합계 ${c.min ?? 0}점 이상`;
+    if (mode === 'en') return officialCondition(c, true, colors);
+    const best = anyValueBest(c);
+    const tail = [
+      best !== undefined ? ` (${best})` : '',
+      c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : '',
+      colorNote(c, colors),
+      c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'ko')).join(', ')} 제외)` : '',
+    ].join('');
+    const value = officialValue(c, true);
+    if (c.sumStats) {
+      const sum = value ? ` 합계 ${value.open ? `${value.min} 이상` : range(value.min, value.max)}` : ' 합계';
+      return `${c.sumStats.map((s) => t(statLabel(catalog, s), 'ko')).join(' + ')}${sum}${tail}`;
+    }
+    const text = tooltip.conditionText({
+      stat: c.stat,
+      ...(c.param !== undefined ? { param: c.param } : {}),
+      ...(c.chance !== undefined ? { chance: c.chance } : {}),
+      ...(value ? { value } : {}),
+    }, 'ko');
+    return `${text}${tail}`;
   }
 
   /** 소켓 조건: "4소켓", "노솟 또는 4~5소켓" / "Socketed (4)", "Socketed (0/4~5)" */
@@ -520,24 +565,27 @@ export function createFormatter(catalog: Catalog) {
       else {
         if (key !== undefined) byAffix.set(key, out.length);
         members[out.length] = [c];
-        out.push({ text: '', full: '', name: '', unmet, ...(src ? { ...(sourceNames(src, mode) ? { via: sourceNames(src, mode) } : {}), slots: sourceSlots(src) } : {}) });
+        out.push({ text: '', full: '', name: '', game: [], unmet, ...(src ? { ...(sourceNames(src, mode) ? { via: sourceNames(src, mode) } : {}), slots: sourceSlots(src) } : {}) });
       }
     });
     members.forEach((cs, i) => Object.assign(out[i]!, describeGroup(cs, mode, (c) => colorsOf(rule, c))));
-    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), name: copyName(tooltip.etherealName(), mode), unmet: false });
+    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), name: copyName(tooltip.etherealName(), mode), game: [copyName(tooltip.etherealText(), mode)], unmet: false });
     if (rule.sockets?.min !== undefined) {
       const text = formatSockets(rule.sockets, mode);
       const name = copyName(tooltip.socketsName(), mode);
+      const n = range(rule.sockets.min, rule.sockets.max ?? rule.sockets.min);
+      const count = rule.sockets.orNone ? `0/${n}` : n;
+      const base = { text, full: text, name, game: [mode === 'en' ? text : tooltip.socketsKo(count)], sockets: count };
       const socketSrc = check?.assignment?.[rule.wanted.length];
       const unmet = check?.socketsOk === false;
-      if (check?.socketsVia === 'affix' && socketSrc) out.push({ text, full: text, name, unmet, via: sourceNames(socketSrc, mode), slots: sourceSlots(socketSrc) });
-      else if (check?.socketsVia === 'larzuk') out.push({ text, full: text, name, unmet, slots: ['larzuk'] });
-      else out.push({ text, full: text, name, unmet });
+      if (check?.socketsVia === 'affix' && socketSrc) out.push({ ...base, unmet, via: sourceNames(socketSrc, mode), slots: sourceSlots(socketSrc) });
+      else if (check?.socketsVia === 'larzuk') out.push({ ...base, unmet, slots: ['larzuk'] });
+      else out.push({ ...base, unmet });
     }
     if (rule.defense) {
       const d = `${formatDefense(`${rule.defense.min}+`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
       const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}+`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
-      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), unmet: check?.defenseOk === false });
+      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), game: [mode === 'en' ? d : `방어력 ${rule.defense.min} 이상${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`], unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);
@@ -545,12 +593,12 @@ export function createFormatter(catalog: Catalog) {
     if (rule.target.crafts) {
       const text = rule.target.crafts.map((x) => t(CRAFT_LABEL[x], mode)).join('/');
       const name = rule.target.crafts.map((x) => copyName(CRAFT_LABEL[x], mode)).join('/');
-      sorted.unshift({ text, name, full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
+      sorted.unshift({ text, name, game: [`${text} ${t(QUALITY_LABEL.crafted!, mode)}`], full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
     }
     if (rule.target.items?.length) {
       const it = rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join('/');
       const name = rule.target.items.map((k) => copyName(catalog.text(k) ?? { ko: k, en: k }, mode)).join(' / ');
-      sorted.unshift({ text: it, full: it, name, unmet: false });
+      sorted.unshift({ text: it, full: it, name, game: [it], item: true, unmet: false });
     }
     return sorted;
   }
@@ -603,11 +651,18 @@ export function createFormatter(catalog: Catalog) {
     tooltip.lines(stats, mode).map((l) => l.name).join(', ') || stats.map((s) => copyName(statLabel(catalog, s.stat, s.param), mode)).join(', ');
 
   /** 한 접사가 채우는 조건 묶음 → 표시 문구(은어)·정확한 명칭·정식 옵션명·속성 */
-  function describeGroup(cs: ModCondition[], mode: DisplayMode, colorsOf: (c: ModCondition) => string[]): Pick<ConditionLine, 'text' | 'full' | 'name' | 'element' | 'itemColor'> {
+  function describeGroup(cs: ModCondition[], mode: DisplayMode, colorsOf: (c: ModCondition) => string[]): Pick<ConditionLine, 'text' | 'full' | 'name' | 'game' | 'score' | 'element' | 'itemColor'> {
     const allRes = cs.length === 4 && RES_ALL.every((x) => cs.some((c) => c.stat === x && !c.sumStats));
     const name = allRes ? allResistances(mode) : cs.map((c) => conditionName(c, mode)).join(' + ');
     const full = cs.map((c) => formatCondition(c, mode, false, colorsOf(c))).join(' / ');
     const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
+    // 네 저항이 같은 값이면 게임처럼 한 줄
+    const sameRes = allRes && cs.every((c) => c.min === cs[0]!.min && c.max === cs[0]!.max && c.best === cs[0]!.best);
+    const resBest = sameRes ? anyValueBest(cs[0]!) : undefined;
+    const resText = sameRes ? tooltip.allResistancesText(officialValue(cs[0]!, true), mode === 'en' ? 'en' : 'ko') : undefined;
+    const game = resText ? [`${resText}${resBest !== undefined ? ` (${resBest})` : ''}`] : cs.map((c) => gameCondition(c, mode, colorsOf(c)));
+    const weighted = cs.length === 1 && cs[0]!.sumWeights ? cs[0]! : undefined;
+    const score = weighted ? { score: { brief: `합계 ${weighted.min ?? 0}점+`, parts: scoreParts(weighted, mode) } } : {};
     const elements = [...new Set(cs.map((c) => (c.sumStats ? (c.sumStats.every((x) => RES.includes(x)) ? ('all' as const) : undefined) : statElement(c.stat))))];
     const element: Element | undefined = elements.length === 1 ? elements[0] : undefined;
     const combo = SHORT_COMBOS.find((x) => x.stats.length === cs.length && x.stats.every((s) => cs.some((c) => c.stat === s)));
@@ -617,16 +672,16 @@ export function createFormatter(catalog: Catalog) {
       const same = values.every((v) => v === values[0]);
       // 영어에는 조합 은어가 없다: 네 저항이 같으면 공식 문구("All Resistances +15"), 아니면 공식 문구를 나란히
       const allResEn = () => {
-        const text = tooltip.allResistancesEn(officialValue(cs[0]!, true));
+        const text = tooltip.allResistancesText(officialValue(cs[0]!, true), 'en');
         const best = anyValueBest(cs[0]!);
         return text && best !== undefined ? `${text} (${best})` : text;
       };
       const official = () => (combo.label === '올레' && same ? allResEn() : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
       const text = mode === 'en' ? official() : combo.sameValue && same && values[0] ? `${combo.label} ${values[0]}` : combo.label;
-      return { text, full, name, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
+      return { text, full, name, game, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
     }
     const colors = [...new Set(cs.flatMap(colorsOf))];
-    return { text: cs.map((c) => formatCondition(c, mode, true, colorsOf(c))).join(' / '), full, name, ...(element ? { element } : {}), ...(colors.length === 1 ? { itemColor: colors[0]! } : {}) };
+    return { text: cs.map((c) => formatCondition(c, mode, true, colorsOf(c))).join(' / '), full, name, game, ...score, ...(element ? { element } : {}), ...(colors.length === 1 ? { itemColor: colors[0]! } : {}) };
   }
 
   /** 출처 종류 (합계·오토 합산은 여러 개) */

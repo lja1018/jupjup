@@ -2,7 +2,7 @@ import type { DisplayMode } from '@jupjup/core';
 import { GAMBLE_TEXT as T, gambleScreen } from '@jupjup/ui-core';
 import { useMemo } from 'react';
 import { catalog } from '../data';
-import { QualityBadge } from './ResultCards';
+import { QualityBadge } from './QualityBadge';
 
 /** 도박 정보 (내용은 모두 ui-core gambleScreen) */
 export function GambleView({ mode }: { mode: DisplayMode }) {

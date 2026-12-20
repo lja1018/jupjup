@@ -72,9 +72,6 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .slot.quality { background: transparent; color: var(--q-light); border: 1px solid var(--q-light); font-weight: 600; }
 @media (prefers-color-scheme: dark) { .slot.quality { color: var(--q-dark); border-color: var(--q-dark); } }
 [title] { cursor: help; }
-.open-links { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-.open-links a { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 1px 8px; font-size: 12px; color: var(--accent); text-decoration: none; }
-.open-links a:hover { border-color: var(--accent); }
 /* 전리품 필터: 질문 하나씩. 베이스 체크 = 보임 */
 .filter-wizard { max-width: 720px; margin: 0 auto; padding: 24px 20px; display: grid; gap: 12px; }
 .filter-wizard progress { vertical-align: middle; accent-color: var(--accent); }
@@ -130,66 +127,69 @@ main.gamble { padding: 16px 20px 0; }
 .update-banner .spacer { flex: 1; }
 .update-banner progress { accent-color: var(--accent); }
 
-/* 감정: 검색창 + 결과 목록 | 고른 줄의 상세 */
-.appraise { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; gap: 14px; }
-.appraise .search { width: 100%; font-size: 18px; padding: 12px 16px; border-radius: 10px; }
-.appraise .empty { padding: 40px 0; text-align: center; font-size: 16px; }
-.appraise .empty button { margin: 4px; }
-.appraise .results { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 14px; align-items: start; }
-.appraise .results > nav { padding: 6px; max-height: calc(100vh - 160px); overflow-y: auto; }
-.appraise nav h3 { margin: 10px 8px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
-.appraise nav h3 span { font-weight: 400; }
-.result-line { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; border: none; background: none; border-radius: 8px; padding: 8px 10px; }
-.result-line:hover { background: var(--bg); }
-.result-line.sel { background: var(--accent-bg); }
-.result-line.none b { font-weight: 400; color: var(--muted); }
-.result-line .text { flex: 1; min-width: 0; }
-.result-line .text > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.result-line small { color: var(--muted); font-size: 12px; }
-.detail { padding: 6px 8px; font-size: 15px; line-height: 1.6; }
-.detail > h2 { font-size: 20px; margin: 0 0 14px; }
-.detail .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.detail h2 .tagchip { font-size: 13px; }
-.detail h2 .tagchip.t-name { font-size: 20px; padding: 0; background: none; }
-.detail h2 .slot.quality { font-size: 13px; padding: 5px 8px; margin: 0; }
-.detail .fields, .detail .block { padding: 12px 0; border-top: 1px solid var(--line); }
-.field-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; align-items: baseline; }
-.field-row + .field-row { margin-top: 8px; }
-.tagchip { --tone: var(--text); padding: 2px 10px; border-radius: 6px; font-weight: 600; color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); }
-.tagchip small { margin-left: 5px; font-size: 11px; font-weight: 400; opacity: .75; }
-.tagchip.t-muted, .tagchip.t-plain { --tone: var(--muted); font-weight: 400; }
-.tagchip.t-prefix, .tagchip.t-itemType { --tone: light-dark(#1d4fa8, #8db4ff); }
-.tagchip.t-suffix { --tone: light-dark(#5b2fa8, #c3a8ff); }
-.tagchip.t-auto, .tagchip.t-superior, .tagchip.t-craft, .tagchip.t-rune { --tone: light-dark(#a35400, #ffb05c); }
-.tagchip.t-larzuk, .tagchip.t-socket { --tone: light-dark(#7d6500, #f0d060); }
-.tagchip.t-staff, .tagchip.t-poison { --tone: light-dark(#1f7a2c, #74d481); }
-.tagchip.t-fire { --tone: light-dark(#b85400, #ff9a4d); }
-.tagchip.t-light { --tone: light-dark(#7d6b00, #f2dc4f); }
-.tagchip.t-cold { --tone: light-dark(#0e6f9e, #5bc8f5); }
-.tagchip.t-life { --tone: light-dark(#c02a1c, #ff8477); }
-.tagchip.t-mana { --tone: light-dark(#2a4fd6, #93a1ff); }
-.tagchip.t-all { --tone: light-dark(#9a2388, #f08be0); }
-.detail .block h3 { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
-.detail .block h3 span { font-weight: 400; }
-.detail .block ul { margin: 0; padding-left: 20px; }
-.detail .block > ul.tooltip { list-style: none; padding: 0; }
-.detail .block > ul.tooltip ul { list-style: none; padding-left: 14px; }
-.detail .block.use ul, .detail .block.set ul { list-style: none; padding: 0; font-weight: 600; }
-.detail li.pinned::marker { content: '📌 '; }
-.detail .var { color: var(--magic); }
-.detail .block table { border-collapse: collapse; }
-.detail .block td { padding: 1px 16px 1px 0; }
-.detail .block td.num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.detail .open-links { border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
-.detail .open-links a { font-size: 14px; padding: 4px 12px; }
+/* 감정: 바닥에 떨어진 아이템 이름표 | 고른 이름표의 카드. 게임 화면처럼 테마와 상관없이 어둡다. 글자 색은 ui-core CARD_COLOR */
+@font-face { font-family: 'Maplestory OTF'; font-weight: 300; src: url('../../../packages/ui-core/fonts/Maplestory OTF Light.otf') format('opentype'); }
+.appraise {
+  color-scheme: dark; --text: #fff; --muted: #b4b4b4; --panel: rgb(0 0 0 / .86); --line: #3d3d3d; --accent: #ffff80; --bg: #0d0c0b;
+  min-height: calc(100vh - 55px); padding: 30px max(34px, calc((100% - 1100px) / 2)); display: grid; gap: 22px; align-content: start;
+  background-color: #0d0c0b; background-size: 56px 56px; background-image: linear-gradient(#24211d 1px, transparent 1px), linear-gradient(90deg, #24211d 1px, transparent 1px);
+  color: var(--text); font: 300 21px/30px 'Maplestory OTF', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: .3px;
+}
+.appraise button, .appraise input { border-radius: 0; letter-spacing: inherit; }
+.appraise b { font-weight: inherit; }
+.appraise .search-line { width: 100%; max-width: 480px; }
+.appraise .search { padding: 8px 12px 3px; }
+.appraise .search:focus { outline: 1px solid #8a8a8a; }
+.appraise .search::placeholder { color: #8a8a8a; }
+.appraise .empty { display: grid; justify-items: start; gap: 6px; }
+.appraise .empty p { margin: 0; }
+.appraise .empty button, .appraise .history button { padding: 5px 10px 0; }
+.appraise .history { max-width: 480px; }
+.appraise .history h3 { margin: 0 0 6px; font: inherit; font-size: 16px; color: var(--muted); align-items: center; }
+.appraise .history h3 button { font-size: 16px; }
+.appraise .results { display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); gap: 44px; align-items: start; }
+.appraise nav > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.appraise nav > div + div { margin-top: 18px; }
+.appraise nav h3 { margin: 0; word-break: keep-all; font: inherit; font-size: 16px; color: var(--muted); }
+.name-tag { max-width: 100%; border: 0; padding: 5px 10px 0; background: rgb(0 0 0 / .86); text-align: left; cursor: pointer; overflow-wrap: anywhere; word-break: keep-all; }
+.name-tag:hover { background: #1a1a3d; }
+.name-tag[aria-pressed='true'] { background: #26267a; }
+.name-tag small { display: inline-block; margin-left: 10px; font-size: 16px; color: var(--muted); }
+/* 이름표가 많으면 목록만 스크롤 — 아래 이름표를 골라도 카드가 화면에 남는다 */
+.appraise .results > nav { max-height: calc(100vh - 170px); overflow-y: auto; }
+.appraise .results > div { display: flex; justify-content: center; }
+.item-card { min-width: 0; max-width: 100%; background: rgb(0 0 0 / .86); border: 1px solid #3d3d3d; text-align: center; overflow-wrap: anywhere; word-break: keep-all; }
+.item-card .body { padding: 11px 22px 9px; }
+.item-card .table { overflow-x: auto; margin: 6px 0 10px; }
+.item-card table { border-collapse: collapse; margin: 0 auto; text-align: left; overflow-wrap: normal; }
+.item-card tr > :first-child, .item-card th { white-space: nowrap; }
+.item-card th, .item-card td { padding: 0 20px 0 0; font-weight: inherit; vertical-align: top; }
+.item-card th { color: var(--muted); }
+.item-card tr > :first-child { padding-right: 26px; }
+.item-card tr > :last-child { padding-right: 0; }
+.item-card .flow { max-width: 460px; margin: 0 auto; }
+.item-card .flow .item { display: inline-block; }
+/* 참고 메모: 옵션이 먼저 보이게 맨 아래에 작게. 카드 폭을 늘리지 않는다 */
+.item-card .notes { list-style: none; margin: 9px -22px 0; padding: 8px 22px 0; border-top: 1px solid #3d3d3d; text-align: left; font-size: 16px; line-height: 23px; color: var(--muted); }
+.item-card .notes li { max-width: 460px; padding-left: 12px; text-indent: -12px; }
+.item-card .notes li::before { content: '· '; display: inline-block; width: 12px; text-indent: 0; }
+.item-card footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; border-top: 1px solid #3d3d3d; padding: 5px 18px 2px; font-size: 16px; color: var(--muted); }
+.item-card footer a { color: var(--accent); text-decoration: none; }
+.item-card footer a:hover { text-decoration: underline; }
+header.top .font-notice { max-width: 300px; white-space: normal; }
+header.top .font-notice summary { border: 0; padding: 0; color: inherit; }
+header.top .font-notice p { margin: 6px 0 0; }
 
 /* 좁은 화면 (웹 버전을 휴대폰으로 볼 때. 데스크톱 창은 최소 폭이 900px 이라 해당 없음) */
 @media (max-width: 700px) {
   header.top { position: static; gap: 8px; padding: 8px 12px; }
   header.top nav { order: 1; width: 100%; overflow-x: auto; }
   header.top nav button { flex: 1 0 auto; padding: 6px 8px; }
-  .appraise { padding: 12px; gap: 10px; }
-  .appraise .results { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .appraise { padding: 14px 12px; gap: 14px; font-size: 18px; line-height: 27px; }
+  .appraise .results { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .appraise .results > nav { max-height: 34vh; }
-  .field-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .item-card .body { padding: 11px 14px 9px; }
+  .item-card .notes { margin-inline: -14px; padding-inline: 14px; }
+  .item-card table.dense { font-size: 15px; }
+  .item-card table.dense :is(th, td) { padding-right: 12px; }
 }
