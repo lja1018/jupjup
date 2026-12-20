@@ -27,8 +27,12 @@ export function defensePerLevel(catalog: Catalog, stats: StatRange[]): number | 
   return max ? perLevelValue(catalog, 'item_armor_perlevel', max) : undefined;
 }
 
+/** 옵션 자체가 에테리얼이라 늘 에테리얼인 유니크 (무형의 날붙이 …) */
+export const uniqueAlwaysEthereal = (item: UniqueItemRecord) => item.mods.some((m) => m.property === 'ethereal');
+
 /** 에테리얼로 나올 수 있는 세트·유니크인가: 세트와 파괴 불가 옵션이 있는 것(폭풍막이 …)은 안 나온다 */
 export function uniqueCanBeEthereal(catalog: Catalog, item: UniqueItemRecord): boolean {
+  if (uniqueAlwaysEthereal(item)) return true;
   const base = catalog.base(item.baseCode);
   return item.kind === 'unique' && !!base && baseCanBeEthereal(base) && !uniqueStats(catalog, item).some((s) => s.stat === 'item_indesctructible');
 }

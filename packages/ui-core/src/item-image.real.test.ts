@@ -65,6 +65,18 @@ describe('카드의 아이템 그림', () => {
     expect(new Set(eth('에테 반지', ':rare'))).toEqual(new Set([false]));
   });
 
+  it('에테가 될 수 없는 유니크: 에테 검색에서 빠지고, 이름으로 찾으면 투명하지 않게. 늘 에테인 유니크는 언제나 투명', () => {
+    const uniques = (query: string) => screen(query).groups.flatMap((g) => {
+      const image = (g.items[0]?.card ?? g.empty?.card)?.blocks.find((b) => b.kind === 'image');
+      return g.key.includes(':unique:') ? [`${g.key.split(':')[3]}${image?.ethereal ? ' (eth)' : ''}`] : [];
+    });
+    expect(uniques('콜블')).toEqual(['The Grandfather']);
+    expect(uniques('에테 콜블')).toEqual([]);
+    expect(uniques('에테 한아비')).toEqual(['The Grandfather']);
+    expect(uniques('에테 샤코')).toEqual(['Harlequin Crest (eth)']);
+    expect(uniques('무형의 날붙이')).toEqual(['Ethereal Edge (eth)']);
+  });
+
   it('그림은 맨 위. 비교표·룬워드·종류만 정해진 카드에는 없다', () => {
     const ring = screen('레어 반지').groups[0]!;
     expect(ring.items[0]!.card!.blocks[0]!.kind).toBe('image');

@@ -7,6 +7,8 @@ import {
   notesFor,
   possibleAffixes,
   requiredAffixColor,
+  uniqueAlwaysEthereal,
+  uniqueCanBeEthereal,
   parseKeywords,
   QUALITY_KEYWORDS,
   searchAppraise,
@@ -241,10 +243,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return find(requiredAffixColor(possible, rule.wanted));
   }
 
-  /** 그림을 에테로 보여 줄지: 규칙이 에테를 요구하거나 검색어에 에테를 썼을 때. 에테가 될 수 없는 베이스(반지 …)는 아니다 */
+  /** 그림을 에테로 보여 줄지: 늘 에테인 유니크, 규칙이 에테를 요구하거나 검색어에 에테를 썼을 때. 에테가 될 수 없는 것(반지, 파괴 불가 유니크 …)은 아니다 */
   function isEthereal(g: QuickGroup, rules: Rule[] = []): boolean {
     const base = g.item.kind === 'base' ? catalog.base(g.item.code) : undefined;
-    return (rules.length > 0 && rules.every((r) => r.target.ethereal)) || (quick.query.ethereal && !!base && baseCanBeEthereal(base));
+    return (rules.length > 0 && rules.every((r) => r.target.ethereal)) || (g.unique ? uniqueAlwaysEthereal(g.unique) || (quick.query.ethereal && uniqueCanBeEthereal(catalog, g.unique)) : quick.query.ethereal && !!base && baseCanBeEthereal(base));
   }
 
   /** 카드 머리: 세트·유니크 이름 → 베이스 → 세트·요구 레벨 */
