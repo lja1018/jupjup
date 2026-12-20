@@ -27,6 +27,12 @@
               { "stat": "item_singleskill", "min": 1, "param": 79 }
             ],
             "use": "본넥 · PK · 순백 재료"
+          },
+          {
+            "wanted": [
+              { "stat": "item_singleskill", "min": 3, "param": 75 },
+              { "stat": "item_singleskill", "min": 3, "param": 79 }
+            ]
           }
         ]
       }
