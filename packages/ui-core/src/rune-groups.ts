@@ -1,6 +1,7 @@
 import { resolveMod, runeName, splitPicks, type Catalog, type DisplayMode, type RuneSearchResult } from '@jupjup/core';
 import type { RuneRecord, RunewordRecord } from '@jupjup/data';
 import { copyName, t } from './format';
+import { emptyCard } from './item-card';
 import type { ResultGroup, ResultItem, Section } from './layout';
 import { createTooltip, tooltipRow } from './tooltip';
 
@@ -13,17 +14,23 @@ export function withRuneGroups(catalog: Catalog, found: RuneSearchResult, others
   const tooltip = createTooltip(catalog);
   const records = [...new Map(found.words.flat().map((r) => [r.code, r])).values()];
   const runes: ResultGroup = { key: 'runes', kind: 'runes', header: { title: '룬', tags: [] }, items: records.map(runeItem), sections: [], actions: [] };
-  const names = found.words.map((rs) => rs.map((r) => t(runeName(catalog, r.code), mode)).join('·')).join(' + ');
+  const names = found.words.map((rs) => rs.map((r) => t(runeName(catalog, r.code), mode === 'both' ? 'ko' : mode)).join('·')).join(' + ');
   const runewords: ResultGroup = {
     key: 'rune-runewords',
     kind: 'runewords',
     header: { title: `${names} 룬이 들어가는 룬워드`, subtitle: `${found.runewords.length}개`, tags: [] },
     items: found.runewords.map(runeword),
     sections: [],
-    ...(found.runewords.length ? {} : { empty: { title: '룬워드 없음', description: `${names} 룬이 모두 들어가는 룬워드가 없습니다` } }),
+    ...(found.runewords.length ? {} : { empty: noRunewords() }),
     actions: [],
   };
   return found.ambiguous ? [runes, ...others, runewords] : [runes, runewords, ...others];
+
+  function noRunewords() {
+    const title = '룬워드 없음';
+    const description = `${names} 룬이 모두 들어가는 룬워드가 없습니다`;
+    return { title, description, card: emptyCard({ names: [{ text: title }] }, [description], []) };
+  }
 
   function runeItem(rune: RuneRecord): ResultItem {
     const name = catalog.base(rune.code)?.name ?? runeName(catalog, rune.code);

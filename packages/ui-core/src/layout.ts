@@ -113,10 +113,44 @@ export type Action =
 
 export type SearchAction = Extract<Action, { id: 'search' }>;
 
+/** 카드 글자의 의미: 아이템·용도 이름 (유니크·세트는 게임의 이름 색) / 필수 옵션 / 선호 옵션 / 소제목·표의 용도 이름 / 안내 */
+export type CardTone = 'name' | 'unique' | 'set' | 'required' | 'preferred' | 'text' | 'hint';
+
+/** 카드의 한 줄 또는 표의 한 칸 */
+export interface CardLine {
+  text: string;
+  tone: CardTone;
+  /** 누르면 복사할 정식 이름 */
+  copy?: string;
+  /** 정확한 명칭 (데스크톱 툴팁 — "화염 저항 30 (으뜸)", 병기 모드의 영문 문구) */
+  full?: string;
+  /** 일부만 다른 색일 때의 조각 (이으면 text) — 고정 옵션의 굴림 수치 "+150~190%" */
+  spans?: { text: string; tone: CardTone }[];
+}
+
+/** 카드를 위에서 아래로 쌓는 조각 */
+export type CardBlock =
+  | { kind: 'line'; line: CardLine }
+  /** 비교표 (첫 칸 = 용도). head = 칸 제목 */
+  | { kind: 'table'; head?: string[]; rows: CardLine[][] }
+  /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
+  | { kind: 'flow'; items: CardLine[]; sep?: string }
+  /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로 */
+  | { kind: 'notes'; items: string[] };
+
+/** 검은 상자 하나 — 비교표, 아이템·룬워드·룬·조합법 카드 (item-card.ts) */
+export interface Card {
+  blocks: CardBlock[];
+}
+
 export interface EmptyState {
   title: string;
   description?: string;
   sections?: Section[];
+  /** 아직 기준(규칙)을 넣지 않은 아이템이라는 작은 표시 ("기준 없음"). 이때 title 은 아이템 이름이고 안내 문장은 없다 */
+  mark?: string;
+  /** 결과 묶음 안의 빈 상태면 같은 내용의 카드 (이유 + 세트·고정 옵션) */
+  card?: Card;
   /** 찾는 것이 없을 때 비슷한 이름 제안 (가까운 것 먼저). 고르면 검색어를 바꾼다 */
   suggestions?: SearchAction[];
 }
@@ -132,6 +166,8 @@ export interface ResultItem {
   accessories: Tag[];
   /** 상세: 묶음 = 용도 → 필수 → 추가 옵션 → 참고, 룬워드 = 이름 → 룬 → 소켓·종류 → 패치 → 옵션 → 뼈대 */
   detail: Section[];
+  /** 같은 내용을 카드로. 지원하는 플러그인은 detail 대신 이걸 그린다 */
+  card?: Card;
   actions: Action[];
 }
 
@@ -142,6 +178,8 @@ export interface ResultGroup {
   /** 제목 "모너크 · 매직", 부제 = 베이스 등급, 태그 = [아이템 이름] [등급] [베이스 등급] */
   header: { title: string; subtitle?: string; tags: Tag[] };
   items: ResultItem[];
+  /** 용도가 2개 이상이면 맨 앞에 둘 "전체 비교" (카드를 그리는 플러그인만) */
+  compare?: { title: string; count: string; card: Card };
   /** 그룹 공통 (세트 이름·고정 옵션) — 항목마다 상세 끝에 붙여도 된다 */
   sections: Section[];
   /** 성립하는 규칙이 없을 때 (items 가 빔) */

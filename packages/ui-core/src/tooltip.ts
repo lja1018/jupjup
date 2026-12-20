@@ -122,6 +122,10 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
       if (lang === 'en') push(' per level');
       continue;
     }
+    if (arg.open && lang === 'ko') {
+      push(`${numText(arg.min, arg.max, m[1] === '+')}${suffix} ${arg.open === 'min' ? '이상' : '이하'}`);
+      continue;
+    }
     if (arg.open) {
       // 템플릿에 박힌 "+" 는 "3+" 와 겹치므로 뺀다 ("+%d to Warlock Skills" → "3+ to Warlock Skills")
       const prev = out[out.length - 1];
@@ -257,38 +261,48 @@ export function createTooltip(catalog: Catalog) {
     return { priority: p, template, args: [num(worded ? { min: -s.max, max: -s.min } : s)] };
   }
 
-  const enText = (template: string, args: Arg[]) => fillTemplate(template, args, 'en').map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
+  const langText = (template: LocalizedText, args: Arg[], lang: 'ko' | 'en') => fillTemplate(template[lang], args, lang).map((s) => s.text).join('').replace(/\s+/g, ' ').trim();
 
-  /** 규칙 조건 → 공식 영어 문구: "+30% Faster Cast Rate", "Fire Resist 20%+", "8% Chance to cast Chain Lightning on attack" */
-  function conditionEn(c: ConditionValue): string {
+  /**
+   * 규칙 조건 → 공식 문구: "+30% Faster Cast Rate", "Fire Resist 20%+", "8% Chance to cast Chain Lightning on attack" /
+   * "시전 속도 +10%", "적중당 마나 4% 이상 훔침", "공격 시 8% 확률로 연쇄 번개 시전"
+   */
+  function conditionText(c: ConditionValue, lang: 'ko' | 'en'): string {
     const { value } = c;
     const desc = catalog.stat(c.stat)?.desc;
     const descFunc = catalog.stat(c.stat)?.descFunc;
     const skill: Arg = { kind: 'text', text: skillName(c.param) };
     if (desc?.pos && c.param !== undefined && descFunc === 15) {
-      const template = trimProcTemplate(desc.pos.en, { chance: c.chance === undefined, level: !value });
-      return enText(template, [...(c.chance !== undefined ? [num({ min: c.chance, max: c.chance })] : []), ...(value ? [num(value)] : []), skill]);
+      const omit = { chance: c.chance === undefined, level: !value };
+      return langText({ ko: trimProcTemplate(desc.pos.ko, omit), en: trimProcTemplate(desc.pos.en, omit) }, [...(c.chance !== undefined ? [num({ min: c.chance, max: c.chance })] : []), ...(value ? [num(value)] : []), skill], lang);
     }
     // 충전: 규칙은 충전 수를 정하지 않는다
-    if (desc?.pos && c.param !== undefined && descFunc === 24 && value) return enText(trimProcTemplate(desc.pos.en, {}), [num(value), skill]);
-    if (!value) return statLabel(catalog, c.stat, c.param).en || statLabel(catalog, c.stat, c.param).ko;
+    if (desc?.pos && c.param !== undefined && descFunc === 24 && value) return langText({ ko: desc.pos.ko.replace(/\s*\(.*$/, ''), en: trimProcTemplate(desc.pos.en, {}) }, [num(value), skill], lang);
+    const name = statLabel(catalog, c.stat, c.param)[lang] || statLabel(catalog, c.stat, c.param).ko;
+    if (!value) return name;
     const own = str(STAT_TEXT_KEYS[c.stat] ?? '');
     const line = own ? { template: own, args: [num(value)] } : statLine({ stat: c.stat, ...(c.param !== undefined ? { param: c.param } : {}), ...value });
-    if (line) return enText(line.template.en, line.args);
-    const name = statLabel(catalog, c.stat, c.param);
-    return `${name.en || name.ko} ${value.open ? openText(value.min, value.open, '') : numText(value.min, value.max, false)}`;
+    // "+3 이상 흐리기" 는 어색해서 다른 옵션("덫 +3")처럼 이름을 앞에
+    if (line && lang === 'ko' && value && descFunc === 27) return langText({ ko: '%1 %0 %2', en: '' }, [{ kind: 'text', text: { ko: skillValue(value), en: '' } }, skill, line.args[2]!], 'ko');
+    if (line) return langText(line.template, line.args, lang);
+    if (lang === 'ko' && value.open) return `${name} ${value.min} ${value.open === 'min' ? '이상' : '이하'}`;
+    return `${name} ${value.open ? openText(value.min, value.open, '') : numText(value.min, value.max, false)}`;
   }
 
-  /** 네 저항이 같은 값일 때의 공식 영어 문구: "All Resistances +15" */
-  function allResistancesEn(value?: ConditionValue['value']): string | undefined {
-    const template = catalog.stat(RESISTS[0]!)?.group?.pos?.en;
+  /** "+3" / "+3 이상" / "+2~3" */
+  const skillValue = (v: NonNullable<ConditionValue['value']>) => `${numText(v.min, v.max, true)}${v.open ? (v.open === 'min' ? ' 이상' : ' 이하') : ''}`;
+
+  /** 네 저항이 같은 값일 때의 공식 문구: "All Resistances +15" / "모든 저항 +15" */
+  function allResistancesText(value: ConditionValue['value'], lang: 'ko' | 'en'): string | undefined {
+    const template = catalog.stat(RESISTS[0]!)?.group?.pos;
     if (!template) return undefined;
-    return value ? enText(template, [num(value)]) : officialName(template);
+    return value ? langText(template, [num(value)], lang) : officialName(template[lang]);
   }
 
   /** 소켓 수: "Socketed (4~5)". 노솟도 되면 0 을 함께: "Socketed (0/4~5)" */
   const socketsEn = (count: string) => (str('Socketable')?.en ?? 'Socketed (%i)').replace('%i', count);
   /** 최종 방어: "Defense: 867+" */
+  const socketsKo = (count: string) => (str('Socketable')?.ko ?? '홈 있음 (%i)').replace('%i', count);
   const defenseEn = (value: string) => (str('ItemStats1h')?.en ?? 'Defense: %d').replace('%d', value);
   const etherealEn = () => str('strethereal')?.en ?? 'Ethereal';
 
@@ -439,7 +453,9 @@ export function createTooltip(catalog: Catalog) {
   /** 옵션이 아닌 조건의 정식 이름: 홈 있음·무형·방어력 */
   const socketsName = () => plainName('Socketable', { ko: '홈 있음', en: 'Socketed' });
   const etherealName = () => plainName('strethereal', { ko: '무형', en: 'Ethereal' });
+  /** 에테 게임 문구: "무형 (수리 불가능)" */
+  const etherealText = () => str('strethereal') ?? { ko: '무형', en: 'Ethereal' };
   const defenseName = () => plainName('ItemStats1h', { ko: '방어력', en: 'Defense' });
 
-  return { lines, optionLines, conditionEn, allResistancesEn, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, defenseName };
+  return { lines, optionLines, conditionText, allResistancesText, socketsEn, socketsKo, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, etherealText, defenseName };
 }

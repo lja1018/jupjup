@@ -1,0 +1,211 @@
+import type { ConditionLine, ConditionSlot } from './format';
+import type { Card, CardBlock, CardLine, CardTone, Row, Section } from './layout';
+
+/**
+ * 감정 화면의 카드: 용도 비교표(compareCard)와 용도 하나의 아이템 카드(itemCard).
+ * 무엇을 어떤 순서로 보여 주는지만 정한다 — 그리기(글꼴·여백·줄바꿈)는 플러그인.
+ */
+
+/** 카드로 만들 용도 하나 (규칙 묶음 하나) */
+export interface CardSource {
+  /** 용도 (규칙 use). 없으면 아직 이름이 없는 규칙 */
+  use?: string;
+  /** 규칙이 가리키는 세트·유니크 이름 */
+  item?: string;
+  /** 필수 옵션 (세트·유니크 이름 조건도 들어 있다) */
+  core: ConditionLine[];
+  /** 선호 옵션 묶음 (함께 있어야 하는 것끼리 한 묶음). rooted 가 아니면 이 중 하나는 있어야 한다 */
+  extras: ConditionLine[][];
+  rooted: boolean;
+  /** 참고 메모. of = 그 옵션이 있을 때만 해당하는 메모 */
+  notes: { text: string; of?: string }[];
+}
+
+/** 용도가 이만큼 많으면 비교표를 접두·접미 칸으로 나누고 필수만 보여 준다 */
+const MANY_USES = 6;
+/** 비교표에 쓰는 용도 이름: 여러 이름("전투링 · 민뎀링")이면 첫 이름 */
+const shortUse = (use?: string) => use?.split(' · ')[0] ?? '–';
+const star = (popular?: boolean) => (popular ? '★ ' : '');
+
+/** 조건부 메모: 메모에 그 옵션 이름이 이미 있으면("레지는 파레·라레 선호") 그대로, 없으면 어느 옵션 얘기인지 앞에 ("번개 파수기 3+: 최고 재료") */
+function noteTexts({ notes, extras, rooted }: CardSource): string[] {
+  const out: string[] = [];
+  const owners = new Map<string, string[]>();
+  for (const n of notes) {
+    const name = n.of?.replace(/^★ /, '').split(' + ')[0]!.replace(/\s*[\d(].*$/, '');
+    if (!n.of || (name && n.text.includes(name))) {
+      if (!out.includes(n.text)) out.push(n.text);
+    } else owners.set(n.text, [...(owners.get(n.text) ?? []), n.of.replace(/^★ /, '')]);
+  }
+  for (const [text, ofs] of owners) {
+    if (out.includes(text)) continue;
+    // 고를 수 있는 옵션 전부에 해당하는 메모면 어느 옵션인지 적지 않는다
+    const all = !rooted && ofs.length >= extras.length;
+    const owner = ofs.length > 3 ? `${ofs[0]} 외 ${ofs.length - 1}종` : ofs.join(', ');
+    out.push(all ? text : `${owner}: ${text}`);
+  }
+  return out;
+}
+
+const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
+  c.game.map((text) => ({ text: `${text}${c.sockets && c.slots?.includes('larzuk') ? ' · 라르주크' : ''}`, tone, copy: c.name, full: c.full }));
+
+/** 카드 머리: 종류로 찾은 세트·유니크면 그 아이템 이름이 먼저, 아래에 베이스 */
+export interface CardHead {
+  names: { text: string; copy?: string; tone?: CardTone }[];
+  /** 이름 아래 보조 ("요구 레벨 29", "세트: 트래그울의 화신") */
+  details?: string[];
+}
+
+/** 아이템 카드: 이름 → 종류 → 필수 → 선호 → 덧붙임(방어표·고정 옵션) → 참고 메모. 옵션은 게임 문구로 한 줄씩 */
+export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], after: CardBlock[] = []): Card {
+  const score = src.core.find((c) => c.score)?.score;
+  // 점수 풀이를 줄로 보여 주므로 같은 내용의 "계산: …" 문장은 뺀다
+  const notes = [...noteTexts(src).filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
+  const core = src.core.filter((c) => !c.item);
+  const lines: CardLine[] = [
+    ...headLines(head),
+    // 아래에 고정 옵션도 파란 줄로 나오는 세트·유니크는 어느 쪽이 내 기준인지 제목으로 구분
+    ...(core.length && src.item ? [{ text: '필수', tone: 'text' as const }] : []),
+    ...core.flatMap((c) => gameLines(c, 'required')),
+    ...(score?.parts ?? []).map((text): CardLine => ({ text, tone: 'preferred' })),
+    ...(src.extras.length && !src.rooted ? [{ text: '다음 중 하나', tone: 'text' as const }] : []),
+    ...src.extras.flatMap((group): CardLine[] => {
+      const tone = src.rooted ? 'preferred' : 'required';
+      if (group.length === 1) return gameLines(group[0]!, tone).map((l) => ({ ...l, text: `${star(group[0]!.popular)}${l.text}` }));
+      // 함께 있어야 하는 조합은 나누면 하나만 있어도 되는 것처럼 보여서 한 줄로
+      return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map((c) => c.full).join(' + ') }];
+    }),
+  ];
+  return { blocks: [...lines.map(lineBlock), ...after, ...noteBlock(notes)] };
+}
+
+const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
+const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
+const headLines = ({ names, details = [] }: CardHead): CardLine[] => [
+  ...names.map((x): CardLine => ({ tone: 'name', ...x })),
+  ...details.map((text): CardLine => ({ text, tone: 'hint' })),
+];
+const tagItems = (r: Row, tone: CardTone): CardLine[] => (r.tags ?? []).map((x) => ({ text: x.text, tone, ...(x.copy ? { copy: x.copy } : {}), ...(x.full ? { full: x.full } : {}) }));
+
+/** 게임 툴팁 줄 → 파란 옵션 줄. 굴림 수치는 흰색, "다음 중 하나" 는 소제목 + 후보 줄 */
+function optionLines(r: Row): CardLine[] {
+  if (r.children?.length) return [{ text: r.text, tone: 'text' }, ...r.children.flatMap(optionLines)];
+  const spans = r.spans?.some((x) => x.tone === 'variable') ? r.spans.map((x) => ({ text: x.text, tone: x.tone === 'variable' ? ('text' as const) : ('required' as const) })) : undefined;
+  return [{ text: r.text, tone: 'required', ...(r.copy ? { copy: r.copy } : {}), ...(r.full ? { full: r.full } : {}), ...(spans ? { spans } : {}) }];
+}
+
+/** 상세 섹션 → 카드 조각 (룬워드·룬·조합법, 세트·유니크의 고정 옵션, 최종 방어표) */
+export function sectionBlocks(sections: Section[]): CardBlock[] {
+  return sections.flatMap((s): CardBlock[] => {
+    const heading: CardBlock[] = s.title ? [lineBlock({ text: s.title, tone: 'text' }), ...(s.note ? [lineBlock({ text: s.note, tone: 'hint' })] : [])] : [];
+    switch (s.role) {
+      case 'name':
+        return s.rows.map((r) => lineBlock({ text: r.value ?? r.text, tone: r.tone === 'quality.unique' ? 'unique' : 'name', ...(r.copy ? { copy: r.copy } : {}) }));
+      case 'runes':
+        return s.rows.map((r) => ({ kind: 'flow', sep: ' ', items: tagItems(r, 'name') }));
+      case 'sockets':
+        return s.rows.map((r) => ({ kind: 'flow', sep: ' · ', items: tagItems(r, 'text') }));
+      case 'materials':
+        return s.rows.flatMap((r, i): CardBlock[] => [lineBlock({ text: r.text, tone: 'hint' }), { kind: 'flow', sep: i ? ', ' : ' + ', items: tagItems(r, i ? 'preferred' : 'text') }]);
+      case 'patch':
+      case 'set':
+        return s.rows.map((r) => lineBlock({ text: s.role === 'set' ? `${s.title}: ${r.text}` : `${r.text} ${r.value ?? ''}`, tone: 'hint' }));
+      case 'fixed':
+      case 'options':
+        return [...heading, ...s.rows.flatMap(optionLines).map(lineBlock)];
+      case 'defense':
+        return [...heading, { kind: 'table', rows: s.rows.map((r) => [r.text, r.value ?? ''].map((text): CardLine => ({ text, tone: r.tone === 'muted' ? 'preferred' : 'required' }))) }];
+      case 'bases':
+        // 뼈대 규칙이 없으면 아무것도 안 보여 준다 (들어가는 종류·소켓 수는 위에 이미 있다)
+        if (!s.rows.length) return [];
+        return [
+          ...heading,
+          ...s.rows
+            .flatMap((r): CardLine[] => [
+              { text: r.text, tone: 'text' },
+              { text: `${r.value ?? ''}${r.aside ? ` (${r.aside})` : ''}`, tone: 'required' },
+              ...(r.children ?? []).map((c): CardLine => ({ text: c.text, tone: 'preferred' })),
+            ])
+            .map(lineBlock),
+        ];
+      default: // 참고 메모
+        return noteBlock(s.rows.flatMap((r) => [r, ...(r.children ?? [])]).map((r) => r.text));
+    }
+  });
+}
+
+/** 보여 줄 기준이 없는 묶음의 카드: 이름 → 이유(있으면) → 세트·고정 옵션 → 참고 */
+export const emptyCard = (head: CardHead, reason: string[], sections: Section[]): Card => ({
+  blocks: [...[...headLines(head), ...reason.map((text): CardLine => ({ text, tone: 'text' }))].map(lineBlock), ...sectionBlocks(sections)],
+});
+
+/**
+ * 공통 선호: 선호 옵션이 있는 용도 전부에 나오는 옵션이 하나라도 있을 때만, 절반 이상의 용도에 나오는 것들.
+ * 한 용도에만 있는 선호는 그 용도의 카드에서 본다. 공통이 없으면(매직 클러) 빈 목록
+ */
+export function commonPreferred(sources: CardSource[]): ConditionLine[] {
+  const lists = sources.filter((s) => s.rooted && s.extras.length).map((s) => s.extras.filter((g) => g.length === 1).map((g) => g[0]!));
+  if (lists.length < 2) return [];
+  const counts = new Map<string, { line: ConditionLine; n: number }>();
+  for (const list of lists) for (const line of list) counts.set(line.text, { line: counts.get(line.text)?.line ?? line, n: (counts.get(line.text)?.n ?? 0) + 1 });
+  const all = [...counts.values()];
+  return all.some((x) => x.n === lists.length) ? all.filter((x) => x.n * 2 >= lists.length).map((x) => x.line) : [];
+}
+
+const COLUMNS: { title: string; slots: ConditionSlot[] }[] = [
+  { title: '접두', slots: ['prefix'] },
+  { title: '접미', slots: ['suffix'] },
+  { title: '스태프', slots: ['staff'] },
+];
+
+/** "번개 파수기 3+, 칼날 방패 3+" → "번개 파수기·칼날 방패 3+" (수치가 모두 같을 때) */
+function joinTexts(texts: string[]): string {
+  const parts = texts.map((x) => /^(.*\D) (\d\S*)$/.exec(x));
+  const value = parts[0]?.[2];
+  return texts.length > 1 && value && parts.every((p) => p?.[2] === value) ? `${parts.map((p) => p![1]).join('·')} ${value}` : texts.join(', ');
+}
+
+/** 전체 비교: 용도별 필수 표 + 공통 선호 한 번. 매직처럼 접두·접미가 정해진 등급에서 용도가 많으면 종류별 칸으로, 필수만 */
+export function compareCard(sources: CardSource[], title: string, bySlot: boolean): Card {
+  const many = sources.length >= MANY_USES;
+  const pickOne = (s: CardSource) => !s.rooted && s.extras.length > 0;
+  // 세트·유니크는 용도 대신 아이템 이름
+  const nameOf = (s: CardSource) => s.item ?? shortUse(s.use);
+  const useCell = (s: CardSource): CardLine => ({ text: `${nameOf(s)}${pickOne(s) ? ' *' : ''}`, tone: 'text' });
+  const cell = (cs: ConditionLine[], text = joinTexts(cs.map((c) => c.score?.brief ?? c.text))): CardLine => ({ text, tone: 'required', ...(cs.length ? { copy: cs.map((c) => c.name).join(' + '), full: cs.map((c) => c.full).join(' + ') } : {}) });
+
+  let head: string[] | undefined;
+  let rows: CardLine[][];
+  if (many && bySlot) {
+    const columnOf = (c: ConditionLine) => (c.sockets ? '소켓' : COLUMNS.find((x) => c.slots?.length === 1 && x.slots.includes(c.slots[0]!))?.title ?? '그 외');
+    const used = [...COLUMNS.map((x) => x.title), '그 외', '소켓'].filter((x) => sources.some((s) => s.core.some((c) => columnOf(c) === x)));
+    head = ['용도', ...used];
+    rows = sources.map((s) => [
+      useCell(s),
+      ...used.map((x) => {
+        const cs = s.core.filter((c) => columnOf(c) === x);
+        return x === '소켓' ? cell(cs, cs.map((c) => c.sockets).join(', ')) : cell(cs);
+      }),
+    ]);
+  } else if (sources.some((s) => s.item || s.use)) rows = sources.map((s) => [useCell(s), ...s.core.filter((c) => !c.item).map((c) => cell([c]))]);
+  // 이름 있는 용도가 하나도 없으면(매직 주얼) 이름 칸을 두지 않는다
+  else rows = sources.map((s) => s.core.map((c, i) => (pickOne(s) && i === s.core.length - 1 ? { ...cell([c]), text: `${cell([c]).text} *` } : cell([c]))));
+
+  const common = many && bySlot ? [] : commonPreferred(sources);
+  return {
+    blocks: [
+      { kind: 'line', line: { text: title, tone: 'name' } },
+      { kind: 'table', ...(head ? { head } : {}), rows },
+      ...(common.length ? [{ kind: 'line' as const, line: { text: '공통 선호', tone: 'text' as const } }, { kind: 'flow' as const, items: common.map((c): CardLine => ({ text: c.text, tone: 'preferred', copy: c.name, full: c.full })) }] : []),
+      ...(sources.some(pickOne) ? [{ kind: 'line' as const, line: { text: '* 다른 옵션 하나가 더 필요', tone: 'hint' as const } }] : []),
+    ],
+  };
+}
+
+/** 카드에서 복사할 수 있는 이름들 (나온 순서, 중복 없이) — 본문을 클릭할 수 없는 플러그인의 동작 메뉴용 */
+export function cardCopies(card: Card): { text: string; copy: string }[] {
+  const lines = card.blocks.flatMap((b) => (b.kind === 'line' ? [b.line] : b.kind === 'flow' ? b.items : b.kind === 'table' ? b.rows.flat() : []));
+  const seen = new Set<string>();
+  return lines.flatMap((l) => (l.copy && !seen.has(l.copy) && seen.add(l.copy) ? [{ text: l.text, copy: l.copy }] : []));
+}
