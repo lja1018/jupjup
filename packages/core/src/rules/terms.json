@@ -267,7 +267,7 @@
     {"term": "라쎈", "meaning": "어쌔 번개 파수기 (Lightning Sentry)", "stats": [{"stat": "item_singleskill", "param": 271}]},
     {"term": "마블", "meaning": "어쌔 정신 폭발 (Mind Blast)", "stats": [{"stat": "item_singleskill", "param": 273}]},
     {"term": "칼날방패", "meaning": "어쌔 칼날 방패 (Blade Shield)", "stats": [{"stat": "item_singleskill", "param": 277}]},
-    {"term": "쉐도우", "meaning": "어쌔 그림자 달인 (Shadow Master) — 그림자 전사일 수도 있음, 확인 필요", "stats": [{"stat": "item_singleskill", "param": 279}]},
+    {"term": "쉐도우", "meaning": "어쌔 그림자 단련 (Shadow Disciplines) 스킬 탭", "stats": [{"stat": "item_addskill_tab", "param": 19}]},
     {"term": "페이드", "meaning": "어쌔 흐리기 (Fade)", "stats": [{"stat": "item_singleskill", "param": 267}]},
     {"term": "베넘", "meaning": "어쌔 맹독 (Venom)", "stats": [{"stat": "item_singleskill", "param": 278}]},
     {"term": "클러", "meaning": "어쌔신 손톱 무기", "stats": []},
