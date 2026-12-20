@@ -84,7 +84,8 @@
           { "stat": "item_singleskill", "min": 1, "param": 122 },
           { "stat": "item_singleskill", "min": 1, "param": 106 },
           { "stat": "item_fastercastrate", "min": 1 },
-          { "stat": "item_fasterattackrate", "min": 1 }
+          { "stat": "item_fasterattackrate", "min": 1 },
+          { "sockets": { "min": 2 } }
         ]
       },
       {
@@ -185,7 +186,8 @@
           { "stat": "item_singleskill", "min": 1, "param": 122 },
           { "stat": "item_singleskill", "min": 1, "param": 106 },
           { "stat": "item_fastercastrate", "min": 1 },
-          { "stat": "item_fasterattackrate", "min": 1 }
+          { "stat": "item_fasterattackrate", "min": 1 },
+          { "sockets": { "min": 2 } }
         ]
       },
       {
@@ -210,7 +212,8 @@
     ],
     "tier": "B",
     "use": "피스트딘",
-    "patch": "3.4.95032"
+    "patch": "3.4.95032",
+    "extras": [{ "tier": "A", "any": [{ "sockets": { "min": 2 } }] }]
   },
   {
     "id": "magic-scepter-pal2-hammer3-conc3",
@@ -228,7 +231,8 @@
       {
         "tier": "S",
         "any": [{ "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }], "note": "매우 비쌈." }]
-      }
+      },
+      { "tier": "A", "any": [{ "sockets": { "min": 2 } }] }
     ]
   }
 ]
