@@ -1,0 +1,40 @@
+import type { Card, CardLine } from '@jupjup/ui-core';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { cardSvg, readFont, svgDataUri } from './card-svg';
+
+const file = readFileSync(new URL('../../../packages/ui-core/fonts/Maplestory OTF Light.otf', import.meta.url));
+const font = readFont(file);
+const line = (text: string, tone: CardLine['tone'] = 'text') => ({ kind: 'line' as const, line: { text, tone } });
+const heightOf = (card: Card, width = 432) => cardSvg(font, card, width).height;
+
+it('글꼴은 배포된 원본 그대로 (수정·변환 금지)', () => {
+  expect(createHash('sha256').update(file).digest('hex')).toBe('0a10e5e4c5f4ab03e86d53aed2c363a472e30aba87c412955ce5a8ce8a161e87');
+});
+
+it('같은 글자는 윤곽선을 한 번만 넣고, 글꼴 파일은 넣지 않는다', () => {
+  const { svg } = cardSvg(font, { blocks: [line('가가가')] }, 432);
+  expect(svg.match(/<path id=/g)).toHaveLength(1);
+  expect(svg.match(/<use /g)).toHaveLength(3);
+  expect(svg).not.toContain('font-face');
+});
+
+it('긴 줄은 나누고, 넓은 표는 폭에 맞춰 줄인다', () => {
+  expect(heightOf({ blocks: [line('공속이 빠른 그레이터 탤런 / 루닉 탤런 류 선호 그레이터 탤런이 더 선호')] })).toBeGreaterThan(heightOf({ blocks: [line('짧은 줄')] }));
+  const rows = [Array.from({ length: 8 }, () => ({ text: '번개 파수기 3+', tone: 'required' as const }))];
+  const wide = cardSvg(font, { blocks: [{ kind: 'table', rows }] }, 432);
+  expect(wide.width).toBe(432);
+  expect(Number(/viewBox='0 0 ([\d.]+)/.exec(wide.svg)![1])).toBeGreaterThan(432);
+});
+
+it('글꼴에 없는 글자는 대체 글꼴로', () => {
+  expect(cardSvg(font, { blocks: [line('가 — 나')] }, 432).svg).toMatch(/<text [^>]*>—<\/text>/);
+});
+
+it('마크다운 이미지 주소: 공백·괄호 없이, 풀면 원래 SVG', () => {
+  const { svg } = cardSvg(font, { blocks: [line('피 60(20점) & — 100%')] }, 432, '안내');
+  const uri = svgDataUri(svg);
+  expect(uri).not.toMatch(/[\s()<>"]/);
+  expect(decodeURIComponent(uri.slice(uri.indexOf(',') + 1))).toBe(svg);
+});
