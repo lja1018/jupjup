@@ -309,6 +309,20 @@ describe('crafts (CubeMain.txt)', () => {
   });
 });
 
+describe('sunder charms (CubeMain.txt)', () => {
+  const build = (rows: string[]) => {
+    const input = loadFixture();
+    input.excel.uniqueitems = 'index\t*ID\tversion\tspawnable\tcode\nPreCrafted Rift\t1\t100\t1\trin\nCrafted Rift\t2\t100\t\trin\n';
+    input.excel.cubemain = ['description\tenabled\tinput 1\tinput 2\tinput 3\toutput', ...rows, ''].join('\n');
+    return buildDataset(input);
+  };
+  it('keeps only enabled unique → unique recipes', () => {
+    const built = build(['a\t1\tPreCrafted Rift\trin\tzzz\tCrafted Rift', 'b\t\tPreCrafted Rift\trin\t\tCrafted Rift', 'c\t1\t"rin,mag"\tci0\t\t"useitem,pre=5"']);
+    expect(built.sunderCharms).toEqual([{ id: 'c0', input: 'PreCrafted Rift', output: 'Crafted Rift', materials: ['rin', 'zzz'] }]);
+    expect(built.meta.warnings).toContain('sunderCharms: c0 의 재료 "zzz" 없음');
+  });
+});
+
 describe('gamble (Gamble.txt + DifficultyLevels.txt)', () => {
   it('reads the base list and odds, warns on unknown bases', () => {
     expect(ds.gamble.baseCodes).toEqual(['rin', 'ci0', 'zzz']);
