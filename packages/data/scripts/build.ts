@@ -1,5 +1,5 @@
 /**
- * raw/<patch>/{excel,strings} → game/<patch>/*.json
+ * raw/<patch>/{excel,strings,hd,layouts} → game/<patch>/*.json (그림 파일은 build-images.ts)
  *
  *   pnpm --filter @jupjup/data build:data              # raw/ 아래 모든 패치
  *   pnpm --filter @jupjup/data build:data -- 2.6       # 특정 패치만
@@ -18,6 +18,7 @@ import {
 } from '../src/build-dataset.ts';
 import { DATASET_FILES, type Dataset } from '../src/schema.ts';
 import { STRING_FILES } from '../src/strings.ts';
+import { readItemImages } from './sprites.ts';
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -67,6 +68,8 @@ async function readRaw(patch: string): Promise<RawInput> {
     const p = stringFiles.get(f);
     if (p) input.strings[f] = await readFile(p, 'utf8');
   }
+  const images = await readItemImages(join(rawRoot, patch));
+  if (images) input.images = images;
   return input;
 }
 

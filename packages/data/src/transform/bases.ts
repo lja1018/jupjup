@@ -34,6 +34,9 @@ export function transformBases(
     const autoPrefix = optInt(row, 'auto prefix');
     if (autoPrefix) rec.autoPrefix = autoPrefix;
 
+    const invTrans = optInt(row, 'invtrans');
+    if (invTrans) rec.invTrans = invTrans;
+
     const type2 = optStr(row, 'type2');
     if (type2) rec.type2 = type2;
 
