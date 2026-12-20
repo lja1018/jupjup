@@ -1,10 +1,10 @@
 import { RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
-import { appraiseScreen, favoriteToggle, historySections, type TraderieFilter } from '@jupjup/ui-core';
+import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 import { FavoriteButton, HistoryList, historyStore } from '../history';
-import { ResultDetail, ResultLine } from './ResultCards';
+import { CardView } from './CardView';
 
 const NOTES = notesJson as TypeNote[];
 
@@ -15,18 +15,54 @@ interface Props {
   traderie: TraderieFilter;
 }
 
-/** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen) */
+/** 왼쪽 목록의 이름표 하나와 고르면 보일 카드 */
+interface Line {
+  key: string;
+  title: string;
+  /** 이름 옆 작은 글자 (같은 이름이 여럿일 때의 핵심 옵션, "3솟", "기준 없음") */
+  small?: string;
+  tooltip?: string;
+  color: string;
+  card: Card | undefined;
+  hint: string;
+  actions: Action[];
+}
+
+const COMPARE_HINT = '이름표를 골라 자세히 보기';
+const CARD_HINT = '클릭으로 이름 복사';
+
+/** 묶음 → 이름표: 전체 비교(용도가 여럿일 때) → 용도들. 보여 줄 기준이 없으면 아이템 이름이나 이유 하나 */
+function groupLines(g: ResultGroup): Line[] {
+  const colorOf = (card?: Card) => {
+    const first = card?.blocks[0];
+    return CARD_COLOR[first?.kind === 'line' ? first.line.tone : 'name'];
+  };
+  if (g.empty) {
+    const { title, mark, card } = g.empty;
+    return [{ key: `${g.key}:empty`, title, ...(mark ? { small: mark } : {}), color: mark ? colorOf(card) : CARD_COLOR.hint, card, hint: CARD_HINT, actions: g.actions }];
+  }
+  return [
+    ...(g.compare ? [{ key: `${g.key}:compare`, title: g.compare.title, color: CARD_COLOR.text, card: g.compare.card, hint: COMPARE_HINT, actions: [] }] : []),
+    ...g.items.map((x): Line => {
+      const twin = g.items.some((o) => o !== x && o.title === x.title);
+      const small = [twin ? x.subtitle : undefined, ...x.accessories.map((a) => a.text)].filter(Boolean).join(' · ');
+      return { key: x.key, title: x.title, ...(small ? { small } : {}), tooltip: [x.subtitle, x.tooltip].filter(Boolean).join('\n'), color: colorOf(x.card), card: x.card, hint: CARD_HINT, actions: [...x.actions, ...g.actions] };
+    }),
+  ];
+}
+
+/** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). 게임 화면처럼 테마와 상관없이 어둡다 */
 export function AppraiseView({ mode, rules, traderie }: Props) {
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState(0);
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie }), [query, rules, mode, traderie]);
 
-  // 묶음 순서는 ui-core 가 정한다. 규칙이 없는 묶음은 이유 한 줄
+  // 묶음 순서는 ui-core 가 정한다. 이름표 번호는 묶음을 넘어 이어진다 (↑↓)
   const groups = useMemo(() => {
     let index = 0;
     return screen.groups.map((group) => ({
       group,
-      lines: (group.empty ? [undefined] : group.items).map((item) => ({ group, item, index: index++ })),
+      lines: groupLines(group).map((line) => ({ ...line, index: index++ })),
     }));
   }, [screen]);
   const lines = groups.flatMap((g) => g.lines);
@@ -57,7 +93,7 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
     e.preventDefault();
     const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
     setPicked(next);
-    document.querySelectorAll('.result-line')[next]?.scrollIntoView({ block: 'nearest' });
+    document.querySelectorAll('.name-tag')[next]?.scrollIntoView({ block: 'nearest' });
   };
 
   return (
@@ -96,21 +132,23 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
       )}
       {current && (
         <div className="results">
-          <nav className="panel" aria-label="결과">
+          <nav aria-label="결과">
             {groups.map(({ group, lines }) => (
               <div key={group.key}>
-                <h3>
-                  {group.header.title} {group.header.subtitle && <span>{group.header.subtitle}</span>}
-                </h3>
-                {lines.map(({ item, index }) => (
-                  <ResultLine key={item?.key ?? 'empty'} title={item?.title ?? group.empty!.title} item={item} selected={index === current.index} onSelect={() => setPicked(index)} />
+                {/* 묶음이 하나면 검색어와 같은 말이라 제목을 두지 않는다 */}
+                {groups.length > 1 && <h3>{[group.header.title, group.header.subtitle].filter(Boolean).join(' ')}</h3>}
+                {lines.map((x) => (
+                  <button key={x.key} type="button" className="name-tag" style={{ color: x.color }} aria-pressed={x.index === current.index} title={x.tooltip} onClick={() => setPicked(x.index)}>
+                    {x.title}
+                    {x.small && <small>{x.small}</small>}
+                  </button>
                 ))}
               </div>
             ))}
           </nav>
           {/* 상세에서 복사·링크를 누르면 결과를 쓴 것 */}
-          <div className="panel" onClick={() => historyStore.record(query, 'used')}>
-            <ResultDetail group={current.group} item={current.item} />
+          <div onClick={() => historyStore.record(query, 'used')}>
+            {current.card && <CardView card={current.card} hint={current.hint} actions={current.actions} />}
           </div>
         </div>
       )}
