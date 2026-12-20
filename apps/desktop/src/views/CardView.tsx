@@ -1,6 +1,7 @@
-import { CARD_COLOR, type Action, type Card, type CardBlock, type CardLine } from '@jupjup/ui-core';
+import { CARD_COLOR, ETHEREAL_OPACITY, IMAGE_GAP, type Action, type Card, type CardBlock, type CardLine } from '@jupjup/ui-core';
 import { Fragment } from 'react';
 import { Copyable } from '../Copyable';
+import { hasPicture, ItemPicture } from '../ItemPicture';
 
 /** 카드(@jupjup/ui-core item-card) → HTML. 무엇을 어떤 순서로 보일지는 ui-core 가 정한다 */
 
@@ -15,6 +16,10 @@ function Text({ line }: { line: CardLine }) {
 }
 
 function Block({ b }: { b: CardBlock }) {
+  if (b.kind === 'image') {
+    const shown = b.images.filter(hasPicture);
+    return shown.length ? <div className="item-images" style={{ gap: IMAGE_GAP, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) }}>{shown.map((x) => <ItemPicture key={x.id} image={x} />)}</div> : null;
+  }
   if (b.kind === 'line') return <div><Text line={b.line} /></div>;
   if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
   if (b.kind === 'flow') {

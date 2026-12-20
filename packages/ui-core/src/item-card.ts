@@ -1,3 +1,4 @@
+import type { ItemImage } from '@jupjup/core';
 import type { ConditionLine, ConditionSlot } from './format';
 import type { Card, CardBlock, CardLine, CardTone, Row, Section } from './layout';
 
@@ -52,12 +53,16 @@ const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
 
 /** 카드 머리: 종류로 찾은 세트·유니크면 그 아이템 이름이 먼저, 아래에 베이스 */
 export interface CardHead {
+  /** 이름 위의 아이템 그림 */
+  images?: ItemImage[];
+  /** 그림을 에테리얼로 */
+  ethereal?: boolean;
   names: { text: string; copy?: string; tone?: CardTone }[];
   /** 이름 아래 보조 ("요구 레벨 29", "세트: 트래그울의 화신") */
   details?: string[];
 }
 
-/** 아이템 카드: 이름 → 종류 → 필수 → 선호 → 덧붙임(방어표·고정 옵션) → 참고 메모. 옵션은 게임 문구로 한 줄씩 */
+/** 아이템 카드: 그림 → 이름 → 종류 → 필수 → 선호 → 덧붙임(방어표·고정 옵션) → 참고 메모. 옵션은 게임 문구로 한 줄씩 */
 export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], after: CardBlock[] = []): Card {
   const score = src.core.find((c) => c.score)?.score;
   // 점수 풀이를 줄로 보여 주므로 같은 내용의 "계산: …" 문장은 뺀다
@@ -77,10 +82,11 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
       return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map((c) => c.full).join(' + ') }];
     }),
   ];
-  return { blocks: [...lines.map(lineBlock), ...after, ...noteBlock(notes)] };
+  return { blocks: [...imageBlock(head), ...lines.map(lineBlock), ...after, ...noteBlock(notes)] };
 }
 
 const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
+export const imageBlock = ({ images = [], ethereal }: Pick<CardHead, 'images' | 'ethereal'>): CardBlock[] => (images.length ? [{ kind: 'image', images, ...(ethereal ? { ethereal } : {}) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 const headLines = ({ names, details = [] }: CardHead): CardLine[] => [
   ...names.map((x): CardLine => ({ tone: 'name', ...x })),
@@ -135,9 +141,9 @@ export function sectionBlocks(sections: Section[]): CardBlock[] {
   });
 }
 
-/** 보여 줄 기준이 없는 묶음의 카드: 이름 → 이유(있으면) → 세트·고정 옵션 → 참고 */
+/** 보여 줄 기준이 없는 묶음의 카드: 그림 → 이름 → 이유(있으면) → 세트·고정 옵션 → 참고 */
 export const emptyCard = (head: CardHead, reason: string[], sections: Section[]): Card => ({
-  blocks: [...[...headLines(head), ...reason.map((text): CardLine => ({ text, tone: 'text' }))].map(lineBlock), ...sectionBlocks(sections)],
+  blocks: [...imageBlock(head), ...[...headLines(head), ...reason.map((text): CardLine => ({ text, tone: 'text' }))].map(lineBlock), ...sectionBlocks(sections)],
 });
 
 /**

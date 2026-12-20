@@ -1,8 +1,12 @@
 import {
   appraise,
+  baseCanBeEthereal,
+  baseImages,
   baseDefenseTable,
   groupHits,
   notesFor,
+  possibleAffixes,
+  requiredAffixColor,
   parseKeywords,
   QUALITY_KEYWORDS,
   searchAppraise,
@@ -16,9 +20,12 @@ import {
   squash,
   stripPunctuation,
   subtypesWithRules,
+  typeImages,
+  uniqueImages,
   type Catalog,
   type DisplayMode,
   type HitFamily,
+  type ItemImage,
   type ItemQuality,
   type QuickGroup,
   type QuickResult,
@@ -202,7 +209,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
     const families = groupHits(g.hits).map((f) => familyItem(g, f, pinned, sections, title, tier));
-    if (empty) empty.card = emptyCard(g.unique ? uniqueHead(g.unique) : { names: [{ text: title, copy: copyName(g.item.label, mode) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
+    if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), names: [{ text: title, copy: copyName(g.item.label, mode) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
@@ -225,10 +232,25 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     };
   }
 
+  /** 베이스가 정해졌거나 베이스가 하나뿐인 종류(반지·부적 …)의 그림. "매직 단검"처럼 종류만 정해졌으면 없다. 매직은 필수 접사가 바꾸는 색으로 */
+  function itemImages(g: QuickGroup, rule?: Rule): ItemImage[] {
+    const find = (color?: string) => (g.item.kind === 'base' ? baseImages(catalog, g.item.code, color) : typeImages(catalog, g.item.code, color));
+    if (g.quality !== 'magic' || !rule || !find().length) return find();
+    const possible = possibleAffixes(catalog, { ...(g.item.kind === 'base' ? { baseCode: g.item.code } : { typeCode: g.item.code }), quality: g.quality });
+    return find(requiredAffixColor(possible, rule.wanted));
+  }
+
+  /** 그림을 에테로 보여 줄지: 규칙이 에테를 요구하거나 검색어에 에테를 썼을 때. 에테가 될 수 없는 베이스(반지 …)는 아니다 */
+  function isEthereal(g: QuickGroup, rules: Rule[] = []): boolean {
+    const base = g.item.kind === 'base' ? catalog.base(g.item.code) : undefined;
+    return (rules.length > 0 && rules.every((r) => r.target.ethereal)) || (quick.query.ethereal && !!base && baseCanBeEthereal(base));
+  }
+
   /** 카드 머리: 세트·유니크 이름 → 베이스 → 세트·요구 레벨 */
   function uniqueHead(u: UniqueItemRecord): CardHead {
     const base = catalog.base(u.baseCode)?.name;
     return {
+      images: uniqueImages(catalog, u),
       names: [{ text: t(u.name, mode), copy: copyName(u.name, mode), tone: u.kind }, ...(base ? [{ text: t(base, mode), copy: copyName(base, mode), tone: u.kind }] : [])],
       details: [...(u.setName ? [`세트: ${t(u.setName, mode)}`] : []), `요구 레벨 ${u.levelReq}`],
     };
@@ -356,7 +378,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const shown = g.unique ? [g.unique] : uniques;
     const only = shown.length === 1 ? shown[0]! : undefined;
     const label = { text: `${use || itemName ? t(g.item.label, mode) : groupTitle}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode) };
-    const named = only ? uniqueHead(only) : { names: [label] };
+    const named: CardHead = only ? uniqueHead(only) : { ...(shown.length ? {} : { images: itemImages(g, f.root?.rule) }), names: [label] };
+    named.ethereal = isEthereal(g, all.map((h) => h.rule));
     const head: CardHead = use ? { ...named, names: [{ text: use }, ...named.names] } : named;
     const hasCriteria = lines.core.some((c) => !c.item) || lines.extras.length > 0;
     const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode) })))

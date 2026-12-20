@@ -1,4 +1,5 @@
-import { CARD_COLOR as COLOR, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
+import type { ItemImage } from '@jupjup/core';
+import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
 import { parse, type Font } from 'opentype.js';
 
 /**
@@ -18,6 +19,8 @@ const SPACING = 0.3;
 const PAD = { x: 18, top: 11, bottom: 9 };
 const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있는 큰 표 (폭이 모자라 줄여 그리므로 덜 줄게) */ dense: 14 };
 const FOOTER = { top: 5, bottom: 2 };
+/** 아이템 그림 위아래 여백 */
+const IMAGE = { top: 3, bottom: 8 };
 /** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
 const NOTE = { size: 16, line: 23, top: 8, bottom: 1, bullet: '· ' };
 
@@ -45,9 +48,10 @@ export interface CardImage {
 
 /**
  * @param width 이미지 폭. 상자는 그 안에서 가운데, 긴 줄은 이 폭에 맞춰 나누고 표가 더 넓으면 전체를 줄인다
+ * @param imageUri 그림 → data URI (색을 입혀서). 없으면 그림 없이 그린다
  * @param hint 상자 아래 안내 줄 (플러그인마다 조작이 달라서 밖에서 정한다)
  */
-export function cardSvg(font: Font, card: Card, width: number, hint?: string): CardImage {
+export function cardSvg(font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined): CardImage {
   const upem = font.unitsPerEm;
   const ascent = font.ascender;
   const descent = font.descender;
@@ -122,10 +126,27 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string): C
     y += LINE;
   };
   const notesAt: { text: string; first: boolean; top: number }[] = [];
+  /** left = 가운데에서 떨어진 거리 */
+  const images: { href: string; left: number; top: number; width: number; height: number; opacity?: number }[] = [];
   const rules: number[] = [];
   const tablesAt: { table: (typeof tables)[number]; top: number }[] = [];
   for (const b of card.blocks) {
-    if (b.kind === 'line') {
+    if (b.kind === 'image') {
+      const row = b.images.flatMap((x) => {
+        const href = imageUri?.(x);
+        return href ? [{ href, ...imageSize(x) }] : [];
+      });
+      if (!row.length) continue;
+      y += IMAGE.top;
+      const rowWidth = row.reduce((w, x) => w + x.width + IMAGE_GAP, -IMAGE_GAP);
+      let left = -rowWidth / 2;
+      for (const x of row) {
+        images.push({ ...x, left, top: y, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) });
+        left += x.width + IMAGE_GAP;
+      }
+      inner = Math.max(inner, rowWidth);
+      y += Math.max(...row.map((x) => x.height)) + IMAGE.bottom;
+    } else if (b.kind === 'line') {
       // 조각마다 색이 다르면 나눈 줄의 글자에 원래 색을 다시 붙인다 (줄을 나누며 빠지는 것은 공백뿐)
       const chars = b.line.spans?.flatMap((s) => [...s.text].filter((c) => c !== ' ').map(() => COLOR[s.tone]));
       let at = 0;
@@ -178,6 +199,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string): C
   const box = inner + 2 * PAD.x + 2;
   const canvas = Math.max(width, box);
   const left = (canvas - box) / 2;
+  for (const i of images) body.push(`<image x='${round(canvas / 2 + i.left)}' y='${i.top}' width='${i.width}' height='${i.height}'${i.opacity ? ` opacity='${i.opacity}'` : ''} href='${i.href}'/>`);
   for (const p of placed) body.push(draw(p.text, (canvas - widthOf(p.text, p.size)) / 2, p.top, p.colors ?? COLOR[p.tone], p.size));
   for (const { table, top } of tablesAt) {
     const x0 = (canvas - table.width) / 2;

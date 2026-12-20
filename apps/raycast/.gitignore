@@ -2,3 +2,4 @@ dist/
 raycast-env.d.ts
 src/build.generated.ts
 assets/Maplestory*
+assets/items/

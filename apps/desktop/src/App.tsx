@@ -1,5 +1,5 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { DEFENSE_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { useEffect, useState } from 'react';
 import { version } from '../../../package.json';
 import { catalog } from './data';
@@ -138,6 +138,7 @@ export function App() {
               <summary>{FONT_NOTICE.title}</summary>
               {FONT_NOTICE.body.map((x) => <p key={x}>{x}</p>)}
             </details>
+            <p className="meta image-notice">{IMAGE_NOTICE}</p>
           </div>
         </details>
       </header>

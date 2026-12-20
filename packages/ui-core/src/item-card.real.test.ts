@@ -33,9 +33,9 @@ describe('레어 반지', () => {
     expect(flow(c)).toEqual(['올레 11', '파레 30', '라레 30', '콜레 30', '포레 30', '마나 90', '힘 20', '민 15', '피 40', '어레 150+']);
   });
 
-  it('카드: 이름 → 종류 → 필수 → 선호 → 메모, 옵션은 게임 문구로', () => {
+  it('카드: 그림 → 이름 → 종류 → 필수 → 선호 → 메모, 옵션은 게임 문구로', () => {
     const c = card('패캐마흡링');
-    expect(c.blocks.map((b) => (b.kind === 'line' ? b.line.tone : b.kind)).filter((x, i, a) => x !== a[i - 1])).toEqual(['name', 'required', 'preferred', 'notes']);
+    expect(c.blocks.map((b) => (b.kind === 'line' ? b.line.tone : b.kind)).filter((x, i, a) => x !== a[i - 1])).toEqual(['image', 'name', 'required', 'preferred', 'notes']);
     expect(lines(c, 'name')).toEqual(['패캐마흡링', '반지']);
     expect(memo(c)).toEqual(['자벨마 주 사용', '레지는 파레·라레 선호']);
     expect(lines(c, 'required')).toEqual(['시전 속도 +10%', '적중당 마나 4% 이상 훔침']);

@@ -303,6 +303,26 @@ export function conditionColors(possible: PossibleAffixesResult, wanted: ModCond
   return [...colors];
 }
 
+/**
+ * 매직 아이템이 조건을 모두 갖췄을 때 접사 때문에 바뀌는 색 (transformcolor). 정해지지 않으면 undefined.
+ * 게임은 접미사의 색을 먼저 보고, 없으면 접두사의 색을 쓴다. 조건에 없는 접사는 아무것도 안 붙은 것으로 본다.
+ * 레어는 접사가 여러 개라 조건만으로 색을 알 수 없어 쓰지 않는다.
+ */
+export function requiredAffixColor(possible: PossibleAffixesResult, wanted: ModCondition[]): string | undefined {
+  const candidates = wanted.map((c) => conditionSources(possible, c, NO_FIXED));
+  const feasible = candidates.map((list, i) => list.filter((src) => assignSources(possible, candidates.map((c, j) => (j === i ? [src] : c)))));
+  const affixesOf = (src: ConditionSource) => (src.kind === 'affix' ? [src.affix, ...(src.plus ? [src.plus.affix] : [])] : src.kind === 'sum' ? src.parts.map((p) => p.affix) : []);
+  for (const kind of ['suffix', 'prefix'] as const) {
+    for (const list of feasible) {
+      const colors = new Set(list.map((src) => affixesOf(src).find((a) => a.affix.kind === kind)?.affix.transformColor));
+      if (colors.size > 1) return undefined;
+      const [color] = colors;
+      if (color) return color;
+    }
+  }
+  return undefined;
+}
+
 /** 규칙의 색 조건이 대상 종류(또는 베이스)·등급 전체에서 낼 수 있는 색 코드들 */
 export function ruleConditionColors(catalog: Catalog, rule: Rule, index: number): string[] {
   const { types, bases, qualities } = rule.target;

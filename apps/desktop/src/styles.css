@@ -160,6 +160,7 @@ main.gamble { padding: 16px 20px 0; }
 .appraise .results > div { display: flex; justify-content: center; }
 .item-card { min-width: 0; max-width: 100%; background: rgb(0 0 0 / .86); border: 1px solid #3d3d3d; text-align: center; overflow-wrap: anywhere; word-break: keep-all; }
 .item-card .body { padding: 11px 22px 9px; }
+.item-card .item-images { display: flex; flex-wrap: wrap; justify-content: center; margin: 3px 0 8px; }
 .item-card .table { overflow-x: auto; margin: 6px 0 10px; }
 .item-card table { border-collapse: collapse; margin: 0 auto; text-align: left; overflow-wrap: normal; }
 .item-card tr > :first-child, .item-card th { white-space: nowrap; }
@@ -179,6 +180,7 @@ main.gamble { padding: 16px 20px 0; }
 header.top .font-notice { max-width: 300px; white-space: normal; }
 header.top .font-notice summary { border: 0; padding: 0; color: inherit; }
 header.top .font-notice p { margin: 6px 0 0; }
+header.top .image-notice { max-width: 300px; margin: 0; white-space: normal; }
 
 /* 좁은 화면 (웹 버전을 휴대폰으로 볼 때. 데스크톱 창은 최소 폭이 900px 이라 해당 없음) */
 @media (max-width: 700px) {

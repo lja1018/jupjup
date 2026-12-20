@@ -1,4 +1,4 @@
-import type { Element, ItemQuality, ItemSearchResult } from '@jupjup/core';
+import type { Element, ItemImage, ItemQuality, ItemSearchResult } from '@jupjup/core';
 import type { ConditionSlot } from './format';
 
 /**
@@ -130,6 +130,8 @@ export interface CardLine {
 
 /** 카드를 위에서 아래로 쌓는 조각 */
 export type CardBlock =
+  /** 아이템 그림. 모습이 여러 가지면 나란히 (가운데, 크기는 card-style 의 imageSize()). 파일이 없으면 플러그인은 자리도 두지 않고 건너뛴다 */
+  | { kind: 'image'; images: ItemImage[]; /** 에테리얼: 게임처럼 비쳐 보이게 (card-style 의 ETHEREAL_OPACITY) */ ethereal?: true }
   | { kind: 'line'; line: CardLine }
   /** 비교표 (첫 칸 = 용도). head = 칸 제목 */
   | { kind: 'table'; head?: string[]; rows: CardLine[][] }

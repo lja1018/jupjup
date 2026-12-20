@@ -1,4 +1,5 @@
 import { Action, ActionPanel, environment, Icon } from '@raycast/api';
+import { tintPng, type ItemImage } from '@jupjup/core';
 import { cardCopies, type Action as LayoutAction, type Card } from '@jupjup/ui-core';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,12 +16,22 @@ export const cardHint = (list: LayoutAction[]) => (list.some((a) => a.id === 'op
 let font: Font | undefined;
 const cardFont = () => (font ??= readFont(readFileSync(join(environment.assetsPath, 'Maplestory OTF Light.otf'))));
 
+/** 아이템 그림 (packages/data/images 를 빌드할 때 assets 로 복사). 파일이 없으면 글자만 */
+function imageUri({ id, tint }: ItemImage): string | undefined {
+  try {
+    const file = readFileSync(join(environment.assetsPath, 'items', `${id}.png`));
+    return `data:image/png;base64,${Buffer.from(tint ? tintPng(file, tint) : file).toString('base64')}`;
+  } catch {
+    return undefined;
+  }
+}
+
 const drawn = new WeakMap<Card, string>();
 /** 카드 → 상세 마크다운 (이미지 한 장). 같은 카드는 한 번만 그린다 */
 export function cardMarkdown(card: Card, hint: string): string {
   const done = drawn.get(card);
   if (done) return done;
-  const md = `![](${svgDataUri(cardSvg(cardFont(), card, WIDTH, hint).svg)})`;
+  const md = `![](${svgDataUri(cardSvg(cardFont(), card, WIDTH, hint, imageUri).svg)})`;
   drawn.set(card, md);
   return md;
 }
