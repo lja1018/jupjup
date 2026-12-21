@@ -243,9 +243,9 @@ describe('runewords (Runes.txt)', () => {
 });
 
 describe('runes (Gems.txt)', () => {
-  it('keeps runes only, with armor and shield mods', () => {
+  it('keeps runes only, with weapon, armor and shield mods', () => {
     expect(ds.runes).toEqual([
-      { code: 'r01', armorMods: [{ property: 'hp', min: 1, max: 1 }, { property: 'ac%', min: 15, max: 15 }], shieldMods: [{ property: 'ac%', min: 20, max: 20 }] },
+      { code: 'r01', weaponMods: [{ property: 'light', min: 1, max: 1 }], armorMods: [{ property: 'hp', min: 1, max: 1 }, { property: 'ac%', min: 15, max: 15 }], shieldMods: [{ property: 'ac%', min: 20, max: 20 }] },
     ]);
   });
 
