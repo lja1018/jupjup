@@ -28,8 +28,8 @@ export interface CardSource {
 const MANY_USES = 6;
 /** 선호가 아니라 이 중 하나는 있어야 하는 묶음인지 */
 export const picksOne = ({ rooted, extras }: CardSource) => !rooted && extras.length > 0;
-/** 비교표에 쓰는 용도 이름: 여러 이름("전투링 · 민뎀링")이면 첫 이름 */
-const shortUse = (use?: string) => use?.split(' · ')[0] ?? '–';
+/** 비교표에 쓰는 용도 이름: 여러 이름("전투링 · 민뎀링")이면 첫 이름. 용도를 안 적은 규칙은 빈칸 (사용자 2026-12-21: 용도를 모두 적을 필요는 없다) */
+const shortUse = (use?: string) => use?.split(' · ')[0] ?? '';
 const star = (popular?: boolean) => (popular ? '★ ' : '');
 
 /** 조건부 메모: 메모에 그 옵션 이름이 이미 있으면("레지는 파레·라레 선호") 그대로, 없으면 어느 옵션 얘기인지 앞에 ("번개 파수기 3+: 최고 재료") */
@@ -204,8 +204,14 @@ export function compareCard(sources: CardSource[], title: string, bySlot: boolea
   const many = sources.length >= MANY_USES;
   // 세트·유니크는 용도 대신 아이템 이름
   const nameOf = (s: CardSource) => s.item ?? shortUse(s.use);
-  const useCell = (s: CardSource): CardLine => ({ text: `${nameOf(s)}${picksOne(s) ? ' *' : ''}`, tone: 'text' });
+  // 이름이 있으면 이름 뒤에, 없으면(빈칸) 마지막 조건 뒤에 * (다른 옵션 하나가 더 필요)
+  const useCell = (s: CardSource): CardLine => ({ text: `${nameOf(s)}${picksOne(s) && nameOf(s) ? ' *' : ''}`, tone: 'text' });
   const cell = (cs: ConditionLine[], text = joinTexts(cs.map((c) => c.score?.brief ?? c.text))): CardLine => ({ text, tone: 'required', ...(cs.length ? { copy: cs.map((c) => c.name).join(' + '), full: cs.map((c) => c.full).join(' + ') } : {}) });
+  const starLast = (s: CardSource, cells: CardLine[]): CardLine[] => {
+    if (!picksOne(s) || nameOf(s)) return cells;
+    const i = cells.map((c) => !!c.text).lastIndexOf(true);
+    return i < 0 ? cells : cells.map((c, j) => (j === i ? { ...c, text: `${c.text} *` } : c));
+  };
 
   let head: string[] | undefined;
   let rows: CardLine[][];
@@ -215,14 +221,17 @@ export function compareCard(sources: CardSource[], title: string, bySlot: boolea
     head = ['용도', ...used];
     rows = sources.map((s) => [
       useCell(s),
-      ...used.map((x) => {
-        const cs = s.core.filter((c) => columnOf(c) === x);
-        return x === '소켓' ? cell(cs, cs.map((c) => c.sockets).join(', ')) : cell(cs);
-      }),
+      ...starLast(
+        s,
+        used.map((x) => {
+          const cs = s.core.filter((c) => columnOf(c) === x);
+          return x === '소켓' ? cell(cs, cs.map((c) => c.sockets).join(', ')) : cell(cs);
+        }),
+      ),
     ]);
-  } else if (sources.some((s) => s.item || s.use)) rows = sources.map((s) => [useCell(s), ...s.core.filter((c) => !c.item).map((c) => cell([c]))]);
+  } else if (sources.some((s) => s.item || s.use)) rows = sources.map((s) => [useCell(s), ...starLast(s, s.core.filter((c) => !c.item).map((c) => cell([c])))]);
   // 이름 있는 용도가 하나도 없으면(매직 주얼) 이름 칸을 두지 않는다
-  else rows = sources.map((s) => s.core.map((c, i) => (picksOne(s) && i === s.core.length - 1 ? { ...cell([c]), text: `${cell([c]).text} *` } : cell([c]))));
+  else rows = sources.map((s) => starLast(s, s.core.map((c) => cell([c]))));
 
   const common = many && bySlot ? [] : commonPreferred(sources);
   return {

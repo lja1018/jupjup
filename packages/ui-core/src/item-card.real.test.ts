@@ -70,7 +70,7 @@ describe('매직 클러', () => {
     const rows = table(c).rows.map((r) => r.map((x) => x.text));
     expect(rows).toHaveLength(g.items.length);
     expect(rows[1]).toEqual(['PK', '어쌔신 기술 2', '공속 40', '정신 폭발 3+', '2']);
-    expect(rows).toContainEqual(['–', '덫 3', '', '번개 파수기·칼날 방패 3+', '2']);
+    expect(rows).toContainEqual(['', '덫 3', '', '번개 파수기·칼날 방패 3+', '2']);
     expect(flow(c)).toEqual([]);
     expect(lines(c, 'hint')).toEqual(['* 다른 옵션 하나가 더 필요']);
   });
@@ -181,5 +181,12 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   it('이름 있는 용도가 없으면 비교표에 이름 칸을 두지 않는다', () => {
     const g = group('매직 주얼', 'type:jewl:magic');
     expect(table(g.compare!.card).rows[0]!.map((x) => x.text)).toEqual(['증뎀 40 *']);
+  });
+
+  it('용도를 안 적은 줄은 이름 칸을 비우고, * 는 마지막 조건 뒤에', () => {
+    const rows = table(group('매직 셉터', 'type:scep:magic').compare!.card).rows.map((r) => r.map((x) => x.text));
+    expect(rows).toContainEqual(['', '전투 기술 3', '', '축복받은 망치 3+, 집중']);
+    expect(rows).toContainEqual(['', '', '공속 40 *', '']);
+    expect(rows.flat().filter((x) => x.startsWith('–'))).toEqual([]);
   });
 });
