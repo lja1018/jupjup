@@ -26,11 +26,13 @@ describe('룬으로 찾은 감정 화면', () => {
     expect(groups[1]!.items).toContainEqual(breath);
   });
 
-  it('룬 옵션은 방어구 기준이라고 적고, 투구·갑옷과 방패가 다르면 나눈다', () => {
-    expect(options('벡스')).toEqual([['방어구에 박았을 때', '투구·갑옷·방패', ['최대 화염 저항 +5%']]]);
-    expect(options('우움').map((x) => x[1])).toEqual(['투구·갑옷', '방패']);
-    const notes = screen('벡스').groups[0]!.items[0]!.detail.find((s) => s.role === 'notes')!;
-    expect(notes.rows[0]!.text).toContain('무기에 박았을 때');
+  it('룬 옵션은 무기 → 방어구 순서, 투구·갑옷과 방패가 다르면 나눈다', () => {
+    expect(options('벡스')).toEqual([
+      ['무기에 박았을 때', undefined, ['적중당 마나 7% 훔침']],
+      ['방어구에 박았을 때', '투구·갑옷·방패', ['최대 화염 저항 +5%']],
+    ]);
+    expect(options('우움').map((x) => x[1])).toEqual([undefined, '투구·갑옷', '방패']);
+    expect(screen('벡스').groups[0]!.items[0]!.detail.some((s) => s.role === 'notes')).toBe(false);
     // 문구가 비는 룬 없음
     for (const { code } of catalog.data.runes!) for (const [, note, rows] of options(code)) expect(rows!.length, `${code} ${note}`).toBeGreaterThan(0);
   });
