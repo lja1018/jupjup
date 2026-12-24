@@ -62,10 +62,13 @@ export function searchItems(catalog: Catalog, query: string, limit = 30): ItemSe
   };
   const matchedTypes = new Set<string>();
   const q = squash(query);
+  // 검색어가 어느 종류의 정식 이름 그대로면 별칭은 같을 때만 — 일부만 맞춰 보면 '방패' 가 '네크방패'(부두 머리 별칭)에 걸려 앞에 온다
+  const official = Object.keys(TYPE_LABELS_KO).some((code) => squash(typeLabel(catalog, code).ko) === q);
   for (const code of Object.keys(TYPE_LABELS_KO)) {
     if (!affixable(code)) continue;
     const label = typeLabel(catalog, code);
-    if (matchesQuery(label, query, [code, ...(TYPE_ALIASES[code] ?? [])])) {
+    const aliases = (TYPE_ALIASES[code] ?? []).filter((a) => !official || squash(a) === q);
+    if (matchesQuery(label, query, [code, ...aliases])) {
       out.push({ kind: 'type', code, label });
       matchedTypes.add(code);
     }
