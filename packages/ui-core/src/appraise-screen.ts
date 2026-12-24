@@ -44,7 +44,7 @@ import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
-import { tooltipRow } from './tooltip';
+import { AT_LEAST, tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
 
@@ -276,7 +276,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return {
       role: 'defense',
       title: '최종 방어',
-      note: `조건을 모두 갖췄을 때 · 기준 ${min}+`,
+      note: `조건을 모두 갖췄을 때 · 기준 ${min}${AT_LEAST}`,
       look: 'table',
       rows: table.map((x) => {
         const b = catalog.base(x.code);

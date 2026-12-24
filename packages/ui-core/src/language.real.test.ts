@@ -36,11 +36,11 @@ describe('english conditions use the official enUS text', () => {
   });
   it('lower values accepted: range to the best, or "N+" when the best is unknown', () => {
     expect(en({ stat: 'maxhp', min: 40, best: 80 })).toBe('+40~80 to Life');
-    expect(en({ stat: 'fireresist', min: 15 })).toBe('Fire Resist 15%+');
-    expect(en({ stat: 'item_addclassskills', param: 7, min: 2 })).toBe('2+ to Warlock Skills');
+    expect(en({ stat: 'fireresist', min: 15 })).toBe('Fire Resist 15%↑');
+    expect(en({ stat: 'item_addclassskills', param: 7, min: 2 })).toBe('2↑ to Warlock Skills');
     expect(en({ stat: 'item_req_percent', max: -20 })).toBe('Requirements ≤-20%');
   });
-  it('any value: name with the best in parentheses, never "1+"', () => {
+  it('any value: name with the best in parentheses, never "1↑"', () => {
     expect(en({ stat: 'maxhp', min: 1, best: 20 })).toBe('Life (20)');
     expect(en({ stat: 'maxhp', min: 1 })).toBe('Life');
     expect(en({ stat: 'maxhp', min: 1, best: 20 }, false)).toBe('+1~20 to Life');
@@ -49,19 +49,19 @@ describe('english conditions use the official enUS text', () => {
   it('skill procs drop the blanks the rule does not set', () => {
     expect(en({ stat: 'item_skillonattack', param: 53, min: 1, chance: 8 })).toBe('8% Chance to cast Chain Lightning on attack');
     expect(en({ stat: 'item_skillonhit', param: 66, min: 1, best: 1 })).toBe('Chance to cast Amplify Damage on striking');
-    expect(en({ stat: 'item_skillongethit', param: 44, min: 5 })).toBe('Chance to cast level 5+ Frost Nova when struck');
+    expect(en({ stat: 'item_skillongethit', param: 44, min: 5 })).toBe('Chance to cast level 5↑ Frost Nova when struck');
   });
   it('no official text: official names joined by symbols, leftovers stay korean', () => {
     const res = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
-    expect(en({ stat: 'fireresist', sumStats: res, min: 80, sumMinCount: 2 })).toBe('Fire Resist + Lightning Resist + Cold Resist + Poison Resist 80+ (2줄 이상)');
-    expect(en({ stat: 'strength', sumStats: ['strength', 'dexterity', 'maxhp', 'tohit', 'mindamage'], sumWeights: [1, 1, 1 / 3, 1 / 5, 1.5], min: 70 })).toBe('Strength + Dexterity + Life÷3 + Attack Rating÷5 + Minimum Damage×1.5 70+');
+    expect(en({ stat: 'fireresist', sumStats: res, min: 80, sumMinCount: 2 })).toBe('Fire Resist + Lightning Resist + Cold Resist + Poison Resist 80↑ (2줄 이상)');
+    expect(en({ stat: 'strength', sumStats: ['strength', 'dexterity', 'maxhp', 'tohit', 'mindamage'], sumWeights: [1, 1, 1 / 3, 1 / 5, 1.5], min: 70 })).toBe('Strength + Dexterity + Life÷3 + Attack Rating÷5 + Minimum Damage×1.5 70↑');
     expect(en({ stat: 'firemaxdam', min: 1, colored: true })).toBe('Maximum Fire Damage (색 변경)');
   });
   it('sockets, ethereal, defense', () => {
     expect(fmt.formatSockets({ min: 4, max: 5, orNone: true }, 'en')).toBe('Socketed (0/4~5)');
     expect(fmt.formatEthereal('en', true)).toBe('Ethereal');
     expect(fmt.formatEthereal('en')).toBe('Ethereal (Cannot be Repaired)');
-    expect(fmt.formatDefense('867+', 'en')).toBe('Defense: 867+');
+    expect(fmt.formatDefense('867↑', 'en')).toBe('Defense: 867↑');
   });
   it('affix rows are grouped like the game tooltip', () => {
     const pest = catalog.data.affixes.find((a) => a.frequency > 0 && a.includeTypes.includes('scha') && a.mods.some((m) => m.property === 'dmg-pois' && m.max === 299))!;
