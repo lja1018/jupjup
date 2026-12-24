@@ -307,6 +307,8 @@ export interface RunewordRecord {
 export interface RuneRecord {
   /** misc 코드 (r01…) */
   code: string;
+  /** weaponMod — 무기에 박았을 때 */
+  weaponMods: AffixModRecord[];
   /** helmMod — 투구·갑옷에 박았을 때 */
   armorMods: AffixModRecord[];
   /** shieldMod — 방패에 박았을 때 */

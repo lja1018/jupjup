@@ -167,7 +167,7 @@ export function buildDataset(input: RawInput): Dataset {
     for (const code of c.materials) if (!baseCodes.has(code)) ctx.warn(`sunderCharms: ${c.id} 의 재료 "${code}" 없음`);
   }
   for (const r of runes) {
-    for (const m of [...r.armorMods, ...r.shieldMods]) {
+    for (const m of [...r.weaponMods, ...r.armorMods, ...r.shieldMods]) {
       if (!propCodes.has(m.property)) ctx.warn(`runes: ${r.code} 의 속성 "${m.property}" 없음`);
     }
   }

@@ -86,7 +86,7 @@ export type SectionRole =
   | 'runes'
   | 'sockets'
   | 'patch'
-  | 'options' // 룬워드 옵션, 룬을 방어구에 박았을 때의 옵션 (게임 툴팁 문구, look: 'tooltip')
+  | 'options' // 룬워드 옵션, 룬을 무기·방어구에 박았을 때의 옵션 (게임 툴팁 문구, look: 'tooltip')
   | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
   // 크래프트·파괴참 조합법 상세 (name → materials → fixed → notes)
   | 'materials'; // 재료 + 첫 재료로 쓸 수 있는 베이스·종류 (태그 줄)
