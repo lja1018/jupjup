@@ -109,7 +109,9 @@ describe('매직 클러', () => {
   it('조건부 메모는 어느 옵션 얘기인지 메모에 없을 때만 앞에 붙인다', () => {
     const pk = g.items.find((x) => x.title === 'PK')!.card!;
     expect(memo(pk)).toContain('번개 파수기 3↑: 최고 재료');
-    expect(lines(pk, 'required')).toEqual(['암살자 기술 레벨 +2', '공격 속도 +40%', '정신 폭발 +3 이상 (암살자 전용)', '홈 있음 (2) · 라르주크']);
+    expect(lines(pk, 'required')).toEqual(['암살자 기술 레벨 +2', '공격 속도 +40%', '정신 폭발 +3 이상 (암살자 전용)', '홈 있음 (라르주크 2)']);
+    const en = group('매직 클러', 'type:h2h2:magic', 'en').items.find((x) => x.title === 'PK')!.card!;
+    expect(lines(en, 'required')).toContain('Socketed (라르주크 2)');
   });
 
   it('대표 조건이 없으면 "다음 중 하나" 상자에 필수로', () => {
