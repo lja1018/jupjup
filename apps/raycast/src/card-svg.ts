@@ -39,7 +39,7 @@ export function readFont(file: Uint8Array): Font {
 }
 
 interface Glyph {
-  /** 없으면 글꼴에 없는 글자 (대체 글꼴로 쓴다) */
+  /** 없으면 글꼴로 그릴 수 없는 글자 (대체 글꼴로 쓴다) */
   index?: number;
   char: string;
   advance: number;
@@ -65,15 +65,22 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   const ascent = font.ascender;
   const descent = font.descender;
 
+  const outlines = new Map<number, string>();
+  const outline = (index: number): string => {
+    let d = outlines.get(index);
+    if (d === undefined) outlines.set(index, (d = font.glyphs.get(index).getPath(0, 0, upem).toPathData(0)));
+    return d;
+  };
   const glyphs = (text: string): Glyph[] =>
     [...text].map((char) => {
       const index = font.charToGlyphIndex(char);
-      if (index) return { index, char, advance: font.glyphs.get(index).advanceWidth ?? upem };
+      // 이 글꼴은 한글 11,172자를 모두 등록해 두었지만 8,693자(딮·갂 …)는 윤곽선이 비어 있다 → 번호만 보지 말고 윤곽선까지 있어야 '있는 글자'
+      if (index && (!char.trim() || outline(index))) return { index, char, advance: font.glyphs.get(index).advanceWidth ?? upem };
       return { char, advance: char === '\u00a0' ? upem * 0.3 : char === '–' ? upem * 0.55 : upem };
     });
   const widthOf = (text: string, size = SIZE) => glyphs(text).reduce((w, g) => w + (g.advance * size) / upem + SPACING, 0);
 
-  const used = new Map<number, string>();
+  const used = new Set<number>();
   /** 글자 한 줄. x = 왼쪽, top = 줄의 위 */
   const draw = (text: string, x: number, top: number, color: string | string[], size = SIZE, line = LINE): string => {
     const scale = size / upem;
@@ -84,8 +91,9 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
       const px = Math.round(at);
       at += g.advance + SPACING / scale;
       if (g.index === undefined) return g.char.trim() ? `<text x='${px}'${own} font-size='${upem}' font-family="${FALLBACK}" textLength='${g.advance}' lengthAdjust='spacingAndGlyphs'>${escape(g.char)}</text>` : '';
-      if (!used.has(g.index)) used.set(g.index, font.glyphs.get(g.index).getPath(0, 0, upem).toPathData(0));
-      return used.get(g.index) ? `<use href='#g${g.index}' x='${px}'${own}/>` : '';
+      if (!outline(g.index)) return '';
+      used.add(g.index);
+      return `<use href='#g${g.index}' x='${px}'${own}/>`;
     });
     return `<g transform='translate(${round(x)},${round(baseline)})scale(${scale})' fill='${Array.isArray(color) ? color[0] : color}'>${parts.join('')}</g>`;
   };
@@ -287,7 +295,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   }
   const height = y + 1;
   const scale = width / canvas;
-  const defs = [...used].filter(([, d]) => d).map(([i, d]) => `<path id='g${i}' d='${d}'/>`);
+  const defs = [...used].map((i) => `<path id='g${i}' d='${outline(i)}'/>`);
   const svg = [
     `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${round(height * scale)}' viewBox='0 0 ${round(canvas)} ${round(height)}'>`,
     `<defs>${defs.join('')}</defs>`,

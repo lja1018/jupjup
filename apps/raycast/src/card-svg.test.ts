@@ -32,6 +32,13 @@ it('글꼴에 없는 글자는 대체 글꼴로', () => {
   expect(cardSvg(font, { blocks: [line('가 — 나')] }, 432).svg).toMatch(/<text [^>]*>—<\/text>/);
 });
 
+it('글꼴에 등록만 되고 윤곽선이 빈 글자도 대체 글꼴로 (극딮의 딮)', () => {
+  expect(font.charToGlyphIndex('딮')).toBeGreaterThan(0);
+  const { svg } = cardSvg(font, { blocks: [line('극딮 갑옷')] }, 432);
+  expect([...svg.matchAll(/<text [^>]*>(.)<\/text>/g)].map((m) => m[1])).toEqual(['딮']);
+  expect(svg.match(/<use /g)).toHaveLength(3);
+});
+
 it('마크다운 이미지 주소: 공백·괄호 없이, 풀면 원래 SVG', () => {
   const { svg } = cardSvg(font, { blocks: [line('피 60(20점) & — 100%')] }, 432, '안내');
   const uri = svgDataUri(svg);
