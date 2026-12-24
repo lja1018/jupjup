@@ -32,10 +32,13 @@ function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; l
 function Block({ b }: { b: CardBlock }) {
   if (b.kind === 'image') {
     const shown = b.images.filter(hasPicture);
-    return shown.length ? <div className="item-images" style={{ gap: IMAGE_GAP, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) }}>{shown.map((x) => <ItemPicture key={x.id} image={x} />)}</div> : null;
+    const lines = b.beside?.map((x, i) => <div key={i}><Text line={x} /></div>);
+    const pictures = shown.length ? <div className="item-images" style={{ gap: IMAGE_GAP, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) }}>{shown.map((x) => <ItemPicture key={x.id} image={x} />)}</div> : null;
+    return pictures && lines ? <div className="head">{pictures}<div>{lines}</div></div> : <>{pictures}{lines}</>;
   }
   if (b.kind === 'line') return <div><Text line={b.line} /></div>;
   if (b.kind === 'gap') return <div className="gap" />;
+  if (b.kind === 'small') return <div className="small">{b.rows.map((r, i) => <Flow key={i} {...r} />)}</div>;
   if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
   if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend>{b.items.length > 0 && <Flow items={b.items} />}{b.groups?.map((g) => <Flow key={g.label} label={g.label} items={g.items} />)}</fieldset>;
   if (b.kind === 'flow') return <Flow items={b.items} {...(b.sep ? { sep: b.sep } : {})} />;

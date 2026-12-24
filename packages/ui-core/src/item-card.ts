@@ -72,8 +72,8 @@ export interface CardHead {
   defense?: CardLine;
   /** 요구 레벨 */
   level?: number;
-  /** 업글·에테 방어력 표 (표가 있으면 정보 줄에는 방어력을 쓰지 않는다) */
-  table?: CardBlock;
+  /** 업글·에테 방어력: 단계마다 한 줄 (있으면 정보 줄에는 방어력을 쓰지 않는다) */
+  defenses?: CardLine[];
   /** 이름 아래 보조 ("세트: 트래그울의 화신") */
   details?: string[];
 }
@@ -98,7 +98,9 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
     }),
   ];
   const criteria = [...lines.map(lineBlock), ...(picksOne(src) ? [conditionChoices(src.extras)] : [])];
-  return { blocks: [...headBlocks(head), ...(optionsFirst ? [...after, ...criteria] : [...criteria, ...after]), ...noteBlock(notes)] };
+  // 작은 글자(세트 보너스)는 큰 글자가 모두 끝난 뒤에
+  const [big, small] = [after.filter((b) => b.kind !== 'small'), after.filter((b) => b.kind === 'small')];
+  return { blocks: [...headBlocks(head), ...(optionsFirst ? [...big, ...criteria] : [...criteria, ...big]), ...small, ...noteBlock(notes)] };
 }
 
 /** '다음 중 하나' 의 후보는 한 줄씩 늘어놓지 않고 은어로 이어 쓴다 (사용자 2026-12-20: 나열하면 읽기 어렵다) */
@@ -126,12 +128,11 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
 }
 
 const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
-export const imageBlock = ({ images = [], ethereal }: Pick<CardHead, 'images' | 'ethereal'>): CardBlock[] => (images.length ? [{ kind: 'image', images, ...(ethereal ? { ethereal } : {}) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));
 /** 이름 (· 용도) → 정보 한 줄 → 덧붙임. 정보 줄에는 베이스·방어력·요구 레벨을 함께 쓴다 — 하나씩 줄을 쓰면 읽기 어렵다 (사용자 2026-12-24) */
-function headLines({ names, use, base, level, defense, details = [] }: CardHead): CardLine[] {
+function headLines({ names, use, base, level, defense, defenses = [], details = [] }: CardHead): CardLine[] {
   const info = joinSpans([
     ...(base ? [{ text: base.text, tone: 'hint' as const }] : []),
     ...(defense ? [{ text: defense.text, tone: defense.tone }] : []),
@@ -144,10 +145,15 @@ function headLines({ names, use, base, level, defense, details = [] }: CardHead)
       return use && !i ? { ...line, text: `${x.text} · ${use}`, spans: [{ text: x.text, tone: line.tone }, { text: ` · ${use}`, tone: 'text' }] } : line;
     }),
     ...(info.length ? [{ text, tone: info[0]!.tone, ...(base?.copy ? { copy: base.copy } : {}), ...(defense?.full ? { full: defense.full } : {}), ...(info.length > 1 ? { spans: info } : {}) }] : []),
+    ...defenses,
     ...details.map((x): CardLine => ({ text: x, tone: 'hint' })),
   ];
 }
-const headBlocks = (head: CardHead): CardBlock[] => [...imageBlock(head), ...headLines(head).map(lineBlock), ...(head.table ? [head.table] : [])];
+/** 그림이 있으면 이름·정보 줄을 그 오른쪽에 */
+function headBlocks(head: CardHead): CardBlock[] {
+  const lines = headLines(head);
+  return head.images?.length ? [{ kind: 'image', images: head.images, ...(head.ethereal ? { ethereal: true as const } : {}), beside: lines }] : lines.map(lineBlock);
+}
 const tagItems = (r: Row, tone: CardTone): CardLine[] => (r.tags ?? []).map((x) => ({ text: x.text, tone, ...(x.copy ? { copy: x.copy } : {}), ...(x.full ? { full: x.full } : {}) }));
 
 /** 게임 툴팁 줄 → 파란 옵션 줄. 굴림 수치·앞에 붙인 말(룬의 "무기: ", tone 'plain')은 흰색. brief = 은어가 있으면 은어로 (정확한 문구는 full) */
@@ -165,6 +171,7 @@ const optionBlock = (r: Row): CardBlock => (r.children?.length ? choiceBlock(r.c
 
 /** 상세 섹션 → 카드 조각 (룬워드·룬·조합법, 세트·유니크의 고정 옵션, 최종 방어표) */
 export function sectionBlocks(sections: Section[]): CardBlock[] {
+  const bonuses = sections.filter((s) => s.role === 'setBonus');
   return sections.flatMap((s): CardBlock[] => {
     const heading: CardBlock[] = s.title ? [lineBlock({ text: s.title, tone: 'text' }), ...(s.note ? [lineBlock({ text: s.note, tone: 'hint' })] : [])] : [];
     switch (s.role) {
@@ -183,21 +190,18 @@ export function sectionBlocks(sections: Section[]): CardBlock[] {
         // 제목 없는 옵션(룬워드)은 위와 간격만
         return [...(s.title ? heading : [{ kind: 'gap' as const }]), ...s.rows.map(optionBlock)];
       case 'setBonus':
-        return [
-          { kind: 'gap' },
-          ...heading,
-          ...s.rows.map((r): CardBlock => ({ kind: 'flow', items: (r.children ?? []).map((c, i): CardLine => ({ text: i ? c.text : `${r.text}: ${c.text}`, tone: 'set', ...(c.copy ? { copy: c.copy } : {}), ...(c.full ? { full: c.full } : {}) })) })),
-        ];
+        // 이 아이템 것과 세트 전체 것을 한 묶음으로 (첫 섹션에서 모두)
+        return s === bonuses[0] ? [{ kind: 'small', rows: bonuses.flatMap(bonusRows) }] : [];
       case 'defense':
         return [...heading, { kind: 'table', rows: s.rows.map((r) => [r.text, r.value ?? ''].map((text): CardLine => ({ text, tone: r.tone === 'muted' ? 'preferred' : 'required' }))) }];
       case 'bases':
         // 뼈대 규칙이 없으면 아무것도 안 보여 준다 (들어가는 종류·소켓 수는 위에 이미 있다)
         if (!s.rows.length) return [];
-        // 베이스 → 필수(규칙마다 한 줄, 고를 후보는 '다음 중 하나')
+        // 조건이 같은 베이스들 → 필수(규칙마다 한 줄, 고를 후보는 '다음 중 하나')
         return [
           ...heading,
           ...s.rows.flatMap((r): CardBlock[] => [
-            lineBlock({ text: r.text, tone: 'text' }),
+            { kind: 'flow', items: tagItems(r, 'text') },
             ...(r.children ?? []).flatMap((c): CardBlock[] => [
               lineBlock({ text: `${c.value ?? ''}${c.aside ? ` (${c.aside})` : ''}`, tone: 'required', ...(c.full ? { full: c.full } : {}) }),
               ...(c.tags?.length ? [choiceBlock(tagItems(c, 'required'))] : []),
@@ -208,6 +212,19 @@ export function sectionBlocks(sections: Section[]): CardBlock[] {
         return noteBlock(s.rows.flatMap((r) => [r, ...(r.children ?? [])]).map((r) => r.text));
     }
   });
+}
+
+/** 세트 보너스 섹션 → 제목 + 착용 개수마다 한 줄 (inline 이면 모두 이어서) */
+function bonusRows(s: Section): { items: CardLine[]; sep?: string }[] {
+  const join = (list: (string | undefined)[], sep: string) => list.filter(Boolean).join(sep);
+  const title = { items: [{ text: s.title ?? '', tone: 'text' as const }] };
+  if (s.look !== 'inline')
+    return [title, ...s.rows.map((r) => ({ items: (r.children ?? []).map((c, i): CardLine => ({ text: i ? c.text : `${r.text}: ${c.text}`, tone: 'set', ...(c.copy ? { copy: c.copy } : {}), ...(c.full ? { full: c.full } : {}) })) }))];
+  const items = s.rows.map(({ text, children = [] }): CardLine => {
+    const [copy, full] = [join(children.map((c) => c.copy), ' + '), join(children.map((c) => c.full), ', ')];
+    return { text: `${text}: ${join(children.map((c) => c.text), ', ')}`, tone: 'set', ...(copy ? { copy } : {}), ...(full ? { full } : {}) };
+  });
+  return [title, { items, sep: ' · ' }];
 }
 
 /** 보여 줄 기준이 없는 묶음의 카드: 그림 → 이름 → 이유(있으면) → 세트·고정 옵션 → 참고 */
@@ -321,7 +338,7 @@ export function compareCard(sources: CardSource[], title: string, bySlot: boolea
 
 /** 카드에서 복사할 수 있는 이름들 (나온 순서, 중복 없이) — 본문을 클릭할 수 없는 플러그인의 동작 메뉴용 */
 export function cardCopies(card: Card): { text: string; copy: string }[] {
-  const lines = card.blocks.flatMap((b) => (b.kind === 'line' ? [b.line] : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
+  const lines = card.blocks.flatMap((b) => (b.kind === 'line' ? [b.line] : b.kind === 'image' ? (b.beside ?? []) : b.kind === 'small' ? b.rows.flatMap((r) => r.items) : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
   const seen = new Set<string>();
   return lines.flatMap((l) => (l.copy && !seen.has(l.copy) && seen.add(l.copy) ? [{ text: l.text, copy: l.copy }] : []));
 }

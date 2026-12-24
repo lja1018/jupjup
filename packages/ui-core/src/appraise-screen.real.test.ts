@@ -361,8 +361,8 @@ describe('runewords', () => {
       ['6소켓', 'socket'],
       ['무기', 'itemType'],
     ]);
-    // 뼈대는 베이스마다 묶음: 필수(규칙마다) → 선호 → 참고
-    expect(section(rw.detail, 'bases')!.rows.find((r) => r.text.startsWith('콜로서스 블레이드'))?.children?.[0]).toMatchObject({ text: '필수', value: '에테 + 6소켓' });
+    // 뼈대는 조건이 같은 베이스끼리: 등급 + 필수
+    expect(section(rw.detail, 'bases')!.rows.find((r) => r.tags?.some((x) => x.text === '콜로서스 블레이드'))?.children?.[0]).toMatchObject({ text: '필수', value: '노멀 에테 + 6소켓' });
     expect(rw.actions).toEqual([{ id: 'copy', label: '룬 순서 복사', payload: '벡스 헬 엘 엘드 조드 에드' }, expect.objectContaining({ id: 'open' })]);
   });
   const kinds = (q: string) => screen(q).groups.map((g) => g.kind);
