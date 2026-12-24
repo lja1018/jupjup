@@ -318,12 +318,20 @@ describe('약어를 등록해도 기존 결과가 사라지지 않는다 (2026-1
   const groups = (q: string) => quickAppraise(catalog, userRules, q).groups;
   const labels = (q: string) => [...new Set(groups(q).map((g) => (g.unique ? `U:${g.unique.name.ko}` : `${g.item.kind}:${g.item.label.ko}`)))];
   it.each([
-    ['액스', ['U:죽음의 날', 'type:도끼', 'base:액스']],
-    ['헬름', ['U:영예의 두건모', 'type:투구', 'type:바바리안 투구', 'type:드루이드 투구', 'type:써클릿', 'base:헬름']],
-    ['크로스보우', ['U:신혈쐐기', 'type:쇠뇌', 'base:크로스보우']],
-    ['스피어', ['U:용창', 'type:창', 'type:아마존 창', 'type:아마존 투창', 'base:스피어']],
-  ])('종류 약어와 이름이 같은 베이스: %s → 유니크, 종류, 베이스', (q, want) => {
+    ['액스', ['U:죽음의 날', 'type:도끼']],
+    ['헬름', ['U:영예의 두건모', 'type:투구', 'type:바바리안 투구', 'type:드루이드 투구', 'type:써클릿']],
+    ['크로스보우', ['U:신혈쐐기', 'type:쇠뇌']],
+    ['스피어', ['U:용창', 'type:창', 'type:아마존 창', 'type:아마존 투창']],
+  ])('종류 약어와 이름이 같은 베이스: %s → 유니크, 종류 (같은 규칙을 베이스로 되풀이하지 않음)', (q, want) => {
     expect(labels(q)).toEqual(want);
+  });
+  it('벨트: 허리띠 묶음에 있는 규칙을 베이스 벨트로 한 번 더 보여 주지 않는다 (2026-12-24)', () => {
+    for (const q of ['벨트', '레어 벨트', '매직 벨트', '세트 벨트']) {
+      expect(labels(q), q).toContain('type:허리띠');
+      expect(labels(q), q).not.toContain('base:벨트');
+    }
+    // 빠진 베이스 묶음의 규칙은 모두 종류 묶음에 있다
+    expect(new Set(groups('벨트').flatMap((g) => g.hits.map((h) => h.rule.id)))).toEqual(new Set(groups('허리띠').flatMap((g) => g.hits.map((h) => h.rule.id))));
   });
   it('종류 약어 + 이름 일부가 맞는 베이스는 그대로 (소드 · 보우 · 아머 · 글러브 · 스태프)', () => {
     for (const [q, base] of [['소드', '크리스탈 소드'], ['보우', '롱보우'], ['아머', '퀼티드 아머'], ['글러브', '체인 글러브'], ['스태프', '배틀 스태프']] as const) {

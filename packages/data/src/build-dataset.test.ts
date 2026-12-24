@@ -229,6 +229,21 @@ describe('uniques (UniqueItems + SetItems)', () => {
     ]);
     expect(ds.uniques[0]!.setBonus).toBeUndefined();
   });
+  it('reads whole-set bonuses (Sets.txt)', () => {
+    expect(ds.sets).toEqual([{ key: 'Test Set', partial: [{ items: 2, mods: [{ property: 'res-fire', min: 25, max: 25 }] }], full: [{ property: 'hp', min: 50, max: 50 }] }]);
+  });
+  it('add func: blank = always on, 1 = with a specific set item', () => {
+    const input = loadFixture();
+    const rows = input.excel.setitems!.trimEnd().split('\n');
+    const col = rows[0]!.split('\t').indexOf('add func');
+    const withFunc = (name: string, func: string) => rows[1]!.split('\t').map((x, i) => (i === 0 ? name : i === col ? func : x)).join('\t');
+    input.excel.setitems = [rows[0], withFunc('A', ''), withFunc('B', '1'), withFunc('C', '2')].join('\n') + '\n';
+    const [a, b, c] = buildDataset(input).uniques.filter((u) => u.kind === 'set');
+    expect(a!.setBonus).toBeUndefined();
+    expect(a!.mods.map((m) => m.property)).toEqual(['str', 'ac%', 'res-fire']);
+    expect(b!.setBonus!.map((x) => x.with)).toEqual(['A', 'C']);
+    expect(c!.setBonus!.map((x) => [x.items, x.with])).toEqual([[2, undefined], [3, undefined]]);
+  });
 });
 
 describe('runewords (Runes.txt)', () => {

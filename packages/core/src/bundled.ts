@@ -12,6 +12,7 @@ import properties from '@jupjup/data/game/3.4.95032/properties.json';
 import propertyGroups from '@jupjup/data/game/3.4.95032/property-groups.json';
 import runes from '@jupjup/data/game/3.4.95032/runes.json';
 import runewords from '@jupjup/data/game/3.4.95032/runewords.json';
+import sets from '@jupjup/data/game/3.4.95032/sets.json';
 import skillTabs from '@jupjup/data/game/3.4.95032/skill-tabs.json';
 import skills from '@jupjup/data/game/3.4.95032/skills.json';
 import stats from '@jupjup/data/game/3.4.95032/stats.json';
@@ -25,7 +26,7 @@ let cached: Catalog | undefined;
 /** 번들된 게임 데이터로 만든 카탈로그 (한 번만 만든다) */
 export function bundledCatalog(): Catalog {
   cached ??= createCatalog({
-    meta, itemTypes, bases, affixes, properties, propertyGroups, stats, skills, itemSkills, skillTabs, strings, uniques, runewords, runes, crafts, sunderCharms, gamble, itemImages,
+    meta, itemTypes, bases, affixes, properties, propertyGroups, stats, skills, itemSkills, skillTabs, strings, uniques, sets, runewords, runes, crafts, sunderCharms, gamble, itemImages,
   } as unknown as CatalogData);
   return cached;
 }

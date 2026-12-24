@@ -1,12 +1,12 @@
-import type { AffixModRecord, UniqueItemRecord } from '../schema.ts';
+import type { AffixModRecord, SetRecord, UniqueItemRecord } from '../schema.ts';
 import { bool, int, isSeparatorRow, optInt, optStr, str, type TsvTable } from '../tsv.ts';
 import type { TransformContext } from './context.ts';
 
 /**
  * UniqueItems.txt / SetItems.txt → 고정 옵션 아이템.
  * 옵션은 prop/par/min/max 열 (접사와 같은 형태라 core 의 resolveMod 를 그대로 쓴다).
- * 세트 부분 보너스(aprop{n}a/b — 세트 아이템 n+1 개 착용 시)는 setBonus 로 보존.
- * 세트 전체 보너스(Sets.txt)는 아직 안 넣는다 (TODO.md).
+ * 세트 부분 보너스(aprop{n}a/b)는 add func 에 따라: 2 = 세트 아이템 n+1 개 착용 시(setBonus), 1 = 세트의 n 번째 다른 아이템과 함께(setBonus.with),
+ * 빈칸 = 조건 없이 늘 붙는 옵션(mods). 세트 전체 보너스(Sets.txt)는 transformSets.
  */
 export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['kind'], ctx: TransformContext): UniqueItemRecord[] {
   const file = kind === 'unique' ? 'UniqueItems' : 'SetItems';
@@ -63,7 +63,13 @@ export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['ki
           if (param !== undefined) mod.param = param;
           bmods.push(mod);
         }
-        if (bmods.length) bonus.push({ items: n + 1, mods: bmods });
+        if (!bmods.length) continue;
+        const func = str(row, 'add func');
+        if (func === '1') {
+          const other = table.rows.filter((r) => str(r, 'set') === setKey && str(r, 'index') !== key)[n - 1];
+          bonus.push({ items: n + 1, ...(other ? { with: str(other, 'index') } : {}), mods: bmods });
+        } else if (func) bonus.push({ items: n + 1, mods: bmods });
+        else mods.push(...bmods);
       }
       if (bonus.length) rec.setBonus = bonus;
     }
@@ -74,4 +80,21 @@ export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['ki
     out.push(rec);
   });
   return out;
+}
+
+/** Sets.txt → 세트 전체 보너스 (개수별 PCode{n}a/b, 전부 착용 FCode1~8) */
+export function transformSets(table: TsvTable): SetRecord[] {
+  return table.rows.flatMap((row): SetRecord[] => {
+    const key = str(row, 'index');
+    if (isSeparatorRow(row, 'index')) return [];
+    const mod = (kind: 'p' | 'f', n: string): AffixModRecord[] => {
+      const property = str(row, `${kind}code${n}`);
+      if (!property) return [];
+      const param = optStr(row, `${kind}param${n}`);
+      return [{ property, min: int(row, `${kind}min${n}`), max: int(row, `${kind}max${n}`), ...(param !== undefined ? { param } : {}) }];
+    };
+    const partial = [2, 3, 4, 5].map((items) => ({ items, mods: ['a', 'b'].flatMap((ab) => mod('p', `${items}${ab}`)) })).filter((b) => b.mods.length);
+    const full = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => mod('f', `${n}`));
+    return partial.length || full.length ? [{ key, partial, full }] : [];
+  });
 }

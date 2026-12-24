@@ -80,6 +80,13 @@ export function searchRunewordArmor(catalog: Catalog, input: string): RunewordAr
   return [];
 }
 
+const etherealDefense = (v: number, ethereal?: boolean) => (ethereal ? Math.floor(v * 1.5) : v);
+
+/** 옵션 없는 베이스 자체의 방어력 범위 (에테면 × 1.5 내림). 방어구가 아니면 undefined */
+export function baseDefenseRange(base: ItemBaseRecord, ethereal = false): MinMax | undefined {
+  return base.armor && { min: etherealDefense(base.armor.minAc, ethereal), max: etherealDefense(base.armor.maxAc, ethereal) };
+}
+
 /** 상급 방상 굴림 범위 (QualityItems.txt: 5~15) */
 export function superiorDefenseRange(catalog: Catalog): MinMax {
   const mods = catalog.data.affixes.filter((a) => a.kind === 'superior').flatMap((a) => a.mods.filter((m) => m.property === 'ac%'));
@@ -110,7 +117,8 @@ export interface RunewordDefense extends MinMax {
  * 에테 순서·내림·+1 은 uniqueDefense 와 같은 사용자 확인 식, 굴림 유지·방상 합산은 TODO.md 검증 항목.
  */
 export function runewordDefense(catalog: Catalog, rw: RunewordRecord, base: ItemBaseRecord, opts: RunewordDefenseOptions = {}): RunewordDefense | undefined {
-  if (!base.armor) return undefined;
+  const rolled = baseDefenseRange(base, opts.ethereal);
+  if (!base.armor || !rolled) return undefined;
   const statsOf = (mods: AffixModRecord[]) => flattenStats(mods.map((m) => resolveMod(catalog, m)));
   const shield = catalog.baseTypes(base).has('shld');
   const word = statsOf(rw.mods);
@@ -121,9 +129,8 @@ export function runewordDefense(catalog: Catalog, rw: RunewordRecord, base: Item
     }),
   );
   const superior = opts.superior ?? 0;
-  const eth = (v: number) => (opts.ethereal ? Math.floor(v * 1.5) : v);
-  const { minAc, maxAc } = base.armor;
-  const baseRange = superior ? { min: eth(maxAc + 1), max: eth(maxAc + 1) } : { min: eth(minAc), max: eth(maxAc) };
+  const fixed = etherealDefense(base.armor.maxAc + 1, opts.ethereal);
+  const baseRange = superior ? { min: fixed, max: fixed } : rolled;
   const value = superior ? baseRange.max : (opts.baseDefense ?? baseRange.max);
   const percent = { runeword: sumStat(word, 'item_armor_percent'), runes: sumStat(runes, 'item_armor_percent'), superior };
   const flat = { runeword: sumStat(word, 'armorclass'), runes: sumStat(runes, 'armorclass') };

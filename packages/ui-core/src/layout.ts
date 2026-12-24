@@ -69,6 +69,8 @@ export interface Row {
   spans?: Span[];
   /** 은어로 짧게 쓴 조각 ("달려 5~10") — "다음 중 하나" 후보를 이어 쓸 때 */
   brief?: Span[];
+  /** 내 기준 (규칙의 조건): 줄 끝에 다른 색으로 ("(50↑)", 선호면 "(선호 70↑)") */
+  marks?: { text: string; preferred?: true }[];
 }
 
 export type SectionRole =
@@ -81,6 +83,7 @@ export type SectionRole =
   // 아이템 그룹 (세트·유니크로 찾은 경우). 종류로 찾았으면("유니크 장갑") fixed 는 항목 상세에
   | 'set' // 세트 이름
   | 'fixed' // 고정 옵션 (게임 툴팁 문구, look: 'tooltip')
+  | 'setBonus' // 세트 보너스 (착용 개수마다 한 줄: text = "3개", children = 옵션)
   // 룬워드 상세
   | 'name'
   | 'runes'
@@ -93,7 +96,7 @@ export type SectionRole =
 export interface Section {
   role: SectionRole;
   title?: string;
-  /** 제목 옆 보조 ("요구 레벨 60") */
+  /** 제목 옆 보조 ("Lv60") */
   note?: string;
   rows: Row[];
   /** rows 가 비었을 때 보여 줄 문구 */

@@ -1,0 +1,3 @@
+index	name	version	PCode2a	PParam2a	PMin2a	PMax2a	FCode1	FParam1	FMin1	FMax1
+Test Set	Test Set	100	res-fire		25	25	hp		50	50
+Expansion										
