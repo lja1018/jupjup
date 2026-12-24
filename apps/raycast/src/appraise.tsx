@@ -1,5 +1,5 @@
 import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
-import { RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
+import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
 import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
@@ -130,7 +130,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const { searchProps, replaceText } = useCommitHangul(text, setText, { ready: !!screen?.groups.length || suggestions.length > 0 });
 
   const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
-  const blank = !text.trim();
+  const blank = isBlankQuery(text);
   const hasResults = !!screen?.groups.length;
   useEffect(() => {
     if (blank) return historyStore.endTyping();

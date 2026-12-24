@@ -1,4 +1,4 @@
-import { RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
+import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
 import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import notesJson from '../../../../packages/rules/notes.json';
@@ -71,7 +71,7 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
 
   const input = useRef<HTMLInputElement>(null);
   const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
-  const blank = !query.trim();
+  const blank = isBlankQuery(query);
   const hasResults = screen.groups.length > 0;
   useEffect(() => {
     if (blank) return historyStore.endTyping();

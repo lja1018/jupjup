@@ -11,6 +11,7 @@ import {
   uniqueCanBeEthereal,
   parseKeywords,
   QUALITY_KEYWORDS,
+  isBlankQuery,
   searchAppraise,
   suggestQueries,
   aliasCraftRecipes,
@@ -97,7 +98,7 @@ function itemNameMissing(query: string): EmptyState | undefined {
 /** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
   const { query, rules, notes, mode, traderie = DEFAULT_TRADERIE_FILTER } = input;
-  if (!query.trim()) {
+  if (isBlankQuery(query)) {
     return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
   const fmt = createFormatter(catalog);
