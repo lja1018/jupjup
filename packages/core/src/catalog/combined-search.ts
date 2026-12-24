@@ -22,18 +22,21 @@ const MAX_WORDS = 8;
 /** "4솟" · "4소켓" · "4 솟" */
 const SOCKETS = /^([1-6])(?:솟|소켓)$/;
 
+/** "4 솟" 처럼 숫자와 띄어 쓴 소켓 수를 한 낱말로 */
+export const joinSocketWords = (text: string): string => text.replace(/(^|\s)([1-6])\s+(?=(?:솟|소켓)(?:\s|$))/g, '$1$2');
+
 /** 알아들은 조건 묶음 */
-interface Conditions {
+export interface Conditions {
   /** 규칙이 요구하는 옵션 */
   matches: RuleMatch[];
   sockets?: number;
 }
 
 /** 조건일 수 있는 낱말 (아이템을 찾기 전에 빨리 거른다) */
-const isConditionWord = (w: string): boolean => SOCKETS.test(w) || GLOSSARY.some((g) => squash(g.term) === squash(w));
+export const isConditionWord = (w: string): boolean => SOCKETS.test(w) || GLOSSARY.some((g) => squash(g.term) === squash(w));
 
 /** 낱말이 모두 옵션 은어·소켓 수일 때만. 소켓 수는 하나만. types = 함께 쓴 아이템 종류 */
-function parseConditions(catalog: Catalog, words: string[], types: string[]): Conditions | undefined {
+export function parseConditions(catalog: Catalog, words: string[], types: string[]): Conditions | undefined {
   const out: Conditions = { matches: [] };
   for (const w of words) {
     const n = SOCKETS.exec(w)?.[1];
@@ -59,7 +62,7 @@ const matchRule = (r: Rule, c: Conditions): Rule[] =>
 const itemQuery = (item: ItemSearchResult, quality: ItemQuality) => ({ ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
 
 /** 묶음에서 조건이 맞는 규칙만. "2소켓 이상" 규칙은 이 아이템이 그 소켓 수까지 나올 때만 (매직 투구는 4소켓이 없다) */
-function narrow(catalog: Catalog, group: QuickGroup, c: Conditions): QuickGroup[] {
+export function narrow(catalog: Catalog, group: QuickGroup, c: Conditions): QuickGroup[] {
   const { sockets } = c;
   const feasible = (rule: Rule) =>
     sockets === undefined || checkRule(catalog, { ...rule, sockets: { min: sockets, max: sockets } }, itemQuery(group.item, group.quality)).ok;
@@ -101,7 +104,7 @@ const uniqueItems = (items: ItemSearchResult[]): ItemSearchResult[] => [...new M
  * searchItem = 아이템 이름만으로 찾는 원래 검색 (베이스는 그 결과에서 조건이 맞는 규칙만 남긴다)
  */
 export function combinedSearch(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult): QuickResult | undefined {
-  const words = query.text.replace(/(^|\s)([1-6])\s+(?=(?:솟|소켓)(?:\s|$))/g, '$1$2').split(/\s+/).filter(Boolean);
+  const words = joinSocketWords(query.text).split(/\s+/).filter(Boolean);
   if (words.length < 2 || words.length > MAX_WORDS) return undefined;
   let understood: QuickResult | undefined;
   // 아이템 이름은 이어진 낱말. 긴 이름 먼저 ("콜로서스 블레이드 6솟")

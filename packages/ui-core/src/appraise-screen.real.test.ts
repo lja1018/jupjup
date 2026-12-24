@@ -564,3 +564,13 @@ describe('PK 클러 베이스 (사용자 2026-12-20)', () => {
     for (const q of ['노멀 그레이터 탤런', '노멀 루닉 탤런']) expect(titles(q).filter((x) => x.includes('PK')), q).toHaveLength(4);
   });
 });
+
+describe('초성 한 글자 = 빈 검색 화면 (사용자 2026-12-24)', () => {
+  it('ㅁ·ㅂ·ㄹ: 결과·제안 없이 빈칸과 같은 화면', () => {
+    for (const q of ['ㅁ', 'ㅂ', ' ㄹ ']) expect(screen(q), q).toEqual({ ...screen(''), query: q });
+  });
+  it('완성된 한 글자·룬 이름·초성 두 글자는 전처럼 검색', () => {
+    for (const q of ['마', '조', 'ㅁㄴ']) expect(screen(q).groups.length, q).toBeGreaterThan(0);
+    for (const q of ['엘', '룸']) expect(screen(q).groups.some((g) => g.key === 'runes'), q).toBe(true);
+  });
+});

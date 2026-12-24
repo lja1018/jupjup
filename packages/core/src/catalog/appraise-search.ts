@@ -63,8 +63,18 @@ export function stripPunctuation(input: string): string {
     .join(' ');
 }
 
+/**
+ * 아직 검색할 것이 없는 검색어: 빈칸, 또는 초성 한 글자("ㅁ" — 한글을 치는 중간이라 결과가 길기만 하다).
+ * 플러그인은 이때 빈 검색 화면(즐겨찾기·최근 검색)을 보인다. 완성된 한 글자("마", 룬 "엘")는 검색한다 (사용자 2026-12-24)
+ */
+export function isBlankQuery(input: string): boolean {
+  const q = input.trim();
+  return !q || /^[ㄱ-ㅎ]$/.test(q);
+}
+
 /** 감정 검색. 쓴 그대로 찾아 아무것도 없을 때만 문장 부호를 떼고 다시 찾는다 — 결과가 있던 검색어의 결과는 그대로 */
 export function searchAppraise(catalog: Catalog, rules: Rule[], input: string): AppraiseSearch {
+  if (isBlankQuery(input)) return { input, quick: { query: parseKeywords(input), items: [], groups: [] }, runewords: [], crafts: { recipes: [], exact: false, missing: false }, sunders: { charms: [], exact: false }, notFound: false };
   const found = searchOnce(catalog, rules, input);
   if (!found.notFound) return found;
   const stripped = stripPunctuation(input);
