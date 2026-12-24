@@ -35,6 +35,14 @@ export interface Conditions {
 /** 조건일 수 있는 낱말 (아이템을 찾기 전에 빨리 거른다) */
 export const isConditionWord = (w: string): boolean => SOCKETS.test(w) || GLOSSARY.some((g) => squash(g.term) === squash(w));
 
+/** 띄어 쓴 두 낱말이 합쳐야 옵션 용어면 한 낱말로 ("막기 속도" → 막기속도). 따로도 뜻이 있는 낱말은 그대로 둔다 */
+const joinTermWords = (words: string[]): string[] =>
+  words.reduce<string[]>((out, w) => {
+    const last = out.at(-1);
+    if (last !== undefined && !(isConditionWord(last) && isConditionWord(w)) && isConditionWord(last + w)) return [...out.slice(0, -1), last + w];
+    return [...out, w];
+  }, []);
+
 /** 낱말이 모두 옵션 은어·소켓 수일 때만. 소켓 수는 하나만. types = 함께 쓴 아이템 종류 */
 export function parseConditions(catalog: Catalog, words: string[], types: string[]): Conditions | undefined {
   const out: Conditions = { matches: [] };
@@ -111,7 +119,7 @@ export function combinedSearch(catalog: Catalog, rules: Rule[], query: KeywordQu
   for (let len = words.length - 1; len >= 1; len--) {
     for (let start = 0; start + len <= words.length; start++) {
       const name = words.slice(start, start + len).join(' ');
-      const rest = [...words.slice(0, start), ...words.slice(start + len)];
+      const rest = joinTermWords([...words.slice(0, start), ...words.slice(start + len)]);
       // 조건으로 못 읽는 말은 아이템을 뒤로 돌려 규칙 이름("마나 신발")으로만 찾는다
       if (start !== 0 && !rest.every(isConditionWord)) continue;
       const items = pickItems(catalog, name).filter((i) => isNamedItem(i, name));
