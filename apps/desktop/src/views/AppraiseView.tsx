@@ -5,6 +5,7 @@ import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 import { FavoriteButton, HistoryList, historyStore } from '../history';
 import { arrowKey, keepsArrows, moveFocus } from '../keyboard';
+import { readUrlParam, writeUrlParam } from '../url-state';
 import { CardView } from './CardView';
 
 const NOTES = notesJson as TypeNote[];
@@ -55,7 +56,7 @@ function groupLines(g: ResultGroup): Line[] {
 
 /** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). 게임 화면처럼 테마와 상관없이 어둡다 */
 export function AppraiseView({ mode, rules, traderie }: Props) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(() => readUrlParam('q'));
   const [picked, setPicked] = useState(0);
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie }), [query, rules, mode, traderie]);
 
@@ -82,6 +83,12 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
   }, [query, blank, hasResults]);
   const past = blank ? historySections(history) : [];
   const toggle = favoriteToggle(history, query, hasResults);
+
+  // 주소에 검색어 (입력이 잠깐 멈췄을 때)
+  useEffect(() => {
+    const id = setTimeout(() => writeUrlParam('q', query), 300);
+    return () => clearTimeout(id);
+  }, [query]);
 
   const search = (text: string) => {
     setQuery(text);

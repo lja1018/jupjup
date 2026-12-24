@@ -6,6 +6,7 @@ import { catalog } from './data';
 import { CopyNotice } from './Copyable';
 import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
+import { readUrlParam, writeUrlParam } from './url-state';
 import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
 import { AppraiseView } from './views/AppraiseView';
 import { DefenseView } from './views/DefenseView';
@@ -22,6 +23,12 @@ const TABS = [
   { id: 'defense', title: DEFENSE_TEXT.title },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
+
+/** 주소의 tab (없거나 모르는 값이면 감정) */
+function loadTab(): Tab {
+  const id = readUrlParam('tab');
+  return TABS.find((x) => x.id === id)?.id ?? 'appraise';
+}
 
 const IS_MAC = /Mac/.test(navigator.userAgent);
 const MOD_LABEL = IS_MAC ? '⌘' : 'Ctrl+';
@@ -54,7 +61,7 @@ export function App() {
   const mode = heldMode ?? baseMode;
   const [traderie, setTraderie] = useState<TraderieFilter>(loadTraderie);
   const update = useUpdate();
-  const [tab, setTab] = useState<Tab>('appraise');
+  const [tab, setTab] = useState<Tab>(loadTab);
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -77,6 +84,9 @@ export function App() {
       /* 무시 */
     }
   }, [traderie]);
+
+  // 주소에 탭 (감정은 생략)
+  useEffect(() => writeUrlParam('tab', tab === 'appraise' ? '' : tab), [tab]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
