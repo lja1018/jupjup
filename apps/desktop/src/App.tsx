@@ -1,11 +1,14 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
 import { DEFENSE_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
+import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import { useEffect, useState } from 'react';
 import { version } from '../../../package.json';
 import { catalog } from './data';
 import { CopyNotice } from './Copyable';
 import { HoldLanguageButton } from './HoldLanguageButton';
 import { ruleStore } from './store';
+import { readUrlParam, writeUrlParam } from './url-state';
 import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
 import { AppraiseView } from './views/AppraiseView';
 import { DefenseView } from './views/DefenseView';
@@ -23,8 +26,17 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
+/** 주소의 tab (없거나 모르는 값이면 감정) */
+function loadTab(): Tab {
+  const id = readUrlParam('tab');
+  return TABS.find((x) => x.id === id)?.id ?? 'appraise';
+}
+
 const IS_MAC = /Mac/.test(navigator.userAgent);
 const MOD_LABEL = IS_MAC ? '⌘' : 'Ctrl+';
+
+/** 데스크톱 앱(Tauri) 창 안인지. 웹 버전에는 전역 단축키가 없다 */
+const IS_TAURI = '__TAURI_INTERNALS__' in window;
 
 const MODE_KEY = 'jupjup.displayMode';
 
@@ -54,9 +66,23 @@ export function App() {
   const mode = heldMode ?? baseMode;
   const [traderie, setTraderie] = useState<TraderieFilter>(loadTraderie);
   const update = useUpdate();
-  const [tab, setTab] = useState<Tab>('appraise');
+  const [tab, setTab] = useState<Tab>(loadTab);
   const [rules, setRules] = useState<Rule[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** 창을 불러오는 전역 단축키 (src-tauri/src/shortcut.rs, 등록하지 못했으면 null) */
+  const [summonKeys, setSummonKeys] = useState<string | null>(null);
+  /** 전역 단축키를 누를 때마다 바뀜 → 감정 검색창에 포커스 */
+  const [summoned, setSummoned] = useState(0);
+
+  useEffect(() => {
+    if (!IS_TAURI) return;
+    invoke<string | null>('summon_shortcut').then(setSummonKeys, () => {});
+    const off = listen('focus-search', () => {
+      setTab('appraise');
+      setSummoned((n) => n + 1);
+    });
+    return () => void off.then((f) => f());
+  }, []);
 
   useEffect(() => {
     ruleStore.load().then(setRules, (e) => setError(String(e)));
@@ -77,6 +103,9 @@ export function App() {
       /* 무시 */
     }
   }, [traderie]);
+
+  // 주소에 탭 (감정은 생략)
+  useEffect(() => writeUrlParam('tab', tab === 'appraise' ? '' : tab), [tab]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -132,6 +161,7 @@ export function App() {
                 ))}
               </select>
             </label>
+            {summonKeys && <span className="meta">창 불러오기: {summonKeys}</span>}
             <span className="meta">{versionText(version, catalog.patch, import.meta.env.DEV)}</span>
             <UpdateCheckButton {...update} />
             <details className="meta font-notice">
@@ -147,7 +177,7 @@ export function App() {
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
-        <AppraiseView mode={mode} rules={rules} traderie={traderie} />
+        <AppraiseView mode={mode} rules={rules} traderie={traderie} summoned={summoned} />
       ) : tab === 'filter' ? (
         <LootFilterView mode={mode} rules={rules} />
       ) : tab === 'gamble' ? (
