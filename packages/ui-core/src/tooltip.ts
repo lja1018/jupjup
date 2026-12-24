@@ -307,7 +307,6 @@ export function createTooltip(catalog: Catalog) {
   /** 소켓 수: "Socketed (4~5)". 노솟도 되면 0 을 함께: "Socketed (0/4~5)" */
   const socketsEn = (count: string) => (str('Socketable')?.en ?? 'Socketed (%i)').replace('%i', count);
   /** 최종 방어: "Defense: 867+" */
-  const socketsKo = (count: string) => (str('Socketable')?.ko ?? '홈 있음 (%i)').replace('%i', count);
   const defenseEn = (value: string) => (str('ItemStats1h')?.en ?? 'Defense: %d').replace('%d', value);
   const etherealEn = () => str('strethereal')?.en ?? 'Ethereal';
 
@@ -476,5 +475,5 @@ export function createTooltip(catalog: Catalog) {
   const etherealText = () => str('strethereal') ?? { ko: '무형', en: 'Ethereal' };
   const defenseName = () => plainName('ItemStats1h', { ko: '방어력', en: 'Defense' });
 
-  return { lines, optionLines, conditionText, allResistancesText, socketsEn, socketsKo, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, etherealText, defenseName };
+  return { lines, optionLines, conditionText, allResistancesText, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, etherealText, defenseName };
 }
