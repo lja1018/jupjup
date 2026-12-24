@@ -260,7 +260,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return {
       images: uniqueImages(catalog, u),
       names: [{ text: t(u.name, mode), copy: copyName(u.name, mode), tone: u.kind }, ...(base ? [{ text: t(base, mode), copy: copyName(base, mode), tone: u.kind }] : [])],
-      details: [...(u.setName ? [`세트: ${t(u.setName, mode)}`] : []), `요구 레벨 ${u.levelReq}`],
+      aside: `요구 레벨 ${u.levelReq}`,
+      details: u.setName ? [`세트: ${t(u.setName, mode)}`] : [],
     };
   }
   /**

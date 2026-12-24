@@ -162,16 +162,16 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('내 기준이 없는 유니크: 이름 → 베이스 → 요구 레벨 → 옵션, 굴림 수치는 따로 표시', () => {
     const c = first('마라').items[0]!.card!;
-    expect(lines(c, 'unique')).toEqual(['마라의 만화경', '목걸이']);
-    expect(lines(c, 'hint')).toEqual(['요구 레벨 67']);
+    expect(lines(c, 'unique')).toEqual(['마라의 만화경', '목걸이 · 요구 레벨 67']);
+    expect(lines(c, 'hint')).toEqual([]);
     expect(lines(c, 'text')).toEqual([]);
-    const res = c.blocks.flatMap((b) => (b.kind === 'line' && b.line.spans ? [b.line.spans] : []))[0]!;
+    const res = c.blocks.flatMap((b) => (b.kind === 'line' && b.line.tone === 'required' && b.line.spans ? [b.line.spans] : []))[0]!;
     expect(res).toEqual([{ text: '모든 저항 ', tone: 'required' }, { text: '+20~30', tone: 'text' }]);
   });
 
   it('내 기준이 있으면 필수와 고정 옵션을 제목으로 구분, 이름은 필수에 되풀이하지 않는다', () => {
     const c = first('유니크 장갑').items[0]!.card!;
-    expect(lines(c, 'unique')).toEqual(['마수', '라이트 건틀릿']);
+    expect(lines(c, 'unique')).toEqual(['마수', '라이트 건틀릿 · 요구 레벨 23']);
     expect(lines(c, 'text')).toEqual(expect.arrayContaining(['필수', '고정 옵션']));
     expect(lines(c, 'required').slice(0, 2)).toEqual(['방어력 +30% 이상 증가', '방어력 98 이상 (업그레이드 후)']);
     expect(lines(c, 'required')).not.toContain('마수');
@@ -179,7 +179,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('규칙이 없는 세트: 안내 문장 없이 게임 툴팁처럼 옵션만', () => {
     const g = appraiseScreen(catalog, { query: '나즈의 수수께끼', rules: userRules, notes: [], mode: 'ko' }).groups.find((x) => x.kind === 'item')!;
-    expect(lines(g.empty!.card!, 'hint')).toEqual(['세트: 나즈의 고대 흔적', '요구 레벨 78']);
+    expect(lines(g.empty!.card!, 'hint')).toEqual(['세트: 나즈의 고대 흔적']);
     expect(lines(g.empty!.card!, 'text')).toEqual([]);
     expect(lines(g.empty!.card!, 'required')).toContain('모든 기술 +1');
   });
@@ -256,7 +256,7 @@ describe('기본 방어력', () => {
 
   it('세트·유니크: 그 아이템의 표시 방어력을 베이스 이름 바로 아래에', () => {
     const c = card('샤코', 'base:uap:unique:Harlequin Crest');
-    expect(c.blocks.slice(1, 5).map((b) => b.kind === 'line' && b.line.text)).toEqual(['할리퀸 관모', '샤코', '방어력: 98~141', '요구 레벨 62']);
+    expect(c.blocks.slice(1, 4).map((b) => b.kind === 'line' && b.line.text)).toEqual(['할리퀸 관모', '샤코 · 요구 레벨 62', '방어력: 98~141']);
     expect(defense(card('트랑', "base:xul:set:Trang-Oul's Scales"))).toEqual(['방어력: 857']);
     expect(defense(card('유니크 장갑', 'type:glov:unique'))).toEqual(['방어력: 24~25']);
   });

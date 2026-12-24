@@ -68,7 +68,9 @@ export interface CardHead {
   use?: string;
   /** 방어구의 기본 방어력 ("방어력: 98~141") — 게임 툴팁처럼 이름 바로 아래 */
   defense?: CardLine;
-  /** 이름 아래 보조 ("요구 레벨 29", "세트: 트래그울의 화신") */
+  /** 마지막 이름(베이스) 옆에 회색으로 덧붙이는 말 ("요구 레벨 29") — 줄을 따로 쓰지 않는다 (사용자 2026-12-24) */
+  aside?: string;
+  /** 이름 아래 보조 ("세트: 트래그울의 화신") */
   details?: string[];
 }
 
@@ -121,10 +123,15 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
 const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
 export const imageBlock = ({ images = [], ethereal }: Pick<CardHead, 'images' | 'ethereal'>): CardBlock[] => (images.length ? [{ kind: 'image', images, ...(ethereal ? { ethereal } : {}) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
-const headLines = ({ names, use, defense, details = [] }: CardHead): CardLine[] => [
+const headLines = ({ names, use, aside, defense, details = [] }: CardHead): CardLine[] => [
   ...names.map((x, i): CardLine => {
     const line: CardLine = { tone: 'name', ...x };
-    return use && !i ? { ...line, text: `${x.text} · ${use}`, spans: [{ text: x.text, tone: line.tone }, { text: ` · ${use}`, tone: 'text' }] } : line;
+    const spans: NonNullable<CardLine['spans']> = [
+      { text: x.text, tone: line.tone },
+      ...(use && !i ? [{ text: ` · ${use}`, tone: 'text' as const }] : []),
+      ...(aside && i === names.length - 1 ? [{ text: ` · ${aside}`, tone: 'hint' as const }] : []),
+    ];
+    return spans.length > 1 ? { ...line, text: spans.map((s) => s.text).join(''), spans } : line;
   }),
   ...(defense ? [defense] : []),
   ...details.map((text): CardLine => ({ text, tone: 'hint' })),
