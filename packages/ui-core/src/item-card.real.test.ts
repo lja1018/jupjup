@@ -24,13 +24,13 @@ describe('레어 반지', () => {
     expect(lines(c, 'name')).toEqual(['레어 반지']);
     expect(table(c).head).toBeUndefined();
     expect(table(c).rows.map((r) => r.map((x) => x.text))).toEqual([
-      ['패캐마흡링', '패캐 10', '마흡 4+'],
+      ['패캐마흡링', '패캐 10', '마흡 4↑'],
       ['체라링', '패캐 10', '체라 8%'],
-      ['듀얼링', '라흡 5+', '마흡 4+'],
+      ['듀얼링', '라흡 5↑', '마흡 4↑'],
       ['패캐링', '패캐 10'],
-      ['전투링', '합계 70점+'],
+      ['전투링', '합계 70점↑'],
     ]);
-    expect(flow(c)).toEqual(['올레 11', '파레 30', '라레 30', '콜레 30', '포레 30', '마나 90', '힘 20', '민 15', '피 40', '어레 150+']);
+    expect(flow(c)).toEqual(['올레 11', '파레 30', '라레 30', '콜레 30', '포레 30', '마나 90', '힘 20', '민 15', '피 40', '어레 150↑']);
   });
 
   it('카드: 그림 → 이름 → 종류 → 필수 → 선호 → 메모, 옵션은 게임 문구로', () => {
@@ -64,13 +64,14 @@ describe('레어 반지', () => {
 describe('매직 클러', () => {
   const g = group('매직 클러', 'type:h2h2:magic');
 
-  it('용도가 많으면 접사 종류별 칸, 공통 선호 묶음 없음', () => {
+  it('접두를 여러 용도가 함께 쓰면 접두별 묶음 (조건 → 용도), 공통 선호 묶음 없음', () => {
     const c = g.compare!.card;
-    expect(table(c).head).toEqual(['용도', '접두', '접미', '스태프', '소켓']);
+    expect(table(c).head).toBeUndefined();
     const rows = table(c).rows.map((r) => r.map((x) => x.text));
-    expect(rows).toHaveLength(g.items.length);
-    expect(rows[1]).toEqual(['PK', '어쌔신 기술 2', '공속 40', '정신 폭발 3+', '2']);
-    expect(rows).toContainEqual(['–', '덫 3', '', '번개 파수기·칼날 방패 3+', '2']);
+    // 접두는 묶음 제목으로 한 번씩만
+    for (const prefix of ['그림자 단련 3', '어쌔신 기술 2', '덫 3', '접두 없음']) expect(rows.filter((r) => r[0] === prefix), prefix).toHaveLength(1);
+    expect(rows).toContainEqual(['공속 40 + 정신 폭발 3↑ + 2소켓', 'PK']);
+    expect(rows).toContainEqual(['번개 파수기 3↑ + 2소켓 *', '사냥 극뎀 클러']);
     expect(flow(c)).toEqual([]);
     expect(lines(c, 'hint')).toEqual(['* 다른 옵션 하나가 더 필요']);
   });
@@ -82,8 +83,8 @@ describe('매직 클러', () => {
       expect(texts(both), query).toEqual(texts(ko));
     }
     const both = group('매직 클러', 'type:h2h2:magic', 'both');
-    expect(table(both.compare!.card).rows[0]![1]).toMatchObject({ text: '그림자 단련 3', full: expect.stringContaining('Shadow Disciplines') });
-    expect(table(group('매직 클러', 'type:h2h2:magic', 'en').compare!.card).rows[0]![1]!.text).toContain('Shadow Disciplines');
+    expect(table(both.compare!.card).rows[0]![0]).toMatchObject({ text: '그림자 단련 3', full: expect.stringContaining('Shadow Disciplines') });
+    expect(table(group('매직 클러', 'type:h2h2:magic', 'en').compare!.card).rows[0]![0]!.text).toContain('Shadow Disciplines');
   });
 
   it('병기 모드: 묶음 제목도 한글만', () => {
@@ -96,12 +97,12 @@ describe('매직 클러', () => {
     const names = (mode: DisplayMode) => group('매직 클러', 'type:h2h2:magic', mode).items.map((x) => [x.title, x.subtitle]);
     expect(names('both')).toEqual(names('ko'));
     const gloves = appraiseScreen(catalog, { query: '유니크 장갑', rules: userRules, notes: notes as TypeNote[], mode: 'both' }).groups[0]!.items[0]!;
-    expect(gloves.title).toBe('마수 (Magefist) + 방상 30+ + 방어 98+ (업그레이드 후)');
+    expect(gloves.title).toBe('마수 (Magefist) + 방상 30↑ + 방어 98↑ (업그레이드 후)');
   });
 
   it('조건부 메모는 어느 옵션 얘기인지 메모에 없을 때만 앞에 붙인다', () => {
     const pk = g.items.find((x) => x.title === 'PK')!.card!;
-    expect(memo(pk)).toContain('번개 파수기 3+: 최고 재료');
+    expect(memo(pk)).toContain('번개 파수기 3↑: 최고 재료');
     expect(lines(pk, 'required')).toEqual(['암살자 기술 레벨 +2', '공격 속도 +40%', '정신 폭발 +3 이상 (암살자 전용)', '홈 있음 (2) · 라르주크']);
   });
 
@@ -181,5 +182,48 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   it('이름 있는 용도가 없으면 비교표에 이름 칸을 두지 않는다', () => {
     const g = group('매직 주얼', 'type:jewl:magic');
     expect(table(g.compare!.card).rows[0]!.map((x) => x.text)).toEqual(['증뎀 40 *']);
+  });
+
+  it('용도를 안 적은 줄은 이름 칸을 비우고, * 는 마지막 조건 뒤에', () => {
+    const rows = table(group('매직 주얼', 'type:jewl:magic').compare!.card).rows.map((r) => r.map((x) => x.text));
+    expect(rows.flat().filter((x) => x.startsWith('–'))).toEqual([]);
+    expect(rows).toContainEqual(['올레 15↑', '패힛 7']);
+  });
+
+  it('조건 하나만 다른 규칙은 한 묶음 (매직 셉터: 전투 기술 3 또는 팔라딘 기술 2)', () => {
+    const g = group('매직 셉터', 'type:scep:magic');
+    expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '전투 기술 3 또는 팔라딘 기술 2 + 축복받은 망치 3↑ + 집중', '해머딘 극딜', '피스트딘']);
+    expect(lines(g.items[0]!.card!, 'required').slice(0, 3)).toEqual(['전투 기술 +3 (성기사 전용)', '또는 성기사 기술 레벨 +2', '천상의 주먹 +3 이상 (성기사 전용)']);
+    const rows = table(g.compare!.card).rows.map((r) => r.map((x) => x.text));
+    expect(rows.slice(0, 3)).toEqual([['전투 기술 3 또는 팔라딘 기술 2'], ['천상의 주먹 3↑', '피스트딘'], ['축복받은 망치 3↑ + 집중', '']]);
+    // 한손 근접 무기 공통 규칙(공속 40)은 셉터 제외 (사용자 2026-12-24)
+    expect(rows.flat().some((x) => x.includes('공속 40'))).toBe(false);
+    expect(rows.filter((r) => r[0] === '전투 기술 3 또는 팔라딘 기술 2')).toHaveLength(1);
+  });
+
+  it('핵심이 옵션 하나뿐인 부적은 합치지 않는다', () => {
+    expect(group('매직 큰 부적', 'type:mcha:magic')?.items.map((x) => x.title) ?? []).not.toContainEqual(expect.stringContaining('또는'));
+  });
+});
+
+describe('룬워드 카드', () => {
+  const card = (q: string) => appraiseScreen(catalog, { query: q, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'runewords')!.items[0]!.card!;
+  it('소집: 뼈대는 베이스 한 번 + 필수만 (선호·메모 없음)', () => {
+    const c = card('소집');
+    expect(lines(c, 'text').filter((x) => x.startsWith('워 셉터'))).toHaveLength(1);
+    expect(lines(c, 'required')).toContain('원기 3↑ + 노솟 또는 5소켓');
+    expect(flow(c).filter((x) => x === '속죄 (3)')).toEqual([]);
+    expect(memo(c)).toEqual([]);
+    expect(c.blocks.length).toBeLessThan(30);
+  });
+  it('기억: 후보만 있으면 다음 중 하나', () => {
+    const choice = card('기억').blocks.find((b) => b.kind === 'choice');
+    expect(choice?.kind === 'choice' && choice.items.map((x) => x.text)).toEqual(['얼어붙은 갑옷', '오한 갑옷', '냉기 갑옷', '뇌우']);
+  });
+  it('혼돈: 추가 패치·옵션 제목 없이 간격, 뼈대에 메모 없음', () => {
+    const c = card('혼돈');
+    expect(lines(c, 'hint')).toEqual([]);
+    expect(lines(c, 'text')).not.toContain('옵션');
+    expect(c.blocks.some((b) => b.kind === 'gap')).toBe(true);
   });
 });

@@ -1,7 +1,7 @@
 [
   {
     "id": "magic-melee-ed300-ias40",
-    "target": { "types": ["mele"], "qualities": ["magic"], "oneHanded": true, "excludeTypes": ["thro"] },
+    "target": { "types": ["mele"], "qualities": ["magic"], "oneHanded": true, "excludeTypes": ["thro", "scep"] },
     "wanted": [
       { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
       { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
@@ -16,7 +16,7 @@
       "types": ["mele"],
       "qualities": ["magic"],
       "oneHanded": true,
-      "excludeTypes": ["thro"],
+      "excludeTypes": ["thro", "scep"],
       "baseTiers": ["elite"]
     },
     "wanted": [

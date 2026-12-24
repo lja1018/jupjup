@@ -7,6 +7,7 @@ import {
   resolveMod,
   runeName,
   runewordBaseRules,
+  originId,
   runewordPatch,
   runewordTypes,
   SHORT_COMBOS,
@@ -31,7 +32,7 @@ import {
   perLevelValue,
   ruleConditionColors,
 } from '@jupjup/core';
-import { createTooltip, perLevelText, PICK_ONE, type ConditionValue, type TooltipLine } from './tooltip';
+import { AT_LEAST, createTooltip, perLevelText, PICK_ONE, type ConditionValue, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -244,8 +245,16 @@ export interface RunewordView {
   patch?: string;
   /** 옵션 (게임 툴팁 문구, 굴림 범위는 variable 조각) */
   options: TooltipLine[];
-  /** 뼈대: 규칙에서 이 룬워드 용도로 적힌 베이스 */
-  bases: { item: string; quality: string; conditions: string[]; full: string; use?: string; note?: string }[];
+  /** 뼈대: 규칙에서 이 룬워드 용도로 적힌 베이스 (같은 베이스는 한 번만) */
+  bases: RunewordBase[];
+}
+
+/** 뼈대 베이스 하나: 규칙마다 필수 한 줄 (선호·메모는 그 베이스를 찾았을 때의 아이템 카드에서) */
+export interface RunewordBase {
+  item: string;
+  quality: string;
+  /** 규칙(펼치기 전 규칙 하나)마다의 필수. picks = 이 중 하나는 있어야 하는 후보 (대표 조합이 이 룬워드 용도가 아닐 때) */
+  rules: { core: ConditionLine[]; picks: ConditionLine[][]; use?: string }[];
 }
 
 export function createFormatter(catalog: Catalog) {
@@ -366,7 +375,7 @@ export function createFormatter(catalog: Catalog) {
     const proc = SKILL_PROC_LABELS[c.stat];
     const skill = c.param !== undefined ? catalog.skill(Number(c.param)) : undefined;
     if (!proc || !skill || c.stat === 'item_charged_skill') return undefined;
-    const level = c.min !== undefined && c.min > 1 ? ` 레벨 ${c.min}+` : '';
+    const level = c.min !== undefined && c.min > 1 ? ` 레벨 ${c.min}${AT_LEAST}` : '';
     const alias = short ? SHORT_LABELS[`${c.stat}/${c.param}`] : undefined;
     if (alias) return `${alias}${c.chance !== undefined ? ` ${c.chance}%` : ''}${level}${colorNote(c, colors)}`;
     const chance = c.chance !== undefined ? ` ${c.chance}% 확률` : '';
@@ -387,7 +396,7 @@ export function createFormatter(catalog: Catalog) {
     const lab = (s: string) => (short ? (SHORT_LABELS[s] ?? t(statLabel(catalog, s), mode)) : t(statLabel(catalog, s), mode));
     if (short) {
       const terms = c.sumStats!.map((s, i) => `${lab(s)}${weightMark(ws[i])}`);
-      return `${terms.join('+')} ${c.min ?? 0}+`;
+      return `${terms.join('+')} ${c.min ?? 0}${AT_LEAST}`;
     }
     const score = (w = 1) => (w >= 1 ? `1당 ${w}점` : `${Math.round(1 / w)}당 1점`);
     const byScore = new Map<string, string[]>();
@@ -443,7 +452,7 @@ export function createFormatter(catalog: Catalog) {
     ].join('');
     if (c.sumStats) {
       const names = c.sumStats.map((s, i) => `${t(statLabel(catalog, s), 'en')}${weightMark(c.sumWeights?.[i])}`);
-      const v = value ? ` ${value.open ? `${value.min}+` : range(value.min, value.max)}` : '';
+      const v = value ? ` ${value.open ? `${value.min}${AT_LEAST}` : range(value.min, value.max)}` : '';
       return `${names.join(' + ')}${v}${tail}`;
     }
     return `${tooltip.conditionText({
@@ -543,7 +552,7 @@ export function createFormatter(catalog: Catalog) {
       : perfect
       ? `${best}${c.max !== undefined && isPercent(c.stat) ? '%' : ''}${short ? '' : ' (으뜸)'}`
       : c.min !== undefined && c.max !== undefined ? range(poisonValue(c.stat, c.min), poisonValue(c.stat, c.max))
-      : c.min !== undefined ? `${poisonValue(c.stat, c.min)}+`
+      : c.min !== undefined ? `${poisonValue(c.stat, c.min)}${AT_LEAST}`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
     return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${colorNote(c, colors)}${tail}${
@@ -583,8 +592,8 @@ export function createFormatter(catalog: Catalog) {
       else out.push({ ...base, unmet });
     }
     if (rule.defense) {
-      const d = `${formatDefense(`${rule.defense.min}+`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
-      const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}+`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
+      const d = `${formatDefense(`${rule.defense.min}${AT_LEAST}`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
+      const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}${AT_LEAST}`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
       out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), game: [mode === 'en' ? d : `방어력 ${rule.defense.min} 이상${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`], unmet: check?.defenseOk === false });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
@@ -662,7 +671,7 @@ export function createFormatter(catalog: Catalog) {
     const resText = sameRes ? tooltip.allResistancesText(officialValue(cs[0]!, true), mode === 'en' ? 'en' : 'ko') : undefined;
     const game = resText ? [`${resText}${resBest !== undefined ? ` (${resBest})` : ''}`] : cs.map((c) => gameCondition(c, mode, colorsOf(c)));
     const weighted = cs.length === 1 && cs[0]!.sumWeights ? cs[0]! : undefined;
-    const score = weighted ? { score: { brief: `합계 ${weighted.min ?? 0}점+`, parts: scoreParts(weighted, mode) } } : {};
+    const score = weighted ? { score: { brief: `합계 ${weighted.min ?? 0}점${AT_LEAST}`, parts: scoreParts(weighted, mode) } } : {};
     const elements = [...new Set(cs.map((c) => (c.sumStats ? (c.sumStats.every((x) => RES.includes(x)) ? ('all' as const) : undefined) : statElement(c.stat))))];
     const element: Element | undefined = elements.length === 1 ? elements[0] : undefined;
     const combo = SHORT_COMBOS.find((x) => x.stats.length === cs.length && x.stats.every((s) => cs.some((c) => c.stat === s)));
@@ -774,24 +783,49 @@ export function createFormatter(catalog: Catalog) {
   /** 룬워드 화면 데이터: 룬·소켓·종류·추가 패치·옵션 + 뼈대(용도에 이 룬워드가 적힌 규칙) */
   function runewordView(rw: RunewordRecord, rules: Rule[], mode: DisplayMode): RunewordView {
     const { allowed, excluded } = runewordTypes(catalog, rw);
-    const bases = runewordBaseRules(rw, rules).map((r) => {
+    const where = (r: Rule) => {
       const names = (r.target.bases ?? []).map((c) => t(catalog.base(c)?.name ?? { ko: c, en: c }, mode));
-      const what = names.length
+      const item = names.length
         ? names.length > 4 ? `${names.slice(0, 3).join('/')} 외 ${names.length - 3}종` : names.join('/')
         : [
             ...(r.target.baseTiers ?? []).map((x) => BASE_TIER_LABEL[x as keyof typeof BASE_TIER_LABEL] ?? x),
             (r.target.types ?? []).map((c) => t(typeLabel(catalog, c), mode) || c).join('/'),
           ].join(' ');
-      const quality = (r.target.qualities ?? []).map((q) => t(QUALITY_LABEL[q]!, mode)).join('/');
-      const conds = ruleConditions(r, mode);
-      return {
-        item: what,
-        quality,
-        conditions: conds.map((c) => c.text),
-        full: conds.map((c) => c.full).join(' + '),
-        ...(r.use ? { use: r.use } : {}),
-        ...(r.note ? { note: r.note } : {}),
-      };
+      return { item, quality: (r.target.qualities ?? []).map((q) => t(QUALITY_LABEL[q]!, mode)).join('/') };
+    };
+    // 펼친 조합들을 베이스별 → 원래 규칙별로 묶는다 (같은 베이스·필수가 조합마다 반복되지 않게)
+    const byBase = new Map<string, { item: string; quality: string; origins: Map<string, Rule[]> }>();
+    for (const r of runewordBaseRules(rw, rules)) {
+      const w = where(r);
+      const key = `${w.item}\n${w.quality}`;
+      const b = byBase.get(key) ?? byBase.set(key, { ...w, origins: new Map() }).get(key)!;
+      const id = originId(r.id);
+      (b.origins.get(id) ?? b.origins.set(id, []).get(id)!).push(r);
+    }
+    const bases = [...byBase.values()].map(({ item, quality, origins }): RunewordBase => {
+      const textOf = (cs: ConditionLine[]) => cs.map((c) => c.text).join(' + ');
+      const lines = [...origins].map(([id, members]) => {
+        const all = members.map((r) => ruleConditions(r, mode));
+        const root = members.findIndex((r) => r.id === id);
+        const use = members[Math.max(root, 0)]!.use;
+        const line = (core: ConditionLine[], picks: ConditionLine[][] = []) => ({ core, picks, ...(use ? { use } : {}) });
+        // 조합 하나뿐이면 그 조합이 그대로 필수
+        if (all.length === 1) return line(all[0]!);
+        // 대표 규칙(필수만)이 있으면 그게 필수(더한 옵션은 선호라 뼈대에 안 씀), 없으면 조합들의 공통 조건이 필수이고 나머지는 이 중 하나
+        if (root >= 0) return line(all[root]!);
+        const core = all[0]!.filter((c) => all.every((x) => x.some((y) => y.text === c.text)));
+        const coreTexts = new Set(core.map((c) => c.text));
+        return line(core, all.map((x) => x.filter((c) => !coreTexts.has(c.text))).filter((x) => x.length));
+      });
+      // 필수가 같은 규칙은 한 줄로: 그중 하나라도 필수만으로 되면 후보는 없음(선호), 아니면 후보를 합친다
+      const merged: typeof lines = [];
+      for (const l of lines) {
+        const same = merged.find((m) => textOf(m.core) === textOf(l.core));
+        if (!same) merged.push({ ...l, picks: [...l.picks] });
+        else if (!same.picks.length || !l.picks.length) same.picks = [];
+        else same.picks.push(...l.picks.filter((d) => !same.picks.some((x) => textOf(x) === textOf(d))));
+      }
+      return { item, quality, rules: merged };
     });
     return {
       key: rw.key,
