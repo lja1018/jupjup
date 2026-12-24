@@ -80,7 +80,7 @@ describe('rule conditions', () => {
 });
 
 describe('condition wording', () => {
-  it('막기 속도는 은어 대신 정식 이름 — 패블은 페이즈 블레이드 (사용자 2026-12-24)', () => {
+  it('막기 속도는 은어 대신 정식 이름으로 (사용자 2026-12-24)', () => {
     expect(fmt.formatCondition({ stat: 'item_fasterblockrate', min: 30, best: 30 }, 'ko', true)).toBe('막기 속도 30');
   });
   it('리콰 is shown like the game text', () => {
