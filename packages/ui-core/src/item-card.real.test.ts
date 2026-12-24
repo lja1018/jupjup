@@ -162,7 +162,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('내 기준이 없는 유니크: 이름 → 베이스 → 요구 레벨 → 옵션, 굴림 수치는 따로 표시', () => {
     const c = first('마라').items[0]!.card!;
-    expect(lines(c, 'unique')).toEqual(['마라의 만화경', '목걸이 · 요구 레벨 67']);
+    expect(lines(c, 'unique')).toEqual(['마라의 만화경', '목걸이 · 렙제 67']);
     expect(lines(c, 'hint')).toEqual([]);
     expect(lines(c, 'text')).toEqual([]);
     const res = c.blocks.flatMap((b) => (b.kind === 'line' && b.line.tone === 'required' && b.line.spans ? [b.line.spans] : []))[0]!;
@@ -171,7 +171,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('내 기준이 있으면 필수와 고정 옵션을 제목으로 구분, 이름은 필수에 되풀이하지 않는다', () => {
     const c = first('유니크 장갑').items[0]!.card!;
-    expect(lines(c, 'unique')).toEqual(['마수', '라이트 건틀릿 · 요구 레벨 23']);
+    expect(lines(c, 'unique')).toEqual(['마수', '라이트 건틀릿 · 렙제 23']);
     expect(lines(c, 'text')).toEqual(expect.arrayContaining(['필수', '고정 옵션']));
     expect(lines(c, 'required').slice(0, 2)).toEqual(['방어력 +30% 이상 증가', '방어력 98 이상 (업그레이드 후)']);
     expect(lines(c, 'required')).not.toContain('마수');
@@ -256,7 +256,7 @@ describe('기본 방어력', () => {
 
   it('세트·유니크: 그 아이템의 표시 방어력을 베이스 이름 바로 아래에', () => {
     const c = card('샤코', 'base:uap:unique:Harlequin Crest');
-    expect(c.blocks.slice(1, 4).map((b) => b.kind === 'line' && b.line.text)).toEqual(['할리퀸 관모', '샤코 · 요구 레벨 62', '방어력: 98~141']);
+    expect(c.blocks.slice(1, 4).map((b) => b.kind === 'line' && b.line.text)).toEqual(['할리퀸 관모', '샤코 · 렙제 62', '방어력: 98~141']);
     expect(defense(card('트랑', "base:xul:set:Trang-Oul's Scales"))).toEqual(['방어력: 857']);
     expect(defense(card('유니크 장갑', 'type:glov:unique'))).toEqual(['방어력: 24~25']);
   });
