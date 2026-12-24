@@ -26,13 +26,14 @@ describe('룬으로 찾은 감정 화면', () => {
     expect(groups[1]!.items).toContainEqual(breath);
   });
 
-  it('룬 옵션: 부위를 앞에 붙여 한 줄씩, 무기 → 투구·갑옷 → 방패. 투구·갑옷과 방패가 같으면 합친다', () => {
-    expect(options('벡스')).toEqual(['무기: 적중당 마나 7% 훔침', '투구·갑옷·방패: 최대 화염 저항 +5%']);
-    expect(options('우움')).toEqual(['무기: 상처 악화 확률 +25%', '투구·갑옷: 모든 저항 +15', '방패: 모든 저항 +22']);
+  it('룬 옵션: 공식 부위 문구를 앞에 붙여 한 줄씩, 무기 → 방어구·투구 → 방패. 방패도 같으면 합친다', () => {
+    expect(options('벡스')).toEqual(['무기: 적중당 마나 7% 훔침', '방어구·투구·방패: 최대 화염 저항 +5%']);
+    expect(options('우움')).toEqual(['무기: 상처 악화 확률 +25%', '방어구·투구: 모든 저항 +15', '방패: 모든 저항 +22']);
     expect(options('엘')[0]).toBe('무기: 명중률 +50, 시야 +1');
-    expect(options('엘', 'en')[0]).toBe('무기: +50 to Attack Rating, +1 to Light Radius');
+    expect(options('엘', 'en')).toEqual(['Weapons: +50 to Attack Rating, +1 to Light Radius', 'Armor, Helms, Shields: +15 Defense, +1 to Light Radius']);
+    expect(options('우움', 'en').map((x) => x.split(':')[0])).toEqual(['Weapons', 'Armor, Helms', 'Shields']);
     const row = screen('엘', 'both').groups[0]!.items[0]!.detail.find((s) => s.role === 'options')!.rows[0]!;
-    expect(row.full).toBe('+50 to Attack Rating, +1 to Light Radius');
+    expect(row.full).toBe('Weapons: +50 to Attack Rating, +1 to Light Radius');
     expect(row.spans![0]).toEqual({ text: '무기: ', tone: 'plain' });
     expect(row.copy).toBeUndefined();
     expect(screen('베르').groups[0]!.items[0]!.detail.find((s) => s.role === 'options')!.rows[0]!.copy).toBe('강타 확률');
