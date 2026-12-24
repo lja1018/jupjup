@@ -54,9 +54,10 @@ function noteTexts({ notes, extras, rooted }: CardSource): string[] {
   return out;
 }
 
-/** 라르주크로 뚫는 소켓은 사용자가 쓰는 말로 짧게: "2소켓 (라주크)". " · 라르주크" 로 이으면 다른 옵션처럼 보인다 (사용자 2026-12-24) */
+/** 라르주크로 뚫는 소켓도 카드에는 "2소켓" 만, 출처는 정확한 명칭에 (사용자 2026-12-24) */
+const fullOf = (c: ConditionLine) => (c.sockets && c.slots?.includes('larzuk') ? `라르주크: ${c.full}` : c.full);
 const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
-  c.game.map((text) => ({ text: `${text}${c.sockets && c.slots?.includes('larzuk') ? ' (라주크)' : ''}`, tone, copy: c.name, full: c.full }));
+  c.game.map((text) => ({ text, tone, copy: c.name, full: fullOf(c) }));
 
 /** 카드 머리: 종류로 찾은 세트·유니크면 그 아이템 이름이 먼저, 아래에 베이스 */
 export interface CardHead {
@@ -95,7 +96,7 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
       const tone = 'preferred';
       if (group.length === 1) return gameLines(group[0]!, tone).map((l) => ({ ...l, text: `${star(group[0]!.popular)}${l.text}` }));
       // 함께 있어야 하는 조합은 나누면 하나만 있어도 되는 것처럼 보여서 한 줄로
-      return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map((c) => c.full).join(' + ') }];
+      return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map(fullOf).join(' + ') }];
     }),
   ];
   const criteria = [...lines.map(lineBlock), ...(picksOne(src) ? [conditionChoices(src.extras)] : [])];
