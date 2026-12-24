@@ -7,11 +7,11 @@ import { appraiseScreen } from './appraise-screen';
 const catalog = bundledCatalog();
 const screen = (query: string, mode: DisplayMode = 'ko') => appraiseScreen(catalog, { query, rules: userRules, notes: [], mode });
 const keys = (q: string) => screen(q).groups.map((g) => g.key);
-const options = (q: string) =>
-  screen(q)
+const options = (q: string, mode: DisplayMode = 'ko') =>
+  screen(q, mode)
     .groups.find((g) => g.kind === 'runes')!
     .items[0]!.detail.filter((s) => s.role === 'options')
-    .map((s) => [s.title, s.note, s.rows.map((r) => r.text)]);
+    .flatMap((s) => s.rows.map((r) => r.text));
 
 describe('룬으로 찾은 감정 화면', () => {
   it('벡스: 룬 → 들어가는 룬워드, 룬워드 항목은 이름으로 찾은 것과 같은 모양', () => {
@@ -26,15 +26,19 @@ describe('룬으로 찾은 감정 화면', () => {
     expect(groups[1]!.items).toContainEqual(breath);
   });
 
-  it('룬 옵션은 무기 → 방어구 순서, 투구·갑옷과 방패가 다르면 나눈다', () => {
-    expect(options('벡스')).toEqual([
-      ['무기에 박았을 때', undefined, ['적중당 마나 7% 훔침']],
-      ['방어구에 박았을 때', '투구·갑옷·방패', ['최대 화염 저항 +5%']],
-    ]);
-    expect(options('우움').map((x) => x[1])).toEqual([undefined, '투구·갑옷', '방패']);
+  it('룬 옵션: 부위를 앞에 붙여 한 줄씩, 무기 → 투구·갑옷 → 방패. 투구·갑옷과 방패가 같으면 합친다', () => {
+    expect(options('벡스')).toEqual(['무기: 적중당 마나 7% 훔침', '투구·갑옷·방패: 최대 화염 저항 +5%']);
+    expect(options('우움')).toEqual(['무기: 상처 악화 확률 +25%', '투구·갑옷: 모든 저항 +15', '방패: 모든 저항 +22']);
+    expect(options('엘')[0]).toBe('무기: 명중률 +50, 시야 +1');
+    expect(options('엘', 'en')[0]).toBe('무기: +50 to Attack Rating, +1 to Light Radius');
+    const row = screen('엘', 'both').groups[0]!.items[0]!.detail.find((s) => s.role === 'options')!.rows[0]!;
+    expect(row.full).toBe('+50 to Attack Rating, +1 to Light Radius');
+    expect(row.spans![0]).toEqual({ text: '무기: ', tone: 'plain' });
+    expect(row.copy).toBeUndefined();
+    expect(screen('베르').groups[0]!.items[0]!.detail.find((s) => s.role === 'options')!.rows[0]!.copy).toBe('강타 확률');
     expect(screen('벡스').groups[0]!.items[0]!.detail.some((s) => s.role === 'notes')).toBe(false);
     // 문구가 비는 룬 없음
-    for (const { code } of catalog.data.runes!) for (const [, note, rows] of options(code)) expect(rows!.length, `${code} ${note}`).toBeGreaterThan(0);
+    for (const { code } of catalog.data.runes!) for (const line of options(code)) expect(line, code).toMatch(/: \S/);
   });
 
   it('ber: 룬이 먼저, 전에 나오던 베이스 결과는 그 뒤에 그대로', () => {

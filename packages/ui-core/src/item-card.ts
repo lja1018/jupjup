@@ -1,7 +1,7 @@
 import type { ItemImage } from '@jupjup/core';
 import { nameTone } from './card-style';
 import type { ConditionLine, ConditionSlot } from './format';
-import type { Card, CardBlock, CardLine, CardTone, Row, Section } from './layout';
+import type { Card, CardBlock, CardLine, CardTone, Row, Section, Span } from './layout';
 import { PICK_ONE } from './tooltip';
 
 /**
@@ -117,11 +117,12 @@ const headLines = ({ names, use, details = [] }: CardHead): CardLine[] => [
 ];
 const tagItems = (r: Row, tone: CardTone): CardLine[] => (r.tags ?? []).map((x) => ({ text: x.text, tone, ...(x.copy ? { copy: x.copy } : {}), ...(x.full ? { full: x.full } : {}) }));
 
-/** 게임 툴팁 줄 → 파란 옵션 줄. 굴림 수치는 흰색. brief = 은어가 있으면 은어로 (정확한 문구는 full) */
+/** 게임 툴팁 줄 → 파란 옵션 줄. 굴림 수치·앞에 붙인 말(룬의 "무기: ", tone 'plain')은 흰색. brief = 은어가 있으면 은어로 (정확한 문구는 full) */
 function optionLine(r: Row, brief = false): CardLine {
   const short = brief ? r.brief : undefined;
   const source = short ?? r.spans;
-  const spans = source?.some((x) => x.tone === 'variable') ? source.map((x) => ({ text: x.text, tone: x.tone === 'variable' ? ('text' as const) : ('required' as const) })) : undefined;
+  const white = (x: Span) => x.tone === 'variable' || x.tone === 'plain';
+  const spans = source?.some(white) ? source.map((x) => ({ text: x.text, tone: white(x) ? ('text' as const) : ('required' as const) })) : undefined;
   const full = short ? [r.text, ...(r.full ? [r.full] : [])].join(' · ') : r.full;
   return { text: short ? short.map((x) => x.text).join('') : r.text, tone: 'required', ...(r.copy ? { copy: r.copy } : {}), ...(full ? { full } : {}), ...(spans ? { spans } : {}) };
 }

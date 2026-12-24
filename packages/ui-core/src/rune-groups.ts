@@ -2,7 +2,7 @@ import { resolveMod, runeName, splitPicks, type Catalog, type DisplayMode, type 
 import type { RuneRecord, RunewordRecord } from '@jupjup/data';
 import { copyName, t } from './format';
 import { emptyCard } from './item-card';
-import type { ResultGroup, ResultItem, Section } from './layout';
+import type { ResultGroup, ResultItem, Row, Span } from './layout';
 import { createTooltip, tooltipRow } from './tooltip';
 
 /**
@@ -35,15 +35,19 @@ export function withRuneGroups(catalog: Catalog, found: RuneSearchResult, others
   function runeItem(rune: RuneRecord): ResultItem {
     const name = catalog.base(rune.code)?.name ?? runeName(catalog, rune.code);
     const count = (catalog.data.runewords ?? []).filter((rw) => rw.runes.includes(rune.code)).length;
-    const options = (title: string, note: string | undefined, mods: RuneRecord['armorMods']): Section => ({
-      role: 'options',
-      title,
-      ...(note ? { note } : {}),
-      look: 'tooltip',
-      rows: tooltip.optionLines(splitPicks(mods.map((m) => resolveMod(catalog, m))), mode).map(tooltipRow),
-    });
-    const armor = '방어구에 박았을 때';
+    /** 부위 하나 = 한 줄 ("무기: 명중률 +50, 시야 +1"). 게임 툴팁처럼 부위를 앞에, 옵션은 쉼표로 잇는다 (사용자 2026-12-24) */
+    const partRow = (part: string, mods: RuneRecord['armorMods']): Row => {
+      const lines = tooltip.optionLines(splitPicks(mods.map((m) => resolveMod(catalog, m))), mode).map(tooltipRow);
+      const label = `${part}: `;
+      const spans: Span[] = [{ text: label, tone: 'plain' }, ...lines.flatMap((l, i) => [...(i ? [{ text: ', ' }] : []), ...(l.spans ?? [{ text: l.text }])])];
+      const full = lines.some((l) => l.full) ? lines.map((l) => l.full ?? l.text).join(', ') : undefined;
+      // 누르면 복사: 옵션이 하나일 때만 그 옵션명 (여럿을 이으면 무엇을 복사할지 정할 수 없다)
+      const copy = lines.length === 1 ? lines[0]!.copy : undefined;
+      return { text: label + lines.map((l) => l.text).join(', '), spans, ...(full ? { full } : {}), ...(copy ? { copy } : {}) };
+    };
     const same = JSON.stringify(rune.armorMods) === JSON.stringify(rune.shieldMods);
+    // 게임 툴팁과 같은 순서: 무기 → 투구·갑옷 → 방패
+    const rows = [partRow('무기', rune.weaponMods), ...(same ? [partRow('투구·갑옷·방패', rune.armorMods)] : [partRow('투구·갑옷', rune.armorMods), partRow('방패', rune.shieldMods)])];
     return {
       key: rune.code,
       title: t(name, mode),
@@ -51,9 +55,7 @@ export function withRuneGroups(catalog: Catalog, found: RuneSearchResult, others
       accessories: [{ text: `룬워드 ${count}개`, tone: 'muted' }],
       detail: [
         { role: 'name', rows: [{ text: '룬', value: t(name, mode), copy: copyName(name, mode) }] },
-        // 게임 툴팁과 같은 순서: 무기 → 투구·갑옷 → 방패
-        options('무기에 박았을 때', undefined, rune.weaponMods),
-        ...(same ? [options(armor, '투구·갑옷·방패', rune.armorMods)] : [options(armor, '투구·갑옷', rune.armorMods), options(armor, '방패', rune.shieldMods)]),
+        { role: 'options', look: 'tooltip', rows },
       ],
       actions: [{ id: 'copy', label: '룬 이름 복사', payload: copyName(name, mode) }],
     };
