@@ -274,6 +274,11 @@ describe('상위 종류 이름으로 검색', () => {
     expect(ruleIds(q)).toEqual(expect.arrayContaining(['팔라딘 방패', '부두 머리', '마도서'].flatMap(ruleIds)));
     expect(ruleIds(q)).toContain('type:shie:magic/magic-shield-4os~1.1');
   });
+  it('네크 방패·물병 = 부두 머리, 방패 검색 순서는 그대로', () => {
+    const titles = (q: string) => screen(q).groups.map((g) => g.header.title);
+    for (const q of ['네크 방패', '네크방패', '물병']) expect(titles(q)[0], q).toBe('부두 머리 · 매직');
+    expect(titles('매직 방패')).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+  });
   it('등급 + 방패: 그 등급만', () => {
     // 약어(쉴드)는 이름이 맞는 베이스(스몰 쉴드…)가 전처럼 뒤에 붙는다
     for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
