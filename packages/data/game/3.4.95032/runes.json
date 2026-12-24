@@ -1,6 +1,18 @@
 [
   {
     "code": "r01",
+    "weaponMods": [
+      {
+        "property": "light",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "att",
+        "min": 50,
+        "max": 50
+      }
+    ],
     "armorMods": [
       {
         "property": "light",
@@ -28,6 +40,18 @@
   },
   {
     "code": "r02",
+    "weaponMods": [
+      {
+        "property": "att-undead",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "dmg-undead",
+        "min": 75,
+        "max": 75
+      }
+    ],
     "armorMods": [
       {
         "property": "stamdrain",
@@ -45,6 +69,13 @@
   },
   {
     "code": "r03",
+    "weaponMods": [
+      {
+        "property": "mana-kill",
+        "min": 2,
+        "max": 2
+      }
+    ],
     "armorMods": [
       {
         "property": "mana-kill",
@@ -62,6 +93,13 @@
   },
   {
     "code": "r04",
+    "weaponMods": [
+      {
+        "property": "knock",
+        "min": 1,
+        "max": 1
+      }
+    ],
     "armorMods": [
       {
         "property": "ac-miss",
@@ -79,6 +117,13 @@
   },
   {
     "code": "r05",
+    "weaponMods": [
+      {
+        "property": "reduce-ac",
+        "min": 25,
+        "max": 25
+      }
+    ],
     "armorMods": [
       {
         "property": "regen-mana",
@@ -96,6 +141,13 @@
   },
   {
     "code": "r06",
+    "weaponMods": [
+      {
+        "property": "dmg-max",
+        "min": 9,
+        "max": 9
+      }
+    ],
     "armorMods": [
       {
         "property": "dmg-to-mana",
@@ -113,6 +165,14 @@
   },
   {
     "code": "r07",
+    "weaponMods": [
+      {
+        "property": "dmg-pois",
+        "min": 154,
+        "max": 154,
+        "param": "125"
+      }
+    ],
     "armorMods": [
       {
         "property": "res-pois",
@@ -130,6 +190,13 @@
   },
   {
     "code": "r08",
+    "weaponMods": [
+      {
+        "property": "dmg-fire",
+        "min": 5,
+        "max": 30
+      }
+    ],
     "armorMods": [
       {
         "property": "res-fire",
@@ -147,6 +214,13 @@
   },
   {
     "code": "r09",
+    "weaponMods": [
+      {
+        "property": "dmg-ltng",
+        "min": 1,
+        "max": 50
+      }
+    ],
     "armorMods": [
       {
         "property": "res-ltng",
@@ -164,6 +238,14 @@
   },
   {
     "code": "r10",
+    "weaponMods": [
+      {
+        "property": "dmg-cold",
+        "min": 3,
+        "max": 14,
+        "param": "75"
+      }
+    ],
     "armorMods": [
       {
         "property": "res-cold",
@@ -181,6 +263,13 @@
   },
   {
     "code": "r11",
+    "weaponMods": [
+      {
+        "property": "lifesteal",
+        "min": 7,
+        "max": 7
+      }
+    ],
     "armorMods": [
       {
         "property": "thorns",
@@ -198,6 +287,13 @@
   },
   {
     "code": "r12",
+    "weaponMods": [
+      {
+        "property": "dmg-min",
+        "min": 9,
+        "max": 9
+      }
+    ],
     "armorMods": [
       {
         "property": "red-dmg",
@@ -215,6 +311,13 @@
   },
   {
     "code": "r13",
+    "weaponMods": [
+      {
+        "property": "swing2",
+        "min": 20,
+        "max": 20
+      }
+    ],
     "armorMods": [
       {
         "property": "balance2",
@@ -232,6 +335,13 @@
   },
   {
     "code": "r14",
+    "weaponMods": [
+      {
+        "property": "howl",
+        "min": 32,
+        "max": 32
+      }
+    ],
     "armorMods": [
       {
         "property": "regen",
@@ -249,6 +359,13 @@
   },
   {
     "code": "r15",
+    "weaponMods": [
+      {
+        "property": "ease",
+        "min": -20,
+        "max": -20
+      }
+    ],
     "armorMods": [
       {
         "property": "ease",
@@ -266,6 +383,13 @@
   },
   {
     "code": "r16",
+    "weaponMods": [
+      {
+        "property": "vit",
+        "min": 10,
+        "max": 10
+      }
+    ],
     "armorMods": [
       {
         "property": "vit",
@@ -283,6 +407,13 @@
   },
   {
     "code": "r17",
+    "weaponMods": [
+      {
+        "property": "enr",
+        "min": 10,
+        "max": 10
+      }
+    ],
     "armorMods": [
       {
         "property": "enr",
@@ -300,6 +431,13 @@
   },
   {
     "code": "r18",
+    "weaponMods": [
+      {
+        "property": "dex",
+        "min": 10,
+        "max": 10
+      }
+    ],
     "armorMods": [
       {
         "property": "dex",
@@ -317,6 +455,13 @@
   },
   {
     "code": "r19",
+    "weaponMods": [
+      {
+        "property": "str",
+        "min": 10,
+        "max": 10
+      }
+    ],
     "armorMods": [
       {
         "property": "str",
@@ -334,6 +479,13 @@
   },
   {
     "code": "r20",
+    "weaponMods": [
+      {
+        "property": "gold%",
+        "min": 75,
+        "max": 75
+      }
+    ],
     "armorMods": [
       {
         "property": "gold%",
@@ -351,6 +503,18 @@
   },
   {
     "code": "r21",
+    "weaponMods": [
+      {
+        "property": "att-demon",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "dmg-demon",
+        "min": 75,
+        "max": 75
+      }
+    ],
     "armorMods": [
       {
         "property": "ac%",
@@ -368,6 +532,13 @@
   },
   {
     "code": "r22",
+    "weaponMods": [
+      {
+        "property": "openwounds",
+        "min": 25,
+        "max": 25
+      }
+    ],
     "armorMods": [
       {
         "property": "res-all",
@@ -385,6 +556,13 @@
   },
   {
     "code": "r23",
+    "weaponMods": [
+      {
+        "property": "noheal",
+        "min": 1,
+        "max": 1
+      }
+    ],
     "armorMods": [
       {
         "property": "red-mag",
@@ -402,6 +580,13 @@
   },
   {
     "code": "r24",
+    "weaponMods": [
+      {
+        "property": "mag%",
+        "min": 30,
+        "max": 30
+      }
+    ],
     "armorMods": [
       {
         "property": "mag%",
@@ -419,6 +604,13 @@
   },
   {
     "code": "r25",
+    "weaponMods": [
+      {
+        "property": "att%",
+        "min": 20,
+        "max": 20
+      }
+    ],
     "armorMods": [
       {
         "property": "res-pois-max",
@@ -436,6 +628,13 @@
   },
   {
     "code": "r26",
+    "weaponMods": [
+      {
+        "property": "manasteal",
+        "min": 7,
+        "max": 7
+      }
+    ],
     "armorMods": [
       {
         "property": "res-fire-max",
@@ -453,6 +652,13 @@
   },
   {
     "code": "r27",
+    "weaponMods": [
+      {
+        "property": "dmg%",
+        "min": 50,
+        "max": 50
+      }
+    ],
     "armorMods": [
       {
         "property": "res-cold-max",
@@ -470,6 +676,13 @@
   },
   {
     "code": "r28",
+    "weaponMods": [
+      {
+        "property": "deadly",
+        "min": 20,
+        "max": 20
+      }
+    ],
     "armorMods": [
       {
         "property": "res-ltng-max",
@@ -487,6 +700,13 @@
   },
   {
     "code": "r29",
+    "weaponMods": [
+      {
+        "property": "stupidity",
+        "min": 1,
+        "max": 1
+      }
+    ],
     "armorMods": [
       {
         "property": "mana%",
@@ -504,6 +724,13 @@
   },
   {
     "code": "r30",
+    "weaponMods": [
+      {
+        "property": "crush",
+        "min": 20,
+        "max": 20
+      }
+    ],
     "armorMods": [
       {
         "property": "red-dmg%",
@@ -521,6 +748,13 @@
   },
   {
     "code": "r31",
+    "weaponMods": [
+      {
+        "property": "ignore-ac",
+        "min": 1,
+        "max": 1
+      }
+    ],
     "armorMods": [
       {
         "property": "hp%",
@@ -538,6 +772,13 @@
   },
   {
     "code": "r32",
+    "weaponMods": [
+      {
+        "property": "freeze",
+        "min": 3,
+        "max": 3
+      }
+    ],
     "armorMods": [
       {
         "property": "nofreeze",
@@ -555,6 +796,13 @@
   },
   {
     "code": "r33",
+    "weaponMods": [
+      {
+        "property": "indestruct",
+        "min": 1,
+        "max": 1
+      }
+    ],
     "armorMods": [
       {
         "property": "indestruct",

@@ -281,9 +281,19 @@ export interface UniqueItemRecord {
    * 세트 아이템 부분 보너스 (SetItems aprop{n}a/b): 같은 세트 items 개 착용 시 붙는 옵션.
    * 여기에 방어 % 가 있으면 방어력은 베이스 최대 + 1 고정 (사용자 확인 2026-12-11, 예: 불멸왕의 영혼집 601 + 400 = 1001)
    */
-  setBonus?: { items: number; mods: AffixModRecord[] }[];
+  setBonus?: { items: number; /** 개수가 아니라 이 아이템(key)을 함께 착용했을 때 (add func 1 — 시버브의 방패뿐) */ with?: string; mods: AffixModRecord[] }[];
   firstLadderSeason?: number;
   lastLadderSeason?: number;
+}
+
+/** game/<patch>/sets.json — Sets.txt (세트 전체 보너스) */
+export interface SetRecord {
+  /** index 열 = UniqueItemRecord.setKey */
+  key: string;
+  /** 같은 세트를 items 개 착용하면 붙는 옵션 (PCode{n}a/b) */
+  partial: { items: number; mods: AffixModRecord[] }[];
+  /** 전부 착용하면 붙는 옵션 (FCode1~8) */
+  full: AffixModRecord[];
 }
 
 /** game/<patch>/runewords.json — Runes.txt (완성된 룬워드만) */
@@ -307,6 +317,8 @@ export interface RunewordRecord {
 export interface RuneRecord {
   /** misc 코드 (r01…) */
   code: string;
+  /** weaponMod — 무기에 박았을 때 */
+  weaponMods: AffixModRecord[];
   /** helmMod — 투구·갑옷에 박았을 때 */
   armorMods: AffixModRecord[];
   /** shieldMod — 방패에 박았을 때 */
@@ -433,6 +445,7 @@ export interface Dataset {
   itemSkills: ItemSkillRecord[];
   skillTabs: SkillTabRecord[];
   uniques: UniqueItemRecord[];
+  sets: SetRecord[];
   runewords: RunewordRecord[];
   runes: RuneRecord[];
   crafts: CraftRecipeRecord[];
@@ -455,6 +468,7 @@ export const DATASET_FILES = {
   itemSkills: 'item-skills.json',
   skillTabs: 'skill-tabs.json',
   uniques: 'uniques.json',
+  sets: 'sets.json',
   runewords: 'runewords.json',
   runes: 'runes.json',
   crafts: 'crafts.json',

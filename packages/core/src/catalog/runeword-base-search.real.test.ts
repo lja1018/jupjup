@@ -70,6 +70,48 @@ describe('룬워드 + 베이스 검색', () => {
   });
 });
 
+describe('붙여 쓴 룬워드 + 베이스', () => {
+  it('띄어 쓴 것과 같은 결과 (순서·정식 이름·이름 앞부분·등급·에테)', () => {
+    for (const q of ['수수아칸', '아칸수수', '수수께끼아콘플레이트', '수수께아칸', '에테수수아칸', '수수아칸?']) {
+      expect(shape(q), q).toEqual(ENIGMA_ARCHON);
+      expect(runewords(q), q).toEqual(['Enigma']);
+    }
+    for (const [glued, spaced] of [['콜블죽숨', '콜블 죽숨'], ['인내세크', '인내 세크'], ['스피릿모너크', '스피릿 모너크'], ['상급수수아칸', '상급 수수 아칸']] as const) {
+      expect(shape(glued), glued).toEqual(shape(spaced));
+      expect(runewords(glued), glued).toEqual(runewords(spaced));
+    }
+  });
+
+  it('규칙 없음 · 만들 수 없음 안내도 띄어 쓴 것과 같음', () => {
+    expect(shape('인내콜블')).toEqual([['7gd', 'normal', []]]);
+    expect(miss('수수모너크')).toEqual(miss('수수 모너크'));
+  });
+
+  it('붙여 쓴 것은 이름이 정확할 때만 (초성·이름 일부만 맞은 베이스는 나누지 않음)', () => {
+    for (const q of ['ㅅㅅㄲㄲ아칸', '수수아콘', '수아칸', '수수께기아칸']) expect(search(q).notFound, q).toBe(true);
+  });
+});
+
+describe('룬워드 + 베이스 + 조건', () => {
+  const SORROW_COLOSSUS = [
+    ['7gd', 'normal', ['normal-colossus-blade-5os']],
+    ['7gd', 'superior', ['superior-colossus-blade-5os-ed15']],
+  ];
+  it('소켓 수를 함께 쓰면 그 조건에 맞는 룬워드 규칙만 (순서·띄어 쓰기 무관)', () => {
+    for (const q of ['콜블 5솟 슬픔', '슬픔 콜블 5솟', '5솟 슬픔 콜블', '콜블 5 솟 슬픔', '콜블5솟슬픔', '슬픔콜블 5솟']) {
+      expect(shape(q), q).toEqual(SORROW_COLOSSUS);
+      expect(runewords(q), q).toEqual(['Grief']);
+    }
+  });
+  it('조건이 안 맞으면 조건 안내 (룬워드 이름도 조건으로)', () => {
+    const r = search('콜블 4솟 슬픔');
+    expect(r.notFound).toBe(false);
+    expect(r.quick.groups).toEqual([]);
+    expect(r.quick.items.map((i) => i.code)).toEqual(['7gd']);
+    expect(r.quick.combined).toEqual({ conditions: ['슬픔', '4솟'] });
+  });
+});
+
 describe('전부터 결과가 있던 검색어는 그대로', () => {
   it('다른 검색의 결과를 쓴다', () => {
     for (const q of ['스피릿 방패', '에니그마 갑옷', '인피 폴암', '수수 갑옷', '갑옷 수수', '쌍패 모너크', '콜블 6솟', '수수', '인내', '아칸', '모너크', '레어 쌍패 모너크', '블러드 벨트', '드림 스피리트']) {

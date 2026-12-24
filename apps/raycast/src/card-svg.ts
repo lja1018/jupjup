@@ -13,16 +13,21 @@ const BORDER = '#3d3d3d';
 /** 카드 테두리보다 밝게 — 어느 옵션까지 한 묶음인지 먼저 보이게 */
 const CHOICE_BORDER = '#6b6b6b';
 
-const SIZE = 21;
+/** 상세 칸에 스크롤 없이 보이는 높이가 370 쯤이라 글자·줄 간격을 줄였다 (사용자 2026-12-24) */
+const SIZE = 18;
 const HINT_SIZE = 16;
-const LINE = 30;
+const LINE = 24;
 const SPACING = 0.3;
 /** 상자 안 여백. 글자가 위로 떠 보여서 위를 더 크게 */
 const PAD = { x: 18, top: 11, bottom: 9 };
 const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있는 큰 표 (폭이 모자라 줄여 그리므로 덜 줄게) */ dense: 14 };
 const FOOTER = { top: 5, bottom: 2 };
-/** 아이템 그림 위아래 여백 */
-const IMAGE = { top: 3, bottom: 8 };
+/** 아이템 그림 위아래 여백, beside = 오른쪽 이름과의 사이 */
+const IMAGE = { top: 3, bottom: 8, beside: 14 };
+/** 세트 보너스: 선 위아래 여백, 작은 글자 */
+const SMALL = { size: 16, line: 21, above: 6, top: 4 };
+/** gap 조각의 높이 */
+const GAP = 12;
 /** '다음 중 하나' 상자: 제목은 위 테두리 가운데에 걸친다. out = 글자 영역보다 바깥으로 나가는 폭 */
 const CHOICE = { margin: 5, title: 22, bottom: 5, out: 8, size: 16 };
 /** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
@@ -121,7 +126,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   const room = Math.max(width - 2 * PAD.x - 2, tableWidth);
 
   const body: string[] = [];
-  const placed: { text: string; tone: CardTone; top: number; size: number; colors?: string[] }[] = [];
+  const placed: { text: string; tone: CardTone; top: number; size: number; line?: number; /** 가운데에서 떨어진 왼쪽 끝 (없으면 가운데 맞춤) */ left?: number; colors?: string[] }[] = [];
   let y = PAD.top;
   let inner = tableWidth;
   const center = (text: string, tone: CardTone, colors?: string[]) => {
@@ -141,33 +146,51 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
         const href = imageUri?.(x);
         return href ? [{ href, ...imageSize(x) }] : [];
       });
-      if (!row.length) continue;
+      if (!row.length) {
+        for (const l of b.beside ?? []) colored(l, room).forEach((x) => center(x.text, l.tone, x.colors));
+        continue;
+      }
       y += IMAGE.top;
       const rowWidth = row.reduce((w, x) => w + x.width + IMAGE_GAP, -IMAGE_GAP);
-      let left = -rowWidth / 2;
+      const beside = (b.beside ?? []).flatMap((l) => colored(l, room - rowWidth - IMAGE.beside).map((x) => ({ ...x, tone: l.tone })));
+      const total = rowWidth + (beside.length ? IMAGE.beside + Math.max(...beside.map((x) => widthOf(x.text))) : 0);
+      const imageHeight = Math.max(...row.map((x) => x.height));
+      const height = Math.max(imageHeight, beside.length * LINE);
+      beside.forEach((x, i) => placed.push({ ...x, top: y + (height - beside.length * LINE) / 2 + i * LINE, size: SIZE, left: -total / 2 + rowWidth + IMAGE.beside }));
+      let left = -total / 2;
       for (const x of row) {
-        images.push({ ...x, left, top: y, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) });
+        images.push({ ...x, left, top: y + (height - imageHeight) / 2, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) });
         left += x.width + IMAGE_GAP;
       }
-      inner = Math.max(inner, rowWidth);
-      y += Math.max(...row.map((x) => x.height)) + IMAGE.bottom;
+      inner = Math.max(inner, total);
+      y += height + IMAGE.bottom;
     } else if (b.kind === 'line') {
-      // 조각마다 색이 다르면 나눈 줄의 글자에 원래 색을 다시 붙인다 (줄을 나누며 빠지는 것은 공백뿐)
-      const chars = b.line.spans?.flatMap((s) => [...s.text].filter((c) => c !== ' ').map(() => COLOR[s.tone]));
-      let at = 0;
-      for (const text of wrap(b.line.text.split(' '), room)) center(text, b.line.tone, chars && [...text].map((c) => (c === ' ' ? COLOR[b.line.tone] : chars[at++]!)));
+      for (const x of colored(b.line, room)) center(x.text, b.line.tone, x.colors);
     } else if (b.kind === 'flow') flowLines(b.items, tableWidth ? Math.max(Math.min(room, tableWidth), 280) : room, b.sep ?? ', ').forEach((l) => center(l.text, b.items[0]!.tone, l.colors));
     else if (b.kind === 'choice') {
       const top = y + CHOICE.margin;
       y = top + CHOICE.title;
       inner = Math.max(inner, widthOf(b.title, CHOICE.size) + 40);
-      // 줄 끝에도 쉼표를 남겨 다음 줄로 이어지는 것이 보이게
-      const rows = flowLines(b.items, room - widthOf(','), ', ');
-      rows.forEach((l, i) => (i < rows.length - 1 ? center(`${l.text},`, b.items[0]!.tone, [...l.colors, COLOR[b.items[0]!.tone]]) : center(l.text, b.items[0]!.tone, l.colors)));
+      const flow = (items: CardLine[]) => flowLines(items, room - widthOf(','), ', ').forEach((l) => center(l.text, items[0]!.tone, l.colors));
+      flow(b.items);
+      for (const { label, items } of b.groups ?? [])
+        flow(items.map((x, i) => (i ? x : { ...x, text: `${label}: ${x.text}`, spans: [{ text: `${label}: `, tone: 'text' }, ...(x.spans ?? [{ text: x.text, tone: x.tone }])] })));
       y += CHOICE.bottom;
       choices.push({ title: b.title, top: top + CHOICE.title / 2, bottom: y });
       y += CHOICE.margin;
-    } else if (b.kind === 'notes') {
+    } else if (b.kind === 'small') {
+      y += SMALL.above;
+      rules.push(y);
+      y += 1 + SMALL.top;
+      for (const { items, sep = ', ' } of b.rows) {
+        for (const l of flowLines(items, room - widthOf(sep.trimEnd(), SMALL.size), sep, SMALL.size)) {
+          placed.push({ text: l.text, tone: items[0]!.tone, top: y, size: SMALL.size, line: SMALL.line, colors: l.colors });
+          inner = Math.max(inner, widthOf(l.text, SMALL.size));
+          y += SMALL.line;
+        }
+      }
+    } else if (b.kind === 'gap') y += GAP;
+    else if (b.kind === 'notes') {
       if (y > PAD.top) {
         y += PAD.bottom;
         rules.push(y);
@@ -196,8 +219,31 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
     y += 1 + FOOTER.top + LINE + FOOTER.bottom;
   }
 
+  /** 한 줄 → 폭에 맞춰 나눈 줄들. " · " 로 이은 정보는 되도록 그 자리에서 나누고, 조각마다 색이 다르면 나눈 글자에 원래 색을 다시 붙인다 */
+  function colored({ text, tone, spans }: CardLine, max: number): { text: string; colors?: string[] }[] {
+    // 수치와 내 기준("80~98 (98↑)")은 떨어지지 않게
+    const glued = text.replace(/(?<=\d) (?=\(\d)/g, '\u00a0');
+    const parts = widthOf(glued) > max ? glued.split(' · ') : [glued];
+    const rows = parts.reduce<string[]>((out, part) => {
+      const last = out.at(-1);
+      if (last !== undefined && widthOf(`${last} · ${part}`) <= max) return [...out.slice(0, -1), `${last} · ${part}`];
+      return [...out, ...wrap(part.split(' '), max)];
+    }, []).map((x) => x.replaceAll('\u00a0', ' '));
+    if (!spans) return rows.map((x) => ({ text: x }));
+    const chars = spans.flatMap((s) => [...s.text].map((char) => ({ char, color: COLOR[s.tone] })));
+    let at = 0;
+    return rows.map((x) => ({
+      text: x,
+      colors: [...x].map((c) => {
+        // 줄을 나누며 빠진 공백·가운뎃점은 건너뛴다
+        while (chars[at]!.char !== c) at++;
+        return chars[at++]!.color;
+      }),
+    }));
+  }
+
   /** 이어 쓰는 목록: 항목 중간에서 줄을 나누지 않는다 */
-  function flowLines(items: CardLine[], max: number, sep: string): { text: string; colors: string[] }[] {
+  function flowLines(items: CardLine[], max: number, sep: string, size = SIZE): { text: string; colors: string[] }[] {
     const out: { text: string; colors: string[] }[] = [];
     const paint = (text: string, tone: CardTone) => [...text].map(() => COLOR[tone]);
     for (const { text, tone, spans = [{ text, tone }] } of items) {
@@ -207,10 +253,10 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
         last!.text += more;
         last!.colors.push(...moreColors);
       };
-      if (last && widthOf(`${last.text}${sep}${text}`) <= max) add(sep + text, [...paint(sep, tone), ...colors]);
+      if (last && widthOf(`${last.text}${sep}${text}`, size) <= max) add(sep + text, [...paint(sep, tone), ...colors]);
       else {
-        // 재료의 "+" 는 줄이 바뀌어도 이어지는 것이 보이게 남긴다
-        if (last && sep.trim() === '+') add(' +', paint(' +', tone));
+        // 줄이 바뀌어도 이어지는 것이 보이게 쉼표·"+" 를 남긴다
+        if (last) add(sep.trimEnd(), paint(sep.trimEnd(), tone));
         out.push({ text, colors });
       }
     }
@@ -229,7 +275,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
     );
   }
   for (const i of images) body.push(`<image x='${round(canvas / 2 + i.left)}' y='${i.top}' width='${i.width}' height='${i.height}'${i.opacity ? ` opacity='${i.opacity}'` : ''} href='${i.href}'/>`);
-  for (const p of placed) body.push(draw(p.text, (canvas - widthOf(p.text, p.size)) / 2, p.top, p.colors ?? COLOR[p.tone], p.size));
+  for (const p of placed) body.push(draw(p.text, p.left === undefined ? (canvas - widthOf(p.text, p.size)) / 2 : canvas / 2 + p.left, p.top, p.colors ?? COLOR[p.tone], p.size, p.line));
   for (const { table, top } of tablesAt) {
     const x0 = (canvas - table.width) / 2;
     table.rows.forEach((r, i) => r.forEach((c, j) => c.text && body.push(draw(c.text, x0 + table.starts[j]!, top + i * LINE, COLOR[c.tone]))));

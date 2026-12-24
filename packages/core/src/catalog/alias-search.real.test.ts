@@ -108,6 +108,7 @@ describe('기존 검색은 그대로', () => {
   it('종류·별칭 이름과 똑같은 검색어에는 줄임말 결과가 섞이지 않는다', () => {
     for (const q of ['벨트', '장갑', '부츠', '클러', '뚜껑', '주얼', '반지']) {
       const codes = new Set(Object.keys(TYPE_LABELS_KO).filter((c) => TYPE_LABELS_KO[c] === q || TYPE_ALIASES[c]?.includes(q)));
+      for (const i of splitTypes(catalog, pickItems(catalog, q))) if (i.kind === 'type') codes.add(i.code); // 뚜껑 → 바바리안 투구·써클릿 …
       // 같은 이름의 베이스와 그 유니크(벨트 → 밤연기)는 줄임말 결과가 아니다
       expect(search(q).groups.every((g) => codes.has(g.item.code) || g.item.label.ko === q || (g.unique && g.unique.baseCode === pickItems(catalog, q).find((i) => i.kind === 'base')?.code)), q).toBe(true);
     }

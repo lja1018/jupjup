@@ -1,0 +1,1996 @@
+[
+  {
+    "key": "Civerb's Vestments",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-fire",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "str",
+        "min": 15,
+        "max": 15,
+        "param": "0"
+      },
+      {
+        "property": "dmg-undead",
+        "min": 200,
+        "max": 200,
+        "param": "0"
+      },
+      {
+        "property": "res-ltng",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      },
+      {
+        "property": "att%",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      },
+      {
+        "property": "ac",
+        "min": 50,
+        "max": 50
+      }
+    ]
+  },
+  {
+    "key": "Hsarus' Defense",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "thorns",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "dmg-max",
+        "min": 5,
+        "max": 5,
+        "param": "0"
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1,
+        "param": "0"
+      },
+      {
+        "property": "res-ltng",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Cleglaw's Brace",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "ac",
+        "min": 50,
+        "max": 50,
+        "param": "0"
+      },
+      {
+        "property": "manasteal",
+        "min": 6,
+        "max": 6,
+        "param": "0"
+      },
+      {
+        "property": "crush",
+        "min": 35,
+        "max": 35,
+        "param": "0"
+      },
+      {
+        "property": "swing2",
+        "min": 20,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "key": "Iratha's Finery",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "move2",
+            "min": 20,
+            "max": 20
+          },
+          {
+            "property": "pierce",
+            "min": 24,
+            "max": 24
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 20,
+        "max": 20,
+        "param": "0"
+      },
+      {
+        "property": "res-fire-max",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "res-cold-max",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "res-ltng-max",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "res-pois-max",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "dex",
+        "min": 15,
+        "max": 15,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Isenhart's Armory",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "str",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "lifesteal",
+        "min": 5,
+        "max": 5,
+        "param": "0"
+      },
+      {
+        "property": "res-all",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "att%",
+        "min": 35,
+        "max": 35,
+        "param": "0"
+      },
+      {
+        "property": "block",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "move2",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "balance1",
+        "min": 25,
+        "max": 25
+      }
+    ]
+  },
+  {
+    "key": "Vidala's Rig",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 75,
+            "max": 75
+          },
+          {
+            "property": "manasteal",
+            "min": 7,
+            "max": 7
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "dmg-cold/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "12"
+      },
+      {
+        "property": "freeze",
+        "min": 1,
+        "max": 1,
+        "param": "0"
+      },
+      {
+        "property": "pierce",
+        "min": 50,
+        "max": 50,
+        "param": "0"
+      },
+      {
+        "property": "str",
+        "min": 10,
+        "max": 10
+      }
+    ]
+  },
+  {
+    "key": "Milabrega's Regalia",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 75,
+            "max": 75
+          },
+          {
+            "property": "dmg-ltng/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "16"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "att",
+            "min": 125,
+            "max": 125
+          },
+          {
+            "property": "nofreeze",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "lifesteal",
+        "min": 8,
+        "max": 8,
+        "param": "0"
+      },
+      {
+        "property": "pal",
+        "min": 2,
+        "max": 2,
+        "param": "0"
+      },
+      {
+        "property": "manasteal",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "res-pois",
+        "min": 15,
+        "max": 15,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Cathan's Traps",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg-fire",
+            "min": 15,
+            "max": 20
+          },
+          {
+            "property": "regen-mana",
+            "min": 16,
+            "max": 16
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "res-ltng",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "att",
+        "min": 60,
+        "max": 60,
+        "param": "0"
+      },
+      {
+        "property": "red-mag",
+        "min": 3,
+        "max": 3,
+        "param": "0"
+      },
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      },
+      {
+        "property": "cast1",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "mana",
+        "min": 20,
+        "max": 20,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Tancred's Battlegear",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg-ltng",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "gold%",
+        "min": 75,
+        "max": 75,
+        "param": "0"
+      },
+      {
+        "property": "res-all",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "slow",
+        "min": 35,
+        "max": 35,
+        "param": "0"
+      },
+      {
+        "property": "manasteal",
+        "min": 5,
+        "max": 5,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Sigon's Complete Steel",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-fire",
+        "min": 12,
+        "max": 12,
+        "param": "0"
+      },
+      {
+        "property": "thorns",
+        "min": 12,
+        "max": 12,
+        "param": "0"
+      },
+      {
+        "property": "red-dmg",
+        "min": 7,
+        "max": 7,
+        "param": "0"
+      },
+      {
+        "property": "fire-max",
+        "min": 24,
+        "max": 24,
+        "param": "0"
+      },
+      {
+        "property": "mana",
+        "min": 20,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "key": "Infernal Tools",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg-pois",
+            "min": 25,
+            "max": 25,
+            "param": "80"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "att%",
+        "min": 20,
+        "max": 20,
+        "param": "0"
+      },
+      {
+        "property": "nec",
+        "min": 1,
+        "max": 1,
+        "param": "0"
+      },
+      {
+        "property": "openwounds",
+        "min": 20,
+        "max": 20,
+        "param": "0"
+      },
+      {
+        "property": "manasteal",
+        "min": 6,
+        "max": 6
+      },
+      {
+        "property": "mana%",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "key": "Berserker's Garb",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "hp",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-pois-len",
+        "min": 75,
+        "max": 75,
+        "param": "0"
+      },
+      {
+        "property": "pois-min",
+        "min": 16,
+        "max": 16,
+        "param": "0"
+      },
+      {
+        "property": "pois-max",
+        "min": 32,
+        "max": 32,
+        "param": "0"
+      },
+      {
+        "property": "pois-len",
+        "min": 75,
+        "max": 75,
+        "param": "0"
+      },
+      {
+        "property": "ac",
+        "min": 75,
+        "max": 75
+      }
+    ]
+  },
+  {
+    "key": "Death's Disguise",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 8,
+            "max": 8
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "att%",
+        "min": 40,
+        "max": 40,
+        "param": "0"
+      },
+      {
+        "property": "dmg-min",
+        "min": 10,
+        "max": 10,
+        "param": "0"
+      },
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Angelical Raiment",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      },
+      {
+        "property": "half-freeze",
+        "min": 1,
+        "max": 1,
+        "param": "0"
+      },
+      {
+        "property": "mag%",
+        "min": 40,
+        "max": 40,
+        "param": "0"
+      },
+      {
+        "property": "regen-mana",
+        "min": 8,
+        "max": 8
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "key": "Arctic Gear",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "str",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "hp",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "dmg-cold/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "16"
+      },
+      {
+        "property": "cold-len",
+        "min": 100,
+        "max": 100,
+        "param": "0"
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Arcanna's Tricks",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "mana",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "hp",
+            "min": 50,
+            "max": 50
+          },
+          {
+            "property": "regen-mana",
+            "min": 12,
+            "max": 12
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "cast3",
+        "min": 20,
+        "max": 20,
+        "param": "0"
+      },
+      {
+        "property": "manasteal",
+        "min": 5,
+        "max": 5,
+        "param": "0"
+      },
+      {
+        "property": "mana",
+        "min": 25,
+        "max": 25,
+        "param": "0"
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "key": "Natalya's Odium",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "red-mag",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 200,
+            "max": 200
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "res-pois",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "ass",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "ac",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "lifesteal",
+        "min": 14,
+        "max": 14
+      },
+      {
+        "property": "manasteal",
+        "min": 14,
+        "max": 14
+      },
+      {
+        "property": "red-dmg%",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "fade",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "key": "Aldur's Watchtower",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att%",
+            "min": 150,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "dru",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "ac",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "manasteal",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "mana",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "dmg%",
+        "min": 350,
+        "max": 350
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "fullsetgeneric"
+      }
+    ]
+  },
+  {
+    "key": "Immortal King",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "att",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "att",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "att",
+            "min": 125,
+            "max": 125
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "att",
+            "min": 200,
+            "max": 200
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "bar",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "hp",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "red-mag",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "fullsetgeneric"
+      }
+    ]
+  },
+  {
+    "key": "Tal Rasha's Wrappings",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "regen",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "mag%",
+            "min": 65,
+            "max": 65
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "balance2",
+            "min": 25,
+            "max": 25
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "sor",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "ac",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "hp",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "ac-miss",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "fullsetgeneric"
+      }
+    ]
+  },
+  {
+    "key": "Griswold's Legacy",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "str",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "pal",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "att",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "hp",
+        "min": 150,
+        "max": 150
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "fullsetgeneric"
+      },
+      {
+        "property": "balance2",
+        "min": 30,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "key": "Trang-Oul's Avatar",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "regen-mana",
+            "min": 15,
+            "max": 15
+          },
+          {
+            "property": "oskill",
+            "min": 18,
+            "max": 18,
+            "param": "Fire Ball"
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "regen-mana",
+            "min": 15,
+            "max": 15
+          },
+          {
+            "property": "oskill",
+            "min": 13,
+            "max": 13,
+            "param": "Fire Wall"
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "regen-mana",
+            "min": 15,
+            "max": 15
+          },
+          {
+            "property": "oskill",
+            "min": 10,
+            "max": 10,
+            "param": "Meteor"
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "nec",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "mana",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "ac",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "monsterset"
+      },
+      {
+        "property": "regen-mana",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "oskill",
+        "min": 3,
+        "max": 3,
+        "param": "Fire Mastery"
+      },
+      {
+        "property": "lifesteal",
+        "min": 20,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "key": "M'avina's Battle Hymn",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "str",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "ama",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "ac",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "att",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "mag%",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "fullsetgeneric"
+      }
+    ]
+  },
+  {
+    "key": "The Disciple",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 150,
+            "max": 150
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "dmg-pois",
+            "min": 75,
+            "max": 75,
+            "param": "75"
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "str",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 5,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "mana",
+        "min": 100,
+        "max": 100
+      }
+    ]
+  },
+  {
+    "key": "Heaven's Brethren",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "regen",
+            "min": 30,
+            "max": 30
+          },
+          {
+            "property": "dmg-fire/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "24"
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "nofreeze",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "light",
+        "min": 5,
+        "max": 5
+      },
+      {
+        "property": "red-dmg%",
+        "min": 24,
+        "max": 24
+      }
+    ]
+  },
+  {
+    "key": "Orphan's Call",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "hp",
+            "min": 35,
+            "max": 35
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "thorns",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "hp",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "dex",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "str",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "ac",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "res-all",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "mag%",
+        "min": 80,
+        "max": 80,
+        "param": "0"
+      }
+    ]
+  },
+  {
+    "key": "Hwanin's Majesty",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 200,
+            "max": 200
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "lifesteal",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "move3",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "res-all",
+        "min": 30,
+        "max": 30
+      }
+    ]
+  },
+  {
+    "key": "Sazabi's Grand Tribute",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "move3",
+            "min": 40,
+            "max": 40
+          },
+          {
+            "property": "res-pois-len",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "lifesteal",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "hp%",
+        "min": 27,
+        "max": 27
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "red-dmg%",
+        "min": 16,
+        "max": 16
+      }
+    ]
+  },
+  {
+    "key": "Bul-Kathos' Children",
+    "partial": [],
+    "full": [
+      {
+        "property": "dmg-fire",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "allskills",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "att",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "ac",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "dmg-undead",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "dmg-demon",
+        "min": 200,
+        "max": 200
+      },
+      {
+        "property": "lifesteal",
+        "min": 10,
+        "max": 10
+      },
+      {
+        "property": "deadly",
+        "min": 20,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "key": "Cow King's Leathers",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "res-pois",
+            "min": 25,
+            "max": 25
+          },
+          {
+            "property": "ac",
+            "min": 100,
+            "max": 100
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "stam",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "str",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "gold%",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "mag%",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "gethit-skill",
+        "min": 25,
+        "max": 5,
+        "param": "42"
+      },
+      {
+        "property": "swing3",
+        "min": 30,
+        "max": 30
+      },
+      {
+        "property": "hp",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  {
+    "key": "Naj's Ancient Set",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 175,
+            "max": 175
+          },
+          {
+            "property": "mag%/lvl",
+            "min": 0,
+            "max": 0,
+            "param": "12"
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "regen",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "dex",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "str",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "property": "mana",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "fireskill",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "property": "hp%",
+        "min": 12,
+        "max": 12
+      }
+    ]
+  },
+  {
+    "key": "McAuley's Folly",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 50,
+            "max": 50
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "att",
+            "min": 75,
+            "max": 75
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "mag%",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "mana",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "lifesteal",
+        "min": 4,
+        "max": 4
+      }
+    ]
+  },
+  {
+    "key": "Warlord's Glory",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "lifesteal",
+            "min": 15,
+            "max": 15
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 150,
+            "max": 150
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "aura",
+        "min": 10,
+        "max": 10,
+        "param": "Meditation"
+      },
+      {
+        "property": "red-dmg",
+        "min": 9,
+        "max": 9,
+        "param": "0"
+      },
+      {
+        "property": "res-fire",
+        "min": 15,
+        "max": 15,
+        "param": "0"
+      },
+      {
+        "property": "mana",
+        "min": 20,
+        "max": 20
+      }
+    ]
+  },
+  {
+    "key": "Bane's Garments",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dmg%",
+            "min": 80,
+            "max": 80
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "allskills",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "property": "dex",
+        "min": 15,
+        "max": 15
+      },
+      {
+        "property": "cast1",
+        "min": 25,
+        "max": 25
+      },
+      {
+        "property": "mag%",
+        "min": 40,
+        "max": 40
+      }
+    ]
+  },
+  {
+    "key": "Horazon's Splendor",
+    "partial": [
+      {
+        "items": 2,
+        "mods": [
+          {
+            "property": "dex",
+            "min": 20,
+            "max": 20
+          }
+        ]
+      },
+      {
+        "items": 3,
+        "mods": [
+          {
+            "property": "enr",
+            "min": 30,
+            "max": 30
+          }
+        ]
+      },
+      {
+        "items": 4,
+        "mods": [
+          {
+            "property": "ac",
+            "min": 300,
+            "max": 300
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "property": "res-all",
+        "min": 50,
+        "max": 50
+      },
+      {
+        "property": "war",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "property": "dmg%",
+        "min": 350,
+        "max": 350
+      },
+      {
+        "property": "mag%",
+        "min": 100,
+        "max": 100
+      },
+      {
+        "property": "oskill",
+        "min": 30,
+        "max": 30,
+        "param": "Enchant"
+      },
+      {
+        "property": "state",
+        "min": 1,
+        "max": 1,
+        "param": "fullsetgeneric"
+      }
+    ]
+  }
+]

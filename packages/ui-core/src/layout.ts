@@ -69,6 +69,8 @@ export interface Row {
   spans?: Span[];
   /** 은어로 짧게 쓴 조각 ("달려 5~10") — "다음 중 하나" 후보를 이어 쓸 때 */
   brief?: Span[];
+  /** 내 기준 (규칙의 조건): 줄 끝에 다른 색으로 ("(50↑)", 선호면 "(선호 70↑)") */
+  marks?: { text: string; preferred?: true }[];
 }
 
 export type SectionRole =
@@ -81,26 +83,26 @@ export type SectionRole =
   // 아이템 그룹 (세트·유니크로 찾은 경우). 종류로 찾았으면("유니크 장갑") fixed 는 항목 상세에
   | 'set' // 세트 이름
   | 'fixed' // 고정 옵션 (게임 툴팁 문구, look: 'tooltip')
+  | 'setBonus' // 세트 보너스 (text = "3개", children = 옵션. look: 'inline' = 개수마다 줄을 나누지 않고 한 줄로)
   // 룬워드 상세
   | 'name'
   | 'runes'
   | 'sockets'
-  | 'patch'
-  | 'options' // 룬워드 옵션, 룬을 방어구에 박았을 때의 옵션 (게임 툴팁 문구, look: 'tooltip')
-  | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
+  | 'options' // 룬워드 옵션, 룬을 무기·방어구에 박았을 때의 옵션 (게임 툴팁 문구, look: 'tooltip')
+  | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스). 한 줄 = 조건이 같은 베이스들(tags) + 필수(children)
   // 크래프트·파괴참 조합법 상세 (name → materials → fixed → notes)
   | 'materials'; // 재료 + 첫 재료로 쓸 수 있는 베이스·종류 (태그 줄)
 
 export interface Section {
   role: SectionRole;
   title?: string;
-  /** 제목 옆 보조 ("요구 레벨 60") */
+  /** 제목 옆 보조 ("Lv60") */
   note?: string;
   rows: Row[];
   /** rows 가 비었을 때 보여 줄 문구 */
   empty?: string;
-  /** 표시 모양 힌트. 'tooltip' = 게임 아이템 툴팁처럼 한 줄에 옵션 하나 (불릿 없이), 'table' = 2열 표 (text | value) */
-  look?: 'tooltip' | 'table';
+  /** 표시 모양 힌트. 'tooltip' = 게임 아이템 툴팁처럼 한 줄에 옵션 하나 (불릿 없이), 'table' = 2열 표 (text | value), 'inline' = 줄을 이어서 */
+  look?: 'tooltip' | 'table' | 'inline';
 }
 
 /** 동작 의도. 플러그인이 지원하는 것만 연결한다 */
@@ -130,17 +132,27 @@ export interface CardLine {
   spans?: { text: string; tone: CardTone }[];
 }
 
+/** 앞에 이름을 붙여 한 줄로 이어 쓰는 묶음 ("Crystal Red: 라흡, 마흡") */
+export interface CardGroup {
+  label: string;
+  items: CardLine[];
+}
+
 /** 카드를 위에서 아래로 쌓는 조각 */
 export type CardBlock =
   /** 아이템 그림. 모습이 여러 가지면 나란히 (가운데, 크기는 card-style 의 imageSize()). 파일이 없으면 플러그인은 자리도 두지 않고 건너뛴다 */
-  | { kind: 'image'; images: ItemImage[]; /** 에테리얼: 게임처럼 비쳐 보이게 (card-style 의 ETHEREAL_OPACITY) */ ethereal?: true }
+  | { kind: 'image'; images: ItemImage[]; /** 에테리얼: 게임처럼 비쳐 보이게 (card-style 의 ETHEREAL_OPACITY) */ ethereal?: true; /** 그림 오른쪽에 왼쪽 맞춤으로 쓰는 이름·정보 줄 (사용자 2026-12-24: 위아래로 쌓으면 옵션이 화면 아래로 밀린다). 그림을 못 그리면 보통 줄로 */ beside?: CardLine[] }
   | { kind: 'line'; line: CardLine }
   /** 비교표 (첫 칸 = 용도). head = 칸 제목 */
   | { kind: 'table'; head?: string[]; rows: CardLine[][] }
   /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
   | { kind: 'flow'; items: CardLine[]; sep?: string }
   /** 이 중 하나만 고르는 묶음: 제목을 단 테두리 상자 안에 쉼표로 이어 쓴다. 줄이 바뀌어도 한 묶음으로 보이게 (사용자 2026-12-20) */
-  | { kind: 'choice'; title: string; items: CardLine[] }
+  | { kind: 'choice'; title: string; items: CardLine[]; /** items 다음에 줄을 바꿔 하나씩: "Crystal Red: 라흡, 마흡" (같은 아이템 색끼리, 사용자 2026-12-24) */ groups?: CardGroup[] }
+  /** 조각 사이를 조금 띄움 (제목 줄 대신 — 룬워드 옵션 앞) */
+  | { kind: 'gap' }
+  /** 덜 중요한 정보 (세트 보너스): 선으로 나누고 작은 글자로. 줄마다 이어 쓰는 목록 */
+  | { kind: 'small'; rows: { items: CardLine[]; sep?: string }[] }
   /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로 */
   | { kind: 'notes'; items: string[] };
 

@@ -20742,6 +20742,7 @@
     "setBonus": [
       {
         "items": 2,
+        "with": "Civerb's Icon",
         "mods": [
           {
             "property": "mana",
@@ -20752,6 +20753,7 @@
       },
       {
         "items": 3,
+        "with": "Civerb's Cudgel",
         "mods": [
           {
             "property": "res-pois",
@@ -20837,6 +20839,12 @@
         "property": "dmg-max",
         "min": 17,
         "max": 23
+      },
+      {
+        "property": "dmg/lvl",
+        "min": 0,
+        "max": 0,
+        "param": "8"
       }
     ],
     "invColor": "lyel",
@@ -20844,20 +20852,7 @@
     "setName": {
       "ko": "시버브의 예복",
       "en": "Civerb's Vestments"
-    },
-    "setBonus": [
-      {
-        "items": 2,
-        "mods": [
-          {
-            "property": "dmg/lvl",
-            "min": 0,
-            "max": 0,
-            "param": "8"
-          }
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "s3",
@@ -25569,6 +25564,11 @@
         "min": 2,
         "max": 2,
         "param": "6"
+      },
+      {
+        "property": "extra-pois",
+        "min": 25,
+        "max": 25
       }
     ],
     "invColor": "dyel",
@@ -25576,19 +25576,7 @@
     "setName": {
       "ko": "트래그울의 화신",
       "en": "Trang-Oul's Avatar"
-    },
-    "setBonus": [
-      {
-        "items": 4,
-        "mods": [
-          {
-            "property": "extra-pois",
-            "min": 25,
-            "max": 25
-          }
-        ]
-      }
-    ]
+    }
   },
   {
     "id": "s90",

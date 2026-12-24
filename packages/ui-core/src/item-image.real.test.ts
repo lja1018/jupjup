@@ -26,7 +26,7 @@ describe('카드의 아이템 그림', () => {
 
   it('베이스가 정해졌으면 베이스 그림, 기준 없는 카드도', () => {
     expect(images('모너크', 'base:uit:magic')).toEqual(['armor-shield-kite_shield']);
-    expect(images('세트 벨트', 'base:mbl:set')).toEqual([catalog.data.itemImages!.bases.mbl]);
+    expect(images('매직 헤비 벨트', 'base:tbl:magic')).toEqual([catalog.data.itemImages!.bases.tbl]);
   });
 
   it('반지·목걸이·부적·주얼은 나올 수 있는 모습 전부', () => {
@@ -46,7 +46,7 @@ describe('카드의 아이템 그림', () => {
 
   it('매직은 필수 접사가 바꾸는 색으로: 접미사 색이 먼저, 정해지지 않으면 원래 색', () => {
     const tint = (query: string, title: string) => imageOf(screen(query).groups.flatMap((g) => g.items).find((x) => [x.title, x.subtitle].join(' ').startsWith(title))!.card)!.split(':')[1];
-    expect(tint('매직 수웨이야', '버프 어쌔신 기술 2')).toBe('cgrn2');
+    expect(tint('매직 수웨이야', '버프 클러 어쌔신 기술 2')).toBe('cgrn2');
     expect(tint('매직 수웨이야', 'PK 어쌔신 기술 2 + 공속 40')).toBe('dyel2');
     // 3함성 검은 고를 수 있는 옵션마다 색이 다르다
     expect(tint('매직 콜블', '함성 3')).toBeUndefined();
@@ -54,12 +54,13 @@ describe('카드의 아이템 그림', () => {
     expect(tint('매직 목걸이', '인챈 소서')).toBeUndefined();
   });
 
-  it('에테리얼: 규칙이 요구하거나 검색어에 에테를 썼을 때. 반지는 에테가 없다', () => {
+  it('에테리얼: 검색어에 에테를 썼거나 (세트·유니크가 아니면) 규칙이 요구할 때. 반지는 에테가 없다', () => {
     const eth = (query: string, quality: string) => {
       const g = screen(query).groups.find((x) => x.key.endsWith(quality))!;
       return [...g.items.map((x) => x.card), g.empty?.card].flatMap((c) => c?.blocks ?? []).flatMap((b) => (b.kind === 'image' ? [!!b.ethereal] : []));
     };
-    expect(eth('유니크 갑옷', ':unique')).toEqual([true]);
+    expect(eth('유니크 갑옷', ':unique')).toEqual([false]);
+    expect(eth('에테 장대막이', ':unique:Shaftstop')).toEqual([true]);
     expect(new Set(eth('에테 콜블', ':rare'))).toEqual(new Set([true]));
     expect(new Set(eth('모너크', ':magic'))).toEqual(new Set([false]));
     expect(new Set(eth('에테 반지', ':rare'))).toEqual(new Set([false]));

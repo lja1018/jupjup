@@ -191,7 +191,7 @@
       { "stat": "item_singleskill", "min": 3, "param": 267 }
     ],
     "tier": "A",
-    "use": "버프",
+    "use": "버프 클러",
     "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
     "patch": "3.4.95032",
     "extras": [
@@ -213,7 +213,7 @@
       { "stat": "item_singleskill", "min": 2, "param": 267 }
     ],
     "tier": "B",
-    "use": "버프",
+    "use": "버프 클러",
     "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
     "patch": "3.4.95032"
   }

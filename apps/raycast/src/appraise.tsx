@@ -1,10 +1,10 @@
 import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
-import { RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
+import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
 import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
-import { cardHint, cardMarkdown, COMPARE_HINT, CopyNames } from './card';
+import { cardMarkdown, COMPARE_HINT, CopyNames } from './card';
 import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import { Defense } from './defense';
@@ -64,7 +64,7 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
-      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card, cardHint(list))} />}
+      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card)} />}
       actions={actions(list, menuActions, onUse, x.card)}
     />
   );
@@ -130,7 +130,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const { searchProps, replaceText } = useCommitHangul(text, setText, { ready: !!screen?.groups.length || suggestions.length > 0 });
 
   const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
-  const blank = !text.trim();
+  const blank = isBlankQuery(text);
   const hasResults = !!screen?.groups.length;
   useEffect(() => {
     if (blank) return historyStore.endTyping();
@@ -179,7 +179,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
             <List.Item
               title={g.empty.title}
               {...(g.empty.mark ? { accessories: [{ text: g.empty.mark }] } : { icon: Icon.XMarkCircle })}
-              detail={g.empty.card && <List.Item.Detail markdown={cardMarkdown(g.empty.card, cardHint(g.actions))} />}
+              detail={g.empty.card && <List.Item.Detail markdown={cardMarkdown(g.empty.card)} />}
               actions={actions(g.actions, resultMenu, onUse, g.empty.card)}
             />
           ) : (

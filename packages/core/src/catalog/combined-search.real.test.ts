@@ -31,6 +31,15 @@ describe('조건 + 아이템 검색', () => {
     for (const r of rulesOf('방상 아칸')) expect(r.wanted.some((w) => w.stat === 'item_armor_percent')).toBe(true);
   });
 
+  it('막기 속도: 정식 이름을 띄어 쓰거나 붙여 써도, 순서를 바꿔도 패블럭과 같은 결과', () => {
+    for (const item of ['', ' 방패', ' 모너크']) {
+      expect(shape(`패블럭${item}`).length, item).toBeGreaterThan(0);
+      for (const q of [`막기 속도${item}`, `막기속도${item}`]) expect(shape(q), q).toEqual(shape(`패블럭${item}`));
+    }
+    expect(shape('모너크 막기 속도')).toEqual(shape('패블럭 모너크'));
+    expect(shape('막기 속도 4솟 모너크')).toEqual(shape('패블럭 4솟 모너크'));
+  });
+
   it('소켓 수: 규칙의 소켓 조건으로 거른다', () => {
     for (const [q, n] of [['4솟 모너크', 4], ['콜블 6소켓', 6], ['에테 콜블 6솟', 6], ['3솟 갑옷', 3], ['4 솟 아칸', 4], ['콜로서스 블레이드 5솟', 5]] as const) {
       const rules = rulesOf(q);

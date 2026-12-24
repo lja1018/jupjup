@@ -71,7 +71,9 @@ function numText(min: number, max: number, plus: boolean): string {
   return min === max ? sign(min) : `${sign(min)}~${max}`;
 }
 
-const openText = (v: string | number, open: Open, suffix: string) => (open === 'min' ? `${v}${suffix}+` : `≤${v}${suffix}`);
+/** '이상' 표시 ("3↑"). 조건 사이를 잇는 " + " 와 헷갈리지 않게 + 대신 ↑ (사용자 2026-12-24) */
+export const AT_LEAST = '↑';
+const openText = (v: string | number, open: Open, suffix: string) => (open === 'min' ? `${v}${suffix}${AT_LEAST}` : `≤${v}${suffix}`);
 
 /** 레벨당 값 표시 (소수 셋째 자리까지) */
 export const perLevelText = (min: number, max: number) => {

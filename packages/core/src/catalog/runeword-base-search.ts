@@ -5,6 +5,7 @@ import type { Rule } from '../rules/rule';
 import { appraise } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
+import { isConditionWord, joinSocketWords, narrow, parseConditions } from './combined-search';
 import { isNamedItem, pickItems, type KeywordQuery, type QuickGroup, type QuickResult } from './quick';
 import { isRunewordName, runewordAliases, runewordMisfit, runewordUsePattern, searchRunewords, startsRunewordName, type RunewordMisfit } from './runewords';
 import type { ItemSearchResult } from './type-labels';
@@ -30,6 +31,8 @@ export interface RunewordMiss {
 
 /** 나눌 낱말 수 상한 (combined-search.ts 와 같은 이유) */
 const MAX_WORDS = 8;
+/** 나눠 볼 붙여 쓴 낱말의 길이 상한 (글자) */
+const MAX_GLUED = 16;
 /** 이름 일부만 맞은 베이스를 보여 줄 개수 (pickItems 의 기본값과 같음) */
 const MAX_PARTIAL = 6;
 /** 종류와 함께 찾아볼 룬워드 수 (초성이 여럿에 맞을 때 — 하나마다 규칙 이름을 다시 찾는다) */
@@ -58,73 +61,144 @@ function itemMisfit(catalog: Catalog, rw: RunewordRecord, item: ItemSearchResult
 
 /**
  * 룬워드 + 베이스로 나뉘면 결과, 안 나뉘면 undefined.
- * searchItem = 원래 검색. 종류는 "수수께끼 갑옷" 으로 바꿔 찾아 바로 쓴 검색어와 같은 결과를 낸다
+ * searchItem = 원래 검색. 종류는 "수수께끼 갑옷" 으로 바꿔 찾아 바로 쓴 검색어와 같은 결과를 낸다.
+ * 띄어 쓴 대로 못 찾았으면 붙여 쓴 낱말을 나눠 본다 ("수수아칸", "콜블5솟슬픔") — 이때는 아이템 이름·약어가 정확히 맞고, 룬워드는 이름·약어 전체나 정식 이름의 앞부분일 때만 (초성 X)
  */
 export function searchRunewordBase(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult): QuickResult | undefined {
-  const words = query.text.split(/\s+/).filter(Boolean);
+  const words = joinSocketWords(query.text).split(/\s+/).filter(Boolean);
+  const spaced = searchWords(catalog, rules, query, searchItem, words, false);
+  if (spaced?.groups.some((g) => g.hits.length)) return spaced;
+  for (const glued of gluedSplits(words)) {
+    const found = searchWords(catalog, rules, query, searchItem, glued, true);
+    // 띄어 쓴 대로 알아들은 것(규칙 없음·만들 수 없음)이 있으면 나눈 쪽은 규칙이 있을 때만
+    if (found && (!spaced || found.groups.some((g) => g.hits.length))) return found;
+  }
+  return spaced;
+}
+
+/** 붙여 쓴 낱말을 나누는 방법: 소켓 수("5솟")는 앞뒤를 떼고, 그다음 한 낱말을 두 조각으로 (조각은 두 글자부터) */
+function* gluedSplits(words: string[]): Generator<string[]> {
+  const unglued = joinSocketWords(words.join(' ').replace(/([1-6](?:솟|소켓))/g, ' $1 ')).split(/\s+/).filter(Boolean);
+  const base = unglued.length !== words.length ? unglued : words;
+  if (base !== words) yield base;
+  if (base.length >= MAX_WORDS) return;
+  for (let i = 0; i < base.length; i++) {
+    const w = base[i]!;
+    if (w.length < 4 || w.length > MAX_GLUED) continue;
+    for (let cut = 2; cut <= w.length - 2; cut++) yield [...base.slice(0, i), w.slice(0, cut), w.slice(cut), ...base.slice(i + 1)];
+  }
+}
+
+/** 낱말을 [룬워드] + [아이템] (+ 조건) 으로 나눠 찾는다. exact = 붙여 쓴 낱말을 나눈 것 (searchRunewordBase 의 조건) */
+function searchWords(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult, words: string[], exact: boolean): QuickResult | undefined {
   if (words.length < 2 || words.length > MAX_WORDS) return undefined;
   const qualities = RUNEWORD_QUALITIES.filter((q) => !query.quality || q === query.quality);
+  const plain = splitWords(catalog, rules, query, searchItem, qualities, words, [], exact);
+  if (plain?.groups.length) return plain;
+  // 그대로 못 나누면 조건(소켓 수·옵션 은어)을 어디에 썼든 떼어 본다 ("콜블 5솟 슬픔", "5솟 슬픔 콜블")
+  const conditionWords = words.filter(isConditionWord);
+  const rest = words.filter((w) => !isConditionWord(w));
+  const withConditions = conditionWords.length && rest.length >= 2 ? splitWords(catalog, rules, query, searchItem, qualities, rest, conditionWords, exact) : undefined;
+  return withConditions?.groups.length ? withConditions : (plain ?? withConditions);
+}
+
+function splitWords(
+  catalog: Catalog,
+  rules: Rule[],
+  query: KeywordQuery,
+  searchItem: (text: string) => QuickResult,
+  qualities: ItemQuality[],
+  words: string[],
+  conditionWords: string[],
+  exact: boolean,
+): QuickResult | undefined {
   let missed: QuickResult | undefined;
   for (const [name, itemText] of splits(words)) {
-    const runewords = findRunewords(catalog, name);
+    const runewords = findRunewords(catalog, name).filter((r) => !exact || isRunewordName(r, name) || startsRunewordName(r, name));
     if (!runewords.length) continue;
-    const picked = pickItems(catalog, itemText, Infinity);
-    const named = picked.filter((i) => isNamedItem(i, itemText));
-    // 일부만 맞은 이름은 베이스만, 두 글자부터
-    const items = named.length ? named : squash(itemText).length >= 2 ? picked.filter((i) => i.kind === 'base') : [];
-    if (!items.length) continue;
-    // 규칙이 없거나 만들 수 없다는 안내는 룬워드와 아이템이 하나로 정해질 때만
-    const only = runewords.length === 1 && (named.length > 0 || items.length === 1) ? runewords[0]! : undefined;
-
-    const groups: QuickGroup[] = [];
-    const used = new Set<RunewordRecord>();
-    const add = (g: QuickGroup) => {
-      const i = groups.findIndex((o) => o.item.kind === g.item.kind && o.item.code === g.item.code && o.quality === g.quality);
-      if (i < 0) groups.push(g);
-      else groups[i] = { ...groups[i]!, hits: [...new Set([...groups[i]!.hits, ...g.hits])] };
-    };
-    const addBase = (item: ItemSearchResult, r: RunewordRecord) => {
-      const pattern = runewordUsePattern(r);
-      for (const quality of qualities) {
-        const res = appraise(catalog, rules, { baseCode: item.code, quality });
-        const hits = res.rules.filter(({ rule, check }) => check.ok && !!rule.use && pattern.test(rule.use));
-        if (!hits.length) continue;
-        add({ item, quality, hits, ruleCount: res.rules.length, types: res.possible.types });
-        used.add(r);
-      }
-    };
-    const buildable = qualities.length ? items.map((item) => ({ item, runewords: runewords.filter((r) => !itemMisfit(catalog, r, item)) })).filter((x) => x.runewords.length) : [];
-    for (const { item, runewords: fits } of buildable) {
-      if (item.kind === 'base') {
-        for (const r of fits) addBase(item, r);
-        continue;
-      }
-      for (const r of fits.slice(0, MAX_TYPE_RUNEWORDS)) {
-        const found = searchItem(`${r.name.ko} ${item.label.ko || item.label.en}`).groups.filter((g) => g.alias && qualities.includes(g.quality));
-        found.forEach(add);
-        if (found.length) used.add(r);
-      }
+    const found = searchSplit(catalog, rules, query, searchItem, qualities, runewords, itemText, exact);
+    if (!found) continue;
+    if (!conditionWords.length) {
+      if (found.groups.length) return found;
+      missed ??= found;
+      continue;
     }
-    if (groups.length) {
-      const all = [...new Map(groups.map((g) => [`${g.item.kind}:${g.item.code}`, g.item])).values()];
-      const shown = named.length ? all : all.slice(0, MAX_PARTIAL);
-      return { query, items: shown, groups: groups.filter((g) => shown.some((i) => i.kind === g.item.kind && i.code === g.item.code)), runewordBase: { runewords: runewords.filter((r) => used.has(r)) } };
-    }
-    if (!only) continue;
-    // 만들 수는 있지만 그 룬워드로 적어 둔 규칙이 없음 → 빈 묶음
-    if (buildable.length) {
-      const empty = buildable.map(({ item }): QuickGroup => {
-        const quality = qualities[0]!;
-        const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
-        return { item, quality, hits: [], ruleCount: res.rules.length, types: res.possible.types };
-      });
-      return { query, items: buildable.map((x) => x.item), groups: empty, runewordBase: { runewords: [only] } };
-    }
-    const item = items[0]!;
-    const reason = qualities.length ? itemMisfit(catalog, only, item)! : { kind: 'quality' as const };
-    missed ??= { query, items: [item], groups: [], runewordBase: { runewords: [only], miss: { runeword: only, item, reason } } };
+    // 조건은 룬워드 규칙을 찾은 뒤에 거른다. 하나도 안 맞으면 '조건에 맞는 규칙 없음' (룬워드 이름도 조건으로 알린다)
+    const conditions = parseConditions(catalog, conditionWords, found.items.filter((i) => i.kind === 'type').map((i) => i.code));
+    if (!conditions || !found.groups.some((g) => g.hits.length)) continue;
+    const groups = found.groups.flatMap((g) => narrow(catalog, g, conditions));
+    if (groups.length) return { ...found, items: found.items.filter((i) => groups.some((g) => g.item.kind === i.kind && g.item.code === i.code)), groups };
+    missed ??= { query, items: found.items, groups: [], combined: { conditions: [name, ...conditionWords] } };
   }
   return missed;
+}
+
+/** 룬워드 + 아이템 이름 하나로 찾기. 규칙이 있으면 groups, 만들 수는 있지만 규칙이 없으면 빈 묶음, 만들 수 없으면 miss. 아이템을 못 찾으면 undefined */
+function searchSplit(
+  catalog: Catalog,
+  rules: Rule[],
+  query: KeywordQuery,
+  searchItem: (text: string) => QuickResult,
+  qualities: ItemQuality[],
+  runewords: RunewordRecord[],
+  itemText: string,
+  exact: boolean,
+): QuickResult | undefined {
+  const picked = pickItems(catalog, itemText, Infinity);
+  const named = picked.filter((i) => isNamedItem(i, itemText));
+  // 일부만 맞은 이름은 베이스만, 두 글자부터
+  const items = named.length ? named : !exact && squash(itemText).length >= 2 ? picked.filter((i) => i.kind === 'base') : [];
+  if (!items.length) return undefined;
+  // 규칙이 없거나 만들 수 없다는 안내는 룬워드와 아이템이 하나로 정해질 때만
+  const only = runewords.length === 1 && (named.length > 0 || items.length === 1) ? runewords[0]! : undefined;
+
+  const groups: QuickGroup[] = [];
+  const used = new Set<RunewordRecord>();
+  const add = (g: QuickGroup) => {
+    const i = groups.findIndex((o) => o.item.kind === g.item.kind && o.item.code === g.item.code && o.quality === g.quality);
+    if (i < 0) groups.push(g);
+    else groups[i] = { ...groups[i]!, hits: [...new Set([...groups[i]!.hits, ...g.hits])] };
+  };
+  const addBase = (item: ItemSearchResult, r: RunewordRecord) => {
+    const pattern = runewordUsePattern(r);
+    for (const quality of qualities) {
+      const res = appraise(catalog, rules, { baseCode: item.code, quality });
+      const hits = res.rules.filter(({ rule, check }) => check.ok && !!rule.use && pattern.test(rule.use));
+      if (!hits.length) continue;
+      add({ item, quality, hits, ruleCount: res.rules.length, types: res.possible.types });
+      used.add(r);
+    }
+  };
+  const buildable = qualities.length ? items.map((item) => ({ item, runewords: runewords.filter((r) => !itemMisfit(catalog, r, item)) })).filter((x) => x.runewords.length) : [];
+  for (const { item, runewords: fits } of buildable) {
+    if (item.kind === 'base') {
+      for (const r of fits) addBase(item, r);
+      continue;
+    }
+    for (const r of fits.slice(0, MAX_TYPE_RUNEWORDS)) {
+      const found = searchItem(`${r.name.ko} ${item.label.ko || item.label.en}`).groups.filter((g) => g.alias && qualities.includes(g.quality));
+      found.forEach(add);
+      if (found.length) used.add(r);
+    }
+  }
+  if (groups.length) {
+    const all = [...new Map(groups.map((g) => [`${g.item.kind}:${g.item.code}`, g.item])).values()];
+    const shown = named.length ? all : all.slice(0, MAX_PARTIAL);
+    return { query, items: shown, groups: groups.filter((g) => shown.some((i) => i.kind === g.item.kind && i.code === g.item.code)), runewordBase: { runewords: runewords.filter((r) => used.has(r)) } };
+  }
+  if (!only) return undefined;
+  // 만들 수는 있지만 그 룬워드로 적어 둔 규칙이 없음 → 빈 묶음
+  if (buildable.length) {
+    const empty = buildable.map(({ item }): QuickGroup => {
+      const quality = qualities[0]!;
+      const res = appraise(catalog, rules, { ...(item.kind === 'base' ? { baseCode: item.code } : { typeCode: item.code }), quality });
+      return { item, quality, hits: [], ruleCount: res.rules.length, types: res.possible.types };
+    });
+    return { query, items: buildable.map((x) => x.item), groups: empty, runewordBase: { runewords: [only] } };
+  }
+  const item = items[0]!;
+  const reason = qualities.length ? itemMisfit(catalog, only, item)! : { kind: 'quality' as const };
+  return { query, items: [item], groups: [], runewordBase: { runewords: [only], miss: { runeword: only, item, reason } } };
 }
 
 /** [룬워드, 아이템] 으로 나누는 방법. 긴 룬워드 이름 먼저, 같은 길이면 쓴 순서 먼저 */

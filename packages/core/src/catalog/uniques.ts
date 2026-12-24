@@ -37,6 +37,31 @@ export function uniqueSplitStats(catalog: Catalog, item: UniqueItemRecord): Spli
   return { fixed: ids(fixed), picks: picks.map((candidates) => candidates.map(ids)) };
 }
 
+/** 세트 보너스 하나. items = 같은 세트를 몇 개 착용하면 붙는지, with = 개수 대신 함께 착용할 아이템 */
+export interface SetBonusStats {
+  items: number;
+  with?: UniqueItemRecord;
+  stats: StatRange[];
+}
+
+/** 세트 아이템의 보너스: own = 이 아이템에만 붙는 것, whole = 세트 전체 (마지막이 전부 착용). 세트가 아니면 undefined */
+export function uniqueSetBonuses(catalog: Catalog, item: UniqueItemRecord): { own: SetBonusStats[]; whole: SetBonusStats[]; size: number } | undefined {
+  if (item.kind !== 'set' || !item.setKey) return undefined;
+  const all = catalog.data.uniques ?? [];
+  const statsOf = (mods: UniqueItemRecord['mods']) => flattenStats(mods.map((m) => resolveMod(catalog, m))).map((st) => skillParamToId(catalog, st));
+  const size = new Set(all.filter((u) => u.kind === 'set' && u.setKey === item.setKey).map((u) => u.key)).size;
+  const set = catalog.data.sets?.find((s) => s.key === item.setKey);
+  const own = (item.setBonus ?? []).map((b) => {
+    const other = b.with === undefined ? undefined : all.find((u) => u.kind === 'set' && u.key === b.with);
+    return { items: b.items, ...(other ? { with: other } : {}), stats: statsOf(b.mods) };
+  });
+  // 마지막 개수 보너스가 전부 착용과 같은 세트(고아의 부름)는 하나로
+  const last = (set?.partial ?? []).filter((x) => x.items >= size).flatMap((x) => x.mods);
+  const complete = [...last, ...(set?.full ?? [])];
+  const whole = [...(set?.partial ?? []).filter((x) => x.items < size).map((x) => ({ items: x.items, stats: statsOf(x.mods) })), ...(complete.length ? [{ items: size, stats: statsOf(complete) }] : [])];
+  return { own, whole, size };
+}
+
 /** 이 베이스(또는 타입)에 나오는 세트/유니크 아이템 */
 export function uniquesFor(
   catalog: Catalog,
@@ -118,15 +143,15 @@ export function uniqueDefense(
   return { min: lo + flat.min, max: hi + flat.max, baseCode: base.code };
 }
 
-function matches(s: StatRange, c: ModCondition): boolean {
+export function statMatches(s: StatRange, c: ModCondition): boolean {
   return s.stat === c.stat && (c.param === undefined || String(s.param) === String(c.param)) && (c.chance === undefined || (s.chance ?? 0) >= c.chance);
 }
 
 /** 조건 하나를 이 아이템의 옵션(같은 스탯 합산, 무작위 묶음은 후보 하나만)으로 채울 수 있는가 */
 export function uniqueMeets({ fixed, picks }: SplitStats, c: ModCondition): boolean {
-  let combos = [fixed.filter((s) => matches(s, c))];
+  let combos = [fixed.filter((s) => statMatches(s, c))];
   for (const candidates of picks) {
-    const hits = candidates.map((stats) => stats.filter((s) => matches(s, c)));
+    const hits = candidates.map((stats) => stats.filter((s) => statMatches(s, c)));
     if (hits.some((h) => h.length)) combos = combos.flatMap((a) => hits.map((h) => [...a, ...h]));
   }
   return combos.some((hit) => {

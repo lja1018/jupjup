@@ -161,6 +161,9 @@ main.gamble { padding: 16px 20px 0; }
 .item-card { min-width: 0; max-width: 100%; background: rgb(0 0 0 / .86); border: 1px solid #3d3d3d; text-align: center; overflow-wrap: anywhere; word-break: keep-all; }
 .item-card .body { padding: 11px 22px 9px; }
 .item-card .item-images { display: flex; flex-wrap: wrap; justify-content: center; margin: 3px 0 8px; }
+/* 그림 오른쪽에 이름·정보 */
+.item-card .head { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 3px 0 8px; text-align: left; }
+.item-card .head .item-images { flex: none; margin: 0; }
 .item-card .table { overflow-x: auto; margin: 6px 0 10px; }
 .item-card table { border-collapse: collapse; margin: 0 auto; text-align: left; overflow-wrap: normal; }
 .item-card tr > :first-child, .item-card th { white-space: nowrap; }
@@ -172,7 +175,10 @@ main.gamble { padding: 16px 20px 0; }
 .item-card .flow .item { display: inline-block; }
 .item-card .choice { min-width: 0; margin: 4px -8px 8px; padding: 0 7px 5px; border: 1px solid #6b6b6b; border-radius: 4px; }
 .item-card .choice legend { margin: 0 auto; padding: 0 7px; font-size: 16px; line-height: 22px; color: #fff; }
+/* 세트 보너스: 선으로 나누고 작게 */
+.item-card .small { margin: 6px -22px 0; padding: 4px 22px 0; border-top: 1px solid #3d3d3d; font-size: 16px; line-height: 21px; }
 /* 참고 메모: 옵션이 먼저 보이게 맨 아래에 작게. 카드 폭을 늘리지 않는다 */
+.item-card .gap { height: 12px; }
 .item-card .notes { list-style: none; margin: 9px -22px 0; padding: 8px 22px 0; border-top: 1px solid #3d3d3d; text-align: left; font-size: 16px; line-height: 23px; color: var(--muted); }
 .item-card .notes li { max-width: 460px; padding-left: 12px; text-indent: -12px; }
 .item-card .notes li::before { content: '· '; display: inline-block; width: 12px; text-indent: 0; }
@@ -193,7 +199,7 @@ header.top .image-notice { max-width: 300px; margin: 0; white-space: normal; }
   .appraise .results { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .appraise .results > nav { max-height: 34vh; }
   .item-card .body { padding: 11px 14px 9px; }
-  .item-card .notes { margin-inline: -14px; padding-inline: 14px; }
+  .item-card :is(.notes, .small) { margin-inline: -14px; padding-inline: 14px; }
   .item-card table.dense { font-size: 15px; }
   .item-card table.dense :is(th, td) { padding-right: 12px; }
 }

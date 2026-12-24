@@ -57,3 +57,43 @@ it("'다음 중 하나' 묶음: 제목을 단 상자 하나로 감싸고, 줄이
   expect(boxes(choice(9))).toHaveLength(1);
   expect(boxes(choice(9))[0]).toBeGreaterThan(boxes(choice(1))[0]! + 30);
 });
+
+it("'다음 중 하나' 의 색 묶음은 이름을 붙여 묶음마다 새 줄로, 상자는 그대로 하나", () => {
+  const item = (text: string) => ({ text, tone: 'required' as const });
+  const card = (groups?: { label: string; items: CardLine[] }[]): Card => ({ blocks: [{ kind: 'choice', title: '다음 중 하나', items: [item('내회')], ...(groups ? { groups } : {}) }] });
+  const grouped = card([{ label: 'Crystal Red', items: [item('라흡'), item('마흡')] }, { label: 'Black', items: [item('맥뎀')] }]);
+  const { svg, height } = cardSvg(font, grouped, 432);
+  expect(svg.match(/rx='4'/g)).toHaveLength(1);
+  const lineHeight = heightOf({ blocks: [line('가'), line('나')] }) - heightOf({ blocks: [line('가')] });
+  expect(height).toBe(heightOf(card()) + 2 * lineHeight);
+});
+
+it('그림 옆 이름: 그림 오른쪽에 왼쪽 맞춤으로, 그림이 없으면 보통 줄과 같다', () => {
+  const beside = [line('마수', 'unique').line, { text: '업글 크루세이더 건틀릿 80~98 (98↑) · 에테 115~142', tone: 'hint' as const, spans: [{ text: '업글 크루세이더 건틀릿 ', tone: 'hint' as const }, { text: '80~98 (98↑)', tone: 'name' as const }, { text: ' · 에테 ', tone: 'hint' as const }, { text: '115~142', tone: 'text' as const }] }];
+  const card: Card = { blocks: [{ kind: 'image', images: [{ id: 'glove', w: 2, h: 2 }], beside }] };
+  const drawn = cardSvg(font, card, 432, undefined, (x) => x.id);
+  const image = Number(/<image x='([\d.]+)'/.exec(drawn.svg)![1]);
+  const xs = [...drawn.svg.matchAll(/<g transform='translate\(([\d.]+),/g)].map((m) => Number(m[1]));
+  // 긴 줄은 " · " 에서 나뉘어 세 줄, 모두 같은 왼쪽 끝
+  expect(xs).toHaveLength(3);
+  expect(new Set(xs)).toEqual(new Set([image + 96 + 14]));
+  // 세 줄은 그림 높이 안이라 카드가 그림보다 길어지지 않는다
+  expect(drawn.height).toBe(cardSvg(font, { blocks: [{ kind: 'image', images: [{ id: 'glove', w: 2, h: 2 }] }] }, 432, undefined, (x) => x.id).height);
+  expect(cardSvg(font, card, 432)).toEqual(cardSvg(font, { blocks: beside.map((l) => ({ kind: 'line' as const, line: l })) }, 432));
+});
+
+it('작은 글자(세트 보너스): 보통 줄보다 낮고 위에 선 하나', () => {
+  const items = [{ text: '2개: 민첩 +15', tone: 'set' as const }];
+  const small = (n: number): Card => ({ blocks: [line('가'), { kind: 'small', rows: Array.from({ length: n }, () => ({ items })) }] });
+  const lineHeight = heightOf({ blocks: [line('가'), line('나')] }) - heightOf({ blocks: [line('가')] });
+  expect(heightOf(small(2)) - heightOf(small(1))).toBeLessThan(lineHeight);
+  expect(cardSvg(font, small(2), 432).svg.match(/<path d='M/g)).toHaveLength(1);
+});
+
+it('이어 쓰는 목록은 줄이 바뀌어도 쉼표를 남긴다', () => {
+  const card: Card = { blocks: [{ kind: 'flow', items: ['버서커 액스', '페이즈 블레이드', '즈바이핸더', '콜로서스 블레이드'].map((text) => ({ text, tone: 'text' as const })) }] };
+  const { svg, height } = cardSvg(font, card, 432);
+  expect(height).toBeGreaterThan(heightOf({ blocks: [line('가')] }));
+  const comma = /id='(g\d+)'/.exec(cardSvg(font, { blocks: [line(',')] }, 432).svg)![1];
+  expect(svg.match(new RegExp(`href='#${comma}'`, 'g'))).toHaveLength(3);
+});
