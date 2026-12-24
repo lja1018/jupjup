@@ -4,7 +4,7 @@ import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSw
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
-import { cardHint, cardMarkdown, COMPARE_HINT, CopyNames } from './card';
+import { cardMarkdown, COMPARE_HINT, CopyNames } from './card';
 import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import { Defense } from './defense';
@@ -64,7 +64,7 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
-      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card, cardHint(list))} />}
+      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card)} />}
       actions={actions(list, menuActions, onUse, x.card)}
     />
   );
@@ -179,7 +179,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
             <List.Item
               title={g.empty.title}
               {...(g.empty.mark ? { accessories: [{ text: g.empty.mark }] } : { icon: Icon.XMarkCircle })}
-              detail={g.empty.card && <List.Item.Detail markdown={cardMarkdown(g.empty.card, cardHint(g.actions))} />}
+              detail={g.empty.card && <List.Item.Detail markdown={cardMarkdown(g.empty.card)} />}
               actions={actions(g.actions, resultMenu, onUse, g.empty.card)}
             />
           ) : (
