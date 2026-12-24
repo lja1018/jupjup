@@ -54,10 +54,11 @@ function noteTexts({ notes, extras, rooted }: CardSource): string[] {
   return out;
 }
 
-/** 라르주크로 뚫는 소켓도 카드에는 "2소켓" 만, 출처는 정확한 명칭에 (사용자 2026-12-24) */
-const fullOf = (c: ConditionLine) => (c.sockets && c.slots?.includes('larzuk') ? `라르주크: ${c.full}` : c.full);
+/** 라르주크로 뚫는 소켓은 이니셜(Larzuk)로 짧게 "2소켓 (L)", 이름은 정확한 명칭에 (사용자 2026-12-24) */
+const byLarzuk = (c: ConditionLine) => !!c.sockets && !!c.slots?.includes('larzuk');
+const fullOf = (c: ConditionLine) => (byLarzuk(c) ? `라르주크: ${c.full}` : c.full);
 const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
-  c.game.map((text) => ({ text, tone, copy: c.name, full: fullOf(c) }));
+  c.game.map((text) => ({ text: `${text}${byLarzuk(c) ? ' (L)' : ''}`, tone, copy: c.name, full: fullOf(c) }));
 
 /** 카드 머리: 종류로 찾은 세트·유니크면 그 아이템 이름이 먼저, 아래에 베이스 */
 export interface CardHead {
