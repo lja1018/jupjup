@@ -214,7 +214,7 @@ describe('rule families', () => {
     expect(g.items[0]!.detail.map((s) => s.role)).toEqual(['core', 'notes', 'fixed']);
     const claws = itemGroup(screen('트랑장').groups);
     expect(section(claws.sections, 'set')?.rows[0]?.text).toBeTruthy();
-    expect(section(claws.sections, 'fixed')?.note).toMatch(/^렙제 \d+$/);
+    expect(section(claws.sections, 'fixed')?.note).toMatch(/^Lv\d+$/);
     expect(section(claws.sections, 'fixed')!.rows.length).toBeGreaterThan(3);
     expect(section(claws.sections, 'fixed')!.look).toBe('tooltip');
   });

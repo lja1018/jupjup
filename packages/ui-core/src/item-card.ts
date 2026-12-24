@@ -66,10 +66,12 @@ export interface CardHead {
   names: { text: string; copy?: string; tone?: CardTone }[];
   /** 용도 — 줄을 따로 쓰지 않고 첫 이름 옆에 (사용자 2026-12-20) */
   use?: string;
-  /** 방어구의 기본 방어력 ("방어력: 98~141") — 게임 툴팁처럼 이름 바로 아래 */
+  /** 세트·유니크의 베이스 이름 */
+  base?: { text: string; copy?: string };
+  /** 방어구의 기본 방어력 ("방어 98~141") */
   defense?: CardLine;
-  /** 마지막 이름(베이스) 옆에 회색으로 덧붙이는 말 ("렙제 29") — 줄을 따로 쓰지 않는다 (사용자 2026-12-24) */
-  aside?: string;
+  /** 요구 레벨 */
+  level?: number;
   /** 이름 아래 보조 ("세트: 트래그울의 화신") */
   details?: string[];
 }
@@ -123,19 +125,25 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
 const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
 export const imageBlock = ({ images = [], ethereal }: Pick<CardHead, 'images' | 'ethereal'>): CardBlock[] => (images.length ? [{ kind: 'image', images, ...(ethereal ? { ethereal } : {}) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
-const headLines = ({ names, use, aside, defense, details = [] }: CardHead): CardLine[] => [
-  ...names.map((x, i): CardLine => {
-    const line: CardLine = { tone: 'name', ...x };
-    const spans: NonNullable<CardLine['spans']> = [
-      { text: x.text, tone: line.tone },
-      ...(use && !i ? [{ text: ` · ${use}`, tone: 'text' as const }] : []),
-      ...(aside && i === names.length - 1 ? [{ text: ` · ${aside}`, tone: 'hint' as const }] : []),
-    ];
-    return spans.length > 1 ? { ...line, text: spans.map((s) => s.text).join(''), spans } : line;
-  }),
-  ...(defense ? [defense] : []),
-  ...details.map((text): CardLine => ({ text, tone: 'hint' })),
-];
+type CardSpan = NonNullable<CardLine['spans']>[number];
+const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));
+/** 이름 (· 용도) → 정보 한 줄 → 덧붙임. 정보 줄에는 베이스·방어력·요구 레벨을 함께 쓴다 — 하나씩 줄을 쓰면 읽기 어렵다 (사용자 2026-12-24) */
+function headLines({ names, use, base, level, defense, details = [] }: CardHead): CardLine[] {
+  const info = joinSpans([
+    ...(base ? [{ text: base.text, tone: 'hint' as const }] : []),
+    ...(defense ? [{ text: defense.text, tone: defense.tone }] : []),
+    ...(level === undefined ? [] : [{ text: `Lv${level}`, tone: 'hint' as const }]),
+  ]);
+  const text = info.map((x) => x.text).join('');
+  return [
+    ...names.map((x, i): CardLine => {
+      const line: CardLine = { tone: 'name', ...x };
+      return use && !i ? { ...line, text: `${x.text} · ${use}`, spans: [{ text: x.text, tone: line.tone }, { text: ` · ${use}`, tone: 'text' }] } : line;
+    }),
+    ...(info.length ? [{ text, tone: info[0]!.tone, ...(base?.copy ? { copy: base.copy } : {}), ...(defense?.full ? { full: defense.full } : {}), ...(info.length > 1 ? { spans: info } : {}) }] : []),
+    ...details.map((x): CardLine => ({ text: x, tone: 'hint' })),
+  ];
+}
 const tagItems = (r: Row, tone: CardTone): CardLine[] => (r.tags ?? []).map((x) => ({ text: x.text, tone, ...(x.copy ? { copy: x.copy } : {}), ...(x.full ? { full: x.full } : {}) }));
 
 /** 게임 툴팁 줄 → 파란 옵션 줄. 굴림 수치·앞에 붙인 말(룬의 "무기: ", tone 'plain')은 흰색. brief = 은어가 있으면 은어로 (정확한 문구는 full) */

@@ -23,7 +23,7 @@ export function sunderCharmGroup(catalog: Catalog, { charms, only }: SunderSearc
       title,
       accessories: [],
       detail: [{ role: 'name', rows: [{ text: '이름', value: title, copy, tone: 'quality.unique' }] }, ...sections],
-      card: emptyCard({ images: uniqueImages(catalog, latent), names: [{ text: title, copy, tone: 'unique' }], aside: `렙제 ${u.levelReq}` }, [], sections),
+      card: emptyCard({ images: uniqueImages(catalog, latent), names: [{ text: title, copy, tone: 'unique' }], level: u.levelReq }, [], sections),
       actions: [{ id: 'copy', label: '이름 복사', payload: copy }, ...traderieActions(u, traderie, mode)],
     };
   }

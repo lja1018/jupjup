@@ -93,7 +93,7 @@ export type SectionRole =
 export interface Section {
   role: SectionRole;
   title?: string;
-  /** 제목 옆 보조 ("렙제 60") */
+  /** 제목 옆 보조 ("Lv60") */
   note?: string;
   rows: Row[];
   /** rows 가 비었을 때 보여 줄 문구 */

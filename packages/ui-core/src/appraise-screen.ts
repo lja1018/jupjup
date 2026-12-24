@@ -254,29 +254,33 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return (rules.length > 0 && rules.every((r) => r.target.ethereal)) || (g.unique ? uniqueAlwaysEthereal(g.unique) || (quick.query.ethereal && uniqueCanBeEthereal(catalog, g.unique)) : quick.query.ethereal && !!base && baseCanBeEthereal(base));
   }
 
-  /** 카드 머리: 세트·유니크 이름 → 베이스 → 세트·요구 레벨 */
+  /** 카드 머리: 세트·유니크 이름 → 베이스·(방어력)·요구 레벨 한 줄 → 세트 */
   function uniqueHead(u: UniqueItemRecord): CardHead {
     const base = catalog.base(u.baseCode)?.name;
     return {
       images: uniqueImages(catalog, u),
-      names: [{ text: t(u.name, mode), copy: copyName(u.name, mode), tone: u.kind }, ...(base ? [{ text: t(base, mode), copy: copyName(base, mode), tone: u.kind }] : [])],
-      aside: `렙제 ${u.levelReq}`,
+      names: [{ text: t(u.name, mode), copy: copyName(u.name, mode), tone: u.kind }],
+      ...(base ? { base: { text: t(base, mode), copy: copyName(base, mode) } } : {}),
+      level: u.levelReq,
       details: u.setName ? [`세트: ${t(u.setName, mode)}`] : [],
     };
   }
   /**
-   * 카드 머리의 기본 방어력. 세트·유니크 = 그 아이템의 표시 방어력(업글 전), 그 밖에는 옵션이 붙기 전 베이스의 방어력이라 '베이스 방어력' 으로 적는다.
+   * 카드 머리의 기본 방어력. 세트·유니크 = 그 아이템의 표시 방어력(업글 전), 그 밖에는 옵션이 붙기 전 값이라 '베이스 방어력' 으로 적는다.
    * 에테 그림이면 값도 에테. 종류로만 찾았거나 방어구가 아니면 없다
    */
   function defenseHead(g: QuickGroup, unique?: UniqueItemRecord, rules: Rule[] = []): Pick<CardHead, 'defense'> {
     const ethereal = isEthereal(g, rules);
-    if (unique) return defenseLine(uniqueDefense(catalog, unique, { ethereal }), '방어력', ethereal);
+    if (unique) return defenseLine(uniqueDefense(catalog, unique, { ethereal }), '방어', ethereal);
     const base = g.item.kind === 'base' && g.quality !== 'set' && g.quality !== 'unique' ? catalog.base(g.item.code) : undefined;
     return defenseLine(base && baseDefenseRange(base, ethereal), BASE_DEFENSE, ethereal);
   }
+  /** "방어 98~141", "에테 방어 147~211". 베이스 이름·레벨과 한 줄에 들어가게 짧게. 영어는 공식 문구 */
   function defenseLine(d: { min: number; max: number } | undefined, label: string, ethereal = false): { defense?: CardLine } {
     if (!d) return {};
-    const text = (m: DisplayMode) => `${m === 'en' ? fmt.formatDefense(range(d.min, d.max), m) : `${label}: ${range(d.min, d.max)}`}${ethereal ? ` (${fmt.formatEthereal(m, true)})` : ''}`;
+    const value = range(d.min, d.max);
+    const eth = (m: DisplayMode) => (ethereal ? fmt.formatEthereal(m, true) : '');
+    const text = (m: DisplayMode) => (m === 'en' ? `${fmt.formatDefense(value, m)}${ethereal ? ` (${eth(m)})` : ''}` : [eth(m), label, value].filter(Boolean).join(' '));
     return { defense: { text: text(mode), tone: 'text', ...(mode === 'both' ? { full: text('en') } : {}) } };
   }
   /** 결과 묶음 없이 안내만 나올 때: 찾은 것이 방어구 베이스 하나면 그 방어력 */
@@ -314,7 +318,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   }
 
   function fixedSection(u: UniqueItemRecord): Section {
-    return { role: 'fixed', title: '고정 옵션', note: `렙제 ${u.levelReq}`, look: 'tooltip', rows: fmt.uniqueOptions(u, mode).map(tooltipRow) };
+    return { role: 'fixed', title: '고정 옵션', note: `Lv${u.levelReq}`, look: 'tooltip', rows: fmt.uniqueOptions(u, mode).map(tooltipRow) };
   }
 
   /** 부위·베이스로 찾은 세트·유니크("유니크 장갑"): 규칙이 가리키는 아이템들. 이름으로 찾았으면 그룹에 이미 있어서 비운다 */
@@ -456,7 +460,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     Object.assign(named, defenseHead(g, only, all.map((h) => h.rule)));
     const head: CardHead = use ? { ...named, use } : named;
     const hasCriteria = lines.core.some((c) => !c.item) || lines.extras.length > 0;
-    const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode), note: [defenseHead(g, u, all.map((h) => h.rule)).defense?.text, `렙제 ${u.levelReq}`].filter(Boolean).join(' · ') })))
+    const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode), note: [defenseHead(g, u, all.map((h) => h.rule)).defense?.text, `Lv${u.levelReq}`].filter(Boolean).join(' · ') })))
       // 내 기준이 따로 없으면 제목 없이 바로 옵션 (게임 툴팁처럼)
       .map(({ title, ...s }): Section => (only && !hasCriteria ? s : { ...s, title: title! }));
     const item: ResultItem = {

@@ -160,10 +160,10 @@ it('용도가 1개면 전체 비교가 없다', () => {
 describe('세트·유니크·룬워드·조합법 카드', () => {
   const first = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups[0]!;
 
-  it('내 기준이 없는 유니크: 이름 → 베이스 → 요구 레벨 → 옵션, 굴림 수치는 따로 표시', () => {
+  it('내 기준이 없는 유니크: 이름 → 베이스·요구 레벨 한 줄 → 옵션, 굴림 수치는 따로 표시', () => {
     const c = first('마라').items[0]!.card!;
-    expect(lines(c, 'unique')).toEqual(['마라의 만화경', '목걸이 · 렙제 67']);
-    expect(lines(c, 'hint')).toEqual([]);
+    expect(lines(c, 'unique')).toEqual(['마라의 만화경']);
+    expect(lines(c, 'hint')).toEqual(['목걸이 · Lv67']);
     expect(lines(c, 'text')).toEqual([]);
     const res = c.blocks.flatMap((b) => (b.kind === 'line' && b.line.tone === 'required' && b.line.spans ? [b.line.spans] : []))[0]!;
     expect(res).toEqual([{ text: '모든 저항 ', tone: 'required' }, { text: '+20~30', tone: 'text' }]);
@@ -171,7 +171,8 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('내 기준이 있으면 필수와 고정 옵션을 제목으로 구분, 이름은 필수에 되풀이하지 않는다', () => {
     const c = first('유니크 장갑').items[0]!.card!;
-    expect(lines(c, 'unique')).toEqual(['마수', '라이트 건틀릿 · 렙제 23']);
+    expect(lines(c, 'unique')).toEqual(['마수']);
+    expect(lines(c, 'hint')).toEqual(['라이트 건틀릿 · 방어 24~25 · Lv23']);
     expect(lines(c, 'text')).toEqual(expect.arrayContaining(['필수', '고정 옵션']));
     expect(lines(c, 'required').slice(0, 2)).toEqual(['방어력 +30% 이상 증가', '방어력 98 이상 (업그레이드 후)']);
     expect(lines(c, 'required')).not.toContain('마수');
@@ -179,7 +180,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('규칙이 없는 세트: 안내 문장 없이 게임 툴팁처럼 옵션만', () => {
     const g = appraiseScreen(catalog, { query: '나즈의 수수께끼', rules: userRules, notes: [], mode: 'ko' }).groups.find((x) => x.kind === 'item')!;
-    expect(lines(g.empty!.card!, 'hint')).toEqual(['세트: 나즈의 고대 흔적']);
+    expect(lines(g.empty!.card!, 'hint')).toEqual(['엘더 스태프 · Lv78', '세트: 나즈의 고대 흔적']);
     expect(lines(g.empty!.card!, 'text')).toEqual([]);
     expect(lines(g.empty!.card!, 'required')).toContain('모든 기술 +1');
   });
@@ -247,31 +248,32 @@ describe('룬워드 카드', () => {
 
 describe('기본 방어력', () => {
   const groups = (query: string, mode: DisplayMode = 'ko') => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode }).groups.filter((g) => g.kind === 'item');
-  /** 방어력 줄 (규칙의 '방어력 867 이상'·옵션 '방어력 +100' 은 콜론이 없다) */
-  const defense = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'line' && /^(베이스 )?방어력: |^Defense: [\d~]+( \(|$)/.test(b.line.text) ? [b.line.text] : []));
+  /** 방어력 조각: 세트·유니크는 정보 줄의 가운데, 베이스는 한 줄 전체 */
+  const defense = (c: Card) =>
+    c.blocks.flatMap((b) => (b.kind === 'line' ? (b.line.spans ?? [b.line]).map((x) => x.text.replace(/^ · /, '')) : [])).filter((x) => /^((에테 )?(베이스 방어력|방어)|Defense:) [\d~]+( \(.*\))?$/.test(x));
   const card = (query: string, key: string, mode: DisplayMode = 'ko') => {
     const g = groups(query, mode).find((x) => x.key === key)!;
     return g.items[0]?.card ?? g.empty!.card!;
   };
 
-  it('세트·유니크: 그 아이템의 표시 방어력을 베이스 이름 바로 아래에', () => {
+  it('세트·유니크: 그 아이템의 표시 방어력을 베이스·레벨과 한 줄에', () => {
     const c = card('샤코', 'base:uap:unique:Harlequin Crest');
-    expect(c.blocks.slice(1, 4).map((b) => b.kind === 'line' && b.line.text)).toEqual(['할리퀸 관모', '샤코 · 렙제 62', '방어력: 98~141']);
-    expect(defense(card('트랑', "base:xul:set:Trang-Oul's Scales"))).toEqual(['방어력: 857']);
-    expect(defense(card('유니크 장갑', 'type:glov:unique'))).toEqual(['방어력: 24~25']);
+    expect(c.blocks.slice(1, 3).map((b) => b.kind === 'line' && b.line.text)).toEqual(['할리퀸 관모', '샤코 · 방어 98~141 · Lv62']);
+    expect(defense(card('트랑', "base:xul:set:Trang-Oul's Scales"))).toEqual(['방어 857']);
+    expect(defense(card('유니크 장갑', 'type:glov:unique'))).toEqual(['방어 24~25']);
   });
 
   it('베이스: 옵션이 붙기 전 값이라 베이스 방어력으로, 전체 비교와 기준 없음 카드에도', () => {
-    expect(defense(card('매직 모너크', 'base:uit:magic'))).toEqual(['베이스 방어력: 133~148']);
-    expect(defense(groups('노멀 모너크')[0]!.compare!.card)).toEqual(['베이스 방어력: 133~148']);
+    expect(defense(card('매직 모너크', 'base:uit:magic'))).toEqual(['베이스 방어력 133~148']);
+    expect(defense(groups('노멀 모너크')[0]!.compare!.card)).toEqual(['베이스 방어력 133~148']);
     const belt = groups('매직 벨트').find((g) => g.key === 'base:mbl:magic')!;
     expect(belt.empty!.mark).toBe('기준 없음');
-    expect(defense(belt.empty!.card!)).toEqual(['베이스 방어력: 5']);
+    expect(defense(belt.empty!.card!)).toEqual(['베이스 방어력 5']);
   });
 
   it('그림이 에테면 값도 에테', () => {
-    expect(defense(card('에테 샤코', 'base:uap:unique:Harlequin Crest'))).toEqual(['방어력: 147~211 (에테)']);
-    expect(defense(card('에테 매직 모너크', 'base:uit:magic'))).toEqual(['베이스 방어력: 199~222 (에테)']);
+    expect(defense(card('에테 샤코', 'base:uap:unique:Harlequin Crest'))).toEqual(['에테 방어 147~211']);
+    expect(defense(card('에테 매직 모너크', 'base:uit:magic'))).toEqual(['에테 베이스 방어력 199~222']);
     for (const q of ['모너크', '에테 모너크', '유니크 방패', '에테 폭풍막이', '트랑', '레어 샤코'])
       for (const g of groups(q))
         for (const x of g.items)
