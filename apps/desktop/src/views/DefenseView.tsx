@@ -1,13 +1,16 @@
 import type { DisplayMode } from '@jupjup/core';
 import { DEFENSE_TEXT as T, defenseScreen, INITIAL_DEFENSE_STATE, type DefenseItem, type DefenseState } from '@jupjup/ui-core';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Copyable } from '../Copyable';
 import { catalog } from '../data';
+import { useArrowFocus } from '../keyboard';
 
 /** 방어력 계산기 (흐름·문구는 모두 ui-core defenseScreen) */
 export function DefenseView({ mode }: { mode: DisplayMode }) {
   const [state, setState] = useState<DefenseState>(INITIAL_DEFENSE_STATE);
   const screen = useMemo(() => defenseScreen(catalog, state, mode), [state, mode]);
+  const root = useRef<HTMLElement>(null);
+  useArrowFocus(root);
 
   const card = (x: DefenseItem) => (
     <div key={x.key} className={`card${state.step === 'calc' ? ' result' : ''}`}>
@@ -34,7 +37,7 @@ export function DefenseView({ mode }: { mode: DisplayMode }) {
   );
 
   return (
-    <main className="defense-calc">
+    <main ref={root} className="defense-calc">
       <section className="panel">
         <div className="toolbar">
           {screen.back && <button onClick={() => setState(screen.back!.next)}>← {screen.back.title}</button>}

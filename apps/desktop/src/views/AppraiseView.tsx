@@ -1,9 +1,10 @@
 import { RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
 import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 import { FavoriteButton, HistoryList, historyStore } from '../history';
+import { arrowKey, keepsArrows, moveFocus } from '../keyboard';
 import { CardView } from './CardView';
 
 const NOTES = notesJson as TypeNote[];
@@ -87,15 +88,37 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
     setPicked(0);
   };
 
-  /** 검색창에서 ↑↓ 로 결과 고르기 (한글 조합 중에는 글자 확정이 먼저) */
-  const onKeyDown = (e: KeyboardEvent) => {
-    const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-    if (!step || e.nativeEvent.isComposing || !current) return;
-    e.preventDefault();
-    const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
-    setPicked(next);
-    document.querySelectorAll('.name-tag')[next]?.scrollIntoView({ block: 'nearest' });
-  };
+  /**
+   * 방향키 (검색창 밖에서도): ↑↓ 이름표 하나씩, ←→ 묶음 건너뛰기 (← 는 지금 묶음의 첫 이름표가 먼저).
+   * 검색창 안의 ←→ 는 글자 커서. 빈 검색 화면에서는 ↑↓ 로 최근 검색·즐겨찾기를 고르고 Enter 로 찾기
+   */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const key = arrowKey(e);
+      if (!key || keepsArrows(document.activeElement, key.vertical)) return;
+      if (!current) {
+        if (!key.vertical) return;
+        const picks = [...document.querySelectorAll<HTMLElement>('.history .entry > button:first-child')];
+        if (input.current && moveFocus([input.current, ...picks], key.step)) e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      let next: number;
+      if (key.vertical) next = Math.min(Math.max(current.index + key.step, 0), lines.length - 1);
+      else {
+        const at = groups.findIndex((g) => g.lines.includes(current));
+        const first = groups[at]!.lines[0]!.index;
+        next = key.step < 0 && current.index !== first ? first : (groups[at + key.step]?.lines[0]?.index ?? current.index);
+      }
+      setPicked(next);
+      // 이름표를 누른 뒤라면 포커스도 따라간다 (Enter·Space 가 고른 이름표에)
+      const tag = document.querySelectorAll<HTMLElement>('.name-tag')[next];
+      if (document.activeElement?.classList.contains('name-tag')) tag?.focus();
+      else tag?.scrollIntoView({ block: 'nearest' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [current, groups, lines.length]);
 
   return (
     <main className="appraise">
@@ -109,7 +132,6 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
           placeholder="매직 모너크, 레어 반지, 에테 콜블 …"
           value={query}
           onChange={(e) => search(e.target.value)}
-          onKeyDown={onKeyDown}
         />
         {toggle && <FavoriteButton {...toggle} />}
       </div>

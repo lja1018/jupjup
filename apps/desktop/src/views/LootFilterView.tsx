@@ -1,7 +1,8 @@
 import { eachLootFilterBase, type DisplayMode, type LootFilterBase, type Rule } from '@jupjup/core';
 import { LOOT_FILTER_TEXT as T, lootFilterScreen, parseLootFilterState, serializeLootFilterState, type LootFilterOption, type LootFilterState } from '@jupjup/ui-core';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { catalog } from '../data';
+import { useArrowFocus } from '../keyboard';
 
 const STATE_KEY = 'jupjup.lootFilter.state';
 
@@ -20,6 +21,8 @@ export function LootFilterView({ mode, rules }: { mode: DisplayMode; rules: Rule
   const [state, setState] = useState(loadState);
   const [existingText, setExistingText] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const root = useRef<HTMLElement>(null);
+  useArrowFocus(root);
 
   useEffect(() => {
     let cancelled = false;
@@ -72,7 +75,7 @@ export function LootFilterView({ mode, rules }: { mode: DisplayMode; rules: Rule
   }
 
   return (
-    <main className="filter-wizard">
+    <main ref={root} className="filter-wizard">
       <section className="panel">
         {screen.progress && (
           <p className="muted">
