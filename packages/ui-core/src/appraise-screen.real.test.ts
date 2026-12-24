@@ -320,9 +320,32 @@ describe('상위 종류 이름으로 검색', () => {
     // 안내한 이름으로 찾으면 실제로 결과가 있다
     for (const name of magic.description!.split(': ')[1]!.split(' · ')) expect(screen(`매직 ${name}`).groups.some((g) => g.items.length), name).toBe(true);
   });
-  it('결과가 나오던 종류는 하위 종류로 넓히지 않는다', () => {
+  it('투구 · 활 · 창: 자기 규칙 먼저, 그 뒤에 하위 종류 (사용자 2026-12-24)', () => {
     const codes = (q: string) => [...new Set(quickAppraise(catalog, userRules, q).groups.map((g) => g.item.code))];
-    expect(['투구', '활', '창', '검', '도끼', '갑옷', '주얼'].map(codes)).toEqual([['helm'], ['bow'], ['spea'], ['swor'], ['axe'], ['tors'], ['jewl']]);
+    expect(['투구', '활', '창'].map(codes)).toEqual([['helm', 'phlm', 'pelt', 'circ'], ['bow', 'abow'], ['spea', 'aspe', 'ajav']]);
+    // 하위 종류에만 있는 규칙이 없는 종류는 그대로
+    expect(['검', '도끼', '갑옷', '주얼'].map(codes)).toEqual([['swor'], ['axe'], ['tors'], ['jewl']]);
+    expect(titles('매직 투구')).toEqual(['투구 · 매직', '바바리안 투구 · 매직', '드루이드 투구 · 매직', '써클릿 · 매직']);
+    expect(titles('에테 매직 투구')).toEqual(titles('매직 투구'));
+    expect(titles('노멀 창')).toEqual(['창 · 노멀', '아마존 창 · 노멀']);
+    expect(titles('매직 창')).toEqual(['아마존 투창 · 매직']);
+  });
+  it('하위 종류의 규칙을 잃지도, 상위에 이미 보인 규칙을 되풀이하지도 않는다', () => {
+    const ids = (q: string) => quickAppraise(catalog, userRules, q).groups.flatMap((g) => g.hits.map((h) => `${g.quality}:${h.rule.id}`));
+    for (const [q, subs] of [['투구', ['바바리안 투구', '드루이드 투구', '써클릿']], ['활', ['아마존 활']], ['창', ['아마존 창', '아마존 투창']]] as const) {
+      const all = ids(q);
+      expect(all, q).toEqual(expect.arrayContaining(subs.flatMap(ids)));
+      expect(new Set(all).size, q).toBe(all.length);
+    }
+    // 레어는 아마존 활에도 같은 규칙뿐이라 한 묶음
+    expect(titles('레어 활')).toEqual(['활 · 레어']);
+  });
+  it('빈 하위 종류 묶음은 나오지 않고, 어디에도 없으면 안내 하나만', () => {
+    expect(titles('크래프트 투구')).toEqual(['투구 · 크래프트']);
+    for (const [q, title] of [['크래프트 활', '활 · 크래프트'], ['크래프트 창', '창 · 크래프트']] as const) {
+      expect(titles(q), q).toEqual([title]);
+      expect(itemGroup(screen(q).groups).items, q).toEqual([]);
+    }
   });
 });
 

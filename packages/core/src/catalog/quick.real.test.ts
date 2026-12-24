@@ -106,9 +106,9 @@ describe('item slang search', () => {
     expect(first('세크갑')).toEqual(['세이크리드 아머']);
     expect(first('석궁')).toEqual(['쇠뇌']);
     expect(first('와플')).toEqual(['와이어 플리스']);
-    expect(first('뚜껑')).toEqual(['투구']);
+    expect(first('뚜껑')).toEqual(['투구', '바바리안 투구', '드루이드 투구', '써클릿']);
     // 약어 종류 + 그 종류 안에서 이름이 맞는 베이스 (2026-12-17)
-    expect(first('헬멧')).toEqual(['투구', '어썰트 헬멧', '세비지 헬멧']);
+    expect(first('헬멧')).toEqual(['투구', '바바리안 투구', '드루이드 투구', '써클릿', '어썰트 헬멧', '세비지 헬멧']);
     expect(first('매직 드루 뚜껑')).toEqual(['드루이드 투구']);
     expect(first('바바뚜껑')).toEqual(['바바리안 투구']);
     expect(first('레어 다뎀')).toEqual(['다이어뎀']);
@@ -300,7 +300,9 @@ describe('hidden rules', () => {
   const hidden = storedRules.filter((r) => r.hidden);
   it('저장만 하고 감정 결과에는 없음 (원래 있던 규칙은 그대로)', () => {
     expect(hidden.map((r) => r.id).sort()).toEqual(['magic-belt-ed200-life100', 'magic-boots-frw40-mana40', 'magic-gloves-ed200', 'magic-spear-eth-ed300-repair']);
-    for (const q of ['매직 신발', '매직 벨트', '매직 창']) expect(quickAppraise(catalog, storedRules, q).groups[0], q).toMatchObject({ hits: [], ruleCount: 0 });
+    for (const q of ['매직 신발', '매직 벨트']) expect(quickAppraise(catalog, storedRules, q).groups[0], q).toMatchObject({ hits: [], ruleCount: 0 });
+    // 창은 하위 종류(아마존 투창)의 규칙만 나온다
+    expect(quickAppraise(catalog, storedRules, '매직 창').groups.map((g) => [g.item.code, g.hits.map((h) => h.rule.id)])).toEqual([['ajav', ['magic-amazon-javelin-6jav-ias40']]]);
     expect(quickAppraise(catalog, storedRules, '매직 장갑').groups[0]!.hits.map((h) => h.rule.id)).toEqual(['magic-gloves-3jav-ias20']);
   });
   it('숨긴 규칙도 실제로 나올 수 있는 조합', () => {
@@ -317,9 +319,9 @@ describe('약어를 등록해도 기존 결과가 사라지지 않는다 (2026-1
   const labels = (q: string) => [...new Set(groups(q).map((g) => (g.unique ? `U:${g.unique.name.ko}` : `${g.item.kind}:${g.item.label.ko}`)))];
   it.each([
     ['액스', ['U:죽음의 날', 'type:도끼', 'base:액스']],
-    ['헬름', ['U:영예의 두건모', 'type:투구', 'base:헬름']],
+    ['헬름', ['U:영예의 두건모', 'type:투구', 'type:바바리안 투구', 'type:드루이드 투구', 'type:써클릿', 'base:헬름']],
     ['크로스보우', ['U:신혈쐐기', 'type:쇠뇌', 'base:크로스보우']],
-    ['스피어', ['U:용창', 'type:창', 'base:스피어']],
+    ['스피어', ['U:용창', 'type:창', 'type:아마존 창', 'type:아마존 투창', 'base:스피어']],
   ])('종류 약어와 이름이 같은 베이스: %s → 유니크, 종류, 베이스', (q, want) => {
     expect(labels(q)).toEqual(want);
   });
@@ -341,8 +343,8 @@ describe('약어를 등록해도 기존 결과가 사라지지 않는다 (2026-1
   it('번개: 룬워드 약어(신성한 번개)에 일부만 맞아도 오브·지팡이 규칙', () => {
     expect(labels('번개')).toEqual(['type:오브', 'type:지팡이']);
   });
-  it('링 · 뚜껑은 전처럼 그 종류만', () => {
+  it('링 · 뚜껑은 그 종류(와 하위 종류)만', () => {
     expect(labels('링')).toEqual(['type:반지']);
-    expect(labels('뚜껑')).toEqual(['type:투구']);
+    expect(labels('뚜껑')).toEqual(['type:투구', 'type:바바리안 투구', 'type:드루이드 투구', 'type:써클릿']);
   });
 });
