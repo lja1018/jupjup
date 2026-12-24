@@ -1,7 +1,7 @@
 import type { ItemImage } from '@jupjup/core';
 import { nameTone } from './card-style';
-import type { ConditionLine, ConditionSlot } from './format';
-import type { Card, CardBlock, CardLine, CardTone, Row, Section, Span } from './layout';
+import { COLOR_LABEL, withoutColorNote, type ConditionLine, type ConditionSlot } from './format';
+import type { Card, CardBlock, CardGroup, CardLine, CardTone, Row, Section, Span } from './layout';
 import { PICK_ONE } from './tooltip';
 
 /**
@@ -36,7 +36,9 @@ const star = (popular?: boolean) => (popular ? '★ ' : '');
 function noteTexts({ notes, extras, rooted }: CardSource): string[] {
   const out: string[] = [];
   const owners = new Map<string, string[]>();
-  for (const n of notes) {
+  for (const { text, of } of notes) {
+    // 색 이름은 후보 묶음에 이미 있다
+    const n = { text, of: of && withoutColorNote(of) };
     const name = n.of?.replace(/^★ /, '').split(' + ')[0]!.replace(/\s*[\d(].*$/, '');
     if (!n.of || (name && n.text.includes(name))) {
       if (!out.includes(n.text)) out.push(n.text);
@@ -93,16 +95,25 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
 /** '다음 중 하나' 의 후보는 한 줄씩 늘어놓지 않고 은어로 이어 쓴다 (사용자 2026-12-20: 나열하면 읽기 어렵다) */
 const choiceBlock = (items: CardLine[]): CardBlock => ({ kind: 'choice', title: PICK_ONE, items });
 
-/** 규칙의 후보: 인기 조합(★)부터 */
+/** 규칙의 후보: 인기 조합(★)부터. 아이템 색이 바뀌는 후보는 같은 색끼리 한 줄로 ("Crystal Red: 라흡, 마흡") */
 function conditionChoices(extras: ConditionLine[][]): CardBlock {
   const popular = (group: ConditionLine[]) => group.some((c) => c.popular);
-  const items = [...extras.filter(popular), ...extras.filter((g) => !popular(g))].map((group): CardLine => ({
-    text: star(popular(group)) + group.map((c) => c.text).join(' + '),
-    tone: 'required',
-    copy: group.map((c) => c.name).join(' + '),
-    full: group.map((c) => c.full).join(' + '),
-  }));
-  return choiceBlock(items);
+  const items: CardLine[] = [];
+  const groups = new Map<string, CardGroup>();
+  for (const group of [...extras.filter(popular), ...extras.filter((g) => !popular(g))]) {
+    // 함께 있어야 하는 옵션끼리 색이 다르면(하나만 색이 있어도) 묶지 않고 옵션마다 색 이름을 남긴다
+    const color = group.every((c) => c.itemColor === group[0]!.itemColor) ? group[0]!.itemColor : undefined;
+    const text = group.map((c) => c.text).join(' + ');
+    const line: CardLine = {
+      text: star(popular(group)) + (color ? withoutColorNote(text) : text),
+      tone: 'required',
+      copy: group.map((c) => c.name).join(' + '),
+      full: group.map((c) => c.full).join(' + '),
+    };
+    if (!color) items.push(line);
+    else (groups.get(color) ?? groups.set(color, { label: COLOR_LABEL[color] ?? color, items: [] }).get(color)!).items.push(line);
+  }
+  return { ...choiceBlock(items), ...(groups.size ? { groups: [...groups.values()] } : {}) };
 }
 
 const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
@@ -279,7 +290,7 @@ export function compareCard(sources: CardSource[], title: string, bySlot: boolea
 
 /** 카드에서 복사할 수 있는 이름들 (나온 순서, 중복 없이) — 본문을 클릭할 수 없는 플러그인의 동작 메뉴용 */
 export function cardCopies(card: Card): { text: string; copy: string }[] {
-  const lines = card.blocks.flatMap((b) => (b.kind === 'line' ? [b.line] : b.kind === 'flow' || b.kind === 'choice' ? b.items : b.kind === 'table' ? b.rows.flat() : []));
+  const lines = card.blocks.flatMap((b) => (b.kind === 'line' ? [b.line] : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
   const seen = new Set<string>();
   return lines.flatMap((l) => (l.copy && !seen.has(l.copy) && seen.add(l.copy) ? [{ text: l.text, copy: l.copy }] : []));
 }

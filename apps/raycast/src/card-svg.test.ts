@@ -57,3 +57,13 @@ it("'다음 중 하나' 묶음: 제목을 단 상자 하나로 감싸고, 줄이
   expect(boxes(choice(9))).toHaveLength(1);
   expect(boxes(choice(9))[0]).toBeGreaterThan(boxes(choice(1))[0]! + 30);
 });
+
+it("'다음 중 하나' 의 색 묶음은 이름을 붙여 묶음마다 새 줄로, 상자는 그대로 하나", () => {
+  const item = (text: string) => ({ text, tone: 'required' as const });
+  const card = (groups?: { label: string; items: CardLine[] }[]): Card => ({ blocks: [{ kind: 'choice', title: '다음 중 하나', items: [item('내회')], ...(groups ? { groups } : {}) }] });
+  const grouped = card([{ label: 'Crystal Red', items: [item('라흡'), item('마흡')] }, { label: 'Black', items: [item('맥뎀')] }]);
+  const { svg, height } = cardSvg(font, grouped, 432);
+  expect(svg.match(/rx='4'/g)).toHaveLength(1);
+  const lineHeight = heightOf({ blocks: [line('가'), line('나')] }) - heightOf({ blocks: [line('가')] });
+  expect(height).toBe(heightOf(card()) + 2 * lineHeight);
+});

@@ -9,7 +9,6 @@
     "poisonresist": "포레",
     "item_fastercastrate": "패캐",
     "item_fastergethitrate": "패힛",
-    "item_fasterblockrate": "패블",
     "item_fasterattackrate": "공속",
     "item_fastermovevelocity": "달려",
     "item_poisonlengthresist": "중감",
@@ -100,7 +99,6 @@
     "dra": ["토테믹"],
     "pae": ["자카룸", "자카럼"],
     "uvb": ["스캐럽쉘", "스캐럽"],
-    "7cr": ["패블"],
     "dr7": ["그리폰"]
   },
   "uniques": {
@@ -433,6 +431,7 @@
     {"term": "증", "stats": [{"stat": "item_maxdamage_percent"}]},
     {"term": "치명", "stats": [{"stat": "item_deadlystrike"}]},
     {"term": "패블럭", "stats": [{"stat": "item_fasterblockrate"}]},
+    {"term": "막기속도", "meaning": "게임의 정식 이름 — 화면에도 이 이름으로 (사용자, 2026-12-24)", "stats": [{"stat": "item_fasterblockrate"}]},
     {"term": "포뎀", "stats": [{"stat": "poisonmaxdam"}]},
     {"term": "슬타", "stats": [{"stat": "item_slow"}]},
     {"term": "둔화", "stats": [{"stat": "item_slow"}]},

@@ -129,6 +129,12 @@ export interface CardLine {
   spans?: { text: string; tone: CardTone }[];
 }
 
+/** 앞에 이름을 붙여 한 줄로 이어 쓰는 묶음 ("Crystal Red: 라흡, 마흡") */
+export interface CardGroup {
+  label: string;
+  items: CardLine[];
+}
+
 /** 카드를 위에서 아래로 쌓는 조각 */
 export type CardBlock =
   /** 아이템 그림. 모습이 여러 가지면 나란히 (가운데, 크기는 card-style 의 imageSize()). 파일이 없으면 플러그인은 자리도 두지 않고 건너뛴다 */
@@ -139,7 +145,7 @@ export type CardBlock =
   /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
   | { kind: 'flow'; items: CardLine[]; sep?: string }
   /** 이 중 하나만 고르는 묶음: 제목을 단 테두리 상자 안에 쉼표로 이어 쓴다. 줄이 바뀌어도 한 묶음으로 보이게 (사용자 2026-12-20) */
-  | { kind: 'choice'; title: string; items: CardLine[] }
+  | { kind: 'choice'; title: string; items: CardLine[]; /** items 다음에 줄을 바꿔 하나씩: "Crystal Red: 라흡, 마흡" (같은 아이템 색끼리, 사용자 2026-12-24) */ groups?: CardGroup[] }
   /** 조각 사이를 조금 띄움 (제목 줄 대신 — 룬워드 옵션 앞) */
   | { kind: 'gap' }
   /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로 */
