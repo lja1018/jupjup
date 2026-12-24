@@ -1,6 +1,6 @@
 import type { ItemImage } from '@jupjup/core';
 import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
-import { parse, type Font } from 'opentype.js';
+import { parse, Path, type Font } from 'opentype.js';
 
 /**
  * 카드(@jupjup/ui-core) → SVG. Raycast 상세는 글꼴·색·배치를 정할 수 없어서 본문을 이미지로 그린다.
@@ -38,12 +38,39 @@ export function readFont(file: Uint8Array): Font {
   return parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
 }
 
+/** 두 글자의 윤곽선 조각 → 한 글자 */
+function composed(font: Font, [body, final]: [string, string]): Path {
+  const upem = font.unitsPerEm;
+  const pieces = (char: string, isFinal: boolean) => {
+    const contours: Path['commands'][] = [];
+    for (const c of font.charToGlyph(char).getPath(0, 0, upem).commands) {
+      if (c.type === 'M') contours.push([]);
+      contours.at(-1)!.push(c);
+    }
+    return contours.filter((cs) => {
+      const ys = cs.flatMap((c) => (c.type === 'Z' ? [] : [c.y]));
+      return (Math.min(...ys) + Math.max(...ys)) / 2 > FINAL_TOP * upem === isFinal;
+    });
+  };
+  const path = new Path();
+  path.commands = [...pieces(body, false), ...pieces(final, true)].flat();
+  return path;
+}
+
 interface Glyph {
-  /** 없으면 글꼴로 그릴 수 없는 글자 (대체 글꼴로 쓴다) */
-  index?: number;
+  /** 윤곽선 (빈칸은 ''). 없으면 글꼴로 그릴 수 없는 글자 (대체 글꼴로 쓴다) */
+  outline?: string;
   char: string;
   advance: number;
 }
+
+/**
+ * 글꼴에 윤곽선이 없는 글자 중 화면에 나오는 것: 같은 글꼴의 두 글자에서 [받침 위, 받침] 윤곽선을 가져와 겹쳐 그린다 — 시스템 글꼴은 가늘고 각져서 안 어울린다.
+ * 글꼴 파일은 그대로다. 지금 나오는 글자는 '딮' 하나뿐이라 이것만, 새로 생기면 한 줄 추가 (사용자 2026-12-25). 폭은 첫 글자를 따른다
+ */
+const PIECES: Record<string, [body: string, final: string]> = { 딮: ['딥', '짚'] };
+/** 받침과 그 위를 가르는 높이 (em 비율, 기준선이 0 이고 위가 음수): 윤곽선의 세로 가운데가 이보다 아래면 받침 */
+const FINAL_TOP = -0.2;
 
 const FALLBACK = "-apple-system,'Apple SD Gothic Neo','Segoe UI','Malgun Gothic',sans-serif";
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -65,22 +92,27 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   const ascent = font.ascender;
   const descent = font.descender;
 
-  const outlines = new Map<number, string>();
-  const outline = (index: number): string => {
-    let d = outlines.get(index);
-    if (d === undefined) outlines.set(index, (d = font.glyphs.get(index).getPath(0, 0, upem).toPathData(0)));
+  const outlines = new Map<string, string>();
+  const outline = (char: string): string => {
+    let d = outlines.get(char);
+    if (d === undefined) {
+      const pieces = PIECES[char];
+      const path = pieces ? composed(font, pieces) : font.charToGlyph(char).getPath(0, 0, upem);
+      outlines.set(char, (d = path.toPathData(0)));
+    }
     return d;
   };
   const glyphs = (text: string): Glyph[] =>
     [...text].map((char) => {
-      const index = font.charToGlyphIndex(char);
+      const index = font.charToGlyphIndex(PIECES[char]?.[0] ?? char);
       // 이 글꼴은 한글 11,172자를 모두 등록해 두었지만 8,693자(딮·갂 …)는 윤곽선이 비어 있다 → 번호만 보지 말고 윤곽선까지 있어야 '있는 글자'
-      if (index && (!char.trim() || outline(index))) return { index, char, advance: font.glyphs.get(index).advanceWidth ?? upem };
+      if (index && (!char.trim() || outline(char))) return { outline: outline(char), char, advance: font.glyphs.get(index).advanceWidth ?? upem };
       return { char, advance: char === '\u00a0' ? upem * 0.3 : char === '–' ? upem * 0.55 : upem };
     });
   const widthOf = (text: string, size = SIZE) => glyphs(text).reduce((w, g) => w + (g.advance * size) / upem + SPACING, 0);
 
-  const used = new Set<number>();
+  const used = new Set<string>();
+  const idOf = (char: string) => `g${char.codePointAt(0)}`;
   /** 글자 한 줄. x = 왼쪽, top = 줄의 위 */
   const draw = (text: string, x: number, top: number, color: string | string[], size = SIZE, line = LINE): string => {
     const scale = size / upem;
@@ -90,10 +122,10 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
       const own = Array.isArray(color) && color[i] !== color[0] ? ` fill='${color[i]}'` : '';
       const px = Math.round(at);
       at += g.advance + SPACING / scale;
-      if (g.index === undefined) return g.char.trim() ? `<text x='${px}'${own} font-size='${upem}' font-family="${FALLBACK}" textLength='${g.advance}' lengthAdjust='spacingAndGlyphs'>${escape(g.char)}</text>` : '';
-      if (!outline(g.index)) return '';
-      used.add(g.index);
-      return `<use href='#g${g.index}' x='${px}'${own}/>`;
+      if (g.outline === undefined) return g.char.trim() ? `<text x='${px}'${own} font-size='${upem}' font-family="${FALLBACK}" textLength='${g.advance}' lengthAdjust='spacingAndGlyphs'>${escape(g.char)}</text>` : '';
+      if (!g.outline) return '';
+      used.add(g.char);
+      return `<use href='#${idOf(g.char)}' x='${px}'${own}/>`;
     });
     return `<g transform='translate(${round(x)},${round(baseline)})scale(${scale})' fill='${Array.isArray(color) ? color[0] : color}'>${parts.join('')}</g>`;
   };
@@ -295,7 +327,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   }
   const height = y + 1;
   const scale = width / canvas;
-  const defs = [...used].map((i) => `<path id='g${i}' d='${outline(i)}'/>`);
+  const defs = [...used].map((c) => `<path id='${idOf(c)}' d='${outline(c)}'/>`);
   const svg = [
     `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${round(height * scale)}' viewBox='0 0 ${round(canvas)} ${round(height)}'>`,
     `<defs>${defs.join('')}</defs>`,
