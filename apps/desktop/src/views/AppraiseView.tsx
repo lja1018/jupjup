@@ -101,27 +101,20 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
   };
 
   /**
-   * 방향키 (검색창 밖에서도): ↑↓ 이름표 하나씩, ←→ 묶음 건너뛰기 (← 는 지금 묶음의 첫 이름표가 먼저).
-   * 검색창 안의 ←→ 는 글자 커서. 빈 검색 화면에서는 ↑↓ 로 최근 검색·즐겨찾기를 고르고 Enter 로 찾기
+   * ↑↓ (검색창 밖에서도): 이름표 하나씩 (묶음을 넘어 이어짐).
+   * 빈 검색 화면에서는 최근 검색·즐겨찾기를 고르고 Enter 로 찾기
    */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const key = arrowKey(e);
-      if (!key || keepsArrows(document.activeElement, key.vertical)) return;
+      const step = arrowKey(e);
+      if (!step || keepsArrows(document.activeElement)) return;
       if (!current) {
-        if (!key.vertical) return;
         const picks = [...document.querySelectorAll<HTMLElement>('.history .entry > button:first-child')];
-        if (input.current && moveFocus([input.current, ...picks], key.step)) e.preventDefault();
+        if (input.current && moveFocus([input.current, ...picks], step)) e.preventDefault();
         return;
       }
       e.preventDefault();
-      let next: number;
-      if (key.vertical) next = Math.min(Math.max(current.index + key.step, 0), lines.length - 1);
-      else {
-        const at = groups.findIndex((g) => g.lines.includes(current));
-        const first = groups[at]!.lines[0]!.index;
-        next = key.step < 0 && current.index !== first ? first : (groups[at + key.step]?.lines[0]?.index ?? current.index);
-      }
+      const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
       setPicked(next);
       // 이름표를 누른 뒤라면 포커스도 따라간다 (Enter·Space 가 고른 이름표에)
       const tag = document.querySelectorAll<HTMLElement>('.name-tag')[next];
@@ -130,7 +123,7 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, groups, lines.length]);
+  }, [current, lines.length]);
 
   return (
     <main className="appraise">
