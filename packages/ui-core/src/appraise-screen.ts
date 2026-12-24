@@ -465,27 +465,23 @@ function runewordItem(v: RunewordView, sockets: string, links: Action[]): Result
         },
       ],
     },
-    ...(v.patch ? [{ role: 'patch' as const, rows: [{ text: '추가 패치', value: v.patch }] }] : []),
-    { role: 'options', title: '옵션', look: 'tooltip', rows: v.options.map(tooltipRow) },
+    // 제목 줄 없이 간격만 (사용자 2026-12-24)
+    { role: 'options', look: 'tooltip', rows: v.options.map(tooltipRow) },
     {
       role: 'bases',
       title: '뼈대',
-      // 베이스마다: 필수(규칙마다 한 줄, 후보가 있으면 그 아래) → 선호(공통으로 한 번) → 참고
+      // 베이스마다 필수만 (규칙마다 한 줄, 고를 후보가 있으면 그 아래). 선호·메모는 그 베이스를 찾았을 때의 아이템 카드에서 (사용자 2026-12-24)
       rows: v.bases.map((b): Row => {
-        const tag = (cs: ConditionLine[], tone: Tone): Tag => ({ text: cs.map((c) => c.text).join(' + '), full: cs.map((c) => c.full).join(' + '), copy: cs.map((c) => c.name).join(' + '), tone });
+        const tag = (cs: ConditionLine[]): Tag => ({ text: cs.map((c) => c.text).join(' + '), full: cs.map((c) => c.full).join(' + '), copy: cs.map((c) => c.name).join(' + '), tone: 'slot.all' });
         return {
           text: [b.item, b.quality].filter(Boolean).join(' · '),
-          children: [
-            ...b.rules.map((r): Row => ({
-              text: '필수',
-              value: r.core.map((c) => c.text).join(' + ') || '조건 없음',
-              full: r.core.map((c) => c.full).join(' + '),
-              ...(r.use && !r.use.includes(v.name) ? { aside: r.use } : {}),
-              ...(r.picks.length ? { tags: r.picks.map((p) => tag(p, 'slot.all')) } : {}),
-            })),
-            ...(b.extras.length ? [{ text: '선호', tags: b.extras.map((e) => tag(e, 'plain')) }] : []),
-            ...(b.notes.length ? [{ text: '참고', children: b.notes.map((text) => ({ text })) }] : []),
-          ],
+          children: b.rules.map((r): Row => ({
+            text: '필수',
+            value: r.core.map((c) => c.text).join(' + ') || '조건 없음',
+            full: r.core.map((c) => c.full).join(' + '),
+            ...(r.use && !r.use.includes(v.name) ? { aside: r.use } : {}),
+            ...(r.picks.length ? { tags: r.picks.map(tag) } : {}),
+          })),
         };
       }),
       empty: `${v.types.join('·')}${v.excluded.length ? `(${v.excluded.join('·')} 제외)` : ''} ${v.sockets}소켓이면 가능`,

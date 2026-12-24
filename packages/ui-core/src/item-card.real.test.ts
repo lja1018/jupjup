@@ -205,19 +205,24 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   });
 });
 
-describe('룬워드 카드의 뼈대', () => {
+describe('룬워드 카드', () => {
   const card = (q: string) => appraiseScreen(catalog, { query: q, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'runewords')!.items[0]!.card!;
-  it('소집: 베이스는 한 번, 선호는 쉼표로 이어 한 번, 조각 수가 줄어든다', () => {
+  it('소집: 뼈대는 베이스 한 번 + 필수만 (선호·메모 없음)', () => {
     const c = card('소집');
     expect(lines(c, 'text').filter((x) => x.startsWith('워 셉터'))).toHaveLength(1);
-    expect(flow(c)).toContain('속죄 (3)');
-    expect(c.blocks.length).toBeLessThan(40);
+    expect(lines(c, 'required')).toContain('원기 3↑ + 노솟 또는 5소켓');
+    expect(flow(c).filter((x) => x === '속죄 (3)')).toEqual([]);
+    expect(memo(c)).toEqual([]);
+    expect(c.blocks.length).toBeLessThan(30);
   });
   it('기억: 후보만 있으면 다음 중 하나', () => {
     const choice = card('기억').blocks.find((b) => b.kind === 'choice');
     expect(choice?.kind === 'choice' && choice.items.map((x) => x.text)).toEqual(['얼어붙은 갑옷', '오한 갑옷', '냉기 갑옷', '뇌우']);
   });
-  it('메모는 선호와 다른 안내 글자', () => {
-    expect(lines(card('혼돈'), 'hint')).toContain('정신 폭발: 메인 서폿스킬');
+  it('혼돈: 추가 패치·옵션 제목 없이 간격, 뼈대에 메모 없음', () => {
+    const c = card('혼돈');
+    expect(lines(c, 'hint')).toEqual([]);
+    expect(lines(c, 'text')).not.toContain('옵션');
+    expect(c.blocks.some((b) => b.kind === 'gap')).toBe(true);
   });
 });

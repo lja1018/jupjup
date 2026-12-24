@@ -23,6 +23,8 @@ const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있�
 const FOOTER = { top: 5, bottom: 2 };
 /** 아이템 그림 위아래 여백 */
 const IMAGE = { top: 3, bottom: 8 };
+/** gap 조각의 높이 */
+const GAP = 12;
 /** '다음 중 하나' 상자: 제목은 위 테두리 가운데에 걸친다. out = 글자 영역보다 바깥으로 나가는 폭 */
 const CHOICE = { margin: 5, title: 22, bottom: 5, out: 8, size: 16 };
 /** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
@@ -167,7 +169,8 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
       y += CHOICE.bottom;
       choices.push({ title: b.title, top: top + CHOICE.title / 2, bottom: y });
       y += CHOICE.margin;
-    } else if (b.kind === 'notes') {
+    } else if (b.kind === 'gap') y += GAP;
+    else if (b.kind === 'notes') {
       if (y > PAD.top) {
         y += PAD.bottom;
         rules.push(y);

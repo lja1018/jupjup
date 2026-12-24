@@ -141,28 +141,26 @@ export function sectionBlocks(sections: Section[]): CardBlock[] {
         return s.rows.map((r) => ({ kind: 'flow', sep: ' · ', items: tagItems(r, 'text') }));
       case 'materials':
         return s.rows.flatMap((r, i): CardBlock[] => [lineBlock({ text: r.text, tone: 'hint' }), { kind: 'flow', sep: i ? ', ' : ' + ', items: tagItems(r, i ? 'preferred' : 'text') }]);
-      case 'patch':
       case 'set':
-        return s.rows.map((r) => lineBlock({ text: s.role === 'set' ? `${s.title}: ${r.text}` : `${r.text} ${r.value ?? ''}`, tone: 'hint' }));
+        return s.rows.map((r) => lineBlock({ text: `${s.title}: ${r.text}`, tone: 'hint' }));
       case 'fixed':
       case 'options':
-        return [...heading, ...s.rows.map(optionBlock)];
+        // 제목 없는 옵션(룬워드)은 위와 간격만
+        return [...(s.title ? heading : [{ kind: 'gap' as const }]), ...s.rows.map(optionBlock)];
       case 'defense':
         return [...heading, { kind: 'table', rows: s.rows.map((r) => [r.text, r.value ?? ''].map((text): CardLine => ({ text, tone: r.tone === 'muted' ? 'preferred' : 'required' }))) }];
       case 'bases':
         // 뼈대 규칙이 없으면 아무것도 안 보여 준다 (들어가는 종류·소켓 수는 위에 이미 있다)
         if (!s.rows.length) return [];
-        // 베이스 → 필수(규칙마다 한 줄, 고를 후보는 '다음 중 하나') → 선호(한 번) → 참고. 감정 카드의 필수 → 선호와 같은 색
+        // 베이스 → 필수(규칙마다 한 줄, 고를 후보는 '다음 중 하나')
         return [
           ...heading,
           ...s.rows.flatMap((r): CardBlock[] => [
             lineBlock({ text: r.text, tone: 'text' }),
-            ...(r.children ?? []).flatMap((c): CardBlock[] => {
-              if (c.text === '필수')
-                return [lineBlock({ text: `${c.value ?? ''}${c.aside ? ` (${c.aside})` : ''}`, tone: 'required', ...(c.full ? { full: c.full } : {}) }), ...(c.tags?.length ? [choiceBlock(tagItems(c, 'required'))] : [])];
-              if (c.text === '선호') return [{ kind: 'flow', items: tagItems(c, 'preferred') }];
-              return (c.children ?? []).map((n) => lineBlock({ text: n.text, tone: 'hint' }));
-            }),
+            ...(r.children ?? []).flatMap((c): CardBlock[] => [
+              lineBlock({ text: `${c.value ?? ''}${c.aside ? ` (${c.aside})` : ''}`, tone: 'required', ...(c.full ? { full: c.full } : {}) }),
+              ...(c.tags?.length ? [choiceBlock(tagItems(c, 'required'))] : []),
+            ]),
           ]),
         ];
       default: // 참고 메모

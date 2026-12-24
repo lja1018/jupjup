@@ -249,20 +249,13 @@ export interface RunewordView {
   bases: RunewordBase[];
 }
 
-/** 뼈대 베이스 하나: 규칙마다 필수 한 줄, 선호는 공통으로 한 번 (감정 카드의 필수 → 선호처럼) */
+/** 뼈대 베이스 하나: 규칙마다 필수 한 줄 (선호·메모는 그 베이스를 찾았을 때의 아이템 카드에서) */
 export interface RunewordBase {
   item: string;
   quality: string;
   /** 규칙(펼치기 전 규칙 하나)마다의 필수. picks = 이 중 하나는 있어야 하는 후보 (대표 조합이 이 룬워드 용도가 아닐 때) */
   rules: { core: ConditionLine[]; picks: ConditionLine[][]; use?: string }[];
-  /** 선호 옵션 (필수에 더하면 좋은 것, 중복 없이) */
-  extras: ConditionLine[][];
-  /** 참고 메모 (문장 단위, 중복 없이) */
-  notes: string[];
 }
-
-/** 규칙 메모를 문장으로 (끝 마침표 없이) */
-const noteSentences = (n?: string) => (n ?? '').split(/(?<=[.])\s+/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
 
 export function createFormatter(catalog: Catalog) {
   const tooltip = createTooltip(catalog);
@@ -810,37 +803,29 @@ export function createFormatter(catalog: Catalog) {
       (b.origins.get(id) ?? b.origins.set(id, []).get(id)!).push(r);
     }
     const bases = [...byBase.values()].map(({ item, quality, origins }): RunewordBase => {
-      const extras: ConditionLine[][] = [];
-      const seen = new Set<string>();
-      const notes: string[] = [];
       const textOf = (cs: ConditionLine[]) => cs.map((c) => c.text).join(' + ');
       const lines = [...origins].map(([id, members]) => {
-        for (const r of members) for (const n of noteSentences(r.note)) if (!notes.includes(n)) notes.push(n);
         const all = members.map((r) => ruleConditions(r, mode));
         const root = members.findIndex((r) => r.id === id);
         const use = members[Math.max(root, 0)]!.use;
         const line = (core: ConditionLine[], picks: ConditionLine[][] = []) => ({ core, picks, ...(use ? { use } : {}) });
         // 조합 하나뿐이면 그 조합이 그대로 필수
         if (all.length === 1) return line(all[0]!);
-        // 대표 규칙(필수만)이 있으면 그게 필수이고 더한 옵션은 선호, 없으면 조합들의 공통 조건이 필수이고 나머지는 이 중 하나
-        const core = root >= 0 ? all[root]! : all[0]!.filter((c) => all.every((x) => x.some((y) => y.text === c.text)));
+        // 대표 규칙(필수만)이 있으면 그게 필수(더한 옵션은 선호라 뼈대에 안 씀), 없으면 조합들의 공통 조건이 필수이고 나머지는 이 중 하나
+        if (root >= 0) return line(all[root]!);
+        const core = all[0]!.filter((c) => all.every((x) => x.some((y) => y.text === c.text)));
         const coreTexts = new Set(core.map((c) => c.text));
-        const diffs = all.map((x) => x.filter((c) => !coreTexts.has(c.text))).filter((x) => x.length);
-        if (root < 0) return line(core, diffs);
-        for (const d of diffs) if (!seen.has(textOf(d)) && seen.add(textOf(d))) extras.push(d);
-        return line(core);
+        return line(core, all.map((x) => x.filter((c) => !coreTexts.has(c.text))).filter((x) => x.length));
       });
-      // 필수가 같은 규칙은 한 줄로: 그중 하나라도 필수만으로 되면 나머지의 후보는 선호, 아니면 후보를 합친다
+      // 필수가 같은 규칙은 한 줄로: 그중 하나라도 필수만으로 되면 후보는 없음(선호), 아니면 후보를 합친다
       const merged: typeof lines = [];
       for (const l of lines) {
         const same = merged.find((m) => textOf(m.core) === textOf(l.core));
         if (!same) merged.push({ ...l, picks: [...l.picks] });
-        else if (!same.picks.length || !l.picks.length) {
-          for (const d of [...same.picks, ...l.picks]) if (!seen.has(textOf(d)) && seen.add(textOf(d))) extras.push(d);
-          same.picks = [];
-        } else same.picks.push(...l.picks.filter((d) => !same.picks.some((x) => textOf(x) === textOf(d))));
+        else if (!same.picks.length || !l.picks.length) same.picks = [];
+        else same.picks.push(...l.picks.filter((d) => !same.picks.some((x) => textOf(x) === textOf(d))));
       }
-      return { item, quality, rules: merged, extras, notes };
+      return { item, quality, rules: merged };
     });
     return {
       key: rw.key,

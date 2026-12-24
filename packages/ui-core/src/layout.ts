@@ -85,7 +85,6 @@ export type SectionRole =
   | 'name'
   | 'runes'
   | 'sockets'
-  | 'patch'
   | 'options' // 룬워드 옵션, 룬을 무기·방어구에 박았을 때의 옵션 (게임 툴팁 문구, look: 'tooltip')
   | 'bases' // 뼈대 (규칙 use 에 이 룬워드가 적힌 베이스)
   // 크래프트·파괴참 조합법 상세 (name → materials → fixed → notes)
@@ -141,6 +140,8 @@ export type CardBlock =
   | { kind: 'flow'; items: CardLine[]; sep?: string }
   /** 이 중 하나만 고르는 묶음: 제목을 단 테두리 상자 안에 쉼표로 이어 쓴다. 줄이 바뀌어도 한 묶음으로 보이게 (사용자 2026-12-20) */
   | { kind: 'choice'; title: string; items: CardLine[] }
+  /** 조각 사이를 조금 띄움 (제목 줄 대신 — 룬워드 옵션 앞) */
+  | { kind: 'gap' }
   /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로 */
   | { kind: 'notes'; items: string[] };
 

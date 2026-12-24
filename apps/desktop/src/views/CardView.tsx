@@ -21,6 +21,7 @@ function Block({ b }: { b: CardBlock }) {
     return shown.length ? <div className="item-images" style={{ gap: IMAGE_GAP, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) }}>{shown.map((x) => <ItemPicture key={x.id} image={x} />)}</div> : null;
   }
   if (b.kind === 'line') return <div><Text line={b.line} /></div>;
+  if (b.kind === 'gap') return <div className="gap" />;
   if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
   if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend><Block b={{ kind: 'flow', items: b.items }} /></fieldset>;
   if (b.kind === 'flow') {
