@@ -429,13 +429,24 @@ function runewordItem(v: RunewordView, sockets: string, links: Action[]): Result
     {
       role: 'bases',
       title: '뼈대',
-      rows: v.bases.map((b) => ({
-        text: [b.item, b.quality].filter(Boolean).join(' · '),
-        value: b.conditions.join(' + ') || '조건 없음',
-        full: b.full,
-        ...(b.use && !b.use.includes(v.name) ? { aside: b.use } : {}),
-        ...(b.note ? { children: noteLines(b.note).map((text) => ({ text })) } : {}),
-      })),
+      // 베이스마다: 필수(규칙마다 한 줄, 후보가 있으면 그 아래) → 선호(공통으로 한 번) → 참고
+      rows: v.bases.map((b): Row => {
+        const tag = (cs: ConditionLine[], tone: Tone): Tag => ({ text: cs.map((c) => c.text).join(' + '), full: cs.map((c) => c.full).join(' + '), copy: cs.map((c) => c.name).join(' + '), tone });
+        return {
+          text: [b.item, b.quality].filter(Boolean).join(' · '),
+          children: [
+            ...b.rules.map((r): Row => ({
+              text: '필수',
+              value: r.core.map((c) => c.text).join(' + ') || '조건 없음',
+              full: r.core.map((c) => c.full).join(' + '),
+              ...(r.use && !r.use.includes(v.name) ? { aside: r.use } : {}),
+              ...(r.picks.length ? { tags: r.picks.map((p) => tag(p, 'slot.all')) } : {}),
+            })),
+            ...(b.extras.length ? [{ text: '선호', tags: b.extras.map((e) => tag(e, 'plain')) }] : []),
+            ...(b.notes.length ? [{ text: '참고', children: b.notes.map((text) => ({ text })) }] : []),
+          ],
+        };
+      }),
       empty: `${v.types.join('·')}${v.excluded.length ? `(${v.excluded.join('·')} 제외)` : ''} ${v.sockets}소켓이면 가능`,
     },
   ];

@@ -119,7 +119,37 @@ describe('runeword view', () => {
     expect(v.sockets).toBe(6);
     expect(v.types).toEqual(['무기']);
     expect(v.bases.map((b) => b.item)).toContain('콜로서스 블레이드');
-    expect(v.bases.find((b) => b.item === '콜로서스 블레이드')!.conditions).toEqual(['에테', '6소켓']);
+    expect(v.bases.find((b) => b.item === '콜로서스 블레이드')!.rules.map((r) => r.core.map((c) => c.text))).toEqual([['에테', '6소켓']]);
+  });
+
+  it('소집: 같은 베이스는 한 번, 규칙마다 필수 한 줄, 선호는 베이스마다 한 번', () => {
+    const v = fmt.runewordView(searchRunewords(catalog, '소집')[0]!, userRules, 'ko');
+    const items = v.bases.map((b) => b.item);
+    expect(new Set(items).size).toBe(items.length);
+    const scepter = v.bases.find((b) => b.item.startsWith('워 셉터'))!;
+    expect(scepter.rules.map((r) => r.core.map((c) => c.text).join(' + '))).toEqual([
+      '천상의 주먹 2+ (3) + 노솟 또는 4~5소켓',
+      '축복받은 망치 2+ (3) + 집중 (3) + 노솟 또는 4~5소켓',
+      '축복받은 망치 3+ + 천상의 주먹 3+ + 노솟 또는 4~5소켓',
+      '원기 3+ + 노솟 또는 5소켓',
+    ]);
+    expect(scepter.extras.map((e) => e.map((c) => c.text).join(' + '))).toEqual(['속죄 (3)', '선고 (3)', '광신 (3)', '열의 (3)', '원기 (3)', '정화 (3)', '명상 (3)', '구원 (3)', '신성한 충격 (3)', '신성한 불꽃 (3)', '신성한 빙결 (3)']);
+  });
+
+  it('대표 조합이 이 룬워드 용도가 아니면 후보는 다음 중 하나 (기억)', () => {
+    const v = fmt.runewordView(searchRunewords(catalog, '기억')[0]!, userRules, 'ko');
+    expect(v.bases).toHaveLength(1);
+    expect(v.bases[0]!.rules).toHaveLength(1);
+    expect(v.bases[0]!.rules[0]!.picks.map((p) => p.map((c) => c.text).join(' + '))).toEqual(['얼어붙은 갑옷', '오한 갑옷', '냉기 갑옷', '뇌우']);
+    expect(v.bases[0]!.extras).toEqual([]);
+  });
+
+  it('필수가 같은 규칙은 한 줄로 (역병 클러: 흐리기 3+)', () => {
+    const v = fmt.runewordView(searchRunewords(catalog, '역병')[0]!, userRules, 'ko');
+    for (const b of v.bases) {
+      const cores = b.rules.map((r) => r.core.map((c) => c.text).join(' + '));
+      expect(new Set(cores).size, b.item).toBe(cores.length);
+    }
   });
 });
 

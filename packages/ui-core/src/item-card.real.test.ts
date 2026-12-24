@@ -190,3 +190,20 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     expect(rows.flat().filter((x) => x.startsWith('–'))).toEqual([]);
   });
 });
+
+describe('룬워드 카드의 뼈대', () => {
+  const card = (q: string) => appraiseScreen(catalog, { query: q, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.find((g) => g.kind === 'runewords')!.items[0]!.card!;
+  it('소집: 베이스는 한 번, 선호는 쉼표로 이어 한 번, 조각 수가 줄어든다', () => {
+    const c = card('소집');
+    expect(lines(c, 'text').filter((x) => x.startsWith('워 셉터'))).toHaveLength(1);
+    expect(flow(c)).toContain('속죄 (3)');
+    expect(c.blocks.length).toBeLessThan(40);
+  });
+  it('기억: 후보만 있으면 다음 중 하나', () => {
+    const choice = card('기억').blocks.find((b) => b.kind === 'choice');
+    expect(choice?.kind === 'choice' && choice.items.map((x) => x.text)).toEqual(['얼어붙은 갑옷', '오한 갑옷', '냉기 갑옷', '뇌우']);
+  });
+  it('메모는 선호와 다른 안내 글자', () => {
+    expect(lines(card('혼돈'), 'hint')).toContain('정신 폭발: 메인 서폿스킬');
+  });
+});

@@ -152,15 +152,18 @@ export function sectionBlocks(sections: Section[]): CardBlock[] {
       case 'bases':
         // 뼈대 규칙이 없으면 아무것도 안 보여 준다 (들어가는 종류·소켓 수는 위에 이미 있다)
         if (!s.rows.length) return [];
+        // 베이스 → 필수(규칙마다 한 줄, 고를 후보는 '다음 중 하나') → 선호(한 번) → 참고. 감정 카드의 필수 → 선호와 같은 색
         return [
           ...heading,
-          ...s.rows
-            .flatMap((r): CardLine[] => [
-              { text: r.text, tone: 'text' },
-              { text: `${r.value ?? ''}${r.aside ? ` (${r.aside})` : ''}`, tone: 'required' },
-              ...(r.children ?? []).map((c): CardLine => ({ text: c.text, tone: 'preferred' })),
-            ])
-            .map(lineBlock),
+          ...s.rows.flatMap((r): CardBlock[] => [
+            lineBlock({ text: r.text, tone: 'text' }),
+            ...(r.children ?? []).flatMap((c): CardBlock[] => {
+              if (c.text === '필수')
+                return [lineBlock({ text: `${c.value ?? ''}${c.aside ? ` (${c.aside})` : ''}`, tone: 'required', ...(c.full ? { full: c.full } : {}) }), ...(c.tags?.length ? [choiceBlock(tagItems(c, 'required'))] : [])];
+              if (c.text === '선호') return [{ kind: 'flow', items: tagItems(c, 'preferred') }];
+              return (c.children ?? []).map((n) => lineBlock({ text: n.text, tone: 'hint' }));
+            }),
+          ]),
         ];
       default: // 참고 메모
         return noteBlock(s.rows.flatMap((r) => [r, ...(r.children ?? [])]).map((r) => r.text));
