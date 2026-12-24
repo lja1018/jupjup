@@ -54,12 +54,13 @@ describe('카드의 아이템 그림', () => {
     expect(tint('매직 목걸이', '인챈 소서')).toBeUndefined();
   });
 
-  it('에테리얼: 규칙이 요구하거나 검색어에 에테를 썼을 때. 반지는 에테가 없다', () => {
+  it('에테리얼: 검색어에 에테를 썼거나 (세트·유니크가 아니면) 규칙이 요구할 때. 반지는 에테가 없다', () => {
     const eth = (query: string, quality: string) => {
       const g = screen(query).groups.find((x) => x.key.endsWith(quality))!;
       return [...g.items.map((x) => x.card), g.empty?.card].flatMap((c) => c?.blocks ?? []).flatMap((b) => (b.kind === 'image' ? [!!b.ethereal] : []));
     };
-    expect(eth('유니크 갑옷', ':unique')).toEqual([true]);
+    expect(eth('유니크 갑옷', ':unique')).toEqual([false]);
+    expect(eth('에테 장대막이', ':unique:Shaftstop')).toEqual([true]);
     expect(new Set(eth('에테 콜블', ':rare'))).toEqual(new Set([true]));
     expect(new Set(eth('모너크', ':magic'))).toEqual(new Set([false]));
     expect(new Set(eth('에테 반지', ':rare'))).toEqual(new Set([false]));

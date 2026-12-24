@@ -17,7 +17,10 @@ import {
   statLabel,
   typeLabel,
   splitPicks,
+  statMatches,
+  uniqueSetBonuses,
   uniqueSplitStats,
+  type SetBonusStats,
   type Catalog,
   type CraftFamily,
   type DisplayMode,
@@ -32,7 +35,8 @@ import {
   perLevelValue,
   ruleConditionColors,
 } from '@jupjup/core';
-import { AT_LEAST, createTooltip, perLevelText, PICK_ONE, type ConditionValue, type TooltipLine } from './tooltip';
+import type { Row } from './layout';
+import { AT_LEAST, createTooltip, perLevelText, PICK_ONE, tooltipRow, type ConditionValue, type TooltipLine } from './tooltip';
 
 /**
  * 화면 표시용 문구 (데스크톱·Raycast 공용). 카탈로그가 필요한 함수는 createFormatter 로 묶는다.
@@ -139,6 +143,10 @@ export interface ConditionLine {
   via?: string;
   /** 출처 종류 (정렬·뱃지용) */
   slots?: ConditionSlot[];
+  /** 이 줄이 나타내는 조건 (세트·유니크 카드에서 같은 옵션 줄에 합칠 때) */
+  conditions?: ModCondition[];
+  /** 옵션이 아닌 조건 */
+  kind?: 'ethereal' | 'defense';
 }
 
 /** 등급 색 (게임 아이템 이름 색 — 밝은 화면에선 읽히게 진하게) */
@@ -580,8 +588,8 @@ export function createFormatter(catalog: Catalog) {
         out.push({ text: '', full: '', name: '', game: [], unmet, ...(src ? { ...(sourceNames(src, mode) ? { via: sourceNames(src, mode) } : {}), slots: sourceSlots(src) } : {}) });
       }
     });
-    members.forEach((cs, i) => Object.assign(out[i]!, describeGroup(cs, mode, (c) => colorsOf(rule, c))));
-    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), name: copyName(tooltip.etherealName(), mode), game: [copyName(tooltip.etherealText(), mode)], unmet: false });
+    members.forEach((cs, i) => Object.assign(out[i]!, { conditions: cs }, describeGroup(cs, mode, (c) => colorsOf(rule, c))));
+    if (rule.target.ethereal) out.push({ text: formatEthereal(mode, true), full: formatEthereal(mode), name: copyName(tooltip.etherealName(), mode), game: [copyName(tooltip.etherealText(), mode)], unmet: false, kind: 'ethereal' });
     if (rule.sockets?.min !== undefined) {
       const text = formatSockets(rule.sockets, mode);
       const name = copyName(tooltip.socketsName(), mode);
@@ -597,7 +605,7 @@ export function createFormatter(catalog: Catalog) {
     if (rule.defense) {
       const d = `${formatDefense(`${rule.defense.min}${AT_LEAST}`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
       const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}${AT_LEAST}`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
-      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), game: [mode === 'en' ? d : `방어력 ${rule.defense.min} 이상${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`], unmet: check?.defenseOk === false });
+      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), game: [mode === 'en' ? d : `방어력 ${rule.defense.min} 이상${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`], unmet: check?.defenseOk === false, kind: 'defense' });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);
@@ -850,6 +858,46 @@ export function createFormatter(catalog: Catalog) {
     return tooltip.optionLines(uniqueSplitStats(catalog, u), mode);
   }
 
+  /**
+   * 세트·유니크 옵션 줄에 규칙의 기준을 함께: "마나 +25~50" + "(50↑)" — 필수를 따로 쓰면 같은 옵션이 두 번 나온다 (사용자 2026-12-24).
+   * left = 옵션 줄에 합칠 수 없어 따로 써야 하는 조건 줄. 굴림과 상관없이 늘 채우는 조건은 표시하지 않는다
+   */
+  function markedOptions(u: UniqueItemRecord, core: ConditionLine[], mode: DisplayMode): { rows: Row[]; left: ConditionLine[] } {
+    const { fixed, picks } = uniqueSplitStats(catalog, u);
+    const lines = uniqueOptions(u, mode);
+    const marks = new Map<number, Set<string>>();
+    /** 조건 → 그 옵션이 나오는 줄 번호와 표시. 합칠 수 없으면 undefined */
+    const place = (c: ModCondition): { at: number; mark?: string } | undefined => {
+      if (c.sumStats || c.max !== undefined || c.chance !== undefined || c.colored) return undefined;
+      const mine = fixed.filter((s) => statMatches(s, c));
+      if (!mine.length || mine.some((s) => perLevelValue(catalog, s.stat, 1) !== undefined)) return undefined;
+      // 여러 옵션이 한 줄로 묶이기도 해서(모든 저항), 이 옵션을 뺐을 때 없어지는 줄이 그 줄이다
+      const rest = new Set(tooltip.optionLines({ fixed: fixed.filter((s) => !mine.includes(s)), picks }, mode).map((l) => l.text));
+      const at = lines.flatMap((l, i) => (rest.has(l.text) ? [] : [i]));
+      if (at.length !== 1) return undefined;
+      return { at: at[0]!, ...(c.min !== undefined && c.min > mine.reduce((n, s) => n + s.min, 0) ? { mark: `${c.min}${AT_LEAST}` } : {}) };
+    };
+    const left = core.filter((line) => {
+      const placed = line.conditions?.map(place);
+      if (!placed?.length || placed.some((x) => !x)) return true;
+      for (const { at, mark } of placed as { at: number; mark?: string }[]) if (mark) (marks.get(at) ?? marks.set(at, new Set()).get(at)!).add(mark);
+      return false;
+    });
+    return { left, rows: lines.map((l, i) => ({ ...tooltipRow(l), ...(marks.has(i) ? { mark: `(${[...marks.get(i)!].join(' · ')})` } : {}) })) };
+  }
+
+  /** 세트 보너스: 묶음(이 아이템 / 세트 전체)마다 착용 개수별 한 줄 */
+  function setBonusRows(u: UniqueItemRecord, mode: DisplayMode): { own: Row[]; whole: Row[] } {
+    const bonuses = uniqueSetBonuses(catalog, u);
+    const rows = (list: SetBonusStats[]) =>
+      list.flatMap((b): Row[] => {
+        const children = tooltip.lines(b.stats, mode).map(tooltipRow);
+        const text = b.with ? `${t(b.with.name, mode === 'both' ? 'ko' : mode)} 함께` : b.items === bonuses!.size ? '전부' : `${b.items}개`;
+        return children.length ? [{ text, children }] : [];
+      });
+    return bonuses ? { own: rows(bonuses.own), whole: rows(bonuses.whole) } : { own: [], whole: [] };
+  }
+
   /** 세트·유니크 옵션을 한 줄로 (데스크톱 전체 옵션 패널): "시전 속도 10, … · 다음 중 하나: 피해 +20~40% 증가 / …" */
   function uniqueSummary(u: UniqueItemRecord, mode: DisplayMode): string {
     const { fixed, picks } = uniqueSplitStats(catalog, u);
@@ -860,5 +908,5 @@ export function createFormatter(catalog: Catalog) {
     return [formatStats([...fixed, ...rest], mode), ...texts].filter(Boolean).join(' · ');
   }
 
-  return { modNames, statNames, formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions, uniqueSummary };
+  return { modNames, statNames, formatStat, formatStats, formatMods, formatCondition, formatSockets, formatEthereal, formatDefense, ruleConditions, ruleHow, baseTier, familyLines, runewordView, uniqueOptions, markedOptions, setBonusRows, uniqueSummary };
 }
