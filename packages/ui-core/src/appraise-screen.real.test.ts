@@ -49,7 +49,7 @@ describe('기존 규칙의 선호 옵션을 더 높은 수치로 요구하는 �
     const items = itemGroup(screen(query).groups).items.filter((x) => x.title === '착란 · 엘리드루');
     const tags = (role: Section['role']) => items.map((x) => rowsOf(section(x.detail, role)).flatMap(([, t]) => t));
     expect(tags('core')).toHaveLength(2);
-    expect(tags('core')).toEqual(expect.arrayContaining([['스태프 회오리바람 3↑', '3소켓'], ['스태프 회오리바람 3↑', '스태프 허리케인 3↑', '3소켓']]));
+    expect(tags('core')).toEqual(expect.arrayContaining([['회오리바람 3↑', '3소켓'], ['회오리바람 3↑', '허리케인 3↑', '3소켓']]));
     expect(tags('extras')).toEqual(expect.arrayContaining([['허리케인', '회색곰 소환', '태양의 덩굴'], ['회오리 갑옷 3↑']]));
   });
 });
@@ -443,6 +443,11 @@ describe('extras dedupe', () => {
 });
 
 describe('core row', () => {
+  it('스태프 모드 스킬은 글자 없이, 출처는 정확한 명칭에만 (모든 종류 공통)', () => {
+    const tags = ['노말 드루 뚜껑', '노말 셉터', '노말 원드', '매직 클러'].flatMap((q) => screen(q).groups.flatMap((g) => g.items)).flatMap((x) => (section(x.detail, 'core')?.rows ?? []).flatMap((r) => r.tags ?? []));
+    expect(tags.filter((t) => t.text.startsWith('스태프'))).toEqual([]);
+    expect(tags.find((t) => t.text === '회오리바람 3↑')?.full).toMatch(/^스태프: /);
+  });
   it('매직 뚜껑 극딮: one line, prefix/suffix as affix (no text label), rare kinds keep the label', () => {
     const it = itemGroup(screen('매직 뚜껑').groups).items.find((x) => x.title === '극딮 뚜껑')!;
     const tags = section(it.detail, 'core')!.rows[0]!.tags!;

@@ -489,12 +489,13 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const uses = [...new Set(all.map((h) => h.rule.use).filter((u): u is string => !!u))];
     if (uses.length) detail.push({ role: 'use', title: '용도', rows: uses.map((text) => ({ text })) });
     // 필수는 한 줄: [방상 200] [내회] [라르주크 2소켓] [에테].
-    // 접두·접미는 글자 대신 affix 로 (자주 나와서 매번 쓰면 길다), 드문 종류(오토·상급·스태프·라르주크)는 앞에 글자로.
+    // 접두·접미는 글자 대신 affix 로 (자주 나와서 매번 쓰면 길다), 드문 종류(크래프트 고정·오토·상급·라르주크)는 앞에 글자로.
+    // 스태프 모드는 스킬 이름만으로 알 수 있어서 글자 없이, 출처는 정확한 명칭(full)에만 (사용자 2026-12-21).
     // 여러 접사를 더한 조건(combo)은 글자 없이 — 대신 아래에 접사별 줄을 붙인다
     const coreRows = slotRows(lines.core.map((c) => [c]), { bySlot });
     const coreTags = coreRows.flatMap((r) => {
       const affix = r.slot === 'prefix' || r.slot === 'suffix' ? r.slot : undefined;
-      const prefix = r.label && !affix && r.slot !== 'combo' ? `${r.label} ` : '';
+      const prefix = r.label && !affix && r.slot !== 'combo' && r.slot !== 'staff' ? `${r.label} ` : '';
       return r.items.map((x): Tag => ({
         text: `${prefix}${x.text}`,
         full: r.label ? `${r.label}: ${x.full}` : x.full,
