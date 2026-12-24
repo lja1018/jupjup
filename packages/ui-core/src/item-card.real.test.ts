@@ -113,6 +113,23 @@ describe('매직 클러', () => {
   });
 });
 
+it('함성검: 아이템 색이 바뀌는 후보는 같은 색끼리 한 줄, 색 이름은 앞에 한 번만 (사용자 2026-12-24)', () => {
+  const card = (mode: DisplayMode) => group('함성검', 'type:swor:magic', mode).items[0]!.card!;
+  const choice = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'choice' ? [b] : []))[0]!;
+  const rows = [
+    'Crystal Red: 라흡, 마흡', 'Dark Gold: 힘', 'Crystal Blue: 적중 시 번개 파장, 공격 시 번개', 'Light Blue: 공격 시 얼음살',
+    'Black: 맥뎀, 민뎀', 'Dark Red: 파뎀', 'Dark Blue: 콜뎀', 'Dark Green: 독뎀', 'Dark Yellow: 라뎀, 공속 40',
+  ];
+  for (const mode of ['ko', 'both'] as const) {
+    expect(choice(card(mode)).items.map((x) => x.text)).toEqual(['내회']);
+    expect(choice(card(mode)).groups!.map((g) => `${g.label}: ${g.items.map((x) => x.text).join(', ')}`)).toEqual(rows);
+  }
+  expect(choice(card('en')).groups![0]).toMatchObject({ label: 'Crystal Red', items: [{ text: 'Life stolen per hit' }, { text: 'Mana stolen per hit' }] });
+  // 메모에도 색 이름을 되풀이하지 않고, 묶인 옵션도 이름을 복사할 수 있다
+  expect(memo(card('ko')).join()).not.toMatch(/Crystal|Dark/);
+  expect(cardCopies(card('ko')).map((x) => x.text)).toEqual(expect.arrayContaining(['내회', '라흡', '공속 40']));
+});
+
 it('노말 셉터: 선호가 전부 공통이면 한 번만', () => {
   const g = group('노말 셉터', 'type:scep:normal');
   expect(table(g.compare!.card).rows).toHaveLength(5);

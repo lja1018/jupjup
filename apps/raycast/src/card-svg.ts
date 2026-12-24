@@ -164,8 +164,13 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
       y = top + CHOICE.title;
       inner = Math.max(inner, widthOf(b.title, CHOICE.size) + 40);
       // 줄 끝에도 쉼표를 남겨 다음 줄로 이어지는 것이 보이게
-      const rows = flowLines(b.items, room - widthOf(','), ', ');
-      rows.forEach((l, i) => (i < rows.length - 1 ? center(`${l.text},`, b.items[0]!.tone, [...l.colors, COLOR[b.items[0]!.tone]]) : center(l.text, b.items[0]!.tone, l.colors)));
+      const flow = (items: CardLine[]) => {
+        const rows = flowLines(items, room - widthOf(','), ', ');
+        rows.forEach((l, i) => (i < rows.length - 1 ? center(`${l.text},`, items[0]!.tone, [...l.colors, COLOR[items[0]!.tone]]) : center(l.text, items[0]!.tone, l.colors)));
+      };
+      flow(b.items);
+      for (const { label, items } of b.groups ?? [])
+        flow(items.map((x, i) => (i ? x : { ...x, text: `${label}: ${x.text}`, spans: [{ text: `${label}: `, tone: 'text' }, ...(x.spans ?? [{ text: x.text, tone: x.tone }])] })));
       y += CHOICE.bottom;
       choices.push({ title: b.title, top: top + CHOICE.title / 2, bottom: y });
       y += CHOICE.margin;

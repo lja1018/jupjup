@@ -15,6 +15,20 @@ function Text({ line }: { line: CardLine }) {
   );
 }
 
+/** 이어 쓰는 목록. label = 앞에 붙이는 묶음 이름 ("Crystal Red: ") */
+function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; label?: string }) {
+  return (
+    <div className="flow">
+      {label && <span style={{ color: CARD_COLOR.text }}>{label}: </span>}
+      {items.map((x, i) => (
+        <Fragment key={i}>
+          <span className="item"><Text line={x} />{i < items.length - 1 && <span style={{ color: CARD_COLOR[x.tone] }}>{sep.trimEnd()}</span>}</span>{' '}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
 function Block({ b }: { b: CardBlock }) {
   if (b.kind === 'image') {
     const shown = b.images.filter(hasPicture);
@@ -23,19 +37,8 @@ function Block({ b }: { b: CardBlock }) {
   if (b.kind === 'line') return <div><Text line={b.line} /></div>;
   if (b.kind === 'gap') return <div className="gap" />;
   if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
-  if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend><Block b={{ kind: 'flow', items: b.items }} /></fieldset>;
-  if (b.kind === 'flow') {
-    const sep = b.sep ?? ', ';
-    return (
-      <div className="flow">
-        {b.items.map((x, i) => (
-          <Fragment key={i}>
-            <span className="item"><Text line={x} />{i < b.items.length - 1 && <span style={{ color: CARD_COLOR[x.tone] }}>{sep.trimEnd()}</span>}</span>{' '}
-          </Fragment>
-        ))}
-      </div>
-    );
-  }
+  if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend>{b.items.length > 0 && <Flow items={b.items} />}{b.groups?.map((g) => <Flow key={g.label} label={g.label} items={g.items} />)}</fieldset>;
+  if (b.kind === 'flow') return <Flow items={b.items} {...(b.sep ? { sep: b.sep } : {})} />;
   return (
     <div className="table">
       <table className={b.head ? 'dense' : undefined}>

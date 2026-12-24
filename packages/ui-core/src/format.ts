@@ -71,6 +71,9 @@ export const COLOR_LABEL: Record<string, string> = {
   lpur: 'Light Purple', dpur: 'Dark Purple', oran: 'Orange', bwht: 'Bright White',
 };
 
+/** 문구에서 색 이름 덧붙임을 뺀 것: "라흡 (Crystal Red)" → "라흡" (색 이름을 묶음 앞에 한 번만 쓸 때) */
+export const withoutColorNote = (text: string) => Object.values(COLOR_LABEL).reduce((s, x) => s.replaceAll(` (${x})`, ''), text);
+
 /** transformcolor 코드 → 태그 색. 이름과 비슷한 색으로, 배경에서 읽히게 밝기를 맞춘 것 (검정은 어두운 화면에서 회색) */
 export const ITEM_COLOR: Record<string, { light: string; dark: string }> = {
   whit: { light: '#767676', dark: '#F2F2F2' },
