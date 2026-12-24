@@ -66,6 +66,8 @@ export interface CardHead {
   names: { text: string; copy?: string; tone?: CardTone }[];
   /** 용도 — 줄을 따로 쓰지 않고 첫 이름 옆에 (사용자 2026-12-20) */
   use?: string;
+  /** 방어구의 기본 방어력 ("방어력: 98~141") — 게임 툴팁처럼 이름 바로 아래 */
+  defense?: CardLine;
   /** 이름 아래 보조 ("요구 레벨 29", "세트: 트래그울의 화신") */
   details?: string[];
 }
@@ -119,11 +121,12 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
 const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
 export const imageBlock = ({ images = [], ethereal }: Pick<CardHead, 'images' | 'ethereal'>): CardBlock[] => (images.length ? [{ kind: 'image', images, ...(ethereal ? { ethereal } : {}) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
-const headLines = ({ names, use, details = [] }: CardHead): CardLine[] => [
+const headLines = ({ names, use, defense, details = [] }: CardHead): CardLine[] => [
   ...names.map((x, i): CardLine => {
     const line: CardLine = { tone: 'name', ...x };
     return use && !i ? { ...line, text: `${x.text} · ${use}`, spans: [{ text: x.text, tone: line.tone }, { text: ` · ${use}`, tone: 'text' }] } : line;
   }),
+  ...(defense ? [defense] : []),
   ...details.map((text): CardLine => ({ text, tone: 'hint' })),
 ];
 const tagItems = (r: Row, tone: CardTone): CardLine[] => (r.tags ?? []).map((x) => ({ text: x.text, tone, ...(x.copy ? { copy: x.copy } : {}), ...(x.full ? { full: x.full } : {}) }));
@@ -226,7 +229,7 @@ function joinTexts(texts: string[]): string {
  * 매직처럼 접두·접미가 정해진 등급에서 접두가 용도마다 다르면 접두별 묶음(조건 → 용도): 접두를 묶음 제목으로 한 번만 쓰고
  * 그 아래 나머지 조건과 용도를 쓴다 — 표의 접두 칸은 같은 접두가 줄마다 반복돼 읽기 어렵다 (사용자 2026-12-24)
  */
-export function compareCard(sources: CardSource[], title: string, bySlot: boolean, tone: CardTone): Card {
+export function compareCard(sources: CardSource[], title: string, bySlot: boolean, tone: CardTone, defense?: CardLine): Card {
   const many = sources.length >= MANY_USES;
   // 세트·유니크는 용도 대신 아이템 이름
   const nameOf = (s: CardSource) => s.item ?? shortUse(s.use);
@@ -281,6 +284,7 @@ export function compareCard(sources: CardSource[], title: string, bySlot: boolea
   return {
     blocks: [
       { kind: 'line', line: { text: title, tone } },
+      ...(defense ? [lineBlock(defense)] : []),
       { kind: 'table', ...(head ? { head } : {}), rows },
       ...(common.length ? [{ kind: 'line' as const, line: { text: '공통 선호', tone: 'text' as const } }, { kind: 'flow' as const, items: common.map((c): CardLine => ({ text: c.text, tone: 'preferred', copy: c.name, full: c.full })) }] : []),
       ...(sources.some(picksOne) ? [{ kind: 'line' as const, line: { text: '* 다른 옵션 하나가 더 필요', tone: 'hint' as const } }] : []),

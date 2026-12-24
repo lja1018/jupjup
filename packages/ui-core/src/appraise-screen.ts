@@ -2,6 +2,7 @@ import {
   appraise,
   baseCanBeEthereal,
   baseImages,
+  baseDefenseRange,
   baseDefenseTable,
   groupHits,
   notesFor,
@@ -9,6 +10,7 @@ import {
   requiredAffixColor,
   uniqueAlwaysEthereal,
   uniqueCanBeEthereal,
+  uniqueDefense,
   parseKeywords,
   QUALITY_KEYWORDS,
   isBlankQuery,
@@ -36,7 +38,7 @@ import {
   type TypeNote,
 } from '@jupjup/core';
 import type { RunewordRecord, UniqueItemRecord } from '@jupjup/data';
-import { copyName, createFormatter, QUALITY_LABEL, slotRows, slotRowTitle, t, type ConditionLine, type RunewordView, type SlotItem, type SlotRow } from './format';
+import { copyName, createFormatter, QUALITY_LABEL, range, slotRows, slotRowTitle, t, type ConditionLine, type RunewordView, type SlotItem, type SlotRow } from './format';
 import { compareCard, emptyCard, itemCard, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
@@ -46,7 +48,7 @@ import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { AT_LEAST, tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
-import type { Action, AppraiseScreen, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
+import type { Action, AppraiseScreen, CardLine, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
 
 export interface AppraiseInput {
   /** 키워드 한 줄 ("매직 모너크", "죽숨") */
@@ -80,6 +82,8 @@ export function noteOutline(note: string): { head: string; items: string[] } {
 /** 레어·크래프트: 접두·접미 여러 개라 종류 구분 안 함 (매직은 1/1 이라 구분 의미 있음) */
 const BY_SLOT_OFF = new Set(['rare', 'crafted']);
 
+/** 옵션이 붙기 전 베이스의 방어력 (방어력 화면과 같은 말). 규칙의 방어 조건 '방어력 867 이상'·'최종 방어' 와 구분 */
+const BASE_DEFENSE = '베이스 방어력';
 const NO_OPTIONS = '쓸모있는 옵션 없음';
 /** 규칙이 0개 = 아직 모름. 규칙이 성립하지 않거나(NO_OPTIONS) 사용 안 함으로 확정된 것(TypeNote.unused)과 다르다. 안내 문장 없이 작은 표시만 (사용자 2026-12-20) */
 const UNREGISTERED = '기준 없음';
@@ -132,8 +136,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
           : quick.combined
             ? { ...combinedEmpty(quick.combined, quick, mode), ...suggestions() }
             : anyKnown()
-              ? { title: NO_OPTIONS, description: '이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다' }
-              : (inSubtypes(quick.items) ?? { title: quick.items.slice(0, 3).map((i) => t(i.label, mode)).join(' · '), description: UNREGISTERED });
+              ? { title: NO_OPTIONS, description: ['이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다', ...onlyBaseDefense()].join(' · ') }
+              : (inSubtypes(quick.items) ?? { title: quick.items.slice(0, 3).map((i) => t(i.label, mode)).join(' · '), description: [UNREGISTERED, ...onlyBaseDefense()].join(' · ') });
   return { query, groups, ...(empty ? { empty } : {}) };
 
   function suggestions(): Pick<EmptyState, 'suggestions'> {
@@ -213,7 +217,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
     const families = mergeFamilies(groupHits(g.hits)).map((fs) => familyItem(g, fs, pinned, sections, title, tier));
-    if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
+    if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...defenseHead(g, g.unique), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...defenseHead(g), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
@@ -229,7 +233,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
         ],
       },
       items: families.map((x) => x.item),
-      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic', nameTone(g.quality)) } } : {}),
+      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic', nameTone(g.quality), defenseHead(g, g.unique, g.hits.map((h) => h.rule)).defense) } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
@@ -258,6 +262,29 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       names: [{ text: t(u.name, mode), copy: copyName(u.name, mode), tone: u.kind }, ...(base ? [{ text: t(base, mode), copy: copyName(base, mode), tone: u.kind }] : [])],
       details: [...(u.setName ? [`세트: ${t(u.setName, mode)}`] : []), `요구 레벨 ${u.levelReq}`],
     };
+  }
+  /**
+   * 카드 머리의 기본 방어력. 세트·유니크 = 그 아이템의 표시 방어력(업글 전), 그 밖에는 옵션이 붙기 전 베이스의 방어력이라 '베이스 방어력' 으로 적는다.
+   * 에테 그림이면 값도 에테. 종류로만 찾았거나 방어구가 아니면 없다
+   */
+  function defenseHead(g: QuickGroup, unique?: UniqueItemRecord, rules: Rule[] = []): Pick<CardHead, 'defense'> {
+    const ethereal = isEthereal(g, rules);
+    if (unique) return defenseLine(uniqueDefense(catalog, unique, { ethereal }), '방어력', ethereal);
+    const base = g.item.kind === 'base' && g.quality !== 'set' && g.quality !== 'unique' ? catalog.base(g.item.code) : undefined;
+    return defenseLine(base && baseDefenseRange(base, ethereal), BASE_DEFENSE, ethereal);
+  }
+  function defenseLine(d: { min: number; max: number } | undefined, label: string, ethereal = false): { defense?: CardLine } {
+    if (!d) return {};
+    const text = (m: DisplayMode) => `${m === 'en' ? fmt.formatDefense(range(d.min, d.max), m) : `${label}: ${range(d.min, d.max)}`}${ethereal ? ` (${fmt.formatEthereal(m, true)})` : ''}`;
+    return { defense: { text: text(mode), tone: 'text', ...(mode === 'both' ? { full: text('en') } : {}) } };
+  }
+  /** 결과 묶음 없이 안내만 나올 때: 찾은 것이 방어구 베이스 하나면 그 방어력 */
+  function onlyBaseDefense(): string[] {
+    const [item, ...rest] = quick.items;
+    const base = item?.kind === 'base' && !rest.length ? catalog.base(item.code) : undefined;
+    const ethereal = quick.query.ethereal && !!base && baseCanBeEthereal(base);
+    const { defense } = defenseLine(base && baseDefenseRange(base, ethereal), BASE_DEFENSE, ethereal);
+    return defense ? [defense.text] : [];
   }
   /** 요구 레벨을 카드 머리에 이미 적은 고정 옵션 */
   function bare({ note: _, ...s }: Section): Section {
@@ -425,9 +452,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const label = { text: `${use || itemName ? t(g.item.label, mode) : groupTitle}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) };
     const named: CardHead = only ? uniqueHead(only) : { ...(shown.length ? {} : { images: itemImages(g, f.root?.rule) }), names: [label] };
     named.ethereal = isEthereal(g, all.map((h) => h.rule));
+    Object.assign(named, defenseHead(g, only, all.map((h) => h.rule)));
     const head: CardHead = use ? { ...named, use } : named;
     const hasCriteria = lines.core.some((c) => !c.item) || lines.extras.length > 0;
-    const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode) })))
+    const fixed = (only ? groupSections.filter((s) => s.role === 'fixed').concat(uniques.map(fixedSection)).map(bare) : uniques.map((u) => ({ ...fixedSection(u), title: t(u.name, mode), note: [defenseHead(g, u, all.map((h) => h.rule)).defense?.text, `요구 레벨 ${u.levelReq}`].filter(Boolean).join(' · ') })))
       // 내 기준이 따로 없으면 제목 없이 바로 옵션 (게임 툴팁처럼)
       .map(({ title, ...s }): Section => (only && !hasCriteria ? s : { ...s, title: title! }));
     const item: ResultItem = {
