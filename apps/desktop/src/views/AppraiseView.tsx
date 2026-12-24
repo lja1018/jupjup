@@ -15,6 +15,8 @@ interface Props {
   rules: Rule[];
   /** 트레더리 판매 목록 조건 (상단 설정) */
   traderie: TraderieFilter;
+  /** 데스크톱 앱의 전역 단축키를 누를 때마다 바뀜 → 검색창에 포커스하고 검색어 전체 선택 (바로 새로 입력) */
+  summoned?: number;
 }
 
 /** 왼쪽 목록의 이름표 하나와 고르면 보일 카드 */
@@ -55,7 +57,7 @@ function groupLines(g: ResultGroup): Line[] {
 }
 
 /** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). 게임 화면처럼 테마와 상관없이 어둡다 */
-export function AppraiseView({ mode, rules, traderie }: Props) {
+export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
   const [query, setQuery] = useState(() => readUrlParam('q'));
   const [picked, setPicked] = useState(0);
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie }), [query, rules, mode, traderie]);
@@ -73,6 +75,9 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
 
   const input = useRef<HTMLInputElement>(null);
   const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
+  useEffect(() => {
+    if (summoned) input.current?.select();
+  }, [summoned]);
   const blank = !query.trim();
   const hasResults = screen.groups.length > 0;
   useEffect(() => {
