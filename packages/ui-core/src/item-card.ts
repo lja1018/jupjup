@@ -195,6 +195,16 @@ const COLUMNS: { title: string; slots: ConditionSlot[] }[] = [
   { title: '스태프', slots: ['staff'] },
 ];
 
+const NO_PREFIX = '접두 없음';
+/** 접두만으로 되는 용도의 나머지 칸 */
+const NO_PREFIX_ONLY = '(접두만)';
+/** 접두를 뺀 나머지 조건: 수치가 같은 것끼리 묶고(joinTexts) 나머지는 + 로 */
+const restText = (cs: ConditionLine[]) => {
+  const plain = cs.map((c) => c.score?.brief ?? c.text);
+  const joined = joinTexts(plain);
+  return joined.includes(', ') ? plain.join(' + ') : joined;
+};
+
 /** "번개 파수기 3+, 칼날 방패 3+" → "번개 파수기·칼날 방패 3+" (수치가 모두 같을 때) */
 function joinTexts(texts: string[]): string {
   const parts = texts.map((x) => /^(.*\D) (\d\S*)$/.exec(x));
@@ -202,7 +212,11 @@ function joinTexts(texts: string[]): string {
   return texts.length > 1 && value && parts.every((p) => p?.[2] === value) ? `${parts.map((p) => p![1]).join('·')} ${value}` : texts.join(', ');
 }
 
-/** 전체 비교: 용도별 필수 표 + 공통 선호 한 번. 매직처럼 접두·접미가 정해진 등급에서 용도가 많으면 종류별 칸으로, 필수만 */
+/**
+ * 전체 비교: 용도별 필수 표 + 공통 선호 한 번.
+ * 매직처럼 접두·접미가 정해진 등급에서 접두가 용도마다 다르면 접두별 묶음(조건 → 용도): 접두를 묶음 제목으로 한 번만 쓰고
+ * 그 아래 나머지 조건과 용도를 쓴다 — 표의 접두 칸은 같은 접두가 줄마다 반복돼 읽기 어렵다 (사용자 2026-12-24)
+ */
 export function compareCard(sources: CardSource[], title: string, bySlot: boolean, tone: CardTone): Card {
   const many = sources.length >= MANY_USES;
   // 세트·유니크는 용도 대신 아이템 이름
@@ -218,7 +232,25 @@ export function compareCard(sources: CardSource[], title: string, bySlot: boolea
 
   let head: string[] | undefined;
   let rows: CardLine[][];
-  if (many && bySlot) {
+  const isPrefix = (c: ConditionLine) => c.slots?.length === 1 && c.slots[0] === 'prefix' && !c.sockets;
+  const prefixOf = (s: CardSource) => joinTexts(s.core.filter(isPrefix).map((c) => c.text));
+  const prefixes = [...new Set(sources.map(prefixOf))];
+  // 접두 하나를 여러 용도가 함께 쓸 때만 (묶어도 줄지 않으면 — 매직 주얼처럼 접두 하나가 곧 용도면 — 원래 표)
+  const shared = prefixes.some((x) => x && sources.filter((s) => prefixOf(s) === x).length > 1);
+  if (bySlot && prefixes.length > 1 && shared) {
+    // 접두별 묶음: 제목 줄(접두) → 나머지 조건 | 용도. 묶음 사이는 빈 줄. 한 표로 그려 칸이 묶음끼리 맞는다
+    rows = prefixes.flatMap((prefix, i): CardLine[][] => [
+      ...(i ? [[{ text: '', tone: 'text' as const }]] : []),
+      [{ ...cell(sources.find((s) => prefixOf(s) === prefix)!.core.filter(isPrefix), prefix || NO_PREFIX), tone: 'text' }],
+      ...sources
+        .filter((s) => prefixOf(s) === prefix)
+        .map((s) => {
+          const rest = s.core.filter((c) => !c.item && !isPrefix(c));
+          const text = `${restText(rest) || NO_PREFIX_ONLY}${picksOne(s) ? ' *' : ''}`;
+          return [{ ...cell(rest, text) }, { text: nameOf(s), tone: 'text' as const }];
+        }),
+    ]);
+  } else if (many && bySlot) {
     const columnOf = (c: ConditionLine) => (c.sockets ? '소켓' : COLUMNS.find((x) => c.slots?.length === 1 && x.slots.includes(c.slots[0]!))?.title ?? '그 외');
     const used = [...COLUMNS.map((x) => x.title), '그 외', '소켓'].filter((x) => sources.some((s) => s.core.some((c) => columnOf(c) === x)));
     head = ['용도', ...used];

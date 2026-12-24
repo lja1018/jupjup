@@ -64,13 +64,14 @@ describe('레어 반지', () => {
 describe('매직 클러', () => {
   const g = group('매직 클러', 'type:h2h2:magic');
 
-  it('용도가 많으면 접사 종류별 칸, 공통 선호 묶음 없음', () => {
+  it('접두를 여러 용도가 함께 쓰면 접두별 묶음 (조건 → 용도), 공통 선호 묶음 없음', () => {
     const c = g.compare!.card;
-    expect(table(c).head).toEqual(['용도', '접두', '접미', '스태프', '소켓']);
+    expect(table(c).head).toBeUndefined();
     const rows = table(c).rows.map((r) => r.map((x) => x.text));
-    expect(rows).toHaveLength(g.items.length);
-    expect(rows[1]).toEqual(['PK', '어쌔신 기술 2', '공속 40', '정신 폭발 3↑', '2']);
-    expect(rows).toContainEqual(['', '덫 3', '', '번개 파수기·칼날 방패 3↑', '2']);
+    // 접두는 묶음 제목으로 한 번씩만
+    for (const prefix of ['그림자 단련 3', '어쌔신 기술 2', '덫 3', '접두 없음']) expect(rows.filter((r) => r[0] === prefix), prefix).toHaveLength(1);
+    expect(rows).toContainEqual(['공속 40 + 정신 폭발 3↑ + 2소켓', 'PK']);
+    expect(rows).toContainEqual(['번개 파수기 3↑ + 2소켓 *', '사냥 극뎀 클러']);
     expect(flow(c)).toEqual([]);
     expect(lines(c, 'hint')).toEqual(['* 다른 옵션 하나가 더 필요']);
   });
@@ -82,8 +83,8 @@ describe('매직 클러', () => {
       expect(texts(both), query).toEqual(texts(ko));
     }
     const both = group('매직 클러', 'type:h2h2:magic', 'both');
-    expect(table(both.compare!.card).rows[0]![1]).toMatchObject({ text: '그림자 단련 3', full: expect.stringContaining('Shadow Disciplines') });
-    expect(table(group('매직 클러', 'type:h2h2:magic', 'en').compare!.card).rows[0]![1]!.text).toContain('Shadow Disciplines');
+    expect(table(both.compare!.card).rows[0]![0]).toMatchObject({ text: '그림자 단련 3', full: expect.stringContaining('Shadow Disciplines') });
+    expect(table(group('매직 클러', 'type:h2h2:magic', 'en').compare!.card).rows[0]![0]!.text).toContain('Shadow Disciplines');
   });
 
   it('병기 모드: 묶음 제목도 한글만', () => {
@@ -184,10 +185,23 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   });
 
   it('용도를 안 적은 줄은 이름 칸을 비우고, * 는 마지막 조건 뒤에', () => {
-    const rows = table(group('매직 셉터', 'type:scep:magic').compare!.card).rows.map((r) => r.map((x) => x.text));
-    expect(rows).toContainEqual(['', '전투 기술 3', '', '축복받은 망치 3↑, 집중']);
-    expect(rows).toContainEqual(['', '', '공속 40 *', '']);
+    const rows = table(group('매직 주얼', 'type:jewl:magic').compare!.card).rows.map((r) => r.map((x) => x.text));
     expect(rows.flat().filter((x) => x.startsWith('–'))).toEqual([]);
+    expect(rows).toContainEqual(['올레 15↑', '패힛 7']);
+  });
+
+  it('조건 하나만 다른 규칙은 한 묶음 (매직 셉터: 전투 기술 3 또는 팔라딘 기술 2)', () => {
+    const g = group('매직 셉터', 'type:scep:magic');
+    expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '전투 기술 3 또는 팔라딘 기술 2 + 축복받은 망치 3↑ + 집중', '해머딘 극딜', '공속 40', '피스트딘']);
+    expect(lines(g.items[0]!.card!, 'required').slice(0, 3)).toEqual(['전투 기술 +3 (성기사 전용)', '또는 성기사 기술 레벨 +2', '천상의 주먹 +3 이상 (성기사 전용)']);
+    const rows = table(g.compare!.card).rows.map((r) => r.map((x) => x.text));
+    expect(rows.slice(0, 3)).toEqual([['전투 기술 3 또는 팔라딘 기술 2'], ['천상의 주먹 3↑', '피스트딘'], ['축복받은 망치 3↑ + 집중', '']]);
+    expect(rows).toContainEqual(['공속 40 *', '']);
+    expect(rows.filter((r) => r[0] === '전투 기술 3 또는 팔라딘 기술 2')).toHaveLength(1);
+  });
+
+  it('핵심이 옵션 하나뿐인 부적은 합치지 않는다', () => {
+    expect(group('매직 큰 부적', 'type:mcha:magic')?.items.map((x) => x.title) ?? []).not.toContainEqual(expect.stringContaining('또는'));
   });
 });
 
