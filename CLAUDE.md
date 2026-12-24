@@ -36,7 +36,7 @@ packages/ui-core 화면 구성 데이터만 (순수 TS, core 와 같은 금지 �
                 layout.ts = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
                 tooltip.ts = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
                 appraise-screen.ts = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음. 룬워드 카드의 뼈대 = 베이스별 필수만, 선호·메모는 아이템 카드에서). 규칙 편집기는 데스크톱 전용이라 추상화 안 함
-                item-card.ts = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 그림 → 이름 → 필수 → 선호 → 고정 옵션 → 참고 메모, 게임 문구로 한 줄씩. '다음 중 하나' 후보만은 은어로 이어 씀 — 파괴참·무작위 옵션 유니크의 묶음도) · compareCard() 용도가 여럿일 때의 '전체 비교' 표 (매직에서 접두를 여러 용도가 함께 쓰면 접두별 묶음: 접두 제목 → 나머지 조건 | 용도). 조건 하나만 다르고 용도·선호·메모가 같은 규칙 묶음은 appraise-screen 의 mergeFamilies() 가 'A 또는 B' 한 묶음으로 (목록·카드·비교표 공통). '이상' 표기는 3↑ (tooltip.ts AT_LEAST). 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark)
+                item-card.ts = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 그림 → 이름 → 정보 한 줄(베이스 · 방어 · Lv, 베이스로 찾은 방어구 = 베이스 방어력) → 필수 → 선호 → 고정 옵션 → 세트 보너스 → 참고 메모, 게임 문구로 한 줄씩. '다음 중 하나' 후보만은 은어로 이어 씀 — 파괴참·무작위 옵션 유니크의 묶음도) · compareCard() 용도가 여럿일 때의 '전체 비교' 표 (매직에서 접두를 여러 용도가 함께 쓰면 접두별 묶음: 접두 제목 → 나머지 조건 | 용도). 조건 하나만 다르고 용도·선호·메모가 같은 규칙 묶음은 appraise-screen 의 mergeFamilies() 가 'A 또는 B' 한 묶음으로 (목록·카드·비교표 공통). '이상' 표기는 3↑ (tooltip.ts AT_LEAST). 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark). 세트·유니크 하나의 카드는 필수를 따로 쓰지 않고 같은 옵션 줄·방어력에 '(45↑)' 로 표시 (format.ts markedOptions()), 업글할 수 있는 방어구(노멀·익셉셔널의 세트·유니크·레어)는 원래·업글 × 보통·에테 방어력 표 (appraise-screen 의 defenseHead())
                 card-style.ts = 카드 글자 색 CARD_COLOR · 아이템 그림 크기 imageSize()·에테리얼 투명도 ETHEREAL_OPACITY·저작권 안내 IMAGE_NOTICE · 글꼴 저작권 안내 FONT_NOTICE. 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
                 history-screen.ts = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
                 rune-groups.ts = withRuneGroups() 룬으로 찾은 묶음(룬의 무기·방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
@@ -68,7 +68,7 @@ apps/raycast    Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu
 
 ## 데이터 소스 (D2R, CascView 로 추출)
 
-- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 무기·방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트 → crafts.json, 파괴참 조합법 → sunder-charms.json), Gamble·DifficultyLevels(→ gamble.json)
+- `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Sets(→ sets.json, 세트 전체 보너스), Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 무기·방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트 → crafts.json, 파괴참 조합법 → sunder-charms.json), Gamble·DifficultyLevels(→ gamble.json)
   - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용
 - 패치 폴더 이름은 Battle.net 표기 버전 그대로 (예: `3.4.95032`). 변환한 게임 데이터(`packages/data/game/`)는 git 에 커밋한다 (clone 만으로 앱 실행 가능하게). 원본 raw 는 커밋하지 않는다
 - `data/hd/items/{items,uniques,sets}.json` + `data/hd/global/ui/items/**/*.sprite`: 아이템 그림 (→ item-images.json, images/)
