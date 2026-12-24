@@ -1,9 +1,11 @@
 import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
 import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 import { FavoriteButton, HistoryList, historyStore } from '../history';
+import { arrowKey, keepsArrows, moveFocus } from '../keyboard';
+import { readUrlParam, writeUrlParam } from '../url-state';
 import { CardView } from './CardView';
 
 const NOTES = notesJson as TypeNote[];
@@ -13,6 +15,8 @@ interface Props {
   rules: Rule[];
   /** 트레더리 판매 목록 조건 (상단 설정) */
   traderie: TraderieFilter;
+  /** 데스크톱 앱의 전역 단축키를 누를 때마다 바뀜 → 검색창에 포커스하고 검색어 전체 선택 (바로 새로 입력) */
+  summoned?: number;
 }
 
 /** 왼쪽 목록의 이름표 하나와 고르면 보일 카드 */
@@ -53,8 +57,8 @@ function groupLines(g: ResultGroup): Line[] {
 }
 
 /** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). 게임 화면처럼 테마와 상관없이 어둡다 */
-export function AppraiseView({ mode, rules, traderie }: Props) {
-  const [query, setQuery] = useState('');
+export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
+  const [query, setQuery] = useState(() => readUrlParam('q'));
   const [picked, setPicked] = useState(0);
   const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie }), [query, rules, mode, traderie]);
 
@@ -71,6 +75,9 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
 
   const input = useRef<HTMLInputElement>(null);
   const history = useSyncExternalStore(historyStore.subscribe, historyStore.get);
+  useEffect(() => {
+    if (summoned) input.current?.select();
+  }, [summoned]);
   const blank = isBlankQuery(query);
   const hasResults = screen.groups.length > 0;
   useEffect(() => {
@@ -82,20 +89,41 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
   const past = blank ? historySections(history) : [];
   const toggle = favoriteToggle(history, query, hasResults);
 
+  // 주소에 검색어 (입력이 잠깐 멈췄을 때)
+  useEffect(() => {
+    const id = setTimeout(() => writeUrlParam('q', query), 300);
+    return () => clearTimeout(id);
+  }, [query]);
+
   const search = (text: string) => {
     setQuery(text);
     setPicked(0);
   };
 
-  /** 검색창에서 ↑↓ 로 결과 고르기 (한글 조합 중에는 글자 확정이 먼저) */
-  const onKeyDown = (e: KeyboardEvent) => {
-    const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
-    if (!step || e.nativeEvent.isComposing || !current) return;
-    e.preventDefault();
-    const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
-    setPicked(next);
-    document.querySelectorAll('.name-tag')[next]?.scrollIntoView({ block: 'nearest' });
-  };
+  /**
+   * ↑↓ (검색창 밖에서도): 이름표 하나씩 (묶음을 넘어 이어짐).
+   * 빈 검색 화면에서는 최근 검색·즐겨찾기를 고르고 Enter 로 찾기
+   */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const step = arrowKey(e);
+      if (!step || keepsArrows(document.activeElement)) return;
+      if (!current) {
+        const picks = [...document.querySelectorAll<HTMLElement>('.history .entry > button:first-child')];
+        if (input.current && moveFocus([input.current, ...picks], step)) e.preventDefault();
+        return;
+      }
+      e.preventDefault();
+      const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
+      setPicked(next);
+      // 이름표를 누른 뒤라면 포커스도 따라간다 (Enter·Space 가 고른 이름표에)
+      const tag = document.querySelectorAll<HTMLElement>('.name-tag')[next];
+      if (document.activeElement?.classList.contains('name-tag')) tag?.focus();
+      else tag?.scrollIntoView({ block: 'nearest' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [current, lines.length]);
 
   return (
     <main className="appraise">
@@ -109,7 +137,6 @@ export function AppraiseView({ mode, rules, traderie }: Props) {
           placeholder="매직 모너크, 레어 반지, 에테 콜블 …"
           value={query}
           onChange={(e) => search(e.target.value)}
-          onKeyDown={onKeyDown}
         />
         {toggle && <FavoriteButton {...toggle} />}
       </div>
