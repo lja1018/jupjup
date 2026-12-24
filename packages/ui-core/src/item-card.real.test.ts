@@ -189,10 +189,30 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     expect(lines(bone, 'required')).toContain('모든 저항 +20~30 (30↑)');
   });
 
-  it('옵션 줄에 합칠 수 없는 조건만 필수로 남긴다', () => {
+  it('에테 기준은 방어력 표에, 선호는 같은 옵션 줄 끝에', () => {
     const c = group('유니크 팔라딘 방패', 'type:ashd:unique').items.find((x) => x.title.startsWith('알마'))!.card!;
-    expect(lines(c, 'text')).toEqual(['필수', '고정 옵션']);
-    expect(lines(c, 'required').slice(0, 2)).toEqual(['무형 (수리 불가)', '성기사 기술 레벨 +1~2 (2↑)']);
+    expect(lines(c, 'text')).toEqual([]);
+    expect(lines(c, 'preferred')).toEqual([]);
+    expect(table(c).head).toEqual(['방어력', '보통', '에테 (필수)']);
+    expect(lines(c, 'required')).toEqual(expect.arrayContaining(['성기사 기술 레벨 +1~2 (2↑)', '피해 +40~75% 증가 (선호 70↑)', '방어력 +180~210% 증가 (선호 200↑)']));
+  });
+
+  it('다음 중 하나인 방어 기준도 옵션보다 먼저 되풀이하지 않는다 (그리스월드의 명예)', () => {
+    const c = cardOf('그리스월드의 명예', "base:paf:set:Griswold's Honor");
+    expect(table(c).rows.map((r) => r.map((x) => x.text))).toEqual([['원래', '290~333 (330↑ · 333↑)']]);
+    expect(c.blocks.some((b) => b.kind === 'choice')).toBe(false);
+  });
+
+  it('세트·유니크 하나의 카드는 필수·선호를 옵션보다 먼저 쓰지 않는다 (규칙이 있는 것 전부)', () => {
+    const keys = new Set(userRules.flatMap((r) => r.target.items ?? []));
+    expect(keys.size).toBeGreaterThan(10);
+    for (const u of catalog.data.uniques!.filter((x) => keys.has(x.key)))
+      for (const g of appraiseScreen(catalog, { query: u.name.ko, rules: userRules, notes: notes as unknown as TypeNote[], mode: 'ko' }).groups.filter((x) => x.key.endsWith(u.key)))
+        for (const x of g.items) {
+          const at = x.card!.blocks.findIndex((b) => b.kind === 'choice' || (b.kind === 'line' && (b.line.tone === 'preferred' || b.line.text === '필수')));
+          const option = x.card!.blocks.findIndex((b) => b.kind === 'line' && b.line.tone === 'required');
+          if (at >= 0) expect(at, x.title).toBeGreaterThan(option);
+        }
   });
 
   it('세트 보너스: 이 아이템 → 세트 전체, 착용 개수마다 한 묶음', () => {
@@ -295,20 +315,36 @@ describe('기본 방어력', () => {
     const rows = (c: Card) => [table(c).head, ...table(c).rows.map((r) => r.map((x) => x.text))];
     // 규칙이 에테를 요구해도 보통 방어력이 함께 보인다
     const herald = card('자카룸의 전령', 'base:pa9:unique:Herald of Zakarum');
-    expect(rows(herald)).toEqual([['방어력', '보통', '에테'], ['원래', '422~507', '632~759'], ['업글 자카룸 쉴드', '422~579', '632~867 (867↑)']]);
+    expect(rows(herald)).toEqual([['방어력', '보통', '에테 (필수)'], ['원래', '422~507', '632~759'], ['업글 자카룸 쉴드', '422~579', '632~867 (867↑)']]);
     expect(herald.blocks.some((b) => b.kind === 'image' && !!b.ethereal)).toBe(false);
     expect(rows(card('트랑', "base:xul:set:Trang-Oul's Scales"))).toEqual([['방어력', '보통'], ['원래', '857'], ['업글 쉐도우 플레이트', '1115~1392']]);
-    expect(rows(card('레어 벨트', 'base:mbl:rare'))[0]).toEqual(['베이스 방어력', '보통', '에테']);
-    expect(card('매직 벨트', 'base:mbl:magic').blocks.some((b) => b.kind === 'table')).toBe(false);
+    expect(rows(card('레어 헤비 벨트', 'base:tbl:rare'))[0]).toEqual(['베이스 방어력', '보통', '에테']);
+    expect(card('매직 헤비 벨트', 'base:tbl:magic').blocks.some((b) => b.kind === 'table')).toBe(false);
     expect(card('샤코', 'base:uap:unique:Harlequin Crest').blocks.some((b) => b.kind === 'table')).toBe(false);
   });
 
   it('베이스: 옵션이 붙기 전 값이라 베이스 방어력으로, 전체 비교와 기준 없음 카드에도', () => {
     expect(defense(card('매직 모너크', 'base:uit:magic'))).toEqual(['베이스 방어력 133~148']);
     expect(defense(groups('노멀 모너크')[0]!.compare!.card)).toEqual(['베이스 방어력 133~148']);
-    const belt = groups('매직 벨트').find((g) => g.key === 'base:mbl:magic')!;
+    const belt = groups('매직 헤비 벨트').find((g) => g.key === 'base:tbl:magic')!;
     expect(belt.empty!.mark).toBe('기준 없음');
-    expect(defense(belt.empty!.card!)).toEqual(['베이스 방어력 5']);
+    expect(defense(belt.empty!.card!)).toEqual(['베이스 방어력 6']);
+  });
+
+  it('룬워드 + 베이스: 완성했을 때의 방어력 (룬워드 카드는 표, 베이스 카드는 한 줄)', () => {
+    const rw = (q: string) => group(q, 'runewords').items[0]!.card!;
+    for (const q of ['수수 아칸', '아칸 수수께끼'])
+      expect([table(rw(q)).head, ...table(rw(q)).rows.map((r) => r.map((x) => x.text))], q).toEqual([
+        ['완성 방어력', '보통', '에테'],
+        ['아콘 플레이트', '1160~1299', '1365~1561'],
+        ['상급 방상 15%', '1353~1378', '1655~1680'],
+      ]);
+    expect(lines(card('수수 아칸', 'base:utp:normal'), 'hint')).toEqual(['수수께끼 방어 1160~1299']);
+    expect(lines(card('수수 아칸', 'base:utp:superior'), 'hint')).toEqual(['수수께끼 방어 1353~1378']);
+    expect(lines(card('에테 인내 세크', 'base:uar:normal'), 'hint')).toEqual(['인내 에테 방어 2205~2715']);
+    // 베이스를 정하지 않았거나 무기면 없다
+    expect(group('수수께끼', 'runewords').items[0]!.card?.blocks.some((b) => b.kind === 'table') ?? false).toBe(false);
+    expect(groups('콜블 죽숨').flatMap((g) => g.items.flatMap((x) => x.card?.blocks ?? [])).some((b) => b.kind === 'table')).toBe(false);
   });
 
   it('그림이 에테면 값도 에테', () => {

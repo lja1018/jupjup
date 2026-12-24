@@ -859,15 +859,15 @@ export function createFormatter(catalog: Catalog) {
   }
 
   /**
-   * 세트·유니크 옵션 줄에 규칙의 기준을 함께: "마나 +25~50" + "(50↑)" — 필수를 따로 쓰면 같은 옵션이 두 번 나온다 (사용자 2026-12-24).
-   * left = 옵션 줄에 합칠 수 없어 따로 써야 하는 조건 줄. 굴림과 상관없이 늘 채우는 조건은 표시하지 않는다
+   * 세트·유니크 옵션 줄에 규칙의 기준을 함께: "마나 +25~50" + "(50↑)", 선호는 "(선호 70↑)" — 따로 쓰면 같은 옵션이 두 번 나온다 (사용자 2026-12-24).
+   * core·extras = 옵션 줄에 합칠 수 없어 따로 써야 하는 것. 굴림과 상관없이 늘 채우는 조건은 표시하지 않는다
    */
-  function markedOptions(u: UniqueItemRecord, core: ConditionLine[], mode: DisplayMode): { rows: Row[]; left: ConditionLine[] } {
+  function markedOptions(u: UniqueItemRecord, core: ConditionLine[], preferred: ConditionLine[][], mode: DisplayMode): { rows: Row[]; core: ConditionLine[]; extras: ConditionLine[][] } {
     const { fixed, picks } = uniqueSplitStats(catalog, u);
     const lines = uniqueOptions(u, mode);
-    const marks = new Map<number, Set<string>>();
-    /** 조건 → 그 옵션이 나오는 줄 번호와 표시. 합칠 수 없으면 undefined */
-    const place = (c: ModCondition): { at: number; mark?: string } | undefined => {
+    const marks = new Map<number, Map<string, NonNullable<Row['marks']>[number]>>();
+    /** 조건 → 그 옵션이 나오는 줄 번호와 기준. 합칠 수 없으면 undefined */
+    const place = (c: ModCondition): { at: number; min?: string } | undefined => {
       if (c.sumStats || c.max !== undefined || c.chance !== undefined || c.colored) return undefined;
       const mine = fixed.filter((s) => statMatches(s, c));
       if (!mine.length || mine.some((s) => perLevelValue(catalog, s.stat, 1) !== undefined)) return undefined;
@@ -875,15 +875,21 @@ export function createFormatter(catalog: Catalog) {
       const rest = new Set(tooltip.optionLines({ fixed: fixed.filter((s) => !mine.includes(s)), picks }, mode).map((l) => l.text));
       const at = lines.flatMap((l, i) => (rest.has(l.text) ? [] : [i]));
       if (at.length !== 1) return undefined;
-      return { at: at[0]!, ...(c.min !== undefined && c.min > mine.reduce((n, s) => n + s.min, 0) ? { mark: `${c.min}${AT_LEAST}` } : {}) };
+      return { at: at[0]!, ...(c.min !== undefined && c.min > mine.reduce((n, s) => n + s.min, 0) ? { min: `${c.min}${AT_LEAST}` } : {}) };
     };
-    const left = core.filter((line) => {
-      const placed = line.conditions?.map(place);
-      if (!placed?.length || placed.some((x) => !x)) return true;
-      for (const { at, mark } of placed as { at: number; mark?: string }[]) if (mark) (marks.get(at) ?? marks.set(at, new Set()).get(at)!).add(mark);
-      return false;
-    });
-    return { left, rows: lines.map((l, i) => ({ ...tooltipRow(l), ...(marks.has(i) ? { mark: `(${[...marks.get(i)!].join(' · ')})` } : {}) })) };
+    /** 줄들의 조건을 모두 합칠 수 있으면 표시하고 true */
+    const mark = (group: ConditionLine[], isPreferred: boolean): boolean => {
+      const placed = group.flatMap((l) => (l.conditions?.length ? l.conditions.map(place) : [undefined]));
+      if (placed.some((x) => !x)) return false;
+      for (const x of placed) {
+        if (!x?.min) continue;
+        const text = `(${isPreferred ? '선호 ' : ''}${x.min})`;
+        (marks.get(x.at) ?? marks.set(x.at, new Map()).get(x.at)!).set(text, { text, ...(isPreferred ? { preferred: true as const } : {}) });
+      }
+      return true;
+    };
+    const left = { core: core.filter((l) => !mark([l], false)), extras: preferred.filter((g) => !mark(g, true)) };
+    return { ...left, rows: lines.map((l, i) => ({ ...tooltipRow(l), ...(marks.has(i) ? { marks: [...marks.get(i)!.values()] } : {}) })) };
   }
 
   /** 세트 보너스: 묶음(이 아이템 / 세트 전체)마다 착용 개수별 한 줄 */

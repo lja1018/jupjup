@@ -78,8 +78,9 @@ export interface CardHead {
   details?: string[];
 }
 
-/** 아이템 카드: 그림 → 이름 → 종류 → 필수 → 선호 → 덧붙임(방어표·고정 옵션) → 참고 메모. 옵션은 게임 문구로 한 줄씩 */
-export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], after: CardBlock[] = []): Card {
+/** optionsFirst = 세트·유니크 하나의 카드: 옵션이 먼저, 옵션 줄에 표시하지 못한 기준만 그 뒤에.
+ * 아이템 카드: 그림 → 이름 → 종류 → 필수 → 선호 → 덧붙임(방어표·고정 옵션) → 참고 메모. 옵션은 게임 문구로 한 줄씩 */
+export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], after: CardBlock[] = [], optionsFirst = false): Card {
   const score = src.core.find((c) => c.score)?.score;
   // 점수 풀이를 줄로 보여 주므로 같은 내용의 "계산: …" 문장은 뺀다
   const notes = [...noteTexts(src).filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
@@ -96,7 +97,8 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
       return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map((c) => c.full).join(' + ') }];
     }),
   ];
-  return { blocks: [...headBlocks(head), ...lines.map(lineBlock), ...(picksOne(src) ? [conditionChoices(src.extras)] : []), ...after, ...noteBlock(notes)] };
+  const criteria = [...lines.map(lineBlock), ...(picksOne(src) ? [conditionChoices(src.extras)] : [])];
+  return { blocks: [...headBlocks(head), ...(optionsFirst ? [...after, ...criteria] : [...criteria, ...after]), ...noteBlock(notes)] };
 }
 
 /** '다음 중 하나' 의 후보는 한 줄씩 늘어놓지 않고 은어로 이어 쓴다 (사용자 2026-12-20: 나열하면 읽기 어렵다) */
@@ -153,10 +155,10 @@ function optionLine(r: Row, brief = false): CardLine {
   const short = brief ? r.brief : undefined;
   const source = short ?? r.spans;
   const white = (x: Span) => x.tone === 'variable' || x.tone === 'plain';
-  const base = source?.some(white) || r.mark ? (source ?? [{ text: r.text }]).map((x) => ({ text: x.text, tone: white(x) ? ('text' as const) : ('required' as const) })) : undefined;
-  const spans = base && r.mark ? [...base, { text: ` ${r.mark}`, tone: 'name' as const }] : base;
+  const base = source?.some(white) || r.marks ? (source ?? [{ text: r.text }]).map((x) => ({ text: x.text, tone: white(x) ? ('text' as const) : ('required' as const) })) : undefined;
+  const spans = base && r.marks ? [...base, ...r.marks.map((m) => ({ text: ` ${m.text}`, tone: m.preferred ? ('preferred' as const) : ('name' as const) }))] : base;
   const full = short ? [r.text, ...(r.full ? [r.full] : [])].join(' · ') : r.full;
-  const text = `${short ? short.map((x) => x.text).join('') : r.text}${r.mark ? ` ${r.mark}` : ''}`;
+  const text = `${short ? short.map((x) => x.text).join('') : r.text}${(r.marks ?? []).map((m) => ` ${m.text}`).join('')}`;
   return { text, tone: 'required', ...(r.copy ? { copy: r.copy } : {}), ...(full ? { full } : {}), ...(spans ? { spans } : {}) };
 }
 const optionBlock = (r: Row): CardBlock => (r.children?.length ? choiceBlock(r.children.map((c) => optionLine(c, true))) : lineBlock(optionLine(r)));

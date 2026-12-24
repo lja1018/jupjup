@@ -26,7 +26,7 @@ describe('카드의 아이템 그림', () => {
 
   it('베이스가 정해졌으면 베이스 그림, 기준 없는 카드도', () => {
     expect(images('모너크', 'base:uit:magic')).toEqual(['armor-shield-kite_shield']);
-    expect(images('세트 벨트', 'base:mbl:set')).toEqual([catalog.data.itemImages!.bases.mbl]);
+    expect(images('매직 헤비 벨트', 'base:tbl:magic')).toEqual([catalog.data.itemImages!.bases.tbl]);
   });
 
   it('반지·목걸이·부적·주얼은 나올 수 있는 모습 전부', () => {

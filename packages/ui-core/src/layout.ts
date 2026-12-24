@@ -69,8 +69,8 @@ export interface Row {
   spans?: Span[];
   /** 은어로 짧게 쓴 조각 ("달려 5~10") — "다음 중 하나" 후보를 이어 쓸 때 */
   brief?: Span[];
-  /** 내 기준 (규칙의 조건): 줄 끝에 다른 색으로 ("(50↑)") */
-  mark?: string;
+  /** 내 기준 (규칙의 조건): 줄 끝에 다른 색으로 ("(50↑)", 선호면 "(선호 70↑)") */
+  marks?: { text: string; preferred?: true }[];
 }
 
 export type SectionRole =
