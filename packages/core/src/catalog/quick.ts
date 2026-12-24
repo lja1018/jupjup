@@ -368,6 +368,14 @@ function searchDirect(catalog: Catalog, rules: Rule[], input: string, opts: { it
       }
     }
   }
+  // 종류의 별칭과 베이스 이름이 같은 말이면("벨트" = 허리띠 · 베이스 벨트) 종류 묶음에 이미 있는 내용을 베이스로 되풀이하지 않는다 (사용자 2026-12-24).
+  // 이름 일부만 맞은 베이스("보우" → 롱보우)와 그 베이스만의 규칙이 있는 묶음은 그대로
+  const inType = (g: QuickGroup) => {
+    if (g.unique || g.item.kind !== 'base' || !isNamedItem(g.item, query.text)) return false;
+    const types = catalog.baseTypes(catalog.base(g.item.code)!);
+    return groups.some((o) => o.item.kind === 'type' && o.quality === g.quality && types.has(o.item.code) && g.hits.every((h) => o.hits.some((x) => x.rule.id === h.rule.id)));
+  };
+  groups = groups.filter((g) => !inType(g));
   if (query.quality) for (const parent of picked) groups = tidyParts(catalog, rules, groups, parent, query.quality);
   // 이름 일부만 맞은 아이템이 있으면 그 뒤에 (같은 아이템 × 등급이 이미 있으면 생략), 일부만 맞은 세트·유니크보다는 앞에
   const key = (g: QuickGroup) => `${g.item.kind}:${g.item.code}:${g.quality}`;
