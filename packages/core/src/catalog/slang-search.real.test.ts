@@ -34,6 +34,21 @@ describe('이름으로 규칙 찾기', () => {
   });
 });
 
+describe('바바 투구·드루 투구 (투구 = 뚜껑, 사용자 2026-12-25)', () => {
+  it('뚜껑과 같은 결과, 등급을 붙여도 같다', () => {
+    for (const cls of ['바바', '드루']) {
+      for (const quality of ['', '매직 ', '레어 ', '매직']) {
+        const want = shape(`${quality}${cls} 뚜껑`);
+        expect(want.length, `${quality}${cls}`).toBeGreaterThan(0);
+        for (const q of [`${quality}${cls} 투구`, `${quality}${cls}투구`]) {
+          expect(shape(q), q).toEqual(want);
+          expect(origins(q), q).toEqual(origins(`${quality}${cls} 뚜껑`));
+        }
+      }
+    }
+  });
+});
+
 describe('하나라도·합계·소켓 은어', () => {
   it('단일저항·단일스탯: 하나라도 요구하는 규칙', () => {
     const cases: [string, string[]][] = [
