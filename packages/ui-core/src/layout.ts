@@ -148,7 +148,7 @@ export type CardBlock =
   /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
   | { kind: 'flow'; items: CardLine[]; sep?: string }
   /** 이 중 하나만 고르는 묶음: 제목을 단 테두리 상자 안에 쉼표로 이어 쓴다. 줄이 바뀌어도 한 묶음으로 보이게 (사용자 2026-12-20) */
-  | { kind: 'choice'; title: string; items: CardLine[]; /** items 다음에 줄을 바꿔 하나씩: "Crystal Red: 라흡, 마흡" (같은 아이템 색끼리, 사용자 2026-12-24) */ groups?: CardGroup[] }
+  | { kind: 'choice'; title: string; items: CardLine[]; /** 이어 쓰지 않고 하나에 한 줄씩 (같은 용도의 조합: "바바 2 + 패캐 15~20") */ lines?: CardLine[]; /** items 다음에 줄을 바꿔 하나씩: "Crystal Red: 라흡, 마흡" (같은 아이템 색끼리, 사용자 2026-12-24) */ groups?: CardGroup[] }
   /** 조각 사이를 조금 띄움 (제목 줄 대신 — 룬워드 옵션 앞) */
   | { kind: 'gap' }
   /** 덜 중요한 정보 (세트 보너스): 선으로 나누고 작은 글자로. 줄마다 이어 쓰는 목록 */

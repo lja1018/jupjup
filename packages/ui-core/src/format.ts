@@ -149,6 +149,16 @@ export interface ConditionLine {
   kind?: 'ethereal' | 'defense';
 }
 
+/**
+ * a 가 b 와 같은 옵션인데 수치만 더 높은지 — b 의 '이상' 에 이미 들어 있는 조건이라 나란히 쓰면 중복이다 (사용자 2026-12-25: 흐리기 3↑ / 흐리기 2↑).
+ * 최대치(best)가 다르면 다른 접사라 중복이 아니다
+ */
+export function isStricter(a: ConditionLine[], b: ConditionLine[]): boolean {
+  const flat = (cs: ConditionLine[]) => cs.flatMap((c): { key: string; min: number }[] => (c.conditions?.length ? c.conditions.map(({ min, ...rest }) => ({ key: JSON.stringify(Object.entries(rest).sort(([x], [y]) => (x < y ? -1 : 1))), min: min ?? 0 })) : [{ key: c.text, min: 0 }]));
+  const [x, y] = [flat(a), flat(b)].map((l) => l.sort((p, q) => (p.key < q.key ? -1 : 1))) as [ReturnType<typeof flat>, ReturnType<typeof flat>];
+  return x.length === y.length && x.every((c, i) => c.key === y[i]!.key && c.min >= y[i]!.min) && x.some((c, i) => c.min > y[i]!.min);
+}
+
 /** 등급 색 (게임 아이템 이름 색 — 밝은 화면에선 읽히게 진하게) */
 export const QUALITY_COLOR: Record<string, { light: string; dark: string }> = {
   normal: { light: '#6B6B6B', dark: '#FFFFFF' },
@@ -772,6 +782,8 @@ export function createFormatter(catalog: Catalog) {
     // 더 작은 조합들로 이미 다 보이는 조합은 생략 ([A] [B] 가 있으면 [A + B] 는 중복) — ★ 인기 조합은 남긴다
     const keys = extras.map((e) => new Set(e.map((o) => o.text)));
     const compact = extras.filter((e, i) => {
+      // '다음 중 하나' 의 후보: 수치만 낮은 같은 후보가 있으면 그것에 들어 있다
+      if (!f.root && extras.some((x) => isStricter(e, x))) return false;
       const k = keys[i]!;
       if (k.size < 2 || e.some((o) => o.popular)) return true;
       const covered = new Set(keys.filter((s, j) => j !== i && s.size < k.size && [...s].every((x) => k.has(x))).flatMap((s) => [...s]));

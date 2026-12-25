@@ -44,14 +44,15 @@ import {
 } from '@jupjup/core';
 import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, range, slotRows, slotRowTitle, t, type ConditionLine, type RunewordBase, type RunewordView, type SlotItem, type SlotRow } from './format';
-import { baseCount, compareCard, emptyCard, itemCard, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
+import { baseCount, compareCard, emptyCard, itemCard, noteKey, noteTexts, picksOne, uniqueNotes, withoutShown, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
-import { AT_LEAST, tooltipRow } from './tooltip';
+import { combine, comboFamilies, looseCombos, sameUse, useOf } from './same-use';
+import { AT_LEAST, PICK_ONE, tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, CardBlock, CardLine, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
 
@@ -228,7 +229,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
     const bases = targetBases(g, g.hits.map((h) => h.rule));
-    const families = mergeFamilies(groupHits(g.hits)).map((fs) => familyItem(g, fs, pinned, title, tier));
+    const families = combineUses(mergeFamilies(groupHits(g.hits))).map((units) => (units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier)));
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
@@ -484,9 +485,105 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return { ...first!, core: first!.core.map((c, i) => (i === at ? either : c)) };
   }
 
+  /** 용도가 같은 묶음(mergeFamilies 의 결과 = 비교표의 한 줄)끼리 카드 한 장으로 (same-use.ts) */
+  function combineUses(units: HitFamily[][]): HitFamily[][][] {
+    const linesOf = (f: HitFamily) => fmt.familyLines(f, mode);
+    const groups: HitFamily[][][] = [];
+    for (const unit of units) {
+      const target = groups.find((x) => x.flat().every((a) => unit.every((b) => sameUse(a, b, linesOf))));
+      if (target) target.push(unit);
+      else groups.push([unit]);
+    }
+    return groups;
+  }
+
+  /** '다음 중 하나' 의 후보가 수치만 달라 하나만 남는 묶음인지 — 고르는 상자가 필요 없다 */
+  function onlyOneLeft([f, ...others]: HitFamily[]): boolean {
+    return !!f && !others.length && !f.root && !!useOf(f) && looseCombos(comboFamilies(f), (x) => fmt.familyLines(x, mode)).length === 1;
+  }
+
+  /** 합친 카드: 용도 → 공통 필수 → 다음 중 하나(조합마다 한 줄) → 공통 선호 → 일부 조합의 선호 → 메모 */
+  function comboItem(g: QuickGroup, units: HitFamily[][], pinned: Row[], tier?: string): { item: ResultItem; source: CardSource } {
+    const families = units.flat().flatMap(comboFamilies);
+    const typeNotes = pinnedLines(pinned);
+    const linesOf = (f: HitFamily, m: DisplayMode) => {
+      const l = fmt.familyLines(f, m);
+      return { ...l, notes: withoutShown(l.notes, typeNotes) };
+    };
+    const c = combine(families, mode, linesOf);
+    const rules = families.flatMap((f) => [f.root!, ...f.variants]).map((h) => h.rule);
+    const comboText = (x: ConditionLine[], k: 'text' | 'full' = 'text') => x.map((y) => y[k]).join(' + ');
+    // 비교표에도 뺀 조합은 쓰지 않는다
+    const loose = looseCombos(families, (f) => fmt.familyLines(f, mode)).map((f) => f.root!.rule.id);
+    const orderOf = (f: HitFamily) => Math.min(...comboFamilies(f).map((x) => loose.indexOf(x.root!.rule.id)).filter((i) => i >= 0));
+    const shownUnits = units
+      .map((fs) => fs.filter((f) => orderOf(f) < Infinity))
+      .filter((fs) => fs.length)
+      .sort((a, b) => orderOf(a[0]!) - orderOf(b[0]!));
+    const parts = c.byClass
+      ? c.combos.map((x): CardSource => ({ use: c.use, core: [...c.core, ...x], extras: c.extras, rooted: true, notes: [] }))
+      : shownUnits.map((fs): CardSource => {
+          const l = groupLines(fs, mode);
+          const s: CardSource = { use: c.use, core: l.core, extras: l.extras, rooted: !!fs[0]!.root, notes: l.notes };
+          return mode === 'both' ? koreanOnly(s, fs) : s;
+        });
+    const source: CardSource = { ...c, rooted: true, parts };
+
+    const tag = (x: ConditionLine[]): Tag => ({ text: comboText(x), full: comboText(x, 'full'), copy: x.map((y) => y.name).join(' + '), tone: 'slot.all' });
+    const notes: Row[] = [...noteTexts(source).map((text) => ({ text })), ...pinned];
+    const detail: Section[] = [
+      { role: 'use', title: '용도', rows: [...new Set(rules.flatMap((r) => r.use ?? []))].map((text) => ({ text })) },
+      { role: 'core', rows: [...(c.core.length ? [{ text: '필수', tags: c.core.map((x) => tag([x])) }] : []), ...(c.combos.length ? [{ text: PICK_ONE, tags: c.combos.map(tag) }] : [])] },
+      ...(c.extras.length || c.comboExtras.length
+        ? [{ role: 'extras' as const, rows: [...(c.extras.length ? [{ text: '선호', tags: c.extras.map(tag) }] : []), ...c.comboExtras.map((x) => ({ text: `선호 (${x.of})`, tags: x.extras.map(tag) }))] }]
+        : []),
+      ...(notes.length ? [{ role: 'notes' as const, title: '참고', rows: notes }] : []),
+    ];
+
+    // 조합마다 필수 접두가 달라 그림 색이 갈리면 원래 색으로
+    const images = families.map((f) => itemImages(g, f.root!.rule));
+    const oneLook = images.every((x) => JSON.stringify(x) === JSON.stringify(images[0]));
+    const { marked: _, ...defenseInfo } = defenseHead(g, undefined, rules);
+    const bases = targetBases(g, rules);
+    const head: CardHead = {
+      images: oneLook ? images[0]! : itemImages(g),
+      ethereal: isEthereal(g, rules),
+      names: [{ text: `${t(g.item.label, mode)}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }],
+      use: c.use,
+      ...(bases ? { bases } : {}),
+      details: completedDefense(g, rules),
+      ...defenseInfo,
+    };
+    const listMode = mode === 'both' ? 'ko' : mode;
+    const shared = mode === 'both' ? combine(families, listMode, linesOf).core : c.core;
+    return {
+      source,
+      item: {
+        key: families[0]!.root!.rule.id,
+        title: c.use,
+        subtitle: [...shared.map((x) => x.text), ...(c.combos.length ? [PICK_ONE] : [])].join(' + '),
+        tooltip: [...c.core.map((x) => x.full), ...(c.combos.length ? [c.combos.map((x) => comboText(x, 'full')).join(' 또는 ')] : [])].join(' + '),
+        accessories: c.combos.length ? [{ text: `${c.combos.length}종`, full: '필수 옵션 조합 수', tone: 'muted' }] : [],
+        detail,
+        card: itemCard(source, head, typeNotes),
+        actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: (c.combos.length ? c.combos : [[]]).map((x) => comboText([...c.core, ...x])).join(' / ') }],
+      },
+    };
+  }
+
+  /** 종류 공통 메모를 문장마다 한 줄로 */
+  function pinnedLines(pinned: Row[]): string[] {
+    return uniqueNotes(pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]));
+  }
+
   function familyItem(g: QuickGroup, fs: HitFamily[], pinned: Row[], groupTitle: string, tier?: string): { item: ResultItem; source: CardSource } {
     const f = fs[0]!;
-    const lines = groupLines(fs, mode);
+    const typeNotes = pinnedLines(pinned);
+    const allLines = groupLines(fs, mode);
+    // 카드 전체에 해당하는 문장이 있으면 옵션에 붙은 같은 문장은 뺀다
+    const own: CardSource['notes'] = withoutShown(allLines.notes, typeNotes);
+    const whole = own.filter((n) => !n.of).map((n) => n.text);
+    const lines = { ...allLines, notes: [...uniqueNotes(whole).map((text): CardSource['notes'][number] => ({ text })), ...withoutShown(own.filter((n) => n.of), whole)] };
     const coreText = lines.core.map((c) => c.text).join(' + ');
     const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
     // 목록의 옵션 글자는 비교 표처럼 병기 모드여도 한글만 (사용자 2026-12-20). 아이템 이름은 병기 그대로
@@ -530,17 +627,20 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     if (core.length && !weightedOnly) detail.push({ role: 'core', rows: core });
     const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
     if (extras.length) detail.push({ role: 'extras', rows: extras });
-    // 일부 조합에만 있는 메모는 조합 이름 아래로 묶음
-    const noteRows: Row[] = [];
-    const byOf = new Map<string, string[]>();
+    // 일부 조합에만 있는 메모는 조합 이름 아래로. 같은 문장은 한 번만, 해당하는 조합을 모두 적는다 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
+    const noteRows: Row[] = lines.notes.filter((n) => !n.of).map((n) => ({ text: n.text }));
+    const ofsOf = new Map<string, { text: string; ofs: string[] }>();
     for (const n of lines.notes) {
-      if (!n.of) noteRows.push({ text: n.text });
-      else (byOf.get(n.of) ?? byOf.set(n.of, []).get(n.of)!).push(n.text);
+      if (!n.of) continue;
+      const x = ofsOf.get(noteKey(n.text)) ?? ofsOf.set(noteKey(n.text), { text: n.text, ofs: [] }).get(noteKey(n.text))!;
+      x.ofs.push(n.of.replace(/^★ /, ''));
     }
-    // 같은 메모를 가진 조합끼리 한 줄로 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
-    const byTexts = new Map<string, string[]>();
-    for (const [of, texts] of byOf) (byTexts.get(texts.join('\n')) ?? byTexts.set(texts.join('\n'), []).get(texts.join('\n'))!).push(of.replace(/^★ /, ''));
-    for (const [texts, ofs] of byTexts) noteRows.push({ text: ofs.join(' · '), children: texts.split('\n').map((text) => ({ text })) });
+    const byOwners = new Map<string, Row[]>();
+    for (const { text, ofs } of ofsOf.values()) {
+      const owners = ofs.join(' · ');
+      (byOwners.get(owners) ?? byOwners.set(owners, []).get(owners)!).push({ text });
+    }
+    for (const [text, children] of byOwners) noteRows.push({ text, children });
     noteRows.push(...pinned);
     if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
     const defense = defenseSection(g, all.find((h) => h.rule.defense)?.rule);
@@ -552,7 +652,6 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const n = f.variants.length;
     const itemName = lines.core.find((c) => c.item)?.text;
     const source: CardSource = { ...(use ? { use } : {}), ...(itemName ? { item: itemName } : {}), core: lines.core, extras: lines.extras, rooted, notes: lines.notes };
-    const typeNotes = pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]);
     // 세트·유니크 하나면 게임 툴팁처럼 그 아이템의 이름·베이스·고정 옵션. 여러 개면 아이템마다 이름을 제목으로
     const shown = g.unique ? [g.unique] : uniques;
     const only = shown.length === 1 ? shown[0]! : undefined;
@@ -581,7 +680,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       ...(subtitle ? { subtitle } : {}),
       tooltip: lines.core.map((c) => c.full).join(' + '),
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
-      accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
+      accessories: n && !f.root ? [{ text: `${lines.extras.length}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
       // 이어 쓰는 후보는 비교 표처럼 병기 모드여도 한글만
       card: itemCard(cardSource, head, typeNotes, sectionBlocks([...(defense ? [defense] : []), ...fixed]), !!only),

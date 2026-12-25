@@ -28,6 +28,13 @@ it('긴 줄은 나누고, 넓은 표는 폭에 맞춰 줄인다', () => {
   expect(Number(/viewBox='0 0 ([\d.]+)/.exec(wide.svg)![1])).toBeGreaterThan(432);
 });
 
+it('고르는 묶음의 조합은 하나에 한 줄씩, 길면 상자 안에서 나눈다', () => {
+  const card = (...texts: string[]): Card => ({ blocks: [{ kind: 'choice', title: '다음 중 하나', items: [], lines: texts.map((text) => ({ text, tone: 'required' as const })) }] });
+  expect(heightOf(card('가', '나')) - heightOf(card('가'))).toBe(24);
+  expect(heightOf(card('덫 3 + 번개 파수기 3 + '.repeat(4)))).toBeGreaterThan(heightOf(card('덫 3')));
+  expect(cardSvg(font, card('덫 3 + 번개 파수기 3 + '.repeat(4)), 432).svg).toContain("viewBox='0 0 432 ");
+});
+
 it('글꼴에 없는 글자는 대체 글꼴로', () => {
   expect(cardSvg(font, { blocks: [line('가 — 나')] }, 432).svg).toMatch(/<text [^>]*>—<\/text>/);
 });

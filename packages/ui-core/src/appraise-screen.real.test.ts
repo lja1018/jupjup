@@ -491,17 +491,14 @@ describe('crafted rules', () => {
     expect(core.rows[0]!.tags!.map((x) => x.text)).toEqual(['캐스터', '패캐 20', '마나 20↑']);
     expect(core.rows[0]!.tags![0]!.full).toBe('캐스터 크래프트');
   });
-  it('크랩 목걸이: 직업별 광패아뮬 + 삥 아뮬', () => {
+  it('크랩 목걸이: 광패아뮬은 직업별 조합을 한 묶음으로 + 삥 아뮬', () => {
     const g = itemGroup(screen('크랩 목걸이').groups);
-    const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
-    const fcr = (c: string) => tags(`광패아뮬 · ${c}`, 'core').find((x) => x.startsWith('패캐'));
-    expect(g.items).toHaveLength(9);
-    expect(['바바', '어쌔', '아마', '드루', '네크', '팔라', '소서', '워록'].map(fcr)).toEqual(['패캐 15↑ (20)', '패캐 17↑ (20)', '패캐 19↑ (20)', '패캐 19↑ (20)', '패캐 20', '패캐 20', '패캐 20', '패캐 20']);
-    expect(tags('광패아뮬 · 소서', 'core')).toEqual(['캐스터', '패캐 20', '소서리스 기술 2']);
-    expect(tags('광패아뮬 · 소서', 'extras')).toEqual(['라회 9↑ (10)', '중감 75', '힘 30', '민 20', '피 60']);
-    expect(tags('광패아뮬 · 워록', 'core')).toEqual(['캐스터', '패캐 20', '악마술사 기술 2']);
-    expect(tags('광패아뮬 · 워록', 'extras')).toEqual(tags('광패아뮬 · 소서', 'extras'));
-    expect([tags('삥 아뮬', 'core'), tags('삥 아뮬', 'extras')]).toEqual([['캐스터', '마흡 (8)', '삥 80'], ['바바리안 기술 2', '힘 30', '민 20', '패캐 17↑ (20)', '라흡 6']]);
+    const rows = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows.map((r) => [r.text, ...(r.tags ?? []).map((y) => y.text)]);
+    expect(g.items.map((x) => x.title)).toEqual(['광패아뮬', '삥 아뮬']);
+    expect(rows('광패아뮬', 'core')).toEqual([['필수', '캐스터'], ['다음 중 하나', '바바 2 + 패캐 15~20', '어쌔 2 + 패캐 17~20', '아마·드루 2 + 패캐 19~20', '네크·팔라·소서·워록 2 + 패캐 20']]);
+    expect(rows('광패아뮬', 'extras')).toEqual([['선호', '라회 9↑ (10)', '중감 75', '힘 30', '민 20', '피 60']]);
+    expect(rows('삥 아뮬', 'core')[0]!.slice(1)).toEqual(['캐스터', '마흡 (8)', '삥 80']);
+    expect(rows('삥 아뮬', 'extras')[0]!.slice(1)).toEqual(['바바리안 기술 2', '힘 30', '민 20', '패캐 17↑ (20)', '라흡 6']);
   });
   it('크랩 벨트: required + preferred options, one tag per option', () => {
     const g = itemGroup(screen('크랩 벨트').groups);
