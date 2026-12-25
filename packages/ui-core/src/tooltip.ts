@@ -128,7 +128,7 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
       continue;
     }
     if (arg.open && lang === 'ko') {
-      push(`${numText(arg.min, arg.max, m[1] === '+')}${suffix} ${arg.open === 'min' ? '이상' : '이하'}`);
+      push(`${numText(arg.min, arg.max, m[1] === '+')}${suffix}${arg.open === 'min' ? AT_LEAST : ' 이하'}`);
       continue;
     }
     if (arg.open) {
@@ -270,7 +270,7 @@ export function createTooltip(catalog: Catalog) {
 
   /**
    * 규칙 조건 → 공식 문구: "+30% Faster Cast Rate", "Fire Resist 20%+", "8% Chance to cast Chain Lightning on attack" /
-   * "시전 속도 +10%", "적중당 마나 4% 이상 훔침", "공격 시 8% 확률로 연쇄 번개 시전"
+   * "시전 속도 +10%", "적중당 마나 4%↑ 훔침", "공격 시 8% 확률로 연쇄 번개 시전"
    */
   function conditionText(c: ConditionValue, lang: 'ko' | 'en'): string {
     const { value } = c;
@@ -287,15 +287,15 @@ export function createTooltip(catalog: Catalog) {
     if (!value) return name;
     const own = str(STAT_TEXT_KEYS[c.stat] ?? '');
     const line = own ? { template: own, args: [num(value)] } : statLine({ stat: c.stat, ...(c.param !== undefined ? { param: c.param } : {}), ...value });
-    // "+3 이상 흐리기" 는 어색해서 다른 옵션("덫 +3")처럼 이름을 앞에
+    // "+3↑ 흐리기" 는 어색해서 다른 옵션("덫 +3")처럼 이름을 앞에
     if (line && lang === 'ko' && value && descFunc === 27) return langText({ ko: '%1 %0 %2', en: '' }, [{ kind: 'text', text: { ko: skillValue(value), en: '' } }, skill, line.args[2]!], 'ko');
     if (line) return langText(line.template, line.args, lang);
-    if (lang === 'ko' && value.open) return `${name} ${value.min} ${value.open === 'min' ? '이상' : '이하'}`;
+    if (lang === 'ko' && value.open) return `${name} ${value.min}${value.open === 'min' ? AT_LEAST : ' 이하'}`;
     return `${name} ${value.open ? openText(value.min, value.open, '') : numText(value.min, value.max, false)}`;
   }
 
-  /** "+3" / "+3 이상" / "+2~3" */
-  const skillValue = (v: NonNullable<ConditionValue['value']>) => `${numText(v.min, v.max, true)}${v.open ? (v.open === 'min' ? ' 이상' : ' 이하') : ''}`;
+  /** "+3" / "+3↑" / "+2~3" */
+  const skillValue = (v: NonNullable<ConditionValue['value']>) => `${numText(v.min, v.max, true)}${v.open ? (v.open === 'min' ? AT_LEAST : ' 이하') : ''}`;
 
   /** 네 저항이 같은 값일 때의 공식 문구: "All Resistances +15" / "모든 저항 +15" */
   function allResistancesText(value: ConditionValue['value'], lang: 'ko' | 'en'): string | undefined {

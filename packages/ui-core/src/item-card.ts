@@ -62,7 +62,7 @@ const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
 
 /**
  * 에테·소켓 중 하나만 필수일 때 나머지 하나가 단독 선호면 그 묶음 (필수 줄에 이어 쓴다).
- * 다른 조건과 함께 있어야 하는 묶음("무형 + 방어력 750 이상")은 떼어 내면 뜻이 달라져서 아니다
+ * 다른 조건과 함께 있어야 하는 묶음("무형 + 방어력 750↑")은 떼어 내면 뜻이 달라져서 아니다
  */
 function pairedExtra({ core, extras, rooted }: Pick<CardSource, 'core' | 'extras' | 'rooted'>): ConditionLine[] | undefined {
   const [ethereal, sockets] = [core.some((c) => c.kind === 'ethereal'), core.some((c) => c.sockets)];

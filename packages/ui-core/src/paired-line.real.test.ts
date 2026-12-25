@@ -21,6 +21,6 @@ describe('무형·소켓 한 줄 (사용자 2026-12-25)', () => {
     expect(spans('노멀 창', 'normal-matriarchal-spear-6os-eth')).toEqual([[['무형 (수리 불가), 6소켓', 'required']]]);
   });
   it('다른 조건과 묶인 선호는 떼어 내지 않는다', () => {
-    expect(lines('노멀 갑옷', 'normal-armor-fort-4os').map((l) => l.text)).toEqual(expect.arrayContaining(['4소켓', '무형 (수리 불가) + 방어력 750 이상']));
+    expect(lines('노멀 갑옷', 'normal-armor-fort-4os').map((l) => l.text)).toEqual(expect.arrayContaining(['4소켓', '무형 (수리 불가) + 방어력 750↑']));
   });
 });
