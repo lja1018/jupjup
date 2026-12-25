@@ -56,7 +56,7 @@ function groupLines(g: ResultGroup): Line[] {
   ];
 }
 
-/** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). 게임 화면처럼 테마와 상관없이 어둡다 */
+/** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). */
 export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
   const [query, setQuery] = useState(() => readUrlParam('q'));
   const [picked, setPicked] = useState(0);
