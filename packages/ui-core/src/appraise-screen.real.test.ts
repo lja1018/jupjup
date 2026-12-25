@@ -187,7 +187,7 @@ describe('rule families', () => {
     const ex = section(f.detail, 'extras')!;
     expect(ex.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['다음 접미 중 하나', 'slot.suffix', 5]]);
     const notes = section(f.detail, 'notes')!.rows.map((r) => r.text);
-    expect(notes).toContain('4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐');
+    expect(notes).toContain('4소켓 가능 베이스는 모너크·이지스·워드뿐. 이 중 요구 힘이 제일 낮은 모너크를 제일 선호');
   });
   it('element tone wins over slot tone', () => {
     const g = itemGroup(screen('레어 반지').groups);

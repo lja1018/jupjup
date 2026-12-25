@@ -54,5 +54,5 @@ it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메�
 
 it('조합 이름이 붙은 메모는 전체 메모에 없으면 남는다', () => {
   const buff = screen('매직 클러').groups[0]!.items.find((x) => x.title === '버프 클러')!;
-  expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 착용 요구 힘이 낮은 것 선호/));
+  expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 2솟이면 독깎 주얼작으로 맹독 데미지 극대화/));
 });

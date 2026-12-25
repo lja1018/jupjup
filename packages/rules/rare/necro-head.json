@@ -5,7 +5,7 @@
     "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 }],
     "sockets": { "min": 2 },
     "tier": "B",
-    "note": "선호 옵션 없음. 선호 — 접두: 올레 등 / 접미: 쌍패·피·패힛·독감 등. 여러 개 붙을수록 좋음.",
+    "note": "여러 개 붙을수록 좋음.",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -18,67 +18,21 @@
               { "stat": "coldresist", "min": 20 },
               { "stat": "poisonresist", "min": 20 }
             ],
-            "note": "선호 — 접두: 올레 등 / 접미: 쌍패·피·패힛·독감 등. 여러 개 붙을수록 좋음."
+            "note": "여러 개 붙을수록 좋음."
           },
           {
             "wanted": [
               { "stat": "toblock", "min": 20, "best": 20 },
               { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
             ],
-            "note": "선호 — 접두: 올레 등 / 접미: 쌍패·피·패힛·독감 등. 여러 개 붙을수록 좋음."
+            "note": "여러 개 붙을수록 좋음."
           },
-          {
-            "wanted": [{ "stat": "maxhp", "min": 40, "best": 40 }],
-            "note": "선호 — 접두: 올레 등 / 접미: 쌍패·피·패힛·독감 등. 여러 개 붙을수록 좋음."
-          },
-          {
-            "wanted": [{ "stat": "item_fastergethitrate", "min": 17, "best": 17 }],
-            "note": "선호 — 접두: 올레 등 / 접미: 쌍패·피·패힛·독감 등. 여러 개 붙을수록 좋음."
-          },
-          {
-            "wanted": [{ "stat": "item_poisonlengthresist", "min": 75, "best": 75 }],
-            "note": "선호 — 접두: 올레 등 / 접미: 쌍패·피·패힛·독감 등. 여러 개 붙을수록 좋음."
-          },
+          { "wanted": [{ "stat": "maxhp", "min": 40, "best": 40 }], "note": "여러 개 붙을수록 좋음." },
+          { "wanted": [{ "stat": "item_fastergethitrate", "min": 17, "best": 17 }], "note": "여러 개 붙을수록 좋음." },
+          { "wanted": [{ "stat": "item_poisonlengthresist", "min": 75, "best": 75 }], "note": "여러 개 붙을수록 좋음." },
           { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 92 }], "note": "" },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 3, "param": 92 },
-              { "stat": "item_singleskill", "min": 3, "param": 91 }
-            ],
-            "note": ""
-          },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 3, "param": 92 },
-              { "stat": "item_singleskill", "min": 3, "param": 95 }
-            ],
-            "note": ""
-          },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 3, "param": 92 },
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
-            ],
-            "note": ""
-          },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 3, "param": 92 },
-              { "stat": "fireresist", "min": 20 },
-              { "stat": "lightresist", "min": 20 },
-              { "stat": "coldresist", "min": 20 },
-              { "stat": "poisonresist", "min": 20 }
-            ],
-            "note": ""
-          },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 3, "param": 92 },
-              { "stat": "maxhp", "min": 40, "best": 40 }
-            ],
-            "note": ""
-          }
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 91 }], "note": "" },
+          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 95 }], "note": "" }
         ]
       }
     ]
