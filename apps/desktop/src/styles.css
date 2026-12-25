@@ -138,6 +138,9 @@ main.gamble { padding: 16px 20px 0; }
 .appraise .empty { display: grid; justify-items: start; gap: 6px; }
 .appraise .empty p { margin: 0; }
 .appraise .empty button, .appraise .history button { padding: 5px 10px 0; }
+.appraise .narrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.appraise .narrow button { padding: 4px 10px 0; font-size: 18px; line-height: 26px; }
+.appraise .narrow small { font-size: 14px; color: var(--muted); }
 .appraise .history { max-width: 480px; }
 .appraise .history h3 { margin: 0 0 6px; font: inherit; font-size: 16px; color: var(--muted); align-items: center; }
 .appraise .history h3 button { font-size: 16px; }

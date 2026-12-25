@@ -158,6 +158,23 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
           ))}
         </div>
       )}
+      {/* 결과가 너무 많을 때 등급으로 좁히기. 첫 이름표 선택과 ↑↓ 는 그대로 */}
+      {screen.narrow && (
+        <div className="narrow" role="group" aria-label={screen.narrow.title}>
+          {screen.narrow.options.map(({ action, count }) => (
+            <button
+              key={action.payload}
+              type="button"
+              onClick={() => {
+                search(action.payload);
+                input.current?.focus();
+              }}
+            >
+              {action.label} <small>{count}</small>
+            </button>
+          ))}
+        </div>
+      )}
       {current && (
         <div className="results">
           <nav aria-label="결과">

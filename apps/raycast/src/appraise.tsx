@@ -173,6 +173,26 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
         </List.Section>
       )}
       {screen?.empty && !suggestions.length && !past.length && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], resultMenu)} />}
+      {/* 결과가 너무 많으면 등급으로 좁히는 줄부터 */}
+      {screen?.narrow && (
+        <List.Section title={screen.narrow.title}>
+          {screen.narrow.options.map(({ action, count, card }) => (
+            <List.Item
+              key={`narrow:${action.payload}`}
+              icon={Icon.MagnifyingGlass}
+              title={action.label}
+              accessories={[{ text: count }]}
+              detail={<List.Item.Detail markdown={cardMarkdown(card)} />}
+              actions={
+                <ActionPanel>
+                  <Action title="이 검색어로 찾기" icon={Icon.MagnifyingGlass} onAction={() => replaceText(action.payload)} />
+                  {resultMenu}
+                </ActionPanel>
+              }
+            />
+          ))}
+        </List.Section>
+      )}
       {screen?.groups.map((g) => (
         <List.Section key={g.key} title={g.header.title} {...(g.header.subtitle ? { subtitle: g.header.subtitle } : {})}>
           {g.empty ? (

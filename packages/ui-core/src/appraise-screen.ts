@@ -51,6 +51,7 @@ import { ITEM_NAME_MISSING, termEmpty } from './term-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
+import { narrowByQuality } from './narrow';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { combine, comboFamilies, looseCombos, sameUse, useOf } from './same-use';
@@ -148,7 +149,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             : anyKnown()
               ? { title: NO_OPTIONS, description: ['이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다', ...onlyBaseDefense()].join(' · ') }
               : (inSubtypes(quick.items) ?? { title: quick.items.slice(0, 3).map((i) => t(i.label, mode)).join(' · '), description: [UNREGISTERED, ...onlyBaseDefense()].join(' · ') });
-  return { query, groups, ...(empty ? { empty } : {}) };
+  const narrow = quick.query.quality
+    ? undefined
+    : narrowByQuality(query, groups, new Set(quick.groups.filter((g) => g.hits.length).map((g) => g.quality)), (q) => appraiseScreen(catalog, { query: q, rules, notes, mode, traderie }));
+  return { query, ...(narrow ? { narrow } : {}), groups, ...(empty ? { empty } : {}) };
 
   /** 옵션 은어면 "찾는 아이템이 없습니다" 대신 그 뜻 */
   function knownTerm(): EmptyState | undefined {
