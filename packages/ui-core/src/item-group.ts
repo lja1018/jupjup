@@ -1,0 +1,92 @@
+import { groupHits, notesFor, type QuickGroup } from '@jupjup/core';
+import { nameTone } from './card-style';
+import type { DefenseLines } from './defense-lines';
+import { copyName, QUALITY_LABEL, t } from './format';
+import { baseCount, compareCard, emptyCard } from './item-card';
+import type { ItemParts } from './item-parts';
+import type { EmptyState, ResultGroup, Row, Section } from './layout';
+import { noteOutline } from './note-lines';
+import { createRuleCards } from './rule-cards';
+import { createRuleGroups } from './rule-groups';
+import { NO_RUNEWORD_RULE } from './runeword-base-empty';
+import type { ScreenContext } from './screen-context';
+import { NO_OPTIONS, UNREGISTERED, type ScreenEmpty } from './screen-empty';
+import { traderieActions } from './traderie';
+
+const withoutMark = <T extends { marked?: unknown }>({ marked: _, ...rest }: T) => rest;
+
+/** 결과 묶음 하나 (아이템 × 등급) */
+export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: DefenseLines, { inSubtypes }: ScreenEmpty) {
+  const { catalog, notes, mode, traderie, quick, fmt } = ctx;
+  const { targetBases, itemImages, isEthereal, uniqueHead, fixedSection, setBonusSections } = parts;
+  const { defenseHead } = defenses;
+  const groups = createRuleGroups(ctx);
+  const { mergeFamilies, combineUses, onlyOneLeft } = groups;
+  const { comboItem, familyItem } = createRuleCards(ctx, parts, defenses, groups);
+
+  /** 아이템 × 등급 하나 */
+  function itemGroup(g: QuickGroup): ResultGroup {
+    const tier = fmt.baseTier(g.item);
+    const quality = t(QUALITY_LABEL[g.quality]!, mode);
+    // 매직으로만 나오는 종류(부적)는 등급이 하나뿐이라 안 보여 준다 (사용자 2026-12-13)
+    const itemType = g.item.kind === 'type' ? g.item.code : g.item.typeCode;
+    const magicOnly = g.quality === 'magic' && !!itemType && !!catalog.itemType(itemType)?.alwaysMagic && !catalog.itemType(itemType)?.canBeRare;
+    const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : []);
+    const unused = typeNotes.some((n) => n.unused);
+    // "매직 신발: 밸류 판별 규칙 미등록." 같은 메모는 UNREGISTERED 표시와 같은 말이라 뺀다 (메모 원문은 그대로)
+    const pinned: Row[] = typeNotes.filter((n) => !/밸류 판별 규칙 미등록\.?$/.test(n.note)).map((n) => {
+      const o = noteOutline(n.note);
+      return { text: o.head, tone: 'pinned', ...(o.items.length ? { children: o.items.map((text) => ({ text })) } : {}) };
+    });
+    const sections: Section[] = [];
+    if (g.unique?.setName) sections.push({ role: 'set', title: '세트', rows: [{ text: t(g.unique.setName, mode) }] });
+    if (g.unique) sections.push(fixedSection(g.unique), ...setBonusSections(g.unique));
+    const title = `${magicOnly ? '' : `${quality} `}${t(g.item.label, mode)}`;
+    const listMode = mode === 'both' ? 'ko' : mode;
+    const compareTitle = `${magicOnly ? '' : `${t(QUALITY_LABEL[g.quality]!, listMode)} `}${t(g.item.label, listMode)}`;
+    const unknown = { title: g.unique ? t(g.unique.name, mode) : title, mark: UNREGISTERED };
+    const empty: EmptyState | undefined = g.hits.length
+      ? undefined
+      : quick.runewordBase
+        ? { ...unknown, description: NO_RUNEWORD_RULE, sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [] }
+        : {
+            // 사용 안 함으로 확정했으면 성립 안 하는 규칙 수보다 그 안내가 먼저
+            ...(unused
+              ? { title: NO_OPTIONS, description: '사용하는 것 없음 (확정).' }
+              : g.ruleCount
+                ? { title: NO_OPTIONS, description: `규칙 ${g.ruleCount}개 중 성립하는 것 없음.` }
+                : ((g.unique ? undefined : inSubtypes([g.item], g.quality)) ?? unknown)),
+            sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
+          };
+    const bases = targetBases(g, g.hits.map((h) => h.rule));
+    const families = combineUses(mergeFamilies(groupHits(g.hits))).map((units) => (units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier)));
+    if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
+    return {
+      // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
+      key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
+      kind: 'item',
+      header: {
+        // 묶음 제목도 병기 모드에서는 한글만 (사용자 2026-12-20)
+        title: [`${t(g.item.label, listMode)}${bases ? ` ${baseCount(bases)}` : ''}`, ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
+        ...(tier ? { subtitle: tier } : {}),
+        tags: [
+          { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
+          ...(magicOnly ? [] : [{ text: quality, tone: `quality.${g.quality}` as const }]),
+          ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
+        ],
+      },
+      items: families.map((x) => x.item),
+      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic', nameTone(g.quality), defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
+      sections,
+      ...(empty ? { empty } : {}),
+      actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
+    };
+  }
+
+  /** 요구 레벨을 카드 머리에 이미 적은 고정 옵션 */
+  function bare({ note: _, ...s }: Section): Section {
+    return s;
+  }
+
+  return itemGroup;
+}
