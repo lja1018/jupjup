@@ -39,6 +39,7 @@ export * from './catalog/unique-search';
 export * from './catalog/alias-search';
 export * from './catalog/appraise-search';
 export * from './catalog/suggest';
+export * from './catalog/term-meaning';
 export * from './filter/format';
 export * from './filter/build';
 export * from './update/version';

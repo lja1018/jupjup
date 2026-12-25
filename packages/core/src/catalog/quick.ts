@@ -8,7 +8,7 @@ import type { ItemQuality } from './possible';
 import { searchItems, typeLabel, TYPE_ALIASES, TYPE_LABELS_KO, baseAliases, type ItemSearchResult } from './type-labels';
 import { squash } from '../i18n/text';
 import { ITEM_QUALITIES, searchRuleNames } from './alias-search';
-import { combinedSearch } from './combined-search';
+import { combinedGluedSearch, combinedSearch } from './combined-search';
 import { searchCraftRecipes } from './craft-search';
 import { splitCraftFamily } from './crafts';
 import { searchRunewordBase, type RunewordBase } from './runeword-base-search';
@@ -289,7 +289,8 @@ export function quickAppraise(catalog: Catalog, rules: Rule[], input: string, op
   // 룬워드 + 베이스 ("수수 아칸"). 옵션 은어이기도 한 룬워드("힘")는 맞는 규칙이 있을 때만 조건 안내보다 먼저
   const runeword = searchRunewordBase(catalog, rules, direct.query, searchItem);
   if (runeword?.groups.some((g) => g.hits.length)) return runeword;
-  return combined ?? runeword ?? direct;
+  // 띄어 쓴 대로도 룬워드로도 못 알아들었으면 붙여 쓴 조건 + 아이템 ("쌍패모너크", "콜블6솟")
+  return combined ?? runeword ?? combinedGluedSearch(catalog, rules, direct.query, searchItem) ?? direct;
 }
 
 /** 검색어 전체를 아이템·세트·유니크·규칙 이름 하나로 보는 검색 */

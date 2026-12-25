@@ -84,6 +84,26 @@ describe('조건 + 아이템 검색', () => {
     }
   });
 
+  it('붙여 써도 띄어 쓴 것과 같은 결과 (순서·등급·조건 여러 개)', () => {
+    const cases: [string, string][] = [
+      ['쌍패모너크', '쌍패 모너크'], ['모너크쌍패', '쌍패 모너크'], ['매직쌍패모너크', '매직 쌍패 모너크'], ['매직 모너크쌍패', '매직 쌍패 모너크'],
+      ['콜블6솟', '콜블 6솟'], ['6솟콜블', '콜블 6솟'], ['에테콜블6솟', '콜블 6솟'], ['노멀콜블6솟', '노멀 콜블 6솟'], ['콜로서스블레이드6소켓', '콜블 6솟'],
+      ['4솟쌍패모너크', '4솟 쌍패 모너크'], ['쌍패모너크 4솟', '4솟 쌍패 모너크'], ['막기속도모너크', '패블럭 모너크'],
+    ];
+    for (const [glued, spaced] of cases) {
+      expect(shape(spaced).length, spaced).toBeGreaterThan(0);
+      expect(shape(glued), glued).toEqual(shape(spaced));
+    }
+    expect(search('레어쌍패모너크').combined).toEqual({ conditions: ['쌍패'] });
+  });
+
+  it('붙여 쓴 것은 아이템과 조건이 모두 정확할 때만 나눈다', () => {
+    for (const q of ['쌍패모너', '없는말모너크', '쌍패없는말', 'ㅆㅍ모너크', '쌍패4솟']) {
+      const r = search(q);
+      expect([r.groups, r.items, r.combined], q).toEqual([[], [], undefined]);
+    }
+  });
+
   it('원래 결과가 있던 검색어에는 쓰지 않는다', () => {
     for (const q of ['모너크', '쌍패 방패', '지증속 주얼', '상악 벨트', '레어 모너크']) expect(search(q).combined, q).toBeUndefined();
     // 베이스 이름에 조건 같은 낱말이 들어 있어도 이름이 먼저

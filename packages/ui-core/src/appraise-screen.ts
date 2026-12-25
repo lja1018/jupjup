@@ -20,6 +20,7 @@ import {
   isBlankQuery,
   searchAppraise,
   suggestQueries,
+  termMeaning,
   aliasCraftRecipes,
   type AppraiseSearch,
   includesChoseong,
@@ -46,6 +47,7 @@ import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/d
 import { copyName, createFormatter, QUALITY_LABEL, range, slotRows, slotRowTitle, t, type ConditionLine, type RunewordBase, type RunewordView, type SlotItem, type SlotRow } from './format';
 import { baseCount, compareCard, emptyCard, itemCard, noteKey, noteTexts, picksOne, uniqueNotes, withoutShown, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
+import { ITEM_NAME_MISSING, termEmpty } from './term-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
@@ -104,7 +106,7 @@ function itemNameMissing(query: string): EmptyState | undefined {
   const { quality, ethereal, text } = parseKeywords(stripPunctuation(query));
   if (text || (!quality && !ethereal)) return undefined;
   const example = quality ? `${QUALITY_KEYWORDS[quality][0]} ${EXAMPLE_ITEM[quality]}` : '에테 콜로서스 블레이드';
-  return { title: '아이템 이름도 함께 입력하세요', description: `예: ${example}` };
+  return { title: ITEM_NAME_MISSING, description: `예: ${example}` };
 }
 
 /** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
@@ -138,7 +140,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     : crafts.missing
       ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
-        ? (itemNameMissing(query) ?? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"`, ...suggestions() })
+        ? (itemNameMissing(query) ?? { ...(knownTerm() ?? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }), ...suggestions() })
         : quick.runewordBase?.miss
           ? { ...runewordMissEmpty(catalog, quick.runewordBase.miss, mode), ...suggestions() }
           : quick.combined
@@ -147,6 +149,12 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
               ? { title: NO_OPTIONS, description: ['이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다', ...onlyBaseDefense()].join(' · ') }
               : (inSubtypes(quick.items) ?? { title: quick.items.slice(0, 3).map((i) => t(i.label, mode)).join(' · '), description: [UNREGISTERED, ...onlyBaseDefense()].join(' · ') });
   return { query, groups, ...(empty ? { empty } : {}) };
+
+  /** 옵션 은어면 "찾는 아이템이 없습니다" 대신 그 뜻 */
+  function knownTerm(): EmptyState | undefined {
+    const meaning = termMeaning(catalog, rules, query);
+    return meaning && termEmpty(meaning, quick.query.quality, mode);
+  }
 
   function suggestions(): Pick<EmptyState, 'suggestions'> {
     const found = suggestQueries(catalog, rules, query);
