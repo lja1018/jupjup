@@ -149,6 +149,23 @@ export function fillTemplate(template: string, args: Arg[], lang: 'ko' | 'en'): 
   return out.filter((s) => s.text);
 }
 
+/** 기술 레벨을 올리는 스탯 (- 옵션이 없다) */
+const SKILL_LEVEL_STATS = new Set(['item_addclassskills', 'item_addskill_tab', 'item_allskills', 'item_elemskill', 'item_singleskill', 'item_nonclassskill']);
+
+/**
+ * 기술 레벨의 한글 문구는 '레벨'·+ 없이 이름 뒤에 수치만: "암살자 기술 2", "순간이동 1" (사용자 2026-12-25). 영어는 공식 문구 그대로.
+ * 복사하는 이름은 원래 문구에서
+ */
+function skillLevelLine(l: Line): Line {
+  // 게임 문구에 부호가 두 가지로 적혀 있다: "%+d", "+%d" (악마술사)
+  const plain = l.template.ko.replace(/%\+d|\+%d/, '%d').replace(/ 레벨 %d/, ' %d');
+  // "%d %s %s" 처럼 수치가 앞이면 이름 뒤로 (자리 번호로 바꿔 인자 순서는 그대로)
+  const ko = plain.startsWith('%d')
+    ? plain.replace(/^%d\s*/, '').replace('%s 기술', '%1 기술 %0').replace(/^%s/, '%1 %0').replace('%s', '%2')
+    : plain;
+  return { ...l, name: l.name ?? optionName(l.template), template: { ...l.template, ko } };
+}
+
 /** 클래스 코드 → "(아마존 전용)" 문자열 키 */
 const CLASS_ONLY_KEYS: Record<string, string> = {
   ama: 'AmaOnly', sor: 'SorOnly', nec: 'NecOnly', pal: 'PalOnly', bar: 'BarOnly', dru: 'DruOnly', ass: 'AssOnly', war: 'WarOnly',
@@ -182,7 +199,7 @@ export function createTooltip(catalog: Catalog) {
   const num = (s: { min: number; max: number; open?: Open }): Arg => ({ kind: 'num', min: s.min, max: s.max, ...(s.open ? { open: s.open } : {}) });
   const priority = (stat: string) => catalog.stat(stat)?.descPriority ?? 0;
 
-  /** 무작위 기술: "무작위 직업의 기술 레벨 +3" (지옥불 횃불) / "+3 무작위 원소술사 기술 (원소술사 전용)" (오르무스의 장포) */
+  /** 무작위 기술: "무작위 직업의 기술 3" (지옥불 횃불) / "무작위 원소술사 기술 3 (원소술사 전용)" (오르무스의 장포) */
   function randomLine(s: StatValue, random: NonNullable<StatRange['random']>, p: number): Line | undefined {
     if (s.stat === 'item_addclassskills') {
       const template = str('ChronicleRandomClassSkillLevel');
@@ -196,6 +213,12 @@ export function createTooltip(catalog: Catalog) {
 
   /** 스탯 하나 → 줄 (문구가 없으면 undefined) */
   function statLine(s: StatValue): Line | undefined {
+    const line = gameLine(s);
+    return line && SKILL_LEVEL_STATS.has(s.stat) ? skillLevelLine(line) : line;
+  }
+
+  /** 게임 템플릿 그대로의 줄 */
+  function gameLine(s: StatValue): Line | undefined {
     const rec = catalog.stat(s.stat);
     const desc = rec?.desc;
     const p = rec?.descPriority ?? 0;
@@ -287,15 +310,10 @@ export function createTooltip(catalog: Catalog) {
     if (!value) return name;
     const own = str(STAT_TEXT_KEYS[c.stat] ?? '');
     const line = own ? { template: own, args: [num(value)] } : statLine({ stat: c.stat, ...(c.param !== undefined ? { param: c.param } : {}), ...value });
-    // "+3↑ 흐리기" 는 어색해서 다른 옵션("덫 +3")처럼 이름을 앞에
-    if (line && lang === 'ko' && value && descFunc === 27) return langText({ ko: '%1 %0 %2', en: '' }, [{ kind: 'text', text: { ko: skillValue(value), en: '' } }, skill, line.args[2]!], 'ko');
     if (line) return langText(line.template, line.args, lang);
     if (lang === 'ko' && value.open) return `${name} ${value.min}${value.open === 'min' ? AT_LEAST : ' 이하'}`;
     return `${name} ${value.open ? openText(value.min, value.open, '') : numText(value.min, value.max, false)}`;
   }
-
-  /** "+3" / "+3↑" / "+2~3" */
-  const skillValue = (v: NonNullable<ConditionValue['value']>) => `${numText(v.min, v.max, true)}${v.open ? (v.open === 'min' ? AT_LEAST : ' 이하') : ''}`;
 
   /** 네 저항이 같은 값일 때의 공식 문구: "All Resistances +15" / "모든 저항 +15" */
   function allResistancesText(value: ConditionValue['value'], lang: 'ko' | 'en'): string | undefined {

@@ -109,7 +109,7 @@ describe('매직 클러', () => {
   it('조건부 메모는 어느 옵션 얘기인지 메모에 없을 때만 앞에 붙인다', () => {
     const pk = g.items.find((x) => x.title === 'PK')!.card!;
     expect(memo(pk)).toContain('번개 파수기 3↑: 최고 재료');
-    expect(lines(pk, 'required')).toEqual(['암살자 기술 레벨 +2', '공격 속도 +40%', '정신 폭발 +3↑ (암살자 전용)', '2소켓(L)']);
+    expect(lines(pk, 'required')).toEqual(['암살자 기술 2', '공격 속도 +40%', '정신 폭발 3↑ (암살자 전용)', '2소켓(L)']);
     expect(pk.blocks.flatMap((b) => (b.kind === 'line' && b.line.text === '2소켓(L)' ? [b.line.full] : []))).toEqual(['라르주크: 2소켓']);
     const en = group('매직 클러', 'type:h2h2:magic', 'en').items.find((x) => x.title === 'PK')!.card!;
     expect(lines(en, 'required')).toContain('Socketed (2)(L)');
@@ -206,7 +206,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     expect(lines(c, 'text')).toEqual([]);
     expect(lines(c, 'preferred')).toEqual([]);
     expect(lines(c, 'hint').find((x) => x.startsWith('방어 '))).toMatch(/^방어 [\d~]+ · 에테 \(필수\) [\d~]+/);
-    expect(lines(c, 'required')).toEqual(expect.arrayContaining(['성기사 기술 레벨 +1~2 (2↑)', '피해 +40~75% 증가 (선호 70↑)', '방어력 +180~210% 증가 (선호 200↑)']));
+    expect(lines(c, 'required')).toEqual(expect.arrayContaining(['성기사 기술 1~2 (2↑)', '피해 +40~75% 증가 (선호 70↑)', '방어력 +180~210% 증가 (선호 200↑)']));
   });
 
   it('다음 중 하나인 방어 기준도 옵션보다 먼저 되풀이하지 않는다 (그리스월드의 명예)', () => {
@@ -231,10 +231,10 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     const flows = (c: Card) => laid(c).flatMap((b) => (b.kind === 'flow' ? [b.items.map((x) => x.text).join(b.sep ?? ', ')] : []));
     const wing = cardOf('트랑', "base:ne9:set:Trang-Oul's Wing");
     expect(lines(wing, 'text')).toEqual(['세트 보너스 (이 아이템)', '세트 보너스 (전체)']);
-    expect(flows(wing).slice(0, 3)).toEqual(['3개: 적의 독 저항 -25% · 4개: 생명력 회복 +15', '2개: +18 화염구, 마나 재생 15%', '3개: +13 화염벽, 마나 재생 15%']);
+    expect(flows(wing).slice(0, 3)).toEqual(['3개: 적의 독 저항 -25% · 4개: 생명력 회복 +15', '2개: 화염구 18, 마나 재생 15%', '3개: 화염벽 13, 마나 재생 15%']);
     expect(wing.blocks.filter((b) => b.kind !== 'notes').at(-1)!.kind).toBe('small');
     expect(wing.blocks.filter((b) => b.kind === 'small')).toHaveLength(1);
-    expect(flows(wing).at(-1)).toMatch(/^전부: 강령술사 기술 레벨 \+3, /);
+    expect(flows(wing).at(-1)).toMatch(/^전부: 강령술사 기술 3, /);
     // 정해진 아이템과 함께 착용해야 붙는 보너스 / 마지막 개수 보너스 = 전부 착용이면 한 줄로
     expect(flows(cardOf('시버브', "base:lrg:set:Civerb's Ward"))[0]).toMatch(/^시버브의 우상 함께: 마나 \+21~22 · 시버브의 곤봉 함께: /);
     expect(flows(cardOf('기욤의 얼굴', "base:xhm:set:Guillaume's Face")).filter((x) => x.startsWith('전부'))).toHaveLength(1);
@@ -245,7 +245,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     const g = appraiseScreen(catalog, { query: '나즈의 수수께끼', rules: userRules, notes: [], mode: 'ko' }).groups.find((x) => x.kind === 'item')!;
     expect(lines(g.empty!.card!, 'hint')).toEqual(['엘더 스태프 · Lv78']);
     expect(lines(g.empty!.card!, 'text')).toEqual(['세트 보너스 (전체)']);
-    expect(lines(g.empty!.card!, 'required')).toContain('모든 기술 +1');
+    expect(lines(g.empty!.card!, 'required')).toContain('모든 기술 1');
   });
 
   it('규칙도 고정 옵션도 없으면 이름과 "기준 없음" 만', () => {
@@ -274,7 +274,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   it('조건 하나만 다른 규칙은 한 묶음 (매직 셉터: 전투 기술 3 또는 팔라딘 기술 2)', () => {
     const g = group('매직 셉터', 'type:scep:magic');
     expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '전투 기술 3 또는 팔라딘 기술 2 + 축복받은 망치 3↑ + 집중', '해머딘 극딜', '피스트딘']);
-    expect(lines(g.items[0]!.card!, 'required').slice(0, 3)).toEqual(['전투 기술 +3 (성기사 전용)', '또는 성기사 기술 레벨 +2', '천상의 주먹 +3↑ (성기사 전용)']);
+    expect(lines(g.items[0]!.card!, 'required').slice(0, 3)).toEqual(['전투 기술 3 (성기사 전용)', '또는 성기사 기술 2', '천상의 주먹 3↑ (성기사 전용)']);
     const rows = table(g.compare!.card).rows.map((r) => r.map((x) => x.text));
     expect(rows.slice(0, 3)).toEqual([['전투 기술 3 또는 팔라딘 기술 2'], ['천상의 주먹 3↑', '피스트딘'], ['축복받은 망치 3↑ + 집중', '']]);
     // 한손 근접 무기 공통 규칙(공속 40)은 셉터 제외 (사용자 2026-12-24)

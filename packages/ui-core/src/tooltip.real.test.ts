@@ -36,11 +36,11 @@ describe('game tooltip lines', () => {
     expect(marked(fmt.uniqueOptions(unique('그리폰의 눈'), 'ko'))).toContain('적의 번개 저항 **-15~20%**');
   });
   it('네 저항 / 네 능력치는 한 줄, 클래스 전용 기술', () => {
-    expect(marked(fmt.uniqueOptions(unique('마라의 만화경'), 'ko'))).toEqual(expect.arrayContaining(['모든 기술 +2', '모든 저항 **+20~30**']));
+    expect(marked(fmt.uniqueOptions(unique('마라의 만화경'), 'ko'))).toEqual(expect.arrayContaining(['모든 기술 2', '모든 저항 **+20~30**']));
     const [rw] = searchRunewords(catalog, '죽숨');
     const opts = marked(fmt.runewordView(rw!, [], 'ko').options);
     expect(opts).toEqual(expect.arrayContaining(['모든 능력치 +30', '피해 **+350~400%** 증가', '적 처치 시 50% 확률로 20 레벨 맹독 확산 시전']));
-    expect(fmt.uniqueOptions(catalog.data.uniques!.find((u) => u.key === "Trang-Oul's Claws")!, 'ko').map((l) => l.text)).toContain('저주 +2 (강령술사 전용)');
+    expect(fmt.uniqueOptions(catalog.data.uniques!.find((u) => u.key === "Trang-Oul's Claws")!, 'ko').map((l) => l.text)).toContain('저주 2 (강령술사 전용)');
   });
   it('오라·충전·레벨 비례', () => {
     const [inf] = searchRunewords(catalog, '무한');
@@ -60,9 +60,9 @@ describe('game tooltip lines', () => {
   });
   it('무작위 기술: min~max 는 클래스·스킬 번호 범위, 레벨은 3 고정 (사용자 확인 2026-12-13)', () => {
     const line = (ko: string, mode: 'ko' | 'en', has: RegExp) => fmt.uniqueOptions(unique(ko), mode).find((l) => has.test(l.text))!;
-    expect(line('지옥불 횃불', 'ko', /무작위/)).toMatchObject({ text: '무작위 직업의 기술 레벨 +3', name: '무작위 직업의 기술 레벨' });
+    expect(line('지옥불 횃불', 'ko', /무작위/)).toMatchObject({ text: '무작위 직업의 기술 3', name: '무작위 직업의 기술 레벨' });
     expect(line('지옥불 횃불', 'en', /Random/).text).toBe("+3 to a Random Class' Skill Levels");
-    expect(line('오르무스의 장포', 'ko', /무작위/).text).toBe('+3 무작위 원소술사 기술 (원소술사 전용)');
+    expect(line('오르무스의 장포', 'ko', /무작위/).text).toBe('무작위 원소술사 기술 3 (원소술사 전용)');
     expect(line('오르무스의 장포', 'en', /random/).text).toBe('+3 to a random Sorceress Skill (Sorceress Only)');
     for (const u of ['지옥불 횃불', '오르무스의 장포']) expect(fmt.uniqueOptions(unique(u), 'ko').map((l) => l.text).join()).not.toMatch(/0~7|36~60/);
   });
@@ -121,7 +121,7 @@ describe('무작위 옵션 (다음 중 하나)', () => {
     expect(both[1]!.text).toBe('마법 기술 피해 +3~5%');
   });
   it('망령걸음: param 범위(21~23)의 세 기술 트리', () => {
-    expect(pick('망령걸음', 'ko').children!.map((l) => l.text)).toEqual(['악마', '기괴', '혼돈'].map((x) => `${x} 기술 +1 (악마술사 전용)`));
+    expect(pick('망령걸음', 'ko').children!.map((l) => l.text)).toEqual(['악마', '기괴', '혼돈'].map((x) => `${x} 기술 1 (악마술사 전용)`));
     expect(pick('망령걸음', 'en').children!.map((l) => l.text)).toEqual(['Demon', 'Eldritch', 'Chaos'].map((x) => `+1 to ${x} Skills (Warlock Only)`));
     expect(pick('망령걸음', 'both').children![0]!.full).toBe('+1 to Demon Skills (Warlock Only)');
   });
