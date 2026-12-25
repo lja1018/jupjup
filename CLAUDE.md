@@ -76,7 +76,7 @@ pnpm build:tauri # 줍줍.app (src-tauri/target/release/bundle/macos)
 pnpm build:web   # 웹 버전 (apps/desktop/dist-web, 주소가 /jupjup/ 아래). Tauri 가 쓰는 dist 와 따로
 pnpm build:raycast # apps/raycast/dist (설치된 개발용 확장은 건드리지 않음). 릴리스용 .rayext 는 pnpm --filter jupjup-raycast bundle
 pnpm test:rust   # src-tauri 단위 테스트
-pnpm test        # vitest (packages/*/src/**/*.test.ts)
+pnpm test        # vitest (packages/*/src, apps/raycast·desktop/src 의 *.test.ts)
 pnpm typecheck
 pnpm build
 pnpm --filter @jupjup/data build:data   # raw → game (패치 지정: -- 3.4.95032)
