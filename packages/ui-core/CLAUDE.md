@@ -32,7 +32,7 @@
 - `card-style.ts` = 카드 글자 색 CARD_COLOR · 아이템 그림 크기 imageSize()·에테리얼 투명도 ETHEREAL_OPACITY·저작권 안내 IMAGE_NOTICE · 글꼴 저작권 안내 FONT_NOTICE.
   - 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
 - `history-screen.ts` = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
-- `narrow.ts` = narrowByQuality() 등급을 안 쓴 검색어의 결과가 10묶음 이상이면(방패·투구) 등급으로 좁히는 줄 ('매직 방패 16줄', 고르면 검색어가 바뀜). Raycast 는 목록 맨 위, 데스크톱은 검색창 아래 버튼
+- `narrow.ts` = narrowResults() 등급을 안 쓴 검색어의 결과가 10묶음 이상이면(방패·투구) 좁히는 줄 ('매직 방패 16줄', 고르면 검색어가 바뀜). 설정 '많은 결과 좁히기' = 등급(기본)·종류('팔라딘 방패 18줄'). Raycast 는 목록 맨 위, 데스크톱은 검색창 아래 버튼
 - `rune-groups.ts` = withRuneGroups() 룬으로 찾은 묶음(룬의 무기·방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
 - `craft-recipes.ts` = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
 - `loot-filter-screen.ts` = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만
