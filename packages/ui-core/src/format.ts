@@ -595,7 +595,8 @@ export function createFormatter(catalog: Catalog) {
       const name = copyName(tooltip.socketsName(), mode);
       const n = range(rule.sockets.min, rule.sockets.max ?? rule.sockets.min);
       const count = rule.sockets.orNone ? `0/${n}` : n;
-      const base = { text, full: text, name, game: [mode === 'en' ? text : tooltip.socketsKo(count)], sockets: count };
+      // 카드에서도 게임 문구("홈 있음 (2)") 대신 짧게 "2소켓" (사용자 2026-12-24). 복사하는 이름은 정식 이름 그대로
+      const base = { text, full: text, name, game: [text], sockets: count };
       const socketSrc = check?.assignment?.[rule.wanted.length];
       const unmet = check?.socketsOk === false;
       if (check?.socketsVia === 'affix' && socketSrc) out.push({ ...base, unmet, via: sourceNames(socketSrc, mode), slots: sourceSlots(socketSrc) });

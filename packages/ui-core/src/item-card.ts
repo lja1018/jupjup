@@ -54,8 +54,20 @@ function noteTexts({ notes, extras, rooted }: CardSource): string[] {
   return out;
 }
 
+/** 라르주크로 뚫는 소켓은 이니셜(Larzuk)로 짧게 "2소켓(L)", 이름은 정확한 명칭에 (사용자 2026-12-24) */
+const byLarzuk = (c: ConditionLine) => !!c.sockets && !!c.slots?.includes('larzuk');
+const fullOf = (c: ConditionLine) => (byLarzuk(c) ? `라르주크: ${c.full}` : c.full);
 const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
-  c.game.map((text) => ({ text: `${text}${c.sockets && c.slots?.includes('larzuk') ? ' · 라르주크' : ''}`, tone, copy: c.name, full: c.full }));
+  c.game.map((text) => ({ text: `${text}${byLarzuk(c) ? '(L)' : ''}`, tone, copy: c.name, full: fullOf(c) }));
+
+/** 필수 줄. 에테와 소켓이 둘 다 필수면 게임 툴팁처럼 한 줄에: "무형 (수리 불가), 2소켓(L)" (사용자 2026-12-25) */
+function requiredLines(core: ConditionLine[]): CardLine[] {
+  const pair = [core.find((c) => c.kind === 'ethereal'), core.find((c) => c.sockets)].filter((c) => !!c);
+  if (pair.length < 2) return core.flatMap((c) => gameLines(c, 'required'));
+  const last = core.filter((c) => pair.includes(c)).at(-1);
+  const joined: CardLine = { text: pair.flatMap((c) => gameLines(c, 'required').map((l) => l.text)).join(', '), tone: 'required', copy: pair.map((c) => c.name).join(' + '), full: pair.map(fullOf).join(' + ') };
+  return core.flatMap((c) => (c === last ? [joined] : pair.includes(c) ? [] : gameLines(c, 'required')));
+}
 
 /** 카드 머리: 종류로 찾은 세트·유니크면 그 아이템 이름이 먼저, 아래에 베이스 */
 export interface CardHead {
@@ -88,13 +100,13 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
   const lines: CardLine[] = [
     // 아래에 고정 옵션도 파란 줄로 나오는 세트·유니크는 어느 쪽이 내 기준인지 제목으로 구분
     ...(core.length && src.item ? [{ text: '필수', tone: 'text' as const }] : []),
-    ...core.flatMap((c) => gameLines(c, 'required')),
+    ...requiredLines(core),
     ...(score?.parts ?? []).map((text): CardLine => ({ text, tone: 'preferred' })),
     ...(picksOne(src) ? [] : src.extras).flatMap((group): CardLine[] => {
       const tone = 'preferred';
       if (group.length === 1) return gameLines(group[0]!, tone).map((l) => ({ ...l, text: `${star(group[0]!.popular)}${l.text}` }));
       // 함께 있어야 하는 조합은 나누면 하나만 있어도 되는 것처럼 보여서 한 줄로
-      return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map((c) => c.full).join(' + ') }];
+      return [{ text: star(group.some((c) => c.popular)) + group.flatMap((c) => gameLines(c, tone).map((l) => l.text)).join(' + '), tone, copy: group.map((c) => c.name).join(' + '), full: group.map(fullOf).join(' + ') }];
     }),
   ];
   const criteria = [...lines.map(lineBlock), ...(picksOne(src) ? [conditionChoices(src.extras)] : [])];
