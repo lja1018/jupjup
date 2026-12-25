@@ -116,9 +116,9 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
       e.preventDefault();
       const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
       setPicked(next);
-      // 이름표를 누른 뒤라면 포커스도 따라간다 (Enter·Space 가 고른 이름표에)
+      // 이름표나 카드 안(이름 복사)에 있었다면 포커스도 따라간다 — 카드는 바뀌면서 포커스를 잃는다
       const tag = document.querySelectorAll<HTMLElement>('.name-tag')[next];
-      if (document.activeElement?.classList.contains('name-tag')) tag?.focus();
+      if (document.activeElement?.closest('.name-tag, .item-card')) tag?.focus();
       else tag?.scrollIntoView({ block: 'nearest' });
     };
     window.addEventListener('keydown', onKey);
@@ -166,7 +166,8 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
                 {/* 묶음이 하나면 검색어와 같은 말이라 제목을 두지 않는다 */}
                 {groups.length > 1 && <h3>{[group.header.title, group.header.subtitle].filter(Boolean).join(' ')}</h3>}
                 {lines.map((x) => (
-                  <button key={x.key} type="button" className="name-tag" style={{ color: x.color }} aria-pressed={x.index === current.index} title={x.tooltip} onClick={() => setPicked(x.index)}>
+                  // Tab 은 고른 이름표 하나만 거쳐 카드로 (이름표끼리는 ↑↓)
+                  <button key={x.key} type="button" className="name-tag" tabIndex={x.index === current.index ? 0 : -1} style={{ color: x.color }} aria-pressed={x.index === current.index} title={x.tooltip} onClick={() => setPicked(x.index)}>
                     {x.title}
                     {x.small && <small>{x.small}</small>}
                   </button>
