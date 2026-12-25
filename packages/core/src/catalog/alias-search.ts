@@ -123,7 +123,7 @@ function withTree(rule: Rule, param: number, use?: string): Rule {
 }
 
 /** 규칙이 이 은어의 조건을 요구하는지 (맞추는 법은 GlossaryTerm 의 match·quality·sockets) */
-function requiresTerm(catalog: Catalog, r: Rule, g: GlossaryTerm): boolean {
+export function requiresTerm(catalog: Catalog, r: Rule, g: GlossaryTerm): boolean {
   if (g.quality && !r.target.qualities?.includes(g.quality)) return false;
   if (g.sockets) {
     const { min, byType = {} } = g.sockets;
