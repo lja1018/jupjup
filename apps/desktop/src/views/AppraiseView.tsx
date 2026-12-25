@@ -1,5 +1,5 @@
 import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
-import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
+import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type NarrowBy, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
@@ -15,6 +15,8 @@ interface Props {
   rules: Rule[];
   /** 트레더리 판매 목록 조건 (상단 설정) */
   traderie: TraderieFilter;
+  /** 결과가 많을 때 좁히는 기준 (상단 설정) */
+  narrowBy: NarrowBy;
   /** 데스크톱 앱의 전역 단축키를 누를 때마다 바뀜 → 검색창에 포커스하고 검색어 전체 선택 (바로 새로 입력) */
   summoned?: number;
 }
@@ -57,10 +59,10 @@ function groupLines(g: ResultGroup): Line[] {
 }
 
 /** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). */
-export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
+export function AppraiseView({ mode, rules, traderie, narrowBy, summoned = 0 }: Props) {
   const [query, setQuery] = useState(() => readUrlParam('q'));
   const [picked, setPicked] = useState(0);
-  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie }), [query, rules, mode, traderie]);
+  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie, narrowBy }), [query, rules, mode, traderie, narrowBy]);
 
   // 묶음 순서는 ui-core 가 정한다. 이름표 번호는 묶음을 넘어 이어진다 (↑↓)
   const groups = useMemo(() => {
@@ -158,7 +160,7 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
           ))}
         </div>
       )}
-      {/* 결과가 너무 많을 때 등급으로 좁히기. 첫 이름표 선택과 ↑↓ 는 그대로 */}
+      {/* 결과가 너무 많을 때 좁히기 (등급·종류는 설정). 첫 이름표 선택과 ↑↓ 는 그대로 */}
       {screen.narrow && (
         <div className="narrow" role="group" aria-label={screen.narrow.title}>
           {screen.narrow.options.map(({ action, count }) => (

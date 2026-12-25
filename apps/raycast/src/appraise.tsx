@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
 import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseNarrowBy, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
@@ -24,6 +24,7 @@ interface Prefs {
   displayMode?: DisplayMode;
   traderieLadder?: string;
   traderieMode?: string;
+  narrowBy?: string;
 }
 
 /** 결과를 실제로 썼을 때 (최근 검색에 바로 남긴다) */
@@ -115,6 +116,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
     const { traderieLadder: ladder, traderieMode: mode } = getPreferenceValues<Prefs>();
     return parseTraderieFilter({ ladder, mode });
   }, []);
+  const narrowBy = useMemo(() => parseNarrowBy(getPreferenceValues<Prefs>().narrowBy), []);
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
 
@@ -124,7 +126,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
       .catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
   }, []);
 
-  const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode, traderie }) : undefined), [data, text, mode, traderie]);
+  const screen = useMemo(() => (data ? appraiseScreen(catalog, { query: text, rules: data.rules, notes: data.notes, mode, traderie, narrowBy }) : undefined), [data, text, mode, traderie, narrowBy]);
 
   const suggestions = screen?.empty?.suggestions ?? [];
   const { searchProps, replaceText } = useCommitHangul(text, setText, { ready: !!screen?.groups.length || suggestions.length > 0 });
@@ -173,7 +175,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
         </List.Section>
       )}
       {screen?.empty && !suggestions.length && !past.length && <List.EmptyView icon={Icon.MagnifyingGlass} title={screen.empty.title} {...(screen.empty.description ? { description: screen.empty.description } : {})} actions={actions([], resultMenu)} />}
-      {/* 결과가 너무 많으면 등급으로 좁히는 줄부터 */}
+      {/* 결과가 너무 많으면 좁히는 줄부터 (등급·종류는 설정) */}
       {screen?.narrow && (
         <List.Section title={screen.narrow.title}>
           {screen.narrow.options.map(({ action, count, card }) => (
