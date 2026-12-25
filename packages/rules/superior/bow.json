@@ -5,7 +5,7 @@
     "wanted": [{ "stat": "item_maxdamage_percent", "min": 15, "best": 15 }],
     "sockets": { "min": 4, "max": 4 },
     "tier": "S",
-    "use": "신뢰",
+    "use": "신뢰 · 신뢰마",
     "patch": "3.4.95032"
   }
 ]
