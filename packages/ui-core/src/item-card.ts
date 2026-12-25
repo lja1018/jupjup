@@ -211,18 +211,17 @@ type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));
 /** 대상 베이스 수 "(2종)" */
 export const baseCount = (bases: string[]) => `(${bases.length}종)`;
-/** 이름 (· 용도) → 정보 한 줄 → 덧붙임. 정보 줄에는 베이스·방어력·요구 레벨을 함께 쓴다 — 하나씩 줄을 쓰면 읽기 어렵다 (사용자 2026-12-24) */
+/** 이름 (Lv · 용도) → 정보 한 줄 → 덧붙임. 정보 줄에는 베이스·방어력을 함께 쓴다 — 하나씩 줄을 쓰면 읽기 어렵다 (사용자 2026-12-24). 요구 레벨은 이름 옆에 — 정보 줄이 대개 더 길다 (사용자 2026-12-25) */
 function headLines({ names, bases, use, base, level, defense, defenses = [], details = [] }: CardHead): CardLine[] {
   const info = joinSpans([
     ...(base ? [{ text: base.text, tone: 'hint' as const }] : []),
     ...(defense ? [{ text: defense.text, tone: defense.tone }] : []),
-    ...(level === undefined ? [] : [{ text: `Lv${level}`, tone: 'hint' as const }]),
   ]);
   const text = info.map((x) => x.text).join('');
   return [
     ...names.map((x, i): CardLine => {
       const line: CardLine = { tone: 'name', ...x };
-      const after = i ? [] : [...(bases ? [{ text: ` ${baseCount(bases)}`, tone: 'hint' as const }] : []), ...(use ? [{ text: ` · ${use}`, tone: 'text' as const }] : [])];
+      const after = i ? [] : [...(level === undefined ? [] : [{ text: ` Lv${level}`, tone: 'hint' as const }]), ...(bases ? [{ text: ` ${baseCount(bases)}`, tone: 'hint' as const }] : []), ...(use ? [{ text: ` · ${use}`, tone: 'text' as const }] : [])];
       return after.length ? { ...line, text: x.text + after.map((a) => a.text).join(''), spans: [{ text: x.text, tone: line.tone }, ...after] } : line;
     }),
     ...(info.length ? [{ text, tone: info[0]!.tone, ...(base?.copy ? { copy: base.copy } : {}), ...(defense?.full ? { full: defense.full } : {}), ...(info.length > 1 ? { spans: info } : {}) }] : []),

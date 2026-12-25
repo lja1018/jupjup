@@ -1,5 +1,5 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { DEFENSE_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, parseDisplayMode, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, NARROW_SETTING, type NarrowBy, parseDisplayMode, parseNarrowBy, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { useEffect, useState } from 'react';
@@ -59,12 +59,23 @@ function loadTraderie(): TraderieFilter {
   }
 }
 
+const NARROW_KEY = 'jupjup.narrowBy';
+
+function loadNarrowBy(): NarrowBy {
+  try {
+    return parseNarrowBy(localStorage.getItem(NARROW_KEY));
+  } catch {
+    return parseNarrowBy(null); // 저장소 사용 불가
+  }
+}
+
 export function App() {
   const [baseMode, setBaseMode] = useState<DisplayMode>(loadMode);
   /** 언어 전환 버튼을 누르고 있는 동안의 반대 언어 */
   const [heldMode, setHeldMode] = useState<DisplayMode | null>(null);
   const mode = heldMode ?? baseMode;
   const [traderie, setTraderie] = useState<TraderieFilter>(loadTraderie);
+  const [narrowBy, setNarrowBy] = useState<NarrowBy>(loadNarrowBy);
   const update = useUpdate();
   const [tab, setTab] = useState<Tab>(loadTab);
   const [rules, setRules] = useState<Rule[] | null>(null);
@@ -103,6 +114,14 @@ export function App() {
       /* 무시 */
     }
   }, [traderie]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(NARROW_KEY, narrowBy);
+    } catch {
+      /* 무시 */
+    }
+  }, [narrowBy]);
 
   // 주소에 탭 (감정은 생략)
   useEffect(() => writeUrlParam('tab', tab === 'appraise' ? '' : tab), [tab]);
@@ -154,6 +173,14 @@ export function App() {
               </label>
             ))}
             <label className="setting">
+              <span className="meta">{NARROW_SETTING.title}</span>
+              <select value={narrowBy} onChange={(e) => setNarrowBy(parseNarrowBy(e.target.value))}>
+                {NARROW_SETTING.options.map((o) => (
+                  <option key={o.value} value={o.value}>{o.title}</option>
+                ))}
+              </select>
+            </label>
+            <label className="setting">
               <span className="meta">{LANGUAGE_SETTING}</span>
               <select value={baseMode} onChange={(e) => setBaseMode(parseDisplayMode(e.target.value, baseMode))}>
                 {LANGUAGE_OPTIONS.map((o) => (
@@ -177,7 +204,7 @@ export function App() {
       {rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
-        <AppraiseView mode={mode} rules={rules} traderie={traderie} summoned={summoned} />
+        <AppraiseView mode={mode} rules={rules} traderie={traderie} narrowBy={narrowBy} summoned={summoned} />
       ) : tab === 'filter' ? (
         <LootFilterView mode={mode} rules={rules} />
       ) : tab === 'gamble' ? (

@@ -13,7 +13,7 @@
 - `tooltip.ts` = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
 - `appraise-screen.ts` = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음. 룬워드 카드의 뼈대 = 조건이 같은 베이스끼리 묶어 등급별 필수만 (sameBases()), 선호·메모는 아이템 카드에서).
   - 규칙 편집기는 데스크톱 전용이라 추상화 안 함
-- `item-card.ts` = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 그림 + 그 오른쪽에 이름·정보 한 줄(베이스 · 방어 · Lv, 베이스로 찾은 방어구 = 베이스 방어력) → 필수 → 선호 → 고정 옵션 → 세트 보너스(작은 글자) → 참고 메모, 게임 문구로 한 줄씩. '다음 중 하나' 후보만은 은어로 이어 씀 — 파괴참·무작위 옵션 유니크의 묶음도)
+- `item-card.ts` = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 그림 + 그 오른쪽에 이름 Lv · 정보 한 줄(베이스 · 방어, 베이스로 찾은 방어구 = 베이스 방어력) → 필수 → 선호 → 고정 옵션 → 세트 보너스(작은 글자) → 참고 메모, 게임 문구로 한 줄씩. '다음 중 하나' 후보만은 은어로 이어 씀 — 파괴참·무작위 옵션 유니크의 묶음도)
   - compareCard() 용도가 여럿일 때의 '전체 비교' 표 (매직에서 접두를 여러 용도가 함께 쓰면 접두별 묶음: 접두 제목 → 나머지 조건 | 용도).
   - 조건 하나만 다르고 용도·선호·메모가 같은 규칙 묶음은 appraise-screen 의 mergeFamilies() 가 'A 또는 B' 한 묶음으로 (목록·카드·비교표 공통).
   - 같은 메모 문장은 카드·상세에 한 번만 (띄어쓰기·끝 마침표만 다른 것도 같은 문장, noteKey()). 종류 공통 메모(notes.json)에 있으면 규칙·옵션·조합 메모에서 뺀다
@@ -32,6 +32,7 @@
 - `card-style.ts` = 카드 글자 색 CARD_COLOR · 아이템 그림 크기 imageSize()·에테리얼 투명도 ETHEREAL_OPACITY·저작권 안내 IMAGE_NOTICE · 글꼴 저작권 안내 FONT_NOTICE.
   - 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
 - `history-screen.ts` = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
+- `narrow.ts` = narrowResults() 등급을 안 쓴 검색어의 결과가 10묶음 이상이면(방패·투구) 좁히는 줄 ('매직 방패 16줄', 고르면 검색어가 바뀜). 설정 '많은 결과 좁히기' = 등급(기본)·종류('팔라딘 방패 18줄'). Raycast 는 목록 맨 위, 데스크톱은 검색창 아래 버튼
 - `rune-groups.ts` = withRuneGroups() 룬으로 찾은 묶음(룬의 무기·방어구 옵션 + 룬워드 목록)을 감정 결과에 더함. 한 글자·초성은 룬 줄만 앞, 룬워드 목록은 맨 뒤
 - `craft-recipes.ts` = craftRecipeGroup() 크래프트 조합법 (재료·가능한 베이스·고정 옵션, 가치 표시 없음). 검색은 core 의 searchCraftRecipes()
 - `loot-filter-screen.ts` = lootFilterScreen() 전리품 필터 설문 (시작 → 그대로 쓸지 → 유형별 질문). 선택지마다 다음 상태·복사할 글자를 담고, 플러그인은 그리기·복사·저장만

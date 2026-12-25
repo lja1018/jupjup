@@ -51,6 +51,7 @@ import { ITEM_NAME_MISSING, termEmpty } from './term-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
+import { narrowResults, type NarrowBy } from './narrow';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
 import { combine, comboFamilies, looseCombos, sameUse, useOf } from './same-use';
@@ -69,6 +70,8 @@ export interface AppraiseInput {
   search?: AppraiseSearch;
   /** 트레더리 판매 목록 조건 (설정, 없으면 전체) */
   traderie?: TraderieFilter;
+  /** 결과가 너무 많을 때 좁히는 기준 (설정, 없으면 등급). false = 좁히는 줄 없이 */
+  narrowBy?: NarrowBy | false;
 }
 
 const withoutMark = <T extends { marked?: unknown }>({ marked: _, ...rest }: T) => rest;
@@ -111,7 +114,7 @@ function itemNameMissing(query: string): EmptyState | undefined {
 
 /** 감정 화면: 키워드 → 룬워드 + 아이템 × 등급별 규칙 묶음 + 크래프트 조합법 */
 export function appraiseScreen(catalog: Catalog, input: AppraiseInput): AppraiseScreen {
-  const { query, rules, notes, mode, traderie = DEFAULT_TRADERIE_FILTER } = input;
+  const { query, rules, notes, mode, traderie = DEFAULT_TRADERIE_FILTER, narrowBy = 'quality' } = input;
   if (isBlankQuery(query)) {
     return { query, groups: [], empty: { title: '등급 + 아이템을 입력하세요', description: '예: 매직 모너크 · 레어 반지 · 노멀 에테 콜로서스 블레이드 · 유니크 장갑 · 블러드 벨트 · 상악벨트' } };
   }
@@ -148,7 +151,10 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
             : anyKnown()
               ? { title: NO_OPTIONS, description: ['이 아이템은 어떤 등급에서도 규칙에 걸리지 않습니다', ...onlyBaseDefense()].join(' · ') }
               : (inSubtypes(quick.items) ?? { title: quick.items.slice(0, 3).map((i) => t(i.label, mode)).join(' · '), description: [UNREGISTERED, ...onlyBaseDefense()].join(' · ') });
-  return { query, groups, ...(empty ? { empty } : {}) };
+  const narrow = !narrowBy || quick.query.quality
+    ? undefined
+    : narrowResults(narrowBy, query, quick.query.ethereal, groups, quick.groups, (q) => appraiseScreen(catalog, { query: q, rules, notes, mode, traderie, narrowBy: false }));
+  return { query, ...(narrow ? { narrow } : {}), groups, ...(empty ? { empty } : {}) };
 
   /** 옵션 은어면 "찾는 아이템이 없습니다" 대신 그 뜻 */
   function knownTerm(): EmptyState | undefined {

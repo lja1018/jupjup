@@ -205,8 +205,16 @@ export interface ResultGroup {
   actions: Action[];
 }
 
+/** 넓은 검색어를 좁히는 줄들 (narrow.ts). 고르면 검색어를 바꾼다 */
+export interface Narrow {
+  title: string;
+  options: { action: SearchAction; /** 고르면 나올 줄 수 "16줄" */ count: string; /** 고르면 나올 묶음들 (상세 칸이 있는 플러그인) */ card: Card }[];
+}
+
 export interface AppraiseScreen {
   query: string;
+  /** 결과가 너무 많을 때만 (등급을 안 쓴 '방패'·'투구'). groups 보다 앞에 그린다 */
+  narrow?: Narrow;
   /** 룬워드(이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 맨 뒤 — 예외는 appraise-screen 의 startsRuneword) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 아이템 앞, 아니면 아이템 뒤.
    * 룬으로 찾았으면 룬 → 그 룬이 들어가는 룬워드가 그보다 앞 (한 글자·초성은 룬만 앞, 룬워드 목록은 맨 뒤) — 이 순서대로 그린다 */
   groups: ResultGroup[];

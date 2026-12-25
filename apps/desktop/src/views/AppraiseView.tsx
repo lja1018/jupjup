@@ -1,5 +1,5 @@
 import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
-import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
+import { appraiseScreen, CARD_COLOR, favoriteToggle, historySections, type Action, type Card, type NarrowBy, type ResultGroup, type TraderieFilter } from '@jupjup/ui-core';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
@@ -15,6 +15,8 @@ interface Props {
   rules: Rule[];
   /** 트레더리 판매 목록 조건 (상단 설정) */
   traderie: TraderieFilter;
+  /** 결과가 많을 때 좁히는 기준 (상단 설정) */
+  narrowBy: NarrowBy;
   /** 데스크톱 앱의 전역 단축키를 누를 때마다 바뀜 → 검색창에 포커스하고 검색어 전체 선택 (바로 새로 입력) */
   summoned?: number;
 }
@@ -56,11 +58,11 @@ function groupLines(g: ResultGroup): Line[] {
   ];
 }
 
-/** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). 게임 화면처럼 테마와 상관없이 어둡다 */
-export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
+/** 감정: 검색어 한 줄 → 결과 목록 + 고른 줄의 상세 (Raycast 와 같은 구성, 내용은 ui-core appraiseScreen). */
+export function AppraiseView({ mode, rules, traderie, narrowBy, summoned = 0 }: Props) {
   const [query, setQuery] = useState(() => readUrlParam('q'));
   const [picked, setPicked] = useState(0);
-  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie }), [query, rules, mode, traderie]);
+  const screen = useMemo(() => appraiseScreen(catalog, { query, rules, notes: NOTES, mode, traderie, narrowBy }), [query, rules, mode, traderie, narrowBy]);
 
   // 묶음 순서는 ui-core 가 정한다. 이름표 번호는 묶음을 넘어 이어진다 (↑↓)
   const groups = useMemo(() => {
@@ -116,9 +118,9 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
       e.preventDefault();
       const next = Math.min(Math.max(current.index + step, 0), lines.length - 1);
       setPicked(next);
-      // 이름표를 누른 뒤라면 포커스도 따라간다 (Enter·Space 가 고른 이름표에)
+      // 이름표나 카드 안(이름 복사)에 있었다면 포커스도 따라간다 — 카드는 바뀌면서 포커스를 잃는다
       const tag = document.querySelectorAll<HTMLElement>('.name-tag')[next];
-      if (document.activeElement?.classList.contains('name-tag')) tag?.focus();
+      if (document.activeElement?.closest('.name-tag, .item-card')) tag?.focus();
       else tag?.scrollIntoView({ block: 'nearest' });
     };
     window.addEventListener('keydown', onKey);
@@ -158,6 +160,23 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
           ))}
         </div>
       )}
+      {/* 결과가 너무 많을 때 좁히기 (등급·종류는 설정). 첫 이름표 선택과 ↑↓ 는 그대로 */}
+      {screen.narrow && (
+        <div className="narrow" role="group" aria-label={screen.narrow.title}>
+          {screen.narrow.options.map(({ action, count }) => (
+            <button
+              key={action.payload}
+              type="button"
+              onClick={() => {
+                search(action.payload);
+                input.current?.focus();
+              }}
+            >
+              {action.label} <small>{count}</small>
+            </button>
+          ))}
+        </div>
+      )}
       {current && (
         <div className="results">
           <nav aria-label="결과">
@@ -166,7 +185,8 @@ export function AppraiseView({ mode, rules, traderie, summoned = 0 }: Props) {
                 {/* 묶음이 하나면 검색어와 같은 말이라 제목을 두지 않는다 */}
                 {groups.length > 1 && <h3>{[group.header.title, group.header.subtitle].filter(Boolean).join(' ')}</h3>}
                 {lines.map((x) => (
-                  <button key={x.key} type="button" className="name-tag" style={{ color: x.color }} aria-pressed={x.index === current.index} title={x.tooltip} onClick={() => setPicked(x.index)}>
+                  // Tab 은 고른 이름표 하나만 거쳐 카드로 (이름표끼리는 ↑↓)
+                  <button key={x.key} type="button" className="name-tag" tabIndex={x.index === current.index ? 0 : -1} style={{ color: x.color }} aria-pressed={x.index === current.index} title={x.tooltip} onClick={() => setPicked(x.index)}>
                     {x.title}
                     {x.small && <small>{x.small}</small>}
                   </button>

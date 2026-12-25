@@ -4,7 +4,7 @@ import { QUALITY_COLOR } from '@jupjup/ui-core';
 export function QualityBadge({ quality, text }: { quality: string; text: string }) {
   const c = QUALITY_COLOR[quality];
   return (
-    <span className="slot quality" style={c ? ({ '--q-light': c.light, '--q-dark': c.dark } as React.CSSProperties) : undefined}>
+    <span className="slot quality" style={c ? ({ '--q-dark': c.dark } as React.CSSProperties) : undefined}>
       {text}
     </span>
   );

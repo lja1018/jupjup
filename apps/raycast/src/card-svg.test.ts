@@ -2,7 +2,7 @@ import type { Card, CardLine } from '@jupjup/ui-core';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { cardSvg, readFont, svgDataUri } from './card-svg';
+import { cardSvg, readFont, svgDataUri, VISIBLE_HEIGHT } from './card-svg';
 
 const file = readFileSync(new URL('../../../packages/ui-core/fonts/Maplestory OTF Light.otf', import.meta.url));
 const font = readFont(file);
@@ -33,6 +33,18 @@ it('고르는 묶음의 조합은 하나에 한 줄씩, 길면 상자 안에서 
   expect(heightOf(card('가', '나')) - heightOf(card('가'))).toBe(24);
   expect(heightOf(card('덫 3 + 번개 파수기 3 + '.repeat(4)))).toBeGreaterThan(heightOf(card('덫 3')));
   expect(cardSvg(font, card('덫 3 + 번개 파수기 3 + '.repeat(4)), 432).svg).toContain("viewBox='0 0 432 ");
+});
+
+it('화면을 넘는 카드만 작은 글자로, 내용은 그대로', () => {
+  const card = (n: number): Card => ({ blocks: Array.from({ length: n }, () => line('힘 15')) });
+  const sizes = (c: Card) => new Set([...cardSvg(font, c, 432).svg.matchAll(/scale\(([\d.]+)\)/g)].map((m) => Math.round(Number(m[1]) * font.unitsPerEm)));
+  const chars = (c: Card) => cardSvg(font, c, 432).svg.match(/<use /g)!.length;
+  // 한 줄 24 → 14줄까지 보통 크기
+  expect(heightOf(card(14))).toBeLessThanOrEqual(VISIBLE_HEIGHT);
+  expect(sizes(card(14))).toEqual(new Set([18]));
+  expect(sizes(card(15))).toEqual(new Set([16]));
+  expect(heightOf(card(20)) - heightOf(card(19))).toBe(20);
+  expect(chars(card(20))).toBe(chars(card(1)) * 20);
 });
 
 it('글꼴에 없는 글자는 대체 글꼴로', () => {
