@@ -7,7 +7,7 @@ import { noteKey, noteTexts, type CardSource } from './item-card';
  * 일부 조합에만 해당하는 선호·메모에는 어느 조합 것인지 붙인다.
  */
 
-/** 규칙 묶음 하나의 줄 (format.ts familyLines()) */
+/** 규칙 묶음 하나의 줄 (rule-lines.ts familyLines()) */
 export interface FamilyLines {
   core: ConditionLine[];
   extras: ConditionLine[][];

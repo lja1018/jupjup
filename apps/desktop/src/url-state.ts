@@ -22,3 +22,9 @@ export function writeUrlParam(key: 'q' | 'tab', value: string): void {
     /* 너무 자주 바꾸면 막는 브라우저(Safari)·주소를 못 바꾸는 환경 — 주소만 안 바뀜 */
   }
 }
+
+/** 처음 화면으로 (검색어·탭 모두 지움) */
+export function clearUrlState(): void {
+  writeUrlParam('q', '');
+  writeUrlParam('tab', '');
+}

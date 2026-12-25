@@ -18,12 +18,12 @@ const PART_FALLBACK: Record<PartKey, { ko: string; en: string }> = { weapon: { k
 export function withRuneGroups(catalog: Catalog, found: RuneSearchResult, others: ResultGroup[], runeword: (rw: RunewordRecord) => ResultItem, mode: DisplayMode): ResultGroup[] {
   const tooltip = createTooltip(catalog);
   const records = [...new Map(found.words.flat().map((r) => [r.code, r])).values()];
-  const runes: ResultGroup = { key: 'runes', kind: 'runes', header: { title: '룬', tags: [] }, items: records.map(runeItem), sections: [], actions: [] };
+  const runes: ResultGroup = { key: 'runes', kind: 'runes', header: { title: '룬' }, items: records.map(runeItem), sections: [], actions: [] };
   const names = found.words.map((rs) => rs.map((r) => t(runeName(catalog, r.code), mode === 'both' ? 'ko' : mode)).join('·')).join(' + ');
   const runewords: ResultGroup = {
     key: 'rune-runewords',
     kind: 'runewords',
-    header: { title: `${names} 룬이 들어가는 룬워드`, subtitle: `${found.runewords.length}개`, tags: [] },
+    header: { title: `${names} 룬이 들어가는 룬워드`, subtitle: `${found.runewords.length}개` },
     items: found.runewords.map(runeword),
     sections: [],
     ...(found.runewords.length ? {} : { empty: noRunewords() }),

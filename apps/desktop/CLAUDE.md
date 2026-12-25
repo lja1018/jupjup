@@ -6,11 +6,13 @@
 - Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules)
   - `views/AppraiseView.tsx` = 검색창 + 이름표 목록 | 고른 이름표의 카드 (Raycast 와 같은 구성, 데스크톱 전용 정보는 두지 않음)
   - `views/CardView.tsx` = 카드 → HTML (누르면 이름 복사)
+  - `ErrorBoundary.tsx` = 그리다 오류가 나면 안내와 다시 시도 (주소의 검색어·탭을 지우고 처음부터)
   - `store/` = 개발은 개발 서버·빌드는 번들된 규칙
   - `update/` = 업데이트 구현·알림 줄
   - `keyboard.ts` = 검색창 밖에서도 방향키 이동 (↑↓ 만: 감정 = 이름표·빈 화면 최근 검색, 다른 화면 = useArrowFocus)
   - `Copyable.tsx` = 눌러서 이름 복사 (마우스 클릭, 키보드는 Tab → Enter·Space). Tab 은 고른 이름표 하나만 거쳐 카드로 간다
   - `url-state.ts` = 주소의 ?q=검색어&tab=탭 (replaceState)
+  - 테스트는 브라우저 흉내 없이: 순수 함수는 필요한 전역만 `vi.stubGlobal`, 화면은 `react-dom/server`
 
 ## src-tauri
 

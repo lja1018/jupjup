@@ -495,3 +495,4 @@ export function createTooltip(catalog: Catalog) {
 
   return { lines, optionLines, conditionText, allResistancesText, socketsEn, defenseEn, etherealEn, allResistancesName, socketsName, etherealName, etherealText, defenseName };
 }
+export type Tooltip = ReturnType<typeof createTooltip>;

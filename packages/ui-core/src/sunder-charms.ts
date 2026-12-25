@@ -10,7 +10,7 @@ import { traderieActions, type TraderieFilter } from './traderie';
 export function sunderCharmGroup(catalog: Catalog, { charms, only }: SunderSearchResult, mode: DisplayMode, traderie: TraderieFilter): ResultGroup {
   const tooltip = createTooltip(catalog);
   const items = charms.flatMap((c) => [...(only === 'latent' ? [] : [renewedItem(c)]), ...(only === 'renewed' ? [] : [charmItem(c.recipe.input, c.latent, c.latent)])]);
-  return { key: 'sunders', kind: 'crafts', header: { title: '파괴참', tags: [] }, items, sections: [], actions: [] };
+  return { key: 'sunders', kind: 'crafts', header: { title: '파괴참' }, items, sections: [], actions: [] };
 
   /** 새로워진 쪽은 드랍되지 않아 그림 연결이 없다. 둘 다 거대 부적 모습이라 그림은 늘 잠복하는 쪽(latent) 것으로 */
   function charmItem(key: string, u: UniqueItemRecord, latent: UniqueItemRecord, materials?: Section): ResultItem {

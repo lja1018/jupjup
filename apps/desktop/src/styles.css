@@ -115,6 +115,10 @@ main.gamble { padding: 16px 20px 0; }
 .copy-notice { position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 10; }
 .copy-notice > div { max-width: 80vw; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
 
+/* 화면을 그리다 오류가 났을 때 */
+.error-screen { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+.error-screen pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+
 /* 새 버전 알림 줄 */
 .update-banner { display: flex; align-items: center; gap: 10px; padding: 8px 20px; border-bottom: 1px solid var(--line); background: var(--accent-bg); }
 .update-banner.error { background: var(--err-bg); }

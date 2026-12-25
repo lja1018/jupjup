@@ -6,27 +6,42 @@
 
 ## 구조
 
-- `format.ts` = 표시 문구 (createFormatter: 조건 문구·은어·슬롯 줄 제목·룬워드/유니크 표시)
+- `format.ts` = 표시 문구 createFormatter(). 아래 파일을 이어 붙이고, 이름·줄 모양을 다시 내보낸다 (다른 파일은 `./format` 에서 가져오면 됨)
+  - `labels.ts` = 등급·크래프트·색·베이스 등급 이름, t()·copyName()
+  - `condition-line.ts` = 조건 한 줄의 모양 ConditionLine, 출처 종류별 줄 slotRows(), 수치만 높은 조합 isStricter()
+  - `format-stats.ts` = 옵션 수치·독 피해·정식 옵션명
+  - `format-condition.ts` = 규칙 조건 하나의 문구 (은어·정확한 명칭·게임 문구, 에테·소켓·방어)
+  - `rule-lines.ts` = 규칙·규칙 묶음 → 조건 줄 (ruleConditions()·familyLines())
+  - `runeword-view.ts` = 룬워드 표시 데이터와 뼈대
+  - `unique-options.ts` = 세트·유니크 옵션 줄(markedOptions())·세트 보너스
 - `language.ts` = 기본 언어 선택지·언어 전환 문구 (데스크톱 = 누르는 동안, Raycast = ⌘L 토글)
 - `copy.ts` = 아이템 이름·옵션을 누르면 복사 (Tag.copy·Row.copy = 은어·수치가 아닌 게임의 정식 이름, 화면 언어 하나. 옵션명은 core officialStatLabel()). 플러그인은 클립보드·알림만
 - `layout.ts` = 레이아웃 타입 (AppraiseScreen → ResultGroup → ResultItem → Section/Row/Tag). 색은 의미(Tone), 동작은 의도(Action)
 - `tooltip.ts` = 고정 옵션 아이템(세트·유니크·룬워드) 옵션 → 게임 툴팁 문구 (템플릿 + 묶음·정렬, 굴림 범위는 Tone 'variable' 조각)
-- `appraise-screen.ts` = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음. 룬워드 카드의 뼈대 = 조건이 같은 베이스끼리 묶어 등급별 필수만 (sameBases()), 선호·메모는 아이템 카드에서).
+- `appraise-screen.ts` = appraiseScreen() 감정 화면 생성 (룬워드 + 아이템×등급별 규칙 묶음). 묶음 순서만 정하고 내용은 아래 파일에서. 함께 쓰는 값은 `screen-context.ts` 의 ScreenContext 하나로 넘긴다
+  - `item-group.ts` = 아이템×등급 묶음 하나
+  - `rule-groups.ts` = 규칙 묶음끼리 합치기 (mergeFamilies()·combineUses())
+  - `rule-cards.ts` = 규칙 묶음 → 결과 한 줄 (familyItem()·comboItem())
+  - `item-parts.ts` = 그림·에테 여부·대상 베이스(targetBases())·세트·유니크 이름 줄과 옵션 섹션
+  - `defense-lines.ts` = 방어력: 카드 머리(defenseHead())·룬워드 완성 방어력·최종 방어표
+  - `runeword-item.ts` = 룬워드 한 줄. 뼈대 = 조건이 같은 베이스끼리 묶어 등급별 필수만 (sameBases()), 선호·메모는 아이템 카드에서
+  - `screen-empty.ts` = 결과가 없을 때의 안내
+  - `note-lines.ts` = 메모를 문장·항목으로 나누기
   - 규칙 편집기는 데스크톱 전용이라 추상화 안 함
 - `item-card.ts` = 감정 결과의 카드 (ResultItem.card·EmptyState.card: 그림 + 그 오른쪽에 이름 Lv · 정보 한 줄(베이스 · 방어, 베이스로 찾은 방어구 = 베이스 방어력) → 필수 → 선호 → 고정 옵션 → 세트 보너스(작은 글자) → 참고 메모, 게임 문구로 한 줄씩. '다음 중 하나' 후보만은 은어로 이어 씀 — 파괴참·무작위 옵션 유니크의 묶음도)
   - compareCard() 용도가 여럿일 때의 '전체 비교' 표 (매직에서 접두를 여러 용도가 함께 쓰면 접두별 묶음: 접두 제목 → 나머지 조건 | 용도).
-  - 조건 하나만 다르고 용도·선호·메모가 같은 규칙 묶음은 appraise-screen 의 mergeFamilies() 가 'A 또는 B' 한 묶음으로 (목록·카드·비교표 공통).
+  - 조건 하나만 다르고 용도·선호·메모가 같은 규칙 묶음은 rule-groups 의 mergeFamilies() 가 'A 또는 B' 한 묶음으로 (목록·카드·비교표 공통).
   - 같은 메모 문장은 카드·상세에 한 번만 (띄어쓰기·끝 마침표만 다른 것도 같은 문장, noteKey()). 종류 공통 메모(notes.json)에 있으면 규칙·옵션·조합 메모에서 뺀다
-  - 종류로 묶인 규칙이 정해진 베이스만 되면 이름 옆에 '(2종)', 참고 맨 앞에 '베이스: …' 나열 (appraise-screen 의 targetBases()). 규칙마다 베이스가 다르면 쓰지 않음
+  - 종류로 묶인 규칙이 정해진 베이스만 되면 이름 옆에 '(2종)', 참고 맨 앞에 '베이스: …' 나열 (item-parts 의 targetBases()). 규칙마다 베이스가 다르면 쓰지 않음
   - '이상' 표기는 3↑ (tooltip.ts AT_LEAST).
   - 기술 레벨은 한글에서 '레벨'·+ 없이 이름 뒤에 수치만 ('암살자 기술 2', '순간이동 1'. tooltip.ts skillLevelLine()). 영어와 기술이 아닌 옵션은 게임 문구의 + 그대로
   - 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark).
-  - 세트·유니크 하나의 카드는 필수·선호를 따로 쓰지 않고 같은 옵션 줄·방어력에 '(45↑)'·'(선호 70↑)' 로 표시 (format.ts markedOptions(), 합칠 수 없는 기준만 옵션 뒤에), 룬워드 + 베이스 검색은 완성 방어력 (룬워드 카드 = 표, 베이스 카드 = 한 줄)
-  - 업글할 수 있는 방어구(노멀·익셉셔널의 세트·유니크·레어)는 그림 옆에 원래·업글마다 방어력 한 줄 ("방어 24~25 · 에테 31~33", appraise-screen 의 defenseHead())
+  - 세트·유니크 하나의 카드는 필수·선호를 따로 쓰지 않고 같은 옵션 줄·방어력에 '(45↑)'·'(선호 70↑)' 로 표시 (unique-options.ts markedOptions(), 합칠 수 없는 기준만 옵션 뒤에), 룬워드 + 베이스 검색은 완성 방어력 (룬워드 카드 = 표, 베이스 카드 = 한 줄)
+  - 업글할 수 있는 방어구(노멀·익셉셔널의 세트·유니크·레어)는 그림 옆에 원래·업글마다 방어력 한 줄 ("방어 24~25 · 에테 31~33", defense-lines 의 defenseHead())
 - `term-empty.ts` = termEmpty() 결과가 0건인 옵션 은어의 뜻 안내 ('뎀감 = …'). 아이템과 함께 써야 하는 용어(소환·솟)는 검색 예를 붙임
-- `same-use.ts` = 용도가 같은 규칙 묶음을 카드 한 장으로 (appraise-screen 의 combineUses()·comboItem(), 목록·카드·비교표 공통). 공통 필수·선호·메모는 한 번, 다른 필수는 '다음 중 하나' 에 조합마다 한 줄, 일부 조합의 선호·메모에는 조합 이름.
+- `same-use.ts` = 용도가 같은 규칙 묶음을 카드 한 장으로 (rule-groups 의 combineUses()·rule-cards 의 comboItem(), 목록·카드·비교표 공통). 공통 필수·선호·메모는 한 번, 다른 필수는 '다음 중 하나' 에 조합마다 한 줄, 일부 조합의 선호·메모에는 조합 이름.
   - 합치는 기준 sameUse(): use 가 완전히 같거나, 마지막 조각이 직업 이름이고('광패아뮬 · 바바') 선호·메모가 완전히 같을 때.
-  - 수치만 높은 같은 조합은 쓰지 않는다 — '흐리기 3↑' 은 '흐리기 2↑' 에 들어 있다 (looseCombos(), format.ts isStricter(). '다음 중 하나' 후보도 같음). 빠진 조합에만 있던 선호·메모는 그 조합 이름을 붙여 남긴다
+  - 수치만 높은 같은 조합은 쓰지 않는다 — '흐리기 3↑' 은 '흐리기 2↑' 에 들어 있다 (looseCombos(), condition-line.ts isStricter(). '다음 중 하나' 후보도 같음). 빠진 조합에만 있던 선호·메모는 그 조합 이름을 붙여 남긴다
   - 따로 두는 것: 용도 없는 규칙, 세트·유니크, 방어 규칙, 한쪽 필수가 다른 쪽에 모두 들어 있는 것(엘리드루), 용도가 다른 것('역병' / '역병 · 트랩씬')
   - 비교표의 줄은 mergeFamilies() 결과 단위 (접두별 묶음에서는 용도가 여러 번 나올 수 있다)
 - `card-style.ts` = 카드 글자 색 CARD_COLOR · 아이템 그림 크기 imageSize()·에테리얼 투명도 ETHEREAL_OPACITY·저작권 안내 IMAGE_NOTICE · 글꼴 저작권 안내 FONT_NOTICE.
