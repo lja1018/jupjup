@@ -60,8 +60,30 @@ const fullOf = (c: ConditionLine) => (byLarzuk(c) ? `라르주크: ${c.full}` : 
 const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
   c.game.map((text) => ({ text: `${text}${byLarzuk(c) ? '(L)' : ''}`, tone, copy: c.name, full: fullOf(c) }));
 
-/** 필수 줄. 에테와 소켓이 둘 다 필수면 게임 툴팁처럼 한 줄에: "무형 (수리 불가), 2소켓(L)" (사용자 2026-12-25) */
-function requiredLines(core: ConditionLine[]): CardLine[] {
+/**
+ * 에테·소켓 중 하나만 필수일 때 나머지 하나가 단독 선호면 그 묶음 (필수 줄에 이어 쓴다).
+ * 다른 조건과 함께 있어야 하는 묶음("무형 + 방어력 750 이상")은 떼어 내면 뜻이 달라져서 아니다
+ */
+function pairedExtra({ core, extras, rooted }: Pick<CardSource, 'core' | 'extras' | 'rooted'>): ConditionLine[] | undefined {
+  const [ethereal, sockets] = [core.some((c) => c.kind === 'ethereal'), core.some((c) => c.sockets)];
+  if (!rooted || ethereal === sockets) return undefined;
+  const found = extras.filter((g) => g.length === 1 && (ethereal ? !!g[0]!.sockets : g[0]!.kind === 'ethereal'));
+  return found.length === 1 ? found[0] : undefined;
+}
+
+/**
+ * 필수 줄. 에테와 소켓이 둘 다 필수면 게임 툴팁처럼 한 줄에: "무형 (수리 불가), 2소켓(L)" (사용자 2026-12-25).
+ * paired = 하나만 필수일 때 이어 쓸 선호: "4소켓, 무형 (수리 불가)" — 색은 필수·선호 그대로
+ */
+function requiredLines(core: ConditionLine[], paired?: ConditionLine): CardLine[] {
+  if (paired)
+    return core.flatMap((c) => {
+      const lines = gameLines(c, 'required');
+      if (c.kind !== 'ethereal' && !c.sockets) return lines;
+      const own = lines.map((l) => l.text).join(', ');
+      const extra = `, ${star(paired.popular)}${gameLines(paired, 'preferred').map((l) => l.text).join(', ')}`;
+      return [{ text: own + extra, tone: 'required', copy: `${c.name} + ${paired.name}`, full: `${fullOf(c)} + ${fullOf(paired)}`, spans: [{ text: own, tone: 'required' }, { text: extra, tone: 'preferred' }] }];
+    });
   const pair = [core.find((c) => c.kind === 'ethereal'), core.find((c) => c.sockets)].filter((c) => !!c);
   if (pair.length < 2) return core.flatMap((c) => gameLines(c, 'required'));
   const last = core.filter((c) => pair.includes(c)).at(-1);
@@ -102,12 +124,13 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
   const shown = noteTexts(bases ? { ...src, notes: src.notes.filter((n) => !n.text.startsWith('베이스:')) } : src);
   const notes = [...(bases ? [`베이스: ${bases.map((b) => b.replaceAll(' ', '\u00a0')).join(', ')}`] : []), ...shown.filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
   const core = src.core.filter((c) => !c.item);
+  const paired = pairedExtra({ ...src, core });
   const lines: CardLine[] = [
     // 아래에 고정 옵션도 파란 줄로 나오는 세트·유니크는 어느 쪽이 내 기준인지 제목으로 구분
     ...(core.length && src.item ? [{ text: '필수', tone: 'text' as const }] : []),
-    ...requiredLines(core),
+    ...requiredLines(core, paired?.[0]),
     ...(score?.parts ?? []).map((text): CardLine => ({ text, tone: 'preferred' })),
-    ...(picksOne(src) ? [] : src.extras).flatMap((group): CardLine[] => {
+    ...(picksOne(src) ? [] : src.extras.filter((g) => g !== paired)).flatMap((group): CardLine[] => {
       const tone = 'preferred';
       if (group.length === 1) return gameLines(group[0]!, tone).map((l) => ({ ...l, text: `${star(group[0]!.popular)}${l.text}` }));
       // 함께 있어야 하는 조합은 나누면 하나만 있어도 되는 것처럼 보여서 한 줄로
