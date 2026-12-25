@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List } from '@raycast/api';
+import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List, openExtensionPreferences } from '@raycast/api';
 import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
 import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseNarrowBy, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
@@ -100,6 +100,7 @@ export default function Command() {
         <MenuActions value={menu} onChange={setMenu} />
         <ActionPanel.Section title={VERSION}>
           <LanguageAction mode={mode} onSwitch={() => setSwitched((x) => !x)} />
+          <Action title="설정 열기" icon={Icon.Gear} onAction={openExtensionPreferences} />
           {update && <UpdateActions {...update} />}
         </ActionPanel.Section>
       </>
