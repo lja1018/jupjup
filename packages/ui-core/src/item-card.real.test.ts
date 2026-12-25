@@ -115,6 +115,12 @@ describe('매직 클러', () => {
     expect(lines(en, 'required')).toContain('Socketed (2)(L)');
   });
 
+  it('에테와 소켓이 둘 다 필수면 게임처럼 한 줄에', () => {
+    const required = (mode: DisplayMode) => lines(appraiseScreen(catalog, { query: '극딮 뚜껑', rules: userRules, notes: [], mode }).groups[0]!.items[0]!.card!, 'required');
+    expect(required('ko')).toEqual(['방어력 +200% 증가', '내구도 회복 (매초)', '무형 (수리 불가), 2소켓(L)', '방어력 711 이상']);
+    expect(required('en').filter((x) => x.includes('Socketed'))).toEqual([expect.stringMatching(/^Ethereal.*, Socketed \(2\)\(L\)$/)]);
+  });
+
   it('대표 조건이 없으면 "다음 중 하나" 상자에 필수로', () => {
     const c = g.items.find((x) => x.title === '사냥 극뎀 클러')!.card!;
     expect(c.blocks.flatMap((b) => (b.kind === 'choice' ? [[b.title, ...b.items.map((x) => `${x.tone}: ${x.text}`)]] : []))).toEqual([['다음 중 하나', 'required: 덫 3', 'required: 어쌔신 기술 2 + 공속 40']]);
