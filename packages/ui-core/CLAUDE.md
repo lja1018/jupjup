@@ -20,6 +20,10 @@
   - 규칙이 없는 아이템은 안내 문장 없이 '기준 없음' 표시만 (EmptyState.mark).
   - 세트·유니크 하나의 카드는 필수·선호를 따로 쓰지 않고 같은 옵션 줄·방어력에 '(45↑)'·'(선호 70↑)' 로 표시 (format.ts markedOptions(), 합칠 수 없는 기준만 옵션 뒤에), 룬워드 + 베이스 검색은 완성 방어력 (룬워드 카드 = 표, 베이스 카드 = 한 줄)
   - 업글할 수 있는 방어구(노멀·익셉셔널의 세트·유니크·레어)는 그림 옆에 원래·업글마다 방어력 한 줄 ("방어 24~25 · 에테 31~33", appraise-screen 의 defenseHead())
+- `same-use.ts` = 용도가 같은 규칙 묶음을 카드 한 장으로 (appraise-screen 의 combineUses()·comboItem(), 목록·카드·비교표 공통). 공통 필수·선호·메모는 한 번, 다른 필수는 '다음 중 하나' 에 조합마다 한 줄, 일부 조합의 선호·메모에는 조합 이름.
+  - 합치는 기준 sameUse(): use 가 완전히 같거나, 마지막 조각이 직업 이름이고('광패아뮬 · 바바') 선호·메모가 완전히 같을 때.
+  - 따로 두는 것: 용도 없는 규칙, 세트·유니크, 방어 규칙, 한쪽 필수가 다른 쪽에 모두 들어 있는 것(엘리드루), 용도가 다른 것('역병' / '역병 · 트랩씬')
+  - 비교표의 줄은 mergeFamilies() 결과 단위 (접두별 묶음에서는 용도가 여러 번 나올 수 있다)
 - `card-style.ts` = 카드 글자 색 CARD_COLOR · 아이템 그림 크기 imageSize()·에테리얼 투명도 ETHEREAL_OPACITY·저작권 안내 IMAGE_NOTICE · 글꼴 저작권 안내 FONT_NOTICE.
   - 글꼴은 ui-core/fonts/ 의 메이플스토리 OTF Light — 원본 그대로만 쓴다 (서브셋·변환·수정 금지, 그 폴더 README 참고)
 - `history-screen.ts` = historySections() 빈 검색 화면의 즐겨찾기·최근 검색, favoriteToggle() 지금 검색어를 넣기·빼기
