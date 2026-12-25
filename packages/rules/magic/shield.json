@@ -5,7 +5,6 @@
     "wanted": [],
     "sockets": { "min": 4 },
     "tier": "A",
-    "note": "4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐.",
     "patch": "3.4.95032",
     "extrasOnly": true,
     "extras": [
