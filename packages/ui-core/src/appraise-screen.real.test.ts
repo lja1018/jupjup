@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
-import { COLOR_LABEL, ITEM_COLOR } from './format';
+import { COLOR_LABEL } from './format';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -14,16 +14,12 @@ const rowsOf = (s: Section | undefined) => (s?.rows ?? []).map((r) => [r.text, (
 const itemGroup = (g: ResultGroup[]) => g.find((x) => x.kind === 'item')!;
 
 describe('item group header', () => {
-  it('매직 모너크: title, tags, quality tone', () => {
+  it('매직 모너크: title, quality tone', () => {
     const g = itemGroup(screen('매직 모너크').groups);
     expect(g.header.title).toBe('모너크 · 매직');
     expect(g.header.subtitle).toBe('엘리트');
-    expect(g.header.tags.map((x) => [x.text, x.tone])).toEqual([
-      ['모너크', 'name'],
-      ['매직', 'quality.magic'],
-      ['엘리트', 'plain'],
-    ]);
-    expect(g.actions[0]).toMatchObject({ id: 'select', payload: { quality: 'magic', item: { code: 'uit' } } });
+    const image = g.items[0]!.card!.blocks[0]!;
+    expect(image.kind === 'image' && image.beside?.[0]).toEqual({ text: '매직 모너크 · 엘리트', tone: 'magic', copy: '모너크' });
   });
 });
 
@@ -136,8 +132,8 @@ describe('부적', () => {
     const groups = magicOnly(s.groups);
     expect(s.groups.filter((g) => g.kind !== 'item').length).toBe(query === '참' ? 2 : 0);
     expect(groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
-    // 매직으로만 나오므로 등급은 제목에도 태그에도 없다
-    expect(groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
+    // 매직으로만 나오므로 등급은 제목에도 부제에도 없다
+    expect(groups.map((g) => g.header)).toEqual([{ title: '작은 부적' }, { title: '큰 부적' }, { title: '거대 부적' }]);
     expect(groups).toEqual(['작은 부적', '큰 부적', '거대 부적'].map(only));
   });
   it.each([['스몰참', '작은 부적'], ['스참', '작은 부적'], ['작은참', '작은 부적'], ['라지참', '큰 부적'], ['라참', '큰 부적'], ['그랜드참', '거대 부적'], ['그참', '거대 부적']])('%s → %s', (alias, name) => {
@@ -203,9 +199,9 @@ describe('rule families', () => {
     expect(tone('공속 40 (Dark Yellow)')).toBe('itemColor.dyel');
     expect(tone('공속 40')).toBe('slot.suffix');
     expect(tone('내회')).toBe('slot.suffix');
-    // 데이터의 모든 색 코드에 이름과 태그 색이 있다
+    // 데이터의 모든 색 코드에 이름이 있다
     const codes = new Set(catalog.data.affixes.flatMap((a) => a.transformColor ?? []));
-    for (const c of codes) expect([COLOR_LABEL[c], ITEM_COLOR[c]], c).not.toContain(undefined);
+    for (const c of codes) expect(COLOR_LABEL[c], c).toBeDefined();
   });
   it('세트 헤비 브레이서: matching set item, set name and fixed options as group sections', () => {
     const g = itemGroup(screen('세트 헤비 브레이서').groups);
@@ -270,7 +266,7 @@ describe('상위 종류 이름으로 검색', () => {
   it.each(['방패', '쉴드', 'shield'])('%s: 일반·팔라딘·부두 머리·마도서의 규칙이 모두 나온다', (q) => {
     const s = screen(q);
     expect(s.empty).toBeUndefined();
-    expect([...new Set(s.groups.map((g) => g.header.tags[0]!.text))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
+    expect([...new Set(s.groups.map((g) => g.header.title.replace(/( \(\d+종\))? · .*$/, '')))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
     expect(ruleIds(q)).toEqual(expect.arrayContaining(['팔라딘 방패', '부두 머리', '마도서'].flatMap(ruleIds)));
     expect(ruleIds(q)).toContain('type:shie:magic/magic-shield-4os~1.1');
   });

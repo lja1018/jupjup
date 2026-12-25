@@ -1,4 +1,4 @@
-import type { Element, ItemImage, ItemQuality, ItemSearchResult } from '@jupjup/core';
+import type { Element, ItemImage, ItemQuality } from '@jupjup/core';
 import type { ConditionSlot } from './format';
 
 /**
@@ -15,7 +15,7 @@ export type Tone =
   | `slot.${ConditionSlot | 'combo' | 'other' | 'all'}`
   /** 속성 옵션 (파레·콜레·올레·피·마나 …) — 출처 색보다 우선 */
   | `element.${Element}`
-  /** 색이 바뀌는 옵션의 아이템 색 (transformcolor 코드, 예: itemColor.dred) — 속성 색보다 우선. 실제 색은 ITEM_COLOR */
+  /** 색이 바뀌는 옵션의 아이템 색 (transformcolor 코드, 예: itemColor.dred) — 속성 색보다 우선 */
   | `itemColor.${string}`
   /** 아이템 이름 (강조) */
   | 'name'
@@ -111,9 +111,7 @@ export type Action =
   /** 브라우저로 주소 열기 (트레더리 판매 목록). 앱 안에서 요청하지 않는다 */
   | { id: 'open'; label: string; payload: string }
   /** 검색어를 이것으로 바꾸기 ("혹시: 모너크"). payload = 새 검색어 */
-  | { id: 'search'; label: string; payload: string }
-  /** 이 아이템·등급의 전체 옵션 보기 (데스크톱 오른쪽 패널) */
-  | { id: 'select'; label: string; payload: { item: ItemSearchResult; quality: ItemQuality } };
+  | { id: 'search'; label: string; payload: string };
 
 export type SearchAction = Extract<Action, { id: 'search' }>;
 
@@ -184,7 +182,7 @@ export interface ResultItem {
   accessories: Tag[];
   /** 상세: 묶음 = 용도 → 필수 → 추가 옵션 → 참고, 룬워드 = 이름 → 룬 → 소켓·종류 → 패치 → 옵션 → 뼈대 */
   detail: Section[];
-  /** 같은 내용을 카드로. 지원하는 플러그인은 detail 대신 이걸 그린다 */
+  /** 같은 내용을 카드로. 플러그인은 이걸 그린다 (detail 은 룬워드·룬·조합법 카드의 재료이고, 출처·줄 역할까지 남아 있어 테스트가 내용을 확인하는 데 쓴다) */
   card?: Card;
   actions: Action[];
 }
@@ -193,8 +191,8 @@ export interface ResultItem {
 export interface ResultGroup {
   key: string;
   kind: 'item' | 'runes' | 'runewords' | 'crafts';
-  /** 제목 "모너크 · 매직", 부제 = 베이스 등급, 태그 = [아이템 이름] [등급] [베이스 등급] */
-  header: { title: string; subtitle?: string; tags: Tag[] };
+  /** 제목 "모너크 · 매직", 부제 = 베이스 등급 */
+  header: { title: string; subtitle?: string };
   items: ResultItem[];
   /** 용도가 2개 이상이면 맨 앞에 둘 "전체 비교" (카드를 그리는 플러그인만) */
   compare?: { title: string; count: string; card: Card };

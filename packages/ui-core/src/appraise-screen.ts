@@ -68,7 +68,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   // 룬워드는 이름·약어가 정확히 맞거나 베이스와 함께 썼으면("수수 아칸") 맨 앞, 일부만 맞으면 다른 결과 뒤 ("오브" → 오브가 먼저, 핸드 오브 저스티스는 그 뒤)
   if (runewords.length) {
     const first = !!quick.runewordBase || runewords.some((rw) => isRunewordName(rw, search.input)) || startsRuneword();
-    groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드', tags: [] }, items: runewords.map(runeword), sections: [], actions: [] });
+    groups[first ? 'unshift' : 'push']({ key: 'runewords', kind: 'runewords', header: { title: '룬워드' }, items: runewords.map(runeword), sections: [], actions: [] });
   }
   // 파괴참은 이름·별칭을 다 썼으면 맨 앞, 일부만 맞으면 뒤
   if (sunders.charms.length) groups[sunders.exact ? 'unshift' : 'push'](sunderCharmGroup(catalog, sunders, mode, traderie));

@@ -69,17 +69,12 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
         // 묶음 제목도 병기 모드에서는 한글만 (사용자 2026-12-20)
         title: [`${t(g.item.label, listMode)}${bases ? ` ${baseCount(bases)}` : ''}`, ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
         ...(tier ? { subtitle: tier } : {}),
-        tags: [
-          { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
-          ...(magicOnly ? [] : [{ text: quality, tone: `quality.${g.quality}` as const }]),
-          ...(tier ? [{ text: tier, tone: 'plain' as const }] : []),
-        ],
       },
       items: families.map((x) => x.item),
       ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic', nameTone(g.quality), defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
       sections,
       ...(empty ? { empty } : {}),
-      actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
+      actions: g.unique ? traderieActions(g.unique, traderie, mode) : [],
     };
   }
 
