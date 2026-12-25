@@ -3,7 +3,7 @@ import { isMixedChoseong } from '../i18n/search';
 import type { Rule } from '../rules/rule';
 import type { Catalog } from './catalog';
 import { searchCraftRecipes, type CraftSearchResult } from './craft-search';
-import { parseKeywords, quickAppraise, type QuickGroup, type QuickResult } from './quick';
+import { parseKeywords, quickAppraise, QUALITY_KEYWORDS, type QuickGroup, type QuickResult } from './quick';
 import { searchRunes, type RuneSearchResult } from './rune-search';
 import { searchRunewords } from './runewords';
 import { uniqueCanBeEthereal } from './defense';
@@ -72,13 +72,27 @@ export function isBlankQuery(input: string): boolean {
   return !q || /^[ㄱ-ㅎ]$/.test(q);
 }
 
-/** 감정 검색. 쓴 그대로 찾아 아무것도 없을 때만 문장 부호를 떼고 다시 찾는다 — 결과가 있던 검색어의 결과는 그대로 */
+/**
+ * 업그레이드를 뜻하는 "업"·"업업" 을 뗀 검색어 ("업구교복" → 구교복, "에테 업 듀리엘" → 에테 듀리엘). 뗄 것이 없으면 undefined.
+ * 붙여 쓴 것은 뒤에 두 글자 이상 남을 때만 뗀다
+ */
+export function stripUpgrade(input: string): string | undefined {
+  const { quality, ethereal, text } = parseKeywords(input);
+  const words = text.split(/\s+/).filter(Boolean);
+  const rest = words.map((w) => (/^업{1,2}$/.test(w) ? '' : w.replace(/^업{1,2}(?=[^업].)/, ''))).filter(Boolean);
+  if (!rest.length || rest.join(' ') === words.join(' ')) return undefined;
+  return [...(quality ? [QUALITY_KEYWORDS[quality][0]] : []), ...(ethereal ? ['에테'] : []), ...rest].join(' ');
+}
+
+/** 감정 검색. 쓴 그대로 찾아 아무것도 없을 때만 문장 부호를, 그래도 없으면 "업" 을 떼고 다시 찾는다 — 결과가 있던 검색어의 결과는 그대로 */
 export function searchAppraise(catalog: Catalog, rules: Rule[], input: string): AppraiseSearch {
   if (isBlankQuery(input)) return { input, quick: { query: parseKeywords(input), items: [], groups: [] }, runewords: [], crafts: { recipes: [], exact: false, missing: false }, sunders: { charms: [], exact: false }, notFound: false };
   const found = searchOnce(catalog, rules, input);
   if (!found.notFound) return found;
   const stripped = stripPunctuation(input);
-  if (!stripped || stripped === input.trim()) return found;
-  const again = searchOnce(catalog, rules, stripped);
-  return again.notFound ? found : again;
+  for (const text of [stripped === input.trim() ? undefined : stripped, stripUpgrade(stripped)]) {
+    const again = text ? searchOnce(catalog, rules, text) : undefined;
+    if (again && !again.notFound) return again;
+  }
+  return found;
 }

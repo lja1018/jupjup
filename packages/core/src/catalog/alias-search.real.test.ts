@@ -70,8 +70,8 @@ describe('줄임말 검색', () => {
     expect(groups.map((g) => `${g.item.code}/${g.quality}`)).toEqual(['jewl/magic']);
     for (const h of groups[0]!.hits) expect(h.rule.wanted.map((w) => w.stat)).toEqual(expect.arrayContaining(['item_maxdamage_percent', 'item_fasterattackrate']));
     expect(search('앰플').groups.length).toBeGreaterThan(0);
-    // "이 중 하나"·대표 옵션만 적힌 용어는 엉뚱한 규칙을 보이지 않는다
-    expect([found('단일저항'), found('크루얼 퀴크니스')]).toEqual([[], []]);
+    // 맞추는 법을 적지 않은 여러 옵션 용어는 찾지 않는다
+    expect(found('올스탯')).toEqual([]);
   });
 });
 
