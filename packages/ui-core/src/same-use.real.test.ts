@@ -37,12 +37,12 @@ describe('같은 용도는 카드 한 장', () => {
     const g = group('매직 클러', 'type:h2h2:magic');
     expect(g.items).toHaveLength(9);
     const buff = cardOf(g, '버프 클러');
-    expect(combos(buff)).toEqual(['그림자 단련 3 + 흐리기 3↑', '어쌔신 기술 2 + 흐리기 3↑', '그림자 단련 3 + 흐리기 2↑']);
+    expect(combos(buff)).toEqual(['그림자 단련 3 + 흐리기 2↑', '어쌔신 기술 2 + 흐리기 3↑']);
     expect(flows(buff)).toEqual(['선호 (흐리기 3↑): 맹독 3↑, 2소켓']);
     expect(memo(buff)).toContain('스왑해서 흐리기 레벨을 올리는 PK 용도');
     expect(memo(buff).filter((x) => x.includes('착용 요구 힘') || x.includes('최고 클러'))).toEqual([expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: /)]);
     const trap = cardOf(g, '극트랩씬');
-    expect(combos(trap)).toEqual(['덫 3 + 번개 파수기 3↑', '어쌔신 기술 2 + 번개 파수기 3↑', '덫 3 + 번개 파수기 2↑']);
+    expect(combos(trap)).toEqual(['덫 3 + 번개 파수기 2↑', '어쌔신 기술 2 + 번개 파수기 3↑']);
     expect(flows(trap)).toEqual(['선호 (번개 파수기 3↑): 공속 40']);
   });
 
@@ -50,10 +50,34 @@ describe('같은 용도는 카드 한 장', () => {
     const g = group('매직 셉터', 'type:scep:magic');
     expect(g.items).toHaveLength(3);
     const c = cardOf(g, '피스트딘');
-    expect(combos(c)).toEqual(['전투 기술 3 + 천상의 주먹 3↑', '팔라딘 기술 2 + 천상의 주먹 3↑', '전투 기술 3 + 천상의 주먹 2↑']);
+    expect(combos(c)).toEqual(['전투 기술 3 + 천상의 주먹 2↑', '팔라딘 기술 2 + 천상의 주먹 3↑']);
     expect(c.blocks.flatMap((b) => (b.kind === 'line' && b.line.tone === 'preferred' ? [b.line.text] : []))).toEqual(['2소켓(L)']);
     expect(flows(c)).toEqual([expect.stringMatching(/^선호 \(천상의 주먹 3↑\): 속죄, 선고, /)]);
     expect(memo(c)).toEqual([expect.stringMatching(/^천상의 주먹 3↑: 피스트는 3 필수/)]);
+  });
+
+  it('수치만 높은 같은 조합은 한 줄로: 카드·비교표 모두 (흐리기 3↑ 은 흐리기 2↑ 에 들어 있다)', () => {
+    const table = rows(group('매직 클러', 'type:h2h2:magic'));
+    const under = (prefix: string) => {
+      const from = table.findIndex((r) => r[0] === prefix) + 1;
+      return table.slice(from, table.findIndex((r, i) => i >= from && !r[0])).filter((r) => ['버프 클러', '극트랩씬'].includes(r[1]!));
+    };
+    expect(under('그림자 단련 3')).toEqual([['흐리기 2↑', '버프 클러']]);
+    expect(under('덫 3')).toEqual([['번개 파수기 2↑', '극트랩씬']]);
+    // 용도가 없는 묶음의 '다음 중 하나' 후보도 (뼈 영혼 3↑ / 뼈 영혼)
+    const bone = group('매직 부두 머리', 'type:head:magic').items.find((x) => x.title === '뼈 창 3↑ + 2소켓')!;
+    const picks = bone.card!.blocks.flatMap((b) => (b.kind === 'choice' ? b.items.map((x) => x.text) : []));
+    expect(picks.filter((x) => x.startsWith('독과 뼈 기술 3 + 쌍패 + 뼈 영혼'))).toEqual(['독과 뼈 기술 3 + 쌍패 + 뼈 영혼']);
+    expect(bone.accessories[0]!.text).toBe(`${picks.length}종`);
+  });
+
+  it('조합이 하나만 남으면 고르는 상자 없이 필수로', () => {
+    const make = (id: string, min: number, note?: string): Rule => ({ id, tier: 'A', use: '가', ...(note ? { note } : {}), target: { types: ['amul'], qualities: ['rare'] }, wanted: [{ stat: 'item_addclassskills', param: 1, min: 2, best: 2 }, { stat: 'item_fastercastrate', min }] });
+    const g = group('레어 목걸이', 'type:amul:rare', [make('a', 10, '비쌈'), make('b', 8)]);
+    expect(g.items.map((x) => [x.title, x.subtitle])).toEqual([['가', expect.not.stringContaining('다음 중 하나')]]);
+    const c = g.items[0]!.card!;
+    expect(c.blocks.some((b) => b.kind === 'choice')).toBe(false);
+    expect(memo(c)).toEqual([expect.stringMatching(/^패캐 10.*: 비쌈$/)]);
   });
 
   it('대표 조건이 없던 묶음(다음 중 하나)은 후보마다 조합 하나 (삥바바)', () => {

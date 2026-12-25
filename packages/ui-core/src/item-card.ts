@@ -123,7 +123,7 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
     });
   const criteria: CardBlock[] = [
     ...required.map(lineBlock),
-    ...(src.combos ? [{ kind: 'choice' as const, title: PICK_ONE, items: [], lines: src.combos.map((c) => briefLine(c, 'required')) }] : []),
+    ...(src.combos?.length ? [{ kind: 'choice' as const, title: PICK_ONE, items: [], lines: src.combos.map((c) => briefLine(c, 'required')) }] : []),
     ...preferred.map(lineBlock),
     ...(src.comboExtras ?? []).map(({ of, extras }): CardBlock => ({ kind: 'flow', items: extras.map((g, i) => (i ? briefLine(g, 'preferred') : labeled(`선호 (${of}): `, briefLine(g, 'preferred')))) })),
     ...(picksOne(src) ? [conditionChoices(src.extras)] : []),

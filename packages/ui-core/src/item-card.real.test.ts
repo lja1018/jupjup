@@ -276,7 +276,11 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '전투 기술 3 또는 팔라딘 기술 2 + 축복받은 망치 3↑ + 집중', '해머딘 극딜']);
     expect(lines(g.items[1]!.card!, 'required').slice(0, 3)).toEqual(['전투 기술 +3 (성기사 전용)', '또는 성기사 기술 레벨 +2', '축복받은 망치 +3 이상 (성기사 전용)']);
     const rows = table(g.compare!.card).rows.map((r) => r.map((x) => x.text));
-    expect(rows.slice(0, 3)).toEqual([['전투 기술 3 또는 팔라딘 기술 2'], ['천상의 주먹 3↑', '피스트딘'], ['축복받은 망치 3↑ + 집중', '']]);
+    expect(rows.filter((r) => r[0])).toEqual([
+      ['전투 기술 3'], ['천상의 주먹 2↑', '피스트딘'],
+      ['팔라딘 기술 2'], ['천상의 주먹 3↑', '피스트딘'], ['축복받은 망치·집중 3↑', '해머딘 극딜'],
+      ['전투 기술 3 또는 팔라딘 기술 2'], ['축복받은 망치 3↑ + 집중', ''],
+    ]);
     // 한손 근접 무기 공통 규칙(공속 40)은 셉터 제외 (사용자 2026-12-24)
     expect(rows.flat().some((x) => x.includes('공속 40'))).toBe(false);
     expect(rows.filter((r) => r[0] === '전투 기술 3 또는 팔라딘 기술 2')).toHaveLength(1);

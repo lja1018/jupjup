@@ -50,7 +50,7 @@ import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
-import { combine, comboFamilies, sameUse } from './same-use';
+import { combine, comboFamilies, looseCombos, sameUse, useOf } from './same-use';
 import { AT_LEAST, PICK_ONE, tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, CardBlock, CardLine, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
@@ -227,7 +227,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
                 : ((g.unique ? undefined : inSubtypes([g.item], g.quality)) ?? unknown)),
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
-    const families = combineUses(mergeFamilies(groupHits(g.hits))).map((units) => (units.length > 1 ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier)));
+    const families = combineUses(mergeFamilies(groupHits(g.hits))).map((units) => (units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier)));
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
@@ -480,15 +480,27 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     return groups;
   }
 
+  /** '다음 중 하나' 의 후보가 수치만 달라 하나만 남는 묶음인지 — 고르는 상자가 필요 없다 */
+  function onlyOneLeft([f, ...others]: HitFamily[]): boolean {
+    return !!f && !others.length && !f.root && !!useOf(f) && looseCombos(comboFamilies(f), (x) => fmt.familyLines(x, mode)).length === 1;
+  }
+
   /** 합친 카드: 용도 → 공통 필수 → 다음 중 하나(조합마다 한 줄) → 공통 선호 → 일부 조합의 선호 → 메모 */
   function comboItem(g: QuickGroup, units: HitFamily[][], pinned: Row[], tier?: string): { item: ResultItem; source: CardSource } {
     const families = units.flat().flatMap(comboFamilies);
     const c = combine(families, mode, fmt.familyLines);
     const rules = families.flatMap((f) => [f.root!, ...f.variants]).map((h) => h.rule);
     const comboText = (x: ConditionLine[], k: 'text' | 'full' = 'text') => x.map((y) => y[k]).join(' + ');
+    // 비교표에도 뺀 조합은 쓰지 않는다
+    const loose = looseCombos(families, (f) => fmt.familyLines(f, mode)).map((f) => f.root!.rule.id);
+    const orderOf = (f: HitFamily) => Math.min(...comboFamilies(f).map((x) => loose.indexOf(x.root!.rule.id)).filter((i) => i >= 0));
+    const shownUnits = units
+      .map((fs) => fs.filter((f) => orderOf(f) < Infinity))
+      .filter((fs) => fs.length)
+      .sort((a, b) => orderOf(a[0]!) - orderOf(b[0]!));
     const parts = c.byClass
       ? c.combos.map((x): CardSource => ({ use: c.use, core: [...c.core, ...x], extras: c.extras, rooted: true, notes: [] }))
-      : units.map((fs): CardSource => {
+      : shownUnits.map((fs): CardSource => {
           const l = groupLines(fs, mode);
           const s: CardSource = { use: c.use, core: l.core, extras: l.extras, rooted: !!fs[0]!.root, notes: l.notes };
           return mode === 'both' ? koreanOnly(s, fs) : s;
@@ -499,7 +511,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const notes: Row[] = [...noteTexts(source).map((text) => ({ text })), ...pinned];
     const detail: Section[] = [
       { role: 'use', title: '용도', rows: [...new Set(rules.flatMap((r) => r.use ?? []))].map((text) => ({ text })) },
-      { role: 'core', rows: [...(c.core.length ? [{ text: '필수', tags: c.core.map((x) => tag([x])) }] : []), { text: PICK_ONE, tags: c.combos.map(tag) }] },
+      { role: 'core', rows: [...(c.core.length ? [{ text: '필수', tags: c.core.map((x) => tag([x])) }] : []), ...(c.combos.length ? [{ text: PICK_ONE, tags: c.combos.map(tag) }] : [])] },
       ...(c.extras.length || c.comboExtras.length
         ? [{ role: 'extras' as const, rows: [...(c.extras.length ? [{ text: '선호', tags: c.extras.map(tag) }] : []), ...c.comboExtras.map((x) => ({ text: `선호 (${x.of})`, tags: x.extras.map(tag) }))] }]
         : []),
@@ -526,12 +538,12 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       item: {
         key: families[0]!.root!.rule.id,
         title: c.use,
-        subtitle: [...shared.map((x) => x.text), PICK_ONE].join(' + '),
-        tooltip: [...c.core.map((x) => x.full), c.combos.map((x) => comboText(x, 'full')).join(' 또는 ')].join(' + '),
-        accessories: [{ text: `${c.combos.length}종`, full: '필수 옵션 조합 수', tone: 'muted' }],
+        subtitle: [...shared.map((x) => x.text), ...(c.combos.length ? [PICK_ONE] : [])].join(' + '),
+        tooltip: [...c.core.map((x) => x.full), ...(c.combos.length ? [c.combos.map((x) => comboText(x, 'full')).join(' 또는 ')] : [])].join(' + '),
+        accessories: c.combos.length ? [{ text: `${c.combos.length}종`, full: '필수 옵션 조합 수', tone: 'muted' }] : [],
         detail,
         card: itemCard(source, head, typeNotes),
-        actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: c.combos.map((x) => comboText([...c.core, ...x])).join(' / ') }],
+        actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: (c.combos.length ? c.combos : [[]]).map((x) => comboText([...c.core, ...x])).join(' / ') }],
       },
     };
   }
@@ -631,7 +643,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       ...(subtitle ? { subtitle } : {}),
       tooltip: lines.core.map((c) => c.full).join(' + '),
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)
-      accessories: n && !f.root ? [{ text: `${n}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
+      accessories: n && !f.root ? [{ text: `${lines.extras.length}종`, full: '함께 필요한 옵션 후보 수', tone: 'muted' }] : [],
       detail,
       // 이어 쓰는 후보는 비교 표처럼 병기 모드여도 한글만
       card: itemCard(cardSource, head, typeNotes, sectionBlocks([...(defense ? [defense] : []), ...fixed]), !!only),

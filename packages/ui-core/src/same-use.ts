@@ -1,5 +1,5 @@
 import type { DisplayMode, HitFamily } from '@jupjup/core';
-import type { ConditionLine } from './format';
+import { isStricter, type ConditionLine } from './format';
 import { noteTexts, type CardSource } from './item-card';
 
 /**
@@ -20,7 +20,7 @@ export interface Combined {
   core: ConditionLine[];
   extras: ConditionLine[][];
   notes: CardSource['notes'];
-  /** 이 중 하나: 조합마다 공통 필수를 뺀 나머지 */
+  /** 이 중 하나: 조합마다 공통 필수를 뺀 나머지 (고를 것이 없으면 빈 목록) */
   combos: ConditionLine[][];
   /** 일부 조합에서만 선호하는 옵션 */
   comboExtras: NonNullable<CardSource['comboExtras']>;
@@ -62,6 +62,16 @@ export function sameUse(a: HitFamily, b: HitFamily, linesOf: (f: HitFamily) => F
   return [x, y].every((l) => l.extras.length && l.core.filter(classSkill).length === 1) && shown(x) === shown(y);
 }
 
+/** 수치만 낮은 같은 조합이 있으면 뺀다 ("그림자 단련 3 + 흐리기 3↑" 은 "… 흐리기 2↑" 에 들어 있다). 남는 조합은 빠진 것 중 가장 앞 자리로 */
+export function looseCombos(families: HitFamily[], linesOf: (f: HitFamily) => FamilyLines): HitFamily[] {
+  const cores = new Map(families.map((f) => [f, linesOf(f).core]));
+  const loosest = (f: HitFamily): HitFamily => {
+    const looser = families.find((x) => isStricter(cores.get(f)!, cores.get(x)!));
+    return looser ? loosest(looser) : f;
+  };
+  return [...new Set(families.map(loosest))];
+}
+
 /** 조합들을 하나로. linesOf 는 화면 언어의 줄 — 은어로 이어 쓰는 조합·선호는 병기 모드여도 한글만 (정확한 명칭 full 은 병기 그대로) */
 export function combine(families: HitFamily[], mode: DisplayMode, linesOf: (f: HitFamily, m: DisplayMode) => FamilyLines): Combined {
   const uses = families.map((f) => useOf(f)!);
@@ -73,8 +83,10 @@ export function combine(families: HitFamily[], mode: DisplayMode, linesOf: (f: H
     return { ...ko, core: ko.core.map((c, j) => keep(c, shown[i]!.core[j])), extras: ko.extras.map((x, j) => x.map((c, k) => keep(c, shown[i]!.extras[j]?.[k]))) };
   });
 
-  const inAll = (c: ConditionLine) => brief.every((l) => l.core.some((x) => x.text === c.text));
-  const core = shown[0]!.core.filter((_, i) => inAll(brief[0]!.core[i]!));
+  // 화면에 쓰는 조합. 빠진 조합의 선호·메모는 아래에서 그 조합 이름과 함께 남는다
+  const kept = looseCombos(families, (f) => shown[families.indexOf(f)]!).map((f) => families.indexOf(f));
+  const inAll = (c: ConditionLine) => kept.every((i) => brief[i]!.core.some((x) => x.text === c.text));
+  const core = shown[kept[0]!]!.core.filter((_, i) => inAll(brief[kept[0]!]!.core[i]!));
   const rests = brief.map((l) => l.core.filter((c) => !inAll(c)));
 
   /** 일부 조합만 가리키는 이름: 여러 조합이면 그 조합들에만 있는 조건 하나("흐리기 3↑"), 없거나 조합 하나면 조합 그대로 */
@@ -105,7 +117,7 @@ export function combine(families: HitFamily[], mode: DisplayMode, linesOf: (f: H
   const notes = ownersOf(brief.map((l) => noteTexts({ ...l, rooted: true })), (x) => x)
     .map(({ value: text, owners }) => (owners.length === families.length ? { text } : { text, of: nameOf(owners), combo: true as const }));
 
-  return { use: byClass ? splitTail(uses[0]!)[0] : uses[0]!, core, extras, notes, comboExtras, byClass, combos: byClass ? classCombos(rests, uses, mode) : rests.map((r) => r.map(asRange)) };
+  return { use: byClass ? splitTail(uses[0]!)[0] : uses[0]!, core, extras, notes, comboExtras, byClass, combos: byClass ? classCombos(rests, uses, mode) : kept.length > 1 ? kept.map((i) => rests[i]!.map(asRange)) : [] };
 }
 
 /** "패캐 15↑ (20)" → "패캐 15~20" (조합 줄은 여러 조건을 이어 써서 짧게) */
