@@ -8,6 +8,7 @@
  * - runewords: 룬워드 검색 별칭 (영문 이름 → 은어). 단어 첫 글자 줄임말(명굴·정손)은 자동
  * - stats: 옵션 검색 용어집 (은어 → 스탯). types 가 있으면 그 종류와 함께 썼을 때만 ("스킬참")
  *   match·quality·sockets = 옵션을 모두 요구하는 것이 아닌 은어 (glossary.ts)
+ * - uses: 규칙 용도(use) 검색 별칭 (용도 → 은어). 화면에는 용도만 보이고 검색만 된다 ("신뢰마" → 용도가 신뢰인 규칙)
  * - builds: 빌드 이름 ("질딘")과 룬 작업 이름 ("렘작"). 규칙의 용도(use)는 원래 검색되고, 여기 적힌 이름은 참고(note)에 적힌 규칙도 찾는다
  */
 import type { GlossaryTerm } from './glossary';
@@ -23,6 +24,7 @@ export interface TermsData {
   sets: Record<string, string[]>;
   sunders: Record<string, string[]>;
   stats: GlossaryTerm[];
+  uses: Record<string, string[]>;
   builds: string[];
 }
 

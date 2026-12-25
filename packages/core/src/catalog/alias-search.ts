@@ -88,6 +88,12 @@ function buildNotes(text: string): ((r: Rule) => number | undefined) | undefined
   return name ? (r) => (r.note && (r.note.includes(name) || plainNote(r.note).includes(squash(name))) ? NOTE : undefined) : undefined;
 }
 
+/** 용도의 검색 별칭("신뢰마")이면 그 용도가 적힌 규칙. 화면의 용도에는 별칭이 보이지 않는다 (사용자 2026-12-25) */
+function aliasedUses(text: string): ((r: Rule) => number | undefined) | undefined {
+  const uses = Object.keys(TERMS.uses).filter((u) => TERMS.uses[u]!.some((a) => squash(a) === squash(text)));
+  return uses.length ? (r) => (uses.some((u) => r.use?.split(DELIMITER).includes(u)) ? EXACT : undefined) : undefined;
+}
+
 /** 조건에 맞는 규칙들. 안 맞으면 빈 목록 — 보통은 그 규칙 하나이고, 기술 트리를 정하지 않은 규칙은 찾은 트리로 바꾼 것 */
 export type RuleMatch = (r: Rule) => Rule[];
 
@@ -214,6 +220,8 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
       collect(byUse(t, WORD), within);
       const notes = buildNotes(t);
       if (notes) collect(notes, within);
+      const aliased = aliasedUses(t);
+      if (aliased) collect(aliased, within);
     }
   } else {
     collect(byUse(text, PARTIAL));

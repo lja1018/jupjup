@@ -14,6 +14,9 @@ const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
 describe('이름으로 규칙 찾기', () => {
   it('신뢰마 → 신뢰 활 규칙 4개', () => {
     expect(origins('신뢰마')).toEqual(['normal-amazon-bow-4os', 'normal-shadow-bow-4os', 'superior-amazon-bow-4os-ed15', 'superior-shadow-bow-4os-ed15']);
+    expect(origins('신뢰마 활')).toEqual(origins('신뢰마'));
+    // 화면에 보이는 용도는 '신뢰' 그대로
+    expect([...new Set(hits('신뢰마').map((r) => r.use))]).toEqual(['신뢰']);
   });
   it('렘작·우움작 → 참고에 그 룬 작업이 적힌 규칙', () => {
     expect(origins('렘작')).toEqual(['magic-barb-helm-bo-life-3os']);
