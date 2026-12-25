@@ -18,6 +18,8 @@ import { type ItemSearchResult } from './type-labels';
 
 /** 나눌 낱말 수 상한 (긴 문장을 붙여 넣었을 때 모든 자리를 맞춰 보지 않게) */
 const MAX_WORDS = 8;
+/** 나눠 볼 붙여 쓴 낱말의 길이 상한 (글자) */
+const MAX_GLUED = 16;
 
 /** "4솟" · "4소켓" · "4 솟" */
 const SOCKETS = /^([1-6])(?:솟|소켓)$/;
@@ -42,6 +44,19 @@ const joinTermWords = (words: string[]): string[] =>
     if (last !== undefined && !(isConditionWord(last) && isConditionWord(w)) && isConditionWord(last + w)) return [...out.slice(0, -1), last + w];
     return [...out, w];
   }, []);
+
+/** 붙여 쓴 낱말을 나누는 방법: 소켓 수("5솟")는 앞뒤를 떼고, 그다음 한 낱말을 두 조각으로 (조각은 두 글자부터) */
+export function* gluedSplits(words: string[]): Generator<string[]> {
+  const unglued = joinSocketWords(words.join(' ').replace(/([1-6](?:솟|소켓))/g, ' $1 ')).split(/\s+/).filter(Boolean);
+  const base = unglued.length !== words.length ? unglued : words;
+  if (base !== words) yield base;
+  if (base.length >= MAX_WORDS) return;
+  for (let i = 0; i < base.length; i++) {
+    const w = base[i]!;
+    if (w.length < 4 || w.length > MAX_GLUED) continue;
+    for (let cut = 2; cut <= w.length - 2; cut++) yield [...base.slice(0, i), w.slice(0, cut), w.slice(cut), ...base.slice(i + 1)];
+  }
+}
 
 /** 낱말이 모두 옵션 은어·소켓 수일 때만. 소켓 수는 하나만. types = 함께 쓴 아이템 종류 */
 export function parseConditions(catalog: Catalog, words: string[], types: string[]): Conditions | undefined {
@@ -112,7 +127,26 @@ const uniqueItems = (items: ItemSearchResult[]): ItemSearchResult[] => [...new M
  * searchItem = 아이템 이름만으로 찾는 원래 검색 (베이스는 그 결과에서 조건이 맞는 규칙만 남긴다)
  */
 export function combinedSearch(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult): QuickResult | undefined {
-  const words = joinSocketWords(query.text).split(/\s+/).filter(Boolean);
+  return searchWords(catalog, rules, query, searchItem, joinSocketWords(query.text).split(/\s+/).filter(Boolean), false);
+}
+
+/**
+ * 붙여 쓴 조건 + 아이템 ("쌍패모너크", "콜블6솟", "모너크쌍패"). 나눈 것이 띄어 쓴 것과 같은 결과를 낸다.
+ * 아이템 이름·약어와 조건이 모두 정확히 맞을 때만 나눈다. 조건 낱말이 없는 나누기는 아이템을 찾기 전에 거른다 (입력마다 도는 코드)
+ */
+export function combinedGluedSearch(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult): QuickResult | undefined {
+  let understood: QuickResult | undefined;
+  for (const words of gluedSplits(joinSocketWords(query.text).split(/\s+/).filter(Boolean))) {
+    if (!words.some(isConditionWord)) continue;
+    const found = searchWords(catalog, rules, query, searchItem, words, true);
+    if (found?.groups.length) return found;
+    understood ??= found;
+  }
+  return understood;
+}
+
+/** 낱말을 [조건] + [아이템] 으로 나눠 찾는다. exact = 붙여 쓴 낱말을 나눈 것 (조건으로 못 읽는 말이 있으면 찾지 않는다) */
+function searchWords(catalog: Catalog, rules: Rule[], query: KeywordQuery, searchItem: (text: string) => QuickResult, words: string[], exact: boolean): QuickResult | undefined {
   if (words.length < 2 || words.length > MAX_WORDS) return undefined;
   let understood: QuickResult | undefined;
   // 아이템 이름은 이어진 낱말. 긴 이름 먼저 ("콜로서스 블레이드 6솟")
@@ -121,14 +155,14 @@ export function combinedSearch(catalog: Catalog, rules: Rule[], query: KeywordQu
       const name = words.slice(start, start + len).join(' ');
       const rest = joinTermWords([...words.slice(0, start), ...words.slice(start + len)]);
       // 조건으로 못 읽는 말은 아이템을 뒤로 돌려 규칙 이름("마나 신발")으로만 찾는다
-      if (start !== 0 && !rest.every(isConditionWord)) continue;
+      if ((exact || start !== 0) && !rest.every(isConditionWord)) continue;
       const items = pickItems(catalog, name).filter((i) => isNamedItem(i, name));
       if (!items.length) continue;
       // 종류로 잡히면 그 종류의 베이스("액스" = 도끼 · 베이스 액스)는 따로 보지 않는다
       const typeItems = items.filter((i) => i.kind === 'type');
       const types = typeItems.map((i) => i.code);
       const conditions = parseConditions(catalog, rest, types);
-      if (!conditions && start !== 0) continue;
+      if (!conditions && (exact || start !== 0)) continue;
 
       let groups: QuickGroup[] = [];
       if (types.length && start === 0 && conditions?.sockets === undefined) {
