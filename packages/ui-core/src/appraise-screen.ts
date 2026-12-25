@@ -43,14 +43,15 @@ import {
 } from '@jupjup/core';
 import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, range, slotRows, slotRowTitle, t, type ConditionLine, type RunewordBase, type RunewordView, type SlotItem, type SlotRow } from './format';
-import { compareCard, emptyCard, itemCard, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
+import { compareCard, emptyCard, itemCard, noteTexts, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
 import { sunderCharmGroup } from './sunder-charms';
 import { withRuneGroups } from './rune-groups';
 import { NO_RUNEWORD_RULE, runewordMissEmpty } from './runeword-base-empty';
-import { AT_LEAST, tooltipRow } from './tooltip';
+import { combine, comboFamilies, sameUse } from './same-use';
+import { AT_LEAST, PICK_ONE, tooltipRow } from './tooltip';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 import type { Action, AppraiseScreen, CardBlock, CardLine, EmptyState, ResultGroup, ResultItem, Row, Section, Tag, Tone } from './layout';
 
@@ -226,7 +227,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
                 : ((g.unique ? undefined : inSubtypes([g.item], g.quality)) ?? unknown)),
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
-    const families = mergeFamilies(groupHits(g.hits)).map((fs) => familyItem(g, fs, pinned, title, tier));
+    const families = combineUses(mergeFamilies(groupHits(g.hits))).map((units) => (units.length > 1 ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier)));
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
@@ -465,6 +466,74 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const join = (k: 'text' | 'full' | 'name') => alts.map((c) => c[k]).join(' 또는 ');
     const either: ConditionLine = { ...alts[0]!, text: join('text'), full: join('full'), name: join('name'), game: alts.flatMap((c, i) => c.game.map((x) => (i ? `또는 ${x}` : x))), unmet: false };
     return { ...first!, core: first!.core.map((c, i) => (i === at ? either : c)) };
+  }
+
+  /** 용도가 같은 묶음(mergeFamilies 의 결과 = 비교표의 한 줄)끼리 카드 한 장으로 (same-use.ts) */
+  function combineUses(units: HitFamily[][]): HitFamily[][][] {
+    const linesOf = (f: HitFamily) => fmt.familyLines(f, mode);
+    const groups: HitFamily[][][] = [];
+    for (const unit of units) {
+      const target = groups.find((x) => x.flat().every((a) => unit.every((b) => sameUse(a, b, linesOf))));
+      if (target) target.push(unit);
+      else groups.push([unit]);
+    }
+    return groups;
+  }
+
+  /** 합친 카드: 용도 → 공통 필수 → 다음 중 하나(조합마다 한 줄) → 공통 선호 → 일부 조합의 선호 → 메모 */
+  function comboItem(g: QuickGroup, units: HitFamily[][], pinned: Row[], tier?: string): { item: ResultItem; source: CardSource } {
+    const families = units.flat().flatMap(comboFamilies);
+    const c = combine(families, mode, fmt.familyLines);
+    const rules = families.flatMap((f) => [f.root!, ...f.variants]).map((h) => h.rule);
+    const comboText = (x: ConditionLine[], k: 'text' | 'full' = 'text') => x.map((y) => y[k]).join(' + ');
+    const parts = c.byClass
+      ? c.combos.map((x): CardSource => ({ use: c.use, core: [...c.core, ...x], extras: c.extras, rooted: true, notes: [] }))
+      : units.map((fs): CardSource => {
+          const l = groupLines(fs, mode);
+          const s: CardSource = { use: c.use, core: l.core, extras: l.extras, rooted: !!fs[0]!.root, notes: l.notes };
+          return mode === 'both' ? koreanOnly(s, fs) : s;
+        });
+    const source: CardSource = { ...c, rooted: true, parts };
+
+    const tag = (x: ConditionLine[]): Tag => ({ text: comboText(x), full: comboText(x, 'full'), copy: x.map((y) => y.name).join(' + '), tone: 'slot.all' });
+    const notes: Row[] = [...noteTexts(source).map((text) => ({ text })), ...pinned];
+    const detail: Section[] = [
+      { role: 'use', title: '용도', rows: [...new Set(rules.flatMap((r) => r.use ?? []))].map((text) => ({ text })) },
+      { role: 'core', rows: [...(c.core.length ? [{ text: '필수', tags: c.core.map((x) => tag([x])) }] : []), { text: PICK_ONE, tags: c.combos.map(tag) }] },
+      ...(c.extras.length || c.comboExtras.length
+        ? [{ role: 'extras' as const, rows: [...(c.extras.length ? [{ text: '선호', tags: c.extras.map(tag) }] : []), ...c.comboExtras.map((x) => ({ text: `선호 (${x.of})`, tags: x.extras.map(tag) }))] }]
+        : []),
+      ...(notes.length ? [{ role: 'notes' as const, title: '참고', rows: notes }] : []),
+    ];
+
+    // 조합마다 필수 접두가 달라 그림 색이 갈리면 원래 색으로
+    const images = families.map((f) => itemImages(g, f.root!.rule));
+    const oneLook = images.every((x) => JSON.stringify(x) === JSON.stringify(images[0]));
+    const { marked: _, ...defenseInfo } = defenseHead(g, undefined, rules);
+    const head: CardHead = {
+      images: oneLook ? images[0]! : itemImages(g),
+      ethereal: isEthereal(g, rules),
+      names: [{ text: `${t(g.item.label, mode)}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }],
+      use: c.use,
+      details: completedDefense(g, rules),
+      ...defenseInfo,
+    };
+    const typeNotes = pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]);
+    const listMode = mode === 'both' ? 'ko' : mode;
+    const shared = mode === 'both' ? combine(families, listMode, fmt.familyLines).core : c.core;
+    return {
+      source,
+      item: {
+        key: families[0]!.root!.rule.id,
+        title: c.use,
+        subtitle: [...shared.map((x) => x.text), PICK_ONE].join(' + '),
+        tooltip: [...c.core.map((x) => x.full), c.combos.map((x) => comboText(x, 'full')).join(' 또는 ')].join(' + '),
+        accessories: [{ text: `${c.combos.length}종`, full: '필수 옵션 조합 수', tone: 'muted' }],
+        detail,
+        card: itemCard(source, head, typeNotes),
+        actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: c.combos.map((x) => comboText([...c.core, ...x])).join(' / ') }],
+      },
+    };
   }
 
   function familyItem(g: QuickGroup, fs: HitFamily[], pinned: Row[], groupTitle: string, tier?: string): { item: ResultItem; source: CardSource } {

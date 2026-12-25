@@ -213,6 +213,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
       inner = Math.max(inner, widthOf(b.title, CHOICE.size) + 40);
       const flow = (items: CardLine[]) => flowLines(items, room - widthOf(','), ', ').forEach((l) => center(l.text, items[0]!.tone, l.colors));
       flow(b.items);
+      for (const line of b.lines ?? []) for (const x of colored(line, room)) center(x.text, line.tone, x.colors);
       for (const { label, items } of b.groups ?? [])
         flow(items.map((x, i) => (i ? x : { ...x, text: `${label}: ${x.text}`, spans: [{ text: `${label}: `, tone: 'text' }, ...(x.spans ?? [{ text: x.text, tone: x.tone }])] })));
       y += CHOICE.bottom;

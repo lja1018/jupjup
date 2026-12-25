@@ -40,7 +40,7 @@ function Block({ b }: { b: CardBlock }) {
   if (b.kind === 'gap') return <div className="gap" />;
   if (b.kind === 'small') return <div className="small">{b.rows.map((r, i) => <Flow key={i} {...r} />)}</div>;
   if (b.kind === 'notes') return <ul className="notes">{b.items.map((x) => <li key={x}>{x}</li>)}</ul>;
-  if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend>{b.items.length > 0 && <Flow items={b.items} />}{b.groups?.map((g) => <Flow key={g.label} label={g.label} items={g.items} />)}</fieldset>;
+  if (b.kind === 'choice') return <fieldset className="choice"><legend>{b.title}</legend>{b.items.length > 0 && <Flow items={b.items} />}{b.lines?.map((x, i) => <Flow key={i} items={[x]} />)}{b.groups?.map((g) => <Flow key={g.label} label={g.label} items={g.items} />)}</fieldset>;
   if (b.kind === 'flow') return <Flow items={b.items} {...(b.sep ? { sep: b.sep } : {})} />;
   return (
     <div className="table">
