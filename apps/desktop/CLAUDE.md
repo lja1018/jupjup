@@ -1,0 +1,20 @@
+# apps/desktop
+
+## 화면 (Vite + React)
+
+- Vite + React. dev-rule-store.ts = 개발 서버 전용 규칙 읽기/쓰기 (/__jupjup/rules)
+  - `views/AppraiseView.tsx` = 검색창 + 이름표 목록 | 고른 이름표의 카드 (Raycast 와 같은 구성, 데스크톱 전용 정보는 두지 않음. 테마와 상관없이 어두운 화면)
+  - `views/CardView.tsx` = 카드 → HTML (누르면 이름 복사)
+  - `store/` = 개발은 개발 서버·빌드는 번들된 규칙
+  - `update/` = 업데이트 구현·알림 줄
+  - `keyboard.ts` = 검색창 밖에서도 방향키 이동 (↑↓ 만: 감정 = 이름표·빈 화면 최근 검색, 다른 화면 = useArrowFocus)
+  - `url-state.ts` = 주소의 ?q=검색어&tab=탭 (replaceState)
+
+## src-tauri
+
+- Tauri 셸. 창
+  - `update.rs` (Windows 전용: 받기·서명 검증·설치. tauri.windows.conf 에 plugins.updater 공개 키가 있을 때만 켜짐)
+  - opener 플러그인 (target=_blank 링크를 브라우저로. 여는 주소를 늘리면 capabilities/default.json 에도 허용)
+  - `shortcut.rs` (전역 단축키 Ctrl+Alt+J = 창 불러오기 + focus-search 이벤트 → 감정 검색창. Rust 에서 등록해 capabilities 불필요)
+
+릴리스·Rust 캐시·PR 검사는 `.claude/rules/release.md`.
