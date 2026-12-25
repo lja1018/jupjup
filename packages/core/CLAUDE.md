@@ -9,7 +9,7 @@
 - `catalog/` = createCatalog(게임 데이터) → possibleAffixes(), resolveMod(), affixLevel(), staffModsFor()
   - appraise()(규칙 판정)·checkConditions()(조건 동시 만족)·searchItems()/typeLabel()(타입 한글명)
   - `defense.ts` = runewordDefense()(룬워드 방어력: 룬 자체 옵션·에테·상급 방상)·runewordArmorBases(). 세트·유니크는 uniques.ts 의 uniqueDefense()
-  - `appraise-search.ts` = searchAppraise()(감정 화면의 검색 전부: 아이템·룬워드·조합법. 0건일 때만 앞뒤 문장 부호를 떼고 다시)
+  - `appraise-search.ts` = searchAppraise()(감정 화면의 검색 전부: 아이템·룬워드·조합법. 0건일 때만 앞뒤 문장 부호, 그다음 `업` 을 떼고 다시)
     - `suggest.ts` = suggestQueries()(0건일 때 비슷한 이름 제안: 오타·영문 자판. 글자 도구는 i18n/typo.ts)
   - `rune-search.ts` = searchRunes() 룬 이름·초성·코드 → 룬 + 그 룬이 (모두) 들어가는 룬워드. 정식 이름 전체 일치만
   - `item-images.ts` = uniqueImages()·baseImages()·typeImages() 카드에 넣을 아이템 그림 (세트·유니크 = 전용, 베이스 = 베이스 그림, 반지·목걸이·부적·주얼 = 무작위로 나오는 모습 전부 나란히, 전용 그림이 없는 세트·유니크도. 그 밖의 종류·룬워드는 없음)

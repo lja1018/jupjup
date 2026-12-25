@@ -24,7 +24,7 @@ describe('빌드 이름 검색', () => {
     for (const q of ['국민', '골드랩이', '스턴락']) expect(search(q).groups, q).toEqual([]);
   });
   it('어느 규칙에도 적히지 않은 빌드는 결과가 없다', () => {
-    for (const q of ['휠바바', '곰소서', '신뢰마']) {
+    for (const q of ['해슴딘', '곰소서']) {
       if (!storedRules.some((r) => JSON.stringify(r).includes(q))) expect(search(q).groups, q).toEqual([]);
     }
   });

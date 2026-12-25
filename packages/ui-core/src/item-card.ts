@@ -83,8 +83,30 @@ const fullOf = (c: ConditionLine) => (byLarzuk(c) ? `라르주크: ${c.full}` : 
 const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
   c.game.map((text) => ({ text: `${text}${byLarzuk(c) ? '(L)' : ''}`, tone, copy: c.name, full: fullOf(c) }));
 
-/** 필수 줄. 에테와 소켓이 둘 다 필수면 게임 툴팁처럼 한 줄에: "무형 (수리 불가), 2소켓(L)" (사용자 2026-12-25) */
-function requiredLines(core: ConditionLine[]): CardLine[] {
+/**
+ * 에테·소켓 중 하나만 필수일 때 나머지 하나가 단독 선호면 그 묶음 (필수 줄에 이어 쓴다).
+ * 다른 조건과 함께 있어야 하는 묶음("무형 + 방어력 750↑")은 떼어 내면 뜻이 달라져서 아니다
+ */
+function pairedExtra({ core, extras, rooted }: Pick<CardSource, 'core' | 'extras' | 'rooted'>): ConditionLine[] | undefined {
+  const [ethereal, sockets] = [core.some((c) => c.kind === 'ethereal'), core.some((c) => c.sockets)];
+  if (!rooted || ethereal === sockets) return undefined;
+  const found = extras.filter((g) => g.length === 1 && (ethereal ? !!g[0]!.sockets : g[0]!.kind === 'ethereal'));
+  return found.length === 1 ? found[0] : undefined;
+}
+
+/**
+ * 필수 줄. 에테와 소켓이 둘 다 필수면 게임 툴팁처럼 한 줄에: "무형 (수리 불가), 2소켓(L)" (사용자 2026-12-25).
+ * paired = 하나만 필수일 때 이어 쓸 선호: "4소켓, 무형 (수리 불가)" — 색은 필수·선호 그대로
+ */
+function requiredLines(core: ConditionLine[], paired?: ConditionLine): CardLine[] {
+  if (paired)
+    return core.flatMap((c) => {
+      const lines = gameLines(c, 'required');
+      if (c.kind !== 'ethereal' && !c.sockets) return lines;
+      const own = lines.map((l) => l.text).join(', ');
+      const extra = `, ${star(paired.popular)}${gameLines(paired, 'preferred').map((l) => l.text).join(', ')}`;
+      return [{ text: own + extra, tone: 'required', copy: `${c.name} + ${paired.name}`, full: `${fullOf(c)} + ${fullOf(paired)}`, spans: [{ text: own, tone: 'required' }, { text: extra, tone: 'preferred' }] }];
+    });
   const pair = [core.find((c) => c.kind === 'ethereal'), core.find((c) => c.sockets)].filter((c) => !!c);
   if (pair.length < 2) return core.flatMap((c) => gameLines(c, 'required'));
   const last = core.filter((c) => pair.includes(c)).at(-1);
@@ -99,6 +121,8 @@ export interface CardHead {
   /** 그림을 에테리얼로 */
   ethereal?: boolean;
   names: { text: string; copy?: string; tone?: CardTone }[];
+  /** 종류로 묶였지만 규칙이 정한 베이스만 될 때 그 이름들: 첫 이름 옆에 "(2종)", 이름은 참고 맨 앞에 나열 (사용자 2026-12-25) */
+  bases?: string[];
   /** 용도 — 줄을 따로 쓰지 않고 첫 이름 옆에 (사용자 2026-12-20) */
   use?: string;
   /** 세트·유니크의 베이스 이름 */
@@ -118,15 +142,19 @@ export interface CardHead {
 export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], after: CardBlock[] = [], optionsFirst = false): Card {
   const score = src.core.find((c) => c.score)?.score;
   // 점수 풀이를 줄로 보여 주므로 같은 내용의 "계산: …" 문장은 뺀다
-  const notes = [...noteTexts(src).filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
+  // 이름 중간에서 줄이 바뀌지 않게 이름 안의 빈칸은 나뉘지 않는 빈칸으로. 이름을 나열하면 메모에 적힌 "베이스: …" 문장은 같은 말이라 뺀다 (메모 원문은 그대로)
+  const { bases } = head;
+  const shown = noteTexts(bases ? { ...src, notes: src.notes.filter((n) => !n.text.startsWith('베이스:')) } : src);
+  const notes = [...(bases ? [`베이스: ${bases.map((b) => b.replaceAll(' ', '\u00a0')).join(', ')}`] : []), ...shown.filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
   const core = src.core.filter((c) => !c.item);
+  const paired = pairedExtra({ ...src, core });
   const required: CardLine[] = [
     // 아래에 고정 옵션도 파란 줄로 나오는 세트·유니크는 어느 쪽이 내 기준인지 제목으로 구분
     ...(core.length && src.item ? [{ text: '필수', tone: 'text' as const }] : []),
-    ...requiredLines(core),
+    ...requiredLines(core, paired?.[0]),
     ...(score?.parts ?? []).map((text): CardLine => ({ text, tone: 'preferred' })),
   ];
-  const preferred = (picksOne(src) ? [] : src.extras).flatMap((group): CardLine[] => {
+  const preferred = (picksOne(src) ? [] : src.extras.filter((g) => g !== paired)).flatMap((group): CardLine[] => {
       const tone = 'preferred';
       if (group.length === 1) return gameLines(group[0]!, tone).map((l) => ({ ...l, text: `${star(group[0]!.popular)}${l.text}` }));
       // 함께 있어야 하는 조합은 나누면 하나만 있어도 되는 것처럼 보여서 한 줄로
@@ -181,8 +209,10 @@ const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'no
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));
+/** 대상 베이스 수 "(2종)" */
+export const baseCount = (bases: string[]) => `(${bases.length}종)`;
 /** 이름 (· 용도) → 정보 한 줄 → 덧붙임. 정보 줄에는 베이스·방어력·요구 레벨을 함께 쓴다 — 하나씩 줄을 쓰면 읽기 어렵다 (사용자 2026-12-24) */
-function headLines({ names, use, base, level, defense, defenses = [], details = [] }: CardHead): CardLine[] {
+function headLines({ names, bases, use, base, level, defense, defenses = [], details = [] }: CardHead): CardLine[] {
   const info = joinSpans([
     ...(base ? [{ text: base.text, tone: 'hint' as const }] : []),
     ...(defense ? [{ text: defense.text, tone: defense.tone }] : []),
@@ -192,7 +222,8 @@ function headLines({ names, use, base, level, defense, defenses = [], details = 
   return [
     ...names.map((x, i): CardLine => {
       const line: CardLine = { tone: 'name', ...x };
-      return use && !i ? { ...line, text: `${x.text} · ${use}`, spans: [{ text: x.text, tone: line.tone }, { text: ` · ${use}`, tone: 'text' }] } : line;
+      const after = i ? [] : [...(bases ? [{ text: ` ${baseCount(bases)}`, tone: 'hint' as const }] : []), ...(use ? [{ text: ` · ${use}`, tone: 'text' as const }] : [])];
+      return after.length ? { ...line, text: x.text + after.map((a) => a.text).join(''), spans: [{ text: x.text, tone: line.tone }, ...after] } : line;
     }),
     ...(info.length ? [{ text, tone: info[0]!.tone, ...(base?.copy ? { copy: base.copy } : {}), ...(defense?.full ? { full: defense.full } : {}), ...(info.length > 1 ? { spans: info } : {}) }] : []),
     ...defenses,
