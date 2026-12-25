@@ -13,10 +13,20 @@ const BORDER = '#3d3d3d';
 /** 카드 테두리보다 밝게 — 어느 옵션까지 한 묶음인지 먼저 보이게 */
 const CHOICE_BORDER = '#6b6b6b';
 
-/** 상세 칸에 스크롤 없이 보이는 높이가 370 쯤이라 글자·줄 간격을 줄였다 (사용자 2026-12-24) */
-const SIZE = 18;
+/** Raycast 상세 칸에 스크롤 없이 보이는 높이 */
+export const VISIBLE_HEIGHT = 370;
+/** 글자 크기·줄 높이. note = 참고 메모와 '다음 중 하나' 제목, small = 세트 보너스, gap = gap 조각의 높이 */
+interface TextSize {
+  size: number;
+  line: number;
+  note: { size: number; line: number };
+  small: { size: number; line: number };
+  gap: number;
+}
+const NORMAL: TextSize = { size: 18, line: 24, note: { size: 16, line: 23 }, small: { size: 16, line: 21 }, gap: 12 };
+/** NORMAL 로 그려서 화면을 넘는 카드만 이 크기로 — 내용은 빼지 않는다 (사용자 2026-12-25, 시안 1안) */
+const COMPACT: TextSize = { size: 16, line: 20, note: { size: 15, line: 19 }, small: { size: 15, line: 18 }, gap: 8 };
 const HINT_SIZE = 16;
-const LINE = 24;
 const SPACING = 0.3;
 /** 상자 안 여백. 글자가 위로 떠 보여서 위를 더 크게 */
 const PAD = { x: 18, top: 11, bottom: 9 };
@@ -24,14 +34,12 @@ const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있�
 const FOOTER = { top: 5, bottom: 2 };
 /** 아이템 그림 위아래 여백, beside = 오른쪽 이름과의 사이 */
 const IMAGE = { top: 3, bottom: 8, beside: 14 };
-/** 세트 보너스: 선 위아래 여백, 작은 글자 */
-const SMALL = { size: 16, line: 21, above: 6, top: 4 };
-/** gap 조각의 높이 */
-const GAP = 12;
+/** 세트 보너스: 선 위아래 여백 */
+const SMALL = { above: 6, top: 4 };
 /** '다음 중 하나' 상자: 제목은 위 테두리 가운데에 걸친다. out = 글자 영역보다 바깥으로 나가는 폭 */
-const CHOICE = { margin: 5, title: 22, bottom: 5, out: 8, size: 16 };
+const CHOICE = { margin: 5, title: 22, bottom: 5, out: 8 };
 /** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
-const NOTE = { size: 16, line: 23, top: 8, bottom: 1, bullet: '· ' };
+const NOTE = { top: 8, bottom: 1, bullet: '· ' };
 
 /** 원본 글꼴 파일 → 글꼴 */
 export function readFont(file: Uint8Array): Font {
@@ -83,11 +91,17 @@ export interface CardImage {
 }
 
 /**
+ * 카드 그림. 화면(VISIBLE_HEIGHT)을 넘으면 작은 글자로 다시 그린다
  * @param width 이미지 폭. 상자는 그 안에서 가운데, 긴 줄은 이 폭에 맞춰 나누고 표가 더 넓으면 전체를 줄인다
  * @param imageUri 그림 → data URI (색을 입혀서). 없으면 그림 없이 그린다
  * @param hint 상자 아래 안내 줄 (플러그인마다 조작이 달라서 밖에서 정한다)
  */
 export function cardSvg(font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined): CardImage {
+  const image = drawCard(NORMAL, font, card, width, hint, imageUri);
+  return image.height > VISIBLE_HEIGHT ? drawCard(COMPACT, font, card, width, hint, imageUri) : image;
+}
+
+function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined): CardImage {
   const upem = font.unitsPerEm;
   const ascent = font.ascender;
   const descent = font.descender;
@@ -210,7 +224,7 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
     else if (b.kind === 'choice') {
       const top = y + CHOICE.margin;
       y = top + CHOICE.title;
-      inner = Math.max(inner, widthOf(b.title, CHOICE.size) + 40);
+      inner = Math.max(inner, widthOf(b.title, note.size) + 40);
       const flow = (items: CardLine[]) => flowLines(items, room - widthOf(','), ', ').forEach((l) => center(l.text, items[0]!.tone, l.colors));
       flow(b.items);
       for (const line of b.lines ?? []) for (const x of colored(line, room)) center(x.text, line.tone, x.colors);
@@ -224,25 +238,25 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
       rules.push(y);
       y += 1 + SMALL.top;
       for (const { items, sep = ', ' } of b.rows) {
-        for (const l of flowLines(items, room - widthOf(sep.trimEnd(), SMALL.size), sep, SMALL.size)) {
-          placed.push({ text: l.text, tone: items[0]!.tone, top: y, size: SMALL.size, line: SMALL.line, colors: l.colors });
-          inner = Math.max(inner, widthOf(l.text, SMALL.size));
-          y += SMALL.line;
+        for (const l of flowLines(items, room - widthOf(sep.trimEnd(), small.size), sep, small.size)) {
+          placed.push({ text: l.text, tone: items[0]!.tone, top: y, size: small.size, line: small.line, colors: l.colors });
+          inner = Math.max(inner, widthOf(l.text, small.size));
+          y += small.line;
         }
       }
-    } else if (b.kind === 'gap') y += GAP;
+    } else if (b.kind === 'gap') y += gap;
     else if (b.kind === 'notes') {
       if (y > PAD.top) {
         y += PAD.bottom;
         rules.push(y);
         y += 1 + NOTE.top;
       }
-      const indent = widthOf(NOTE.bullet, NOTE.size);
+      const indent = widthOf(NOTE.bullet, note.size);
       for (const item of b.items)
-        wrap(item.split(' '), room - indent, NOTE.size).forEach((text, i) => {
+        wrap(item.split(' '), room - indent, note.size).forEach((text, i) => {
           notesAt.push({ text, first: i === 0, top: y });
-          inner = Math.max(inner, indent + widthOf(text, NOTE.size));
-          y += NOTE.line;
+          inner = Math.max(inner, indent + widthOf(text, note.size));
+          y += note.line;
         });
       y += NOTE.bottom;
     } else {
@@ -308,11 +322,11 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   const canvas = Math.max(width, box);
   const left = (canvas - box) / 2;
   for (const c of choices) {
-    const [x, w, titleWidth] = [left + 1 + PAD.x - CHOICE.out, inner + 2 * CHOICE.out, widthOf(c.title, CHOICE.size)];
+    const [x, w, titleWidth] = [left + 1 + PAD.x - CHOICE.out, inner + 2 * CHOICE.out, widthOf(c.title, note.size)];
     body.push(
       `<rect x='${round(x) + 0.5}' y='${c.top + 0.5}' width='${round(w) - 1}' height='${c.bottom - c.top}' rx='4' fill='none' stroke='${CHOICE_BORDER}'/>`,
       `<rect x='${round((canvas - titleWidth) / 2 - 7)}' y='${c.top - 2}' width='${round(titleWidth + 14)}' height='5' fill='${BOX}'/>`,
-      draw(c.title, (canvas - titleWidth) / 2, c.top - CHOICE.title / 2, COLOR.text, CHOICE.size, CHOICE.title),
+      draw(c.title, (canvas - titleWidth) / 2, c.top - CHOICE.title / 2, COLOR.text, note.size, CHOICE.title),
     );
   }
   for (const i of images) body.push(`<image x='${round(canvas / 2 + i.left)}' y='${i.top}' width='${i.width}' height='${i.height}'${i.opacity ? ` opacity='${i.opacity}'` : ''} href='${i.href}'/>`);
@@ -323,8 +337,8 @@ export function cardSvg(font: Font, card: Card, width: number, hint?: string, im
   }
   for (const n of notesAt) {
     const x = left + 1 + PAD.x;
-    if (n.first) body.push(draw(NOTE.bullet, x, n.top, COLOR.hint, NOTE.size, NOTE.line));
-    body.push(draw(n.text, x + widthOf(NOTE.bullet, NOTE.size), n.top, COLOR.hint, NOTE.size, NOTE.line));
+    if (n.first) body.push(draw(NOTE.bullet, x, n.top, COLOR.hint, note.size, note.line));
+    body.push(draw(n.text, x + widthOf(NOTE.bullet, note.size), n.top, COLOR.hint, note.size, note.line));
   }
   const height = y + 1;
   const scale = width / canvas;
