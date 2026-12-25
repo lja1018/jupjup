@@ -5,6 +5,7 @@ import { searchRunewords } from '../catalog/runewords';
 import { TYPE_LABELS_KO } from '../catalog/type-labels';
 import { squash } from '../i18n/text';
 import { glossaryMatches } from './glossary';
+import { storedRules } from './load-rules.test-helper';
 import { TERMS } from './terms';
 
 /** 등록한 약어가 실제 데이터의 대상을 가리키고, 검색하면 그 대상이 나오는지 (terms.json 전체) */
@@ -49,6 +50,10 @@ describe('약어로 검색하면 대상이 나온다', () => {
   });
   it('룬워드', () => {
     expect(pairs(TERMS.runewords).filter(([a, en]) => !searchRunewords(catalog, a).some((r) => r.name.en === en))).toEqual([]);
+  });
+  it('규칙 용도', () => {
+    const uses = new Set(storedRules.flatMap((r) => r.use?.split(/\s*[·/]\s*/) ?? []));
+    expect(Object.keys(TERMS.uses).filter((u) => !uses.has(u))).toEqual([]);
   });
   it('옵션 (용어집)', () => {
     expect(TERMS.stats.filter((t) => !glossaryMatches(t.term).includes(t))).toEqual([]);

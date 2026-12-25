@@ -130,7 +130,7 @@ export interface ConditionLine {
   itemColor?: string;
   /** 인기 조합(rule.popular)의 옵션 — ★ */
   popular?: true;
-  /** 게임 문구, 옵션 하나에 한 줄 ("시전 속도 +10%", "적중당 마나 4% 이상 훔침") — 아이템 카드용 */
+  /** 게임 문구, 옵션 하나에 한 줄 ("시전 속도 +10%", "적중당 마나 4%↑ 훔침") — 아이템 카드용 */
   game: string[];
   /** 세트·유니크를 가리키는 조건 (옵션이 아니라 아이템 이름) */
   item?: true;
@@ -457,7 +457,7 @@ export function createFormatter(catalog: Catalog) {
     const best = short ? anyValueBest(c) : undefined;
     const tail = [
       best !== undefined ? ` (${best})` : '',
-      c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : '',
+      c.sumMinCount ? ` (${c.sumMinCount}줄${AT_LEAST})` : '',
       colorNote(c, colors),
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'en')).join(', ')} 제외)` : '',
     ].join('');
@@ -488,18 +488,18 @@ export function createFormatter(catalog: Catalog) {
 
   /** 조건 하나 → 게임 문구 한 줄. 수치 무관이면 이름 + 최대치 괄호, 게임에 없는 합계는 이름을 이어 쓴다 */
   function gameCondition(c: ModCondition, mode: DisplayMode, colors?: string[]): string {
-    if (c.sumWeights) return `합계 ${c.min ?? 0}점 이상`;
+    if (c.sumWeights) return `합계 ${c.min ?? 0}점${AT_LEAST}`;
     if (mode === 'en') return officialCondition(c, true, colors);
     const best = anyValueBest(c);
     const tail = [
       best !== undefined ? ` (${best})` : '',
-      c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : '',
+      c.sumMinCount ? ` (${c.sumMinCount}줄${AT_LEAST})` : '',
       colorNote(c, colors),
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), 'ko')).join(', ')} 제외)` : '',
     ].join('');
     const value = officialValue(c, true);
     if (c.sumStats) {
-      const sum = value ? ` 합계 ${value.open ? `${value.min} 이상` : range(value.min, value.max)}` : ' 합계';
+      const sum = value ? ` 합계 ${value.open ? `${value.min}${AT_LEAST}` : range(value.min, value.max)}` : ' 합계';
       return `${c.sumStats.map((s) => t(statLabel(catalog, s), 'ko')).join(' + ')}${sum}${tail}`;
     }
     const text = tooltip.conditionText({
@@ -566,7 +566,7 @@ export function createFormatter(catalog: Catalog) {
       : c.min !== undefined ? `${poisonValue(c.stat, c.min)}${AT_LEAST}`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
-    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄 이상)` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${colorNote(c, colors)}${tail}${
+    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄${AT_LEAST})` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${colorNote(c, colors)}${tail}${
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }
@@ -606,7 +606,7 @@ export function createFormatter(catalog: Catalog) {
     if (rule.defense) {
       const d = `${formatDefense(`${rule.defense.min}${AT_LEAST}`, mode)}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`;
       const full = check?.defenseMax !== undefined ? `${mode === 'en' ? tooltip.defenseEn(`${rule.defense.min}${AT_LEAST}`) : `최종 방어 ${rule.defense.min} 이상`} (이 아이템 최대 ${check.defenseMax})` : d;
-      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), game: [mode === 'en' ? d : `방어력 ${rule.defense.min} 이상${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`], unmet: check?.defenseOk === false, kind: 'defense' });
+      out.push({ text: d, full, name: copyName(tooltip.defenseName(), mode), game: [mode === 'en' ? d : `방어력 ${rule.defense.min}${AT_LEAST}${rule.defense.upgraded ? ' (업그레이드 후)' : ''}`], unmet: check?.defenseOk === false, kind: 'defense' });
     }
     // 접두 → 접미 → 오토 → 상급 → 스태프 모드 → 라르주크 → 그 외 (같은 종류 안에서는 규칙 순서)
     const rank = (l: ConditionLine) => (l.slots?.length ? Math.min(...l.slots.map((x) => SLOT_ORDER.indexOf(x))) : SLOT_ORDER.length);

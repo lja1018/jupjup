@@ -174,7 +174,8 @@
     "The Cat's Eye": ["캣아이"],
     "Tyrael's Might": ["티리얼"],
     "Ribcracker": ["립크래커"],
-    "Laying of Hands": ["안수장"]
+    "Laying of Hands": ["안수장"],
+    "Duriel's Shell": ["듀리엘"]
   },
   "sets": {
     "Trang-Oul's Avatar": ["트랑울", "트랑", "트랑셋"],
@@ -282,11 +283,11 @@
     {"term": "풀스옵", "meaning": "레벨에 따른 최대 피해 + 명중률 (접두사 \"바보의\")", "stats": [{"stat": "item_maxdamage_perlevel"}, {"stat": "item_tohit_perlevel"}]},
     {"term": "버프 클러", "meaning": "그림자 단련·흐리기·맹독 등 버프용 스킬이 붙은 클러", "stats": []},
     {"term": "매찬", "meaning": "매직 아이템 발견 확률 (MF)", "stats": [{"stat": "item_magicbonus"}]},
-    {"term": "단일저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
-    {"term": "부분저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
-    {"term": "단일레지", "meaning": "단일 저항 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
-    {"term": "인기저항", "meaning": "인기 단일 저항 = 라레·파레·포레 (사용자, 2026-12-12)", "stats": [{"stat": "lightresist"}, {"stat": "fireresist"}, {"stat": "poisonresist"}]},
-    {"term": "단일스탯", "meaning": "힘/민첩/에너지/활력 중 하나", "stats": [{"stat": "strength"}, {"stat": "dexterity"}, {"stat": "energy"}, {"stat": "vitality"}]},
+    {"term": "단일저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}], "match": "any"},
+    {"term": "부분저항", "meaning": "단일 저항 = 단일레지 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}], "match": "any"},
+    {"term": "단일레지", "meaning": "단일 저항 (화염/번개/냉기/독 중 하나)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}], "match": "any"},
+    {"term": "인기저항", "meaning": "인기 단일 저항 = 라레·파레·포레 (사용자, 2026-12-12)", "stats": [{"stat": "lightresist"}, {"stat": "fireresist"}, {"stat": "poisonresist"}], "match": "any"},
+    {"term": "단일스탯", "meaning": "힘/민첩/에너지/활력 중 하나", "stats": [{"stat": "strength"}, {"stat": "dexterity"}, {"stat": "energy"}, {"stat": "vitality"}], "match": "any"},
     {"term": "어레", "meaning": "명중률 (Attack Rating)", "stats": [{"stat": "tohit"}]},
     {"term": "민뎀", "meaning": "최소 피해 +", "stats": [{"stat": "mindamage"}]},
     {"term": "마흡", "meaning": "마나 흡수 (Mana Leech)", "stats": [{"stat": "manadrainmindam"}]},
@@ -314,7 +315,7 @@
     {"term": "파레", "meaning": "화염 저항 (Fire Resist)", "stats": [{"stat": "fireresist"}]},
     {"term": "주얼", "meaning": "보석(Jewel)", "stats": []},
     {"term": "마상", "meaning": "적 처치 시 마나 회복 (Mana after each Kill)", "stats": [{"stat": "item_manaafterkill"}]},
-    {"term": "주얼러", "meaning": "접두사 보석공의 (Jeweler) — 소켓 4 (써클릿 류는 상한 3)", "stats": [{"stat": "item_numsockets"}]},
+    {"term": "주얼러", "meaning": "접두사 보석공의 (Jeweler) — 소켓 4 (써클릿 류는 상한 3)", "stats": [{"stat": "item_numsockets"}], "quality": "magic", "sockets": {"min": 4, "byType": {"circ": 3}}},
     {"term": "더스크", "meaning": "더스크 슈라우드 (Dusk Shroud)", "stats": []},
     {"term": "와플", "meaning": "와이어 플리스 (Wire Fleece)", "stats": []},
     {"term": "와이엄", "meaning": "웜하이드 (Wyrmhide)", "stats": []},
@@ -371,7 +372,7 @@
     {"term": "호우먼", "meaning": "유니크 네크 방패 호문클루스 (Homunculus)", "stats": []},
     {"term": "다크포스", "meaning": "유니크 네크 방패 어둠의 종자 (Darkforge Spawn)", "stats": []},
     {"term": "데스웹", "meaning": "유니크 원드 죽음의 거미줄 (Death's Web)", "stats": []},
-    {"term": "레지합", "meaning": "화·번·냉·독 저항 합계", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
+    {"term": "레지합", "meaning": "화·번·냉·독 저항 합계", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}], "match": "sum"},
     {"term": "레지 부츠", "meaning": "레어 신발 달려 30 + 레지합 80+", "stats": [{"stat": "item_fastermovevelocity"}]},
     {"term": "라회 부츠", "meaning": "블러드 크래프트 신발 라회 15 + 쌍패(달려 30 + 패힛 10) (+인기 저항) (사용자, 2026-12-12)", "stats": []},
     {"term": "달려", "meaning": "달리기/걷기 속도 증가 (FRW)", "stats": [{"stat": "item_fastermovevelocity"}]},
@@ -380,10 +381,10 @@
     {"term": "패힛 벨트", "meaning": "레어 벨트 패힛 24 + 힘 30 + 피 60 + 레지 2줄", "stats": [{"stat": "item_fastergethitrate"}]},
     {"term": "삥 벨트", "meaning": "레어 벨트 삥 80 근접 (+힘·피·화염 제외 레지)", "stats": [{"stat": "item_goldbonus"}]},
     {"term": "골드랩", "meaning": "유니크 벨트 골드랩 (Goldwrap)", "stats": []},
-    {"term": "렘작", "meaning": "렘(Um) 룬을 소켓에 박음", "stats": []},
+    {"term": "렘작", "meaning": "렘(Lem) 룬을 소켓에 박음", "stats": []},
     {"term": "우움작", "meaning": "우움(Um) 룬을 소켓에 박음 (상처 악화·오픈 운드)", "stats": []},
     {"term": "퀵 로로", "meaning": "레어 한손 무기 에테·내회·40공속·2솟 (로 룬 2개, 질딘 PK)", "stats": [{"stat": "item_fasterattackrate"}]},
-    {"term": "크루얼 퀴크니스", "meaning": "매직 무기 잔혹한(300증뎀) + 기민의(40공속) — 레거시 명", "stats": [{"stat": "item_maxdamage_percent"}]},
+    {"term": "크루얼 퀴크니스", "meaning": "매직 무기 잔혹한(300증뎀) + 기민의(40공속) — 레거시 명", "stats": [{"stat": "item_maxdamage_percent", "min": 300}, {"stat": "item_fasterattackrate", "min": 40}], "quality": "magic"},
     {"term": "슴딘", "meaning": "스마이트 팔라딘 (PK)", "stats": []},
     {"term": "독뼈", "meaning": "네크로맨서 독과 뼈 기술 트리", "stats": [{"stat": "item_addskill_tab", "param": 7}]},
     {"term": "맹독확산", "meaning": "네크 맹독 확산 (Poison Nova)", "stats": [{"stat": "item_singleskill", "param": 92}]},
@@ -396,7 +397,7 @@
     {"term": "홈", "meaning": "소켓 (예: 2홈 = 2소켓, 라주크 = 라르주크 소켓 보상)", "stats": [{"stat": "item_numsockets"}]},
     {"term": "내회", "meaning": "내구도 회복 (자가 수리의/회복의)", "stats": [{"stat": "item_replenish_durability"}]},
     {"term": "라흡", "meaning": "생명력 흡수 (Life Leech)", "stats": [{"stat": "lifedrainmindam"}]},
-    {"term": "노바", "meaning": "번개 파장 (적중 시 번개 파장 — 무기 / 피격 시 번개 파장 — 갑옷)", "stats": [{"stat": "item_skillonhit", "param": 48}, {"stat": "item_skillongethit", "param": 48}]},
+    {"term": "노바", "meaning": "번개 파장 (적중 시 번개 파장 — 무기 / 피격 시 번개 파장 — 갑옷)", "stats": [{"stat": "item_skillonhit", "param": 48}, {"stat": "item_skillongethit", "param": 48}], "match": "any"},
     {"term": "아볼", "meaning": "얼음살 (Ice Bolt) — 공격 시 얼음살", "stats": [{"stat": "item_skillonattack", "param": 39}]},
     {"term": "맥뎀", "meaning": "최대 피해 + (맥과 같음)", "stats": [{"stat": "maxdamage"}]},
     {"term": "파뎀", "meaning": "화염 피해", "stats": [{"stat": "firemaxdam"}]},
@@ -464,5 +465,8 @@
     {"term": "전투", "meaning": "전투참 = 팔라·바바 전투 기술 부적 둘 다 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 12}], "types": ["char"]},
     {"term": "무술", "meaning": "무술참 = 어쌔 무술 기술 부적 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 20}], "types": ["char"]}
   ],
-  "builds": ["질딘", "슴딘", "해슴딘", "해머딘", "피스트딘", "햄피딘", "본넥", "독넥", "조폭넥", "라스마", "자벨마", "원소마", "신뢰마", "트랩씬", "늑드루", "곰드루", "엘리드루", "불드루", "체라소서", "사신소서", "곰소서", "삥바바", "휠바바", "삥밥"]
+  "uses": {
+    "신뢰": ["신뢰마"]
+  },
+  "builds": ["질딘", "슴딘", "해슴딘", "해머딘", "피스트딘", "햄피딘", "본넥", "독넥", "조폭넥", "라스마", "자벨마", "원소마", "트랩씬", "늑드루", "곰드루", "엘리드루", "불드루", "체라소서", "사신소서", "곰소서", "삥바바", "삥밥", "렘작", "우움작"]
 }

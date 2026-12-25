@@ -53,7 +53,7 @@ describe('english conditions use the official enUS text', () => {
   });
   it('no official text: official names joined by symbols, leftovers stay korean', () => {
     const res = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
-    expect(en({ stat: 'fireresist', sumStats: res, min: 80, sumMinCount: 2 })).toBe('Fire Resist + Lightning Resist + Cold Resist + Poison Resist 80↑ (2줄 이상)');
+    expect(en({ stat: 'fireresist', sumStats: res, min: 80, sumMinCount: 2 })).toBe('Fire Resist + Lightning Resist + Cold Resist + Poison Resist 80↑ (2줄↑)');
     expect(en({ stat: 'strength', sumStats: ['strength', 'dexterity', 'maxhp', 'tohit', 'mindamage'], sumWeights: [1, 1, 1 / 3, 1 / 5, 1.5], min: 70 })).toBe('Strength + Dexterity + Life÷3 + Attack Rating÷5 + Minimum Damage×1.5 70↑');
     expect(en({ stat: 'firemaxdam', min: 1, colored: true })).toBe('Maximum Fire Damage (색 변경)');
   });
@@ -76,7 +76,7 @@ describe('english conditions use the official enUS text', () => {
 
 describe('every user rule in english', () => {
   // 게임에 공식 문구가 없어 한글로 남기기로 한 것 (사용자 2026-12-13) + param 없는 기술 조건
-  const KOREAN_LEFT = /\((업그레이드 후|\d줄 이상|.+ 제외)\)|^개별 기술|^기술 트리/g;
+  const KOREAN_LEFT = /\((업그레이드 후|\d줄↑|.+ 제외)\)|^개별 기술|^기술 트리/g;
   it('keeps the same lines as korean and leaves no slang', () => {
     for (const rule of expandRules(userRules)) {
       const ko = fmt.ruleConditions(rule, 'ko');
