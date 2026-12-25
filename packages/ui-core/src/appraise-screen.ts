@@ -43,7 +43,7 @@ import {
 } from '@jupjup/core';
 import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, range, slotRows, slotRowTitle, t, type ConditionLine, type RunewordBase, type RunewordView, type SlotItem, type SlotRow } from './format';
-import { compareCard, emptyCard, itemCard, noteTexts, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
+import { compareCard, emptyCard, itemCard, noteKey, noteTexts, picksOne, uniqueNotes, withoutShown, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
@@ -488,7 +488,12 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
   /** 합친 카드: 용도 → 공통 필수 → 다음 중 하나(조합마다 한 줄) → 공통 선호 → 일부 조합의 선호 → 메모 */
   function comboItem(g: QuickGroup, units: HitFamily[][], pinned: Row[], tier?: string): { item: ResultItem; source: CardSource } {
     const families = units.flat().flatMap(comboFamilies);
-    const c = combine(families, mode, fmt.familyLines);
+    const typeNotes = pinnedLines(pinned);
+    const linesOf = (f: HitFamily, m: DisplayMode) => {
+      const l = fmt.familyLines(f, m);
+      return { ...l, notes: withoutShown(l.notes, typeNotes) };
+    };
+    const c = combine(families, mode, linesOf);
     const rules = families.flatMap((f) => [f.root!, ...f.variants]).map((h) => h.rule);
     const comboText = (x: ConditionLine[], k: 'text' | 'full' = 'text') => x.map((y) => y[k]).join(' + ');
     // 비교표에도 뺀 조합은 쓰지 않는다
@@ -530,9 +535,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       details: completedDefense(g, rules),
       ...defenseInfo,
     };
-    const typeNotes = pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]);
     const listMode = mode === 'both' ? 'ko' : mode;
-    const shared = mode === 'both' ? combine(families, listMode, fmt.familyLines).core : c.core;
+    const shared = mode === 'both' ? combine(families, listMode, linesOf).core : c.core;
     return {
       source,
       item: {
@@ -548,9 +552,19 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     };
   }
 
+  /** 종류 공통 메모를 문장마다 한 줄로 */
+  function pinnedLines(pinned: Row[]): string[] {
+    return uniqueNotes(pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]));
+  }
+
   function familyItem(g: QuickGroup, fs: HitFamily[], pinned: Row[], groupTitle: string, tier?: string): { item: ResultItem; source: CardSource } {
     const f = fs[0]!;
-    const lines = groupLines(fs, mode);
+    const typeNotes = pinnedLines(pinned);
+    const allLines = groupLines(fs, mode);
+    // 카드 전체에 해당하는 문장이 있으면 옵션에 붙은 같은 문장은 뺀다
+    const own: CardSource['notes'] = withoutShown(allLines.notes, typeNotes);
+    const whole = own.filter((n) => !n.of).map((n) => n.text);
+    const lines = { ...allLines, notes: [...uniqueNotes(whole).map((text): CardSource['notes'][number] => ({ text })), ...withoutShown(own.filter((n) => n.of), whole)] };
     const coreText = lines.core.map((c) => c.text).join(' + ');
     const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
     // 목록의 옵션 글자는 비교 표처럼 병기 모드여도 한글만 (사용자 2026-12-20). 아이템 이름은 병기 그대로
@@ -594,17 +608,20 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     if (core.length && !weightedOnly) detail.push({ role: 'core', rows: core });
     const extras = slotLines(slotRows(lines.extras, { bySlot }), 'extra');
     if (extras.length) detail.push({ role: 'extras', rows: extras });
-    // 일부 조합에만 있는 메모는 조합 이름 아래로 묶음
-    const noteRows: Row[] = [];
-    const byOf = new Map<string, string[]>();
+    // 일부 조합에만 있는 메모는 조합 이름 아래로. 같은 문장은 한 번만, 해당하는 조합을 모두 적는다 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
+    const noteRows: Row[] = lines.notes.filter((n) => !n.of).map((n) => ({ text: n.text }));
+    const ofsOf = new Map<string, { text: string; ofs: string[] }>();
     for (const n of lines.notes) {
-      if (!n.of) noteRows.push({ text: n.text });
-      else (byOf.get(n.of) ?? byOf.set(n.of, []).get(n.of)!).push(n.text);
+      if (!n.of) continue;
+      const x = ofsOf.get(noteKey(n.text)) ?? ofsOf.set(noteKey(n.text), { text: n.text, ofs: [] }).get(noteKey(n.text))!;
+      x.ofs.push(n.of.replace(/^★ /, ''));
     }
-    // 같은 메모를 가진 조합끼리 한 줄로 ("파레 30 · 라레 30" → 레지는 파레·라레 선호)
-    const byTexts = new Map<string, string[]>();
-    for (const [of, texts] of byOf) (byTexts.get(texts.join('\n')) ?? byTexts.set(texts.join('\n'), []).get(texts.join('\n'))!).push(of.replace(/^★ /, ''));
-    for (const [texts, ofs] of byTexts) noteRows.push({ text: ofs.join(' · '), children: texts.split('\n').map((text) => ({ text })) });
+    const byOwners = new Map<string, Row[]>();
+    for (const { text, ofs } of ofsOf.values()) {
+      const owners = ofs.join(' · ');
+      (byOwners.get(owners) ?? byOwners.set(owners, []).get(owners)!).push({ text });
+    }
+    for (const [text, children] of byOwners) noteRows.push({ text, children });
     noteRows.push(...pinned);
     if (noteRows.length) detail.push({ role: 'notes', title: '참고', rows: noteRows });
     const defense = defenseSection(g, all.find((h) => h.rule.defense)?.rule);
@@ -616,7 +633,6 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const n = f.variants.length;
     const itemName = lines.core.find((c) => c.item)?.text;
     const source: CardSource = { ...(use ? { use } : {}), ...(itemName ? { item: itemName } : {}), core: lines.core, extras: lines.extras, rooted, notes: lines.notes };
-    const typeNotes = pinned.flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((x) => x.text)]);
     // 세트·유니크 하나면 게임 툴팁처럼 그 아이템의 이름·베이스·고정 옵션. 여러 개면 아이템마다 이름을 제목으로
     const shown = g.unique ? [g.unique] : uniques;
     const only = shown.length === 1 ? shown[0]! : undefined;

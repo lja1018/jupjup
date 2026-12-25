@@ -1,6 +1,6 @@
 import type { DisplayMode, HitFamily } from '@jupjup/core';
 import { isStricter, type ConditionLine } from './format';
-import { noteTexts, type CardSource } from './item-card';
+import { noteKey, noteTexts, type CardSource } from './item-card';
 
 /**
  * 같은 용도의 규칙 묶음을 카드 한 장으로 (사용자 2026-12-25): 공통 필수·선호·메모는 한 번만, 다른 필수만 조합마다 한 줄.
@@ -114,7 +114,7 @@ export function combine(families: HitFamily[], mode: DisplayMode, linesOf: (f: H
     const of = nameOf(owners);
     (comboExtras.find((x) => x.of === of) ?? comboExtras[comboExtras.push({ of, extras: [] }) - 1]!).extras.push(value);
   }
-  const notes = ownersOf(brief.map((l) => noteTexts({ ...l, rooted: true })), (x) => x)
+  const notes = ownersOf(brief.map((l) => noteTexts({ ...l, rooted: true })), noteKey)
     .map(({ value: text, owners }) => (owners.length === families.length ? { text } : { text, of: nameOf(owners), combo: true as const }));
 
   return { use: byClass ? splitTail(uses[0]!)[0] : uses[0]!, core, extras, notes, comboExtras, byClass, combos: byClass ? classCombos(rests, uses, mode) : kept.length > 1 ? kept.map((i) => rests[i]!.map(asRange)) : [] };

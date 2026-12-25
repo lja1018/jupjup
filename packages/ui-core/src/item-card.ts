@@ -38,11 +38,22 @@ export const picksOne = ({ rooted, extras }: CardSource) => !rooted && extras.le
 const shortUse = (use?: string) => use?.split(' · ')[0] ?? '';
 const star = (popular?: boolean) => (popular ? '★ ' : '');
 
+/** 같은 문장인지 비교할 글자: 띄어쓰기와 끝 마침표만 다른 것은 같은 문장 (사용자 2026-12-25: 문장이 같으면 카드에 한 번만) */
+export const noteKey = (text: string) => text.replace(/\s+/g, '').replace(/\.$/, '');
+/** 같은 문장은 처음 것만 */
+export const uniqueNotes = (texts: string[]) => texts.filter((x, i) => texts.findIndex((y) => noteKey(y) === noteKey(x)) === i);
+/** 카드 전체 메모(종류 공통)에 이미 있는 문장은 규칙·옵션 메모에서 뺀다 */
+export const withoutShown = <T extends { text: string }>(notes: T[], shown: string[]): T[] => {
+  const keys = new Set(shown.map(noteKey));
+  return notes.filter((n) => !keys.has(noteKey(n.text)));
+};
+
 /** 조건부 메모: 메모에 그 옵션 이름이 이미 있으면("레지는 파레·라레 선호") 그대로, 없으면 어느 옵션 얘기인지 앞에 ("번개 파수기 3+: 최고 재료") */
 export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 'extras' | 'rooted'>): string[] {
   const out: string[] = [];
   // 합친 묶음의 일부 조합 것: 메모에 옵션 이름이 있어도 어느 조합인지 늘 적고, 조합마다 한 항목으로
   const combos = new Map<string, string[]>();
+  const has = (text: string) => out.some((x) => noteKey(x) === noteKey(text));
   const owners = new Map<string, string[]>();
   for (const { text, of, combo } of notes) {
     if (combo && of) {
@@ -53,11 +64,11 @@ export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 
     const n = { text, of: of && withoutColorNote(of) };
     const name = n.of?.replace(/^★ /, '').split(' + ')[0]!.replace(/\s*[\d(].*$/, '');
     if (!n.of || (name && n.text.includes(name))) {
-      if (!out.includes(n.text)) out.push(n.text);
+      if (!has(n.text)) out.push(n.text);
     } else owners.set(n.text, [...(owners.get(n.text) ?? []), n.of.replace(/^★ /, '')]);
   }
   for (const [text, ofs] of owners) {
-    if (out.includes(text)) continue;
+    if (has(text)) continue;
     // 고를 수 있는 옵션 전부에 해당하는 메모면 어느 옵션인지 적지 않는다
     const all = !rooted && ofs.length >= extras.length;
     const owner = ofs.length > 3 ? `${ofs[0]} 외 ${ofs.length - 1}종` : ofs.join(', ');
