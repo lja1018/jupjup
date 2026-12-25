@@ -76,6 +76,8 @@ export interface CardHead {
   /** 그림을 에테리얼로 */
   ethereal?: boolean;
   names: { text: string; copy?: string; tone?: CardTone }[];
+  /** 종류로 묶였지만 규칙이 정한 베이스만 될 때 그 이름들: 첫 이름 옆에 "(2종)", 이름은 참고 맨 앞에 나열 (사용자 2026-12-25) */
+  bases?: string[];
   /** 용도 — 줄을 따로 쓰지 않고 첫 이름 옆에 (사용자 2026-12-20) */
   use?: string;
   /** 세트·유니크의 베이스 이름 */
@@ -95,7 +97,10 @@ export interface CardHead {
 export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], after: CardBlock[] = [], optionsFirst = false): Card {
   const score = src.core.find((c) => c.score)?.score;
   // 점수 풀이를 줄로 보여 주므로 같은 내용의 "계산: …" 문장은 뺀다
-  const notes = [...noteTexts(src).filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
+  // 이름 중간에서 줄이 바뀌지 않게 이름 안의 빈칸은 나뉘지 않는 빈칸으로. 이름을 나열하면 메모에 적힌 "베이스: …" 문장은 같은 말이라 뺀다 (메모 원문은 그대로)
+  const { bases } = head;
+  const shown = noteTexts(bases ? { ...src, notes: src.notes.filter((n) => !n.text.startsWith('베이스:')) } : src);
+  const notes = [...(bases ? [`베이스: ${bases.map((b) => b.replaceAll(' ', '\u00a0')).join(', ')}`] : []), ...shown.filter((n) => !score || !n.startsWith('계산:')), ...typeNotes];
   const core = src.core.filter((c) => !c.item);
   const lines: CardLine[] = [
     // 아래에 고정 옵션도 파란 줄로 나오는 세트·유니크는 어느 쪽이 내 기준인지 제목으로 구분
@@ -143,8 +148,10 @@ const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'no
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));
+/** 대상 베이스 수 "(2종)" */
+export const baseCount = (bases: string[]) => `(${bases.length}종)`;
 /** 이름 (· 용도) → 정보 한 줄 → 덧붙임. 정보 줄에는 베이스·방어력·요구 레벨을 함께 쓴다 — 하나씩 줄을 쓰면 읽기 어렵다 (사용자 2026-12-24) */
-function headLines({ names, use, base, level, defense, defenses = [], details = [] }: CardHead): CardLine[] {
+function headLines({ names, bases, use, base, level, defense, defenses = [], details = [] }: CardHead): CardLine[] {
   const info = joinSpans([
     ...(base ? [{ text: base.text, tone: 'hint' as const }] : []),
     ...(defense ? [{ text: defense.text, tone: defense.tone }] : []),
@@ -154,7 +161,8 @@ function headLines({ names, use, base, level, defense, defenses = [], details = 
   return [
     ...names.map((x, i): CardLine => {
       const line: CardLine = { tone: 'name', ...x };
-      return use && !i ? { ...line, text: `${x.text} · ${use}`, spans: [{ text: x.text, tone: line.tone }, { text: ` · ${use}`, tone: 'text' }] } : line;
+      const after = i ? [] : [...(bases ? [{ text: ` ${baseCount(bases)}`, tone: 'hint' as const }] : []), ...(use ? [{ text: ` · ${use}`, tone: 'text' as const }] : [])];
+      return after.length ? { ...line, text: x.text + after.map((a) => a.text).join(''), spans: [{ text: x.text, tone: line.tone }, ...after] } : line;
     }),
     ...(info.length ? [{ text, tone: info[0]!.tone, ...(base?.copy ? { copy: base.copy } : {}), ...(defense?.full ? { full: defense.full } : {}), ...(info.length > 1 ? { spans: info } : {}) }] : []),
     ...defenses,

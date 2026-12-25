@@ -30,6 +30,7 @@ import {
   stripPunctuation,
   subtypesWithRules,
   typeImages,
+  typeLabel,
   uniqueImages,
   type Catalog,
   type DisplayMode,
@@ -43,7 +44,7 @@ import {
 } from '@jupjup/core';
 import type { ItemBaseRecord, RunewordRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, createFormatter, QUALITY_LABEL, range, slotRows, slotRowTitle, t, type ConditionLine, type RunewordBase, type RunewordView, type SlotItem, type SlotRow } from './format';
-import { compareCard, emptyCard, itemCard, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
+import { baseCount, compareCard, emptyCard, itemCard, picksOne, sectionBlocks, type CardHead, type CardSource } from './item-card';
 import { combinedEmpty } from './combined-empty';
 import { craftRecipeGroup } from './craft-recipes';
 import { nameTone } from './card-style';
@@ -226,6 +227,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
                 : ((g.unique ? undefined : inSubtypes([g.item], g.quality)) ?? unknown)),
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
+    const bases = targetBases(g, g.hits.map((h) => h.rule));
     const families = mergeFamilies(groupHits(g.hits)).map((fs) => familyItem(g, fs, pinned, title, tier));
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     return {
@@ -234,7 +236,7 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       kind: 'item',
       header: {
         // 묶음 제목도 병기 모드에서는 한글만 (사용자 2026-12-20)
-        title: [t(g.item.label, listMode), ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
+        title: [`${t(g.item.label, listMode)}${bases ? ` ${baseCount(bases)}` : ''}`, ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
         ...(tier ? { subtitle: tier } : {}),
         tags: [
           { text: t(g.item.label, mode), tone: 'name', copy: copyName(g.item.label, mode) },
@@ -248,6 +250,21 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
       ...(empty ? { empty } : {}),
       actions: [{ id: 'select', label: '전체 옵션 보기', payload: { item: g.item, quality: g.quality } }, ...(g.unique ? traderieActions(g.unique, traderie, mode) : [])],
     };
+  }
+
+  /**
+   * 종류로 묶인 규칙들이 정한 베이스 이름 ("아마존 활" → 그랜드 메이트런 보우, 메이트리어컬 보우). 병기 모드에서도 한글만.
+   * 베이스를 정하지 않은 규칙이 섞였거나 규칙마다 다르면 undefined — 합쳐 적으면 틀린 말이 된다
+   */
+  function targetBases(g: QuickGroup, targets: Rule[]): string[] | undefined {
+    if (g.unique || g.item.kind !== 'type') return undefined;
+    // 이름이 같은 종류(클로 h2h·h2h2)는 한 묶음으로 합쳐져 있다
+    const sameName = (code: string) => code === g.item.code || (!!g.item.label.ko && typeLabel(catalog, code).ko === g.item.label.ko);
+    const lists = targets.map((r) => (r.target.bases ?? []).flatMap((c) => catalog.base(c) ?? []).filter((b) => [...catalog.baseTypes(b)].some(sameName)));
+    const key = (bases: ItemBaseRecord[]) => bases.map((b) => b.code).sort().join();
+    const [first] = lists;
+    if (!first?.length || lists.some((x) => key(x) !== key(first))) return undefined;
+    return first.map((b) => t(b.name, mode === 'both' ? 'ko' : mode));
   }
 
   /** 베이스가 정해졌거나 베이스가 하나뿐인 종류(반지·부적 …)의 그림. "매직 단검"처럼 종류만 정해졌으면 없다. 매직은 필수 접사가 바꾸는 색으로 */
@@ -544,6 +561,8 @@ export function appraiseScreen(catalog: Catalog, input: AppraiseInput): Appraise
     const { marked, ...defenseInfo } = defenseHead(g, only, all.map((h) => h.rule));
     named.ethereal = only ? asksEthereal(only) : isEthereal(g, all.map((h) => h.rule));
     Object.assign(named, defenseInfo);
+    const bases = shown.length ? undefined : targetBases(g, all.map((h) => h.rule));
+    if (bases) named.bases = bases;
     if (!only) named.details = completedDefense(g, all.map((h) => h.rule));
     const head: CardHead = use ? { ...named, use } : named;
     // 세트·유니크 하나면 필수는 그 옵션·방어력 옆에 표시하고, 합칠 수 없는 조건만 따로

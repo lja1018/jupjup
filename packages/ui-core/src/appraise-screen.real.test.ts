@@ -277,11 +277,11 @@ describe('상위 종류 이름으로 검색', () => {
   it('네크 방패·물병 = 부두 머리, 방패 검색 순서는 그대로', () => {
     const titles = (q: string) => screen(q).groups.map((g) => g.header.title);
     for (const q of ['네크 방패', '네크방패', '물병']) expect(titles(q)[0], q).toBe('부두 머리 · 매직');
-    expect(titles('매직 방패')).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+    expect(titles('매직 방패')).toEqual(['방패 · 매직', '팔라딘 방패 (6종) · 매직', '부두 머리 · 매직', '마도서 · 매직']);
   });
   it('등급 + 방패: 그 등급만', () => {
     // 약어(쉴드)는 이름이 맞는 베이스(스몰 쉴드…)가 전처럼 뒤에 붙는다
-    for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+    for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 (6종) · 매직', '부두 머리 · 매직', '마도서 · 매직']);
     expect(screen('매직 방패').groups.every((g) => g.items.length > 0)).toBe(true);
     // 어디에도 규칙이 없으면 같은 안내를 하위 종류마다 되풀이하지 않는다
     expect(titles('크래프트 방패')).toEqual(['방패 · 크래프트']);
@@ -327,7 +327,7 @@ describe('상위 종류 이름으로 검색', () => {
     expect(['검', '도끼', '갑옷', '주얼'].map(codes)).toEqual([['swor'], ['axe'], ['tors'], ['jewl']]);
     expect(titles('매직 투구')).toEqual(['투구 · 매직', '바바리안 투구 · 매직', '드루이드 투구 · 매직', '써클릿 · 매직']);
     expect(titles('에테 매직 투구')).toEqual(titles('매직 투구'));
-    expect(titles('노멀 창')).toEqual(['창 · 노멀', '아마존 창 · 노멀']);
+    expect(titles('노멀 창')).toEqual(['창 · 노멀', '아마존 창 (1종) · 노멀']);
     expect(titles('매직 창')).toEqual(['아마존 투창 · 매직']);
   });
   it('하위 종류의 규칙을 잃지도, 상위에 이미 보인 규칙을 되풀이하지도 않는다', () => {
@@ -341,7 +341,7 @@ describe('상위 종류 이름으로 검색', () => {
     expect(titles('레어 활')).toEqual(['활 · 레어']);
   });
   it('빈 하위 종류 묶음은 나오지 않고, 어디에도 없으면 안내 하나만', () => {
-    expect(titles('크래프트 투구')).toEqual(['투구 · 크래프트']);
+    expect(titles('크래프트 투구')).toEqual(['투구 (1종) · 크래프트']);
     for (const [q, title] of [['크래프트 활', '활 · 크래프트'], ['크래프트 창', '창 · 크래프트']] as const) {
       expect(titles(q), q).toEqual([title]);
       expect(itemGroup(screen(q).groups).items, q).toEqual([]);
