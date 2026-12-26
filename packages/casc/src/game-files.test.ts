@@ -4,7 +4,6 @@ import { extractFiles, extractItems, jupjupDataItems, safePath } from './extract
 import { blte, fakeGame, memoryWriter, plainBlte, text, VERSION, type Packed } from './fake-game.test-helper';
 import { CDN_HOSTS, openGameFiles } from './game-files';
 import { md5 } from './md5';
-import { parseSprite } from './sprite';
 
 const file = (content: string, mode = 'Z'): Packed & { size: number } => ({ ...blte([{ mode, data: text(content) }]), size: content.length });
 const plain = (content: string) => ({ ...plainBlte(text(content)), size: content.length });
@@ -118,9 +117,6 @@ describe('파일 읽기', () => {
     const data = await files.read(0);
     expect(hex(md5(data))).toBe(hex(md5(concat(chunks.map((c) => c.data)))));
     expect(game.requests.length - before).toBe(4); // 조각표 + 조각 셋
-    // 미리보기는 앞부분만
-    expect((await files.readStart(0, 100)).length).toBe(3 * 1024 * 1024);
-    expect(game.requests.length - before).toBe(6);
   });
 
   it('한 서버가 실패하면 다른 서버로', async () => {
@@ -194,26 +190,5 @@ describe('꺼내기', () => {
   it('저장 폴더 밖이나 Windows 에서 못 쓰는 이름은 막는다', () => {
     expect(safePath('3.4/data/a.txt')).toBe('3.4/data/a.txt');
     for (const bad of ['../a', '/a', 'a//b', 'a/..', 'a\\b', 'c:/a', 'a/nul.txt', 'a/b.']) expect(() => safePath(bad), bad).toThrow('저장할 수 없는');
-  });
-});
-
-describe('그림', () => {
-  const sprite = (version: number, w: number, h: number, frames: number) => {
-    const b = new Uint8Array(40 + w * h * 4);
-    const v = new DataView(b.buffer);
-    b.set(text('SpA1'));
-    v.setUint16(4, version, true);
-    v.setUint32(8, w, true);
-    v.setUint32(12, h, true);
-    v.setUint32(20, frames, true);
-    return b.fill(7, 40);
-  };
-  it('크기·장 수·점', () => {
-    expect(parseSprite(sprite(31, 4, 2, 2))).toEqual({ width: 4, height: 2, frames: 2, rgba: new Uint8Array(32).fill(7) });
-  });
-  it('압축된 것·잘린 것·다른 형식은 던진다', () => {
-    expect(() => parseSprite(sprite(61, 4, 2, 1))).toThrow('압축된 그림');
-    expect(() => parseSprite(sprite(31, 4, 2, 1).slice(0, 50))).toThrow('깨졌습니다');
-    expect(() => parseSprite(text('hello'))).toThrow('그림 형식이 아닙니다');
   });
 });

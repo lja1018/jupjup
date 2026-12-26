@@ -1,9 +1,11 @@
-import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { mkdir, open, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { inflate } from 'node:zlib';
 import type { CascHost, FileWriter } from '@jupjup/casc';
 import { download } from './download';
+import { TAR } from './unpack';
 
 const unzip = promisify(inflate) as (data: Uint8Array, options: { maxOutputLength: number }) => Promise<Buffer>;
 
@@ -49,4 +51,16 @@ export function nodeFileWriter(root: string): FileWriter {
       };
     },
   };
+}
+
+/** folder 안의 것을 zip 하나로 (폴더 이름은 넣지 않는다). COPYFILE_DISABLE = macOS 가 `._` 파일을 끼워 넣지 않게 */
+export async function zipFolder(folder: string, zip: string): Promise<void> {
+  const temp = `${zip}.part`;
+  await mkdir(dirname(zip), { recursive: true });
+  try {
+    await promisify(execFile)(TAR, ['--format', 'zip', '-cf', temp, '-C', folder, ...(await readdir(folder))], { env: { ...process.env, COPYFILE_DISABLE: '1' } });
+    await rename(temp, zip);
+  } finally {
+    await rm(temp, { force: true });
+  }
 }

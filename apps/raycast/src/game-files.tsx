@@ -1,16 +1,12 @@
-import { Action, ActionPanel, Color, confirmAlert, Detail, environment, getPreferenceValues, Icon, List, showInFinder, showToast, Toast } from '@raycast/api';
-import { extractFiles, openGameFiles, parseSprite, type GameFiles as Game } from '@jupjup/casc';
-import {
-  extractConfirm, extractProgressText, extractResultText, fileSizeText, folderExtract, GAME_FILES_TEXT as T, gameFilesScreen, parsePreviewTable, PREVIEW_TEXT, previewKind, previewRows, spriteInfo,
-  TEXT_PREVIEW_BYTES, type GameFilesExtract, type PreviewTable,
-} from '@jupjup/ui-core';
-import { mkdir } from 'node:fs/promises';
+import { Action, ActionPanel, Color, confirmAlert, environment, getPreferenceValues, Icon, List, showInFinder, showToast, Toast } from '@raycast/api';
+import { extractFiles, openGameFiles, type GameFiles as Game } from '@jupjup/casc';
+import { extractConfirm, extractDoneText, extractProblem, extractProgressText, fileExtract, folderExtract, GAME_FILES_TEXT as T, gameFilesScreen, type GameFilesExtract } from '@jupjup/ui-core';
+import { rm } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { useEffect, useMemo, useState } from 'react';
-import { nodeCascHost, nodeFileWriter } from './game-files-host';
+import { nodeCascHost, nodeFileWriter, zipFolder } from './game-files-host';
 import type { ViewProps } from './menu';
-import { encodePng } from './png';
 
 const host = nodeCascHost(environment.supportPath);
 
@@ -22,24 +18,23 @@ const destination = () => getPreferenceValues<{ gameFilesFolder?: string }>().ga
 
 let running = false;
 
-/** 확인을 받고 꺼낸다. 한 번에 하나만 */
-async function runExtract(game: Game, extract: GameFilesExtract, { ask = true } = {}) {
+/** 여럿이면 확인을 받아 zip 하나로, 하나면 묻지 않고 그 파일만. 한 번에 하나씩 */
+async function runExtract(game: Game, extract: GameFilesExtract) {
   if (running) return void (await showToast({ style: Toast.Style.Failure, title: T.busy }));
   running = true;
+  // 다 받은 뒤에 묶으므로 받는 동안은 확장 폴더에 둔다 (전에 멈춘 것이 남아 있으면 지운다)
+  const temp = join(environment.supportPath, 'game-files-extract');
   try {
     const root = destination();
-    if (ask && !(await confirmAlert({ ...extractConfirm(extract, root), primaryAction: { title: T.confirm } }))) return;
+    if (extract.zip && !(await confirmAlert({ ...extractConfirm(extract, root), primaryAction: { title: T.confirm } }))) return;
     let cancelled = false;
-    const items = extract.plan();
-    const toast = await showToast({
-      style: Toast.Style.Animated,
-      title: extract.title,
-      primaryAction: { title: T.cancel, onAction: () => void (cancelled = true) },
-    });
+    const toast = await showToast({ style: Toast.Style.Animated, title: extract.title, primaryAction: { title: T.cancel, onAction: () => void (cancelled = true) } });
+    const fail = (text: { title: string; message: string }) => Object.assign(toast, { style: Toast.Style.Failure, primaryAction: undefined, ...text });
     try {
-      await mkdir(root, { recursive: true });
+      await rm(temp, { recursive: true, force: true });
+      const items = extract.plan();
       let shown = Date.now();
-      const result = await extractFiles(game, items, nodeFileWriter(root), {
+      const result = await extractFiles(game, items, nodeFileWriter(extract.zip ? temp : root), {
         isCancelled: () => cancelled,
         onProgress(p) {
           // 토스트 갱신이 몰리지 않게
@@ -48,25 +43,24 @@ async function runExtract(game: Game, extract: GameFilesExtract, { ask = true } 
           Object.assign(toast, extractProgressText(p));
         },
       });
-      const text = extractResultText(result);
-      // 하나면 그 파일, 여럿이면 버전 폴더(raw/<버전> 또는 <버전>)를 연다
-      const parts = items[0]!.to.split('/');
-      const show = join(root, ...(items.length === 1 ? parts : parts.slice(0, parts[0] === 'raw' ? 2 : 1)));
-      Object.assign(toast, {
-        style: text.tone === 'success' ? Toast.Style.Success : Toast.Style.Failure,
-        title: text.title,
-        message: text.message ?? show,
-        primaryAction: result.done ? { title: T.showResult, onAction: () => void showInFinder(show) } : undefined,
-      });
+      const problem = extractProblem(result);
+      if (problem) return void fail(problem);
+      const saved = join(root, ...(extract.zip ?? items[0]!.to).split('/'));
+      if (extract.zip) {
+        Object.assign(toast, { title: T.zipping, message: extract.zip, primaryAction: undefined });
+        await zipFolder(temp, saved);
+      }
+      Object.assign(toast, { style: Toast.Style.Success, title: extractDoneText(result.done), message: saved, primaryAction: { title: T.showResult, onAction: () => void showInFinder(saved) } });
     } catch (e) {
-      Object.assign(toast, { style: Toast.Style.Failure, title: T.extractFile, message: e instanceof Error ? e.message : String(e), primaryAction: undefined });
+      fail({ title: T.failed, message: e instanceof Error ? e.message : String(e) });
     }
   } finally {
+    await rm(temp, { recursive: true, force: true }).catch(() => {});
     running = false;
   }
 }
 
-/** 지금 게임 버전의 파일 찾기·미리보기·꺼내기 (내용은 모두 ui-core gameFilesScreen). 꺼낸 것은 감정 결과에 쓰지 않는다 */
+/** 지금 게임 버전의 파일 찾기·꺼내기 (내용은 모두 ui-core gameFilesScreen). 꺼낸 것은 감정 결과에 쓰지 않는다 */
 export function GameFiles({ dropdown, menuActions }: ViewProps) {
   const [game, setGame] = useState(opened);
   const [ratio, setRatio] = useState(0);
@@ -161,93 +155,17 @@ export function GameFiles({ dropdown, menuActions }: ViewProps) {
         {screen.files.map((f) => (
           <List.Item
             key={f.file}
-            icon={typeof previewKind(f.name, 0) === 'string' ? Icon.Document : Icon.BlankDocument}
+            icon={Icon.Document}
             title={f.name}
             {...(f.where ? { subtitle: f.where } : {})}
             accessories={[{ text: f.size }]}
             actions={
               <ActionPanel>
-                <Action.Push title={T.preview} icon={Icon.Eye} target={<Preview game={game} file={f.file} />} />
-                <ExtractFileAction game={game} file={f.file} />
+                <Action title={T.extractFile} icon={Icon.Download} onAction={() => runExtract(game, fileExtract(game.list, f.file))} />
+                <Action.CopyToClipboard title="경로 복사" content={game.list.path(f.file)} />
                 {common}
               </ActionPanel>
             }
-          />
-        ))}
-      </List.Section>
-    </List>
-  );
-}
-
-/** 파일 하나는 묻지 않고 바로 */
-function ExtractFileAction({ game, file }: { game: Game; file: number }) {
-  const { list } = game;
-  const extract: GameFilesExtract = { title: T.extractFile, detail: fileSizeText(list.size[file]!), plan: () => [{ file, to: `${game.version}/${list.path(file)}` }] };
-  return <Action title={T.extractFile} icon={Icon.Download} shortcut={{ macOS: { modifiers: ['cmd'], key: 'e' }, Windows: { modifiers: ['ctrl'], key: 'e' } }} onAction={() => runExtract(game, extract, { ask: false })} />;
-}
-
-type Loaded = { kind: 'table'; table: PreviewTable } | { kind: 'markdown'; markdown: string };
-
-async function loadPreview(game: Game, file: number): Promise<Loaded> {
-  const path = game.list.path(file);
-  const size = game.list.size[file]!;
-  const kind = previewKind(path, size);
-  const text = (b: Uint8Array) => new TextDecoder().decode(b);
-  /** 내용 안의 ``` 에 끊기지 않게 더 긴 울타리를 쓴다 */
-  const block = (s: string, cut: boolean) => `${cut ? `${PREVIEW_TEXT.cut}\n\n` : ''}\`\`\`\`\`\`\n${s}\n\`\`\`\`\`\``;
-  if (typeof kind !== 'string') return { kind: 'markdown', markdown: `# ${path.slice(path.lastIndexOf('/') + 1)}\n\n${fileSizeText(size)}\n\n${kind.reason}` };
-  if (kind === 'sprite') {
-    const s = parseSprite(await game.read(file));
-    return { kind: 'markdown', markdown: `![](data:image/png;base64,${encodePng(s.width, s.height, s.rgba).toString('base64')})\n\n${spriteInfo(s)}` };
-  }
-  if (kind === 'table') {
-    const all = text(await game.read(file));
-    const table = parsePreviewTable(all);
-    return table ? { kind: 'table', table } : { kind: 'markdown', markdown: block(all.slice(0, TEXT_PREVIEW_BYTES), all.length > TEXT_PREVIEW_BYTES) };
-  }
-  const start = (await game.readStart(file, TEXT_PREVIEW_BYTES)).subarray(0, TEXT_PREVIEW_BYTES);
-  return { kind: 'markdown', markdown: block(text(start), start.length < size) };
-}
-
-function Preview({ game, file }: { game: Game; file: number }) {
-  const [loaded, setLoaded] = useState<Loaded>();
-  useEffect(() => {
-    loadPreview(game, file).then(setLoaded, (e: unknown) => setLoaded({ kind: 'markdown', markdown: `# ${PREVIEW_TEXT.failed}\n\n${e instanceof Error ? e.message : String(e)}` }));
-  }, [game, file]);
-  const path = game.list.path(file);
-  const actions = (
-    <ActionPanel>
-      <ExtractFileAction game={game} file={file} />
-      <Action.CopyToClipboard title="경로 복사" content={path} />
-    </ActionPanel>
-  );
-  if (loaded?.kind === 'table') return <TablePreview table={loaded.table} title={path} actions={actions} />;
-  return <Detail navigationTitle={path} isLoading={!loaded} markdown={loaded?.markdown ?? PREVIEW_TEXT.loading} actions={actions} />;
-}
-
-/** 열이 많아(무기 160개) 한 줄에 다 못 넣으므로 행을 고르면 오른쪽에 그 행의 칸을 보인다 (빈 칸은 뺌) */
-function TablePreview({ table, title, actions }: { table: PreviewTable; title: string; actions: React.ReactElement }) {
-  const [query, setQuery] = useState('');
-  const shown = useMemo(() => previewRows(table, query), [table, query]);
-  return (
-    <List filtering={false} throttle onSearchTextChange={setQuery} isShowingDetail={shown.rows.length > 0} navigationTitle={title} searchBarPlaceholder={PREVIEW_TEXT.searchRows}>
-      <List.EmptyView title={PREVIEW_TEXT.noRows} actions={actions} />
-      <List.Section title={shown.title}>
-        {shown.rows.map(({ key, cells }) => (
-          <List.Item
-            key={key}
-            title={cells.find((c) => c.trim()) ?? ''}
-            accessories={[{ text: String(key + 2) }]}
-            detail={
-              <List.Item.Detail
-                metadata={
-                  <List.Item.Detail.Metadata>
-                    {table.columns.flatMap((c, i) => (cells[i] ? [<List.Item.Detail.Metadata.Label key={i} title={c || `${i + 1}열`} text={cells[i]} />] : []))}
-                  </List.Item.Detail.Metadata>
-                }
-              />
-            }
-            actions={actions}
           />
         ))}
       </List.Section>

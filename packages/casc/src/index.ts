@@ -3,4 +3,3 @@ export type { CascHost, FileWriter, OutputFile } from './host';
 export { FileList, type Folder } from './file-list';
 export { CDN_HOSTS, GameFiles, openGameFiles, VERSIONS_URL, type OpenProgress } from './game-files';
 export { extractFiles, extractItems, jupjupDataItems, safePath, type ExtractItem, type ExtractProgress, type ExtractResult } from './extract';
-export { parseSprite, type Sprite } from './sprite';

@@ -1,12 +1,13 @@
-import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { crc32, deflateSync, inflateSync } from 'node:zlib';
+import { deflateSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { nodeCascHost, nodeFileWriter } from './game-files-host';
-import { encodePng } from './png';
+import { nodeCascHost, nodeFileWriter, zipFolder } from './game-files-host';
+import { TAR } from './unpack';
 
 let dir: string;
 beforeAll(async () => {
@@ -62,16 +63,16 @@ describe('게임 파일 Node 구현', () => {
     await dropped.discard();
     expect(await readdir(join(dir, 'a/b'))).toEqual(['c.txt']);
   });
-});
 
-it('PNG: 줄마다 필터 바이트가 붙고 확인값이 맞다', () => {
-  const rgba = Uint8Array.from({ length: 2 * 3 * 4 }, (_, i) => i);
-  const png = encodePng(2, 3, rgba);
-  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([2, 3]);
-  const size = png.readUInt32BE(33);
-  expect(png.toString('latin1', 37, 41)).toBe('IDAT');
-  expect(png.readUInt32BE(41 + size)).toBe(crc32(png.subarray(37, 41 + size)));
-  const raw = inflateSync(png.subarray(41, 41 + size));
-  expect([...raw.subarray(0, 9)]).toEqual([0, ...rgba.subarray(0, 8)]);
-  expect(raw.length).toBe(27);
+  it('zip: 폴더 구조 그대로 묶고 다른 것은 남기지 않는다', async () => {
+    const folder = join(dir, 'zip-in');
+    await mkdir(join(folder, 'raw/1.0/excel'), { recursive: true });
+    await writeFile(join(folder, 'raw/1.0/excel/a.txt'), 'hello');
+    const zip = join(dir, 'zip-out/a.zip');
+    await zipFolder(folder, zip);
+    expect(await readdir(join(dir, 'zip-out'))).toEqual(['a.zip']);
+    expect((await readFile(zip)).toString('latin1', 0, 2)).toBe('PK');
+    const names = execFileSync(TAR, ['-tf', zip]).toString().trim().split(/\r?\n/);
+    expect(names.filter((n) => !n.endsWith('/'))).toEqual(['raw/1.0/excel/a.txt']);
+  });
 });

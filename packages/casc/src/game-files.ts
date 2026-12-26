@@ -60,17 +60,6 @@ export class GameFiles {
     for await (const part of this.stream(i)) parts.push(part);
     return concat(parts);
   }
-
-  /** 앞에서부터 적어도 limit 바이트 (미리보기용. 파일이 더 짧으면 전부) */
-  async readStart(i: number, limit: number): Promise<Uint8Array> {
-    const parts: Uint8Array[] = [];
-    let size = 0;
-    for await (const part of this.stream(i)) {
-      parts.push(part);
-      if ((size += part.length) >= limit) break;
-    }
-    return concat(parts);
-  }
 }
 
 /** 지금 버전의 파일 목록 열기. 버전이 그대로면 캐시를 쓴다 (refresh = 캐시를 쓰지 않고 다시 받기) */

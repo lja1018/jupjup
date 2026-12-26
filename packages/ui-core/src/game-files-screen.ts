@@ -1,7 +1,7 @@
 import { extractItems, jupjupDataItems, type ExtractItem, type ExtractProgress, type ExtractResult, type FileList } from '@jupjup/casc';
 
 /**
- * 게임 파일 화면: 지금 게임 버전의 파일을 찾고, 미리 보고, 꺼낸다 (CascView 대신).
+ * 게임 파일 화면: 지금 게임 버전의 파일을 찾아 꺼낸다 (CascView 대신). 여러 개는 zip 하나로, 미리보기는 두지 않는다 (사용자 결정 2026-12-26).
  * 꺼낸 데이터는 앱의 감정 결과에 반영하지 않는다 — 게임 데이터를 갱신해 새 앱 버전으로 내보내는 재료 (사용자 결정 2026-12-26)
  */
 export const GAME_FILES_TEXT = {
@@ -13,7 +13,6 @@ export const GAME_FILES_TEXT = {
   refresh: '목록 다시 받기',
   up: '위 폴더로',
   openFolder: '폴더 열기',
-  preview: '미리보기',
   extractFile: '이 파일 꺼내기',
   extractFolder: '이 폴더 꺼내기',
   data: '줍줍 데이터 한 번에 꺼내기',
@@ -25,6 +24,8 @@ export const GAME_FILES_TEXT = {
   cancel: '그만두기',
   confirm: '꺼내기',
   showResult: '저장한 곳 열기',
+  zipping: 'zip 으로 묶는 중',
+  failed: '꺼내지 못했습니다',
   busy: '다른 파일을 꺼내는 중입니다',
 } as const;
 
@@ -60,6 +61,8 @@ export interface GameFileRow {
 export interface GameFilesExtract {
   title: string;
   detail: string;
+  /** 묶을 zip 이름. 없으면 파일 하나를 그대로 저장 */
+  zip?: string;
   plan: () => ExtractItem[];
 }
 
@@ -84,18 +87,25 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf('/') + 1);
 export function folderExtract(list: FileList, folder: string): GameFilesExtract {
   const [from, to] = list.range(folder);
   const files = Array.from({ length: to - from }, (_, i) => from + i);
-  return filesExtract(list, files, GAME_FILES_TEXT.extractFolder);
+  return filesExtract(list, files, GAME_FILES_TEXT.extractFolder, folder);
 }
 
-function filesExtract(list: FileList, files: number[], title: string): GameFilesExtract {
-  return { title, detail: `${count(files.length)} · ${fileSizeText(list.totalSize(files))}`, plan: () => extractItems(list, files) };
+export function fileExtract(list: FileList, file: number): GameFilesExtract {
+  return { title: GAME_FILES_TEXT.extractFile, detail: fileSizeText(list.size[file]!), plan: () => extractItems(list, [file]) };
+}
+
+/** 폴더·검색어 → `3.4.95032-data-global-excel.zip` */
+const zipName = (list: FileList, label: string) => `${[list.meta.name, ...(label.toLowerCase().match(/[a-z0-9_]+/g) ?? [])].join('-').slice(0, 120)}.zip`;
+
+function filesExtract(list: FileList, files: number[], title: string, label: string): GameFilesExtract {
+  return { title, detail: `${count(files.length)} · ${fileSizeText(list.totalSize(files))}`, zip: zipName(list, label), plan: () => extractItems(list, files) };
 }
 
 function dataExtract(list: FileList): GameFilesScreen['data'] {
   const title = GAME_FILES_TEXT.data;
   try {
     const items = jupjupDataItems(list);
-    return { title, detail: `${count(items.length)} · ${fileSizeText(list.totalSize(items.map((x) => x.file)))}`, plan: () => items };
+    return { title, detail: `${count(items.length)} · ${fileSizeText(list.totalSize(items.map((x) => x.file)))}`, zip: `jupjup-data-${list.meta.name}.zip`, plan: () => items };
   } catch (e) {
     return { title, error: e instanceof Error ? e.message : String(e) };
   }
@@ -120,7 +130,7 @@ export function gameFilesScreen(list: FileList, { folder, query }: { folder: str
       files: found.slice(0, ROW_LIMIT).map((i) => row(i, true)),
       filesTitle: `${GAME_FILES_TEXT.results} ${count(found.length)}`,
       ...more(found.length),
-      ...(found.length > 1 ? { all: filesExtract(list, found, `검색 결과 ${count(found.length)} 모두 꺼내기`) } : {}),
+      ...(found.length > 1 ? { all: filesExtract(list, found, `검색 결과 ${count(found.length)} 모두 꺼내기`, `${folder} ${query}`) } : {}),
     };
   }
   const { folders, files } = list.children(folder);
@@ -134,16 +144,17 @@ export function gameFilesScreen(list: FileList, { folder, query }: { folder: str
   };
 }
 
-/** 꺼내기 전에 묻는 말 */
+/** 여럿을 꺼내기 전에 묻는 말 */
 export function extractConfirm(extract: GameFilesExtract, destination: string): { title: string; message: string } {
-  return { title: `${extract.detail}를 꺼낼까요?`, message: `${destination} 에 저장합니다. 같은 이름의 파일은 새로 받은 것으로 바뀝니다.` };
+  return { title: `${extract.detail}를 꺼낼까요?`, message: `${destination} 에 ${extract.zip} 으로 저장합니다. 같은 이름의 파일이 있으면 바뀝니다.` };
 }
 
 export const extractProgressText = (p: ExtractProgress) => ({ title: `꺼내는 중 ${Math.floor(p.ratio * 100)}%`, message: `${p.done.toLocaleString('en-US')} / ${count(p.total)}` });
 
-export function extractResultText({ done, failed, cancelled }: ExtractResult): { tone: 'success' | 'error'; title: string; message?: string } {
-  const first = failed[0] && `${nameOf(failed[0].path)}: ${failed[0].reason}`;
-  if (cancelled) return { tone: 'error', title: '그만뒀습니다', message: [`${count(done)}는 저장했습니다`, first].filter(Boolean).join(' · ') };
-  if (failed.length) return { tone: 'error', title: `${count(failed.length)}를 꺼내지 못했습니다`, message: [`${count(done)}는 저장했습니다`, first].join(' · ') };
-  return { tone: 'success', title: `${count(done)}를 꺼냈습니다` };
+/** 다 꺼냈을 때만 저장한다 — 몇 개 빠진 zip 으로 데이터를 만들지 않게. 다 꺼냈으면 undefined */
+export function extractProblem({ failed, cancelled }: ExtractResult): { title: string; message: string } | undefined {
+  if (failed[0]) return { title: `${count(failed.length)}를 꺼내지 못해 저장하지 않았습니다`, message: `${nameOf(failed[0].path)}: ${failed[0].reason}` };
+  return cancelled ? { title: '그만뒀습니다', message: '저장한 것은 없습니다' } : undefined;
 }
+
+export const extractDoneText = (done: number) => `${count(done)}를 꺼냈습니다`;
