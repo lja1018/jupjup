@@ -42,6 +42,20 @@ const star = (popular?: boolean) => (popular ? '★ ' : '');
 export const noteKey = (text: string) => text.replace(/\s+/g, '').replace(/\.$/, '');
 /** 같은 문장은 처음 것만 */
 export const uniqueNotes = (texts: string[]) => texts.filter((x, i) => texts.findIndex((y) => noteKey(y) === noteKey(x)) === i);
+/** 이름만 다르고 내용이 같은 문장은 한 줄로: "파뎀: 인정" + "콜뎀: 인정" → "파뎀·콜뎀: 인정" (첫 문장 자리에) */
+export function joinLabels(texts: string[]): string[] {
+  const parsed = texts.map((text) => ({ text, label: /^([^:]+): (.+)$/.exec(text) }));
+  const bodyOf = (x: (typeof parsed)[number]) => x.label && noteKey(x.label[2]!);
+  return parsed.flatMap((x, i) => {
+    if (!x.label) return [x.text];
+    const same = parsed.filter((y) => bodyOf(y) === bodyOf(x));
+    if (same.length === 1) return [x.text];
+    if (parsed.indexOf(same[0]!) !== i) return [];
+    const labels = [...new Set(same.map((y) => y.label![1]!))];
+    // 이름 자체가 목록·조합("흐리기 3↑ + 2소켓")이면 어디까지가 한 이름인지 보이게 쉼표로
+    return [`${labels.join(labels.some((l) => /[·,+]/.test(l)) ? ', ' : '·')}: ${x.label[2]}`];
+  });
+}
 /** 카드 전체 메모(종류 공통)에 이미 있는 문장은 규칙·옵션 메모에서 뺀다 */
 export const withoutShown = <T extends { text: string }>(notes: T[], shown: string[]): T[] => {
   const keys = new Set(shown.map(noteKey));
@@ -205,7 +219,7 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
   return { ...choiceBlock(items), ...(groups.size ? { groups: [...groups.values()] } : {}) };
 }
 
-const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
+const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items: joinLabels(items) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));

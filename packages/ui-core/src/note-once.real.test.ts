@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteLines, noteOutline } from './appraise-screen';
-import { noteKey } from './item-card';
+import { joinLabels, noteKey } from './item-card';
 import type { Card, ResultItem } from './layout';
 
 const catalog = bundledCatalog();
@@ -55,4 +55,11 @@ it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메�
 it('조합 이름이 붙은 메모는 전체 메모에 없으면 남는다', () => {
   const buff = screen('매직 클러').groups[0]!.items.find((x) => x.title === '버프 클러')!;
   expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 2솟이면 독깎 주얼작으로 맹독 데미지 극대화/));
+});
+
+it('이름만 다르고 내용이 같은 문장은 이름을 이어 한 줄로 (함성검)', () => {
+  const item = screen('매직 검').groups[0]!.items.find((x) => memo(x.card!).some((m) => m.includes('칼 색이')))!;
+  expect(memo(item.card!).filter((m) => m.includes('칼 색이'))).toEqual(['파뎀·콜뎀·독뎀·라뎀: 칼 색이 바뀌는 단계면 인정']);
+  expect(joinLabels(['가: 인정', '문장', '나: 다름', '다: 인정.', '인정'])).toEqual(['가·다: 인정', '문장', '나: 다름', '인정']);
+  expect(joinLabels(['가 + 나: 인정', '다: 인정'])).toEqual(['가 + 나, 다: 인정']);
 });
