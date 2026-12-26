@@ -88,7 +88,7 @@ function compareItem(group: ResultGroup, compare: NonNullable<ResultGroup['compa
 /** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패·방어력·드롭 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
-  const baseMode = parseDisplayMode(prefs.displayMode, 'ko');
+  const baseMode = parseDisplayMode(prefs.displayMode);
   const [switched, setSwitched] = useState(false);
   const mode = switched ? languageSwitch(baseMode).mode : baseMode;
   const update = useUpdate();

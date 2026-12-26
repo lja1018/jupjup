@@ -44,11 +44,10 @@ const MODE_KEY = 'jupjup.displayMode';
 
 function loadMode(): DisplayMode {
   try {
-    return parseDisplayMode(localStorage.getItem(MODE_KEY), 'both');
+    return parseDisplayMode(localStorage.getItem(MODE_KEY));
   } catch {
-    /* 저장소 사용 불가 */
+    return parseDisplayMode(null); // 저장소 사용 불가
   }
-  return 'both';
 }
 
 const TRADERIE_KEY = 'jupjup.traderie';

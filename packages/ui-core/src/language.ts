@@ -8,8 +8,11 @@ export const LANGUAGE_OPTIONS: { value: DisplayMode; title: string }[] = [
   { value: 'en', title: 'English' },
 ];
 
+/** 설정을 바꾼 적이 없을 때 (Raycast 는 package.json 의 default 도 같은 값) */
+export const DEFAULT_LANGUAGE: DisplayMode = 'ko';
+
 /** 저장된 값 → 표시 방식 (모르는 값이면 fallback) */
-export function parseDisplayMode(value: unknown, fallback: DisplayMode): DisplayMode {
+export function parseDisplayMode(value: unknown, fallback: DisplayMode = DEFAULT_LANGUAGE): DisplayMode {
   return LANGUAGE_OPTIONS.find((o) => o.value === value)?.value ?? fallback;
 }
 
