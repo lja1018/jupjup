@@ -99,6 +99,24 @@
           "value": "hardcore"
         }
       ]
+    },
+    {
+      "name": "narrowBy",
+      "title": "많은 결과 좁히기",
+      "description": "방패·투구처럼 결과가 많은 검색어일 때 목록 맨 위에서 무엇으로 좁힐지",
+      "type": "dropdown",
+      "required": false,
+      "default": "quality",
+      "data": [
+        {
+          "title": "등급",
+          "value": "quality"
+        },
+        {
+          "title": "종류",
+          "value": "type"
+        }
+      ]
     }
   ],
   "scripts": {

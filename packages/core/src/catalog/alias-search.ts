@@ -79,10 +79,19 @@ function splitType(catalog: Catalog, text: string): { head: string; types: strin
   return [...out].map(([head, types]) => ({ head, types }));
 }
 
-/** 빌드 이름("질딘", "조폭넥")이면 참고(note)에 그 이름이 적힌 규칙. 빌드 이름이 아닌 말로는 참고를 찾지 않는다 (사용자 2026-12-18) */
+/** 괄호 설명과 띄어쓰기를 뺀 참고 문구 ("3솟엔 주로 렘(Um) 작" → "3솟엔주로렘작") */
+const plainNote = (note: string): string => squash(note.replace(/\([^)]*\)/g, ''));
+
+/** 빌드·룬 작업 이름("질딘", "조폭넥", "렘작")이면 참고(note)에 그 이름이 적힌 규칙. 빌드 이름이 아닌 말로는 참고를 찾지 않는다 (사용자 2026-12-18) */
 function buildNotes(text: string): ((r: Rule) => number | undefined) | undefined {
   const name = TERMS.builds.find((b) => squash(b) === squash(text));
-  return name ? (r) => (r.note?.includes(name) ? NOTE : undefined) : undefined;
+  return name ? (r) => (r.note && (r.note.includes(name) || plainNote(r.note).includes(squash(name))) ? NOTE : undefined) : undefined;
+}
+
+/** 용도의 검색 별칭("신뢰마")이면 그 용도가 적힌 규칙. 화면의 용도에는 별칭이 보이지 않는다 (사용자 2026-12-25) */
+function aliasedUses(text: string): ((r: Rule) => number | undefined) | undefined {
+  const uses = Object.keys(TERMS.uses).filter((u) => TERMS.uses[u]!.some((a) => squash(a) === squash(text)));
+  return uses.length ? (r) => (uses.some((u) => r.use?.split(DELIMITER).includes(u)) ? EXACT : undefined) : undefined;
 }
 
 /** 조건에 맞는 규칙들. 안 맞으면 빈 목록 — 보통은 그 규칙 하나이고, 기술 트리를 정하지 않은 규칙은 찾은 트리로 바꾼 것 */
@@ -113,6 +122,20 @@ function withTree(rule: Rule, param: number, use?: string): Rule {
   return out;
 }
 
+/** 규칙이 이 은어의 조건을 요구하는지 (맞추는 법은 GlossaryTerm 의 match·quality·sockets) */
+export function requiresTerm(catalog: Catalog, r: Rule, g: GlossaryTerm): boolean {
+  if (g.quality && !r.target.qualities?.includes(g.quality)) return false;
+  if (g.sockets) {
+    const { min, byType = {} } = g.sockets;
+    const chain = (r.target.types ?? []).flatMap((t) => catalog.typeChain(t));
+    const special = Object.entries(byType).find(([t]) => chain.includes(t))?.[1];
+    return (r.sockets?.min ?? 0) >= (special ?? min);
+  }
+  if (g.match === 'sum') return r.wanted.some((w) => !!w.sumStats?.length && w.sumStats.every((s) => g.stats.some((x) => x.stat === s)));
+  const wants = (s: GlossaryTerm['stats'][number]) => r.wanted.some((w) => w.stat === s.stat && !w.sumStats && (s.param === undefined || String(w.param) === String(s.param)) && (s.min === undefined || (w.min ?? 0) >= s.min));
+  return g.match === 'any' ? g.stats.some(wants) : g.stats.every(wants);
+}
+
 /**
  * 용어집의 옵션 은어가 가리키는 옵션을 규칙이 모두 요구하는지 ("지증속" → 증뎀 + 공속).
  * within = 함께 쓴 아이템 종류 ("함성참" 의 참). 종류를 썼을 때만 기술 트리를 정하지 않은 규칙도 그 트리로 찾고, 종류가 정해진 은어(types)를 쓴다
@@ -124,16 +147,14 @@ export function termMatcher(catalog: Catalog, text: string, within?: string[]): 
       squash(g.term) === q &&
       g.stats.length > 0 &&
       (!g.types || !!within?.some((w) => g.types!.some((t) => catalog.typeChain(w).includes(t)))) &&
-      // 띄어 쓴 용어(크루얼 퀴크니스)는 아이템 이름이고 stats 는 대표 옵션뿐이라 그것만으로 찾으면 엉뚱한 규칙이 섞인다
-      !/\s/.test(g.term) &&
-      // 셋 이상은 "이 중 하나"(단일저항)·합계(레지합)라는 뜻. 모두 붙는 묶음은 combos 에 있는 것(올레)뿐
-      (g.stats.length <= 2 || SHORT_COMBOS.some((c) => c.label === g.term)),
+      // 띄어 쓴 용어(레지 부츠)는 아이템 이름이고 stats 는 대표 옵션뿐이라 그것만으로 찾으면 엉뚱한 규칙이 섞인다. 등급까지 적은 것(크루얼 퀴크니스)은 조건이 다 있다
+      (!/\s/.test(g.term) || !!g.quality) &&
+      // 맞추는 법을 적지 않은 셋 이상은 찾지 않는다 (올스탯). 모두 붙는 묶음은 combos 에 있는 것(올레)뿐
+      (g.stats.length <= 2 || !!g.match || SHORT_COMBOS.some((c) => c.label === g.term)),
   );
   if (!terms.length) return undefined;
   return (r) => {
-    const requires = (g: GlossaryTerm) =>
-      g.stats.every((s) => r.wanted.some((w) => w.stat === s.stat && !w.sumStats && (s.param === undefined || String(w.param) === String(s.param))));
-    if (terms.some(requires)) return [r];
+    if (terms.some((g) => requiresTerm(catalog, r, g))) return [r];
     if (!within || !r.wanted.some((w) => w.stat === ANY_TREE && w.param === undefined)) return [];
     const trees = terms.flatMap((g) => (g.stats.length === 1 && g.stats[0]!.stat === ANY_TREE && g.stats[0]!.param !== undefined ? [g.stats[0]!.param] : []));
     return [...new Set(trees)].map((t, _, all) => withTree(r, t, all.length > 1 ? treeUse(catalog, t) : undefined));
@@ -199,6 +220,8 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
       collect(byUse(t, WORD), within);
       const notes = buildNotes(t);
       if (notes) collect(notes, within);
+      const aliased = aliasedUses(t);
+      if (aliased) collect(aliased, within);
     }
   } else {
     collect(byUse(text, PARTIAL));

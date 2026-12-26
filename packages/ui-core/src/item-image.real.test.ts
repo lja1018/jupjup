@@ -46,7 +46,8 @@ describe('카드의 아이템 그림', () => {
 
   it('매직은 필수 접사가 바꾸는 색으로: 접미사 색이 먼저, 정해지지 않으면 원래 색', () => {
     const tint = (query: string, title: string) => imageOf(screen(query).groups.flatMap((g) => g.items).find((x) => [x.title, x.subtitle].join(' ').startsWith(title))!.card)!.split(':')[1];
-    expect(tint('매직 수웨이야', '버프 클러 어쌔신 기술 2')).toBe('cgrn2');
+    // 합친 묶음: 조합마다 접두 색이 다르면 원래 색
+    expect(tint('매직 수웨이야', '버프 클러')).toBeUndefined();
     expect(tint('매직 수웨이야', 'PK 어쌔신 기술 2 + 공속 40')).toBe('dyel2');
     // 3함성 검은 고를 수 있는 옵션마다 색이 다르다
     expect(tint('매직 콜블', '함성 3')).toBeUndefined();

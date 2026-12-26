@@ -1,23 +1,17 @@
 :root {
-  color-scheme: light dark;
-  --bg: #f6f5f2; --panel: #ffffff; --text: #1d1c1a; --muted: #6b6861; --line: #e3e0d9;
-  --accent: #8a5a12; --accent-bg: #fbf1e0; --ok: #1f7a3a; --ok-bg: #e6f4ea; --warn: #9a6200;
-  --warn-bg: #fdf3dc; --err: #b3261e; --err-bg: #fbe9e7; --magic: #3d55c4; --rare: #a88700;
+  /* 시스템 테마와 상관없이 모든 탭이 어둡다 (사용자 2026-12-25: 밝은 테마에서 감정 탭으로 바꿀 때 번쩍임) */
+  color-scheme: dark;
+  --bg: #17160f; --panel: #211f19; --text: #ece8de; --muted: #a39e92; --line: #38352c;
+  --accent: #e0a64a; --accent-bg: #3a2c14; --on-accent: #1d1503; --ok: #6fd08c; --ok-bg: #18301f; --warn: #f0c060;
+  --warn-bg: #3a2f12; --err: #ff8a80; --err-bg: #3c1a17; --magic: #8fa2ff; --rare: #f2d34f;
   font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif; font-size: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17160f; --panel: #211f19; --text: #ece8de; --muted: #a39e92; --line: #38352c;
-    --accent: #e0a64a; --accent-bg: #3a2c14; --ok: #6fd08c; --ok-bg: #18301f; --warn: #f0c060;
-    --warn-bg: #3a2f12; --err: #ff8a80; --err-bg: #3c1a17; --magic: #8fa2ff; --rare: #f2d34f;
-  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; }
 button:hover { border-color: var(--accent); }
-button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 button.link { border: none; background: none; color: var(--accent); padding: 0 4px; }
 input, select, textarea { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 8px; }
 input[type='number'] { width: 70px; }
@@ -49,7 +43,7 @@ header.top .meta { color: var(--muted); font-size: 12px; }
 .tag { font-size: 11px; color: var(--muted); }
 .chip { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); font-size: 12px; }
 .badge { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-.badge.S { background: #b3261e; color: #fff; } .badge.A { background: var(--accent); color: #fff; } .badge.B { background: var(--muted); color: #fff; }
+.badge.S { background: #b3261e; color: #fff; } .badge.A { background: var(--accent); color: var(--on-accent); } .badge.B { background: var(--muted); color: #fff; }
 .ok { color: var(--ok); } .warn { color: var(--warn); } .err { color: var(--err); } .muted { color: var(--muted); }
 .card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
 .card.ok { background: var(--ok-bg); border-color: transparent; color: inherit; }
@@ -69,8 +63,7 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .pinned-note p { margin: 0; }
 .pinned-note ul { margin: 2px 0 6px; padding-left: 22px; }
 .slot { display: inline-block; font-size: 10px; line-height: 1; padding: 2px 4px; margin-left: 3px; border-radius: 4px; vertical-align: 1px; background: var(--line); }
-.slot.quality { background: transparent; color: var(--q-light); border: 1px solid var(--q-light); font-weight: 600; }
-@media (prefers-color-scheme: dark) { .slot.quality { color: var(--q-dark); border-color: var(--q-dark); } }
+.slot.quality { background: transparent; color: var(--q-dark); border: 1px solid var(--q-dark); font-weight: 600; }
 [title] { cursor: help; }
 /* 전리품 필터: 질문 하나씩. 베이스 체크 = 보임 */
 .filter-wizard { max-width: 720px; margin: 0 auto; padding: 24px 20px; display: grid; gap: 12px; }
@@ -117,9 +110,14 @@ main.gamble { padding: 16px 20px 0; }
 
 /* 누르면 복사 (아이템 이름·옵션) */
 .copyable { cursor: copy; border-radius: 3px; }
-.copyable:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.copyable:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 14%, transparent); }
+.copyable:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 .copy-notice { position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 10; }
 .copy-notice > div { max-width: 80vw; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
+
+/* 화면을 그리다 오류가 났을 때 */
+.error-screen { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+.error-screen pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
 
 /* 새 버전 알림 줄 */
 .update-banner { display: flex; align-items: center; gap: 10px; padding: 8px 20px; border-bottom: 1px solid var(--line); background: var(--accent-bg); }
@@ -127,10 +125,10 @@ main.gamble { padding: 16px 20px 0; }
 .update-banner .spacer { flex: 1; }
 .update-banner progress { accent-color: var(--accent); }
 
-/* 감정: 바닥에 떨어진 아이템 이름표 | 고른 이름표의 카드. 게임 화면처럼 테마와 상관없이 어둡다. 글자 색은 ui-core CARD_COLOR */
+/* 감정: 바닥에 떨어진 아이템 이름표 | 고른 이름표의 카드. 게임 화면처럼 검은 바탕. 글자 색은 ui-core CARD_COLOR */
 @font-face { font-family: 'Maplestory OTF'; font-weight: 300; src: url('../../../packages/ui-core/fonts/Maplestory OTF Light.otf') format('opentype'); }
 .appraise {
-  color-scheme: dark; --text: #fff; --muted: #b4b4b4; --panel: rgb(0 0 0 / .86); --line: #3d3d3d; --accent: #ffff80; --bg: #0d0c0b;
+  --text: #fff; --muted: #b4b4b4; --panel: rgb(0 0 0 / .86); --line: #3d3d3d; --accent: #ffff80; --bg: #0d0c0b;
   min-height: calc(100vh - 55px); padding: 30px max(34px, calc((100% - 1100px) / 2)); display: grid; gap: 22px; align-content: start;
   background-color: #0d0c0b; background-size: 56px 56px; background-image: linear-gradient(#24211d 1px, transparent 1px), linear-gradient(90deg, #24211d 1px, transparent 1px);
   color: var(--text); font: 300 21px/30px 'Maplestory OTF', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: .3px;
@@ -144,6 +142,9 @@ main.gamble { padding: 16px 20px 0; }
 .appraise .empty { display: grid; justify-items: start; gap: 6px; }
 .appraise .empty p { margin: 0; }
 .appraise .empty button, .appraise .history button { padding: 5px 10px 0; }
+.appraise .narrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.appraise .narrow button { padding: 4px 10px 0; font-size: 18px; line-height: 26px; }
+.appraise .narrow small { font-size: 14px; color: var(--muted); }
 .appraise .history { max-width: 480px; }
 .appraise .history h3 { margin: 0 0 6px; font: inherit; font-size: 16px; color: var(--muted); align-items: center; }
 .appraise .history h3 button { font-size: 16px; }

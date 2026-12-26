@@ -5,7 +5,7 @@ import type { Rule } from '../rules/rule';
 import { appraise } from './appraise';
 import type { Catalog } from './catalog';
 import type { ItemQuality } from './possible';
-import { isConditionWord, joinSocketWords, narrow, parseConditions } from './combined-search';
+import { gluedSplits, isConditionWord, joinSocketWords, narrow, parseConditions } from './combined-search';
 import { isNamedItem, pickItems, type KeywordQuery, type QuickGroup, type QuickResult } from './quick';
 import { isRunewordName, runewordAliases, runewordMisfit, runewordUsePattern, searchRunewords, startsRunewordName, type RunewordMisfit } from './runewords';
 import type { ItemSearchResult } from './type-labels';
@@ -31,8 +31,6 @@ export interface RunewordMiss {
 
 /** 나눌 낱말 수 상한 (combined-search.ts 와 같은 이유) */
 const MAX_WORDS = 8;
-/** 나눠 볼 붙여 쓴 낱말의 길이 상한 (글자) */
-const MAX_GLUED = 16;
 /** 이름 일부만 맞은 베이스를 보여 줄 개수 (pickItems 의 기본값과 같음) */
 const MAX_PARTIAL = 6;
 /** 종류와 함께 찾아볼 룬워드 수 (초성이 여럿에 맞을 때 — 하나마다 규칙 이름을 다시 찾는다) */
@@ -74,19 +72,6 @@ export function searchRunewordBase(catalog: Catalog, rules: Rule[], query: Keywo
     if (found && (!spaced || found.groups.some((g) => g.hits.length))) return found;
   }
   return spaced;
-}
-
-/** 붙여 쓴 낱말을 나누는 방법: 소켓 수("5솟")는 앞뒤를 떼고, 그다음 한 낱말을 두 조각으로 (조각은 두 글자부터) */
-function* gluedSplits(words: string[]): Generator<string[]> {
-  const unglued = joinSocketWords(words.join(' ').replace(/([1-6](?:솟|소켓))/g, ' $1 ')).split(/\s+/).filter(Boolean);
-  const base = unglued.length !== words.length ? unglued : words;
-  if (base !== words) yield base;
-  if (base.length >= MAX_WORDS) return;
-  for (let i = 0; i < base.length; i++) {
-    const w = base[i]!;
-    if (w.length < 4 || w.length > MAX_GLUED) continue;
-    for (let cut = 2; cut <= w.length - 2; cut++) yield [...base.slice(0, i), w.slice(0, cut), w.slice(cut), ...base.slice(i + 1)];
-  }
 }
 
 /** 낱말을 [룬워드] + [아이템] (+ 조건) 으로 나눠 찾는다. exact = 붙여 쓴 낱말을 나눈 것 (searchRunewordBase 의 조건) */

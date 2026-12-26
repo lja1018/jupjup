@@ -1,4 +1,4 @@
-import type { Element, ItemImage, ItemQuality, ItemSearchResult } from '@jupjup/core';
+import type { Element, ItemImage, ItemQuality } from '@jupjup/core';
 import type { ConditionSlot } from './format';
 
 /**
@@ -15,7 +15,7 @@ export type Tone =
   | `slot.${ConditionSlot | 'combo' | 'other' | 'all'}`
   /** 속성 옵션 (파레·콜레·올레·피·마나 …) — 출처 색보다 우선 */
   | `element.${Element}`
-  /** 색이 바뀌는 옵션의 아이템 색 (transformcolor 코드, 예: itemColor.dred) — 속성 색보다 우선. 실제 색은 ITEM_COLOR */
+  /** 색이 바뀌는 옵션의 아이템 색 (transformcolor 코드, 예: itemColor.dred) — 속성 색보다 우선 */
   | `itemColor.${string}`
   /** 아이템 이름 (강조) */
   | 'name'
@@ -111,9 +111,7 @@ export type Action =
   /** 브라우저로 주소 열기 (트레더리 판매 목록). 앱 안에서 요청하지 않는다 */
   | { id: 'open'; label: string; payload: string }
   /** 검색어를 이것으로 바꾸기 ("혹시: 모너크"). payload = 새 검색어 */
-  | { id: 'search'; label: string; payload: string }
-  /** 이 아이템·등급의 전체 옵션 보기 (데스크톱 오른쪽 패널) */
-  | { id: 'select'; label: string; payload: { item: ItemSearchResult; quality: ItemQuality } };
+  | { id: 'search'; label: string; payload: string };
 
 export type SearchAction = Extract<Action, { id: 'search' }>;
 
@@ -148,7 +146,7 @@ export type CardBlock =
   /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
   | { kind: 'flow'; items: CardLine[]; sep?: string }
   /** 이 중 하나만 고르는 묶음: 제목을 단 테두리 상자 안에 쉼표로 이어 쓴다. 줄이 바뀌어도 한 묶음으로 보이게 (사용자 2026-12-20) */
-  | { kind: 'choice'; title: string; items: CardLine[]; /** items 다음에 줄을 바꿔 하나씩: "Crystal Red: 라흡, 마흡" (같은 아이템 색끼리, 사용자 2026-12-24) */ groups?: CardGroup[] }
+  | { kind: 'choice'; title: string; items: CardLine[]; /** 이어 쓰지 않고 하나에 한 줄씩 (같은 용도의 조합: "바바 2 + 패캐 15~20") */ lines?: CardLine[]; /** items 다음에 줄을 바꿔 하나씩: "Crystal Red: 라흡, 마흡" (같은 아이템 색끼리, 사용자 2026-12-24) */ groups?: CardGroup[] }
   /** 조각 사이를 조금 띄움 (제목 줄 대신 — 룬워드 옵션 앞) */
   | { kind: 'gap' }
   /** 덜 중요한 정보 (세트 보너스): 선으로 나누고 작은 글자로. 줄마다 이어 쓰는 목록 */
@@ -184,7 +182,7 @@ export interface ResultItem {
   accessories: Tag[];
   /** 상세: 묶음 = 용도 → 필수 → 추가 옵션 → 참고, 룬워드 = 이름 → 룬 → 소켓·종류 → 패치 → 옵션 → 뼈대 */
   detail: Section[];
-  /** 같은 내용을 카드로. 지원하는 플러그인은 detail 대신 이걸 그린다 */
+  /** 같은 내용을 카드로. 플러그인은 이걸 그린다 (detail 은 룬워드·룬·조합법 카드의 재료이고, 출처·줄 역할까지 남아 있어 테스트가 내용을 확인하는 데 쓴다) */
   card?: Card;
   actions: Action[];
 }
@@ -193,8 +191,8 @@ export interface ResultItem {
 export interface ResultGroup {
   key: string;
   kind: 'item' | 'runes' | 'runewords' | 'crafts';
-  /** 제목 "모너크 · 매직", 부제 = 베이스 등급, 태그 = [아이템 이름] [등급] [베이스 등급] */
-  header: { title: string; subtitle?: string; tags: Tag[] };
+  /** 제목 "모너크 · 매직", 부제 = 베이스 등급 */
+  header: { title: string; subtitle?: string };
   items: ResultItem[];
   /** 용도가 2개 이상이면 맨 앞에 둘 "전체 비교" (카드를 그리는 플러그인만) */
   compare?: { title: string; count: string; card: Card };
@@ -205,8 +203,16 @@ export interface ResultGroup {
   actions: Action[];
 }
 
+/** 넓은 검색어를 좁히는 줄들 (narrow.ts). 고르면 검색어를 바꾼다 */
+export interface Narrow {
+  title: string;
+  options: { action: SearchAction; /** 고르면 나올 줄 수 "16줄" */ count: string; /** 고르면 나올 묶음들 (상세 칸이 있는 플러그인) */ card: Card }[];
+}
+
 export interface AppraiseScreen {
   query: string;
+  /** 결과가 너무 많을 때만 (등급을 안 쓴 '방패'·'투구'). groups 보다 앞에 그린다 */
+  narrow?: Narrow;
   /** 룬워드(이름·약어가 정확히 맞으면 맨 앞, 일부만 맞으면 맨 뒤 — 예외는 appraise-screen 의 startsRuneword) → 아이템 × 등급. 크래프트 조합법은 계열 이름을 다 썼으면 아이템 앞, 아니면 아이템 뒤.
    * 룬으로 찾았으면 룬 → 그 룬이 들어가는 룬워드가 그보다 앞 (한 글자·초성은 룬만 앞, 룬워드 목록은 맨 뒤) — 이 순서대로 그린다 */
   groups: ResultGroup[];

@@ -8,12 +8,12 @@
     ],
     "tier": "A",
     "use": "버프 클러",
-    "note": "착용 요구 힘이 낮은 것 선호. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
+    "note": "스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼).",
     "patch": "3.4.95032",
     "extras": [
       {
         "tier": "S",
-        "note": "버프 최고 클러. 착용 요구 힘이 낮은 것 선호. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼). 2솟이면 독깎 주얼작으로 맹독 데미지 극대화.",
+        "note": "버프 최고 클러. 스왑해서 흐리기 레벨을 올리는 PK 용도. 선호: 맹독, 2솟(독깎 주얼). 2솟이면 독깎 주얼작으로 맹독 데미지 극대화.",
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 278 },
           { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 278 }], "sockets": { "min": 2 } }
@@ -33,15 +33,9 @@
     "sockets": { "min": 2 },
     "tier": "A",
     "use": "PK",
-    "note": "루닉 탤런·그레이터 탤런 선호.",
     "patch": "3.4.95032",
     "extras": [
-      {
-        "tier": "S",
-        "any": [
-          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 271 }], "note": "최고 재료. 루닉 탤런·그레이터 탤런 선호." }
-        ]
-      }
+      { "tier": "S", "any": [{ "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 271 }], "note": "최고 재료." }] }
     ]
   },
   {
@@ -53,7 +47,6 @@
     ],
     "tier": "A",
     "use": "극트랩씬",
-    "note": "루닉 탤런 계열이 공속이 빨라 인기.",
     "patch": "3.4.95032",
     "extras": [
       { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }] },
@@ -93,7 +86,6 @@
     ],
     "tier": "A",
     "use": "극트랩씬",
-    "note": "루닉 탤런 계열이 공속이 빨라 인기.",
     "patch": "3.4.95032",
     "extras": [
       { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 40, "best": 40 }] },
@@ -129,7 +121,6 @@
     ],
     "tier": "B",
     "use": "극트랩씬",
-    "note": "루닉 탤런 계열이 공속이 빨라 인기.",
     "patch": "3.4.95032"
   },
   {

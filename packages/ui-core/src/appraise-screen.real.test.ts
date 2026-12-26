@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
-import { COLOR_LABEL, ITEM_COLOR } from './format';
+import { COLOR_LABEL } from './format';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -14,16 +14,12 @@ const rowsOf = (s: Section | undefined) => (s?.rows ?? []).map((r) => [r.text, (
 const itemGroup = (g: ResultGroup[]) => g.find((x) => x.kind === 'item')!;
 
 describe('item group header', () => {
-  it('매직 모너크: title, tags, quality tone', () => {
+  it('매직 모너크: title, quality tone', () => {
     const g = itemGroup(screen('매직 모너크').groups);
     expect(g.header.title).toBe('모너크 · 매직');
     expect(g.header.subtitle).toBe('엘리트');
-    expect(g.header.tags.map((x) => [x.text, x.tone])).toEqual([
-      ['모너크', 'name'],
-      ['매직', 'quality.magic'],
-      ['엘리트', 'plain'],
-    ]);
-    expect(g.actions[0]).toMatchObject({ id: 'select', payload: { quality: 'magic', item: { code: 'uit' } } });
+    const image = g.items[0]!.card!.blocks[0]!;
+    expect(image.kind === 'image' && image.beside?.[0]).toEqual({ text: '매직 모너크 · 엘리트', tone: 'magic', copy: '모너크' });
   });
 });
 
@@ -49,7 +45,7 @@ describe('기존 규칙의 선호 옵션을 더 높은 수치로 요구하는 �
     const items = itemGroup(screen(query).groups).items.filter((x) => x.title === '착란 · 엘리드루');
     const tags = (role: Section['role']) => items.map((x) => rowsOf(section(x.detail, role)).flatMap(([, t]) => t));
     expect(tags('core')).toHaveLength(2);
-    expect(tags('core')).toEqual(expect.arrayContaining([['스태프 회오리바람 3↑', '3소켓'], ['스태프 회오리바람 3↑', '스태프 허리케인 3↑', '3소켓']]));
+    expect(tags('core')).toEqual(expect.arrayContaining([['회오리바람 3↑', '3소켓'], ['회오리바람 3↑', '허리케인 3↑', '3소켓']]));
     expect(tags('extras')).toEqual(expect.arrayContaining([['허리케인', '회색곰 소환', '태양의 덩굴'], ['회오리 갑옷 3↑']]));
   });
 });
@@ -136,8 +132,8 @@ describe('부적', () => {
     const groups = magicOnly(s.groups);
     expect(s.groups.filter((g) => g.kind !== 'item').length).toBe(query === '참' ? 2 : 0);
     expect(groups.map((g) => g.header.title)).toEqual(['작은 부적', '큰 부적', '거대 부적']);
-    // 매직으로만 나오므로 등급은 제목에도 태그에도 없다
-    expect(groups.map((g) => g.header.tags.map((x) => x.text))).toEqual([['작은 부적'], ['큰 부적'], ['거대 부적']]);
+    // 매직으로만 나오므로 등급은 제목에도 부제에도 없다
+    expect(groups.map((g) => g.header)).toEqual([{ title: '작은 부적' }, { title: '큰 부적' }, { title: '거대 부적' }]);
     expect(groups).toEqual(['작은 부적', '큰 부적', '거대 부적'].map(only));
   });
   it.each([['스몰참', '작은 부적'], ['스참', '작은 부적'], ['작은참', '작은 부적'], ['라지참', '큰 부적'], ['라참', '큰 부적'], ['그랜드참', '거대 부적'], ['그참', '거대 부적']])('%s → %s', (alias, name) => {
@@ -187,7 +183,7 @@ describe('rule families', () => {
     const ex = section(f.detail, 'extras')!;
     expect(ex.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['다음 접미 중 하나', 'slot.suffix', 5]]);
     const notes = section(f.detail, 'notes')!.rows.map((r) => r.text);
-    expect(notes).toContain('4소켓 가능 베이스는 모너크(아이템 레벨 77+)·이지스·워드뿐');
+    expect(notes).toContain('4소켓 가능 베이스는 모너크·이지스·워드뿐. 이 중 요구 힘이 제일 낮은 모너크를 제일 선호');
   });
   it('element tone wins over slot tone', () => {
     const g = itemGroup(screen('레어 반지').groups);
@@ -203,9 +199,9 @@ describe('rule families', () => {
     expect(tone('공속 40 (Dark Yellow)')).toBe('itemColor.dyel');
     expect(tone('공속 40')).toBe('slot.suffix');
     expect(tone('내회')).toBe('slot.suffix');
-    // 데이터의 모든 색 코드에 이름과 태그 색이 있다
+    // 데이터의 모든 색 코드에 이름이 있다
     const codes = new Set(catalog.data.affixes.flatMap((a) => a.transformColor ?? []));
-    for (const c of codes) expect([COLOR_LABEL[c], ITEM_COLOR[c]], c).not.toContain(undefined);
+    for (const c of codes) expect(COLOR_LABEL[c], c).toBeDefined();
   });
   it('세트 헤비 브레이서: matching set item, set name and fixed options as group sections', () => {
     const g = itemGroup(screen('세트 헤비 브레이서').groups);
@@ -270,18 +266,18 @@ describe('상위 종류 이름으로 검색', () => {
   it.each(['방패', '쉴드', 'shield'])('%s: 일반·팔라딘·부두 머리·마도서의 규칙이 모두 나온다', (q) => {
     const s = screen(q);
     expect(s.empty).toBeUndefined();
-    expect([...new Set(s.groups.map((g) => g.header.tags[0]!.text))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
+    expect([...new Set(s.groups.map((g) => g.header.title.replace(/( \(\d+종\))? · .*$/, '')))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
     expect(ruleIds(q)).toEqual(expect.arrayContaining(['팔라딘 방패', '부두 머리', '마도서'].flatMap(ruleIds)));
     expect(ruleIds(q)).toContain('type:shie:magic/magic-shield-4os~1.1');
   });
   it('네크 방패·물병 = 부두 머리, 방패 검색 순서는 그대로', () => {
     const titles = (q: string) => screen(q).groups.map((g) => g.header.title);
     for (const q of ['네크 방패', '네크방패', '물병']) expect(titles(q)[0], q).toBe('부두 머리 · 매직');
-    expect(titles('매직 방패')).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+    expect(titles('매직 방패')).toEqual(['방패 · 매직', '팔라딘 방패 (6종) · 매직', '부두 머리 · 매직', '마도서 · 매직']);
   });
   it('등급 + 방패: 그 등급만', () => {
     // 약어(쉴드)는 이름이 맞는 베이스(스몰 쉴드…)가 전처럼 뒤에 붙는다
-    for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 · 매직', '부두 머리 · 매직', '마도서 · 매직']);
+    for (const q of ['매직 방패', '매직쉴드']) expect(titles(q).slice(0, 4), q).toEqual(['방패 · 매직', '팔라딘 방패 (6종) · 매직', '부두 머리 · 매직', '마도서 · 매직']);
     expect(screen('매직 방패').groups.every((g) => g.items.length > 0)).toBe(true);
     // 어디에도 규칙이 없으면 같은 안내를 하위 종류마다 되풀이하지 않는다
     expect(titles('크래프트 방패')).toEqual(['방패 · 크래프트']);
@@ -327,7 +323,7 @@ describe('상위 종류 이름으로 검색', () => {
     expect(['검', '도끼', '갑옷', '주얼'].map(codes)).toEqual([['swor'], ['axe'], ['tors'], ['jewl']]);
     expect(titles('매직 투구')).toEqual(['투구 · 매직', '바바리안 투구 · 매직', '드루이드 투구 · 매직', '써클릿 · 매직']);
     expect(titles('에테 매직 투구')).toEqual(titles('매직 투구'));
-    expect(titles('노멀 창')).toEqual(['창 · 노멀', '아마존 창 · 노멀']);
+    expect(titles('노멀 창')).toEqual(['창 · 노멀', '아마존 창 (1종) · 노멀']);
     expect(titles('매직 창')).toEqual(['아마존 투창 · 매직']);
   });
   it('하위 종류의 규칙을 잃지도, 상위에 이미 보인 규칙을 되풀이하지도 않는다', () => {
@@ -341,7 +337,7 @@ describe('상위 종류 이름으로 검색', () => {
     expect(titles('레어 활')).toEqual(['활 · 레어']);
   });
   it('빈 하위 종류 묶음은 나오지 않고, 어디에도 없으면 안내 하나만', () => {
-    expect(titles('크래프트 투구')).toEqual(['투구 · 크래프트']);
+    expect(titles('크래프트 투구')).toEqual(['투구 (1종) · 크래프트']);
     for (const [q, title] of [['크래프트 활', '활 · 크래프트'], ['크래프트 창', '창 · 크래프트']] as const) {
       expect(titles(q), q).toEqual([title]);
       expect(itemGroup(screen(q).groups).items, q).toEqual([]);
@@ -443,6 +439,11 @@ describe('extras dedupe', () => {
 });
 
 describe('core row', () => {
+  it('스태프 모드 스킬은 글자 없이, 출처는 정확한 명칭에만 (모든 종류 공통)', () => {
+    const tags = ['노말 드루 뚜껑', '노말 셉터', '노말 원드', '매직 클러'].flatMap((q) => screen(q).groups.flatMap((g) => g.items)).flatMap((x) => (section(x.detail, 'core')?.rows ?? []).flatMap((r) => r.tags ?? []));
+    expect(tags.filter((t) => t.text.startsWith('스태프'))).toEqual([]);
+    expect(tags.find((t) => t.text === '회오리바람 3↑')?.full).toMatch(/^스태프: /);
+  });
   it('매직 뚜껑 극딮: one line, prefix/suffix as affix (no text label), rare kinds keep the label', () => {
     const it = itemGroup(screen('매직 뚜껑').groups).items.find((x) => x.title === '극딮 뚜껑')!;
     const tags = section(it.detail, 'core')!.rows[0]!.tags!;
@@ -486,17 +487,14 @@ describe('crafted rules', () => {
     expect(core.rows[0]!.tags!.map((x) => x.text)).toEqual(['캐스터', '패캐 20', '마나 20↑']);
     expect(core.rows[0]!.tags![0]!.full).toBe('캐스터 크래프트');
   });
-  it('크랩 목걸이: 직업별 광패아뮬 + 삥 아뮬', () => {
+  it('크랩 목걸이: 광패아뮬은 직업별 조합을 한 묶음으로 + 삥 아뮬', () => {
     const g = itemGroup(screen('크랩 목걸이').groups);
-    const tags = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
-    const fcr = (c: string) => tags(`광패아뮬 · ${c}`, 'core').find((x) => x.startsWith('패캐'));
-    expect(g.items).toHaveLength(9);
-    expect(['바바', '어쌔', '아마', '드루', '네크', '팔라', '소서', '워록'].map(fcr)).toEqual(['패캐 15↑ (20)', '패캐 17↑ (20)', '패캐 19↑ (20)', '패캐 19↑ (20)', '패캐 20', '패캐 20', '패캐 20', '패캐 20']);
-    expect(tags('광패아뮬 · 소서', 'core')).toEqual(['캐스터', '패캐 20', '소서리스 기술 2']);
-    expect(tags('광패아뮬 · 소서', 'extras')).toEqual(['라회 9↑ (10)', '중감 75', '힘 30', '민 20', '피 60']);
-    expect(tags('광패아뮬 · 워록', 'core')).toEqual(['캐스터', '패캐 20', '악마술사 기술 2']);
-    expect(tags('광패아뮬 · 워록', 'extras')).toEqual(tags('광패아뮬 · 소서', 'extras'));
-    expect([tags('삥 아뮬', 'core'), tags('삥 아뮬', 'extras')]).toEqual([['캐스터', '마흡 (8)', '삥 80'], ['바바리안 기술 2', '힘 30', '민 20', '패캐 17↑ (20)', '라흡 6']]);
+    const rows = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows.map((r) => [r.text, ...(r.tags ?? []).map((y) => y.text)]);
+    expect(g.items.map((x) => x.title)).toEqual(['광패아뮬', '삥 아뮬']);
+    expect(rows('광패아뮬', 'core')).toEqual([['필수', '캐스터'], ['다음 중 하나', '바바 2 + 패캐 15~20', '어쌔 2 + 패캐 17~20', '아마·드루 2 + 패캐 19~20', '네크·팔라·소서·워록 2 + 패캐 20']]);
+    expect(rows('광패아뮬', 'extras')).toEqual([['선호', '라회 9↑ (10)', '중감 75', '힘 30', '민 20', '피 60']]);
+    expect(rows('삥 아뮬', 'core')[0]!.slice(1)).toEqual(['캐스터', '마흡 (8)', '삥 80']);
+    expect(rows('삥 아뮬', 'extras')[0]!.slice(1)).toEqual(['바바리안 기술 2', '힘 30', '민 20', '패캐 17↑ (20)', '라흡 6']);
   });
   it('크랩 벨트: required + preferred options, one tag per option', () => {
     const g = itemGroup(screen('크랩 벨트').groups);
@@ -517,7 +515,7 @@ describe('crafted rules', () => {
     expect(tags('extras')).toEqual(['힘 15', '민 15', '피 20', '파레 30', '라레 30', '콜레 30', '포레 30']);
     expect([tags('core', 1), tags('extras', 1)]).toEqual([['캐스터', '마상 3', '활과 쇠뇌 기술 2', '공속 20'], ['힘 15', '민 15', '라흡 3', '라레 30', '파레 30', '콜레 30', '포레 30', '중감 25', '빙감']]);
     expect([tags('core', 2), tags('extras', 2)]).toEqual([['캐스터', '마상 3', '투창과 창 기술 2', '공속 20'], ['라레 30', '파레 30', '콜레 30', '포레 30', '힘 15', '민 15', '마흡 3', '빙감']]);
-    expect([tags('core', 3), tags('extras', 3)]).toEqual([['캐스터', '마상 3', '레지합 (3줄 이상)'], ['빙감']]);
+    expect([tags('core', 3), tags('extras', 3)]).toEqual([['캐스터', '마상 3', '레지합 (3줄↑)'], ['빙감']]);
     expect([tags('core', 4), tags('extras', 4)]).toEqual([['히트파워', '공속 20'], ['민 15', '힘 15', '지속 효과와 마법 기술 2', '파레 30', '라레 30', '콜레 30', '포레 30']]);
   });
   it('크랩 신발: 레지·라회·삥 부츠', () => {

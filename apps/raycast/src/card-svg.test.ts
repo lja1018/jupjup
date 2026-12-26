@@ -2,7 +2,7 @@ import type { Card, CardLine } from '@jupjup/ui-core';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { cardSvg, readFont, svgDataUri } from './card-svg';
+import { cardSvg, readFont, svgDataUri, VISIBLE_HEIGHT } from './card-svg';
 
 const file = readFileSync(new URL('../../../packages/ui-core/fonts/Maplestory OTF Light.otf', import.meta.url));
 const font = readFont(file);
@@ -28,8 +28,47 @@ it('긴 줄은 나누고, 넓은 표는 폭에 맞춰 줄인다', () => {
   expect(Number(/viewBox='0 0 ([\d.]+)/.exec(wide.svg)![1])).toBeGreaterThan(432);
 });
 
+it('고르는 묶음의 조합은 하나에 한 줄씩, 길면 상자 안에서 나눈다', () => {
+  const card = (...texts: string[]): Card => ({ blocks: [{ kind: 'choice', title: '다음 중 하나', items: [], lines: texts.map((text) => ({ text, tone: 'required' as const })) }] });
+  expect(heightOf(card('가', '나')) - heightOf(card('가'))).toBe(24);
+  expect(heightOf(card('덫 3 + 번개 파수기 3 + '.repeat(4)))).toBeGreaterThan(heightOf(card('덫 3')));
+  expect(cardSvg(font, card('덫 3 + 번개 파수기 3 + '.repeat(4)), 432).svg).toContain("viewBox='0 0 432 ");
+});
+
+it('화면을 넘는 카드만 작은 글자로, 내용은 그대로', () => {
+  const card = (n: number): Card => ({ blocks: Array.from({ length: n }, () => line('힘 15')) });
+  const sizes = (c: Card) => new Set([...cardSvg(font, c, 432).svg.matchAll(/scale\(([\d.]+)\)/g)].map((m) => Math.round(Number(m[1]) * font.unitsPerEm)));
+  const chars = (c: Card) => cardSvg(font, c, 432).svg.match(/<use /g)!.length;
+  // 한 줄 24 → 14줄까지 보통 크기
+  expect(heightOf(card(14))).toBeLessThanOrEqual(VISIBLE_HEIGHT);
+  expect(sizes(card(14))).toEqual(new Set([18]));
+  expect(sizes(card(15))).toEqual(new Set([16]));
+  expect(heightOf(card(20)) - heightOf(card(19))).toBe(20);
+  expect(chars(card(20))).toBe(chars(card(1)) * 20);
+});
+
 it('글꼴에 없는 글자는 대체 글꼴로', () => {
   expect(cardSvg(font, { blocks: [line('가 — 나')] }, 432).svg).toMatch(/<text [^>]*>—<\/text>/);
+});
+
+it('글꼴에 등록만 되고 윤곽선이 빈 글자도 대체 글꼴로', () => {
+  expect(font.charToGlyphIndex('갂')).toBeGreaterThan(0);
+  const { svg } = cardSvg(font, { blocks: [line('가갂 나')] }, 432);
+  expect([...svg.matchAll(/<text [^>]*>(.)<\/text>/g)].map((m) => m[1])).toEqual(['갂']);
+  expect(svg.match(/<use /g)).toHaveLength(2);
+});
+
+it("극딮의 '딮': 윤곽선이 없어서 같은 글꼴의 '딥'(디) + '짚'(ㅍ) 조각으로, 폭은 '딥' 과 같게", () => {
+  const { svg } = cardSvg(font, { blocks: [line('극딮 갑옷')] }, 432);
+  expect(svg).not.toContain('<text');
+  expect(svg.match(/<use /g)).toHaveLength(4);
+  const contours = (char: string) => new RegExp(`<path id='g${char.codePointAt(0)}' d='([^']*)'`).exec(cardSvg(font, { blocks: [line(char)] }, 432).svg)![1]!.split(/(?=M)/);
+  const [mine, body, final] = ['딮', '딥', '짚'].map(contours) as [string[], string[], string[]];
+  expect(mine).toHaveLength(4);
+  expect(mine.filter((c) => body.includes(c))).toHaveLength(2);
+  expect(mine.filter((c) => final.includes(c))).toHaveLength(2);
+  const positions = (text: string) => [...cardSvg(font, { blocks: [line(text)] }, 432).svg.matchAll(/<use [^>]* x='(\d+)'/g)].map((m) => m[1]);
+  expect(positions('극딮 갑옷')).toEqual(positions('극딥 갑옷'));
 });
 
 it('마크다운 이미지 주소: 공백·괄호 없이, 풀면 원래 SVG', () => {

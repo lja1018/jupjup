@@ -1,0 +1,58 @@
+import { bundledCatalog } from '@jupjup/core/bundled';
+import { typeLabel, type TypeNote } from '@jupjup/core';
+import { expect, it } from 'vitest';
+import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import notes from '../../rules/notes.json';
+import { appraiseScreen, noteLines, noteOutline } from './appraise-screen';
+import { noteKey } from './item-card';
+import type { Card, ResultItem } from './layout';
+
+const catalog = bundledCatalog();
+const typeNotes = notes as TypeNote[];
+const screen = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: typeNotes, mode: 'ko' });
+const memo = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
+const detailMemo = (x: ResultItem) =>
+  x.detail.filter((s) => s.role === 'notes').flatMap((s) => s.rows).flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((c) => c.text)]);
+
+/** 규칙 메모와 종류 공통 메모의 문장 전부 */
+const sentences = [
+  ...new Set([...userRules.flatMap((r) => noteLines(r.note)), ...typeNotes.flatMap((n) => { const o = noteOutline(n.note); return [...noteLines(o.head), ...o.items]; })].map(noteKey)),
+];
+/** 같은 문장이 두 번 이상 나오고 그중 하나가 카드 전체 메모(앞에 조합 이름이 없음)인 것 */
+function repeated(items: string[]): string[] {
+  const keys = items.map(noteKey);
+  return sentences.filter((s) => {
+    const labeled = keys.filter((k) => k !== s && `${k}/`.includes(`:${s}/`)).length;
+    const whole = keys.filter((k) => k === s).length;
+    return whole > 1 || (whole === 1 && labeled > 0);
+  });
+}
+
+it('같은 문장은 카드·상세에 한 번만 (전체 규칙)', () => {
+  const quality: Record<string, string> = { magic: '매직', rare: '레어', crafted: '크래프트', normal: '노멀', superior: '상급', set: '세트', unique: '유니크' };
+  const queries = new Set(userRules.flatMap((r) => {
+    const names = [...(r.target.types ?? []).map((c) => typeLabel(catalog, c).ko), ...(r.target.bases ?? []).slice(0, 3).map((c) => catalog.base(c)!.name.ko)];
+    return names.flatMap((n) => (r.target.qualities ?? []).map((q) => `${quality[q]} ${n}`));
+  }));
+  const found = new Set<string>();
+  let cards = 0;
+  for (const q of queries)
+    for (const g of screen(q).groups)
+      for (const x of g.items) {
+        cards++;
+        for (const s of [...repeated(memo(x.card!)), ...repeated(detailMemo(x))]) found.add(`${g.header.title} > ${x.title}: ${s}`);
+      }
+  expect(cards).toBeGreaterThan(300);
+  expect([...found]).toEqual([]);
+});
+
+it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메모에 있으면 뺀다 (매직 바바 투구)', () => {
+  const items = screen('매직 바바 뚜껑').groups[0]!.items;
+  expect(items.length).toBeGreaterThan(3);
+  for (const x of items) expect(memo(x.card!).join('\n').split('슬레이어 가드').length - 1, x.title).toBe(1);
+});
+
+it('조합 이름이 붙은 메모는 전체 메모에 없으면 남는다', () => {
+  const buff = screen('매직 클러').groups[0]!.items.find((x) => x.title === '버프 클러')!;
+  expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 2솟이면 독깎 주얼작으로 맹독 데미지 극대화/));
+});

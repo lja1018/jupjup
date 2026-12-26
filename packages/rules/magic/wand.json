@@ -9,7 +9,6 @@
       { "stat": "item_fastercastrate", "min": 20, "best": 20 }
     ],
     "tier": "B",
-    "note": "이 정도는 되어야 소장 가치. 순백의 하위 호환이라 선호도 매우 낮음.",
     "patch": "3.4.95032"
   }
 ]

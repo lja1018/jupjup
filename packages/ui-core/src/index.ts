@@ -20,3 +20,4 @@ export * from './fcr-screen';
 export * from './defense-screen';
 export * from './update-notice';
 export * from './history-screen';
+export * from './narrow';

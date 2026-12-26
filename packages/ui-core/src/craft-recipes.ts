@@ -20,7 +20,7 @@ type Recipe = NonNullable<Catalog['data']['crafts']>[number];
 /** 크래프트 조합법 묶음: 재료 + 고정 옵션 (사실 정보만 — 가치 표시 없음) */
 export function craftRecipeGroup(catalog: Catalog, recipes: Recipe[], mode: DisplayMode): ResultGroup {
   const tooltip = createTooltip(catalog);
-  return { key: 'crafts', kind: 'crafts', header: { title: '크래프트 조합법', tags: [] }, items: recipes.map(recipeItem), sections: [], actions: [] };
+  return { key: 'crafts', kind: 'crafts', header: { title: '크래프트 조합법' }, items: recipes.map(recipeItem), sections: [], actions: [] };
 
   function typeName(code: string): LocalizedText {
     const l = typeLabel(catalog, code);

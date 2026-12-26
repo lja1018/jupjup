@@ -2,22 +2,21 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import { officialStatLabel, type Rule } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
-import { appraiseScreen, copyNotice, createFormatter, type Tag } from './index';
+import { appraiseScreen, cardCopies, copyNotice, createFormatter } from './index';
 
 const catalog = bundledCatalog();
 const fmt = createFormatter(catalog);
 type Mode = 'ko' | 'both' | 'en';
 const rule = (wanted: Rule['wanted'], extra: Partial<Rule> = {}): Rule => ({ id: 'r', tier: 'A', target: { types: ['ring'], qualities: ['magic'] }, wanted, ...extra }) as Rule;
 const screen = (query: string, mode: Mode, rules: Rule[] = []) => appraiseScreen(catalog, { query, rules, notes: [], mode });
-const tags = (s: ReturnType<typeof screen>): Tag[] => s.groups.flatMap((g) => [...g.header.tags, ...g.items.flatMap((x) => x.detail.flatMap((d) => d.rows.flatMap((r) => r.tags ?? [])))]);
 const names = (r: Rule, mode: Mode) => fmt.ruleConditions(r, mode).map((c) => c.name);
 
 describe('누르면 복사 = 게임의 정식 이름', () => {
   it('item name and option name in one language, without value; the grade is not copied', () => {
-    const copies = (mode: Mode) => tags(screen('매직 반지', mode, [rule([{ stat: 'item_fastercastrate', min: 10 }])])).map((x) => x.copy);
-    expect(copies('ko')).toEqual(['반지', undefined, '시전 속도']);
-    expect(copies('both')).toEqual(['반지', undefined, '시전 속도']);
-    expect(copies('en')).toEqual(['Ring', undefined, 'Faster Cast Rate']);
+    const copies = (mode: Mode) => screen('매직 반지', mode, [rule([{ stat: 'item_fastercastrate', min: 10 }])]).groups.flatMap((g) => g.items.flatMap((x) => cardCopies(x.card!))).map((x) => x.copy);
+    expect(copies('ko')).toEqual(['반지', '시전 속도']);
+    expect(copies('both')).toEqual(['반지', '시전 속도']);
+    expect(copies('en')).toEqual(['Ring', 'Faster Cast Rate']);
   });
 
   it('uses the game text, not our own labels', () => {

@@ -2,6 +2,7 @@
 
 `Maplestory OTF Light.otf` — 넥슨이 배포한 파일 그대로다 (676,916 바이트, sha256 `0a10e5e4c5f4ab03e86d53aed2c363a472e30aba87c412955ce5a8ce8a161e87`).
 서브셋·woff2 변환·글리프 수정을 하지 않는다.
+글꼴에 모양이 없는 `딮` 은 Raycast 카드를 그릴 때만 이 글꼴의 `딥`·`짚` 윤곽선 조각을 겹쳐 그린다 (파일은 그대로, `apps/raycast/src/card-svg.ts` 의 `PIECES`).
 
 - 받은 곳: https://brand.nexon.com/resources/NEXON_Maplestory.zip 의 `OTF/Maplestory OTF Light.otf`
 - 안내 원문: https://maplestory.nexon.com/Media/Font
