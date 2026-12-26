@@ -20,9 +20,6 @@ importers:
 
   apps/desktop:
     dependencies:
-      '@jupjup/casc':
-        specifier: workspace:*
-        version: link:../../packages/casc
       '@jupjup/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -63,9 +60,6 @@ importers:
 
   apps/raycast:
     dependencies:
-      '@jupjup/casc':
-        specifier: workspace:*
-        version: link:../../packages/casc
       '@jupjup/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -95,8 +89,6 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  packages/casc: {}
-
   packages/core:
     dependencies:
       '@jupjup/data':
@@ -114,9 +106,6 @@ importers:
 
   packages/ui-core:
     dependencies:
-      '@jupjup/casc':
-        specifier: workspace:*
-        version: link:../casc
       '@jupjup/core':
         specifier: workspace:*
         version: link:../core

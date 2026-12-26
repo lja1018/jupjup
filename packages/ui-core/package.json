@@ -11,7 +11,6 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@jupjup/casc": "workspace:*",
     "@jupjup/core": "workspace:*",
     "@jupjup/data": "workspace:*"
   }

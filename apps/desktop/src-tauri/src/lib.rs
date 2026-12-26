@@ -1,8 +1,7 @@
-//! 줍줍 데스크톱 셸. 화면·판정·규칙은 모두 프런트(TS)에 번들되고, 여기서는 창과 업데이트 설치, 바깥 링크 열기(opener), 창 불러오는 전역 단축키, 게임 파일 받기·저장만 맡는다.
+//! 줍줍 데스크톱 셸. 화면·판정·규칙은 모두 프런트(TS)에 번들되고, 여기서는 창과 업데이트 설치, 바깥 링크 열기(opener), 창 불러오는 전역 단축키만 맡는다.
 
 use tauri::{AppHandle, ipc::Channel};
 
-mod game_files;
 mod shortcut;
 #[cfg(windows)]
 mod update;
@@ -46,19 +45,7 @@ pub fn run() {
       shortcut::register(app.handle());
       Ok(())
     })
-    .invoke_handler(tauri::generate_handler![
-      update_ready,
-      install_update,
-      summon_shortcut,
-      game_files::game_files_fetch,
-      game_files::game_files_read_cache,
-      game_files::game_files_write_cache,
-      game_files::game_files_output,
-      game_files::game_files_clear,
-      game_files::game_files_append,
-      game_files::game_files_save,
-      game_files::game_files_reveal,
-    ]);
+    .invoke_handler(tauri::generate_handler![update_ready, install_update, summon_shortcut]);
   #[cfg(windows)]
   let builder = if update::configured(context.config()) {
     builder.plugin(tauri_plugin_updater::Builder::new().build())

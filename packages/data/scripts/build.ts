@@ -89,7 +89,7 @@ async function main(): Promise<number> {
   if (patches.length === 0) {
     console.error(
       `원본 데이터가 없습니다: ${rawRoot}/<patch>/{excel,strings}\n` +
-        `CascView 로 추출하는 방법은 packages/data/raw/README.md 참고.`,
+        `채우는 방법은 packages/data/raw/README.md 참고.`,
     );
     return 1;
   }
