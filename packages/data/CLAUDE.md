@@ -6,7 +6,7 @@
 - `raw/<patch>/hd` → scripts/build-images.ts → `images/*.png` (커밋. 원래 색 하나씩만 — 색 입힌 그림은 저장하지 않는다. 아이템 그림은 이 폴더에만 두고, 파일이 없어도 앱은 글자만으로 동작해야 한다). 아이템 → 그림 연결과 색 값은 `game/<patch>/item-images.json`
 - `src/` = 순수 파서·변환 (fs 없음), src/schema.ts = 게임 데이터 JSON 계약 (core 가 import type)
 
-## 데이터 소스 (D2R, CascView 로 추출)
+## 데이터 소스 (D2R. 받는 방법은 `raw/README.md`)
 
 - `data/global/excel/*.txt`: Weapons, Armor, Misc, ItemTypes, MagicPrefix, MagicSuffix, ItemStatCost, Properties, PropertyGroups(3.x~), UniqueItems, SetItems, Sets(→ sets.json, 세트 전체 보너스), Runes(→ game/runewords.json, 룬 자체 옵션은 빠져 있음), Gems(룬을 무기·방어구에 박았을 때의 옵션만 → runes.json), Skills·SkillDesc(→ skills.json, 트리에 없는 아이템용 스킬은 item-skills.json), CubeMain(크래프트 → crafts.json, 파괴참 조합법 → sunder-charms.json), Gamble·DifficultyLevels(→ gamble.json), TreasureClassEx·ItemRatio·MonStats·SuperUniques·Levels(→ drops.json, 보스·슈퍼유니크에서 닿는 드롭 표만. 몬스터 → 지역 연결은 파일에 없어 transform/drops.ts 에 직접 적음)
   - `excel/base/` 는 이전 버전 사본 — 최상위 `excel/` 만 사용

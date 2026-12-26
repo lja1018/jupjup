@@ -51,7 +51,7 @@ describe('넓은 검색어를 좁히기 (기본 등급)', () => {
   it('설정: 모르는 값은 등급, Raycast 설정 화면의 문구·값과 같다', () => {
     expect(['quality', 'type', undefined, 'x'].map(parseNarrowBy)).toEqual(['quality', 'type', 'quality', 'quality']);
     const pref = raycast.preferences.find((p) => p.name === 'narrowBy')!;
-    expect({ title: pref.title, options: pref.data!.map(({ title, value }) => ({ value, title })) }).toEqual(NARROW_SETTING);
+    expect({ title: pref.title, options: pref.data.map(({ title, value }) => ({ value, title })) }).toEqual(NARROW_SETTING);
     expect(pref.default).toBe('quality');
   });
 
