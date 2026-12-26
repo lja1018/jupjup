@@ -52,7 +52,7 @@ describe('traderie settings', () => {
     for (const [name, setting] of [['traderieLadder', TRADERIE_SETTINGS.ladder], ['traderieMode', TRADERIE_SETTINGS.mode]] as const) {
       const pref = raycast.preferences.find((p) => p.name === name)!;
       expect(pref).toMatchObject({ title: setting.title, default: 'all' });
-      expect(pref.data.map((o) => ({ value: o.value, title: o.title }))).toEqual(setting.options);
+      expect(pref.data!.map((o) => ({ value: o.value, title: o.title }))).toEqual(setting.options);
     }
   });
 });

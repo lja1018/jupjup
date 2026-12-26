@@ -1,5 +1,5 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { DEFENSE_TEXT, DROP_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, NARROW_SETTING, type NarrowBy, parseDisplayMode, parseNarrowBy, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, DROP_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, GAME_FILES_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, NARROW_SETTING, type NarrowBy, parseDisplayMode, parseNarrowBy, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { useEffect, useState } from 'react';
@@ -15,18 +15,24 @@ import { DefenseView } from './views/DefenseView';
 import { DropView } from './views/DropView';
 import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
+import { GameFilesView } from './views/GameFilesView';
 import { LootFilterView } from './views/LootFilterView';
 
+/** 데스크톱 앱(Tauri) 창 안인지. 웹 버전에는 전역 단축키와 게임 파일이 없다 */
+const IS_TAURI = '__TAURI_INTERNALS__' in window;
+
 /** 탭 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~). 규칙 편집기(views/RuleEditor)는 쓰지 않아 노출하지 않는다 */
-const TABS = [
+const ALL_TABS = [
   { id: 'appraise', title: '감정' },
   { id: 'filter', title: LOOT_FILTER_TEXT.title },
   { id: 'gamble', title: GAMBLE_TEXT.title },
   { id: 'fcr', title: FCR_TEXT.title },
   { id: 'defense', title: DEFENSE_TEXT.title },
   { id: 'drop', title: DROP_TEXT.title },
+  { id: 'game-files', title: GAME_FILES_TEXT.title },
 ] as const;
-type Tab = (typeof TABS)[number]['id'];
+type Tab = (typeof ALL_TABS)[number]['id'];
+const TABS = ALL_TABS.filter((x) => IS_TAURI || x.id !== 'game-files');
 
 /** 주소의 tab (없거나 모르는 값이면 감정) */
 function loadTab(): Tab {
@@ -36,9 +42,6 @@ function loadTab(): Tab {
 
 const IS_MAC = /Mac/.test(navigator.userAgent);
 const MOD_LABEL = IS_MAC ? '⌘' : 'Ctrl+';
-
-/** 데스크톱 앱(Tauri) 창 안인지. 웹 버전에는 전역 단축키가 없다 */
-const IS_TAURI = '__TAURI_INTERNALS__' in window;
 
 const MODE_KEY = 'jupjup.displayMode';
 
@@ -125,6 +128,12 @@ export function App() {
     }
   }, [narrowBy]);
 
+  /** 한 번 연 뒤에는 다른 탭에서도 꺼내기가 이어지게 숨기기만 한다 */
+  const [filesOpened, setFilesOpened] = useState(tab === 'game-files');
+  useEffect(() => {
+    if (tab === 'game-files') setFilesOpened(true);
+  }, [tab]);
+
   // 주소에 탭 (감정은 생략)
   useEffect(() => writeUrlParam('tab', tab === 'appraise' ? '' : tab), [tab]);
 
@@ -203,7 +212,8 @@ export function App() {
       </header>
       <UpdateBanner {...update} />
       {error && <p className="err" style={{ padding: '0 20px' }}>규칙 불러오기 실패: {error}</p>}
-      {rules === null ? (
+      {filesOpened && <div hidden={tab !== 'game-files'}><GameFilesView /></div>}
+      {tab === 'game-files' ? null : rules === null ? (
         !error && <p className="muted" style={{ padding: '0 20px' }}>불러오는 중…</p>
       ) : tab === 'appraise' ? (
         <AppraiseView mode={mode} rules={rules} traderie={traderie} narrowBy={narrowBy} summoned={summoned} />

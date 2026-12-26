@@ -18,8 +18,8 @@
     {
       "name": "appraise",
       "title": "줍줍",
-      "subtitle": "아이템 감정 · 전리품 필터 · 도박 · 광패 · 방어력",
-      "description": "아이템 감정(부위·등급 → 값어치 있는 옵션)과 전리품 필터 만들기, 도박·광패 정보, 방어력 계산",
+      "subtitle": "아이템 감정 · 전리품 필터 · 도박 · 광패 · 방어력 · 게임 파일",
+      "description": "아이템 감정(부위·등급 → 값어치 있는 옵션)과 전리품 필터 만들기, 도박·광패 정보, 방어력 계산, 게임 파일 꺼내기",
       "mode": "view",
       "keywords": [
         "감정",
@@ -29,6 +29,7 @@
         "도박",
         "광패",
         "방어력",
+        "게임 파일",
         "jupjup"
       ]
     }
@@ -117,6 +118,13 @@
           "value": "type"
         }
       ]
+    },
+    {
+      "name": "gameFilesFolder",
+      "title": "게임 파일 저장 폴더",
+      "description": "게임 파일 화면에서 꺼낸 파일을 저장할 폴더. 비워 두면 내려받기(Downloads)의 jupjup 폴더",
+      "type": "directory",
+      "required": false
     }
   ],
   "scripts": {
@@ -126,6 +134,7 @@
     "typecheck": "node scripts/gen-build.mjs dev && tsc -p ."
   },
   "dependencies": {
+    "@jupjup/casc": "workspace:*",
     "@jupjup/core": "workspace:*",
     "@jupjup/data": "workspace:*",
     "@jupjup/ui-core": "workspace:*",

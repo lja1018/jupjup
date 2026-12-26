@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Icon, List } from '@raycast/api';
 import type { DisplayMode } from '@jupjup/core';
-import { DEFENSE_TEXT, DROP_TEXT, FCR_TEXT, GAMBLE_TEXT, languageSwitch, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, DROP_TEXT, FCR_TEXT, GAMBLE_TEXT, GAME_FILES_TEXT, languageSwitch, LOOT_FILTER_TEXT } from '@jupjup/ui-core';
 
 /** 명령 하나("줍줍") 안의 기능 전환 — 검색창 옆 드롭다운 또는 단축키. 순서 = 단축키 번호 (⌘1~, Windows Ctrl+1~) */
 const MENUS = [
@@ -10,6 +10,7 @@ const MENUS = [
   { value: 'fcr', title: FCR_TEXT.title, key: '4' },
   { value: 'defense', title: DEFENSE_TEXT.title, key: '5' },
   { value: 'drop', title: DROP_TEXT.title, key: '6' },
+  { value: 'game-files', title: GAME_FILES_TEXT.title, key: '7' },
 ] as const;
 export type MenuValue = (typeof MENUS)[number]['value'];
 

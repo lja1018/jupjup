@@ -18,6 +18,7 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 
 - `packages/core` — 카탈로그·감정·검색·규칙 검증·업데이트·전리품 필터 로직 → `packages/core/CLAUDE.md`
 - `packages/ui-core` — 화면 구성 데이터와 표시 문구 (실제 렌더링은 각 플러그인) → `packages/ui-core/CLAUDE.md`
+- `packages/casc` — D2R 게임 파일(CASC) 목록·검색·꺼내기 → `packages/casc/CLAUDE.md`
 - `packages/data` — 게임 데이터 추출·변환, 데이터 소스, 아이템 그림 → `packages/data/CLAUDE.md`
 - `packages/rules` — 가치 규칙 원본 JSON → `packages/rules/CLAUDE.md`
 - `apps/desktop` — Vite + React 앱과 Tauri 셸(`src-tauri`) → `apps/desktop/CLAUDE.md`
@@ -27,7 +28,7 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 
 여러 폴더에 걸친 금지 사항:
 
-- `core`·`ui-core` 는 순수 TS — DOM·Node·Tauri·React·Raycast API 금지
+- `core`·`ui-core`·`casc` 는 순수 TS — DOM·Node·Tauri·React·Raycast API 금지
 - 글꼴(`packages/ui-core/fonts/`)은 원본 그대로만 — 수정·서브셋·변환 금지
 - 원본 게임 데이터(`packages/data/raw/`)는 커밋 금지
 - 은어·줄임말은 `packages/core/src/rules/terms.json` 한 곳에만
@@ -36,7 +37,7 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 
 - 실행 환경 의존 기능은 **인터페이스로 주입**: `RuleStore` (core/src/rules/rule.ts).
   구현: 개발 = 저장소의 규칙 읽기·쓰기 (desktop → Vite 미들웨어, Tauri 개발 창도 같음 / raycast → Node fs), 릴리스 = 번들된 규칙 읽기 전용.
-  업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts). 최근 검색·즐겨찾기: `SearchHistoryStorage` (core/src/history/store.ts, 구현은 각 앱 `history.tsx`).
+  업데이트도 같은 방식: `UpdateHost` (core/src/update/update.ts). 최근 검색·즐겨찾기: `SearchHistoryStorage` (core/src/history/store.ts, 구현은 각 앱 `history.tsx`). 게임 파일: `CascHost`·`FileWriter` (casc/src/host.ts).
 - 앱 버전은 루트 `package.json` 의 `version` 한 곳 (tauri.conf.json 이 가리키고, 앱 화면은 import).
 - 평가 엔진은 UI 가 아닌 데이터(`AppraiseQuery`, `ObservedItem`)를 입력으로 받는다.
 
@@ -71,7 +72,7 @@ D2R(디아블로 2 레저렉션) 아이템 감정 도구. 부위/타입/등급 �
 pnpm env:check   # 개발환경 점검 (Node·pnpm / Xcode CLT·Rust·tauri / Raycast·ray)
 pnpm dev         # apps/desktop 개발 서버 (localhost:5173, 브라우저)
 pnpm dev:tauri   # 데스크톱 창 (Rust ~/.cargo 자동 인식, scripts/tauri.sh)
-pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리. core·ui-core·게임 데이터가 바뀌면 자동 재빌드)
+pnpm dev:raycast # Raycast 에 개발 확장 등록 (규칙 = dev 를 띄운 워크트리. core·ui-core·casc·게임 데이터가 바뀌면 자동 재빌드)
 pnpm build:tauri # 줍줍.app (src-tauri/target/release/bundle/macos)
 pnpm build:web   # 웹 버전 (apps/desktop/dist-web, 주소가 /jupjup/ 아래). Tauri 가 쓰는 dist 와 따로
 pnpm build:raycast # apps/raycast/dist (설치된 개발용 확장은 건드리지 않음). 릴리스용 .rayext 는 pnpm --filter jupjup-raycast bundle
