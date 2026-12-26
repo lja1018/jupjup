@@ -17,7 +17,7 @@ import {
   type RawInput,
 } from '../src/build-dataset.ts';
 import { DATASET_FILES, type Dataset } from '../src/schema.ts';
-import { STRING_FILES } from '../src/strings.ts';
+import { DROP_STRING_FILES, STRING_FILES } from '../src/strings.ts';
 import { readItemImages } from './sprites.ts';
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -64,7 +64,7 @@ async function readRaw(patch: string): Promise<RawInput> {
     const p = excelFiles.get(f);
     if (p) input.excel[f] = await readFile(p, 'utf8');
   }
-  for (const f of STRING_FILES) {
+  for (const f of [...STRING_FILES, ...DROP_STRING_FILES]) {
     const p = stringFiles.get(f);
     if (p) input.strings[f] = await readFile(p, 'utf8');
   }

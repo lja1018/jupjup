@@ -23,11 +23,13 @@ export function transformItemTypes(table: TsvTable, ctx: TransformContext): Item
         int(row, 'maxsocketslevelthreshold1'),
         int(row, 'maxsocketslevelthreshold2'),
       ],
+      rarity: int(row, 'rarity'),
     };
     const staffMods = optStr(row, 'staffmods');
     if (staffMods) rec.staffMods = staffMods;
     const classCode = optStr(row, 'class');
     if (classCode) rec.classCode = classCode;
+    if (bool(row, 'treasureclass')) rec.treasureClass = true;
     const storePage = optStr(row, 'storepage');
     if (storePage) rec.storePage = storePage;
     records.push(rec);

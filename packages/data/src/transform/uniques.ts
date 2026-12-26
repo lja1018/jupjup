@@ -1,6 +1,7 @@
 import type { AffixModRecord, SetRecord, UniqueItemRecord } from '../schema.ts';
 import { bool, int, isSeparatorRow, optInt, optStr, str, type TsvTable } from '../tsv.ts';
 import type { TransformContext } from './context.ts';
+import { dropsOnlyInHell } from './drops.ts';
 
 /**
  * UniqueItems.txt / SetItems.txt → 고정 옵션 아이템.
@@ -42,8 +43,10 @@ export function transformUniqueItems(table: TsvTable, kind: UniqueItemRecord['ki
       level: int(row, 'lvl'),
       levelReq: int(row, 'lvl req'),
       spawnable: bool(row, 'spawnable') && !bool(row, 'disabled'),
+      rarity: int(row, 'rarity'),
       mods,
     };
+    if (dropsOnlyInHell(row, `${file} ${id}`, ctx)) rec.hellOnly = true;
     const invColor = optStr(row, 'invtransform');
     if (invColor) rec.invColor = invColor;
     if (kind === 'set') {
