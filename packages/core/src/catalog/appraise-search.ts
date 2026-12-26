@@ -2,6 +2,7 @@ import type { RunewordRecord } from '@jupjup/data';
 import { isMixedChoseong } from '../i18n/search';
 import type { Rule } from '../rules/rule';
 import type { Catalog } from './catalog';
+import { expandClassItem } from './class-item';
 import { searchCraftRecipes, type CraftSearchResult } from './craft-search';
 import { parseKeywords, quickAppraise, QUALITY_KEYWORDS, type QuickGroup, type QuickResult } from './quick';
 import { searchRunes, type RuneSearchResult } from './rune-search';
@@ -11,7 +12,7 @@ import { searchSunderCharms, type SunderSearchResult } from './sunder-charms';
 
 /** 감정 화면이 쓰는 검색 전부 (아이템·룬워드·룬·크래프트 조합법·파괴참 조합법) */
 export interface AppraiseSearch {
-  /** 실제로 찾은 검색어 (문장 부호를 떼고 찾았으면 뗀 것) */
+  /** 실제로 찾은 검색어 (문장 부호를 떼거나 직업 이름을 풀어 찾았으면 그 검색어) */
   input: string;
   quick: QuickResult;
   runewords: RunewordRecord[];
@@ -86,13 +87,13 @@ export function stripUpgrade(input: string): string | undefined {
   return [...(quality ? [QUALITY_KEYWORDS[quality][0]] : []), ...(ethereal ? ['에테'] : []), ...rest].join(' ');
 }
 
-/** 감정 검색. 쓴 그대로 찾아 아무것도 없을 때만 문장 부호를, 그래도 없으면 "업" 을 떼고 다시 찾는다 — 결과가 있던 검색어의 결과는 그대로 */
+/** 감정 검색. 쓴 그대로 찾아 아무것도 없을 때만 문장 부호를, 그래도 없으면 "업" 을 떼고, 끝으로 직업 이름을 풀어("팔라 방패") 다시 찾는다 — 결과가 있던 검색어의 결과는 그대로 */
 export function searchAppraise(catalog: Catalog, rules: Rule[], input: string): AppraiseSearch {
   if (isBlankQuery(input)) return { input, quick: { query: parseKeywords(input), items: [], groups: [] }, runewords: [], crafts: { recipes: [], exact: false, missing: false }, sunders: { charms: [], exact: false }, notFound: false };
   const found = searchOnce(catalog, rules, input);
   if (!found.notFound) return found;
   const stripped = stripPunctuation(input);
-  for (const text of [stripped === input.trim() ? undefined : stripped, stripUpgrade(stripped)]) {
+  for (const text of [stripped === input.trim() ? undefined : stripped, stripUpgrade(stripped), expandClassItem(catalog, stripped)]) {
     const again = text ? searchOnce(catalog, rules, text) : undefined;
     if (again && !again.notFound) return again;
   }
