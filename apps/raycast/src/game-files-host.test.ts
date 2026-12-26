@@ -64,7 +64,8 @@ describe('게임 파일 Node 구현', () => {
     expect(await readdir(join(dir, 'a/b'))).toEqual(['c.txt']);
   });
 
-  it('zip: 폴더 구조 그대로 묶고 다른 것은 남기지 않는다', async () => {
+  // 앱이 도는 macOS·Windows 의 기본 tar(bsdtar)만 zip 을 만든다 (Linux 의 GNU tar 는 못 함)
+  it.skipIf(process.platform === 'linux')('zip: 폴더 구조 그대로 묶고 다른 것은 남기지 않는다', async () => {
     const folder = join(dir, 'zip-in');
     await mkdir(join(folder, 'raw/1.0/excel'), { recursive: true });
     await writeFile(join(folder, 'raw/1.0/excel/a.txt'), 'hello');
