@@ -19,6 +19,7 @@ tauri-build = { version = "2.8.0", features = [] }
 
 [dependencies]
 tauri = { version = "2.13.0", features = [] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "system-proxy"] } # 게임 파일 받기 (src/game_files.rs). 업데이터가 쓰는 것과 같은 설정
 tauri-plugin-global-shortcut = "2" # 게임 중 창 불러오기 (src/shortcut.rs). 등록은 Rust 에서 해서 capabilities 허용은 필요 없음
 tauri-plugin-opener = "2" # 트레더리 링크를 기본 브라우저로 (허용 주소는 capabilities)
 

@@ -1,6 +1,7 @@
 # D2R 원본 데이터 (git 에 포함하지 않음)
 
-CascView 로 D2R 설치 폴더를 열고 아래 경로를 패치 버전 폴더에 추출한다.
+앱의 '게임 파일' 화면에서 '줍줍 데이터 한 번에 꺼내기' 를 누르면 아래 구조(`raw/<patch>/…`) 그대로 담긴 `jupjup-data-<patch>.zip` 이 만들어진다. `packages/data` 에서 풀면 된다.
+(CascView 로 D2R 설치 폴더를 열고 아래 경로를 추출해도 된다)
 
 ```
 raw/<patch>/excel/     ← data:data/global/excel/*.txt

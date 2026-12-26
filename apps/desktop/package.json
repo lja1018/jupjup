@@ -19,6 +19,7 @@
     "vite": "^8.4.1"
   },
   "dependencies": {
+    "@jupjup/casc": "workspace:*",
     "@jupjup/core": "workspace:*",
     "@jupjup/data": "workspace:*",
     "@jupjup/ui-core": "workspace:*",

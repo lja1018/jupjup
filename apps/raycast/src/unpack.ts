@@ -7,7 +7,7 @@ import type { ReleaseAsset } from '@jupjup/core';
 import { download } from './download';
 
 /** .rayext = zip. macOS·Windows 기본 tar(bsdtar)가 zip 을 푼다. Windows 는 PATH 앞의 다른 tar(Git 등)를 피해 시스템 것을 쓴다 */
-const TAR = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : '/usr/bin/tar';
+export const TAR = process.platform === 'win32' ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : '/usr/bin/tar';
 
 /** 확장 묶음(.rayext)을 받아 dir/<version> 에 풀고 그 폴더를 돌려준다. dir 에 있던 이전 것은 지운다 */
 export async function downloadExtension(
