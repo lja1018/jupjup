@@ -111,6 +111,9 @@ importers:
 
   packages/ui-core:
     dependencies:
+      '@jupjup/casc':
+        specifier: workspace:*
+        version: link:../casc
       '@jupjup/core':
         specifier: workspace:*
         version: link:../core

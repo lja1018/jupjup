@@ -18,6 +18,8 @@ export * from './traderie';
 export * from './gamble-screen';
 export * from './fcr-screen';
 export * from './defense-screen';
+export * from './game-files-screen';
+export * from './game-files-preview';
 export * from './update-notice';
 export * from './history-screen';
 export * from './narrow';
