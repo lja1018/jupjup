@@ -1,5 +1,5 @@
 import type { DisplayMode, Rule } from '@jupjup/core';
-import { DEFENSE_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, NARROW_SETTING, type NarrowBy, parseDisplayMode, parseNarrowBy, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
+import { DEFENSE_TEXT, DROP_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, NARROW_SETTING, type NarrowBy, parseDisplayMode, parseNarrowBy, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { useEffect, useState } from 'react';
@@ -12,6 +12,7 @@ import { readUrlParam, writeUrlParam } from './url-state';
 import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
 import { AppraiseView } from './views/AppraiseView';
 import { DefenseView } from './views/DefenseView';
+import { DropView } from './views/DropView';
 import { FcrView } from './views/FcrView';
 import { GambleView } from './views/GambleView';
 import { LootFilterView } from './views/LootFilterView';
@@ -23,6 +24,7 @@ const TABS = [
   { id: 'gamble', title: GAMBLE_TEXT.title },
   { id: 'fcr', title: FCR_TEXT.title },
   { id: 'defense', title: DEFENSE_TEXT.title },
+  { id: 'drop', title: DROP_TEXT.title },
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
@@ -211,6 +213,8 @@ export function App() {
         <GambleView mode={mode} />
       ) : tab === 'defense' ? (
         <DefenseView mode={mode} />
+      ) : tab === 'drop' ? (
+        <DropView mode={mode} />
       ) : (
         <FcrView mode={mode} />
       )}

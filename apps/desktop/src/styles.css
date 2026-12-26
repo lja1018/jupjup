@@ -74,6 +74,15 @@ table.affixes td.lvl { white-space: nowrap; color: var(--muted); font-size: 12px
 .filter-wizard .controls { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .filter-item { display: inline-flex; gap: 4px; align-items: center; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); cursor: pointer; }
 .filter-item.on { background: var(--ok-bg); color: var(--text); }
+/* 드롭 */
+.drop-sim { max-width: 860px; margin: 0 auto; padding: 24px 20px; }
+.drop-sim .choices button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.drop-sim .monsters { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+.drop-sim .monsters button { text-align: left; }
+.drop-sim .monsters small { display: block; color: var(--muted); }
+.drop-sim table { width: 100%; border-collapse: collapse; }
+.drop-sim td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+.drop-sim td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* 도박: 아이템 카드 격자 + 등급 확률은 창 맨 아래 한 줄 고정 */
 main.gamble { padding: 16px 20px 0; }
 .gamble .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }

@@ -8,6 +8,7 @@ import { cardMarkdown, COMPARE_HINT, CopyNames } from './card';
 import { useCommitHangul } from './commit-hangul';
 import { catalog } from './data';
 import { Defense } from './defense';
+import { Drop } from './drop';
 import { Fcr } from './fcr';
 import { Gamble } from './gamble';
 import { FavoriteAction, historyList, historyStore } from './history';
@@ -84,7 +85,7 @@ function compareItem(group: ResultGroup, compare: NonNullable<ResultGroup['compa
   );
 }
 
-/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패·방어력 전환 */
+/** 명령 하나("줍줍") 안의 메뉴. 열면 아이템 감정, 검색창 옆 메뉴로 전리품 필터·도박·광패·방어력·드롭 전환 */
 export default function Command() {
   const prefs = getPreferenceValues<Prefs>();
   const baseMode = parseDisplayMode(prefs.displayMode, 'ko');
@@ -106,7 +107,7 @@ export default function Command() {
       </>
     ),
   };
-  const View = { appraise: Appraise, 'loot-filter': LootFilter, gamble: Gamble, fcr: Fcr, defense: Defense }[menu];
+  const View = { appraise: Appraise, 'loot-filter': LootFilter, gamble: Gamble, fcr: Fcr, defense: Defense, drop: Drop }[menu];
   return <View {...props} />;
 }
 
