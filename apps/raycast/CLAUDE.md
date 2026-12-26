@@ -1,6 +1,6 @@
 # apps/raycast
 
-- Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx)·방어력(defense.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서).
+- Raycast 확장 (ray develop). 명령은 "줍줍" 하나 — menu.tsx 드롭다운으로 감정(기본)·전리품 필터(loot-filter.tsx)·도박(gamble.tsx)·광패(fcr.tsx)·방어력(defense.tsx)·드롭(drop.tsx) 전환, 단축키 ⌘(Windows Ctrl)+번호 = 메뉴 순서 (새 항목·빈 화면의 ActionPanel 에는 menuActions 를 넣어야 단축키가 걸림. 데스크톱은 App.tsx TABS 순서).
   - `appraise.tsx` = 명령 진입점 + 감정 레이아웃 → List
   - `card-svg.ts` = 카드 → SVG 그림 (글자 18·줄 24. 스크롤 없이 보이는 높이 약 370 을 넘는 카드만 글자 16·줄 20 으로 다시 그리고 내용은 빼지 않는다. 글꼴 윤곽선을 opentype.js 로 읽어 그림. Raycast 는 글꼴·색을 못 바꿔서)
   - `card.tsx` = 카드 그림 마크다운·이름 복사 메뉴

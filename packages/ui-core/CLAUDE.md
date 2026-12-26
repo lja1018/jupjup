@@ -56,6 +56,7 @@
 - `defense-screen.ts` = defenseScreen() 방어력 계산기 (아이템 하나: 룬워드, 세트·유니크만). 전리품 필터처럼 선택지마다 다음 상태를 담음.
   - 입력 칸 하나 = 검색어 → 베이스 검색 → 베이스 방어력 ("인내 세크" 처럼 룬워드 + 베이스를 한 번에 쓰면 값이 바로).
   - 세트·유니크 검색은 감정과 공용(core quickUniques()). 규칙을 안 씀
+- `drop-screen.ts` = dropScreen() 드롭 시뮬레이터 (몬스터 → 조건 → 결과). 방어력처럼 선택지마다 다음 상태를 담고, 굴릴 때만 플러그인이 씨앗을 준다 (rollState()). 규칙을 안 씀
 - `sunder-charms.ts` = sunderCharmGroup() 파괴참 (새로워진 것 = 재료 + 옵션, 잠복하는 것 = 옵션을 따로 한 항목씩, 가치 표시 없음). 검색은 core 의 searchSunderCharms()
 - `traderie.ts` = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
 - `update-notice.ts` = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
