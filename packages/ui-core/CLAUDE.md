@@ -58,4 +58,6 @@
   - 세트·유니크 검색은 감정과 공용(core quickUniques()). 규칙을 안 씀
 - `sunder-charms.ts` = sunderCharmGroup() 파괴참 (새로워진 것 = 재료 + 옵션, 잠복하는 것 = 옵션을 따로 한 항목씩, 가치 표시 없음). 검색은 core 의 searchSunderCharms()
 - `traderie.ts` = 트레더리 판매 목록 주소 (세트·유니크·룬워드만. 영문 이름 → 주소 + 래더·모드 조건, 이름대로가 아닌 페이지는 PAGES) · 설정 문구. 앱에서 요청하지 않고 브라우저로 여는 동작(Action 'open')만
+- `game-files-screen.ts` = gameFilesScreen() 게임 파일 화면 (폴더 보기·검색 결과·꺼내기 묶음)과 꺼내기 확인·진행·결과 문구. 한 번에 200줄만 그리고 꺼내기는 전부. 꺼낸 데이터는 감정 결과에 반영하지 않는다 (사용자 결정 2026-12-26). 웹 버전에는 메뉴를 넣지 않는다 (배포 서버가 CORS 를 허용하지 않음)
+  - `game-files-preview.ts` = 미리보기 종류(표·글자·그림)와 표 나누기
 - `update-notice.ts` = updateNotice() 새 버전 알림 문구·버튼·진행률, versionText() 앱·데이터 버전 표시
