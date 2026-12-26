@@ -100,6 +100,22 @@ main.gamble { padding: 16px 20px 0; }
 .defense-calc td.num { font-weight: 600; font-variant-numeric: tabular-nums; }
 .defense-calc .choices button.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 
+/* 게임 파일 */
+.game-files { max-width: 960px; margin: 0 auto; padding: 24px 20px; display: grid; gap: 6px; }
+.game-files .toolbar { margin: 0; }
+.game-files .toolbar h2 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.game-files .spacer { flex: 1; }
+.game-files > input { padding: 8px 12px; margin-bottom: 6px; }
+.game-files > button { justify-self: start; }
+.game-files h3 { font-size: 13px; margin: 14px 0 2px; color: var(--muted); }
+.game-files .update-banner { border-radius: 6px; padding: 8px 12px; overflow-wrap: anywhere; }
+.game-files .update-banner button { flex: none; }
+.game-files .entry { display: flex; gap: 6px; }
+.game-files .entry > :first-child { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: baseline; text-align: left; overflow-wrap: anywhere; }
+.game-files .entry > .name { padding: 4px 10px; }
+.game-files .entry .size, .game-files .entry > button:first-child .muted { margin-left: auto; white-space: nowrap; }
+.game-files .entry > :last-child { flex: none; }
+
 /* 빈 검색 화면: 즐겨찾기·최근 검색 */
 .search-line { display: flex; gap: 4px; align-items: center; }
 .search-line .link { font-size: 22px; }
