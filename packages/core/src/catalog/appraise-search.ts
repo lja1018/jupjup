@@ -41,11 +41,13 @@ function searchOnce(catalog: Catalog, rules: Rule[], input: string): AppraiseSea
   // 파괴참은 조합법 쪽에 옵션까지 있으므로, 규칙 없는 '잠복하는 …' 유니크 묶음은 겹쳐 보이지 않게 뺀다
   const isSunder = (g: QuickGroup) => !g.ruleCount && named.charms.some((c) => c.latent === g.unique);
   // 이름·별칭을 다 썼으면 파괴참만 찾는 것이다 ("매직 파괴참" 을 매직 등급 + 아이템으로 읽은 결과 등은 뺀다)
-  const quick: QuickResult = named.exact
+  let quick: QuickResult = named.exact
     ? { query: found.query, items: [], groups: found.groups.filter((g) => !isSunder(g) && g.hits.length > 0) }
     : { ...found, groups: found.groups.filter((g) => !isSunder(g)) };
   // 만들 수 없는 룬워드 + 베이스는 이유만 알리고 룬워드는 보이지 않는다
   const runewords = quick.runewordBase ? (quick.runewordBase.miss ? [] : quick.runewordBase.runewords) : searchRunewords(catalog, input);
+  // 만들 수 없는 크래프트("크래프트 서클릿")는 빈 묶음('기준 없음') 대신 조합법이 없다고 알린다 ("블러드 서클릿" 과 같게)
+  if (crafts.missing && !runewords.length && !quick.groups.some((g) => g.hits.length)) quick = { query: quick.query, items: [], groups: [] };
   const runes = searchRunes(catalog, input);
   // 이름 일부만 맞은 것은 유니크 검색과 같은 조건으로: 유니크 결과에 있었거나 다른 결과가 없을 때만
   const others = quick.groups.length || quick.items.length || runewords.length || crafts.recipes.length || runes;

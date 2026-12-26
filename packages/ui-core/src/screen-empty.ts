@@ -3,6 +3,7 @@ import {
   notesFor,
   parseKeywords,
   QUALITY_KEYWORDS,
+  splitCraftFamily,
   stripPunctuation,
   subtypesWithRules,
   suggestQueries,
@@ -39,7 +40,7 @@ export function createScreenEmpty({ catalog, rules, notes, mode, quick }: Screen
   /** 결과 묶음이 하나도 없는 이유 */
   function noResults({ crafts, runewords }: Pick<AppraiseSearch, 'crafts' | 'runewords'>): EmptyState {
     return crafts.missing
-      ? { title: '조합법 없음', description: `"${query.trim()}" — 이 계열로 만들 수 없는 아이템입니다` }
+      ? { title: '조합법 없음', description: `"${query.trim()}" — ${splitCraftFamily(query).family ? '이 계열로' : '크래프트로'} 만들 수 없는 아이템입니다` }
       : quick.items.length === 0 && runewords.length === 0
         ? (itemNameMissing(query) ?? { ...(knownTerm() ?? { title: '찾는 아이템이 없습니다', description: `"${quick.query.text}"` }), ...suggestions() })
         : quick.runewordBase?.miss

@@ -25,7 +25,7 @@ export interface CraftSearchResult {
   recipes: CraftRecipeRecord[];
   /** 계열 이름을 다 썼는지 (조합법을 찾는 것이 분명함 → 화면 맨 앞) */
   exact: boolean;
-  /** 계열과 아이템은 알아들었지만 그 조합법이 없음 ("블러드 검") */
+  /** 계열(또는 "크래프트")과 아이템은 알아들었지만 그 조합법이 없음 ("블러드 검", "크래프트 써클릿") */
   missing: boolean;
 }
 
@@ -49,7 +49,7 @@ export function searchCraftRecipes(catalog: Catalog, input: string): CraftSearch
   const recipes = inFamily.filter((r) =>
     craftBases(catalog, r).some((b) => items.some((i) => (i.kind === 'base' ? b.code === i.code : catalog.baseTypes(b).has(i.code)))),
   );
-  return { recipes, exact: !!family, missing: !!family && items.length > 0 && !recipes.length };
+  return { recipes, exact: !!family, missing: items.length > 0 && !recipes.length };
 }
 
 /**
