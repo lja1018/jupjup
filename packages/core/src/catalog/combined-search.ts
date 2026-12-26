@@ -45,9 +45,12 @@ const joinTermWords = (words: string[]): string[] =>
     return [...out, w];
   }, []);
 
+/** 붙여 쓴 소켓 수("버서커6솟")를 떼어 낸 낱말들 */
+const splitSocketWords = (text: string): string[] => joinSocketWords(text.replace(/([1-6](?:솟|소켓))/g, ' $1 ')).split(/\s+/).filter(Boolean);
+
 /** 붙여 쓴 낱말을 나누는 방법: 소켓 수("5솟")는 앞뒤를 떼고, 그다음 한 낱말을 두 조각으로 (조각은 두 글자부터) */
 export function* gluedSplits(words: string[]): Generator<string[]> {
-  const unglued = joinSocketWords(words.join(' ').replace(/([1-6](?:솟|소켓))/g, ' $1 ')).split(/\s+/).filter(Boolean);
+  const unglued = splitSocketWords(words.join(' '));
   const base = unglued.length !== words.length ? unglued : words;
   if (base !== words) yield base;
   if (base.length >= MAX_WORDS) return;
@@ -141,6 +144,35 @@ export function combinedGluedSearch(catalog: Catalog, rules: Rule[], query: Keyw
     const found = searchWords(catalog, rules, query, searchItem, words, true);
     if (found?.groups.length) return found;
     understood ??= found;
+  }
+  return understood;
+}
+
+/**
+ * 베이스 이름 일부 + 소켓 수 ("버서커 6솟", "더스크 4솟"). 이름은 두 글자부터, 소켓 수가 있을 때만 — 룬워드 + 베이스("슬픔 버서커")와 같은 방식.
+ * 여러 베이스에 맞으면 조건에 맞는 규칙이 있는 것을 모두 보인다 (가장 많은 "플레이트 2솟" 이 13개 — 앞에서 자르면 아콘 플레이트가 빠진다). 맞는 규칙이 없다는 안내는 베이스가 하나로 정해질 때만
+ */
+export function partialBaseSearch(catalog: Catalog, query: KeywordQuery, searchItem: (text: string) => QuickResult): QuickResult | undefined {
+  const words = splitSocketWords(query.text);
+  if (words.length < 2 || words.length > MAX_WORDS || !words.some((w) => SOCKETS.test(w))) return undefined;
+  let understood: QuickResult | undefined;
+  for (let len = words.length - 1; len >= 1; len--) {
+    for (let start = 0; start + len <= words.length; start++) {
+      const name = words.slice(start, start + len).join(' ');
+      const rest = joinTermWords([...words.slice(0, start), ...words.slice(start + len)]);
+      if (squash(name).length < 2 || !rest.every(isConditionWord)) continue;
+      const conditions = parseConditions(catalog, rest, []);
+      if (conditions?.sockets === undefined) continue;
+      const bases = pickItems(catalog, name, Infinity).filter((i) => i.kind === 'base');
+      const found = bases
+        .map((item) => {
+          const { groups } = searchItem(query.quality ? `${QUALITY_KEYWORDS[query.quality][0]} ${item.label.ko}` : item.label.ko);
+          return { item, groups: groups.filter((g) => g.item.kind === 'base' && g.item.code === item.code).flatMap((g) => narrow(catalog, g, conditions)) };
+        })
+        .filter((x) => x.groups.length);
+      if (found.length) return { query, items: found.map((x) => x.item), groups: found.flatMap((x) => x.groups) };
+      if (bases.length === 1) understood ??= { query, items: bases, groups: [], combined: { conditions: rest } };
+    }
   }
   return understood;
 }

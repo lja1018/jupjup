@@ -59,6 +59,13 @@ describe('craft recipe group', () => {
     expect(kinds.at(-1)).toBe('crafts');
   });
   it('블러드 검: no such recipe', () => {
-    expect(screen('블러드 검').empty?.title).toBe('조합법 없음');
+    expect(screen('블러드 검').empty).toEqual({ title: '조합법 없음', description: '"블러드 검" — 이 계열로 만들 수 없는 아이템입니다' });
+  });
+  it('크래프트 서클릿: 계열을 안 써도 만들 수 없으면 조합법 없음', () => {
+    for (const q of ['크래프트 서클릿', '크래프트 검', '크래프트 주얼']) {
+      expect(screen(q).groups, q).toEqual([]);
+      expect(screen(q).empty, q).toEqual({ title: '조합법 없음', description: `"${q}" — 크래프트로 만들 수 없는 아이템입니다` });
+    }
+    expect(screen('크래프트 투구').groups.length).toBeGreaterThan(0);
   });
 });
