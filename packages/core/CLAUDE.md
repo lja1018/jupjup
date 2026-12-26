@@ -23,6 +23,9 @@
   - 저장소 주소는 source.json 한 곳 (비면 확인 안 함, Rust 도 같은 파일을 읽음)
 - `history/` = 최근 검색·즐겨찾기: history.ts(목록 다루기 — 이어서 친 앞부분 합치기·개수 제한·깨진 값)
   - `store.ts` = createSearchHistoryStore(SearchHistoryStorage) (들고 있다가 바뀌면 저장, 실패해도 던지지 않음)
+- `drop/` = 드롭 시뮬레이터 (보스·슈퍼유니크, 이름·등급까지만. 공포의 영역·전령·부하 제외)
+  - `table.ts` = 드롭 규칙 (NoDrop·등급 판정·유니크 고르기·자동 드롭 표). 파일에 없는 규칙의 근거는 주석에
+  - `odds.ts` = dropOdds() 한 마리당 평균 개수를 표에서 직접 계산 · `roll.ts` = rollDrops() 굴리기 (난수는 인자로, seededRandom()). 규칙은 둘 다 table.ts 를 쓴다 — 테스트가 둘을 대조
 - `filter/` = 전리품 필터: lootFilterBases()(규칙 → 베이스×등급 기본값, 규칙 없는 유형은 보임)
   - buildLootFilter()(기본값 + 사용자가 고른 제외·추가)
   - mergeLootFilter()(쓰던 필터의 장비 외 규칙 유지)

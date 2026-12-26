@@ -45,5 +45,8 @@ export * from './filter/build';
 export * from './update/version';
 export * from './update/release';
 export * from './update/update';
+export * from './drop/table';
+export * from './drop/odds';
+export * from './drop/roll';
 export * from './history/history';
 export * from './history/store';
