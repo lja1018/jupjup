@@ -11,7 +11,7 @@ import { uniqueMeets } from './uniques';
 const type = (code: string, parents: string[], ancestors: string[], o: Partial<ItemTypeRecord> = {}): ItemTypeRecord => ({
   code, name: code, parents, ancestors, bodyLocs: [], alwaysMagic: false, canBeRare: true,
   alwaysNormal: false, beltable: false, throwable: false, maxSockets: [0, 0, 0],
-  maxSocketsLevelThreshold: [25, 40], ...o,
+  maxSocketsLevelThreshold: [25, 40], rarity: 1, ...o,
 });
 const base = (code: string, t: string, level: number, magicLevel = 0): ItemBaseRecord => ({
   code, category: 'misc', nameKey: code, name: { ko: code, en: code }, type: t, level,

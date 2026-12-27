@@ -22,6 +22,13 @@ function loadFixture(): RawInput {
   return input;
 }
 
+/** 몬스터·지역 이름 파일은 strings.json 에 들어가지 않아 드롭 테스트에서만 읽는다 */
+function loadDropFixture(): RawInput {
+  const input = loadFixture();
+  for (const f of ['monsters', 'levels']) input.strings[f] = readFileSync(join(FIXTURE, 'strings', `${f}.json`), 'utf8');
+  return input;
+}
+
 const ds = buildDataset(loadFixture());
 
 describe('item types', () => {
@@ -352,5 +359,42 @@ describe('gamble (Gamble.txt + DifficultyLevels.txt)', () => {
     const built = buildDataset(input);
     expect(built.crafts).toEqual([]);
     expect(built.gamble).toEqual({ baseCodes: [], odds: [] });
+  });
+});
+
+describe('drops (TreasureClassEx + MonStats + SuperUniques)', () => {
+  const input = loadDropFixture();
+  // 자동 드롭 표(weap3)는 ItemTypes 의 TreasureClass 열이 있는 종류만
+  input.excel.itemtypes = input.excel.itemtypes!.split('\n').map((l, i) => (l ? `${l.replace(/\r$/, '')}\t${i === 0 ? 'Rarity\tTreasureClass' : l.includes('\tweap\t') ? '3\t1' : '1\t'}` : l)).join('\n');
+  const { drops, meta, strings } = buildDataset(input);
+  const monster = (id: string) => drops.monsters.find((m) => m.id === id)!;
+
+  it('bosses keep their own level and table, quest table only when it differs', () => {
+    expect(monster('mephisto')).toEqual({
+      id: 'mephisto', kind: 'actBoss', name: { ko: '메피스토', en: 'Mephisto' }, act: 3, area: { ko: '증오의 억류지', en: 'Durance of Hate' },
+      levels: [26, 59, 87], treasureClasses: ['Meph', 'Meph', 'Meph'], questTreasureClasses: ['Mephq', 'Mephq', 'Mephq'],
+    });
+    expect(monster('andariel').questTreasureClasses).toBeUndefined();
+  });
+
+  it('super uniques: area level + 3, table climbs the group up to the monster level (not in normal)', () => {
+    // 노멀 = MonStats 2 + 3, 나이트메어 = 지역 41 + 3 → 44 인 Super B 까지
+    expect(monster('Bishibosh')).toMatchObject({ kind: 'superUnique', levels: [5, 44, 71], treasureClasses: ['Super A', 'Super B (N)', 'Super A (H)'] });
+  });
+
+  it('keeps reachable tables only and drops entries whose condition is terror zones', () => {
+    expect(Object.keys(drops.treasureClasses).sort()).toEqual(['Meph', 'Mephq', 'Shard', 'Shard Parent', 'Super A', 'Super A (H)', 'Super B (N)']);
+    expect(drops.treasureClasses['Shard Parent']).toEqual({ picks: -2, noDrop: 0, items: [['Shard', 1], ['weap3', 1]] });
+    expect(drops.treasureClasses['Meph']).toMatchObject({ picks: 7, noDrop: 15, quality: { unique: 983, magic: 1024 }, items: [['gld', 5], ['weap3', 52]] });
+    expect(meta.warnings.filter((w) => w.includes('"weap3"'))).toEqual([]);
+  });
+
+  it('uses the expansion item ratios, keeps names out of strings.json, and is optional', () => {
+    expect(drops.itemRatio).toHaveLength(1);
+    expect(drops.itemRatio[0]).toMatchObject({ exceptional: false, unique: { base: 400, divisor: 1, min: 6400 } });
+    expect(strings['Mephisto']).toBeUndefined();
+    const without = loadFixture();
+    delete without.excel.treasureclassex;
+    expect(buildDataset(without).drops).toEqual({ monsters: [], treasureClasses: {}, itemRatio: [] });
   });
 });

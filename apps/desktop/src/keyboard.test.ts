@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { arrowKey, moveFocus } from './keyboard';
+import { arrowKey, isEscape, isOpenSelect, moveFocus } from './keyboard';
 
 const press = (key: string, more: Partial<KeyboardEvent> = {}) => arrowKey({ key, ...more } as KeyboardEvent);
 afterEach(() => vi.unstubAllGlobals());
@@ -21,4 +21,16 @@ it('포커스는 한 칸씩, 끝에서는 멈추고, 목록 밖에서는 첫 칸
   doc.activeElement = null;
   expect(move(-1)).toBe('c');
   expect(moveFocus([], 1)).toBe(false);
+});
+
+it('Esc: 한글 조합 중이거나 다른 곳이 먼저 쓴 것은 아니다', () => {
+  const esc = (more: Partial<KeyboardEvent> = {}) => isEscape({ key: 'Escape', keyCode: 27, ...more } as KeyboardEvent);
+  expect([esc(), esc({ key: 'a' })]).toEqual([true, false]);
+  for (const more of [{ isComposing: true }, { keyCode: 229 }, { defaultPrevented: true }, { shiftKey: true }, { metaKey: true }]) expect(esc(more), JSON.stringify(more)).toBe(false);
+});
+
+it('펼쳐진 고르기 상자만 Esc 를 먼저 쓴다. :open 을 모르는 브라우저에서도 오류가 나지 않는다', () => {
+  const el = (matches: () => boolean) => ({ matches }) as unknown as Element;
+  expect([isOpenSelect(null), isOpenSelect(el(() => true)), isOpenSelect(el(() => false))]).toEqual([false, true, false]);
+  expect(isOpenSelect(el(() => { throw new SyntaxError(); }))).toBe(false);
 });

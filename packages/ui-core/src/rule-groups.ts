@@ -71,7 +71,11 @@ export function createRuleGroups({ mode, fmt }: ScreenContext) {
     const full = new Map([...source.core, ...source.extras.flat()].map((c) => [c.name, c.full]));
     const keep = (c: ConditionLine): ConditionLine => ({ ...c, full: full.get(c.name) ?? c.full });
     const item = ko.core.find((c) => c.item)?.text;
-    return { ...source, ...(item ? { item } : {}), core: ko.core.map(keep), extras: ko.extras.map((x) => x.map(keep)) };
+    // 메모에 붙는 옵션 이름도 후보와 같은 이름으로 — 다르면 어느 후보가 빠지는지 못 찾는다 (noteTexts())
+    const text = (x: ConditionLine[]) => x.map((c) => c.text).join(' + ');
+    const koOf = new Map(source.extras.length === ko.extras.length ? source.extras.map((x, i) => [text(x), text(ko.extras[i]!)]) : []);
+    const notes = source.notes.map((n) => (n.of && koOf.has(n.of) ? { ...n, of: koOf.get(n.of)! } : n));
+    return { ...source, ...(item ? { item } : {}), core: ko.core.map(keep), extras: ko.extras.map((x) => x.map(keep)), notes };
   }
 
   return { mergeFamilies, groupLines, combineUses, onlyOneLeft, koreanOnly };

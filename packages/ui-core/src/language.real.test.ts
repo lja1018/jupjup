@@ -5,7 +5,7 @@ import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen } from './appraise-screen';
 import { createFormatter } from './format';
-import { languageSwitch, parseDisplayMode } from './language';
+import { DEFAULT_LANGUAGE, languageSwitch, parseDisplayMode } from './language';
 import { INITIAL_LOOT_FILTER_STATE, lootFilterScreen } from './loot-filter-screen';
 
 const catalog = bundledCatalog();
@@ -22,6 +22,8 @@ describe('language switch', () => {
     expect(parseDisplayMode('en', 'ko')).toBe('en');
     expect(parseDisplayMode('jp', 'ko')).toBe('ko');
     expect(parseDisplayMode(null, 'both')).toBe('both');
+    // 기본은 한글, 이미 고른 값은 그대로 (두 앱 공통)
+    expect([DEFAULT_LANGUAGE, parseDisplayMode(null), parseDisplayMode('both')]).toEqual(['ko', 'ko', 'both']);
   });
 });
 

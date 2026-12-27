@@ -1,6 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { bundledRuleStore, formatRulesJson, groupRulesByFile, parseRuleFiles, type NotValuableEntry, type RuleFiles, type RuleStore, type TypeNote } from '@jupjup/core';
+import { bundledRuleStore, formatRulesJson, groupRulesByFile, parseRuleFiles, type RuleFiles, type RuleStore, type TypeNote } from '@jupjup/core';
 import { REPO_PATH, RULE_BUNDLE } from './build.generated';
 
 const rulesDir = (repoPath: string) => join(repoPath, 'packages', 'rules');
@@ -29,16 +29,12 @@ function nodeRuleStore(repoPath: string): RuleStore {
 /** 개발(ray develop) = dev 를 띄운 워크트리의 규칙, 릴리스 빌드 = 번들된 규칙 (읽기 전용) */
 export const ruleStore: RuleStore = REPO_PATH ? nodeRuleStore(REPO_PATH) : bundledRuleStore(async () => RULE_BUNDLE!.rules);
 
-/** 공통 설명(notes.json)·값어치 없음(not-valuable.json) */
-export async function loadSideFiles(): Promise<{ notes: TypeNote[]; notValuable: NotValuableEntry[] }> {
-  if (!REPO_PATH) return { notes: RULE_BUNDLE!.notes, notValuable: RULE_BUNDLE!.notValuable };
-  const dir = rulesDir(REPO_PATH);
-  const read = async <T>(f: string): Promise<T[]> => {
-    try {
-      return JSON.parse(await readFile(join(dir, f), 'utf8')) as T[];
-    } catch {
-      return [];
-    }
-  };
-  return { notes: await read<TypeNote>('notes.json'), notValuable: await read<NotValuableEntry>('not-valuable.json') };
+/** 공통 설명 (notes.json) */
+export async function loadNotes(): Promise<TypeNote[]> {
+  if (!REPO_PATH) return RULE_BUNDLE!.notes;
+  try {
+    return JSON.parse(await readFile(join(rulesDir(REPO_PATH), 'notes.json'), 'utf8')) as TypeNote[];
+  } catch {
+    return [];
+  }
 }

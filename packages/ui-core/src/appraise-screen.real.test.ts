@@ -338,10 +338,11 @@ describe('상위 종류 이름으로 검색', () => {
   });
   it('빈 하위 종류 묶음은 나오지 않고, 어디에도 없으면 안내 하나만', () => {
     expect(titles('크래프트 투구')).toEqual(['투구 (1종) · 크래프트']);
-    for (const [q, title] of [['크래프트 활', '활 · 크래프트'], ['크래프트 창', '창 · 크래프트']] as const) {
-      expect(titles(q), q).toEqual([title]);
-      expect(itemGroup(screen(q).groups).items, q).toEqual([]);
-    }
+    expect(titles('크래프트 창')).toEqual(['창 · 크래프트']);
+    expect(itemGroup(screen('크래프트 창').groups).items).toEqual([]);
+    // 만들 수 없는 크래프트는 빈 묶음 대신 조합법이 없다고 (사용자 2026-12-26)
+    expect(screen('크래프트 활').groups).toEqual([]);
+    expect(screen('크래프트 활').empty?.title).toBe('조합법 없음');
   });
 });
 

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import notesJson from '../../../../packages/rules/notes.json';
 import { catalog } from '../data';
 import { FavoriteButton, HistoryList, historyStore } from '../history';
-import { arrowKey, keepsArrows, moveFocus } from '../keyboard';
+import { arrowKey, isEscape, isOpenSelect, keepsArrows, moveFocus } from '../keyboard';
 import { readUrlParam, writeUrlParam } from '../url-state';
 import { CardView } from './CardView';
 
@@ -101,6 +101,18 @@ export function AppraiseView({ mode, rules, traderie, narrowBy, summoned = 0 }: 
     setQuery(text);
     setPicked(0);
   };
+
+  /** Esc (어디서든): 검색어를 지우고 검색창으로. 열린 설정은 App 이 먼저 닫는다 */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!isEscape(e) || isOpenSelect(document.activeElement)) return;
+      e.preventDefault();
+      search('');
+      input.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   /**
    * ↑↓ (검색창 밖에서도): 이름표 하나씩 (묶음을 넘어 이어짐).

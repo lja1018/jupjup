@@ -1,0 +1,11 @@
+Treasure Class	group	level	Picks	Unique	Set	Rare	Magic	NoDrop	Item1	Prob1	Item2	Prob2	Item3	Prob3	ConditionCalc
+Shard			1						rin	1					"cond('Difficulty', hell)*(cond('Desecrated')==0)"
+Terror Shard			1						rin	1					cond('Desecrated')
+Shard Parent			-2						Shard	1	Terror Shard	1	weap3	1	
+Super A	5	0	-2	800	800	972	1024	0	weap3	2					
+Super A (N)	5	40	-2	800	800	972	1024	0	weap3	2					
+Super B (N)	5	44	-2	800	800	972	1024	0	Shard Parent	2					
+Super A (H)	5	67	-2	800	800	972	1024	0	Shard Parent	2					
+Meph			7	983	983	983	1024	15	"gld,mul=1280"	5	weap3	52			
+Mephq			7	993	993	1024	1024	15	weap3	52					
+Unreached			1						rin	1					

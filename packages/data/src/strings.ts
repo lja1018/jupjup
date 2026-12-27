@@ -23,6 +23,9 @@ export const STRING_FILES = [
   'skills',
 ] as const;
 
+/** 보스·슈퍼유니크와 지역 이름 (drops.json 에만 쓰고 strings.json 에는 넣지 않는다) */
+export const DROP_STRING_FILES = ['levels', 'npcs', 'monsters'] as const;
+
 export type StringFileName = (typeof STRING_FILES)[number];
 
 export interface StringTable {

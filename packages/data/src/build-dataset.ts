@@ -1,8 +1,9 @@
 import type { Dataset, SetRecord, StringsRecord } from './schema.ts';
-import { buildStringTable, parseStringFile, STRING_FILES } from './strings.ts';
+import { buildStringTable, DROP_STRING_FILES, parseStringFile, STRING_FILES } from './strings.ts';
 import { transformAffixes } from './transform/affixes.ts';
 import { transformBases } from './transform/bases.ts';
 import { transformCrafts } from './transform/crafts.ts';
+import { transformDrops } from './transform/drops.ts';
 import { transformGamble } from './transform/gamble.ts';
 import { createContext } from './transform/context.ts';
 import { transformQualityItems } from './transform/quality-items.ts';
@@ -29,7 +30,7 @@ export const EXCEL_FILES = [
 ] as const;
 
 /** 있으면 읽는 excel 파일 (패치에 따라 없을 수 있음) */
-export const OPTIONAL_EXCEL_FILES = ['propertygroups', 'skills', 'skilldesc', 'automagic', 'uniqueitems', 'setitems', 'sets', 'qualityitems', 'runes', 'gems', 'cubemain', 'gamble', 'difficultylevels'] as const;
+export const OPTIONAL_EXCEL_FILES = ['propertygroups', 'skills', 'skilldesc', 'automagic', 'uniqueitems', 'setitems', 'sets', 'qualityitems', 'runes', 'gems', 'cubemain', 'gamble', 'difficultylevels', 'treasureclassex', 'itemratio', 'monstats', 'superuniques', 'levels'] as const;
 
 export type ExcelFileName = (typeof EXCEL_FILES)[number] | (typeof OPTIONAL_EXCEL_FILES)[number];
 
@@ -37,7 +38,7 @@ export interface RawInput {
   patch: string;
   /** 소문자 basename → txt 내용 */
   excel: Partial<Record<ExcelFileName, string>>;
-  /** basename → json 내용 (STRING_FILES 중 존재하는 것) */
+  /** basename → json 내용 (STRING_FILES·DROP_STRING_FILES 중 존재하는 것) */
   strings: Partial<Record<string, string>>;
   /** 아이템 그림 (hd/, layouts/). 없으면 그림 연결 없이 만든다 */
   images?: RawItemImages;
@@ -121,6 +122,19 @@ export function buildDataset(input: RawInput): Dataset {
           ctx,
         )
       : [];
+
+  const { treasureclassex, itemratio, monstats, superuniques, levels } = input.excel;
+  const hasDrops = [treasureclassex, itemratio, monstats, superuniques, levels].every((x) => x !== undefined);
+  const dropStrings = DROP_STRING_FILES.filter((f) => input.strings[f] !== undefined);
+  const dropNames = buildStringTable(dropStrings.map((name) => ({ name, entries: parseStringFile(input.strings[name]!) })));
+  const drops = hasDrops
+    ? transformDrops(
+        { treasureClasses: t('treasureclassex'), itemRatio: t('itemratio'), monStats: t('monstats'), superUniques: t('superuniques'), levels: t('levels') },
+        { bases, itemTypes, uniques },
+        dropNames.get,
+        ctx,
+      )
+    : { monsters: [], treasureClasses: {}, itemRatio: [] };
 
   if (!input.images) ctx.warn('hd/ 또는 layouts/ 없음 — 아이템 그림 연결이 비어 있음');
   const itemImages = input.images ? transformItemImages(input.images, bases, uniques, ctx) : { images: {}, variants: {}, bases: {}, uniques: {}, coloring: { ranges: {}, colors: {}, rangeOverrides: {}, colorOverrides: {} } };
@@ -213,7 +227,7 @@ export function buildDataset(input: RawInput): Dataset {
         excel: [...EXCEL_FILES, ...OPTIONAL_EXCEL_FILES]
           .filter((f) => input.excel[f] !== undefined)
           .map((f) => `${f}.txt`),
-        strings: stringFiles.map((f) => `${f}.json`),
+        strings: [...stringFiles, ...dropStrings].map((f) => `${f}.json`),
       },
       counts: {
         itemTypes: itemTypes.length,
@@ -233,6 +247,8 @@ export function buildDataset(input: RawInput): Dataset {
         sunderCharms: sunderCharms.length,
         gamble: gamble.baseCodes.length,
         itemImages: Object.keys(itemImages.images).length,
+        dropMonsters: drops.monsters.length,
+        treasureClasses: Object.keys(drops.treasureClasses).length,
         strings: Object.keys(stringsRecord).length,
       },
       warnings: ctx.warnings,
@@ -254,6 +270,7 @@ export function buildDataset(input: RawInput): Dataset {
     sunderCharms,
     gamble,
     itemImages,
+    drops,
     strings: stringsRecord,
   };
 }

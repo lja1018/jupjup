@@ -444,6 +444,7 @@
     {"term": "매흡", "stats": [{"stat": "item_absorbmagic_percent"}]},
     {"term": "민", "stats": [{"stat": "mindamage"}]},
     {"term": "민", "stats": [{"stat": "dexterity"}]},
+    {"term": "힘", "stats": [{"stat": "strength"}]},
     {"term": "이치킬", "stats": [{"stat": "item_healafterkill"}]},
     {"term": "이치킬", "stats": [{"stat": "item_manaafterkill"}]},
     {"term": "이속", "stats": [{"stat": "item_fastermovevelocity"}]},

@@ -1,0 +1,10468 @@
+{
+  "monsters": [
+    {
+      "id": "andariel",
+      "kind": "actBoss",
+      "name": {
+        "ko": "안다리엘",
+        "en": "Andariel"
+      },
+      "act": 1,
+      "area": {
+        "ko": "지하 묘지 4층",
+        "en": "Catacombs Level 4"
+      },
+      "levels": [
+        12,
+        49,
+        75
+      ],
+      "treasureClasses": [
+        "Andarielq",
+        "Andarielq (N)",
+        "Andarielq (H)"
+      ]
+    },
+    {
+      "id": "duriel",
+      "kind": "actBoss",
+      "name": {
+        "ko": "두리엘",
+        "en": "Duriel"
+      },
+      "act": 2,
+      "area": {
+        "ko": "탈 라샤의 방",
+        "en": "Tal Rasha's Chamber"
+      },
+      "levels": [
+        22,
+        55,
+        88
+      ],
+      "treasureClasses": [
+        "Duriel",
+        "Duriel (N)",
+        "Duriel (H)"
+      ],
+      "questTreasureClasses": [
+        "Durielq",
+        "Durielq (N)",
+        "Durielq (H)"
+      ]
+    },
+    {
+      "id": "mephisto",
+      "kind": "actBoss",
+      "name": {
+        "ko": "메피스토",
+        "en": "Mephisto"
+      },
+      "act": 3,
+      "area": {
+        "ko": "증오의 억류지 3층",
+        "en": "Durance of Hate Level 3"
+      },
+      "levels": [
+        26,
+        59,
+        87
+      ],
+      "treasureClasses": [
+        "Mephisto",
+        "Mephisto (N)",
+        "Mephisto (H)"
+      ],
+      "questTreasureClasses": [
+        "Mephistoq",
+        "Mephistoq (N)",
+        "Mephistoq (H)"
+      ]
+    },
+    {
+      "id": "diablo",
+      "kind": "actBoss",
+      "name": {
+        "ko": "디아블로",
+        "en": "Diablo"
+      },
+      "act": 4,
+      "area": {
+        "ko": "혼돈의 성역",
+        "en": "The Chaos Sanctuary"
+      },
+      "levels": [
+        40,
+        62,
+        94
+      ],
+      "treasureClasses": [
+        "Diablo",
+        "Diablo (N)",
+        "Diablo (H)"
+      ],
+      "questTreasureClasses": [
+        "Diabloq",
+        "Diabloq (N)",
+        "Diabloq (H)"
+      ]
+    },
+    {
+      "id": "baalcrab",
+      "kind": "actBoss",
+      "name": {
+        "ko": "바알",
+        "en": "Baal"
+      },
+      "act": 5,
+      "area": {
+        "ko": "세계석 보관실",
+        "en": "The Worldstone Chamber"
+      },
+      "levels": [
+        60,
+        75,
+        99
+      ],
+      "treasureClasses": [
+        "Baal",
+        "Baal (N)",
+        "Baal (H)"
+      ],
+      "questTreasureClasses": [
+        "Baalq",
+        "Baalq (N)",
+        "Baalq (H)"
+      ]
+    },
+    {
+      "id": "bloodraven",
+      "kind": "boss",
+      "name": {
+        "ko": "핏빛 큰까마귀",
+        "en": "Blood Raven"
+      },
+      "act": 1,
+      "area": {
+        "ko": "매장지",
+        "en": "Burial Grounds"
+      },
+      "levels": [
+        10,
+        43,
+        88
+      ],
+      "treasureClasses": [
+        "Blood Raven",
+        "Blood Raven (N)",
+        "Blood Raven (H)"
+      ]
+    },
+    {
+      "id": "izual",
+      "kind": "boss",
+      "name": {
+        "ko": "이주알",
+        "en": "Izual"
+      },
+      "act": 4,
+      "area": {
+        "ko": "절망의 평원",
+        "en": "Plains of Despair"
+      },
+      "levels": [
+        29,
+        60,
+        86
+      ],
+      "treasureClasses": [
+        "Izual",
+        "Izual (N)",
+        "Izual (H)"
+      ]
+    },
+    {
+      "id": "Bishibosh",
+      "kind": "superUnique",
+      "name": {
+        "ko": "비시보시",
+        "en": "Bishibosh"
+      },
+      "act": 1,
+      "area": {
+        "ko": "차가운 평야",
+        "en": "Cold Plains"
+      },
+      "levels": [
+        5,
+        39,
+        71
+      ],
+      "treasureClasses": [
+        "Act 1 Super A",
+        "Act 1 (N) Super A",
+        "Act 2 (H) Super B"
+      ]
+    },
+    {
+      "id": "Bonebreak",
+      "kind": "superUnique",
+      "name": {
+        "ko": "본브레이커",
+        "en": "Bonebreaker"
+      },
+      "act": 1,
+      "area": {
+        "ko": "묘실",
+        "en": "Crypt"
+      },
+      "levels": [
+        5,
+        40,
+        86
+      ],
+      "treasureClasses": [
+        "Act 1 Super A",
+        "Act 1 (N) Super A",
+        "Act 4 (H) Super B"
+      ]
+    },
+    {
+      "id": "Coldcrow",
+      "kind": "superUnique",
+      "name": {
+        "ko": "콜드크로우",
+        "en": "Coldcrow"
+      },
+      "act": 1,
+      "area": {
+        "ko": "동굴 1층",
+        "en": "Cave Level 1"
+      },
+      "levels": [
+        7,
+        39,
+        80
+      ],
+      "treasureClasses": [
+        "Act 1 Super A",
+        "Act 1 (N) Super A",
+        "Act 3 (H) Super C"
+      ]
+    },
+    {
+      "id": "Rakanishu",
+      "kind": "superUnique",
+      "name": {
+        "ko": "라카니슈",
+        "en": "Rakanishu"
+      },
+      "act": 1,
+      "area": {
+        "ko": "바위 벌판",
+        "en": "Stony Field"
+      },
+      "levels": [
+        8,
+        40,
+        71
+      ],
+      "treasureClasses": [
+        "Act 1 Super B",
+        "Act 1 (N) Super B",
+        "Act 2 (H) Super B"
+      ]
+    },
+    {
+      "id": "Treehead WoodFist",
+      "kind": "superUnique",
+      "name": {
+        "ko": "트리헤드 우드피스트",
+        "en": "Treehead WoodFist"
+      },
+      "act": 1,
+      "area": {
+        "ko": "어둠숲",
+        "en": "Dark Wood"
+      },
+      "levels": [
+        8,
+        41,
+        71
+      ],
+      "treasureClasses": [
+        "Act 1 Super B",
+        "Act 1 (N) Super B",
+        "Act 2 (H) Super B"
+      ]
+    },
+    {
+      "id": "Griswold",
+      "kind": "superUnique",
+      "name": {
+        "ko": "그리스월드",
+        "en": "Griswold"
+      },
+      "act": 1,
+      "area": {
+        "ko": "트리스트럼",
+        "en": "Tristram"
+      },
+      "levels": [
+        5,
+        39,
+        84
+      ],
+      "treasureClasses": [
+        "Griswold",
+        "Griswold (N)",
+        "Griswold (H)"
+      ]
+    },
+    {
+      "id": "The Countess",
+      "kind": "superUnique",
+      "name": {
+        "ko": "백작",
+        "en": "The Countess"
+      },
+      "act": 1,
+      "area": {
+        "ko": "탑 지하 5층",
+        "en": "Tower Cellar Level 5"
+      },
+      "levels": [
+        11,
+        45,
+        82
+      ],
+      "treasureClasses": [
+        "Countess",
+        "Countess (N)",
+        "Countess (H)"
+      ]
+    },
+    {
+      "id": "Pitspawn Fouldog",
+      "kind": "superUnique",
+      "name": {
+        "ko": "핏스폰 파울도그",
+        "en": "Pitspawn Fouldog"
+      },
+      "act": 1,
+      "area": {
+        "ko": "감옥 2층",
+        "en": "Jail Level 2"
+      },
+      "levels": [
+        14,
+        44,
+        74
+      ],
+      "treasureClasses": [
+        "Act 1 Super B",
+        "Act 2 (N) Super A",
+        "Act 3 (H) Super A"
+      ]
+    },
+    {
+      "id": "Boneash",
+      "kind": "superUnique",
+      "name": {
+        "ko": "본 애쉬",
+        "en": "Bone Ash"
+      },
+      "act": 1,
+      "area": {
+        "ko": "대성당",
+        "en": "Cathedral"
+      },
+      "levels": [
+        17,
+        45,
+        75
+      ],
+      "treasureClasses": [
+        "Act 1 Super C",
+        "Act 2 (N) Super B",
+        "Act 3 (H) Super B"
+      ]
+    },
+    {
+      "id": "The Smith",
+      "kind": "superUnique",
+      "name": {
+        "ko": "대장장이",
+        "en": "The Smith"
+      },
+      "act": 1,
+      "area": {
+        "ko": "병영",
+        "en": "Barracks"
+      },
+      "levels": [
+        13,
+        43,
+        73
+      ],
+      "treasureClasses": [
+        "Smith",
+        "Smith (N)",
+        "Smith (H)"
+      ]
+    },
+    {
+      "id": "Corpsefire",
+      "kind": "superUnique",
+      "name": {
+        "ko": "불타는 시체",
+        "en": "Corpsefire"
+      },
+      "act": 1,
+      "area": {
+        "ko": "악의 소굴",
+        "en": "Den of Evil"
+      },
+      "levels": [
+        4,
+        39,
+        82
+      ],
+      "treasureClasses": [
+        "Act 1 Super A",
+        "Act 1 (N) Super A",
+        "Act 4 (H) Super A"
+      ]
+    },
+    {
+      "id": "The Cow King",
+      "kind": "superUnique",
+      "name": {
+        "ko": "젖소 왕",
+        "en": "The Cow King"
+      },
+      "act": 1,
+      "area": {
+        "ko": "비밀의 젖소방",
+        "en": "The Secret Cow Level"
+      },
+      "levels": [
+        31,
+        67,
+        84
+      ],
+      "treasureClasses": [
+        "Cow King",
+        "Cow King (N)",
+        "Cow King (H)"
+      ]
+    },
+    {
+      "id": "Radament",
+      "kind": "superUnique",
+      "name": {
+        "ko": "라다먼트",
+        "en": "Radament"
+      },
+      "act": 2,
+      "area": {
+        "ko": "하수도 3층",
+        "en": "Sewers Level 3"
+      },
+      "levels": [
+        19,
+        52,
+        86
+      ],
+      "treasureClasses": [
+        "Radament",
+        "Radament (N)",
+        "Radament (H)"
+      ]
+    },
+    {
+      "id": "Bloodwitch the Wild",
+      "kind": "superUnique",
+      "name": {
+        "ko": "야생의 블러드위치",
+        "en": "Bloodwitch the Wild"
+      },
+      "act": 2,
+      "area": {
+        "ko": "망자의 전당 3층",
+        "en": "Halls of the Dead Level 3"
+      },
+      "levels": [
+        17,
+        48,
+        85
+      ],
+      "treasureClasses": [
+        "Act 2 Super A",
+        "Act 3 (N) Super A",
+        "Act 4 (H) Super B"
+      ]
+    },
+    {
+      "id": "Fangskin",
+      "kind": "superUnique",
+      "name": {
+        "ko": "팽스킨",
+        "en": "Fangskin"
+      },
+      "act": 2,
+      "area": {
+        "ko": "발톱 독사 사원 2층",
+        "en": "Claw Viper Temple Level 2"
+      },
+      "levels": [
+        21,
+        50,
+        86
+      ],
+      "treasureClasses": [
+        "Act 2 Super B",
+        "Act 3 (N) Super B",
+        "Act 4 (H) Super B"
+      ]
+    },
+    {
+      "id": "Beetleburst",
+      "kind": "superUnique",
+      "name": {
+        "ko": "비틀버스트",
+        "en": "Beetleburst"
+      },
+      "act": 2,
+      "area": {
+        "ko": "머나먼 오아시스",
+        "en": "Far Oasis"
+      },
+      "levels": [
+        19,
+        48,
+        79
+      ],
+      "treasureClasses": [
+        "Act 2 Super B",
+        "Act 3 (N) Super A",
+        "Act 3 (H) Super C"
+      ]
+    },
+    {
+      "id": "Leatherarm",
+      "kind": "superUnique",
+      "name": {
+        "ko": "크리핑 피쳐",
+        "en": "Creeping Feature"
+      },
+      "act": 2,
+      "area": {
+        "ko": "바위 무덤 2층",
+        "en": "Stony Tomb Level 2"
+      },
+      "levels": [
+        18,
+        47,
+        88
+      ],
+      "treasureClasses": [
+        "Act 2 Super A",
+        "Act 2 (N) Super C",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "Coldworm the Burrower",
+      "kind": "superUnique",
+      "name": {
+        "ko": "땅굴꾼 콜드웜",
+        "en": "Coldworm the Burrower"
+      },
+      "act": 2,
+      "area": {
+        "ko": "구더기 굴 3층",
+        "en": "Maggot Lair Level 3"
+      },
+      "levels": [
+        14,
+        49,
+        88
+      ],
+      "treasureClasses": [
+        "Act 2 Super B",
+        "Act 3 (N) Super A",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "Fire Eye",
+      "kind": "superUnique",
+      "name": {
+        "ko": "파이어 아이",
+        "en": "Fire Eye"
+      },
+      "act": 2,
+      "area": {
+        "ko": "궁전 지하 3층",
+        "en": "Palace Cellar Level 3"
+      },
+      "levels": [
+        21,
+        51,
+        81
+      ],
+      "treasureClasses": [
+        "Act 2 Super B",
+        "Act 3 (N) Super C",
+        "Act 4 (H) Super A"
+      ]
+    },
+    {
+      "id": "Dark Elder",
+      "kind": "superUnique",
+      "name": {
+        "ko": "사악한 장로",
+        "en": "Dark Elder"
+      },
+      "act": 2,
+      "area": {
+        "ko": "잊힌 도시",
+        "en": "Lost City"
+      },
+      "levels": [
+        20,
+        49,
+        80
+      ],
+      "treasureClasses": [
+        "Act 2 Super B",
+        "Act 3 (N) Super A",
+        "Act 3 (H) Super C"
+      ]
+    },
+    {
+      "id": "The Summoner",
+      "kind": "superUnique",
+      "name": {
+        "ko": "소환사",
+        "en": "The Summoner"
+      },
+      "act": 2,
+      "area": {
+        "ko": "비전의 성역",
+        "en": "Arcane Sanctuary"
+      },
+      "levels": [
+        18,
+        55,
+        80
+      ],
+      "treasureClasses": [
+        "Summoner",
+        "Summoner (N)",
+        "Summoner (H)"
+      ]
+    },
+    {
+      "id": "Ancient Kaa the Soulless",
+      "kind": "superUnique",
+      "name": {
+        "ko": "넋 나간 고대 카아",
+        "en": "Ancient Kaa the Soulless"
+      },
+      "act": 2,
+      "area": {
+        "ko": "탈 라샤의 무덤",
+        "en": "Tal Rasha's Tomb"
+      },
+      "levels": [
+        23,
+        52,
+        83
+      ],
+      "treasureClasses": [
+        "Act 2 Super C",
+        "Act 3 (N) Super C",
+        "Act 4 (H) Super A"
+      ]
+    },
+    {
+      "id": "Web Mage the Burning",
+      "kind": "superUnique",
+      "name": {
+        "ko": "불타는 스자크",
+        "en": "Sszark the Burning"
+      },
+      "act": 3,
+      "area": {
+        "ko": "거미 동굴",
+        "en": "Spider Cavern"
+      },
+      "levels": [
+        25,
+        53,
+        82
+      ],
+      "treasureClasses": [
+        "Act 3 Super A",
+        "Act 3 (N) Super C",
+        "Act 4 (H) Super A"
+      ]
+    },
+    {
+      "id": "Witch Doctor Endugu",
+      "kind": "superUnique",
+      "name": {
+        "ko": "부두술사 엔두구",
+        "en": "Witch Doctor Endugu"
+      },
+      "act": 3,
+      "area": {
+        "ko": "약탈자 소굴 3층",
+        "en": "Flayer Dungeon Level 3"
+      },
+      "levels": [
+        27,
+        54,
+        86
+      ],
+      "treasureClasses": [
+        "Act 3 Super B",
+        "Act 4 (N) Super A",
+        "Act 4 (H) Super B"
+      ]
+    },
+    {
+      "id": "Stormtree",
+      "kind": "superUnique",
+      "name": {
+        "ko": "스톰트리",
+        "en": "Stormtree"
+      },
+      "act": 3,
+      "area": {
+        "ko": "하부 쿠라스트",
+        "en": "Lower Kurast"
+      },
+      "levels": [
+        26,
+        55,
+        83
+      ],
+      "treasureClasses": [
+        "Act 3 Super B",
+        "Act 4 (N) Super A",
+        "Act 4 (H) Super A"
+      ]
+    },
+    {
+      "id": "Sarina the Battlemaid",
+      "kind": "superUnique",
+      "name": {
+        "ko": "여전사 사리나",
+        "en": "Battlemaid Sarina"
+      },
+      "act": 3,
+      "area": {
+        "ko": "허물어진 사원",
+        "en": "Ruined Temple"
+      },
+      "levels": [
+        26,
+        56,
+        88
+      ],
+      "treasureClasses": [
+        "Act 3 Super B",
+        "Act 4 (N) Super A",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "Icehawk Riftwing",
+      "kind": "superUnique",
+      "name": {
+        "ko": "아이스호크 리프트윙",
+        "en": "Icehawk Riftwing"
+      },
+      "act": 3,
+      "area": {
+        "ko": "하수도 1층",
+        "en": "Sewers Level 1"
+      },
+      "levels": [
+        25,
+        55,
+        88
+      ],
+      "treasureClasses": [
+        "Act 3 Super A",
+        "Act 4 (N) Super A",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "Ismail Vilehand",
+      "kind": "superUnique",
+      "name": {
+        "ko": "이스마일 바일핸드",
+        "en": "Ismail Vilehand"
+      },
+      "act": 3,
+      "area": {
+        "ko": "트라빈칼",
+        "en": "Travincal"
+      },
+      "levels": [
+        28,
+        57,
+        85
+      ],
+      "treasureClasses": [
+        "Council",
+        "Council (N)",
+        "Council (H)"
+      ]
+    },
+    {
+      "id": "Geleb Flamefinger",
+      "kind": "superUnique",
+      "name": {
+        "ko": "겔레브 플레임핑거",
+        "en": "Geleb Flamefinger"
+      },
+      "act": 3,
+      "area": {
+        "ko": "트라빈칼",
+        "en": "Travincal"
+      },
+      "levels": [
+        28,
+        57,
+        85
+      ],
+      "treasureClasses": [
+        "Council",
+        "Council (N)",
+        "Council (H)"
+      ]
+    },
+    {
+      "id": "Toorc Icefist",
+      "kind": "superUnique",
+      "name": {
+        "ko": "투르크 아이스피스트",
+        "en": "Toorc Icefist"
+      },
+      "act": 3,
+      "area": {
+        "ko": "트라빈칼",
+        "en": "Travincal"
+      },
+      "levels": [
+        28,
+        57,
+        85
+      ],
+      "treasureClasses": [
+        "Council",
+        "Council (N)",
+        "Council (H)"
+      ]
+    },
+    {
+      "id": "Bremm Sparkfist",
+      "kind": "superUnique",
+      "name": {
+        "ko": "브렘 스파크피스트",
+        "en": "Bremm Sparkfist"
+      },
+      "act": 3,
+      "area": {
+        "ko": "증오의 억류지 3층",
+        "en": "Durance of Hate Level 3"
+      },
+      "levels": [
+        28,
+        58,
+        86
+      ],
+      "treasureClasses": [
+        "Council",
+        "Council (N)",
+        "Council (H)"
+      ]
+    },
+    {
+      "id": "Wyand Voidfinger",
+      "kind": "superUnique",
+      "name": {
+        "ko": "와이앤드 보이드브링어",
+        "en": "Wyand Voidbringer"
+      },
+      "act": 3,
+      "area": {
+        "ko": "증오의 억류지 3층",
+        "en": "Durance of Hate Level 3"
+      },
+      "levels": [
+        28,
+        58,
+        86
+      ],
+      "treasureClasses": [
+        "Council",
+        "Council (N)",
+        "Council (H)"
+      ]
+    },
+    {
+      "id": "Maffer Dragonhand",
+      "kind": "superUnique",
+      "name": {
+        "ko": "매퍼 드래곤핸드",
+        "en": "Maffer Dragonhand"
+      },
+      "act": 3,
+      "area": {
+        "ko": "증오의 억류지 3층",
+        "en": "Durance of Hate Level 3"
+      },
+      "levels": [
+        28,
+        58,
+        86
+      ],
+      "treasureClasses": [
+        "Council",
+        "Council (N)",
+        "Council (H)"
+      ]
+    },
+    {
+      "id": "Infector of Souls",
+      "kind": "superUnique",
+      "name": {
+        "ko": "영혼의 잠식자",
+        "en": "Infector of Souls"
+      },
+      "act": 4,
+      "area": {
+        "ko": "혼돈의 성역",
+        "en": "The Chaos Sanctuary"
+      },
+      "levels": [
+        33,
+        61,
+        88
+      ],
+      "treasureClasses": [
+        "Act 4 Super B",
+        "Act 4 (N) Super C",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "Lord De Seis",
+      "kind": "superUnique",
+      "name": {
+        "ko": "군주 사이스",
+        "en": "Lord De Seis"
+      },
+      "act": 4,
+      "area": {
+        "ko": "혼돈의 성역",
+        "en": "The Chaos Sanctuary"
+      },
+      "levels": [
+        33,
+        61,
+        88
+      ],
+      "treasureClasses": [
+        "Act 4 Super C",
+        "Act 4 (N) Super C",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "Grand Vizier of Chaos",
+      "kind": "superUnique",
+      "name": {
+        "ko": "혼돈의 대장로",
+        "en": "Grand Vizier of Chaos"
+      },
+      "act": 4,
+      "area": {
+        "ko": "혼돈의 성역",
+        "en": "The Chaos Sanctuary"
+      },
+      "levels": [
+        33,
+        61,
+        88
+      ],
+      "treasureClasses": [
+        "Act 4 Super B",
+        "Act 4 (N) Super C",
+        "Act 4 (H) Super C"
+      ]
+    },
+    {
+      "id": "The Feature Creep",
+      "kind": "superUnique",
+      "name": {
+        "ko": "대장장이 헤파스토",
+        "en": "Hephasto The Armorer"
+      },
+      "act": 4,
+      "area": {
+        "ko": "불길의 강",
+        "en": "River of Flame"
+      },
+      "levels": [
+        28,
+        60,
+        88
+      ],
+      "treasureClasses": [
+        "Haphesto",
+        "Haphesto (N)",
+        "Haphesto (H)"
+      ]
+    },
+    {
+      "id": "Siege Boss",
+      "kind": "superUnique",
+      "name": {
+        "ko": "감독관 쉔크",
+        "en": "Shenk the Overseer"
+      },
+      "act": 5,
+      "area": {
+        "ko": "핏빛 언덕",
+        "en": "Bloody Foothills"
+      },
+      "levels": [
+        36,
+        61,
+        83
+      ],
+      "treasureClasses": [
+        "Act 5 Super A",
+        "Act 5 (N) Super A",
+        "Act 5 (H) Super A"
+      ]
+    },
+    {
+      "id": "Dac Farren",
+      "kind": "superUnique",
+      "name": {
+        "ko": "닥 파렌",
+        "en": "Dac Farren"
+      },
+      "act": 5,
+      "area": {
+        "ko": "핏빛 언덕",
+        "en": "Bloody Foothills"
+      },
+      "levels": [
+        37,
+        61,
+        83
+      ],
+      "treasureClasses": [
+        "Act 5 Super B",
+        "Act 5 (N) Super B",
+        "Act 5 (H) Super B"
+      ]
+    },
+    {
+      "id": "Megaflow Rectifier",
+      "kind": "superUnique",
+      "name": {
+        "ko": "바로잡는 자 엘드리치",
+        "en": "Eldritch the Rectifier"
+      },
+      "act": 5,
+      "area": {
+        "ko": "혹한의 고산지",
+        "en": "Frigid Highlands"
+      },
+      "levels": [
+        34,
+        62,
+        84
+      ],
+      "treasureClasses": [
+        "Act 5 Super A",
+        "Act 5 (N) Super A",
+        "Act 5 (H) Super A"
+      ]
+    },
+    {
+      "id": "Eyeback Unleashed",
+      "kind": "superUnique",
+      "name": {
+        "ko": "풀려난 자 아이백",
+        "en": "Eyeback the Unleashed"
+      },
+      "act": 5,
+      "area": {
+        "ko": "혹한의 고산지",
+        "en": "Frigid Highlands"
+      },
+      "levels": [
+        35,
+        62,
+        84
+      ],
+      "treasureClasses": [
+        "Act 5 Super A",
+        "Act 5 (N) Super A",
+        "Act 5 (H) Super A"
+      ]
+    },
+    {
+      "id": "Sharp Tooth Sayer",
+      "kind": "superUnique",
+      "name": {
+        "ko": "샤프투스 슬레이어",
+        "en": "Sharptooth Slayer"
+      },
+      "act": 5,
+      "area": {
+        "ko": "혹한의 고산지",
+        "en": "Frigid Highlands"
+      },
+      "levels": [
+        39,
+        62,
+        84
+      ],
+      "treasureClasses": [
+        "Act 5 Super B",
+        "Act 5 (N) Super B",
+        "Act 5 (H) Super B"
+      ]
+    },
+    {
+      "id": "Threash Socket",
+      "kind": "superUnique",
+      "name": {
+        "ko": "쓰레쉬 소켓",
+        "en": "Thresh Socket"
+      },
+      "act": 5,
+      "area": {
+        "ko": "아리앗 고원",
+        "en": "Arreat Plateau"
+      },
+      "levels": [
+        41,
+        63,
+        84
+      ],
+      "treasureClasses": [
+        "Act 5 Super Cx",
+        "Act 5 (N) Super Cx",
+        "Act 5 (H) Super Cx"
+      ]
+    },
+    {
+      "id": "Bonesaw Breaker",
+      "kind": "superUnique",
+      "name": {
+        "ko": "뼈톱 파괴자",
+        "en": "Bonesaw Breaker"
+      },
+      "act": 5,
+      "area": {
+        "ko": "빙하의 길",
+        "en": "Glacial Trail"
+      },
+      "levels": [
+        36,
+        64,
+        86
+      ],
+      "treasureClasses": [
+        "Act 5 Super A",
+        "Act 5 (N) Super B",
+        "Act 5 (H) Super A"
+      ]
+    },
+    {
+      "id": "Frozenstein",
+      "kind": "superUnique",
+      "name": {
+        "ko": "프로즌슈타인",
+        "en": "Frozenstein"
+      },
+      "act": 5,
+      "area": {
+        "ko": "얼어붙은 강",
+        "en": "Frozen River"
+      },
+      "levels": [
+        46,
+        64,
+        86
+      ],
+      "treasureClasses": [
+        "Act 5 Super C",
+        "Act 5 (N) Super C",
+        "Act 5 (H) Super C"
+      ]
+    },
+    {
+      "id": "Snapchip Shatter",
+      "kind": "superUnique",
+      "name": {
+        "ko": "스냅칩 섀터",
+        "en": "Snapchip Shatter"
+      },
+      "act": 5,
+      "area": {
+        "ko": "얼음 지하실",
+        "en": "Icy Cellar"
+      },
+      "levels": [
+        40,
+        65,
+        88
+      ],
+      "treasureClasses": [
+        "Act 5 Super C",
+        "Act 5 (N) Super C",
+        "Act 5 (H) Super C"
+      ]
+    },
+    {
+      "id": "Pindleskin",
+      "kind": "superUnique",
+      "name": {
+        "ko": "핀들스킨",
+        "en": "Pindleskin"
+      },
+      "act": 5,
+      "area": {
+        "ko": "니흘라탁의 사원",
+        "en": "Nihlathak's Temple"
+      },
+      "levels": [
+        45,
+        66,
+        86
+      ],
+      "treasureClasses": [
+        "Act 5 Super Cx",
+        "Act 5 (N) Super Cx",
+        "Act 5 (H) Super Cx"
+      ]
+    },
+    {
+      "id": "Nihlathak Boss",
+      "kind": "superUnique",
+      "name": {
+        "ko": "니흘라탁",
+        "en": "Nihlathak"
+      },
+      "act": 5,
+      "area": {
+        "ko": "보트의 전당",
+        "en": "Halls of Vaught"
+      },
+      "levels": [
+        68,
+        73,
+        95
+      ],
+      "treasureClasses": [
+        "Nihlathak",
+        "Nihlathak (N)",
+        "Nihlathak (H)"
+      ]
+    },
+    {
+      "id": "Baal Subject 1",
+      "kind": "superUnique",
+      "name": {
+        "ko": "종결자 콜렌조",
+        "en": "Colenzo the Annihilator"
+      },
+      "act": 5,
+      "area": {
+        "ko": "파괴의 왕좌",
+        "en": "Throne of Destruction"
+      },
+      "levels": [
+        43,
+        69,
+        88
+      ],
+      "treasureClasses": [
+        "Act 5 Champ C",
+        "Act 2 (H) Champ A",
+        "Act 5 (H) Champ C"
+      ]
+    },
+    {
+      "id": "Baal Subject 2",
+      "kind": "superUnique",
+      "name": {
+        "ko": "저주받은 자 아크멜",
+        "en": "Achmel the Cursed"
+      },
+      "act": 5,
+      "area": {
+        "ko": "파괴의 왕좌",
+        "en": "Throne of Destruction"
+      },
+      "levels": [
+        43,
+        69,
+        88
+      ],
+      "treasureClasses": [
+        "Act 5 Champ C",
+        "Act 2 (H) Champ A",
+        "Act 5 (H) Champ C"
+      ]
+    },
+    {
+      "id": "Baal Subject 3",
+      "kind": "superUnique",
+      "name": {
+        "ko": "피투성이 바르툭",
+        "en": "Bartuc the Bloody"
+      },
+      "act": 5,
+      "area": {
+        "ko": "파괴의 왕좌",
+        "en": "Throne of Destruction"
+      },
+      "levels": [
+        43,
+        69,
+        88
+      ],
+      "treasureClasses": [
+        "Act 5 Champ C",
+        "Act 2 (H) Champ A",
+        "Act 5 (H) Champ C"
+      ]
+    },
+    {
+      "id": "Baal Subject 4",
+      "kind": "superUnique",
+      "name": {
+        "ko": "부정한 자 벤타르",
+        "en": "Ventar the Unholy"
+      },
+      "act": 5,
+      "area": {
+        "ko": "파괴의 왕좌",
+        "en": "Throne of Destruction"
+      },
+      "levels": [
+        43,
+        69,
+        88
+      ],
+      "treasureClasses": [
+        "Act 5 Champ C",
+        "Act 2 (H) Champ A",
+        "Act 5 (H) Champ C"
+      ]
+    },
+    {
+      "id": "Baal Subject 5",
+      "kind": "superUnique",
+      "name": {
+        "ko": "고문자 리스터",
+        "en": "Lister the Tormentor"
+      },
+      "act": 5,
+      "area": {
+        "ko": "파괴의 왕좌",
+        "en": "Throne of Destruction"
+      },
+      "levels": [
+        58,
+        69,
+        88
+      ],
+      "treasureClasses": [
+        "Act 5 Champ C",
+        "Act 2 (H) Champ A",
+        "Act 5 (H) Champ C"
+      ]
+    }
+  ],
+  "treasureClasses": {
+    "Andarielq (H)": {
+      "picks": 7,
+      "noDrop": 125,
+      "items": [
+        [
+          "Act 2 (H) Equip A",
+          125
+        ],
+        [
+          "Act 2 (H) Good",
+          20
+        ],
+        [
+          "tes",
+          7
+        ],
+        [
+          "Ancient Statue 1",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Act 2 (H) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap60",
+          2
+        ],
+        [
+          "armo60",
+          1
+        ],
+        [
+          "weap63",
+          6
+        ],
+        [
+          "armo63",
+          3
+        ],
+        [
+          "weap66",
+          14
+        ],
+        [
+          "armo66",
+          7
+        ],
+        [
+          "weap69",
+          2
+        ],
+        [
+          "armo69",
+          1
+        ],
+        [
+          "Act 1 (H) Equip B",
+          1530
+        ]
+      ]
+    },
+    "Act 1 (H) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap57",
+          2
+        ],
+        [
+          "armo57",
+          1
+        ],
+        [
+          "weap60",
+          6
+        ],
+        [
+          "armo60",
+          3
+        ],
+        [
+          "weap63",
+          14
+        ],
+        [
+          "armo63",
+          7
+        ],
+        [
+          "weap66",
+          2
+        ],
+        [
+          "armo66",
+          1
+        ],
+        [
+          "Act 1 (H) Equip A",
+          1530
+        ]
+      ]
+    },
+    "Act 1 (H) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap54",
+          2
+        ],
+        [
+          "armo54",
+          1
+        ],
+        [
+          "weap57",
+          6
+        ],
+        [
+          "armo57",
+          3
+        ],
+        [
+          "weap60",
+          14
+        ],
+        [
+          "armo60",
+          7
+        ],
+        [
+          "weap63",
+          6
+        ],
+        [
+          "armo63",
+          3
+        ],
+        [
+          "Act 5 (N) Equip C",
+          1785
+        ]
+      ]
+    },
+    "Act 5 (N) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap54",
+          2
+        ],
+        [
+          "armo54",
+          1
+        ],
+        [
+          "weap57",
+          6
+        ],
+        [
+          "armo57",
+          3
+        ],
+        [
+          "weap60",
+          14
+        ],
+        [
+          "armo60",
+          7
+        ],
+        [
+          "weap63",
+          2
+        ],
+        [
+          "armo63",
+          1
+        ],
+        [
+          "Act 5 (N) Equip B",
+          1530
+        ]
+      ]
+    },
+    "Act 5 (N) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap51",
+          2
+        ],
+        [
+          "armo51",
+          1
+        ],
+        [
+          "weap54",
+          6
+        ],
+        [
+          "armo54",
+          3
+        ],
+        [
+          "weap57",
+          14
+        ],
+        [
+          "armo57",
+          7
+        ],
+        [
+          "weap60",
+          6
+        ],
+        [
+          "armo60",
+          3
+        ],
+        [
+          "Act 5 (N) Equip A",
+          1743
+        ]
+      ]
+    },
+    "Act 5 (N) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap51",
+          2
+        ],
+        [
+          "armo51",
+          1
+        ],
+        [
+          "weap54",
+          6
+        ],
+        [
+          "armo54",
+          3
+        ],
+        [
+          "weap57",
+          14
+        ],
+        [
+          "armo57",
+          7
+        ],
+        [
+          "weap60",
+          2
+        ],
+        [
+          "armo60",
+          1
+        ],
+        [
+          "Act 4 (N) Equip B",
+          1445
+        ]
+      ]
+    },
+    "Act 4 (N) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap48",
+          2
+        ],
+        [
+          "armo48",
+          1
+        ],
+        [
+          "weap51",
+          6
+        ],
+        [
+          "armo51",
+          3
+        ],
+        [
+          "weap54",
+          14
+        ],
+        [
+          "armo54",
+          7
+        ],
+        [
+          "weap57",
+          2
+        ],
+        [
+          "armo57",
+          1
+        ],
+        [
+          "Act 4 (N) Equip A",
+          1360
+        ]
+      ]
+    },
+    "Act 4 (N) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap45",
+          2
+        ],
+        [
+          "armo45",
+          1
+        ],
+        [
+          "weap48",
+          6
+        ],
+        [
+          "armo48",
+          3
+        ],
+        [
+          "weap51",
+          14
+        ],
+        [
+          "armo51",
+          7
+        ],
+        [
+          "weap54",
+          6
+        ],
+        [
+          "armo54",
+          3
+        ],
+        [
+          "Act 3 (N) Equip B",
+          1530
+        ]
+      ]
+    },
+    "Act 3 (N) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap42",
+          2
+        ],
+        [
+          "armo42",
+          1
+        ],
+        [
+          "weap45",
+          6
+        ],
+        [
+          "armo45",
+          3
+        ],
+        [
+          "weap48",
+          14
+        ],
+        [
+          "armo48",
+          7
+        ],
+        [
+          "weap51",
+          6
+        ],
+        [
+          "armo51",
+          3
+        ],
+        [
+          "Act 3 (N) Equip A",
+          1445
+        ]
+      ]
+    },
+    "Act 3 (N) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap42",
+          2
+        ],
+        [
+          "armo42",
+          1
+        ],
+        [
+          "weap45",
+          6
+        ],
+        [
+          "armo45",
+          3
+        ],
+        [
+          "weap48",
+          14
+        ],
+        [
+          "armo48",
+          7
+        ],
+        [
+          "weap51",
+          2
+        ],
+        [
+          "armo51",
+          1
+        ],
+        [
+          "Act 2 (N) Equip B",
+          1190
+        ]
+      ]
+    },
+    "Act 2 (N) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "weap42",
+          6
+        ],
+        [
+          "armo42",
+          3
+        ],
+        [
+          "weap45",
+          14
+        ],
+        [
+          "armo45",
+          7
+        ],
+        [
+          "weap48",
+          2
+        ],
+        [
+          "armo48",
+          1
+        ],
+        [
+          "Act 2 (N) Equip A",
+          1105
+        ]
+      ]
+    },
+    "Act 2 (N) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap36",
+          2
+        ],
+        [
+          "armo36",
+          1
+        ],
+        [
+          "weap39",
+          6
+        ],
+        [
+          "armo39",
+          3
+        ],
+        [
+          "weap42",
+          14
+        ],
+        [
+          "armo42",
+          7
+        ],
+        [
+          "weap45",
+          6
+        ],
+        [
+          "armo45",
+          3
+        ],
+        [
+          "Act 1 (N) Equip B",
+          1233
+        ]
+      ]
+    },
+    "Act 1 (N) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap33",
+          2
+        ],
+        [
+          "armo33",
+          1
+        ],
+        [
+          "weap36",
+          6
+        ],
+        [
+          "armo36",
+          3
+        ],
+        [
+          "weap39",
+          14
+        ],
+        [
+          "armo39",
+          7
+        ],
+        [
+          "weap42",
+          6
+        ],
+        [
+          "armo42",
+          3
+        ],
+        [
+          "Act 1 (N) Equip A",
+          1105
+        ]
+      ]
+    },
+    "Act 1 (N) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap33",
+          2
+        ],
+        [
+          "armo33",
+          1
+        ],
+        [
+          "weap36",
+          6
+        ],
+        [
+          "armo36",
+          3
+        ],
+        [
+          "weap39",
+          14
+        ],
+        [
+          "armo39",
+          7
+        ],
+        [
+          "weap42",
+          2
+        ],
+        [
+          "armo42",
+          1
+        ],
+        [
+          "Act 5 Equip C",
+          935
+        ]
+      ]
+    },
+    "Act 5 Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap30",
+          2
+        ],
+        [
+          "armo30",
+          1
+        ],
+        [
+          "weap33",
+          6
+        ],
+        [
+          "armo33",
+          2
+        ],
+        [
+          "weap36",
+          14
+        ],
+        [
+          "armo36",
+          7
+        ],
+        [
+          "weap39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "Act 5 Equip B",
+          833
+        ]
+      ]
+    },
+    "Act 5 Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap30",
+          2
+        ],
+        [
+          "armo30",
+          1
+        ],
+        [
+          "weap33",
+          6
+        ],
+        [
+          "armo33",
+          2
+        ],
+        [
+          "weap36",
+          14
+        ],
+        [
+          "armo36",
+          7
+        ],
+        [
+          "weap39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "Act 5 Equip A",
+          731
+        ]
+      ]
+    },
+    "Act 5 Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap27",
+          2
+        ],
+        [
+          "armo27",
+          1
+        ],
+        [
+          "weap30",
+          6
+        ],
+        [
+          "armo30",
+          3
+        ],
+        [
+          "weap33",
+          14
+        ],
+        [
+          "armo33",
+          3
+        ],
+        [
+          "weap36",
+          7
+        ],
+        [
+          "armo36",
+          5
+        ],
+        [
+          "Act 4 Equip B",
+          629
+        ]
+      ]
+    },
+    "Act 4 Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap27",
+          2
+        ],
+        [
+          "armo27",
+          1
+        ],
+        [
+          "weap30",
+          6
+        ],
+        [
+          "armo30",
+          3
+        ],
+        [
+          "weap33",
+          14
+        ],
+        [
+          "armo33",
+          3
+        ],
+        [
+          "weap36",
+          2
+        ],
+        [
+          "armo36",
+          1
+        ],
+        [
+          "Act 4 Equip A",
+          500
+        ]
+      ]
+    },
+    "Act 4 Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap24",
+          2
+        ],
+        [
+          "armo24",
+          1
+        ],
+        [
+          "weap27",
+          6
+        ],
+        [
+          "armo27",
+          3
+        ],
+        [
+          "weap30",
+          14
+        ],
+        [
+          "armo30",
+          4
+        ],
+        [
+          "weap33",
+          2
+        ],
+        [
+          "armo33",
+          1
+        ],
+        [
+          "Act 3 Equip C",
+          430
+        ]
+      ]
+    },
+    "Act 3 Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap21",
+          2
+        ],
+        [
+          "armo21",
+          1
+        ],
+        [
+          "weap24",
+          6
+        ],
+        [
+          "armo24",
+          3
+        ],
+        [
+          "weap27",
+          14
+        ],
+        [
+          "armo27",
+          7
+        ],
+        [
+          "weap30",
+          2
+        ],
+        [
+          "armo30",
+          1
+        ],
+        [
+          "Act 3 Equip B",
+          340
+        ]
+      ]
+    },
+    "Act 3 Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap18",
+          2
+        ],
+        [
+          "armo18",
+          1
+        ],
+        [
+          "weap21",
+          6
+        ],
+        [
+          "armo21",
+          3
+        ],
+        [
+          "weap24",
+          14
+        ],
+        [
+          "armo24",
+          7
+        ],
+        [
+          "weap27",
+          2
+        ],
+        [
+          "armo27",
+          1
+        ],
+        [
+          "Act 3 Equip A",
+          200
+        ]
+      ]
+    },
+    "Act 3 Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap15",
+          2
+        ],
+        [
+          "armo15",
+          1
+        ],
+        [
+          "weap18",
+          6
+        ],
+        [
+          "armo18",
+          3
+        ],
+        [
+          "weap21",
+          14
+        ],
+        [
+          "armo21",
+          7
+        ],
+        [
+          "weap24",
+          2
+        ],
+        [
+          "armo24",
+          1
+        ],
+        [
+          "Act 2 Equip C",
+          100
+        ]
+      ]
+    },
+    "Act 2 Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap12",
+          2
+        ],
+        [
+          "armo12",
+          1
+        ],
+        [
+          "weap15",
+          6
+        ],
+        [
+          "armo15",
+          3
+        ],
+        [
+          "weap18",
+          14
+        ],
+        [
+          "armo18",
+          7
+        ],
+        [
+          "weap21",
+          2
+        ],
+        [
+          "armo21",
+          1
+        ],
+        [
+          "Act 2 Equip B",
+          80
+        ]
+      ]
+    },
+    "Act 2 Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap9",
+          2
+        ],
+        [
+          "armo9",
+          1
+        ],
+        [
+          "weap12",
+          6
+        ],
+        [
+          "armo12",
+          3
+        ],
+        [
+          "weap15",
+          14
+        ],
+        [
+          "armo15",
+          7
+        ],
+        [
+          "weap18",
+          2
+        ],
+        [
+          "armo18",
+          1
+        ],
+        [
+          "Act 2 Equip A",
+          60
+        ]
+      ]
+    },
+    "Act 2 Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap6",
+          2
+        ],
+        [
+          "armo6",
+          1
+        ],
+        [
+          "weap9",
+          6
+        ],
+        [
+          "armo9",
+          3
+        ],
+        [
+          "weap12",
+          14
+        ],
+        [
+          "armo12",
+          7
+        ],
+        [
+          "weap15",
+          2
+        ],
+        [
+          "armo15",
+          1
+        ],
+        [
+          "Act 1 Equip C",
+          30
+        ]
+      ]
+    },
+    "Act 1 Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap3",
+          2
+        ],
+        [
+          "armo3",
+          1
+        ],
+        [
+          "weap6",
+          6
+        ],
+        [
+          "armo6",
+          3
+        ],
+        [
+          "weap9",
+          14
+        ],
+        [
+          "armo9",
+          7
+        ],
+        [
+          "weap12",
+          2
+        ],
+        [
+          "armo12",
+          1
+        ]
+      ]
+    },
+    "Act 2 (H) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 14",
+          14
+        ]
+      ]
+    },
+    "Jewelry C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "rin",
+          8
+        ],
+        [
+          "amu",
+          4
+        ],
+        [
+          "jew",
+          2
+        ],
+        [
+          "cm3",
+          2
+        ],
+        [
+          "cm2",
+          2
+        ],
+        [
+          "cm1",
+          2
+        ]
+      ]
+    },
+    "Chipped Gem": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gcv",
+          3
+        ],
+        [
+          "gcy",
+          3
+        ],
+        [
+          "gcb",
+          3
+        ],
+        [
+          "gcg",
+          3
+        ],
+        [
+          "gcr",
+          3
+        ],
+        [
+          "gcw",
+          3
+        ],
+        [
+          "skc",
+          2
+        ]
+      ]
+    },
+    "Flawed Gem": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gfv",
+          3
+        ],
+        [
+          "gfy",
+          3
+        ],
+        [
+          "gfb",
+          3
+        ],
+        [
+          "gfg",
+          3
+        ],
+        [
+          "gfr",
+          3
+        ],
+        [
+          "gfw",
+          3
+        ],
+        [
+          "skf",
+          2
+        ]
+      ]
+    },
+    "Normal Gem": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gsv",
+          3
+        ],
+        [
+          "gsy",
+          3
+        ],
+        [
+          "gsb",
+          3
+        ],
+        [
+          "gsg",
+          3
+        ],
+        [
+          "gsr",
+          3
+        ],
+        [
+          "gsw",
+          3
+        ],
+        [
+          "sku",
+          2
+        ]
+      ]
+    },
+    "Flawless Gem": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gzv",
+          3
+        ],
+        [
+          "gly",
+          3
+        ],
+        [
+          "glb",
+          3
+        ],
+        [
+          "glg",
+          3
+        ],
+        [
+          "glr",
+          3
+        ],
+        [
+          "glw",
+          3
+        ],
+        [
+          "skl",
+          2
+        ]
+      ]
+    },
+    "Runes 14": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r27",
+          3
+        ],
+        [
+          "r28",
+          2
+        ],
+        [
+          "Runes 13",
+          2170
+        ]
+      ]
+    },
+    "Runes 13": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r25",
+          3
+        ],
+        [
+          "r26",
+          2
+        ],
+        [
+          "Runes 12",
+          1519
+        ]
+      ]
+    },
+    "Runes 12": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r23",
+          3
+        ],
+        [
+          "r24",
+          2
+        ],
+        [
+          "Runes 11",
+          1066
+        ]
+      ]
+    },
+    "Runes 11": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r21",
+          3
+        ],
+        [
+          "r22",
+          2
+        ],
+        [
+          "Runes 10",
+          720
+        ]
+      ]
+    },
+    "Runes 10": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r19",
+          3
+        ],
+        [
+          "r20",
+          2
+        ],
+        [
+          "Runes 9",
+          360
+        ]
+      ]
+    },
+    "Runes 9": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r17",
+          3
+        ],
+        [
+          "r18",
+          2
+        ],
+        [
+          "Runes 8",
+          180
+        ]
+      ]
+    },
+    "Runes 8": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r15",
+          3
+        ],
+        [
+          "r16",
+          2
+        ],
+        [
+          "Runes 7",
+          90
+        ]
+      ]
+    },
+    "Runes 7": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r13",
+          3
+        ],
+        [
+          "r14",
+          2
+        ],
+        [
+          "Runes 6",
+          45
+        ]
+      ]
+    },
+    "Runes 6": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r11",
+          3
+        ],
+        [
+          "r12",
+          2
+        ],
+        [
+          "Runes 5",
+          22
+        ]
+      ]
+    },
+    "Runes 5": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r09",
+          3
+        ],
+        [
+          "r10",
+          2
+        ],
+        [
+          "Runes 4",
+          12
+        ]
+      ]
+    },
+    "Runes 4": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r07",
+          3
+        ],
+        [
+          "r08",
+          2
+        ],
+        [
+          "Runes 3",
+          7
+        ]
+      ]
+    },
+    "Runes 3": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r05",
+          3
+        ],
+        [
+          "r06",
+          2
+        ],
+        [
+          "Runes 2",
+          5
+        ]
+      ]
+    },
+    "Runes 2": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r03",
+          3
+        ],
+        [
+          "r04",
+          2
+        ],
+        [
+          "Runes 1",
+          2
+        ]
+      ]
+    },
+    "Runes 1": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r01",
+          3
+        ],
+        [
+          "r02",
+          2
+        ]
+      ]
+    },
+    "Ancient Statue 1": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "ua1",
+          18
+        ],
+        [
+          "ua2",
+          1
+        ],
+        [
+          "ua3",
+          1
+        ]
+      ]
+    },
+    "Andarielq (N)": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "Act 2 (N) Equip A",
+          19
+        ],
+        [
+          "Act 2 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 9",
+          14
+        ]
+      ]
+    },
+    "Andarielq": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "Act 2 Equip A",
+          19
+        ],
+        [
+          "Act 2 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Act 2 Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry B",
+          20
+        ],
+        [
+          "Chipped Gem",
+          12
+        ],
+        [
+          "Flawed Gem",
+          4
+        ],
+        [
+          "Runes 1",
+          3
+        ],
+        [
+          "Runes 2",
+          3
+        ]
+      ]
+    },
+    "Jewelry B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "rin",
+          8
+        ],
+        [
+          "amu",
+          4
+        ],
+        [
+          "jew",
+          2
+        ],
+        [
+          "cm3",
+          2
+        ],
+        [
+          "cm2",
+          2
+        ],
+        [
+          "cm1",
+          2
+        ]
+      ]
+    },
+    "Duriel (H)": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          1
+        ],
+        [
+          "Duriel (H) - Base",
+          2
+        ]
+      ]
+    },
+    "Duriel (H) - Base": {
+      "picks": 7,
+      "noDrop": 49,
+      "items": [
+        [
+          "gld",
+          27
+        ],
+        [
+          "Act 3 (H) Equip A",
+          49
+        ],
+        [
+          "Act 3 (H) Junk",
+          40
+        ],
+        [
+          "Act 3 (H) Good",
+          8
+        ],
+        [
+          "tes",
+          7
+        ],
+        [
+          "Ancient Statue 2",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap63",
+          2
+        ],
+        [
+          "armo63",
+          1
+        ],
+        [
+          "weap66",
+          6
+        ],
+        [
+          "armo66",
+          3
+        ],
+        [
+          "weap69",
+          14
+        ],
+        [
+          "armo69",
+          7
+        ],
+        [
+          "weap72",
+          6
+        ],
+        [
+          "armo72",
+          3
+        ],
+        [
+          "Act 2 (H) Equip B",
+          1785
+        ]
+      ]
+    },
+    "Act 2 (H) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap60",
+          2
+        ],
+        [
+          "armo60",
+          1
+        ],
+        [
+          "weap63",
+          6
+        ],
+        [
+          "armo63",
+          3
+        ],
+        [
+          "weap66",
+          14
+        ],
+        [
+          "armo66",
+          7
+        ],
+        [
+          "weap69",
+          6
+        ],
+        [
+          "armo69",
+          3
+        ],
+        [
+          "Act 2 (H) Equip A",
+          1785
+        ]
+      ]
+    },
+    "Act 3 (H) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 5 Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 Junk",
+          2
+        ],
+        [
+          "Potion 5",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 4 Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 Junk",
+          2
+        ],
+        [
+          "Potion 4",
+          8
+        ],
+        [
+          "Misc 1",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 3 Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Junk",
+          2
+        ],
+        [
+          "Potion 3",
+          8
+        ],
+        [
+          "Misc 1",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 2 Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Junk",
+          2
+        ],
+        [
+          "Potion 2",
+          8
+        ],
+        [
+          "Misc 0",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 1 Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Potion 1",
+          8
+        ],
+        [
+          "Misc 0",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Potion 1": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp1",
+          12
+        ],
+        [
+          "hp2",
+          4
+        ],
+        [
+          "mp1",
+          5
+        ],
+        [
+          "mp2",
+          4
+        ],
+        [
+          "rvs",
+          1
+        ],
+        [
+          "vps",
+          4
+        ]
+      ]
+    },
+    "Misc 0": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "key",
+          3
+        ],
+        [
+          "tsc",
+          3
+        ],
+        [
+          "isc",
+          3
+        ],
+        [
+          "opl",
+          2
+        ],
+        [
+          "gpl",
+          2
+        ]
+      ]
+    },
+    "Ammo": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "aqv",
+          1
+        ],
+        [
+          "cqv",
+          1
+        ]
+      ]
+    },
+    "Potion 2": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp1",
+          4
+        ],
+        [
+          "hp2",
+          8
+        ],
+        [
+          "hp3",
+          5
+        ],
+        [
+          "mp2",
+          2
+        ],
+        [
+          "mp3",
+          5
+        ],
+        [
+          "rvs",
+          1
+        ],
+        [
+          "vps",
+          2
+        ],
+        [
+          "yps",
+          3
+        ],
+        [
+          "wms",
+          1
+        ]
+      ]
+    },
+    "Potion 3": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp2",
+          6
+        ],
+        [
+          "hp3",
+          6
+        ],
+        [
+          "hp4",
+          4
+        ],
+        [
+          "mp3",
+          3
+        ],
+        [
+          "mp4",
+          3
+        ],
+        [
+          "rvs",
+          1
+        ],
+        [
+          "vps",
+          2
+        ],
+        [
+          "yps",
+          2
+        ],
+        [
+          "wms",
+          1
+        ]
+      ]
+    },
+    "Misc 1": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "key",
+          3
+        ],
+        [
+          "tsc",
+          3
+        ],
+        [
+          "isc",
+          3
+        ],
+        [
+          "opm",
+          2
+        ],
+        [
+          "gpm",
+          2
+        ]
+      ]
+    },
+    "Potion 4": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp3",
+          6
+        ],
+        [
+          "hp4",
+          6
+        ],
+        [
+          "hp5",
+          4
+        ],
+        [
+          "mp4",
+          3
+        ],
+        [
+          "mp5",
+          3
+        ],
+        [
+          "rvs",
+          1
+        ],
+        [
+          "vps",
+          2
+        ],
+        [
+          "yps",
+          2
+        ],
+        [
+          "wms",
+          1
+        ]
+      ]
+    },
+    "Potion 5": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp3",
+          4
+        ],
+        [
+          "hp4",
+          6
+        ],
+        [
+          "hp5",
+          6
+        ],
+        [
+          "mp5",
+          5
+        ],
+        [
+          "rvs",
+          1
+        ],
+        [
+          "vps",
+          2
+        ],
+        [
+          "yps",
+          2
+        ],
+        [
+          "wms",
+          1
+        ]
+      ]
+    },
+    "Misc 2": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "key",
+          3
+        ],
+        [
+          "tsc",
+          3
+        ],
+        [
+          "isc",
+          3
+        ],
+        [
+          "ops",
+          2
+        ],
+        [
+          "gps",
+          2
+        ]
+      ]
+    },
+    "Potion 6": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp4",
+          6
+        ],
+        [
+          "hp5",
+          8
+        ],
+        [
+          "mp4",
+          1
+        ],
+        [
+          "mp5",
+          5
+        ],
+        [
+          "rvs",
+          1
+        ],
+        [
+          "vps",
+          2
+        ],
+        [
+          "yps",
+          2
+        ],
+        [
+          "wms",
+          1
+        ]
+      ]
+    },
+    "Act 3 (H) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 15",
+          14
+        ]
+      ]
+    },
+    "Runes 15": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r29",
+          3
+        ],
+        [
+          "r30",
+          2
+        ],
+        [
+          "Runes 14",
+          2941
+        ]
+      ]
+    },
+    "Ancient Statue 2": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "ua2",
+          18
+        ],
+        [
+          "ua1",
+          1
+        ],
+        [
+          "ua3",
+          1
+        ]
+      ]
+    },
+    "Durielq (H)": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          1
+        ],
+        [
+          "Durielq (H) - Base",
+          2
+        ]
+      ]
+    },
+    "Durielq (H) - Base": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "Act 3 (H) Equip A",
+          19
+        ],
+        [
+          "Act 3 (H) Good",
+          3
+        ],
+        [
+          "tes",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Duriel (N)": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          1
+        ],
+        [
+          "Duriel (N) - Base",
+          2
+        ]
+      ]
+    },
+    "Duriel (N) - Base": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 3 (N) Equip A",
+          19
+        ],
+        [
+          "Act 3 (N) Junk",
+          15
+        ],
+        [
+          "Act 3 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 3 (N) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 10",
+          14
+        ]
+      ]
+    },
+    "Durielq (N)": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          1
+        ],
+        [
+          "Durielq (N) - Base",
+          2
+        ]
+      ]
+    },
+    "Durielq (N) - Base": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "Act 3 (N) Equip A",
+          19
+        ],
+        [
+          "Act 3 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Duriel": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          1
+        ],
+        [
+          "Duriel - Base",
+          2
+        ]
+      ]
+    },
+    "Duriel - Base": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 3 Equip A",
+          19
+        ],
+        [
+          "Act 3 Junk",
+          15
+        ],
+        [
+          "Act 3 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 3 Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          20
+        ],
+        [
+          "Chipped Gem",
+          8
+        ],
+        [
+          "Flawed Gem",
+          8
+        ],
+        [
+          "Runes 3",
+          3
+        ],
+        [
+          "Runes 4",
+          3
+        ]
+      ]
+    },
+    "Durielq": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          1
+        ],
+        [
+          "Durielq - Base",
+          2
+        ]
+      ]
+    },
+    "Durielq - Base": {
+      "picks": 7,
+      "noDrop": 19,
+      "items": [
+        [
+          "Act 3 Equip A",
+          19
+        ],
+        [
+          "Act 3 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Mephisto (H)": {
+      "picks": 7,
+      "noDrop": 33,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 4 (H) Equip A",
+          110
+        ],
+        [
+          "Act 4 (H) Junk",
+          11
+        ],
+        [
+          "Act 4 (H) Good",
+          6
+        ],
+        [
+          "ceh",
+          3
+        ],
+        [
+          "Ancient Statue 3",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 4 (H) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap69",
+          2
+        ],
+        [
+          "armo69",
+          1
+        ],
+        [
+          "weap72",
+          6
+        ],
+        [
+          "armo72",
+          3
+        ],
+        [
+          "weap75",
+          14
+        ],
+        [
+          "armo75",
+          7
+        ],
+        [
+          "weap78",
+          2
+        ],
+        [
+          "armo78",
+          1
+        ],
+        [
+          "Act 3 (H) Equip B",
+          1530
+        ]
+      ]
+    },
+    "Act 3 (H) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap66",
+          2
+        ],
+        [
+          "armo66",
+          1
+        ],
+        [
+          "weap69",
+          6
+        ],
+        [
+          "armo69",
+          3
+        ],
+        [
+          "weap72",
+          14
+        ],
+        [
+          "armo72",
+          7
+        ],
+        [
+          "weap75",
+          2
+        ],
+        [
+          "armo75",
+          1
+        ],
+        [
+          "Act 3 (H) Equip A",
+          1530
+        ]
+      ]
+    },
+    "Act 4 (H) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 4 (H) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 16",
+          14
+        ]
+      ]
+    },
+    "Runes 16": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r31",
+          3
+        ],
+        [
+          "r32",
+          2
+        ],
+        [
+          "Runes 15",
+          3957
+        ]
+      ]
+    },
+    "Ancient Statue 3": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "ua3",
+          18
+        ],
+        [
+          "ua2",
+          1
+        ],
+        [
+          "ua4",
+          1
+        ]
+      ]
+    },
+    "Mephistoq (H)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 4 (H) Equip A",
+          52
+        ],
+        [
+          "Act 4 (H) Good",
+          3
+        ],
+        [
+          "ceh",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Mephisto (N)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "gld",
+          5
+        ],
+        [
+          "Act 4 (N) Equip A",
+          52
+        ],
+        [
+          "Act 4 (N) Junk",
+          5
+        ],
+        [
+          "Act 4 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 4 (N) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 4 (N) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 11",
+          14
+        ]
+      ]
+    },
+    "Mephistoq (N)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 4 (N) Equip A",
+          52
+        ],
+        [
+          "Act 4 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Mephisto": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "gld",
+          5
+        ],
+        [
+          "Act 4 Equip A",
+          52
+        ],
+        [
+          "Act 4 Junk",
+          5
+        ],
+        [
+          "Act 4 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 4 Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          50
+        ],
+        [
+          "Chipped Gem",
+          14
+        ],
+        [
+          "Flawed Gem",
+          28
+        ],
+        [
+          "Normal Gem",
+          42
+        ],
+        [
+          "Runes 5",
+          14
+        ],
+        [
+          "Runes 6",
+          7
+        ]
+      ]
+    },
+    "Mephistoq": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 4 Equip A",
+          52
+        ],
+        [
+          "Act 4 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Diablo (H)": {
+      "picks": 7,
+      "noDrop": 33,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 5 (H) Equip A",
+          110
+        ],
+        [
+          "Act 5 (H) Junk",
+          11
+        ],
+        [
+          "Act 5 (H) Good",
+          6
+        ],
+        [
+          "bet",
+          3
+        ],
+        [
+          "Ancient Statue 4",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap75",
+          2
+        ],
+        [
+          "armo75",
+          1
+        ],
+        [
+          "weap78",
+          6
+        ],
+        [
+          "armo78",
+          3
+        ],
+        [
+          "weap81",
+          14
+        ],
+        [
+          "armo81",
+          7
+        ],
+        [
+          "weap84",
+          2
+        ],
+        [
+          "armo84",
+          1
+        ],
+        [
+          "Act 4 (H) Equip B",
+          1530
+        ]
+      ]
+    },
+    "Act 4 (H) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap69",
+          2
+        ],
+        [
+          "armo69",
+          1
+        ],
+        [
+          "weap72",
+          6
+        ],
+        [
+          "armo72",
+          3
+        ],
+        [
+          "weap75",
+          14
+        ],
+        [
+          "armo75",
+          7
+        ],
+        [
+          "weap78",
+          6
+        ],
+        [
+          "armo78",
+          3
+        ],
+        [
+          "Act 4 (H) Equip A",
+          1785
+        ]
+      ]
+    },
+    "Act 5 (H) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 5 (H) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 17",
+          14
+        ]
+      ]
+    },
+    "Runes 17": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "r33",
+          1
+        ],
+        [
+          "Runes 16",
+          5170
+        ]
+      ]
+    },
+    "Ancient Statue 4": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "ua4",
+          18
+        ],
+        [
+          "ua3",
+          1
+        ],
+        [
+          "ua5",
+          1
+        ]
+      ]
+    },
+    "Diabloq (H)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 5 (H) Equip A",
+          52
+        ],
+        [
+          "Act 5 (H) Good",
+          3
+        ],
+        [
+          "bet",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Diablo (N)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "gld",
+          5
+        ],
+        [
+          "Act 5 (N) Equip A",
+          52
+        ],
+        [
+          "Act 5 (N) Junk",
+          5
+        ],
+        [
+          "Act 5 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 5 (N) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 12",
+          14
+        ]
+      ]
+    },
+    "Diabloq (N)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 5 (N) Equip A",
+          52
+        ],
+        [
+          "Act 5 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Diablo": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "gld",
+          5
+        ],
+        [
+          "Act 5 Equip A",
+          52
+        ],
+        [
+          "Act 5 Junk",
+          5
+        ],
+        [
+          "Act 5 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 5 Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          50
+        ],
+        [
+          "Chipped Gem",
+          6
+        ],
+        [
+          "Flawed Gem",
+          8
+        ],
+        [
+          "Normal Gem",
+          24
+        ],
+        [
+          "Flawless Gem",
+          4
+        ],
+        [
+          "Runes 7",
+          10
+        ]
+      ]
+    },
+    "Diabloq": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 5 Equip A",
+          52
+        ],
+        [
+          "Act 5 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Baal (H)": {
+      "picks": 7,
+      "noDrop": 33,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 5 (H) Equip B",
+          110
+        ],
+        [
+          "Act 5 (H) Junk",
+          11
+        ],
+        [
+          "Act 5 (H) Good",
+          6
+        ],
+        [
+          "fed",
+          3
+        ],
+        [
+          "Ancient Statue 5",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap78",
+          2
+        ],
+        [
+          "armo78",
+          1
+        ],
+        [
+          "weap81",
+          6
+        ],
+        [
+          "armo81",
+          3
+        ],
+        [
+          "weap84",
+          14
+        ],
+        [
+          "armo84",
+          7
+        ],
+        [
+          "weap87",
+          2
+        ],
+        [
+          "armo87",
+          1
+        ],
+        [
+          "Act 5 (H) Equip A",
+          1530
+        ]
+      ]
+    },
+    "Ancient Statue 5": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "ua5",
+          18
+        ],
+        [
+          "ua4",
+          1
+        ],
+        [
+          "ua3",
+          1
+        ]
+      ]
+    },
+    "Baalq (H)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 5 (H) Equip B",
+          52
+        ],
+        [
+          "Act 5 (H) Good",
+          3
+        ],
+        [
+          "fed",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Baal (N)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "gld",
+          5
+        ],
+        [
+          "Act 1 (H) Equip A",
+          52
+        ],
+        [
+          "Act 1 (H) Junk",
+          5
+        ],
+        [
+          "Act 1 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 1 (H) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 1 (H) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          4
+        ],
+        [
+          "Flawed Gem",
+          10
+        ],
+        [
+          "Normal Gem",
+          14
+        ],
+        [
+          "Flawless Gem",
+          28
+        ],
+        [
+          "Runes 13",
+          14
+        ]
+      ]
+    },
+    "Baalq (N)": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 1 (H) Equip A",
+          52
+        ],
+        [
+          "Act 1 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Baal": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "gld",
+          5
+        ],
+        [
+          "Act 1 (N) Equip A",
+          52
+        ],
+        [
+          "Act 1 (N) Junk",
+          5
+        ],
+        [
+          "Act 1 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 983,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Act 1 (N) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Act 1 (N) Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry C",
+          60
+        ],
+        [
+          "Chipped Gem",
+          6
+        ],
+        [
+          "Flawed Gem",
+          8
+        ],
+        [
+          "Normal Gem",
+          28
+        ],
+        [
+          "Flawless Gem",
+          14
+        ],
+        [
+          "Runes 8",
+          14
+        ]
+      ]
+    },
+    "Baalq": {
+      "picks": 7,
+      "noDrop": 15,
+      "items": [
+        [
+          "Act 1 (N) Equip A",
+          52
+        ],
+        [
+          "Act 1 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 993,
+        "set": 993,
+        "rare": 1024,
+        "magic": 1024
+      }
+    },
+    "Blood Raven (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 1 (H) Equip B",
+          19
+        ],
+        [
+          "Act 1 (H) Junk",
+          5
+        ],
+        [
+          "Act 1 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Blood Raven (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 1 (N) Equip B",
+          19
+        ],
+        [
+          "Act 1 (N) Junk",
+          5
+        ],
+        [
+          "Act 1 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Blood Raven": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 1 Equip B",
+          19
+        ],
+        [
+          "Act 1 Junk",
+          5
+        ],
+        [
+          "Act 1 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 1 Equip B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap3",
+          3
+        ],
+        [
+          "armo3",
+          3
+        ],
+        [
+          "weap6",
+          7
+        ],
+        [
+          "armo6",
+          7
+        ]
+      ]
+    },
+    "Act 1 Good": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Jewelry A",
+          5
+        ],
+        [
+          "Chipped Gem",
+          5
+        ]
+      ]
+    },
+    "Jewelry A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "rin",
+          8
+        ],
+        [
+          "amu",
+          4
+        ],
+        [
+          "jew",
+          2
+        ],
+        [
+          "cm3",
+          2
+        ],
+        [
+          "cm2",
+          2
+        ],
+        [
+          "cm1",
+          2
+        ]
+      ]
+    },
+    "Izual (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 4 (H) Equip B",
+          19
+        ],
+        [
+          "Act 4 (H) Junk",
+          5
+        ],
+        [
+          "Act 4 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Izual (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 4 (N) Equip B",
+          19
+        ],
+        [
+          "Act 4 (N) Junk",
+          5
+        ],
+        [
+          "Act 4 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Izual": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 4 Equip B",
+          19
+        ],
+        [
+          "Act 4 Junk",
+          5
+        ],
+        [
+          "Act 4 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (H) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (H) Uitem B",
+          2
+        ],
+        [
+          "Act 2 (H) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (H) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (H) Equip B",
+          75
+        ],
+        [
+          "Act 2 (H) Good",
+          6
+        ],
+        [
+          "Act 4 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 Worldstone Shard Parent Uitem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 Terrorize Act Consumable",
+          1
+        ],
+        [
+          "Act 1 (H) Uitem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 4 Terrorize Act Consumable": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "xa1",
+          2
+        ],
+        [
+          "xa2",
+          1
+        ],
+        [
+          "xa3",
+          2
+        ],
+        [
+          "xa4",
+          5
+        ],
+        [
+          "xa5",
+          3
+        ]
+      ]
+    },
+    "Act 1 (H) Uitem A Shard": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Equip A",
+          58
+        ],
+        [
+          "Act 1 (H) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 (H) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Hpotion 4": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp3",
+          1
+        ],
+        [
+          "hp4",
+          4
+        ],
+        [
+          "hp5",
+          3
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "mp5",
+          2
+        ],
+        [
+          "rvs",
+          1
+        ]
+      ]
+    },
+    "Hpotion 5": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp3",
+          1
+        ],
+        [
+          "hp4",
+          4
+        ],
+        [
+          "hp5",
+          4
+        ],
+        [
+          "mp5",
+          4
+        ],
+        [
+          "rvs",
+          1
+        ]
+      ]
+    },
+    "Hpotion 6": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp4",
+          4
+        ],
+        [
+          "hp5",
+          6
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "mp5",
+          4
+        ],
+        [
+          "rvs",
+          1
+        ]
+      ]
+    },
+    "Act 1 (N) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (N) Uitem A",
+          2
+        ],
+        [
+          "Act 1 (N) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 1 (N) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (N) Equip A",
+          58
+        ],
+        [
+          "Act 1 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 (N) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ],
+        [
+          "Hpotion 6",
+          4
+        ]
+      ]
+    },
+    "Act 1 Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Uitem A",
+          2
+        ],
+        [
+          "Act 1 Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 1 Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Equip A",
+          58
+        ],
+        [
+          "Act 1 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 Equip A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap3",
+          7
+        ],
+        [
+          "armo3",
+          7
+        ]
+      ]
+    },
+    "Act 1 Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 1",
+          1
+        ]
+      ]
+    },
+    "Hpotion 1": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp1",
+          8
+        ],
+        [
+          "hp2",
+          3
+        ],
+        [
+          "mp1",
+          3
+        ],
+        [
+          "mp2",
+          2
+        ],
+        [
+          "rvs",
+          1
+        ]
+      ]
+    },
+    "Act 4 (H) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (H) Uitem B",
+          2
+        ],
+        [
+          "Act 4 (H) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 4 (H) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (H) Equip B",
+          75
+        ],
+        [
+          "Act 4 (H) Good",
+          6
+        ],
+        [
+          "Act 2 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 Worldstone Shard Parent Uitem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Terrorize Act Consumable",
+          1
+        ],
+        [
+          "Act 1 (H) Uitem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 2 Terrorize Act Consumable": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "xa1",
+          3
+        ],
+        [
+          "xa2",
+          5
+        ],
+        [
+          "xa3",
+          2
+        ],
+        [
+          "xa4",
+          1
+        ],
+        [
+          "xa5",
+          2
+        ]
+      ]
+    },
+    "Act 4 (H) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 3 (H) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (H) Uitem C",
+          2
+        ],
+        [
+          "Act 3 (H) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (H) Equip B",
+          75
+        ],
+        [
+          "Act 3 (H) Good",
+          6
+        ],
+        [
+          "Act 5 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 Worldstone Shard Parent Uitem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Terrorize Act Consumable",
+          1
+        ],
+        [
+          "Act 1 (H) Uitem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 5 Terrorize Act Consumable": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "xa1",
+          2
+        ],
+        [
+          "xa2",
+          2
+        ],
+        [
+          "xa3",
+          1
+        ],
+        [
+          "xa4",
+          2
+        ],
+        [
+          "xa5",
+          5
+        ]
+      ]
+    },
+    "Act 3 (H) Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 1 (N) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (N) Uitem B",
+          2
+        ],
+        [
+          "Act 1 (N) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 1 (N) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (N) Equip B",
+          58
+        ],
+        [
+          "Act 1 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 (N) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ],
+        [
+          "Hpotion 6",
+          4
+        ]
+      ]
+    },
+    "Act 1 Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Uitem B",
+          2
+        ],
+        [
+          "Act 1 Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 1 Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Equip B",
+          58
+        ],
+        [
+          "Act 1 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 1",
+          1
+        ]
+      ]
+    },
+    "Griswold (H)": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Uitem C",
+          1
+        ],
+        [
+          "Act 1 (H) Melee B",
+          2
+        ]
+      ]
+    },
+    "Act 1 (H) Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Equip B",
+          75
+        ],
+        [
+          "Act 1 (H) Good",
+          6
+        ],
+        [
+          "Act 3 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 Worldstone Shard Parent Uitem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 Terrorize Act Consumable",
+          1
+        ],
+        [
+          "Act 1 (H) Uitem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 3 Terrorize Act Consumable": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "xa1",
+          1
+        ],
+        [
+          "xa2",
+          2
+        ],
+        [
+          "xa3",
+          5
+        ],
+        [
+          "xa4",
+          3
+        ],
+        [
+          "xa5",
+          2
+        ]
+      ]
+    },
+    "Act 1 (H) Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap57",
+          2
+        ],
+        [
+          "armo57",
+          1
+        ],
+        [
+          "weap60",
+          6
+        ],
+        [
+          "armo60",
+          3
+        ],
+        [
+          "weap63",
+          14
+        ],
+        [
+          "armo63",
+          7
+        ],
+        [
+          "weap66",
+          2
+        ],
+        [
+          "armo66",
+          1
+        ],
+        [
+          "Act 1 (H) Melee A",
+          1530
+        ]
+      ]
+    },
+    "Act 1 (H) Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap54",
+          2
+        ],
+        [
+          "armo54",
+          1
+        ],
+        [
+          "weap57",
+          6
+        ],
+        [
+          "armo57",
+          3
+        ],
+        [
+          "weap60",
+          14
+        ],
+        [
+          "armo60",
+          7
+        ],
+        [
+          "weap63",
+          6
+        ],
+        [
+          "armo63",
+          3
+        ],
+        [
+          "Act 5 (N) Melee C",
+          1781
+        ]
+      ]
+    },
+    "Act 5 (N) Melee C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap54",
+          2
+        ],
+        [
+          "armo54",
+          1
+        ],
+        [
+          "weap57",
+          6
+        ],
+        [
+          "armo57",
+          3
+        ],
+        [
+          "weap60",
+          14
+        ],
+        [
+          "armo60",
+          7
+        ],
+        [
+          "weap63",
+          2
+        ],
+        [
+          "armo63",
+          1
+        ],
+        [
+          "Act 5 (N) Melee B",
+          1530
+        ]
+      ]
+    },
+    "Act 5 (N) Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap51",
+          2
+        ],
+        [
+          "armo51",
+          1
+        ],
+        [
+          "weap54",
+          6
+        ],
+        [
+          "armo54",
+          3
+        ],
+        [
+          "weap57",
+          14
+        ],
+        [
+          "armo57",
+          7
+        ],
+        [
+          "weap60",
+          6
+        ],
+        [
+          "armo60",
+          3
+        ],
+        [
+          "Act 5 (N) Melee A",
+          1743
+        ]
+      ]
+    },
+    "Act 5 (N) Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap51",
+          2
+        ],
+        [
+          "armo51",
+          1
+        ],
+        [
+          "weap54",
+          6
+        ],
+        [
+          "armo54",
+          3
+        ],
+        [
+          "weap57",
+          14
+        ],
+        [
+          "armo57",
+          7
+        ],
+        [
+          "weap60",
+          2
+        ],
+        [
+          "armo60",
+          1
+        ],
+        [
+          "Act 4 (N) Melee B",
+          1275
+        ]
+      ]
+    },
+    "Act 4 (N) Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap48",
+          2
+        ],
+        [
+          "armo48",
+          1
+        ],
+        [
+          "weap51",
+          6
+        ],
+        [
+          "armo51",
+          3
+        ],
+        [
+          "weap54",
+          14
+        ],
+        [
+          "armo54",
+          7
+        ],
+        [
+          "weap57",
+          2
+        ],
+        [
+          "armo57",
+          1
+        ],
+        [
+          "Act 4 (N) Melee A",
+          1190
+        ]
+      ]
+    },
+    "Act 4 (N) Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap45",
+          2
+        ],
+        [
+          "armo45",
+          1
+        ],
+        [
+          "weap48",
+          6
+        ],
+        [
+          "armo48",
+          3
+        ],
+        [
+          "weap51",
+          14
+        ],
+        [
+          "armo51",
+          7
+        ],
+        [
+          "weap54",
+          6
+        ],
+        [
+          "armo54",
+          3
+        ],
+        [
+          "Act 3 (N) Melee B",
+          1339
+        ]
+      ]
+    },
+    "Act 3 (N) Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap45",
+          2
+        ],
+        [
+          "armo45",
+          1
+        ],
+        [
+          "weap48",
+          6
+        ],
+        [
+          "armo48",
+          3
+        ],
+        [
+          "weap51",
+          14
+        ],
+        [
+          "armo51",
+          7
+        ],
+        [
+          "weap54",
+          2
+        ],
+        [
+          "armo54",
+          1
+        ],
+        [
+          "Act 3 (N) Melee A",
+          1105
+        ]
+      ]
+    },
+    "Act 3 (N) Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap42",
+          2
+        ],
+        [
+          "armo42",
+          1
+        ],
+        [
+          "weap45",
+          6
+        ],
+        [
+          "armo45",
+          3
+        ],
+        [
+          "weap48",
+          14
+        ],
+        [
+          "armo48",
+          7
+        ],
+        [
+          "weap51",
+          2
+        ],
+        [
+          "armo51",
+          1
+        ],
+        [
+          "Act 2 (N) Melee B",
+          1063
+        ]
+      ]
+    },
+    "Act 2 (N) Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "weap42",
+          6
+        ],
+        [
+          "armo42",
+          3
+        ],
+        [
+          "weap45",
+          14
+        ],
+        [
+          "armo45",
+          7
+        ],
+        [
+          "weap48",
+          2
+        ],
+        [
+          "armo48",
+          1
+        ],
+        [
+          "Act 2 (N) Melee A",
+          1020
+        ]
+      ]
+    },
+    "Act 2 (N) Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap36",
+          2
+        ],
+        [
+          "armo36",
+          1
+        ],
+        [
+          "weap39",
+          6
+        ],
+        [
+          "armo39",
+          3
+        ],
+        [
+          "weap42",
+          14
+        ],
+        [
+          "armo42",
+          7
+        ],
+        [
+          "weap45",
+          6
+        ],
+        [
+          "armo45",
+          3
+        ],
+        [
+          "Act 1 (N) Melee B",
+          1148
+        ]
+      ]
+    },
+    "Act 1 (N) Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap36",
+          2
+        ],
+        [
+          "armo36",
+          1
+        ],
+        [
+          "weap39",
+          6
+        ],
+        [
+          "armo39",
+          3
+        ],
+        [
+          "weap42",
+          14
+        ],
+        [
+          "armo42",
+          7
+        ],
+        [
+          "weap45",
+          2
+        ],
+        [
+          "armo45",
+          1
+        ],
+        [
+          "Act 1 (N) Melee A",
+          935
+        ]
+      ]
+    },
+    "Act 1 (N) Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap33",
+          2
+        ],
+        [
+          "armo33",
+          1
+        ],
+        [
+          "weap36",
+          6
+        ],
+        [
+          "armo36",
+          3
+        ],
+        [
+          "weap39",
+          14
+        ],
+        [
+          "armo39",
+          7
+        ],
+        [
+          "weap42",
+          2
+        ],
+        [
+          "armo42",
+          1
+        ],
+        [
+          "Act 5 Melee C",
+          769
+        ]
+      ]
+    },
+    "Act 5 Melee C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele30",
+          2
+        ],
+        [
+          "armo30",
+          1
+        ],
+        [
+          "mele33",
+          6
+        ],
+        [
+          "armo33",
+          2
+        ],
+        [
+          "mele36",
+          14
+        ],
+        [
+          "armo36",
+          7
+        ],
+        [
+          "mele39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "Act 5 Melee B",
+          629
+        ]
+      ]
+    },
+    "Act 5 Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele30",
+          2
+        ],
+        [
+          "armo30",
+          1
+        ],
+        [
+          "mele33",
+          6
+        ],
+        [
+          "armo33",
+          2
+        ],
+        [
+          "mele36",
+          14
+        ],
+        [
+          "armo36",
+          7
+        ],
+        [
+          "mele39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "Act 5 Melee A",
+          489
+        ]
+      ]
+    },
+    "Act 5 Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele27",
+          2
+        ],
+        [
+          "armo27",
+          1
+        ],
+        [
+          "mele30",
+          6
+        ],
+        [
+          "armo30",
+          3
+        ],
+        [
+          "mele33",
+          14
+        ],
+        [
+          "armo33",
+          3
+        ],
+        [
+          "mele36",
+          7
+        ],
+        [
+          "armo36",
+          5
+        ],
+        [
+          "Act 4 Melee B",
+          400
+        ]
+      ]
+    },
+    "Act 4 Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele27",
+          2
+        ],
+        [
+          "armo27",
+          1
+        ],
+        [
+          "mele30",
+          6
+        ],
+        [
+          "armo30",
+          3
+        ],
+        [
+          "mele33",
+          14
+        ],
+        [
+          "armo33",
+          3
+        ],
+        [
+          "mele36",
+          2
+        ],
+        [
+          "armo36",
+          1
+        ],
+        [
+          "Act 4 Melee A",
+          260
+        ]
+      ]
+    },
+    "Act 4 Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele24",
+          2
+        ],
+        [
+          "armo24",
+          1
+        ],
+        [
+          "mele27",
+          6
+        ],
+        [
+          "armo27",
+          3
+        ],
+        [
+          "mele30",
+          14
+        ],
+        [
+          "armo30",
+          4
+        ],
+        [
+          "mele33",
+          2
+        ],
+        [
+          "armo33",
+          1
+        ],
+        [
+          "Act 3 Melee C",
+          210
+        ]
+      ]
+    },
+    "Act 3 Melee C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele21",
+          2
+        ],
+        [
+          "armo21",
+          1
+        ],
+        [
+          "mele24",
+          6
+        ],
+        [
+          "armo24",
+          3
+        ],
+        [
+          "mele27",
+          14
+        ],
+        [
+          "armo27",
+          7
+        ],
+        [
+          "mele30",
+          2
+        ],
+        [
+          "armo30",
+          1
+        ],
+        [
+          "Act 3 Melee B",
+          180
+        ]
+      ]
+    },
+    "Act 3 Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele18",
+          2
+        ],
+        [
+          "armo18",
+          1
+        ],
+        [
+          "mele21",
+          6
+        ],
+        [
+          "armo21",
+          3
+        ],
+        [
+          "mele24",
+          14
+        ],
+        [
+          "armo24",
+          7
+        ],
+        [
+          "mele27",
+          2
+        ],
+        [
+          "armo27",
+          1
+        ],
+        [
+          "Act 3 Melee A",
+          150
+        ]
+      ]
+    },
+    "Act 3 Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele15",
+          2
+        ],
+        [
+          "armo15",
+          1
+        ],
+        [
+          "mele18",
+          6
+        ],
+        [
+          "armo18",
+          3
+        ],
+        [
+          "mele21",
+          14
+        ],
+        [
+          "armo21",
+          7
+        ],
+        [
+          "mele24",
+          2
+        ],
+        [
+          "armo24",
+          1
+        ],
+        [
+          "Act 2 Melee C",
+          120
+        ]
+      ]
+    },
+    "Act 2 Melee C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele12",
+          2
+        ],
+        [
+          "armo12",
+          1
+        ],
+        [
+          "mele15",
+          6
+        ],
+        [
+          "armo15",
+          3
+        ],
+        [
+          "mele18",
+          14
+        ],
+        [
+          "armo18",
+          7
+        ],
+        [
+          "mele21",
+          2
+        ],
+        [
+          "armo21",
+          1
+        ],
+        [
+          "Act 2 Melee B",
+          90
+        ]
+      ]
+    },
+    "Act 2 Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele9",
+          2
+        ],
+        [
+          "armo9",
+          1
+        ],
+        [
+          "mele12",
+          6
+        ],
+        [
+          "armo12",
+          3
+        ],
+        [
+          "mele15",
+          14
+        ],
+        [
+          "armo15",
+          7
+        ],
+        [
+          "mele18",
+          2
+        ],
+        [
+          "armo18",
+          1
+        ],
+        [
+          "Act 2 Melee A",
+          60
+        ]
+      ]
+    },
+    "Act 2 Melee A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele6",
+          2
+        ],
+        [
+          "armo6",
+          1
+        ],
+        [
+          "mele9",
+          6
+        ],
+        [
+          "armo9",
+          3
+        ],
+        [
+          "mele12",
+          14
+        ],
+        [
+          "armo12",
+          7
+        ],
+        [
+          "mele15",
+          2
+        ],
+        [
+          "armo15",
+          1
+        ],
+        [
+          "Act 1 Melee C",
+          30
+        ]
+      ]
+    },
+    "Act 1 Melee C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele3",
+          2
+        ],
+        [
+          "armo3",
+          1
+        ],
+        [
+          "mele6",
+          6
+        ],
+        [
+          "armo6",
+          3
+        ],
+        [
+          "mele9",
+          14
+        ],
+        [
+          "armo9",
+          7
+        ],
+        [
+          "mele12",
+          2
+        ],
+        [
+          "armo12",
+          1
+        ]
+      ]
+    },
+    "Griswold (N)": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Uitem C",
+          1
+        ],
+        [
+          "Act 1 (N) Melee B",
+          2
+        ]
+      ]
+    },
+    "Griswold": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Uitem C",
+          1
+        ],
+        [
+          "Act 1 Melee B",
+          2
+        ]
+      ]
+    },
+    "Act 1 Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Equip C",
+          58
+        ],
+        [
+          "Act 1 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 Melee B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "mele3",
+          3
+        ],
+        [
+          "armo3",
+          3
+        ],
+        [
+          "mele6",
+          7
+        ],
+        [
+          "armo6",
+          7
+        ]
+      ]
+    },
+    "Countess (H)": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Countess Item (H)",
+          1
+        ],
+        [
+          "Countess Rune (H)",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 883,
+        "set": 883,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Countess Item (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 1 (H) Equip C",
+          19
+        ],
+        [
+          "Act 2 (H) Junk",
+          15
+        ],
+        [
+          "Act 2 (H) Good",
+          3
+        ],
+        [
+          "pk1",
+          1
+        ]
+      ]
+    },
+    "Act 1 (H) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap57",
+          2
+        ],
+        [
+          "armo57",
+          1
+        ],
+        [
+          "weap60",
+          6
+        ],
+        [
+          "armo60",
+          3
+        ],
+        [
+          "weap63",
+          14
+        ],
+        [
+          "armo63",
+          7
+        ],
+        [
+          "weap66",
+          6
+        ],
+        [
+          "armo66",
+          3
+        ],
+        [
+          "Act 1 (H) Equip A",
+          1785
+        ]
+      ]
+    },
+    "Act 2 (H) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Countess Rune (H)": {
+      "picks": 3,
+      "noDrop": 5,
+      "items": [
+        [
+          "Runes 12",
+          15
+        ]
+      ]
+    },
+    "Countess (N)": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Countess Item (N)",
+          1
+        ],
+        [
+          "Countess Rune (N)",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 883,
+        "set": 883,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Countess Item (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 1 (N) Equip C",
+          19
+        ],
+        [
+          "Act 2 (N) Junk",
+          15
+        ],
+        [
+          "Act 2 (N) Good",
+          3
+        ]
+      ]
+    },
+    "Act 1 (N) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap36",
+          2
+        ],
+        [
+          "armo36",
+          1
+        ],
+        [
+          "weap39",
+          6
+        ],
+        [
+          "armo39",
+          3
+        ],
+        [
+          "weap42",
+          14
+        ],
+        [
+          "armo42",
+          7
+        ],
+        [
+          "weap45",
+          2
+        ],
+        [
+          "armo45",
+          1
+        ],
+        [
+          "Act 1 (N) Equip A",
+          1020
+        ]
+      ]
+    },
+    "Act 2 (N) Junk": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Junk",
+          2
+        ],
+        [
+          "Potion 6",
+          8
+        ],
+        [
+          "Misc 2",
+          4
+        ],
+        [
+          "Ammo",
+          4
+        ]
+      ]
+    },
+    "Countess Rune (N)": {
+      "picks": 3,
+      "noDrop": 5,
+      "items": [
+        [
+          "Runes 8",
+          15
+        ]
+      ]
+    },
+    "Countess": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Countess Item",
+          1
+        ],
+        [
+          "Countess Rune",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 883,
+        "set": 883,
+        "rare": 883,
+        "magic": 1024
+      }
+    },
+    "Countess Item": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 1 Equip C",
+          19
+        ],
+        [
+          "Act 2 Junk",
+          15
+        ],
+        [
+          "Act 2 Good",
+          3
+        ]
+      ]
+    },
+    "Countess Rune": {
+      "picks": 3,
+      "noDrop": 5,
+      "items": [
+        [
+          "Runes 4",
+          15
+        ]
+      ]
+    },
+    "Act 3 (H) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (H) Uitem A",
+          2
+        ],
+        [
+          "Act 3 (H) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (H) Equip A",
+          75
+        ],
+        [
+          "Act 3 (H) Good",
+          6
+        ],
+        [
+          "Act 5 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 2 (N) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (N) Uitem A",
+          2
+        ],
+        [
+          "Act 2 (N) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (N) Equip A",
+          58
+        ],
+        [
+          "Act 2 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ],
+        [
+          "Hpotion 6",
+          4
+        ]
+      ]
+    },
+    "Act 3 (H) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (H) Uitem B",
+          2
+        ],
+        [
+          "Act 3 (H) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (H) Equip B",
+          75
+        ],
+        [
+          "Act 3 (H) Good",
+          6
+        ],
+        [
+          "Act 5 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 2 (N) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (N) Uitem B",
+          2
+        ],
+        [
+          "Act 2 (N) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (N) Equip B",
+          58
+        ],
+        [
+          "Act 2 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ],
+        [
+          "Hpotion 6",
+          4
+        ]
+      ]
+    },
+    "Act 1 Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Uitem C",
+          2
+        ],
+        [
+          "Act 1 Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 1 Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 1",
+          1
+        ]
+      ]
+    },
+    "Smith (H)": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Uitem C",
+          1
+        ],
+        [
+          "Act 1 (H) Melee B",
+          2
+        ]
+      ]
+    },
+    "Smith (N)": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Uitem C",
+          1
+        ],
+        [
+          "Act 1 (N) Melee B",
+          2
+        ]
+      ]
+    },
+    "Smith": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Uitem C",
+          1
+        ],
+        [
+          "Act 1 Melee B",
+          2
+        ]
+      ]
+    },
+    "Act 4 (H) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (H) Uitem A",
+          2
+        ],
+        [
+          "Act 4 (H) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 4 (H) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (H) Equip A",
+          75
+        ],
+        [
+          "Act 4 (H) Good",
+          6
+        ],
+        [
+          "Act 2 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 (H) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Cow King (H)": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Uitem C",
+          1
+        ],
+        [
+          "Act 1 (H) Melee B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 850,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Cow King (N)": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Uitem C",
+          1
+        ],
+        [
+          "Act 1 (N) Melee B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 850,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Cow King": {
+      "picks": 5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Uitem C",
+          1
+        ],
+        [
+          "Act 1 Melee B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 850,
+        "set": 983,
+        "rare": 983,
+        "magic": 1024
+      }
+    },
+    "Radament (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 3 (H) Equip C",
+          19
+        ],
+        [
+          "Act 3 (H) Junk",
+          15
+        ],
+        [
+          "Act 3 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Act 3 (H) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap66",
+          2
+        ],
+        [
+          "armo66",
+          1
+        ],
+        [
+          "weap69",
+          6
+        ],
+        [
+          "armo69",
+          3
+        ],
+        [
+          "weap72",
+          14
+        ],
+        [
+          "armo72",
+          7
+        ],
+        [
+          "weap75",
+          6
+        ],
+        [
+          "armo75",
+          3
+        ],
+        [
+          "Act 3 (H) Equip A",
+          1785
+        ]
+      ]
+    },
+    "Radament (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 3 (N) Equip B",
+          19
+        ],
+        [
+          "Act 3 (N) Junk",
+          15
+        ],
+        [
+          "Act 3 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Radament": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          11
+        ],
+        [
+          "Act 3 Equip B",
+          19
+        ],
+        [
+          "Act 3 Junk",
+          15
+        ],
+        [
+          "Act 3 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (N) Uitem A",
+          2
+        ],
+        [
+          "Act 3 (N) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (N) Equip A",
+          58
+        ],
+        [
+          "Act 3 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 2 Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Uitem A",
+          2
+        ],
+        [
+          "Act 2 Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Equip A",
+          58
+        ],
+        [
+          "Act 2 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 2",
+          1
+        ]
+      ]
+    },
+    "Hpotion 2": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp1",
+          1
+        ],
+        [
+          "hp2",
+          4
+        ],
+        [
+          "hp3",
+          3
+        ],
+        [
+          "mp2",
+          2
+        ],
+        [
+          "mp3",
+          2
+        ],
+        [
+          "rvs",
+          1
+        ]
+      ]
+    },
+    "Act 3 (N) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (N) Uitem B",
+          2
+        ],
+        [
+          "Act 3 (N) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (N) Equip B",
+          58
+        ],
+        [
+          "Act 3 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 2 Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Uitem B",
+          2
+        ],
+        [
+          "Act 2 Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Equip B",
+          58
+        ],
+        [
+          "Act 2 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 2",
+          1
+        ]
+      ]
+    },
+    "Act 4 (H) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (H) Uitem B",
+          2
+        ],
+        [
+          "Act 4 (H) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (N) Uitem C",
+          2
+        ],
+        [
+          "Act 2 (N) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (N) Equip B",
+          58
+        ],
+        [
+          "Act 2 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ],
+        [
+          "Hpotion 6",
+          4
+        ]
+      ]
+    },
+    "Act 3 (N) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (N) Uitem C",
+          2
+        ],
+        [
+          "Act 3 (N) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 (N) Equip B",
+          58
+        ],
+        [
+          "Act 3 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 (N) Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Summoner (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          9
+        ],
+        [
+          "Act 2 (H) Equip C",
+          15
+        ],
+        [
+          "Act 3 (H) Junk",
+          5
+        ],
+        [
+          "Act 2 (H) Good",
+          3
+        ],
+        [
+          "Act 3 (H) Magic A",
+          4
+        ],
+        [
+          "pk2",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (H) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap63",
+          2
+        ],
+        [
+          "armo63",
+          1
+        ],
+        [
+          "weap66",
+          6
+        ],
+        [
+          "armo66",
+          3
+        ],
+        [
+          "weap69",
+          14
+        ],
+        [
+          "armo69",
+          7
+        ],
+        [
+          "weap72",
+          2
+        ],
+        [
+          "armo72",
+          1
+        ],
+        [
+          "Act 2 (H) Equip A",
+          1530
+        ]
+      ]
+    },
+    "Act 3 (H) Magic A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          2
+        ],
+        [
+          "isc",
+          4
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "mp5",
+          4
+        ]
+      ]
+    },
+    "Summoner (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          9
+        ],
+        [
+          "Act 2 (N) Equip C",
+          15
+        ],
+        [
+          "Act 3 (N) Junk",
+          5
+        ],
+        [
+          "Act 2 (N) Good",
+          3
+        ],
+        [
+          "Act 3 (N) Magic A",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 (N) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap39",
+          2
+        ],
+        [
+          "armo39",
+          1
+        ],
+        [
+          "weap42",
+          6
+        ],
+        [
+          "armo42",
+          3
+        ],
+        [
+          "weap45",
+          14
+        ],
+        [
+          "armo45",
+          7
+        ],
+        [
+          "weap48",
+          6
+        ],
+        [
+          "armo48",
+          3
+        ],
+        [
+          "Act 2 (N) Equip A",
+          1318
+        ]
+      ]
+    },
+    "Act 3 (N) Magic A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          2
+        ],
+        [
+          "isc",
+          4
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "mp5",
+          4
+        ]
+      ]
+    },
+    "Summoner": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          9
+        ],
+        [
+          "Act 2 Equip C",
+          15
+        ],
+        [
+          "Act 3 Junk",
+          5
+        ],
+        [
+          "Act 2 Good",
+          3
+        ],
+        [
+          "Act 3 Magic A",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 Magic A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          2
+        ],
+        [
+          "isc",
+          4
+        ],
+        [
+          "mp3",
+          4
+        ],
+        [
+          "mp4",
+          2
+        ]
+      ]
+    },
+    "Act 2 Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Uitem C",
+          2
+        ],
+        [
+          "Act 2 Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 2 Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 Equip C",
+          58
+        ],
+        [
+          "Act 3 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 2",
+          1
+        ]
+      ]
+    },
+    "Act 3 Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 Uitem A",
+          2
+        ],
+        [
+          "Act 3 Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 Equip A",
+          58
+        ],
+        [
+          "Act 3 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 3",
+          1
+        ]
+      ]
+    },
+    "Hpotion 3": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "hp2",
+          1
+        ],
+        [
+          "hp3",
+          4
+        ],
+        [
+          "hp4",
+          3
+        ],
+        [
+          "mp3",
+          2
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "rvs",
+          1
+        ]
+      ]
+    },
+    "Act 4 (N) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (N) Uitem A",
+          2
+        ],
+        [
+          "Act 4 (N) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 4 (N) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (N) Equip A",
+          58
+        ],
+        [
+          "Act 4 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 (N) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 3 Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 Uitem B",
+          2
+        ],
+        [
+          "Act 3 Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 3 Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 3 Equip B",
+          58
+        ],
+        [
+          "Act 3 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 3 Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 3",
+          1
+        ]
+      ]
+    },
+    "Council (H)": {
+      "picks": 3,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          9
+        ],
+        [
+          "Act 4 (H) Equip A",
+          15
+        ],
+        [
+          "Act 4 (H) Junk",
+          5
+        ],
+        [
+          "Act 4 (H) Good",
+          3
+        ],
+        [
+          "Act 4 (H) Magic A",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 650,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 (H) Magic A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          2
+        ],
+        [
+          "isc",
+          4
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "mp5",
+          4
+        ]
+      ]
+    },
+    "Council (N)": {
+      "picks": 3,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          9
+        ],
+        [
+          "Act 4 (N) Equip A",
+          15
+        ],
+        [
+          "Act 4 (N) Junk",
+          5
+        ],
+        [
+          "Act 4 (N) Good",
+          3
+        ],
+        [
+          "Act 4 (N) Magic A",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 650,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 (N) Magic A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          2
+        ],
+        [
+          "isc",
+          4
+        ],
+        [
+          "mp4",
+          2
+        ],
+        [
+          "mp5",
+          4
+        ]
+      ]
+    },
+    "Council": {
+      "picks": 3,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          9
+        ],
+        [
+          "Act 4 Equip A",
+          15
+        ],
+        [
+          "Act 4 Junk",
+          5
+        ],
+        [
+          "Act 4 Good",
+          3
+        ],
+        [
+          "Act 4 Magic A",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 650,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 Magic A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "tsc",
+          2
+        ],
+        [
+          "isc",
+          4
+        ],
+        [
+          "mp3",
+          1
+        ],
+        [
+          "mp4",
+          4
+        ],
+        [
+          "mp5",
+          1
+        ]
+      ]
+    },
+    "Act 4 (N) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (N) Uitem B",
+          2
+        ],
+        [
+          "Act 4 (N) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 4 (N) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 (N) Equip B",
+          58
+        ],
+        [
+          "Act 4 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 (N) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 4 Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 Uitem B",
+          2
+        ],
+        [
+          "Act 4 Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 4 Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 Equip B",
+          58
+        ],
+        [
+          "Act 4 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 3",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ]
+      ]
+    },
+    "Act 4 Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 4 Uitem B",
+          2
+        ],
+        [
+          "Act 4 Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Haphesto (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 5 (H) Equip A",
+          19
+        ],
+        [
+          "Act 5 (H) Junk",
+          5
+        ],
+        [
+          "Act 5 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Haphesto (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 5 (N) Equip A",
+          19
+        ],
+        [
+          "Act 5 (N) Junk",
+          5
+        ],
+        [
+          "Act 5 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Haphesto": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 5 Equip A",
+          19
+        ],
+        [
+          "Act 5 Junk",
+          5
+        ],
+        [
+          "Act 5 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Uitem A",
+          2
+        ],
+        [
+          "Act 5 (H) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Equip A",
+          75
+        ],
+        [
+          "Act 5 (H) Good",
+          6
+        ],
+        [
+          "Act 1 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 Worldstone Shard Parent Uitem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Terrorize Act Consumable",
+          1
+        ],
+        [
+          "Act 1 (H) Uitem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 1 Terrorize Act Consumable": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "xa1",
+          5
+        ],
+        [
+          "xa2",
+          3
+        ],
+        [
+          "xa3",
+          2
+        ],
+        [
+          "xa4",
+          2
+        ],
+        [
+          "xa5",
+          1
+        ]
+      ]
+    },
+    "Act 5 (H) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 (N) Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Uitem A",
+          2
+        ],
+        [
+          "Act 5 (N) Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Equip A",
+          58
+        ],
+        [
+          "Act 5 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 Super A": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Uitem A",
+          2
+        ],
+        [
+          "Act 5 Cpot A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 Uitem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Equip A",
+          58
+        ],
+        [
+          "Act 5 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ]
+      ]
+    },
+    "Act 5 (H) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Uitem B",
+          2
+        ],
+        [
+          "Act 5 (H) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Equip B",
+          75
+        ],
+        [
+          "Act 5 (H) Good",
+          6
+        ],
+        [
+          "Act 1 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 (N) Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Uitem B",
+          2
+        ],
+        [
+          "Act 5 (N) Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Equip B",
+          58
+        ],
+        [
+          "Act 5 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 Super B": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Uitem B",
+          2
+        ],
+        [
+          "Act 5 Cpot B",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 Uitem B": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Equip B",
+          58
+        ],
+        [
+          "Act 5 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 Cpot B": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ]
+      ]
+    },
+    "Act 5 (H) Super Cx": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Uitem C",
+          2
+        ],
+        [
+          "Act 5 (H) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 512,
+        "set": 654,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Equip C",
+          75
+        ],
+        [
+          "Act 5 (H) Good",
+          6
+        ],
+        [
+          "Act 1 Worldstone Shard Parent Uitem A",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Equip C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "weap81",
+          2
+        ],
+        [
+          "armo81",
+          1
+        ],
+        [
+          "weap84",
+          6
+        ],
+        [
+          "armo84",
+          3
+        ],
+        [
+          "weap87",
+          14
+        ],
+        [
+          "armo87",
+          7
+        ],
+        [
+          "weap87",
+          1
+        ],
+        [
+          "armo87",
+          1
+        ],
+        [
+          "Act 5 (H) Equip B",
+          1530
+        ]
+      ]
+    },
+    "Act 5 (H) Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 (N) Super Cx": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Uitem C",
+          2
+        ],
+        [
+          "Act 5 (N) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 512,
+        "set": 654,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Equip C",
+          58
+        ],
+        [
+          "Act 5 (N) Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvs",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 Super Cx": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Uitem C",
+          2
+        ],
+        [
+          "Act 5 Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 512,
+        "set": 654,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 Uitem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Equip C",
+          58
+        ],
+        [
+          "Act 5 Good",
+          4
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 5 Cpot C": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Hpotion 4",
+          1
+        ],
+        [
+          "Hpotion 5",
+          2
+        ]
+      ]
+    },
+    "Act 5 (H) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Uitem C",
+          2
+        ],
+        [
+          "Act 5 (H) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 (N) Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (N) Uitem C",
+          2
+        ],
+        [
+          "Act 5 (N) Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Act 5 Super C": {
+      "picks": -5,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Uitem C",
+          2
+        ],
+        [
+          "Act 5 Cpot C",
+          2
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 972,
+        "magic": 1024
+      }
+    },
+    "Nihlathak (H)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 5 (H) Equip B",
+          19
+        ],
+        [
+          "Act 5 (H) Junk",
+          5
+        ],
+        [
+          "Act 5 (H) Good",
+          3
+        ],
+        [
+          "pk3",
+          1
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Nihlathak (N)": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 5 (N) Equip B",
+          19
+        ],
+        [
+          "Act 5 (N) Junk",
+          5
+        ],
+        [
+          "Act 5 (N) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Nihlathak": {
+      "picks": 5,
+      "noDrop": 19,
+      "items": [
+        [
+          "gld",
+          14
+        ],
+        [
+          "Act 5 Equip B",
+          19
+        ],
+        [
+          "Act 5 Junk",
+          5
+        ],
+        [
+          "Act 5 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 900,
+        "set": 900,
+        "rare": 900,
+        "magic": 1024
+      }
+    },
+    "Act 5 (H) Champ C": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 (H) Citem C",
+          1
+        ],
+        [
+          "Act 5 (H) Cpot C",
+          1
+        ]
+      ]
+    },
+    "Act 5 (H) Citem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gld",
+          84
+        ],
+        [
+          "Act 5 (H) Equip C",
+          41
+        ],
+        [
+          "Act 5 (H) Good",
+          5
+        ],
+        [
+          "Act 1 Worldstone Shard Parent Citem A",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 1 Worldstone Shard Parent Citem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 Terrorize Act Consumable",
+          1
+        ],
+        [
+          "Act 1 (H) Citem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 1 (H) Citem A Shard": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gld",
+          60
+        ],
+        [
+          "Act 1 (H) Equip A",
+          37
+        ],
+        [
+          "Act 1 (H) Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 2 (H) Champ A": {
+      "picks": -3,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 2 (H) Citem A",
+          1
+        ],
+        [
+          "Act 2 (H) Cpot A",
+          1
+        ]
+      ]
+    },
+    "Act 2 (H) Citem A": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gld",
+          84
+        ],
+        [
+          "Act 2 (H) Equip A",
+          41
+        ],
+        [
+          "Act 2 (H) Good",
+          5
+        ],
+        [
+          "Act 4 Worldstone Shard Parent Citem A",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    },
+    "Act 4 Worldstone Shard Parent Citem A": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 1 (H) Citem A Shard",
+          1
+        ]
+      ]
+    },
+    "Act 2 (H) Cpot A": {
+      "picks": 2,
+      "noDrop": 0,
+      "items": [
+        [
+          "rvl",
+          1
+        ],
+        [
+          "Hpotion 4",
+          2
+        ],
+        [
+          "Hpotion 5",
+          4
+        ],
+        [
+          "Hpotion 6",
+          8
+        ]
+      ]
+    },
+    "Act 5 Champ C": {
+      "picks": -2,
+      "noDrop": 0,
+      "items": [
+        [
+          "Act 5 Citem C",
+          1
+        ],
+        [
+          "Act 5 Cpot C",
+          1
+        ]
+      ]
+    },
+    "Act 5 Citem C": {
+      "picks": 1,
+      "noDrop": 0,
+      "items": [
+        [
+          "gld",
+          60
+        ],
+        [
+          "Act 5 Equip C",
+          37
+        ],
+        [
+          "Act 5 Good",
+          3
+        ]
+      ],
+      "quality": {
+        "unique": 800,
+        "set": 800,
+        "rare": 800,
+        "magic": 1024
+      }
+    }
+  },
+  "itemRatio": [
+    {
+      "exceptional": false,
+      "classSpecific": false,
+      "unique": {
+        "base": 400,
+        "divisor": 1,
+        "min": 6400
+      },
+      "set": {
+        "base": 160,
+        "divisor": 2,
+        "min": 5600
+      },
+      "rare": {
+        "base": 100,
+        "divisor": 2,
+        "min": 3200
+      },
+      "magic": {
+        "base": 34,
+        "divisor": 3,
+        "min": 192
+      }
+    },
+    {
+      "exceptional": true,
+      "classSpecific": false,
+      "unique": {
+        "base": 400,
+        "divisor": 1,
+        "min": 6400
+      },
+      "set": {
+        "base": 160,
+        "divisor": 2,
+        "min": 5600
+      },
+      "rare": {
+        "base": 100,
+        "divisor": 2,
+        "min": 3200
+      },
+      "magic": {
+        "base": 34,
+        "divisor": 3,
+        "min": 192
+      }
+    },
+    {
+      "exceptional": false,
+      "classSpecific": true,
+      "unique": {
+        "base": 240,
+        "divisor": 3,
+        "min": 6400
+      },
+      "set": {
+        "base": 120,
+        "divisor": 3,
+        "min": 5600
+      },
+      "rare": {
+        "base": 80,
+        "divisor": 3,
+        "min": 3200
+      },
+      "magic": {
+        "base": 17,
+        "divisor": 6,
+        "min": 192
+      }
+    },
+    {
+      "exceptional": true,
+      "classSpecific": true,
+      "unique": {
+        "base": 240,
+        "divisor": 3,
+        "min": 6400
+      },
+      "set": {
+        "base": 120,
+        "divisor": 3,
+        "min": 5600
+      },
+      "rare": {
+        "base": 80,
+        "divisor": 3,
+        "min": 3200
+      },
+      "magic": {
+        "base": 17,
+        "divisor": 6,
+        "min": 192
+      }
+    }
+  ]
+}

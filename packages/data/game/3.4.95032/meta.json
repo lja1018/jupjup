@@ -23,7 +23,12 @@
       "gems.txt",
       "cubemain.txt",
       "gamble.txt",
-      "difficultylevels.txt"
+      "difficultylevels.txt",
+      "treasureclassex.txt",
+      "itemratio.txt",
+      "monstats.txt",
+      "superuniques.txt",
+      "levels.txt"
     ],
     "strings": [
       "item-gems.json",
@@ -31,7 +36,10 @@
       "item-nameaffixes.json",
       "item-runes.json",
       "item-modifiers.json",
-      "skills.json"
+      "skills.json",
+      "levels.json",
+      "npcs.json",
+      "monsters.json"
     ]
   },
   "counts": {
@@ -52,6 +60,8 @@
     "sunderCharms": 6,
     "gamble": 121,
     "itemImages": 283,
+    "dropMonsters": 60,
+    "treasureClasses": 349,
     "strings": 5668
   },
   "warnings": [

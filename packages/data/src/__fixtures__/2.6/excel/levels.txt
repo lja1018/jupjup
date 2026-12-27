@@ -1,0 +1,4 @@
+Name	Id	Act	MonLvlEx	MonLvlEx(N)	MonLvlEx(H)	LevelName
+a	3	0	2	41	68	Cold Plains
+b	37	0	12	43	73	Catacombs
+c	102	2	25	55	83	Durance

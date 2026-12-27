@@ -1,0 +1,4 @@
+Id	NameStr	boss	Level	Level(N)	Level(H)	TreasureClass	TreasureClass(N)	TreasureClass(H)	TreasureClassQuest	TreasureClassQuest(N)	TreasureClassQuest(H)
+mephisto	Mephisto	1	26	59	87	Meph	Meph	Meph	Mephq	Mephq	Mephq
+andariel	Andariel	1	12	49	75	Mephq	Mephq	Mephq	Mephq	Mephq	Mephq
+fallenshaman1	x		2	40	70						

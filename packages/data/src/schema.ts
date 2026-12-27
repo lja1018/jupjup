@@ -47,6 +47,10 @@ export interface ItemTypeRecord {
   /** Class: 클래스 전용 아이템 타입 */
   classCode?: string;
   storePage?: string;
+  /** Rarity: 자동 드롭 표(armo60 등)에서 이 종류의 베이스가 뽑히는 비중 */
+  rarity: number;
+  /** TreasureClass=1: 레벨 3 단위의 자동 드롭 표(weap3, weap6 …)가 있음 */
+  treasureClass?: true;
 }
 
 export type BaseCategory = 'weapon' | 'armor' | 'misc';
@@ -270,6 +274,10 @@ export interface UniqueItemRecord {
   levelReq: number;
   /** spawnable=1 이고 disabled 아님 */
   spawnable: boolean;
+  /** rarity: 같은 베이스의 유니크(세트) 중 이것이 뽑히는 비중 */
+  rarity: number;
+  /** DropConditionCalc: 헬에서만 떨어짐 */
+  hellOnly?: true;
   /** invtransform — 인벤토리 그림에 입히는 색 (colors.txt 코드: cgrn, lblu …) */
   invColor?: string;
   /** 고정 옵션 (min~max 굴림). 세트 부분/전체 보너스 제외 */
@@ -433,6 +441,61 @@ export interface ItemColoringRecord {
   colorOverrides: Record<string, Record<string, ColorTransformRecord>>;
 }
 
+/** 노멀·나이트메어·헬 */
+export type PerDifficulty<T> = [T, T, T];
+
+export interface DropMonsterRecord {
+  /** MonStats Id (보스) 또는 SuperUniques 의 Superunique (영문 내부명, 화면에 쓰지 않는다) */
+  id: string;
+  kind: 'actBoss' | 'boss' | 'superUnique';
+  name: LocalizedString;
+  /** 1~5 */
+  act: number;
+  area: LocalizedString;
+  /** 몬스터 레벨 = 떨어지는 아이템의 ilvl */
+  levels: PerDifficulty<number>;
+  /** 처음 뽑는 드롭 표 (몬스터 레벨에 따라 올라간 결과) */
+  treasureClasses: PerDifficulty<string>;
+  /** 첫 처치(퀘스트) 때의 표. 평소와 같거나 없으면 생략 */
+  questTreasureClasses?: PerDifficulty<string>;
+}
+
+/** TreasureClassEx.txt 의 한 행 */
+export interface TreasureClassRecord {
+  /** 양수 = 이만큼 무작위로 뽑음, 음수 = 앞 칸부터 비중만큼 차례로 (합계 |picks| 개까지) */
+  picks: number;
+  noDrop: number;
+  /** 등급 보정 (1024 = 항상). 하위 표에는 큰 값이 이어진다. 모두 0 이면 생략 */
+  quality?: { unique: number; set: number; rare: number; magic: number };
+  /** [다른 드롭 표 이름 | 베이스 코드 | 자동 드롭 표(armo60), 비중] */
+  items: [code: string, weight: number][];
+}
+
+/** ItemRatio.txt 의 확장판 행. 등급 확률의 기준값 */
+export interface ItemRatioRecord {
+  /** 익셉셔널·엘리트 베이스용 */
+  exceptional: boolean;
+  /** 직업 전용 아이템용 */
+  classSpecific: boolean;
+  unique: RatioRecord;
+  set: RatioRecord;
+  rare: RatioRecord;
+  magic: RatioRecord;
+}
+export interface RatioRecord {
+  base: number;
+  divisor: number;
+  min: number;
+}
+
+/** game/<patch>/drops.json — 보스·슈퍼유니크의 드롭 표 (공포의 영역·전령 제외) */
+export interface DropsRecord {
+  monsters: DropMonsterRecord[];
+  /** 위 몬스터에서 닿는 표만 */
+  treasureClasses: Record<string, TreasureClassRecord>;
+  itemRatio: ItemRatioRecord[];
+}
+
 export interface Dataset {
   meta: DatasetMeta;
   itemTypes: ItemTypeRecord[];
@@ -452,6 +515,7 @@ export interface Dataset {
   sunderCharms: SunderCharmRecord[];
   gamble: GambleRecord;
   itemImages: ItemImagesRecord;
+  drops: DropsRecord;
   strings: StringsRecord;
 }
 
@@ -475,5 +539,6 @@ export const DATASET_FILES = {
   sunderCharms: 'sunder-charms.json',
   gamble: 'gamble.json',
   itemImages: 'item-images.json',
+  drops: 'drops.json',
   strings: 'strings.json',
 } as const satisfies Record<keyof Dataset, string>;
