@@ -22,10 +22,30 @@ it('같은 글자는 윤곽선을 한 번만 넣고, 글꼴 파일은 넣지 않
 
 it('긴 줄은 나누고, 넓은 표는 폭에 맞춰 줄인다', () => {
   expect(heightOf({ blocks: [line('공속이 빠른 그레이터 탤런 / 루닉 탤런 류 선호 그레이터 탤런이 더 선호')] })).toBeGreaterThan(heightOf({ blocks: [line('짧은 줄')] }));
-  const rows = [Array.from({ length: 8 }, () => ({ text: '번개 파수기 3+', tone: 'required' as const }))];
+  const rows = [Array.from({ length: 4 }, () => ({ text: '번개 파수기 3+', tone: 'required' as const }))];
   const wide = cardSvg(font, { blocks: [{ kind: 'table', rows }] }, 432);
   expect(wide.width).toBe(432);
   expect(Number(/viewBox='0 0 ([\d.]+)/.exec(wide.svg)![1])).toBeGreaterThan(432);
+});
+
+it('줄여서 글자가 너무 작아지는 표는 칸 단위로 줄을 바꾸고, 내용은 그대로', () => {
+  const cells = (n: number, text = '번개 파수기 3↑') => Array.from({ length: n }, () => ({ text, tone: 'required' as const }));
+  const table = (rows: CardLine[][], head?: string[]) => cardSvg(font, { blocks: [{ kind: 'table', rows, ...(head ? { head } : {}) }] }, 432);
+  const chars = (svg: string) => svg.match(/<use /g)!.length;
+  const orb = table([[{ text: '냉기 *', tone: 'text' }, ...cells(7)]]);
+  expect(orb.textSize).toBe(16);
+  expect(orb.svg).toContain("viewBox='0 0 432 ");
+  // 칸(조건)은 쪼개지 않는다: 첫 칸 + 조건 7개 = 글자 묶음 8개
+  expect(orb.svg.match(/<g /g)).toHaveLength(8);
+  expect(chars(orb.svg)).toBe(3 + 7 * 7);
+  // 칸 제목이 있는 표는 열을 지키고 칸 안에서 나눈다. 수치는 앞말에 붙는다
+  const dense = table([cells(5, '아주 긴 이름의 번개 파수기 기술 3↑')], ['가', '나', '다', '라', '마']);
+  expect(dense.textSize).toBeGreaterThanOrEqual(12.6);
+  expect(new Set([...dense.svg.matchAll(/<g transform='translate\(([\d.]+),/g)].map((m) => m[1])).size).toBe(5);
+  // 화면을 넘을 만큼 길면 글자를 더 줄이되 70% 까지만
+  const long = table(Array.from({ length: 12 }, () => cells(8)));
+  expect(long.height).toBeGreaterThan(VISIBLE_HEIGHT);
+  expect(long.textSize).toBeGreaterThanOrEqual(12.6);
 });
 
 it('고르는 묶음의 조합은 하나에 한 줄씩, 길면 상자 안에서 나눈다', () => {

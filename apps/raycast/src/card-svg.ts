@@ -27,10 +27,12 @@ const NORMAL: TextSize = { size: 18, line: 24, note: { size: 16, line: 23 }, sma
 /** NORMAL 로 그려서 화면을 넘는 카드만 이 크기로 — 내용은 빼지 않는다 (사용자 2026-12-25, 시안 1안) */
 const COMPACT: TextSize = { size: 16, line: 20, note: { size: 15, line: 19 }, small: { size: 15, line: 18 }, gap: 8 };
 const HINT_SIZE = 16;
+/** 넓은 표를 폭에 맞춰 줄인 글자가 이보다 작으면 표 안에서 줄을 바꾼다. 화면에 다 보이면 글자 16, 넘치면 이 크기까지 줄인다 */
+const MIN_TABLE_SIZE = NORMAL.size * 0.7;
 const SPACING = 0.3;
 /** 상자 안 여백. 글자가 위로 떠 보여서 위를 더 크게 */
 const PAD = { x: 18, top: 11, bottom: 9 };
-const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있는 큰 표 (폭이 모자라 줄여 그리므로 덜 줄게) */ dense: 14 };
+const TABLE = { top: 6, bottom: 10, useGap: 26, gap: 20, /** 칸 제목이 있는 큰 표 (폭이 모자라 줄여 그리므로 덜 줄게) */ dense: 14, /** 줄을 바꾼 표의 줄 사이 (어디까지 한 줄인지 보이게) */ rowGap: 5 };
 const FOOTER = { top: 5, bottom: 2 };
 /** 아이템 그림 위아래 여백, beside = 오른쪽 이름과의 사이 */
 const IMAGE = { top: 3, bottom: 8, beside: 14 };
@@ -88,20 +90,27 @@ export interface CardImage {
   svg: string;
   width: number;
   height: number;
+  /** 그려진 본문 글자 크기 (전체를 줄였으면 줄인 뒤) */
+  textSize: number;
 }
 
 /**
  * 카드 그림. 화면(VISIBLE_HEIGHT)을 넘으면 작은 글자로 다시 그린다
- * @param width 이미지 폭. 상자는 그 안에서 가운데, 긴 줄은 이 폭에 맞춰 나누고 표가 더 넓으면 전체를 줄인다
+ * @param width 이미지 폭. 상자는 그 안에서 가운데, 긴 줄은 이 폭에 맞춰 나누고 표가 더 넓으면 전체를 줄인다 (글자가 MIN_TABLE_SIZE 보다 작아지면 표도 줄을 바꾼다)
  * @param imageUri 그림 → data URI (색을 입혀서). 없으면 그림 없이 그린다
  * @param hint 상자 아래 안내 줄 (플러그인마다 조작이 달라서 밖에서 정한다)
  */
 export function cardSvg(font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined): CardImage {
-  const image = drawCard(NORMAL, font, card, width, hint, imageUri);
-  return image.height > VISIBLE_HEIGHT ? drawCard(COMPACT, font, card, width, hint, imageUri) : image;
+  const draw = (text: TextSize, tableSize?: number) => drawCard(text, font, card, width, hint, imageUri, tableSize);
+  const normal = draw(NORMAL);
+  const image = normal.height > VISIBLE_HEIGHT ? draw(COMPACT) : normal;
+  if (image.textSize >= MIN_TABLE_SIZE) return image;
+  const wrapped = draw(COMPACT, COMPACT.size);
+  return wrapped.height > VISIBLE_HEIGHT ? draw(COMPACT, MIN_TABLE_SIZE) : wrapped;
 }
 
-function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined): CardImage {
+/** @param tableSize 있으면 표의 줄을 바꿔 글자가 이 크기보다 작아지지 않게 */
+function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: Font, card: Card, width: number, hint?: string, imageUri?: (image: ItemImage) => string | undefined, tableSize?: number): CardImage {
   const upem = font.unitsPerEm;
   const ascent = font.ascender;
   const descent = font.descender;
@@ -168,13 +177,82 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     return out;
   };
 
-  // 표 폭 먼저: 표는 줄을 나누지 않고, 넘치면 전체를 줄인다
+  /** 표의 칸 → 폭에 맞춰 나눈 줄들. 수치·"+"·"*" 는 앞말과 떨어지지 않고, 낱말은 쪼개지 않는다 */
+  const cellLines = (text: string, max: number): string[] => {
+    if (widthOf(text) <= max) return [text];
+    return text
+      .replace(/ (?=[\d(+*/-])/g, '\u00a0')
+      .split(' ')
+      .reduce<string[]>((out, word) => {
+        const last = out.at(-1);
+        return last !== undefined && widthOf(`${last} ${word}`.replaceAll('\u00a0', ' ')) <= max ? [...out.slice(0, -1), `${last} ${word}`] : [...out, word];
+      }, [])
+      .map((x) => x.replaceAll('\u00a0', ' '));
+  };
+  /** 열 폭의 합이 max 를 넘으면 줄 수가 가장 적게 느는 열부터 한 단계씩 좁힌다. 더 좁힐 수 없으면 그대로 (전체를 줄여 그린다) */
+  const fitColumns = (rows: CardLine[][], cols: number[], max: number): number[] => {
+    const sum = (ws: number[]) => ws.reduce((a, w) => a + w, 0);
+    const linesAt = (ws: number[]) => sum(rows.map((r) => Math.max(1, ...r.map((c, i) => cellLines(c.text, ws[i]!).length))));
+    let now = cols;
+    while (sum(now) > max) {
+      const options = now.flatMap((w, i) => {
+        const narrower = Math.max(0, ...rows.flatMap((r) => cellLines(r[i]?.text ?? '', w - 0.01)).map((x) => widthOf(x)));
+        if (narrower >= w) return [];
+        const next = now.map((x, j) => (j === i ? narrower : x));
+        return [{ next, lines: linesAt(next), saved: w - narrower }];
+      });
+      if (!options.length) break;
+      now = options.reduce((a, b) => (b.lines < a.lines || (b.lines === a.lines && b.saved > a.saved) ? b : a)).next;
+    }
+    return now;
+  };
+
+  // 표 폭 먼저: 줄을 바꾸지 않으면 넘치는 만큼 전체를 줄인다
+  const maxTable = tableSize ? (width * SIZE) / tableSize - 2 * PAD.x - 2 : Infinity;
   const tables = card.blocks.flatMap((b) => {
     if (b.kind !== 'table') return [];
-    const rows = [...(b.head ? [b.head.map((text) => ({ text, tone: 'hint' as const }))] : []), ...b.rows];
-    const cols = Array.from({ length: Math.max(...rows.map((r) => r.length)) }, (_, i) => Math.max(0, ...rows.map((r) => widthOf(r[i]?.text ?? ''))));
-    const starts = cols.map((_, i) => cols.slice(0, i).reduce((x, w, j) => x + w + (b.head ? TABLE.dense : j ? TABLE.gap : TABLE.useGap), 0));
-    return [{ block: b, rows, starts, width: starts.at(-1)! + cols.at(-1)! }];
+    const rows: CardLine[][] = [...(b.head ? [b.head.map((text) => ({ text, tone: 'hint' as const }))] : []), ...b.rows];
+    const natural = Array.from({ length: Math.max(...rows.map((r) => r.length)) }, (_, i) => Math.max(0, ...rows.map((r) => widthOf(r[i]?.text ?? ''))));
+    const gaps = natural.map((_, j) => (j === natural.length - 1 ? 0 : b.head ? TABLE.dense : j ? TABLE.gap : TABLE.useGap));
+    const gapSum = gaps.reduce((a, g) => a + g, 0);
+    const total = (ws: number[]) => ws.reduce((a, w) => a + w, gapSum);
+    /** 줄마다 조각들: x = 표 왼쪽에서, line = 그 줄 안에서 몇 번째 줄 */
+    let cells: { text: string; tone: CardTone; x: number; line: number }[][];
+    let tableWidth: number;
+    if (total(natural) > maxTable && !b.head && natural.length > 2) {
+      // 칸 제목이 없는 표(용도 | 조건 …): 첫 칸(반을 넘으면 나눔) 뒤의 조건들을 칸 단위로 이어 쓰고 넘치면 다음 줄로
+      const half = maxTable / 2;
+      const firstLines = rows.map(([first]) => cellLines(first?.text ?? '', natural[0]! > half ? half : natural[0]!));
+      const left = Math.max(...firstLines.flat().map((x) => widthOf(x))) + gaps[0]!;
+      const max = Math.max(maxTable - left, 0);
+      cells = rows.map(([first, ...rest], i) => {
+        let [x, line] = [0, 0];
+        const flow = rest.filter((c) => c.text).flatMap((c) => {
+          if (x && x + widthOf(c.text) > max) [x, line] = [0, line + 1];
+          return cellLines(c.text, max).map((text, k) => {
+            if (k) [x, line] = [0, line + 1];
+            const at = { text, tone: c.tone, x: left + x, line };
+            x += widthOf(text) + TABLE.gap;
+            return at;
+          });
+        });
+        return [...firstLines[i]!.map((text, line) => ({ text, tone: first?.tone ?? 'text', x: 0, line })), ...flow];
+      });
+      tableWidth = Math.max(...cells.flat().map((c) => c.x + widthOf(c.text)));
+    } else {
+      const cols = fitColumns(rows, natural, maxTable - gapSum);
+      const starts = cols.map((_, i) => cols.slice(0, i).reduce((x, w, j) => x + w + gaps[j]!, 0));
+      cells = rows.map((r) => r.flatMap((c, i) => cellLines(c.text, cols[i]!).map((text, line) => ({ text, tone: c.tone, x: starts[i]!, line }))));
+      tableWidth = total(cols);
+    }
+    const rowGap = cells.some((r) => r.some((c) => c.line)) ? TABLE.rowGap : 0;
+    let height = 0;
+    const placed = cells.flatMap((r, i) => {
+      const top = height + (i ? rowGap : 0);
+      height = top + (Math.max(0, ...r.map((c) => c.line)) + 1) * LINE;
+      return r.map((c) => ({ ...c, top: top + c.line * LINE }));
+    });
+    return [{ block: b, cells: placed, height, width: tableWidth }];
   });
   const tableWidth = Math.max(0, ...tables.map((x) => x.width));
   const room = Math.max(width - 2 * PAD.x - 2, tableWidth);
@@ -263,7 +341,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
       const table = tables.find((x) => x.block === b)!;
       y += TABLE.top;
       tablesAt.push({ table, top: y });
-      y += table.rows.length * LINE + TABLE.bottom;
+      y += table.height + TABLE.bottom;
     }
   }
   y += PAD.bottom;
@@ -333,7 +411,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   for (const p of placed) body.push(draw(p.text, p.left === undefined ? (canvas - widthOf(p.text, p.size)) / 2 : canvas / 2 + p.left, p.top, p.colors ?? COLOR[p.tone], p.size, p.line));
   for (const { table, top } of tablesAt) {
     const x0 = (canvas - table.width) / 2;
-    table.rows.forEach((r, i) => r.forEach((c, j) => c.text && body.push(draw(c.text, x0 + table.starts[j]!, top + i * LINE, COLOR[c.tone]))));
+for (const c of table.cells) if (c.text) body.push(draw(c.text, x0 + c.x, top + c.top, COLOR[c.tone]));
   }
   for (const n of notesAt) {
     const x = left + 1 + PAD.x;
@@ -351,7 +429,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     ...body,
     '</svg>',
   ].join('');
-  return { svg, width, height: round(height * scale) };
+  return { svg, width, height: round(height * scale), textSize: SIZE * scale };
 }
 
 /** 마크다운 이미지 주소로 쓸 수 있게: 공백·괄호·꺾쇠 등만 바꿔서 base64 보다 작다 */

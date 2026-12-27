@@ -42,6 +42,20 @@ const star = (popular?: boolean) => (popular ? '★ ' : '');
 export const noteKey = (text: string) => text.replace(/\s+/g, '').replace(/\.$/, '');
 /** 같은 문장은 처음 것만 */
 export const uniqueNotes = (texts: string[]) => texts.filter((x, i) => texts.findIndex((y) => noteKey(y) === noteKey(x)) === i);
+/** 이름만 다르고 내용이 같은 문장은 한 줄로: "파뎀: 인정" + "콜뎀: 인정" → "파뎀·콜뎀: 인정" (첫 문장 자리에) */
+export function joinLabels(texts: string[]): string[] {
+  const parsed = texts.map((text) => ({ text, label: /^([^:]+): (.+)$/.exec(text) }));
+  const bodyOf = (x: (typeof parsed)[number]) => x.label && noteKey(x.label[2]!);
+  return parsed.flatMap((x, i) => {
+    if (!x.label) return [x.text];
+    const same = parsed.filter((y) => bodyOf(y) === bodyOf(x));
+    if (same.length === 1) return [x.text];
+    if (parsed.indexOf(same[0]!) !== i) return [];
+    const labels = [...new Set(same.map((y) => y.label![1]!))];
+    // 이름 자체가 목록·조합("흐리기 3↑ + 2소켓")이면 어디까지가 한 이름인지 보이게 쉼표로
+    return [`${labels.join(labels.some((l) => /[·,+]/.test(l)) ? ', ' : '·')}: ${x.label[2]}`];
+  });
+}
 /** 카드 전체 메모(종류 공통)에 이미 있는 문장은 규칙·옵션 메모에서 뺀다 */
 export const withoutShown = <T extends { text: string }>(notes: T[], shown: string[]): T[] => {
   const keys = new Set(shown.map(noteKey));
@@ -71,8 +85,11 @@ export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 
     if (has(text)) continue;
     // 고를 수 있는 옵션 전부에 해당하는 메모면 어느 옵션인지 적지 않는다
     const all = !rooted && ofs.length >= extras.length;
+    // 몇 개만 빼고 모두 해당하면 빠지는 쪽을 뒤에 적는다 — '내회 외 12종: …' 은 무엇이 빠지는지 알 수 없고 줄마다 같은 말로 보인다 (사용자 2026-12-27)
+    const except = rooted || ofs.length <= 3 ? [] : extras.map((g) => withoutColorNote(g.map((c) => c.text).join(' + '))).filter((x) => !ofs.includes(x));
+    const few = except.length > 0 && except.length <= 3 && except.length === extras.length - ofs.length;
     const owner = ofs.length > 3 ? `${ofs[0]} 외 ${ofs.length - 1}종` : ofs.join(', ');
-    out.push(all ? text : `${owner}: ${text}`);
+    out.push(all ? text : few ? `${text} (${except.join('·')} 제외)` : `${owner}: ${text}`);
   }
   return [...out, ...[...combos].map(([of, texts]) => `${of}: ${texts.join(' / ')}`)];
 }
@@ -205,7 +222,7 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
   return { ...choiceBlock(items), ...(groups.size ? { groups: [...groups.values()] } : {}) };
 }
 
-const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items }] : []);
+const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items: joinLabels(items) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));

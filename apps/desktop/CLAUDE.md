@@ -9,7 +9,7 @@
   - `ErrorBoundary.tsx` = 그리다 오류가 나면 안내와 다시 시도 (주소의 검색어·탭을 지우고 처음부터)
   - `store/` = 개발은 개발 서버·빌드는 번들된 규칙
   - `update/` = 업데이트 구현·알림 줄
-  - `keyboard.ts` = 검색창 밖에서도 방향키 이동 (↑↓ 만: 감정 = 이름표·빈 화면 최근 검색, 다른 화면 = useArrowFocus)
+  - `keyboard.ts` = 검색창 밖에서도 방향키 이동 (↑↓ 만: 감정 = 이름표·빈 화면 최근 검색, 다른 화면 = useArrowFocus) · Esc = 감정 검색어를 지우고 검색창으로 (한글 조합·열린 설정·펼친 고르기 상자가 먼저)
   - `Copyable.tsx` = 눌러서 이름 복사 (마우스 클릭, 키보드는 Tab → Enter·Space). Tab 은 고른 이름표 하나만 거쳐 카드로 간다
   - `url-state.ts` = 주소의 ?q=검색어&tab=탭 (replaceState)
   - 테스트는 브라우저 흉내 없이: 순수 함수는 필요한 전역만 `vi.stubGlobal`, 화면은 `react-dom/server`

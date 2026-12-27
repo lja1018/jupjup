@@ -1,15 +1,15 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import { typeLabel, type TypeNote } from '@jupjup/core';
+import { typeLabel, type DisplayMode, type TypeNote } from '@jupjup/core';
 import { expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteLines, noteOutline } from './appraise-screen';
-import { noteKey } from './item-card';
+import { joinLabels, noteKey } from './item-card';
 import type { Card, ResultItem } from './layout';
 
 const catalog = bundledCatalog();
 const typeNotes = notes as TypeNote[];
-const screen = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: typeNotes, mode: 'ko' });
+const screen = (query: string, mode: DisplayMode = 'ko') => appraiseScreen(catalog, { query, rules: userRules, notes: typeNotes, mode });
 const memo = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
 const detailMemo = (x: ResultItem) =>
   x.detail.filter((s) => s.role === 'notes').flatMap((s) => s.rows).flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((c) => c.text)]);
@@ -55,4 +55,18 @@ it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메�
 it('조합 이름이 붙은 메모는 전체 메모에 없으면 남는다', () => {
   const buff = screen('매직 클러').groups[0]!.items.find((x) => x.title === '버프 클러')!;
   expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 2솟이면 독깎 주얼작으로 맹독 데미지 극대화/));
+});
+
+it('이름만 다르고 내용이 같은 문장은 이름을 이어 한 줄로 (노멀 클로)', () => {
+  const lines = screen('노멀 클로').groups.flatMap((g) => g.items).flatMap((x) => memo(x.card!)).filter((m) => /(번개 파수기|무기 막기).*: 1티어/.test(m));
+  expect(lines.length).toBeGreaterThan(0);
+  expect(new Set(lines)).toEqual(new Set(['번개 파수기·무기 막기: 1티어']));
+  expect(joinLabels(['가: 인정', '문장', '나: 다름', '다: 인정.', '인정'])).toEqual(['가·다: 인정', '문장', '나: 다름', '인정']);
+  expect(joinLabels(['가 + 나: 인정', '다: 인정'])).toEqual(['가 + 나, 다: 인정']);
+});
+
+it.each(['ko', 'both'] as const)('색이 바뀌어 룩용이라는 말은 카드에 한 번만 (함성검, %s)', (mode) => {
+  const items = screen('매직 검', mode).groups[0]!.items.filter((x) => memo(x.card!).some((m) => /색/.test(m)));
+  expect(items).toHaveLength(1);
+  expect(memo(items[0]!.card!)).toEqual(['에테: 선호', '아이템 색깔이 바뀌어 룩용 (내회 제외)']);
 });

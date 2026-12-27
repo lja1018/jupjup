@@ -200,7 +200,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
       ? // 게임 툴팁처럼 제목 없이 바로 옵션
         [{ role: 'fixed' as const, look: 'tooltip' as const, rows: merged?.rows ?? fixedSection(only).rows }, ...setBonusSections(only)]
       : uniques.map((u): Section => ({ ...fixedSection(u), title: t(u.name, mode), note: [defenseHead(g, u, [], true).defense?.text, `Lv${u.levelReq}`].filter(Boolean).join(' · ') }));
-    const cardSource: CardSource = { ...source, core: ownCore, extras: ownExtras, ...(mode === 'both' && !merged && picksOne(source) ? { extras: koreanOnly(source, fs).extras } : {}) };
+    const cardSource: CardSource = { ...source, core: ownCore, extras: ownExtras, ...(mode === 'both' && !merged && picksOne(source) ? (({ extras, notes }) => ({ extras, notes }))(koreanOnly(source, fs)) : {}) };
     const item: ResultItem = {
       key: (f.root ?? f.variants[0]!).rule.id,
       title: use ?? listText,

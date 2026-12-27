@@ -2,11 +2,12 @@ import type { DisplayMode, Rule } from '@jupjup/core';
 import { DEFENSE_TEXT, DROP_TEXT, FCR_TEXT, FONT_NOTICE, GAMBLE_TEXT, IMAGE_NOTICE, LANGUAGE_OPTIONS, LANGUAGE_SETTING, LOOT_FILTER_TEXT, NARROW_SETTING, type NarrowBy, parseDisplayMode, parseNarrowBy, parseTraderieFilter, TRADERIE_SETTINGS, type TraderieFilter, versionText } from '@jupjup/ui-core';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { version } from '../../../package.json';
 import { catalog } from './data';
 import { CopyNotice } from './Copyable';
 import { HoldLanguageButton } from './HoldLanguageButton';
+import { isEscape, isOpenSelect } from './keyboard';
 import { ruleStore } from './store';
 import { readUrlParam, writeUrlParam } from './url-state';
 import { UpdateBanner, UpdateCheckButton, useUpdate } from './update/update';
@@ -44,11 +45,10 @@ const MODE_KEY = 'jupjup.displayMode';
 
 function loadMode(): DisplayMode {
   try {
-    return parseDisplayMode(localStorage.getItem(MODE_KEY), 'both');
+    return parseDisplayMode(localStorage.getItem(MODE_KEY));
   } catch {
-    /* 저장소 사용 불가 */
+    return parseDisplayMode(null); // 저장소 사용 불가
   }
-  return 'both';
 }
 
 const TRADERIE_KEY = 'jupjup.traderie';
@@ -142,6 +142,19 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Esc: 설정이 열려 있으면 설정부터 닫는다. 감정 화면의 Esc(검색어 지우기)보다 먼저 받게 capture
+  const settings = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!settings.current?.open || !isEscape(e) || isOpenSelect(document.activeElement)) return;
+      e.preventDefault();
+      settings.current.open = false;
+      settings.current.querySelector('summary')?.focus();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, []);
+
   return (
     <>
       <header className="top">
@@ -157,6 +170,7 @@ export function App() {
         <HoldLanguageButton mode={baseMode} onHold={setHeldMode} />
         {/* 바깥을 누르면(포커스가 나가면) 닫는다. tabIndex: 패널 빈 곳을 눌러도 안 닫히게 */}
         <details
+          ref={settings}
           className="settings"
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
