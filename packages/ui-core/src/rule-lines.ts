@@ -14,9 +14,13 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     const members: ModCondition[][] = [];
     // 같은 접사(또는 같은 접두 + 접미)가 채우는 조건은 한 줄로 ("막기의": 막기 확률 20 / 막기 속도 30 — 원래 붙어 나오는 쌍)
     const byAffix = new Map<string, number>();
+    // 접사가 아닌 고정 옵션(세트·유니크)의 네 저항도 수치가 같으면 "올레 30↑" 한 줄로
+    const isRes = (c: ModCondition) => RES_ALL.includes(c.stat) && !c.sumStats;
+    const res = rule.wanted.filter(isRes);
+    const fixedAllRes = !!rule.target.items && res.length === RES_ALL.length && res.every((c) => c.min === res[0]!.min && c.max === res[0]!.max && c.best === res[0]!.best);
     rule.wanted.forEach((c, i) => {
       const src = check?.assignment?.[i];
-      const key = src?.kind === 'affix' && !src.fixed ? `${src.affix.affix.id}${src.plus ? `+${src.plus.affix.affix.id}` : ''}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : undefined;
+      const key = src?.kind === 'affix' && !src.fixed ? `${src.affix.affix.id}${src.plus ? `+${src.plus.affix.affix.id}` : ''}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : fixedAllRes && isRes(c) ? 'allRes' : undefined;
       const unmet = check?.unmet.includes(i) ?? false;
       const at = key !== undefined ? byAffix.get(key) : undefined;
       if (at !== undefined) members[at]!.push(c);

@@ -396,3 +396,8 @@ describe('기본 방어력', () => {
     expect(defense(card('에테 매직 모너크', 'base:uit:magic', 'en'))).toEqual(['Defense: 199~222 (Ethereal)']);
   });
 });
+
+it('유니크의 네 저항이 같은 수치면 비교표에도 올레 하나로 (뼈불길)', () => {
+  const rows = table(group('유니크 부두 머리', 'type:head:unique').compare!.card).rows.map((r) => r.map((c) => c.text));
+  expect(rows).toContainEqual(['뼈불길', '네크로맨서 기술 3↑', '올레 30↑']);
+});
