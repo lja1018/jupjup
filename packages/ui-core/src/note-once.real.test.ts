@@ -68,5 +68,5 @@ it('이름만 다르고 내용이 같은 문장은 이름을 이어 한 줄로 (
 it('색이 바뀌어 룩용이라는 말은 카드에 한 번만 (함성검)', () => {
   const items = screen('매직 검').groups[0]!.items.filter((x) => memo(x.card!).some((m) => /색/.test(m)));
   expect(items).toHaveLength(1);
-  expect(memo(items[0]!.card!)).toEqual(['내회 외 12종: 에테: 선호', '라흡 외 11종: 아이템 색깔이 바뀌어 룩용']);
+  expect(memo(items[0]!.card!)).toEqual(['에테: 선호 (공속 40 제외)', '아이템 색깔이 바뀌어 룩용 (내회·공속 40 제외)']);
 });

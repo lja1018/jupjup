@@ -85,8 +85,11 @@ export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 
     if (has(text)) continue;
     // 고를 수 있는 옵션 전부에 해당하는 메모면 어느 옵션인지 적지 않는다
     const all = !rooted && ofs.length >= extras.length;
+    // 몇 개만 빼고 모두 해당하면 빠지는 쪽을 뒤에 적는다 — '내회 외 12종: …' 은 무엇이 빠지는지 알 수 없고 줄마다 같은 말로 보인다 (사용자 2026-12-27)
+    const except = rooted || ofs.length <= 3 ? [] : extras.map((g) => withoutColorNote(g.map((c) => c.text).join(' + '))).filter((x) => !ofs.includes(x));
+    const few = except.length > 0 && except.length <= 3 && except.length === extras.length - ofs.length;
     const owner = ofs.length > 3 ? `${ofs[0]} 외 ${ofs.length - 1}종` : ofs.join(', ');
-    out.push(all ? text : `${owner}: ${text}`);
+    out.push(all ? text : few ? `${text} (${except.join('·')} 제외)` : `${owner}: ${text}`);
   }
   return [...out, ...[...combos].map(([of, texts]) => `${of}: ${texts.join(' / ')}`)];
 }
