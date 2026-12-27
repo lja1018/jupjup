@@ -1,4 +1,3 @@
-import type { NotValuableEntry } from './not-valuable';
 import type { TypeNote } from './notes';
 import type { Rule, RuleStore } from './rule';
 import { parseRules } from './schema';
@@ -6,13 +5,11 @@ import { parseRules } from './schema';
 /** 규칙 파일 묶음: packages/rules 기준 상대 경로 ("magic/dagger.json") → JSON 내용 */
 export type RuleFiles = Record<string, unknown>;
 
-/** 릴리스 빌드에 넣는 packages/rules 전체 (규칙 + 부속 파일) */
+/** 릴리스 빌드에 넣는 packages/rules 내용 (규칙 + 공통 설명) */
 export interface RuleBundle {
   rules: RuleFiles;
   /** notes.json */
   notes: TypeNote[];
-  /** not-valuable.json */
-  notValuable: NotValuableEntry[];
 }
 
 /** 규칙 파일들 → 규칙 목록 (경로 순). 형태가 틀린 파일이 있으면 어느 파일인지 적어 던진다 */

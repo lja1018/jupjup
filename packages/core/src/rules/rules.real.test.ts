@@ -4,7 +4,7 @@ import { bundledCatalog } from '../bundled';
 import { ITEM_QUALITIES } from '../catalog/alias-search';
 import { appraise } from '../catalog/appraise';
 import { expandRules } from './expand';
-import type { Rule } from './rule';
+import type { Rule, RuleTarget } from './rule';
 import { groupRulesByFile, ruleFilePath } from './files';
 import { formatRulesJson } from './json-format';
 import { ruleFileContents, ruleFileTexts, storedRules, userRules } from './load-rules.test-helper';
@@ -114,8 +114,9 @@ describe('stat labels & search', () => {
   });
 });
 
+// 앱은 읽지 않고 데이터만 남겨 둔 파일
 describe('packages/rules/not-valuable.json', async () => {
-  const entries = (await import('../../../rules/not-valuable.json')).default as import('./not-valuable').NotValuableEntry[];
+  const entries = (await import('../../../rules/not-valuable.json')).default as { id: string; target: RuleTarget; stat: string; param?: string | number; reason: string }[];
   it('every entry points at a real stat/type and its tab is not also a valued rule', () => {
     const valued = new Set(userRules.flatMap((r) => r.wanted.filter((c) => c.stat === 'item_addskill_tab').map((c) => `${r.target.types}/${c.param}`)));
     for (const e of entries) {
@@ -123,13 +124,6 @@ describe('packages/rules/not-valuable.json', async () => {
       for (const t of e.target.types ?? []) expect(catalog.itemType(t), e.id).toBeDefined();
       expect(valued.has(`${e.target.types}/${e.param}`), e.id).toBe(false);
     }
-  });
-
-  it('matches sorceress lightning +3 on a magic circlet', async () => {
-    const { notValuableFor } = await import('./not-valuable');
-    const hit = notValuableFor(entries, catalog.typeChain('circ'), 'magic', 'item_addskill_tab', 4);
-    expect(hit.map((h) => h.reason).join()).toContain('유니크 다이어뎀');
-    expect(notValuableFor(entries, catalog.typeChain('circ'), 'magic', 'item_addskill_tab', 3)).toEqual([]);
   });
 });
 
