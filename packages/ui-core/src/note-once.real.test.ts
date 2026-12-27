@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import { typeLabel, type TypeNote } from '@jupjup/core';
+import { typeLabel, type DisplayMode, type TypeNote } from '@jupjup/core';
 import { expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -9,7 +9,7 @@ import type { Card, ResultItem } from './layout';
 
 const catalog = bundledCatalog();
 const typeNotes = notes as TypeNote[];
-const screen = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: typeNotes, mode: 'ko' });
+const screen = (query: string, mode: DisplayMode = 'ko') => appraiseScreen(catalog, { query, rules: userRules, notes: typeNotes, mode });
 const memo = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
 const detailMemo = (x: ResultItem) =>
   x.detail.filter((s) => s.role === 'notes').flatMap((s) => s.rows).flatMap((r) => [...noteLines(r.text), ...(r.children ?? []).map((c) => c.text)]);
@@ -65,8 +65,8 @@ it('이름만 다르고 내용이 같은 문장은 이름을 이어 한 줄로 (
   expect(joinLabels(['가 + 나: 인정', '다: 인정'])).toEqual(['가 + 나, 다: 인정']);
 });
 
-it('색이 바뀌어 룩용이라는 말은 카드에 한 번만 (함성검)', () => {
-  const items = screen('매직 검').groups[0]!.items.filter((x) => memo(x.card!).some((m) => /색/.test(m)));
+it.each(['ko', 'both'] as const)('색이 바뀌어 룩용이라는 말은 카드에 한 번만 (함성검, %s)', (mode) => {
+  const items = screen('매직 검', mode).groups[0]!.items.filter((x) => memo(x.card!).some((m) => /색/.test(m)));
   expect(items).toHaveLength(1);
-  expect(memo(items[0]!.card!)).toEqual(['에테: 선호 (공속 40 제외)', '아이템 색깔이 바뀌어 룩용 (내회·공속 40 제외)']);
+  expect(memo(items[0]!.card!)).toEqual(['에테: 선호', '아이템 색깔이 바뀌어 룩용 (내회 제외)']);
 });
