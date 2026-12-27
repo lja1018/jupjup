@@ -15,7 +15,7 @@ import { FavoriteAction, historyList, historyStore } from './history';
 import { LootFilter } from './loot-filter';
 import { LanguageAction, MenuActions, MenuDropdown, type MenuValue, type ViewProps } from './menu';
 import type { Loaded } from './render';
-import { loadSideFiles, ruleStore } from './rule-store';
+import { loadNotes, ruleStore } from './rule-store';
 import { UpdateActions, useUpdate } from './update';
 
 /** 감정 화면 제목과 모든 화면의 동작 패널에 보인다 */
@@ -123,8 +123,8 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const [error, setError] = useState<string>();
 
   useEffect(() => {
-    Promise.all([ruleStore.load(), loadSideFiles()])
-      .then(([rules, side]) => setData({ rules, ...side }))
+    Promise.all([ruleStore.load(), loadNotes()])
+      .then(([rules, notes]) => setData({ rules, notes }))
       .catch((e: unknown) => setError(String(e instanceof Error ? e.message : e)));
   }, []);
 
