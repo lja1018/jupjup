@@ -246,7 +246,10 @@
   {
     "id": "magic-amulet-mf50",
     "target": { "types": ["amul"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "item_magicbonus", "min": 50, "best": 50 }],
+    "wanted": [
+      { "stat": "item_magicbonus", "min": 15, "best": 15 },
+      { "stat": "item_magicbonus", "min": 35, "best": 35 }
+    ],
     "tier": "A",
     "patch": "3.4.95032"
   }
