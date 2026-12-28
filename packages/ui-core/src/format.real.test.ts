@@ -109,8 +109,8 @@ describe('popular and note attribution', () => {
     const g = quickAppraise(catalog, userRules, '매직 반지').groups[0]!;
     const fam = groupHits(g.hits).find((f) => fmt.familyLines(f, 'ko').core.some((c) => c.text.startsWith('패캐')))!;
     const { extras, notes } = fmt.familyLines(fam, 'ko');
-    expect(extras.filter((e) => e.some((l) => l.popular)).map((e) => e.map((l) => l.text).join())).toEqual(['올레 15↑', '마나 120']);
-    expect(notes).toEqual([{ text: '바하무트링', of: '마나 120' }]);
+    expect(extras.filter((e) => e.some((l) => l.popular)).map((e) => e.map((l) => l.text).join())).toEqual(['올레 15', '마나 120']);
+    expect(notes).toEqual([{ text: '패캐 10 + 마나 120: 바하무트링', of: '마나 120' }]);
   });
 });
 

@@ -3,10 +3,10 @@
     "id": "magic-ring-allres15",
     "target": { "types": ["ring"], "qualities": ["magic"] },
     "wanted": [
-      { "stat": "fireresist", "min": 15 },
-      { "stat": "lightresist", "min": 15 },
-      { "stat": "coldresist", "min": 15 },
-      { "stat": "poisonresist", "min": 15 }
+      { "stat": "fireresist", "min": 15, "best": 15 },
+      { "stat": "lightresist", "min": 15, "best": 15 },
+      { "stat": "coldresist", "min": 15, "best": 15 },
+      { "stat": "poisonresist", "min": 15, "best": 15 }
     ],
     "tier": "S",
     "patch": "3.4.95032",
@@ -29,7 +29,13 @@
     "extras": [
       {
         "tier": "S",
-        "any": [{ "wanted": [{ "stat": "maxmana", "min": 120, "best": 120 }], "note": "바하무트링.", "popular": true }]
+        "any": [
+          {
+            "wanted": [{ "stat": "maxmana", "min": 120, "best": 120 }],
+            "note": "패캐 10 + 마나 120: 바하무트링.",
+            "popular": true
+          }
+        ]
       },
       {
         "tier": "A",
@@ -38,7 +44,7 @@
           { "stat": "lightresist", "min": 30, "best": 30 },
           { "stat": "coldresist", "min": 30, "best": 30 },
           { "stat": "poisonresist", "min": 30, "best": 30 },
-          { "stat": "item_magicbonus", "min": 15 }
+          { "stat": "item_magicbonus", "min": 15, "best": 15 }
         ]
       }
     ]
@@ -46,7 +52,7 @@
   {
     "id": "magic-ring-mf40",
     "target": { "types": ["ring"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "item_magicbonus", "min": 40 }],
+    "wanted": [{ "stat": "item_magicbonus", "min": 40, "best": 40 }],
     "tier": "S",
     "popular": true,
     "patch": "3.4.95032"
@@ -63,7 +69,7 @@
         "tier": "A",
         "any": [
           { "stat": "maxmana", "min": 120, "best": 120 },
-          { "wanted": [{ "stat": "tohit", "min": 120, "best": 120 }], "note": "어레+@ 반지는 레이븐 프로스트가 있어 잘 안 쓰임." },
+          { "stat": "tohit", "min": 120, "best": 120 },
           { "stat": "fireresist", "min": 30, "best": 30 },
           { "stat": "lightresist", "min": 30, "best": 30 },
           { "stat": "coldresist", "min": 30, "best": 30 },
@@ -75,7 +81,7 @@
   {
     "id": "magic-ring-mf15",
     "target": { "types": ["ring"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "item_magicbonus", "min": 15 }],
+    "wanted": [{ "stat": "item_magicbonus", "min": 15, "best": 15 }],
     "tier": "A",
     "patch": "3.4.95032",
     "extrasOnly": true,
@@ -95,7 +101,6 @@
     "target": { "types": ["ring"], "qualities": ["magic"] },
     "wanted": [{ "stat": "tohit", "min": 120, "best": 120 }],
     "tier": "A",
-    "note": "어레+@ 반지는 레이븐 프로스트가 있어 잘 안 쓰임.",
     "patch": "3.4.95032",
     "extrasOnly": true,
     "extras": [
