@@ -29,7 +29,7 @@ describe('매직 써클릿 (사용자 2026-12-28)', () => {
   });
   it('3소켓은 접미 11개 중 하나, 두 소켓까지인 코로니트에는 없다', () => {
     const card = items('매직 써클릿').at(-1)!.card!;
-    expect(slotTexts(card)[1]!.join('   ').replace(/ \[[^\]]+\]/g, '')).toBe('접미 1개   달려 30   피 100   매찬 35   중감 75   민 30   힘 30   맥뎀 12   민뎀 13   뎀감 25   패캐 20   삥 80');
+    expect(slotTexts(card)[1]!.join('   ').replace(/ \[[^\]]+\]/g, '')).toBe('접미 1개   달려 30   피 100   매찬 35   중감 75   민 30   힘 30   맥뎀 12   민뎀 13   피해 감소 25   패캐 20   삥 80');
     expect(items('매직 코로니트').map((x) => x.title)).toEqual(CLASSES.map(([use]) => use));
   });
   it('직업 이름으로 찾는다', () => {
