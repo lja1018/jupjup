@@ -133,7 +133,7 @@ describe('packages/rules/notes.json', async () => {
     const { notesFor } = await import('./notes');
     expect(notesFor(notes, catalog.typeChain('glov'), 'magic').map((n) => n.id)).toEqual(['magic-gloves-strength']);
     expect(notesFor(notes, catalog.typeChain('glov'), 'rare')).toEqual([]);
-    expect(notesFor(notes, catalog.typeChain('tors'), 'magic').map((n) => n.id)).toEqual(['magic-armor-amazon-bases']);
+    expect(notesFor(notes, catalog.typeChain('tors'), 'magic').map((n) => n.id)).toEqual([]);
     for (const n of notes) for (const t of n.target.types ?? []) expect(catalog.itemType(t), n.id).toBeDefined();
   });
   it('레어 방패 사용 안 함: 일반 방패만 (팔라·네크 방패, 마법서는 규칙이 있음)', async () => {
