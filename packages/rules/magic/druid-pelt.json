@@ -11,6 +11,7 @@
     "tier": "A",
     "use": "엘리드루",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
       {
         "tier": "A",
@@ -40,6 +41,7 @@
     "tier": "A",
     "use": "엘리드루",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
       {
         "tier": "A",
