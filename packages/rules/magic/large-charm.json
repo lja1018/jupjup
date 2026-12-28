@@ -164,5 +164,33 @@
         "any": [{ "stat": "strength", "min": 1, "best": 5 }, { "stat": "dexterity", "min": 1, "best": 5 }]
       }
     ]
+  },
+  {
+    "id": "mcha-light",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "lightmindam", "min": 1, "best": 2 }, { "stat": "lightmaxdam", "min": 1, "best": 128 }],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "mcha-fire-37-60",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "firemindam", "min": 1, "best": 37 }, { "stat": "firemaxdam", "min": 1, "best": 60 }],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "mcha-cold-21-42",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "coldmindam", "min": 1, "best": 21 }, { "stat": "coldmaxdam", "min": 1, "best": 42 }],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "mcha-poison",
+    "target": { "types": ["mcha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "poisonmaxdam", "min": 1, "best": 385 }],
+    "tier": "A",
+    "patch": "3.4.95032"
   }
 ]
