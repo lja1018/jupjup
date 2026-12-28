@@ -7,7 +7,6 @@
       { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
     ],
     "tier": "A",
-    "note": "일반 투창 제외.",
     "patch": "3.4.95032"
   }
 ]
