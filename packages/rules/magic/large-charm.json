@@ -185,12 +185,5 @@
     "wanted": [{ "stat": "coldmindam", "min": 1, "best": 21 }, { "stat": "coldmaxdam", "min": 1, "best": 42 }],
     "tier": "A",
     "patch": "3.4.95032"
-  },
-  {
-    "id": "mcha-poison",
-    "target": { "types": ["mcha"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "poisonmaxdam", "min": 1, "best": 385 }],
-    "tier": "A",
-    "patch": "3.4.95032"
   }
 ]
