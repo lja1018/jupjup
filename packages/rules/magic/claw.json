@@ -78,7 +78,11 @@
   {
     "id": "magic-claw-fools-2os",
     "target": { "types": ["h2h2"], "qualities": ["magic"], "bases": ["9tw", "7tw"] },
-    "wanted": [{ "stat": "item_maxdamage_perlevel", "min": 1 }, { "stat": "item_tohit_perlevel", "min": 1 }],
+    "wanted": [
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_fasterattackrate", "min": 30 }
+    ],
     "sockets": { "min": 2 },
     "tier": "B",
     "use": "상악",
@@ -86,44 +90,14 @@
     "patch": "3.4.95032",
     "extras": [
       {
-        "tier": "S",
-        "any": [
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 1, "param": 273 },
-              { "stat": "item_fasterattackrate", "min": 30 }
-            ]
-          }
-        ]
-      },
-      {
         "tier": "A",
         "any": [
-          { "stat": "item_fasterattackrate", "min": 30 },
           { "stat": "item_singleskill", "min": 1, "param": 273 },
           { "stat": "item_singleskill", "min": 1, "param": 271 },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 1, "param": 271 },
-              { "stat": "item_fasterattackrate", "min": 30 }
-            ]
-          },
           { "stat": "item_singleskill", "min": 1, "param": 263 },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 1, "param": 263 },
-              { "stat": "item_fasterattackrate", "min": 30 }
-            ]
-          },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 1, "param": 279 },
-              { "stat": "item_fasterattackrate", "min": 30 }
-            ]
-          }
+          { "stat": "item_singleskill", "min": 1, "param": 279 }
         ]
-      },
-      { "tier": "B", "any": [{ "stat": "item_singleskill", "min": 1, "param": 279 }] }
+      }
     ]
   },
   {

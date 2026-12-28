@@ -30,6 +30,17 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
     expect(uses('매직 수웨이야')).toEqual(['버프 클러']);
     expect(memo(card('매직 클러', '버프 클러'))).not.toContain(TALONS);
   });
+  it('상악은 공속도 필수, 근접 무기 공통 조합(증뎀 300·풀스옵 + 공속 40)은 클러에 나오지 않는다', () => {
+    const c = card('매직 클러', '상악');
+    expect(slotTexts(c)).toEqual([
+      ['접두 1개', '풀스옵 [바보의]'],
+      ['접미 1개', '공속 30↑ [빠름의, 기민의]'],
+      ['스태프 최대 3개', '- 정신 폭발   번개 파수기   무기 막기   그림자 달인'],
+      ['소켓', '2소켓(L)'],
+    ]);
+    expect(items('매직 클러').map((x) => x.title).sort()).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
+    for (const q of ['매직 수웨이야', '매직 카타르']) expect(items(q).filter((x) => /공속 40/.test(`${x.title} ${x.subtitle}`)), q).toEqual([]);
+  });
   it('앞 문장에 딸린 설명은 "- " 로 (한 단 들여 쓴다)', () => {
     const lines = memo(card('매직 클러', '상악'));
     expect(lines[lines.indexOf('2솟에 우움 작') + 1]).toBe('- 상처 악화 확률과 명중률을 높여 짤딜을 넣는 용도');

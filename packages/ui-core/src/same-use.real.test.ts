@@ -37,7 +37,7 @@ describe('같은 용도는 카드 한 장', () => {
 
   it('매직 클로: 일부 조합의 선호·메모에는 어느 조합인지', () => {
     const g = group('매직 클러', 'type:h2h2:magic', comboRules);
-    expect(g.items).toHaveLength(9);
+    expect(g.items).toHaveLength(8);
     const buff = cardOf(g, '버프 클러');
     expect(combos(buff)).toEqual(['그림자 단련 3 · 흐리기 2↑', '암살자 2 · 흐리기 3']);
     expect(useTexts(buff)).toEqual([['흐리기 3', '선호: 맹독   2소켓(L)']]);

@@ -272,7 +272,9 @@ describe('magic bow ED 300', () => {
 describe('magic melee ED300 + IAS40', () => {
   it('one-handed melee only: ok on 1H types, 2H-only types and 2H bases excluded', () => {
     const r = byId('magic-melee-ed300-ias40');
-    for (const t of ['swor', 'axe', 'knif', 'h2h']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }).ok, t).toBe(true);
+    for (const t of ['swor', 'axe', 'knif']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }).ok, t).toBe(true);
+    // 클러는 제외 (사용자 2026-12-28)
+    for (const t of ['h2h', 'h2h2']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
     // 양손 전용 종류 (미늘창, 아마존 창)
     // (spea 는 하위에 투창이 있어 종류 단위로는 한손 베이스가 존재 → 베이스로 확인)
     for (const t of ['pole', 'aspe']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
