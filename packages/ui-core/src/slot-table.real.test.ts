@@ -90,7 +90,7 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     expect(all).toContain('패캐 20 [마술사의]');
     expect(all).toMatch(/클래스 기술 2(?! \[)/);
     expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 10 [수습생의]']);
-    expect(slotRow(groupsOf('매직 드루 뚜껑')[0]!.items[0]!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
+    expect(slotRow(groupsOf('매직 드루 뚜껑')[0]!.items.find((x) => /회색곰/.test(x.title))!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
   });
 
   it('단일레지: 네 저항이 같은 수치로 모두 있을 때만, 모든 아이템 공통. 영어는 공식 문구 그대로', () => {
