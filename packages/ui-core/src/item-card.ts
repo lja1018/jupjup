@@ -65,7 +65,7 @@ export const withoutShown = <T extends { text: string }>(notes: T[], shown: stri
   return notes.filter((n) => !keys.has(noteKey(n.text)));
 };
 
-/** 메모 앞에 어느 옵션·용도 것인지. 메모에 이미 '이름: 내용' 이 있으면 ':' 를 두 번 쓰지 않고 줄표로 — '해머딘 극딜 — 패캐 10: 매우 비쌈' (사용자 2026-12-28) */
+/** 메모 앞에 어느 옵션·용도 것인지. 메모에 이미 '이름: 내용' 이 있으면 ':' 를 두 번 쓰지 않고 줄표로 — '체라링 — 연쇄 번개 8%: 레벨 무관' (사용자 2026-12-28) */
 const hasLabel = (text: string) => text.includes(': ');
 const ownedNote = (owner: string, text: string) => `${owner}${hasLabel(text) ? ' — ' : ': '}${text}`;
 

@@ -62,7 +62,7 @@ describe('같은 용도는 카드 한 장', () => {
   it("메모 앞에 이름을 붙여도 ':' 가 두 번 나오지 않는다 (사용자 2026-12-28)", () => {
     const all = ['매직 셉터', '매직 클러', '노말 클러', '레어 반지', '레어 뚜껑', '노말 팔라 방패', '레어 팔라 방패', '레어 폴암'].flatMap((query) =>
       appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.flatMap((g) => g.items.flatMap((x) => (x.card ? memo(x.card) : []))));
-    expect(all).toContain('해머딘 극딜 — 패캐 10: 매우 비쌈');
+    expect(all).toContain('체라링 — 연쇄 번개 8%: 레벨 무관');
     expect(all.filter((x) => x.split(': ').length > 2)).toEqual([]);
   });
 
