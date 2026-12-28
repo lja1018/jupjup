@@ -136,11 +136,50 @@ export interface CardGroup {
   items: CardLine[];
 }
 
+/** 필수·선호 표의 옵션 하나 */
+export interface SlotCell extends CardLine {
+  /** 옆에 흰 글자로 쓰는 접사 이름 ("보석공의") — 매직의 접두·접미만. 숨기려면 slot-table 의 withoutAffixNames() */
+  affix?: string;
+}
+/**
+ * 칸 안의 한 줄: 옵션 사이는 기호 없이 간격으로만 (사용자 2026-12-28).
+ * 색 이름이 있으면 색 이름은 왼쪽 열에, 옵션은 오른쪽 열에 — 접사 이름이 있는 옵션은 하나에 한 줄
+ */
+export interface SlotLine {
+  /** 앞에 붙이는 아이템 색 이름 ("Crystal Red") */
+  color?: string;
+  /** 색 이름 앞의 작은 색 견본 (card-style 의 ITEM_COLOR) */
+  swatch?: string;
+  /** 윗줄과 선호 순위가 달라 그 사이를 띄운다 */
+  apart?: true;
+  cells: SlotCell[];
+}
+/** 옵션이 붙는 자리 하나 (접두·접미·스태프·소켓 …) */
+export interface CardSlot {
+  label: string;
+  /** label 대신 쓰는 옵션들, 위아래로 한 줄씩 (부적: 오른쪽 옵션이 같은 접미끼리) */
+  heads?: CardLine[];
+  /** 몇 개까지 붙는지. "1개" = 적힌 것 중 하나 */
+  count?: string;
+  required: SlotLine[];
+  preferred: SlotLine[];
+}
+/** 카드 하나에 함께 쓰는 다른 용도: 이름 → 필요한 옵션 전부 → 선호 */
+export interface CardUse {
+  name: string;
+  required?: CardLine;
+  preferred?: { label: string; cells: CardLine[] };
+}
+
 /** 카드를 위에서 아래로 쌓는 조각 */
 export type CardBlock =
   /** 아이템 그림. 모습이 여러 가지면 나란히 (가운데, 크기는 card-style 의 imageSize()). 파일이 없으면 플러그인은 자리도 두지 않고 건너뛴다 */
   | { kind: 'image'; images: ItemImage[]; /** 에테리얼: 게임처럼 비쳐 보이게 (card-style 의 ETHEREAL_OPACITY) */ ethereal?: true; /** 그림 오른쪽에 왼쪽 맞춤으로 쓰는 이름·정보 줄 (사용자 2026-12-24: 위아래로 쌓으면 옵션이 화면 아래로 밀린다). 그림을 못 그리면 보통 줄로 */ beside?: CardLine[] }
   | { kind: 'line'; line: CardLine }
+  /** 필수·선호 표 (slot-table.ts). 선호가 하나도 없으면 선호 칸을 두지 않는다 */
+  | { kind: 'slots'; rows: CardSlot[]; /** 칸 제목(필수·선호)을 쓰지 않는다 — 부적은 오른쪽이 '이 중 하나' 라 필수가 아니다 (pair-card.ts) */ untitled?: true }
+  /** 위 표에 더해 조건이 더 필요한 용도들 */
+  | { kind: 'uses'; title: string; items: CardUse[] }
   /** 비교표 (첫 칸 = 용도). head = 칸 제목 */
   | { kind: 'table'; head?: string[]; rows: CardLine[][] }
   /** 이어 쓰고 폭에 맞춰 줄을 나누는 목록 (sep 이 없으면 쉼표). 항목 중간에서는 나누지 않는다 */
@@ -151,7 +190,7 @@ export type CardBlock =
   | { kind: 'gap' }
   /** 덜 중요한 정보 (세트 보너스): 선으로 나누고 작은 글자로. 줄마다 이어 쓰는 목록 */
   | { kind: 'small'; rows: { items: CardLine[]; sep?: string }[] }
-  /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로 */
+  /** 참고 메모. 옵션이 먼저 보이게 맨 아래에 선으로 나누고 작은 글자로. "- " 로 시작하면 앞 줄에 딸린 설명이라 한 단 들여 쓴다 (note-lines 의 subNote()) */
   | { kind: 'notes'; items: string[] };
 
 /** 검은 상자 하나 — 비교표, 아이템·룬워드·룬·조합법 카드 (item-card.ts) */

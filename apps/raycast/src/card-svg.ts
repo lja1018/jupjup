@@ -1,5 +1,5 @@
 import type { ItemImage } from '@jupjup/core';
-import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, type Card, type CardLine, type CardTone } from '@jupjup/ui-core';
+import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, SPACED, subNote, type Card, type CardLine, type CardSlot, type CardTone, type CardUse, type SlotCell, type SlotLine } from '@jupjup/ui-core';
 import { parse, Path, type Font } from 'opentype.js';
 
 /**
@@ -38,6 +38,14 @@ const FOOTER = { top: 5, bottom: 2 };
 const IMAGE = { top: 3, bottom: 8, beside: 14 };
 /** 세트 보너스: 선 위아래 여백 */
 const SMALL = { above: 6, top: 4 };
+/** 필수·선호 표와 '다른 용도': gap = 옵션 사이, affix = 접사 이름과의 사이, column = 칸 사이, pad = 줄 위아래 */
+const SLOTS = { top: 6, bottom: 6, gap: 14, affix: 7, column: 14, apart: 0.45, pad: 3, usesTop: 6, useGap: 5 };
+/** 색 이름 앞의 견본: 네모 한 변, 이름과의 사이, 검은색도 보이게 하는 테두리 */
+const SWATCH = { size: 11, gap: 9, border: '#8a8a8a' };
+/** 표의 칸 안에 놓은 글자 하나. swatch = 앞에 그리는 색 견본 */
+type SlotText = { text: string; color: string; x: number; row: number; small?: true; swatch?: string };
+/** 표 안의 선: 카드 테두리보다 흐리게 */
+const SLOT_RULE = '#333333';
 /** '다음 중 하나' 상자: 제목은 위 테두리 가운데에 걸친다. out = 글자 영역보다 바깥으로 나가는 폭 */
 const CHOICE = { margin: 5, title: 22, bottom: 5, out: 8 };
 /** 참고 메모: 옵션보다 작고 흐리게, 왼쪽 맞춤 */
@@ -181,13 +189,16 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   const cellLines = (text: string, max: number): string[] => {
     if (widthOf(text) <= max) return [text];
     return text
-      .replace(/ (?=[\d(+*/-])/g, '\u00a0')
+      .split(SPACED)
+      // 간격으로 띄운 옵션들은 한 줄에 들어가면 옵션 중간에서 나누지 않는다
+      .map((x, _, all) => (all.length > 1 && widthOf(x) <= max ? x.replaceAll(' ', '\u00a0') : x.replace(/ (?=[\d(+*/-])/g, '\u00a0')))
+      .join(SPACED)
       .split(' ')
       .reduce<string[]>((out, word) => {
         const last = out.at(-1);
         return last !== undefined && widthOf(`${last} ${word}`.replaceAll('\u00a0', ' ')) <= max ? [...out.slice(0, -1), `${last} ${word}`] : [...out, word];
       }, [])
-      .map((x) => x.replaceAll('\u00a0', ' '));
+      .map((x) => x.replaceAll('\u00a0', ' ').trimEnd());
   };
   /** 열 폭의 합이 max 를 넘으면 줄 수가 가장 적게 느는 열부터 한 단계씩 좁힌다. 더 좁힐 수 없으면 그대로 (전체를 줄여 그린다) */
   const fitColumns = (rows: CardLine[][], cols: number[], max: number): number[] => {
@@ -266,11 +277,15 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     inner = Math.max(inner, widthOf(text));
     y += LINE;
   };
-  const notesAt: { text: string; first: boolean; top: number }[] = [];
+  const notesAt: { text: string; first: boolean; left: number; top: number }[] = [];
   /** left = 가운데에서 떨어진 거리 */
   const images: { href: string; left: number; top: number; width: number; height: number; opacity?: number }[] = [];
   const rules: number[] = [];
   const choices: { title: string; top: number; bottom: number }[] = [];
+  /** 필수·선호 표의 선 (y, 상자 안쪽 폭) */
+  const slotRules: number[] = [];
+  /** 왼쪽 맞춤 글자: x = 글자 영역의 왼쪽에서 */
+  const texts: { text: string; color: string; x: number; top: number; size: number; line: number; swatch?: string }[] = [];
   const tablesAt: { table: (typeof tables)[number]; top: number }[] = [];
   for (const b of card.blocks) {
     if (b.kind === 'image') {
@@ -322,20 +337,27 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
           y += small.line;
         }
       }
-    } else if (b.kind === 'gap') y += gap;
+    } else if (b.kind === 'slots') slotTable(b.rows, b.untitled);
+    else if (b.kind === 'uses') uses(b.title, b.items);
+    else if (b.kind === 'gap') y += gap;
     else if (b.kind === 'notes') {
       if (y > PAD.top) {
         y += PAD.bottom;
         rules.push(y);
         y += 1 + NOTE.top;
       }
-      const indent = widthOf(NOTE.bullet, note.size);
-      for (const item of b.items)
-        wrap(item.split(' '), room - indent, note.size).forEach((text, i) => {
-          notesAt.push({ text, first: i === 0, top: y });
+      const bullet = widthOf(NOTE.bullet, note.size);
+      for (const item of b.items) {
+        // 앞 줄에 딸린 설명은 글머리표 폭만큼 들여 쓴다
+        const sub = subNote(item);
+        const left = sub ? bullet : 0;
+        const indent = left + bullet;
+        wrap((sub ?? item).split(' '), room - indent, note.size).forEach((text, i) => {
+          notesAt.push({ text, first: i === 0, left, top: y });
           inner = Math.max(inner, indent + widthOf(text, note.size));
           y += note.line;
         });
+      }
       y += NOTE.bottom;
     } else {
       const table = tables.find((x) => x.block === b)!;
@@ -350,6 +372,109 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     placed.push({ text: hint, tone: 'hint', top: y + 1 + FOOTER.top, size: HINT_SIZE });
     inner = Math.max(inner, widthOf(hint, HINT_SIZE));
     y += 1 + FOOTER.top + LINE + FOOTER.bottom;
+  }
+
+  /** 옵션 하나의 폭: 글자 + 접사 이름 */
+  function cellWidth(c: SlotCell): number {
+    return widthOf(c.text) + (c.affix ? SLOTS.affix + widthOf(c.affix, small.size) : 0);
+  }
+  /** 색 이름 열의 폭 (색 이름이 없으면 0) */
+  function colorColumn(lines: SlotLine[]): number {
+    const names = lines.flatMap((l) => (l.color ? [widthOf(l.color, small.size)] : []));
+    return names.length ? SWATCH.size + SWATCH.gap + Math.max(...names) + SLOTS.gap : 0;
+  }
+  /** 칸 하나를 폭에 맞춰 놓는다 (그리지 않고 자리만). 옵션 사이는 간격으로만, 옵션 중간에서는 되도록 나누지 않는다 */
+  function placeLines(lines: SlotLine[], max: number, colorWidth = 0): { items: SlotText[]; rows: number } {
+    const items: SlotText[] = [];
+    let row = 0;
+    for (const l of lines) {
+      // 선호 순위가 바뀌는 자리는 줄 높이의 일부만큼 띄운다
+      if (l.apart) row += SLOTS.apart;
+      // 색 이름은 왼쪽 열, 옵션은 오른쪽 열에 맞춘다
+      const start = l.color ? colorWidth : 0;
+      let x = start;
+      const put = (text: string, color: string, before: number, isSmall?: true) => {
+        const w = widthOf(text, isSmall ? small.size : SIZE);
+        // 색 열이 있는 줄에서 접사 이름이 길면 이름 자리에 맞춰 이어 쓴다
+        const hang = !!l.color && !!isSmall && x > start && x + before + w > max;
+        if (x > start && x + before + w > max && !hang) [x, row] = [start, row + 1];
+        else if (x > start) x += before;
+        const from = hang ? x : start;
+        const parts = x + w > max ? wrap(text.split(' '), max - from, isSmall ? small.size : SIZE) : [text];
+        parts.forEach((part, i) => {
+          if (i) [x, row] = [from, row + 1];
+          items.push({ text: part, color, x, row, ...(isSmall ? { small: true } : {}) });
+          x += widthOf(part, isSmall ? small.size : SIZE);
+        });
+      };
+      if (l.color) items.push({ text: l.color, color: COLOR.text, x: SWATCH.size + SWATCH.gap, row, small: true, ...(l.swatch ? { swatch: l.swatch } : {}) });
+      for (const c of l.cells) {
+        // 이름까지 들어갈 자리가 없으면 옵션부터 다음 줄로
+        if (x > start && ((l.color && c.affix) || x + SLOTS.gap + cellWidth(c) > max)) [x, row] = [start, row + 1];
+        put(c.text, COLOR[c.tone], SLOTS.gap);
+        if (c.affix) put(c.affix, COLOR.text, SLOTS.affix, true);
+      }
+      row++;
+    }
+    return { items, rows: row };
+  }
+  /** 필수·선호 표: 줄 = 붙는 자리, 열 = 필수 / 선호 */
+  function slotTable(rows: CardSlot[], untitled = false) {
+    inner = room;
+    const labelWidth = Math.max(...rows.map((r) => Math.max(widthOf(r.label), ...(r.heads ?? []).map((x) => widthOf(x.text)), widthOf(r.count ?? '', note.size - 2)))) + SLOTS.column;
+    const free = room - labelWidth;
+    const lineWidth = (l: SlotLine) => l.cells.reduce((w, c) => w + cellWidth(c) + SLOTS.gap, (l.color ? colorColumn([l]) : 0) - SLOTS.gap);
+    const cellsOf = (key: 'required' | 'preferred') => rows.flatMap((r) => r[key]);
+    const natural = (key: 'required' | 'preferred', title: string) => Math.max(widthOf(title), ...cellsOf(key).map(lineWidth));
+    const longest = (key: 'required' | 'preferred', title: string) => Math.max(widthOf(title), ...cellsOf(key).flatMap((l) => l.cells.map(cellWidth)));
+    let left = free;
+    const two = cellsOf('preferred').length > 0;
+    if (two) {
+      const both = free - SLOTS.column;
+      const [a, b] = [natural('required', '필수'), natural('preferred', '선호')];
+      const [minA, minB] = [longest('required', '필수'), longest('preferred', '선호')];
+      left = a + b <= both ? a : minA + minB <= both ? Math.min(a, Math.max(minA, Math.min(both - minB, both - Math.min(b, both / 2)))) : Math.min(minA, Math.max(both / 2, both - minB));
+    }
+    const at = labelWidth + left + SLOTS.column;
+    const colors = [colorColumn(cellsOf('required')), colorColumn(cellsOf('preferred'))];
+    y += SLOTS.top;
+    if (!untitled) {
+      texts.push({ text: '필수', color: COLOR.text, x: labelWidth, top: y, size: SIZE, line: LINE }, ...(two ? [{ text: '선호', color: COLOR.text, x: at, top: y, size: SIZE, line: LINE }] : []));
+      y += LINE + SLOTS.pad;
+    }
+    for (const r of rows) {
+      slotRules.push(y);
+      y += 1 + SLOTS.pad;
+      const heads = r.heads?.map((x) => x.text) ?? [r.label];
+      heads.forEach((text, i) => texts.push({ text, color: COLOR.text, x: 0, top: y + i * LINE, size: SIZE, line: LINE }));
+      if (r.count) texts.push({ text: r.count, color: COLOR.preferred, x: 0, top: y + LINE - 2, size: note.size - 2, line: small.line });
+      const cells = [placeLines(r.required, left, colors[0]), placeLines(r.preferred, room - at, colors[1])];
+      cells.forEach(({ items }, i) => items.forEach((c) => texts.push({ text: c.text, color: c.color, x: (i ? at : labelWidth) + c.x, top: y + c.row * LINE, size: c.small ? small.size : SIZE, line: LINE, ...(c.swatch ? { swatch: c.swatch } : {}) })));
+      y += Math.max(r.count ? LINE - 2 + small.line : heads.length * LINE, ...cells.map((c) => c.rows * LINE)) + SLOTS.pad;
+    }
+    y += SLOTS.bottom;
+  }
+  /** 다른 용도: 이름(흰색) → 필요한 옵션 전부(파랑) → 선호(회색) */
+  function uses(title: string, items: CardUse[]) {
+    inner = room;
+    slotRules.push(y);
+    y += 1 + SLOTS.usesTop;
+    const left = (text: string, color: string) => {
+      texts.push({ text, color, x: 0, top: y, size: SIZE, line: LINE });
+      y += LINE;
+    };
+    left(title, COLOR.text);
+    items.forEach((u, i) => {
+      if (i) y += SLOTS.useGap;
+      for (const x of colored({ text: u.name, tone: 'text' }, room)) left(x.text, COLOR.text);
+      if (u.required) for (const x of colored(u.required, room)) left(x.text, COLOR.required);
+      if (u.preferred) {
+        const placed = placeLines([{ cells: [{ text: u.preferred.label, tone: 'text' }, ...u.preferred.cells] }], room);
+        placed.items.forEach((c) => texts.push({ text: c.text, color: c.color, x: c.x, top: y + c.row * LINE, size: SIZE, line: LINE }));
+        y += placed.rows * LINE;
+      }
+    });
+    y += SLOTS.bottom;
   }
 
   /** 한 줄 → 폭에 맞춰 나눈 줄들. " · " 로 이은 정보는 되도록 그 자리에서 나누고, 조각마다 색이 다르면 나눈 글자에 원래 색을 다시 붙인다 */
@@ -409,12 +534,18 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   }
   for (const i of images) body.push(`<image x='${round(canvas / 2 + i.left)}' y='${i.top}' width='${i.width}' height='${i.height}'${i.opacity ? ` opacity='${i.opacity}'` : ''} href='${i.href}'/>`);
   for (const p of placed) body.push(draw(p.text, p.left === undefined ? (canvas - widthOf(p.text, p.size)) / 2 : canvas / 2 + p.left, p.top, p.colors ?? COLOR[p.tone], p.size, p.line));
+  const textLeft = (canvas - inner) / 2;
+  for (const at of slotRules) body.push(`<path d='M${round(textLeft)},${round(at) + 0.5}h${round(inner)}' stroke='${SLOT_RULE}'/>`);
+  for (const t of texts) {
+    if (t.swatch) body.push(`<rect x='${round(textLeft + t.x - SWATCH.gap - SWATCH.size) + 0.5}' y='${round(t.top + (t.line - SWATCH.size) / 2) + 0.5}' width='${SWATCH.size}' height='${SWATCH.size}' fill='${t.swatch}' stroke='${SWATCH.border}'/>`);
+    body.push(draw(t.text, textLeft + t.x, t.top, t.color, t.size, t.line));
+  }
   for (const { table, top } of tablesAt) {
     const x0 = (canvas - table.width) / 2;
 for (const c of table.cells) if (c.text) body.push(draw(c.text, x0 + c.x, top + c.top, COLOR[c.tone]));
   }
   for (const n of notesAt) {
-    const x = left + 1 + PAD.x;
+    const x = left + 1 + PAD.x + n.left;
     if (n.first) body.push(draw(NOTE.bullet, x, n.top, COLOR.hint, note.size, note.line));
     body.push(draw(n.text, x + widthOf(NOTE.bullet, note.size), n.top, COLOR.hint, note.size, note.line));
   }

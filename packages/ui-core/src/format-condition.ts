@@ -3,6 +3,9 @@ import type { StatFormatter } from './format-stats';
 import { COLOR_LABEL, range, t } from './labels';
 import { AT_LEAST, type ConditionValue, type Tooltip } from './tooltip';
 
+/** 한글 카드에서도 이름 + 수치가 아니라 게임 문구 그대로 쓰는 옵션 (사용자 2026-12-28: '피해 감소 25' 가 아니라 정식 명칭 '피해 25 감소') */
+const GAME_PHRASE = new Set(['normal_damage_reduction']);
+
 /** 규칙 조건 하나의 문구: 화면용(은어)·정확한 명칭·게임 문구, 에테·소켓·방어 */
 export function createConditionFormatter(catalog: Catalog, tooltip: Tooltip, { poisonValue }: StatFormatter) {
   /** 게임 문구가 % 인 스탯 (이름에 % 가 없을 때만 값 뒤에 붙임) */
@@ -214,7 +217,10 @@ export function createConditionFormatter(catalog: Catalog, tooltip: Tooltip, { p
       : c.min !== undefined ? `${poisonValue(c.stat, c.min)}${AT_LEAST}`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
-    return `${name}${v ? ` ${v}` : ''}${c.sumMinCount ? ` (${c.sumMinCount}줄${AT_LEAST})` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${colorNote(c, colors)}${tail}${
+    // 이름 뒤에 수치를 붙이지 않고 게임의 정식 문구대로: "피해 25 감소"
+    const official = (lang: 'ko' | 'en') => tooltip.conditionText({ stat: c.stat, value: officialValue(c, short)! }, lang);
+    const phrase = v && !c.sumStats && GAME_PHRASE.has(c.stat) ? t({ ko: official('ko'), en: official('en') }, mode) : undefined;
+    return `${phrase !== undefined ? `${phrase}${perfect && !short ? ' (으뜸)' : ''}` : `${name}${v ? ` ${v}` : ''}`}${c.sumMinCount ? ` (${c.sumMinCount}줄${AT_LEAST})` : ''}${c.chance !== undefined ? ` (${c.chance}%+)` : ''}${colorNote(c, colors)}${tail}${
       c.excludeParams ? ` (${c.excludeParams.map((x) => t(statLabel(catalog, c.stat, x), mode)).join(', ')} 제외)` : ''
     }`.trim();
   }

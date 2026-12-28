@@ -1,7 +1,8 @@
 /**
  * 용어 변환 데이터 (terms.json) — 거래 은어·줄임말 ↔ 정식 명칭.
  * - display: 화면에 보일 짧은 이름 (스탯 → "파레", "스탯/스킬id" → "앰플")
- * - combos: 같은 접사의 묶음 은어 (올레·쌍패·풀스옵)
+ * - combos: 같은 접사의 묶음 은어 (올레·쌍패·풀스옵). values = 수치를 이 기호로 이어 함께 쓴다 ("맥어레 (3/20)", "라뎀 (2-99)")
+ * - choices: 수치가 같은 옵션이 모두 있을 때(하나면 되는 후보·선호) 하나로 쓰는 이름 ("단일레지 30")
  * - types / bases: 아이템 검색 별칭 (종류 코드 / 베이스 코드 → 은어)
  * - uniques / sets: 세트·유니크 아이템 / 세트 이름 검색 별칭 (영문 키 → 은어)
  * - sunders: 파괴참 검색 별칭 (조합 재료인 잠복하는 파괴참의 영문 키 → 은어). "파괴참" 하나로는 6종 전체
@@ -16,7 +17,8 @@ import data from './terms.json';
 
 export interface TermsData {
   display: Record<string, string>;
-  combos: { stats: string[]; label: string; sameValue?: boolean }[];
+  combos: { stats: string[]; label: string; sameValue?: boolean; values?: string }[];
+  choices: { stats: string[]; label: string }[];
   types: Record<string, string[]>;
   bases: Record<string, string[]>;
   runewords: Record<string, string[]>;

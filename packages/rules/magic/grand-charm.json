@@ -26,7 +26,8 @@
           { "stat": "tohit", "min": 1, "best": 132 },
           { "stat": "armorclass", "min": 1, "best": 100 },
           { "stat": "item_addskill_tab", "min": 1, "best": 1 },
-          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }] }
+          { "wanted": [{ "stat": "maxdamage", "min": 1, "best": 10 }, { "stat": "tohit", "min": 1, "best": 76 }] },
+          { "stat": "mindamage", "min": 1, "best": 3 }
         ]
       }
     ]

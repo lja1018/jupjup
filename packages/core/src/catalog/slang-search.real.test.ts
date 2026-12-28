@@ -82,8 +82,10 @@ describe('하나라도·합계·소켓 은어', () => {
     expect(shape('주얼러 모너크')).toEqual(['uit/magic']);
   });
   it('0건으로 두는 은어 (사용자 2026-12-25)', () => {
-    const none = '으뜸 솟 홈 에테 룩용 올스킬 올스탯 뎀감 리듀스 마뎀감 라깎 콜깎 파깎 포깎 슬타 둔화 쏜즈 매흡 소환 변신 저주 무술 해슴딘 곰소서 휠바바';
+    const none = '으뜸 솟 홈 에테 룩용 올스킬 올스탯 리듀스 마뎀감 라깎 콜깎 파깎 포깎 슬타 둔화 쏜즈 매흡 소환 변신 저주 무술 해슴딘 곰소서 휠바바';
     for (const q of none.split(' ')) expect(shape(q), q).toEqual([]);
+    // 뎀감은 목걸이와 써클릿 3소켓 규칙이 생겨 결과가 있다 (사용자 2026-12-28)
+    expect(shape('뎀감').sort()).toEqual(['amul/magic', 'circ/magic']);
   });
 });
 

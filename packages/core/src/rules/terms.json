@@ -42,7 +42,15 @@
   "combos": [
     {"stats": ["fireresist", "lightresist", "coldresist", "poisonresist"], "label": "올레", "sameValue": true},
     {"stats": ["toblock", "item_fasterblockrate"], "label": "쌍패"},
-    {"stats": ["item_maxdamage_perlevel", "item_tohit_perlevel"], "label": "풀스옵"}
+    {"stats": ["item_maxdamage_perlevel", "item_tohit_perlevel"], "label": "풀스옵"},
+    {"stats": ["maxdamage", "tohit"], "label": "맥어레", "values": "/"},
+    {"stats": ["item_maxdamage_percent", "tohit"], "label": "증어레", "values": "/"},
+    {"stats": ["firemindam", "firemaxdam"], "label": "파뎀", "values": "-"},
+    {"stats": ["coldmindam", "coldmaxdam"], "label": "콜뎀", "values": "-"},
+    {"stats": ["lightmindam", "lightmaxdam"], "label": "라뎀", "values": "-"}
+  ],
+  "choices": [
+    {"stats": ["fireresist", "lightresist", "coldresist", "poisonresist"], "label": "단일레지"}
   ],
   "types": {
     "ring": ["링"],
@@ -61,10 +69,11 @@
     "pelt": ["드루 뚜껑", "드루뚜껑", "드루 투구", "드루투구"],
     "phlm": ["바바 뚜껑", "바바뚜껑", "바바 투구", "바바투구"],
     "char": ["참"],
+    "mele": ["근접"],
     "h2h": ["클러"],
     "h2h2": ["클러"],
     "head": ["네크방패", "물병"],
-    "jave": ["자벨", "재벌린"],
+    "jave": ["자벨", "자벨린", "재벌린"],
     "staf": ["스태프"],
     "pole": ["폴암"],
     "spea": ["스피어"],
@@ -246,6 +255,7 @@
   "stats": [
     {"term": "쌍패", "meaning": "'차폐의'(of Deflecting) 접미사 — 막기 20% + 막기 속도 30% (사용자, 2026-12-06)", "stats": [{"stat": "toblock"}, {"stat": "item_fasterblockrate"}]},
     {"term": "쌍패", "meaning": "신발에서는 달려 30 + 패힛 10 (사용자, 2026-12-12)", "stats": [{"stat": "item_fastermovevelocity"}, {"stat": "item_fastergethitrate"}]},
+    {"term": "맥어레", "meaning": "최대 피해 + 명중률 (부적 접두: 맥어레 3/20) (사용자, 2026-12-28)", "stats": [{"stat": "maxdamage"}, {"stat": "tohit"}]},
     {"term": "증어레", "meaning": "피해 증가 + 명중률 (팔라딘 방패 공격 계열 오토 모드, 최상위 기사의: 51~65 / 101~121) (사용자, 2026-12-06)", "stats": [{"stat": "item_maxdamage_percent"}, {"stat": "tohit"}]},
     {"term": "으뜸", "meaning": "옵션 수치 최대치. 거의 으뜸 = 최대치에서 1 정도 빠진 수준 (사용자, 2026-12-06)", "stats": []},
     {"term": "올레", "meaning": "모든 저항 (화염·번개·냉기·독)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},
@@ -454,6 +464,7 @@
     {"term": "본", "meaning": "본참 = 네크 독과 뼈 기술 부적 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 7}], "types": ["char"]},
     {"term": "소환", "meaning": "소환참 = 네크·드루 소환 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 8}], "types": ["char"]},
     {"term": "소환", "meaning": "소환참 = 네크·드루 소환 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 15}], "types": ["char"]},
+    {"term": "극독", "meaning": "극독참 = 독 접두 + 독 접미가 모두 붙은 작은 부적 (독뎀 451)", "stats": [{"stat": "poisonmaxdam", "min": 385}], "types": ["char"]},
     {"term": "독", "meaning": "독참 = 독 피해 부적. 네크 기술 부적은 독뼈참 (사용자, 2026-12-19)", "stats": [{"stat": "poisonmaxdam"}], "types": ["char"]},
     {"term": "변신", "meaning": "변신참 = 드루 변신 기술 부적 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 16}], "types": ["char"]},
     {"term": "번개", "meaning": "번개참 = 소서 번개 기술 부적 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 4}], "types": ["char"]},
@@ -467,7 +478,8 @@
     {"term": "무술", "meaning": "무술참 = 어쌔 무술 기술 부적 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 20}], "types": ["char"]}
   ],
   "uses": {
-    "신뢰": ["신뢰마"]
+    "신뢰": ["신뢰마"],
+    "불드루": ["화염드루"]
   },
-  "builds": ["질딘", "슴딘", "해슴딘", "해머딘", "피스트딘", "햄피딘", "본넥", "독넥", "조폭넥", "라스마", "자벨마", "원소마", "트랩씬", "늑드루", "곰드루", "엘리드루", "불드루", "체라소서", "사신소서", "곰소서", "삥바바", "삥밥", "렘작", "우움작"]
+  "builds": ["질딘", "슴딘", "해슴딘", "해머딘", "피스트딘", "햄피딘", "본넥", "독넥", "조폭넥", "라스마", "자벨마", "원소마", "트랩씬", "늑드루", "곰드루", "엘리드루", "불드루", "체라소서", "사신소서", "곰소서", "삥바바", "삥밥", "렘작", "우움작", "바하무트링"]
 }

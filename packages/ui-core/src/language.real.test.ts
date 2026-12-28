@@ -91,14 +91,14 @@ describe('every user rule in english', () => {
 
 describe('switching keeps the screen structure', () => {
   const screen = (query: string, mode: 'ko' | 'en') => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode });
-  it.each(['매직 모너크', '레어 반지', '매직 반지', '레어 신발', '매직 검', '크래프트 장갑', '상급 에테 콜블', '죽숨', '트랑장', '레어 모너크'])('%s', (query) => {
+  it.each(['매직 모너크', '레어 반지', '매직 장갑', '레어 신발', '매직 검', '크래프트 장갑', '상급 에테 콜블', '죽숨', '트랑장', '레어 모너크'])('%s', (query) => {
     const shape = (mode: 'ko' | 'en') => screen(query, mode).groups.map((g) => [g.key, g.items.map((x) => [x.key, x.detail.map((s) => [s.role, s.rows.map((r) => r.tags?.length)])])]);
     expect(shape('en')).toEqual(shape('ko'));
   });
   it('올레 / 쌍패 become official text; use and notes are not translated', () => {
     const tags = (q: string) => screen(q, 'en').groups.flatMap((g) => g.items.flatMap((x) => x.detail.flatMap((s) => s.rows.flatMap((r) => r.tags?.map((t) => t.text) ?? []))));
     expect(tags('매직 반지').some((x) => x.includes('All Resistances'))).toBe(true);
-    expect(tags('매직 모너크')).toContain('20% Increased Chance of Blocking / +30% Faster Block Rate');
+    expect(tags('매직 모너크')).toContain('20% Increased Chance of Blocking · +30% Faster Block Rate');
     const texts = (mode: 'ko' | 'en') => screen('매직 모너크', mode).groups[0]!.items.flatMap((x) => x.detail.filter((s) => s.role === 'use').flatMap((s) => s.rows.map((r) => r.text)));
     expect(texts('en')).toEqual(texts('ko'));
   });

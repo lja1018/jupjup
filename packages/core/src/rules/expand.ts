@@ -11,6 +11,12 @@ export const extraId = (ruleId: string, group: number, option: number) => `${rul
 /** 펼친 조합이 나온 원래 규칙 id (펼치지 않은 규칙은 자기 id) */
 export const originId = (id: string) => id.replace(/~\d+\.\d+$/, '');
 
+/** 펼친 조합의 선호 순위 (묶음 번호, 1부터). 순위를 보여 주는 규칙(ranked)의 추가 옵션이 아니면 undefined */
+export const extraRank = (rule: Rule): number | undefined => {
+  const group = rule.ranked && /~(\d+)\.\d+$/.exec(rule.id)?.[1];
+  return group ? Number(group) : undefined;
+};
+
 const pick = (...vs: (string | undefined)[]) => {
   const v = vs.find((x) => x !== undefined);
   return v ? v : undefined; // "" = 없음

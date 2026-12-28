@@ -147,26 +147,36 @@ export function splitTypes(catalog: Catalog, items: ItemSearchResult[]): ItemSea
   return [...new Map(out.map((i) => [`${i.kind}:${i.code}`, i])).values()];
 }
 
+const MELEE = 'mele';
+
 /**
  * 규칙이 성립하는 하위 종류를 검색할 수 있는 이름으로 ("방어구" → 투구·갑옷·방패…).
- * 그 종류 자체에는 규칙이 없을 때 "규칙이 없다" 대신 어디에 있는지 알려 주는 용도. 바로 아래 단계의 이름만 (팔라딘 방패가 아니라 방패)
+ * 그 종류 자체에는 규칙이 없을 때 "규칙이 없다" 대신 어디에 있는지 알려 주는 용도. 바로 아래 단계의 이름만 (팔라딘 방패가 아니라 방패).
+ * 근접 무기는 검·도끼 …를 가리지 않고 그 앞에 함께 적는다 (사용자 2026-12-28)
  */
 export function subtypesWithRules(catalog: Catalog, rules: Rule[], typeCode: string, qualities: ItemQuality[] = ITEM_QUALITIES): ItemSearchResult[] {
   const below = (code: string, top: string) => code !== top && catalog.typeChain(code).includes(top);
-  const named = Object.keys(TYPE_LABELS_KO).filter((c) => below(c, typeCode));
+  const named = Object.keys(TYPE_LABELS_KO).filter((c) => c !== MELEE && below(c, typeCode));
   const outer = named.filter((c) => !named.some((o) => below(c, o)));
   const hasHit = (code: string) => qualities.some((quality) => appraise(catalog, rules, { typeCode: code, quality }).rules.some((r) => r.check.ok));
   const within = (top: string) => catalog.data.itemTypes.filter((t) => catalog.typeChain(t.code).includes(top));
-  return outer.filter((c) => within(c).some((t) => hasHit(t.code))).map((code) => ({ kind: 'type', code, label: typeLabel(catalog, code) }));
+  const found = outer.filter((c) => within(c).some((t) => hasHit(t.code)));
+  return [...(below(MELEE, typeCode) && hasHit(MELEE) ? [MELEE] : []), ...found].map((code) => ({ kind: 'type', code, label: typeLabel(catalog, code) }));
 }
 
 /**
  * 이름이 같은 종류(클로 h2h·h2h2)는 등급마다 한 묶음으로 — 같은 제목이 두 번 나오지 않게. 좁은 종류를 남기고 규칙은 합친다.
- * 합쳤으면 true
+ * 좁은 종류에만 규칙이 있는 등급도 등급 순서대로 (매직이 레어 뒤로 밀리지 않게). 넣을 자리를 찾아 넣었으면 true
  */
 export function mergeSameName(catalog: Catalog, groups: QuickGroup[], g: QuickGroup): boolean {
-  const i = groups.findIndex((o) => o.item.kind === 'type' && g.item.kind === 'type' && o.quality === g.quality && !!o.item.label.ko && o.item.label.ko === g.item.label.ko);
-  if (i < 0) return false;
+  const sameName = (o: QuickGroup) => o.item.kind === 'type' && g.item.kind === 'type' && !!o.item.label.ko && o.item.label.ko === g.item.label.ko;
+  const i = groups.findIndex((o) => sameName(o) && o.quality === g.quality);
+  if (i < 0) {
+    const later = groups.findIndex((o) => sameName(o) && ITEM_QUALITIES.indexOf(o.quality) > ITEM_QUALITIES.indexOf(g.quality));
+    if (later < 0) return false;
+    groups.splice(later, 0, g);
+    return true;
+  }
   const old = groups[i]!;
   const [narrow, wide] = catalog.typeChain(g.item.code).includes(old.item.code) ? [g, old] : [old, g];
   const ids = new Set(narrow.hits.map((h) => h.rule.id));
@@ -374,7 +384,9 @@ function searchDirect(catalog: Catalog, rules: Rule[], input: string, opts: { it
   const inType = (g: QuickGroup) => {
     if (g.unique || g.item.kind !== 'base' || !isNamedItem(g.item, query.text)) return false;
     const types = catalog.baseTypes(catalog.base(g.item.code)!);
-    return groups.some((o) => o.item.kind === 'type' && o.quality === g.quality && types.has(o.item.code) && g.hits.every((h) => o.hits.some((x) => x.rule.id === h.rule.id)));
+    // 이름이 같은 종류(클로 h2h·h2h2)는 좁은 쪽 하나로 합쳐져 있어서 이름으로도 본다 ("매직 클러" → 베이스 클러의 빈 묶음 없이)
+    const names = new Set([...types].map((c) => typeLabel(catalog, c).ko).filter(Boolean));
+    return groups.some((o) => o.item.kind === 'type' && o.quality === g.quality && (types.has(o.item.code) || names.has(o.item.label.ko)) && g.hits.every((h) => o.hits.some((x) => x.rule.id === h.rule.id)));
   };
   groups = groups.filter((g) => !inType(g));
   if (query.quality) for (const parent of picked) groups = tidyParts(catalog, rules, groups, parent, query.quality);

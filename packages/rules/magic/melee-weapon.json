@@ -1,13 +1,33 @@
 [
   {
     "id": "magic-melee-ed300-ias40",
-    "target": { "types": ["mele"], "qualities": ["magic"], "oneHanded": true, "excludeTypes": ["thro", "scep"] },
+    "target": { "types": ["mele"], "qualities": ["magic"], "oneHanded": true, "excludeTypes": ["thro", "scep", "h2h"] },
     "wanted": [
       { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
       { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
     ],
+    "sockets": { "min": 2 },
     "tier": "A",
-    "note": "양손 무기 제외 (양손검 포함). 투척 무기(투척 단검·도끼·투창) 제외.",
+    "use": "퀵로로",
+    "note": "감성 아이템. 예시: 미시컬 소드에 로룬 2개(치타 40).",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-melee-ed300-repair-eth",
+    "target": {
+      "types": ["mele"],
+      "qualities": ["magic"],
+      "oneHanded": true,
+      "excludeTypes": ["thro", "scep", "h2h"],
+      "ethereal": true
+    },
+    "wanted": [
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "에테 내회",
     "patch": "3.4.95032"
   },
   {
@@ -16,7 +36,7 @@
       "types": ["mele"],
       "qualities": ["magic"],
       "oneHanded": true,
-      "excludeTypes": ["thro", "scep"],
+      "excludeTypes": ["thro", "scep", "h2h"],
       "baseTiers": ["elite"]
     },
     "wanted": [
@@ -26,7 +46,8 @@
     ],
     "sockets": { "min": 2 },
     "tier": "A",
-    "note": "엘리트 베이스만. 예: 버서커 액스에 베르 2개(강타 40).",
+    "use": "풀스옵",
+    "note": "엘리트 베이스만. 예시: 버서커 액스에 베르 2개(강타 40).",
     "patch": "3.4.95032"
   }
 ]

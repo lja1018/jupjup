@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import { typeLabel, type DisplayMode, type TypeNote } from '@jupjup/core';
 import { expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { comboRules } from './combo-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteLines, noteOutline } from './appraise-screen';
 import { joinLabels, noteKey } from './item-card';
@@ -47,13 +48,13 @@ it('같은 문장은 카드·상세에 한 번만 (전체 규칙)', () => {
 });
 
 it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메모에 있으면 뺀다 (매직 바바 투구)', () => {
-  const items = screen('매직 바바 뚜껑').groups[0]!.items;
+  const items = appraiseScreen(catalog, { query: '매직 바바 뚜껑', rules: comboRules, notes: typeNotes, mode: 'ko' }).groups[0]!.items;
   expect(items.length).toBeGreaterThan(3);
   for (const x of items) expect(memo(x.card!).join('\n').split('슬레이어 가드').length - 1, x.title).toBe(1);
 });
 
 it('조합 이름이 붙은 메모는 전체 메모에 없으면 남는다', () => {
-  const buff = screen('매직 클러').groups[0]!.items.find((x) => x.title === '버프 클러')!;
+  const buff = appraiseScreen(catalog, { query: '매직 클러', rules: comboRules, notes: typeNotes, mode: 'ko' }).groups[0]!.items.find((x) => x.title === '버프 클러')!;
   expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 2솟이면 독깎 주얼작으로 맹독 데미지 극대화/));
 });
 
@@ -68,5 +69,14 @@ it('이름만 다르고 내용이 같은 문장은 이름을 이어 한 줄로 (
 it.each(['ko', 'both'] as const)('색이 바뀌어 룩용이라는 말은 카드에 한 번만 (함성검, %s)', (mode) => {
   const items = screen('매직 검', mode).groups[0]!.items.filter((x) => memo(x.card!).some((m) => /색/.test(m)));
   expect(items).toHaveLength(1);
-  expect(memo(items[0]!.card!)).toEqual(['에테: 선호', '아이템 색깔이 바뀌어 룩용 (내회 제외)']);
+  expect(memo(items[0]!.card!)).toEqual(['색상 변경에 따른 룩용', '에테 선호']);
+});
+
+it('양손 도끼·망치 메모는 양손 베이스를 볼 때만 (사용자 2026-12-28)', () => {
+  const found = (query: string) => JSON.stringify(screen(query, 'ko').groups);
+  const text = (id: string) => (notes as TypeNote[]).find((n) => n.id === id)!.note;
+  expect(text('magic-2h-axe-none')).toBeTruthy();
+  const has = (query: string) => /양손/.test(found(query));
+  for (const q of ['매직 도끼', '매직 망치', '매직 버서커 액스']) expect(has(q), q).toBe(false);
+  expect(has('매직 배틀 액스')).toBe(true);
 });

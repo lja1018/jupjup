@@ -1,6 +1,7 @@
 import {
   baseCanBeEthereal,
   baseImages,
+  conditionSources,
   possibleAffixes,
   requiredAffixColor,
   typeImages,
@@ -14,6 +15,7 @@ import {
 } from '@jupjup/core';
 import type { ItemBaseRecord, UniqueItemRecord } from '@jupjup/data';
 import { copyName, t } from './format';
+import type { ConditionLine } from './condition-line';
 import type { CardHead } from './item-card';
 import type { Section } from './layout';
 import type { ScreenContext } from './screen-context';
@@ -42,6 +44,36 @@ export function createItemParts({ catalog, mode, quick, fmt }: ScreenContext) {
     if (g.quality !== 'magic' || !rule || !find().length) return find();
     const possible = possibleAffixes(catalog, { ...(g.item.kind === 'base' ? { baseCode: g.item.code } : { typeCode: g.item.code }), quality: g.quality });
     return find(requiredAffixColor(possible, rule.wanted));
+  }
+
+  /**
+   * 매직 카드에서 옵션 옆에 쓰는 접사 이름. 다른 등급은 이름이 옵션과 상관없어서 없다.
+   * 으뜸 수치가 정해졌으면 그 수치가 나오는 접사, 아니면 되는 접사 전부 — 셋부터는 범위로 ("준비성의~기민의").
+   * 어느 직업·계열인지 정하지 않은 기술은 이름을 하나로 말할 수 없어 쓰지 않는다
+   */
+  function affixNames(g: QuickGroup): ((c: ConditionLine) => string | undefined) | undefined {
+    if (g.quality !== 'magic') return undefined;
+    const possible = possibleAffixes(catalog, { ...(g.item.kind === 'base' ? { baseCode: g.item.code } : { typeCode: g.item.code }), quality: g.quality });
+    const shown = mode === 'both' ? 'ko' : mode;
+    return ({ alts, slots = [], conditions, via, itemColor }) => {
+      if (alts || !slots.length || !slots.every((s) => s === 'prefix' || s === 'suffix')) return undefined;
+      // 접두 + 접미의 합("날카로운 + 폭행의")과 소켓은 판정이 찾은 이름 그대로
+      if (!conditions || slots.length > 1) return via?.replaceAll(' + ', ', ');
+      if (conditions.some((c) => c.param === undefined && (c.stat === 'item_addclassskills' || c.stat === 'item_addskill_tab'))) return undefined;
+      const lists = conditions.map((c) =>
+        conditionSources(possible, c).flatMap((s) => {
+          if (s.kind !== 'affix' || s.plus || s.affix.affix.kind !== slots[0]) return [];
+          const top = c.best === undefined || (c.max !== undefined ? s.stat.min <= c.best : s.stat.max >= c.best);
+          return top ? [{ affix: s.affix.affix, size: Math.abs(c.max !== undefined ? s.stat.min : s.stat.max), exact: c.best !== undefined && Math.abs(c.max !== undefined ? s.stat.min : s.stat.max) === Math.abs(c.best) }] : [];
+        }),
+      );
+      const all = lists[0]!.filter((x) => lists.every((l) => l.some((y) => y.affix.id === x.affix.id))).sort((a, b) => a.size - b.size || a.affix.level - b.affix.level);
+      // 규칙의 으뜸보다 더 높은 접사(어레 76 → 강철의 132)가 있어도 으뜸이 딱 그 값인 접사로
+      const names = [...new Set((all.some((x) => x.exact) ? all.filter((x) => x.exact) : all).map((x) => t(x.affix.name, shown)))];
+      if (!names.length) return via;
+      // 색이 바뀌는 접사는 줄이지 않고 모두 (사용자 2026-12-28)
+      return names.length > 2 && !itemColor ? `${names[0]}~${names.at(-1)}` : names.join(', ');
+    };
   }
 
   /** 그림을 에테로 보여 줄지: 늘 에테인 유니크, 검색어에 에테를 썼을 때, (세트·유니크가 아니면) 규칙이 에테를 요구할 때. 에테가 될 수 없는 것(반지, 파괴 불가 유니크 …)은 아니다 */
@@ -79,6 +111,6 @@ export function createItemParts({ catalog, mode, quick, fmt }: ScreenContext) {
     ];
   }
 
-  return { targetBases, itemImages, isEthereal, uniqueHead, asksEthereal, fixedSection, setBonusSections };
+  return { targetBases, itemImages, affixNames, isEthereal, uniqueHead, asksEthereal, fixedSection, setBonusSections };
 }
 export type ItemParts = ReturnType<typeof createItemParts>;

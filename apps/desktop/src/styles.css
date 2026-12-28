@@ -181,8 +181,27 @@ main.gamble { padding: 16px 20px 0; }
 .item-card th { color: var(--muted); }
 .item-card tr > :first-child { padding-right: 26px; }
 .item-card tr > :last-child { padding-right: 0; }
+.item-card table.slots { width: 100%; margin: 6px 0; color: #fff; }
+.item-card .slots tbody tr { border-top: 1px solid #333; }
+.item-card .slots :is(th, td) { padding: 3px 14px 3px 0; color: #fff; }
+.item-card .slots tr > :first-child { padding-right: 14px; }
+.item-card .slots tr > :last-child { padding-right: 0; }
+.item-card .slots small { display: block; margin-top: -2px; font-size: 14px; line-height: 21px; color: #9a9a9a; }
+.item-card .cells { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.item-card .apart { margin-top: 0.6em; }
+.item-card .cell { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
+.item-card .affix { font-size: 16px; color: #fff; white-space: nowrap; }
+/* 색이 바뀌는 옵션: 색 견본·이름 열 + 옵션 열. 폭을 고정해 접두·접미 줄의 옵션이 같은 자리에서 시작한다 */
+.item-card .colored { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: baseline; }
+.item-card .swatch { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border: 1px solid #8a8a8a; }
+.item-card .stacked { flex-direction: column; }
+.item-card .colored .cell { flex-wrap: nowrap; }
+.item-card .colored .cell .affix { white-space: normal; }
+.item-card .uses { padding: 6px 0; border-top: 1px solid #333; text-align: left; color: #fff; }
+.item-card .use + .use { margin-top: 5px; }
 .item-card .flow { max-width: 460px; margin: 0 auto; }
 .item-card .flow .item { display: inline-block; }
+.item-card .flow.spaced .item { margin: 0 5px; }
 .item-card .choice { min-width: 0; margin: 4px -8px 8px; padding: 0 7px 5px; border: 1px solid #6b6b6b; border-radius: 4px; }
 .item-card .choice legend { margin: 0 auto; padding: 0 7px; font-size: 16px; line-height: 22px; color: #fff; }
 /* 세트 보너스: 선으로 나누고 작게 */
@@ -191,6 +210,7 @@ main.gamble { padding: 16px 20px 0; }
 .item-card .gap { height: 12px; }
 .item-card .notes { list-style: none; margin: 9px -22px 0; padding: 8px 22px 0; border-top: 1px solid #3d3d3d; text-align: left; font-size: 16px; line-height: 23px; color: var(--muted); }
 .item-card .notes li { max-width: 460px; padding-left: 12px; text-indent: -12px; }
+.item-card .notes li.sub { margin-left: 12px; }
 .item-card .notes li::before { content: '· '; display: inline-block; width: 12px; text-indent: 0; }
 .item-card footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; border-top: 1px solid #3d3d3d; padding: 5px 18px 2px; font-size: 16px; color: var(--muted); }
 .item-card footer a { color: var(--accent); text-decoration: none; }

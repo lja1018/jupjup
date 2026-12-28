@@ -5,13 +5,14 @@
     "wanted": [],
     "sockets": { "min": 4 },
     "tier": "A",
+    "note": "주로 아마존이 사용하고 요구 힘이 낮은 걸 선호. - 더스크 슈라우드, 와이어 플리스, 웜하이드, 아콘 플레이트. 100피 갑옷은 세이크리드 아머도 가능.",
     "patch": "3.4.95032",
     "extrasOnly": true,
     "extras": [
       {
         "tier": "A",
         "any": [
-          { "wanted": [{ "stat": "maxhp", "min": 100, "best": 100 }], "note": "100피 갑옷은 세이크리드 아머도 가능." },
+          { "stat": "maxhp", "min": 100, "best": 100 },
           { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
           { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
           { "stat": "item_skillongethit", "param": 48 },
@@ -24,7 +25,7 @@
   },
   {
     "id": "magic-armor-max-def-eth",
-    "target": { "types": ["tors"], "qualities": ["magic"], "ethereal": true },
+    "target": { "types": ["tors"], "qualities": ["magic"], "ethereal": true, "baseTiers": ["elite"] },
     "wanted": [
       { "stat": "item_armor_percent", "min": 200, "best": 200 },
       { "stat": "item_replenish_durability", "min": 1 }

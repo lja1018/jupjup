@@ -48,11 +48,11 @@ describe('카드의 아이템 그림', () => {
     const tint = (query: string, title: string) => imageOf(screen(query).groups.flatMap((g) => g.items).find((x) => [x.title, x.subtitle].join(' ').startsWith(title))!.card)!.split(':')[1];
     // 합친 묶음: 조합마다 접두 색이 다르면 원래 색
     expect(tint('매직 수웨이야', '버프 클러')).toBeUndefined();
-    expect(tint('매직 수웨이야', 'PK 어쌔신 기술 2 + 공속 40')).toBe('dyel2');
+    expect(tint('매직 그레이터 탤런', 'PK 암살자 2 + 공속 40')).toBe('dyel2');
     // 3함성 검은 고를 수 있는 옵션마다 색이 다르다
-    expect(tint('매직 콜블', '함성 3')).toBeUndefined();
+    expect(tint('매직 콜블', '함성검')).toBeUndefined();
     // 색을 안 입히는 베이스
-    expect(tint('매직 목걸이', '인챈 소서')).toBeUndefined();
+    expect(tint('매직 목걸이', '화염소서·인챈 소서')).toBeUndefined();
   });
 
   it('에테리얼: 검색어에 에테를 썼거나 (세트·유니크가 아니면) 규칙이 요구할 때. 반지는 에테가 없다', () => {
@@ -92,14 +92,13 @@ describe('카드의 아이템 그림', () => {
     expect(imageSize({ id: '', w: 2, h: 4 })).toEqual({ width: 48, height: 96 });
   });
 
-  it("'다음 중 하나' 후보는 은어로 이어 쓴다: 규칙의 후보, 파괴참의 묶음마다, 무작위 옵션 유니크", () => {
+  it("'다음 중 하나' 후보는 은어로 이어 쓴다: 파괴참의 묶음마다, 무작위 옵션 유니크", () => {
     const choices = (query: string, title: string) => {
       const { groups } = screen(query);
       const blocks = (groups.flatMap((g) => g.items).find((x) => x.title === title)?.card ?? groups[0]!.empty!.card!).blocks;
       return blocks.flatMap((b) => (b.kind === 'choice' ? [b.items] : []));
     };
     const texts = (query: string, title: string) => choices(query, title).map((g) => g.map((x) => x.text));
-    expect(texts('매직 다이어뎀', '3소켓')).toEqual([['민 30', '피 100', '달려 30', '삥 80']]);
     expect(texts('냉파참', '새로워진 추위의 파열')).toMatchInlineSnapshot(`
       [
         [

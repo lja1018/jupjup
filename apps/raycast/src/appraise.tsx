@@ -1,6 +1,6 @@
 import { Action, ActionPanel, Clipboard, Detail, showToast, Toast, getPreferenceValues, Icon, Keyboard, List, openExtensionPreferences } from '@raycast/api';
 import { isBlankQuery, RECORD_IDLE_MS, type DisplayMode } from '@jupjup/core';
-import { appraiseScreen, copyNotice, favoriteToggle, historySections, languageSwitch, parseDisplayMode, parseNarrowBy, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
+import { appraiseScreen, copyNotice, favoriteToggle, hasAffixNames, historySections, languageSwitch, parseDisplayMode, parseNarrowBy, parseTraderieFilter, type Action as LayoutAction, type Card, type ResultGroup, type ResultItem, versionText } from '@jupjup/ui-core';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { version } from '../../../package.json';
 import { REPO_PATH } from './build.generated';
@@ -39,7 +39,14 @@ async function copyTag(copy: string, full: string | undefined, onUse: OnUse) {
 
 const isOpen = (a: LayoutAction): a is Extract<LayoutAction, { id: 'open' }> => a.id === 'open';
 
-function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], onUse?: OnUse, card?: Card) {
+/** 접사 이름("보석공의") 보기: 저장하지 않는다 — 명령을 다시 열면 보임 */
+interface AffixNames {
+  shown: boolean;
+  toggle: () => void;
+}
+
+/** @param names 카드에 접사 이름이 있을 때만 켜고 끄는 동작(⌘N)이 나온다 */
+function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], onUse?: OnUse, card?: Card, names?: AffixNames) {
   const copy = list.filter((a) => a.id === 'copy');
   const open = list.filter(isOpen);
   return (
@@ -48,6 +55,14 @@ function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], on
         <Action.CopyToClipboard key={a.label} title={a.label} content={a.payload} onCopy={onUse} />
       ))}
       {card && <CopyNames card={card} onCopy={(copy, full) => copyTag(copy, full, onUse ?? (() => {}))} />}
+      {card && names && hasAffixNames(card) && (
+        <Action
+          title={names.shown ? '접사 이름 숨기기' : '접사 이름 보기'}
+          icon={names.shown ? Icon.EyeDisabled : Icon.Eye}
+          shortcut={{ macOS: { modifiers: ['cmd'], key: 'n' }, Windows: { modifiers: ['ctrl'], key: 'n' } }}
+          onAction={names.toggle}
+        />
+      )}
       {open.map((a, i) => (
         <Action.OpenInBrowser key={a.payload} title={a.label} url={a.payload} onOpen={onUse} {...(i ? {} : { shortcut: Keyboard.Shortcut.Common.Open })} />
       ))}
@@ -56,7 +71,7 @@ function actions(list: LayoutAction[], menuActions: ViewProps['menuActions'], on
   );
 }
 
-function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions'], onUse: OnUse) {
+function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['menuActions'], onUse: OnUse, names: AffixNames) {
   const tooltip = x.tooltip ?? x.title;
   const list = [...x.actions, ...group.actions];
   return (
@@ -66,8 +81,8 @@ function resultItem(group: ResultGroup, x: ResultItem, menuActions: ViewProps['m
       title={{ value: x.title, tooltip }}
       {...(x.subtitle ? { subtitle: { value: x.subtitle, tooltip } } : {})}
       accessories={x.accessories.map((a) => ({ text: a.text, ...(a.full ? { tooltip: a.full } : {}) }))}
-      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card)} />}
-      actions={actions(list, menuActions, onUse, x.card)}
+      detail={x.card && <List.Item.Detail markdown={cardMarkdown(x.card, undefined, names.shown)} />}
+      actions={actions(list, menuActions, onUse, x.card, names)}
     />
   );
 }
@@ -121,6 +136,8 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
   const narrowBy = useMemo(() => parseNarrowBy(getPreferenceValues<Prefs>().narrowBy), []);
   const [data, setData] = useState<Loaded>();
   const [error, setError] = useState<string>();
+  const [affixNames, setAffixNames] = useState(true);
+  const names: AffixNames = { shown: affixNames, toggle: () => setAffixNames((x) => !x) };
 
   useEffect(() => {
     Promise.all([ruleStore.load(), loadNotes()])
@@ -207,7 +224,7 @@ function Appraise({ mode, dropdown, menuActions }: ViewProps) {
               actions={actions(g.actions, resultMenu, onUse, g.empty.card)}
             />
           ) : (
-            [...(g.compare ? [compareItem(g, g.compare, resultMenu, onUse)] : []), ...g.items.map((x) => resultItem(g, x, resultMenu, onUse))]
+            [...(g.compare ? [compareItem(g, g.compare, resultMenu, onUse)] : []), ...g.items.map((x) => resultItem(g, x, resultMenu, onUse, names))]
           )}
         </List.Section>
       ))}

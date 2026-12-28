@@ -92,11 +92,13 @@ export const RuleSchema = z
     note: z.string().optional(),
     patch: z.string().optional(),
     extras: z.array(RuleExtraGroupSchema).nonempty().optional(),
+    ranked: z.literal(true).optional(),
     extrasOnly: z.literal(true).optional(),
     hidden: z.literal(true).optional(),
   })
   .strict()
   .refine((r) => !r.extrasOnly || (r.extras?.length ?? 0) > 0, { message: 'extrasOnly 는 extras 가 있어야 함', path: ['extrasOnly'] })
+  .refine((r) => !r.ranked || (r.extras?.length ?? 0) > 1, { message: 'ranked 는 extras 묶음이 둘 이상이어야 함', path: ['ranked'] })
   // 아이템 이름이 정해진 세트·유니크는 조건이 없어도 된다 (굴림과 상관없이 값어치 있는 아이템)
   .refine((r) => r.wanted.length > 0 || r.defense !== undefined || r.sockets !== undefined || r.extrasOnly || r.target.items !== undefined, { message: '조건이 하나 이상 필요 (옵션·방어력·소켓 중)', path: ['wanted'] }) satisfies z.ZodType<Rule>;
 

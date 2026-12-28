@@ -60,9 +60,9 @@ describe('줄임말 검색', () => {
     expect([found('캐스터 강타장'), found('레어 블러드 강타장'), found('블러드 벨트'), found('캐스터 부츠')]).toEqual([[], [], [], []]);
   });
 
-  it('베이스가 하나뿐인 규칙은 그 베이스로, 한글 이름 없는 종류는 상위 종류 이름으로', () => {
+  it('베이스가 하나뿐인 규칙은 그 베이스로, 종류만 정한 규칙은 그 종류 이름으로', () => {
     expect(found('스왑용 영혼')[0]).toBe('모너크/normal: 스왑용 영혼');
-    expect(found('퀵 로로')).toEqual(['무기/rare: 퀵 로로']);
+    expect(found('퀵 로로')).toEqual(['근접 무기/magic: 퀵로로', '근접 무기/rare: 퀵 로로']);
   });
 
   it('용어집의 옵션 은어 → 그 옵션을 요구하는 규칙', () => {
@@ -122,7 +122,7 @@ describe('기존 검색은 그대로', () => {
       }
   });
   it('일부만 맞은 아이템은 앞에 그대로, 줄임말은 그 뒤에', () => {
-    expect(found('드루').map((x) => x.split(':')[0])).toEqual(['드루이드 투구/magic', '드루이드 투구/rare', '드루이드 투구/normal', '목걸이/crafted']);
+    expect(found('드루').map((x) => x.split(':')[0])).toEqual(['드루이드 투구/magic', '드루이드 투구/rare', '드루이드 투구/normal', '목걸이/crafted', '써클릿/magic']);
     expect(search('드루').items.map((i) => i.code)).toEqual(['pelt']);
   });
   it('세트·유니크 이름', () => {

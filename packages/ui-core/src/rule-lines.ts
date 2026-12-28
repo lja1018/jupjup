@@ -1,8 +1,11 @@
-import { conditionKey, officialStatLabel, SHORT_COMBOS, statElement, statLabel, type Catalog, type DisplayMode, type Element, type HitFamily, type ModCondition, type Rule, type RuleCheck } from '@jupjup/core';
+import { conditionKey, extraRank, officialStatLabel, SHORT_COMBOS, statElement, statLabel, type Catalog, type DisplayMode, type Element, type HitFamily, type ModCondition, type Rule, type RuleCheck } from '@jupjup/core';
 import { isStricter, SLOT_ORDER, type ConditionLine, type ConditionSlot } from './condition-line';
 import type { ConditionFormatter } from './format-condition';
 import { copyName, CRAFT_LABEL, QUALITY_LABEL, range, t } from './labels';
 import { AT_LEAST, type Tooltip } from './tooltip';
+
+/** 한 접사에 함께 붙는데 한 이름이 없는 옵션 사이 (slot-table 의 TOGETHER 와 같은 뜻 — ' / ' 는 둘 중 하나로 읽힌다) */
+const WITH = ' · ';
 
 /** 규칙 하나·규칙 묶음의 조건을 화면 줄(ConditionLine)로 */
 export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: ConditionFormatter) {
@@ -19,7 +22,7 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     const res = rule.wanted.filter(isRes);
     const fixedAllRes = !!rule.target.items && res.length === RES_ALL.length && res.every((c) => c.min === res[0]!.min && c.max === res[0]!.max && c.best === res[0]!.best);
     rule.wanted.forEach((c, i) => {
-      const src = check?.assignment?.[i];
+      const src = check?.assignment?.[comboPartner(rule, i, check, apart) ?? i];
       const key = src?.kind === 'affix' && !src.fixed ? `${src.affix.affix.id}${src.plus ? `+${src.plus.affix.affix.id}` : ''}${apart?.has(conditionKey(c)) ? ':apart' : ''}` : fixedAllRes && isRes(c) ? 'allRes' : undefined;
       const unmet = check?.unmet.includes(i) ?? false;
       const at = key !== undefined ? byAffix.get(key) : undefined;
@@ -56,7 +59,7 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     if (rule.target.crafts) {
       const text = rule.target.crafts.map((x) => t(CRAFT_LABEL[x], mode)).join('/');
       const name = rule.target.crafts.map((x) => copyName(CRAFT_LABEL[x], mode)).join('/');
-      sorted.unshift({ text, name, game: [`${text} ${t(QUALITY_LABEL.crafted!, mode)}`], full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
+      sorted.unshift({ text, name, craft: true, game: [`${text} ${t(QUALITY_LABEL.crafted!, mode)}`], full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
     }
     if (rule.target.items?.length) {
       const it = rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join('/');
@@ -104,6 +107,32 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
   const RES_ALL = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
   const allResistances = (mode: DisplayMode) => copyName(tooltip.allResistancesName() ?? { ko: '모든 저항', en: 'All Resistances' }, mode);
 
+  /** 수치를 이어 쓸 수 있는 묶음인지: 모두 수치 무관(으뜸을 아는)이거나 모두 수치를 요구할 때 */
+  const joinable = (cs: ModCondition[]) => cs.every((c) => c.max === undefined && !c.colored) && (cs.every((c) => isAnyValue(c) && c.best !== undefined) || cs.every((c) => !isAnyValue(c) && c.min !== undefined));
+  /** 묶음의 수치를 한 이름 뒤에 잇는다: 수치 무관이면 으뜸을 괄호로 "(3/20)"·"(1-71)", 아니면 "65/101↑ (121)" */
+  function joinedValues(cs: ModCondition[], sep: string): string {
+    if (cs.every(isAnyValue)) return `(${cs.map((c) => c.best).join(sep)})`;
+    return cs.map((c) => (c.best === c.min ? `${c.best}` : `${c.min}${AT_LEAST}${c.best !== undefined ? ` (${c.best})` : ''}`)).join(sep);
+  }
+
+  /**
+   * 접두 + 접미를 더한 옵션(맥뎀 8 = 접두 6 + 접미 2)과 그 접두에 함께 붙는 옵션(어레 48)이 한 이름으로 부르는 짝이면 한 줄로 ("맥어레 (8/48)").
+   * 따로 두면 접두 줄과 접두+접미 줄로 갈라져 다른 옵션처럼 보인다 (사용자 2026-12-28). 돌려주는 값 = 조건 i 를 함께 둘 조건
+   */
+  function comboPartner(rule: Rule, i: number, check?: RuleCheck, apart?: Set<string>): number | undefined {
+    const c = rule.wanted[i]!;
+    const src = check?.assignment?.[i];
+    if (src?.kind !== 'affix' || src.fixed || src.plus || apart?.has(conditionKey(c))) return undefined;
+    const at = rule.wanted.findIndex((x, j) => {
+      const other = check?.assignment?.[j];
+      return other?.kind === 'affix' && !other.fixed && !!other.plus && !apart?.has(conditionKey(x)) &&
+        other.affix.affix.kind !== other.plus.affix.affix.kind &&
+        [other.affix, other.plus.affix].some((a) => a.affix.id === src.affix.affix.id) &&
+        SHORT_COMBOS.some((k) => k.values && k.stats.length === 2 && k.stats.includes(c.stat) && k.stats.includes(x.stat) && c.stat !== x.stat) && joinable([c, x]);
+    });
+    return at < 0 ? undefined : at;
+  }
+
   /** 한 접사가 채우는 조건 묶음 → 표시 문구(은어)·정확한 명칭·정식 옵션명·속성 */
   function describeGroup(cs: ModCondition[], mode: DisplayMode, colorsOf: (c: ModCondition) => string[]): Pick<ConditionLine, 'text' | 'full' | 'name' | 'game' | 'score' | 'element' | 'itemColor'> {
     const allRes = cs.length === 4 && RES_ALL.every((x) => cs.some((c) => c.stat === x && !c.sumStats));
@@ -120,7 +149,9 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     const elements = [...new Set(cs.map((c) => (c.sumStats ? (c.sumStats.every((x) => RES.includes(x)) ? ('all' as const) : undefined) : statElement(c.stat))))];
     const element: Element | undefined = elements.length === 1 ? elements[0] : undefined;
     const combo = SHORT_COMBOS.find((x) => x.stats.length === cs.length && x.stats.every((s) => cs.some((c) => c.stat === s)));
-    if (combo) {
+    if (combo && (mode === 'en' || !combo.values || joinable(cs))) {
+      const joined = combo.values && mode !== 'en' ? joinedValues(combo.stats.map((s) => cs.find((c) => c.stat === s)!), combo.values) : undefined;
+      if (joined) return { text: `${combo.label} ${joined}`, full, name, game, ...(element ? { element } : {}) };
       // 수치가 모두 같으면 "올레 15", 아니면 "쌍패" (으뜸 여부는 툴팁)
       const values = cs.map((c) => formatCondition(c, mode === 'en' ? 'ko' : mode, true).split(' ').slice(1).join(' '));
       const same = values.every((v) => v === values[0]);
@@ -130,12 +161,12 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
         const best = anyValueBest(cs[0]!);
         return text && best !== undefined ? `${text} (${best})` : text;
       };
-      const official = () => (combo.label === '올레' && same ? allResEn() : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(' / ');
+      const official = () => (combo.label === '올레' && same ? allResEn() : undefined) ?? cs.map((c) => formatCondition(c, mode, true)).join(WITH);
       const text = mode === 'en' ? official() : combo.sameValue && same && values[0] ? `${combo.label} ${values[0]}` : combo.label;
       return { text, full, name, game, ...(combo.label === '올레' ? { element: 'all' as const } : {}) };
     }
     const colors = [...new Set(cs.flatMap(colorsOf))];
-    return { text: cs.map((c) => formatCondition(c, mode, true, colorsOf(c))).join(' / '), full, name, game, ...score, ...(element ? { element } : {}), ...(colors.length === 1 ? { itemColor: colors[0]! } : {}) };
+    return { text: cs.map((c) => formatCondition(c, mode, true, colorsOf(c))).join(WITH), full, name, game, ...score, ...(element ? { element } : {}), ...(colors.length === 1 ? { itemColor: colors[0]! } : {}) };
   }
 
   /** 출처 종류 (합계·오토 합산은 여러 개) */
@@ -197,7 +228,8 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     const extras: ConditionLine[][] = [];
     const extraOf = new Map<HitFamily['variants'][number], string>();
     for (const v of f.variants) {
-      const extra = mark(lines(v).filter((o) => !coreTexts.has(o.text)), v.rule.popular);
+      const rank = extraRank(v.rule);
+      const extra = mark(lines(v).filter((o) => !coreTexts.has(o.text)), v.rule.popular).map((l) => (rank ? { ...l, rank } : l));
       const key = extra.map((o) => o.text).join(' + ');
       extraOf.set(v, key);
       if (extra.length && !seen.has(key) && seen.add(key)) extras.push(extra);

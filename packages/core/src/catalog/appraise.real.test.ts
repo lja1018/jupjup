@@ -238,9 +238,14 @@ describe('paladin shield: ED/AR auto mod variant', () => {
 });
 
 describe('magic circlet', () => {
-  it('2 class skills (any class) + FCR 20', () => {
-    const c = checkRule(catalog, byId('magic-circlet-fcr20~1.1'), { typeCode: 'circ', quality: 'magic' });
-    expect(c.ok).toBe(true);
+  it('+2 class / +3 tab prefix + any suffix: every circlet; 3 sockets: Tiara, Diadem', async () => {
+    const { ruleBaseEligibility } = await import('./eligibility');
+    const rules = userRules.filter((r) => r.id.startsWith('magic-circlet-'));
+    expect(rules).toHaveLength(22 * 6 + 11);
+    for (const r of rules) {
+      const ok = ruleBaseEligibility(catalog, r).filter((e) => e.ok).map((e) => e.base.code).sort();
+      expect(ok, r.id).toEqual(r.id.startsWith('magic-circlet-jeweler') ? ['ci2', 'ci3'] : ['ci0', 'ci1', 'ci2', 'ci3']);
+    }
   });
 });
 
@@ -263,7 +268,8 @@ describe('magic bow ED 300', () => {
     for (const id of ['magic-bow-ed300~1.1', 'magic-bow-ed300~1.2', 'magic-bow-ed300~1.3']) {
       expect(checkRule(catalog, byId(id), { typeCode: 'bow', quality: 'magic' }).ok, id).toBe(true);
       const el = ruleBaseEligibility(catalog, byId(id));
-      expect(el.find((e) => e.base.code === 'sbw')).toMatchObject({ ok: true, minItemLevel: 51 }); // 숏보우
+      expect(el.find((e) => e.base.code === 'sbw')?.ok, id).toBe(false); // 숏보우: 엘리트만 (사용자 2026-12-28)
+      expect(el.find((e) => e.base.code === '6lb')).toMatchObject({ ok: true, minItemLevel: 75 }); // 쉐도우 보우
       expect(el.find((e) => e.base.code === '6lw')?.minItemLevel).toBeUndefined(); // 히드라 보우
     }
   });
@@ -272,7 +278,9 @@ describe('magic bow ED 300', () => {
 describe('magic melee ED300 + IAS40', () => {
   it('one-handed melee only: ok on 1H types, 2H-only types and 2H bases excluded', () => {
     const r = byId('magic-melee-ed300-ias40');
-    for (const t of ['swor', 'axe', 'knif', 'h2h']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }).ok, t).toBe(true);
+    for (const t of ['swor', 'axe', 'knif']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }).ok, t).toBe(true);
+    // 클러는 제외 (사용자 2026-12-28)
+    for (const t of ['h2h', 'h2h2']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
     // 양손 전용 종류 (미늘창, 아마존 창)
     // (spea 는 하위에 투창이 있어 종류 단위로는 한손 베이스가 존재 → 베이스로 확인)
     for (const t of ['pole', 'aspe']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
@@ -316,9 +324,9 @@ describe('magic gloves', () => {
 });
 
 describe('magic sword 3 warcry + Larzuk 2os', () => {
-  it('all 14 rules ok on swords: warcry prefix, suffix option, sockets via Larzuk', () => {
+  it('all 13 rules ok on swords: warcry prefix, suffix option, sockets via Larzuk', () => {
     const ids = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-')).map((r) => r.id);
-    expect(ids).toHaveLength(14);
+    expect(ids).toHaveLength(13);
     for (const id of ids) {
       // 에테는 필수가 아님 (선호 — note)
       expect(byId(id).target.ethereal, id).toBeUndefined();
@@ -338,7 +346,7 @@ describe('magic sword 3 warcry + Larzuk 2os', () => {
 describe('look (colour) conditions on swords', () => {
   it('colored conditions only accept colour-changing suffixes', () => {
     const look = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-2os~') && r.wanted.some((w) => w.colored));
-    expect(look).toHaveLength(12);
+    expect(look).toHaveLength(13);
     for (const r of look) {
       const c = checkRule(catalog, r, { typeCode: 'swor', quality: 'magic' });
       expect(c.ok, r.id).toBe(true);
@@ -396,7 +404,7 @@ describe('normal quality (노멀·상급)', () => {
   it('no prefixes/suffixes, only auto + staff mods; sockets any count up to base max', () => {
     expect(checkRule(catalog, byId('normal-claw-ls-mb~1.1'), { typeCode: 'h2h2', quality: 'normal' }).ok).toBe(true);
     // 접두사 기반 규칙은 노멀로는 불가
-    const r = byId('magic-claw-trap3-ls-core~2.1');
+    const r = byId('magic-claw-trap3-ls-core~1.1');
     expect(checkRule(catalog, { ...r, target: { ...r.target, qualities: ['normal'] } }, { typeCode: 'h2h2', quality: 'normal' }).ok).toBe(false);
     const c = checkRule(catalog, byId('normal-paladin-shield-allres40-3os'), { typeCode: 'ashd', quality: 'normal' });
     expect(c).toMatchObject({ ok: true, socketsVia: 'normal' });

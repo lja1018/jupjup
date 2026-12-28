@@ -81,7 +81,8 @@
           },
           { "wanted": [{ "stat": "firemindam", "min": 1, "best": 19 }, { "stat": "firemaxdam", "min": 1, "best": 29 }] },
           { "wanted": [{ "stat": "coldmindam", "min": 1, "best": 10 }, { "stat": "coldmaxdam", "min": 1, "best": 20 }] },
-          { "stat": "poisonmaxdam", "min": 1, "best": 299 }
+          { "stat": "poisonmaxdam", "min": 1, "best": 299 },
+          { "stat": "mindamage", "min": 1, "best": 1 }
         ]
       }
     ]
@@ -202,5 +203,39 @@
         ]
       }
     ]
+  },
+  {
+    "id": "scha-max3-ar20",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 3 }, { "stat": "tohit", "min": 1, "best": 20 }],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [{ "stat": "lightmindam", "min": 1, "best": 1 }, { "stat": "lightmaxdam", "min": 1, "best": 28 }]
+          },
+          { "wanted": [{ "stat": "firemindam", "min": 1, "best": 7 }, { "stat": "firemaxdam", "min": 1, "best": 13 }] },
+          { "wanted": [{ "stat": "coldmindam", "min": 1, "best": 5 }, { "stat": "coldmaxdam", "min": 1, "best": 9 }] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scha-max4-ar20",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "maxdamage", "min": 1, "best": 4 }, { "stat": "tohit", "min": 1, "best": 20 }],
+    "tier": "A",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "scha-poison",
+    "target": { "types": ["scha"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "poisonmaxdam", "min": 1, "best": 385 }],
+    "tier": "A",
+    "patch": "3.4.95032"
   }
 ]
