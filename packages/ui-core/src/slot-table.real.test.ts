@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import { typeLabel, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { comboRules } from './combo-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen } from './appraise-screen';
 import { compareRows, slotRow, slotTexts, useTexts } from './card-text.test-helper';
@@ -81,7 +82,7 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     const c = card('노멀 클로', '모자이크');
     expect(slotRow(c, '스태프 최대 3개')).toEqual(['불사조 일격 3   천둥의 손톱 3   얼음 칼날 3   무기 막기 3   그림자 달인 3   용의 꼬리 3   흐리기 3']);
     expect(JSON.stringify(c)).not.toContain('간혹');
-    const helm = groupsOf('매직 바바리안 투구')[0]!.items.map((x) => slotRow(x.card!, '스태프 최대 3개')![0]);
+    const helm = groupsOf('매직 바바리안 투구', 'ko', comboRules)[0]!.items.map((x) => slotRow(x.card!, '스태프 최대 3개')![0]);
     expect(helm).toContain('전투 지시 3   아이템 발견 3   외침 3 / 철갑 피부 3 / 타고난 저항 3');
   });
 

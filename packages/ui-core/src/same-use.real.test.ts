@@ -104,7 +104,7 @@ describe('같은 용도는 카드 한 장', () => {
   });
 
   it('대표 조건이 없던 묶음(다음 중 하나)은 후보마다 조합 하나 (삥바바)', () => {
-    const c = cardOf(group('매직 바바 뚜껑', 'type:phlm:magic'), '삥바바');
+    const c = cardOf(group('매직 바바 뚜껑', 'type:phlm:magic', comboRules), '삥바바');
     expect(combos(c)).toEqual(['함성 3 · 아이템 발견 3', '야만용사 2 · 아이템 발견 3', '3소켓 · 피 100']);
     expect(useTexts(c)).toEqual([['3소켓 · 피 100', '선호: 아이템 발견']]);
   });

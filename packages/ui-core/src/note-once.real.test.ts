@@ -48,7 +48,7 @@ it('같은 문장은 카드·상세에 한 번만 (전체 규칙)', () => {
 });
 
 it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메모에 있으면 뺀다 (매직 바바 투구)', () => {
-  const items = screen('매직 바바 뚜껑').groups[0]!.items;
+  const items = appraiseScreen(catalog, { query: '매직 바바 뚜껑', rules: comboRules, notes: typeNotes, mode: 'ko' }).groups[0]!.items;
   expect(items.length).toBeGreaterThan(3);
   for (const x of items) expect(memo(x.card!).join('\n').split('슬레이어 가드').length - 1, x.title).toBe(1);
 });
