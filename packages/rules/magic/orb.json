@@ -13,8 +13,27 @@
     "tier": "A",
     "use": "냉기",
     "patch": "3.4.95032",
-    "extrasOnly": true,
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxmana", "min": 1 }, { "stat": "maxhp", "min": 1 }] }]
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "maxmana", "min": 1, "best": 80 }, { "stat": "maxhp", "min": 1, "best": 60 }] }
+    ]
+  },
+  {
+    "id": "magic-orb-cold-tab3-fcr20-2os",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 5, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 64 },
+      { "stat": "item_singleskill", "min": 3, "param": 59 },
+      { "stat": "item_singleskill", "min": 3, "param": 65 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "냉기",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "maxmana", "min": 1, "best": 80 }, { "stat": "maxhp", "min": 1, "best": 60 }] }
+    ]
   },
   {
     "id": "magic-orb-fire-sorc2-fcr20-2os",
@@ -30,8 +49,27 @@
     "tier": "A",
     "use": "화염",
     "patch": "3.4.95032",
-    "extrasOnly": true,
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxmana", "min": 1 }, { "stat": "maxhp", "min": 1 }] }]
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "maxmana", "min": 1, "best": 80 }, { "stat": "maxhp", "min": 1, "best": 60 }] }
+    ]
+  },
+  {
+    "id": "magic-orb-fire-tab3-fcr20-2os",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 3, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 47 },
+      { "stat": "item_singleskill", "min": 3, "param": 56 },
+      { "stat": "item_singleskill", "min": 3, "param": 61 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "화염",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "maxmana", "min": 1, "best": 80 }, { "stat": "maxhp", "min": 1, "best": 60 }] }
+    ]
   },
   {
     "id": "magic-orb-light-sorc2-fcr20-2os",
@@ -47,8 +85,27 @@
     "tier": "A",
     "use": "번개",
     "patch": "3.4.95032",
-    "extrasOnly": true,
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxmana", "min": 1 }, { "stat": "maxhp", "min": 1 }] }]
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "maxmana", "min": 1, "best": 80 }, { "stat": "maxhp", "min": 1, "best": 60 }] }
+    ]
+  },
+  {
+    "id": "magic-orb-light-tab3-fcr20-2os",
+    "target": { "types": ["orb"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 4, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 49 },
+      { "stat": "item_singleskill", "min": 3, "param": 53 },
+      { "stat": "item_singleskill", "min": 3, "param": 63 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "번개",
+    "patch": "3.4.95032",
+    "extras": [
+      { "tier": "A", "any": [{ "stat": "maxmana", "min": 1, "best": 80 }, { "stat": "maxhp", "min": 1, "best": 60 }] }
+    ]
   },
   {
     "id": "magic-orb-enchant-sorc2",
@@ -59,6 +116,7 @@
     ],
     "tier": "A",
     "use": "인챈봉",
+    "note": "마법부여 합산 5 (화염 3이면 6).",
     "patch": "3.4.95032",
     "extras": [
       { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 61 }, { "sockets": { "min": 2 } }] }
@@ -73,6 +131,7 @@
     ],
     "tier": "A",
     "use": "인챈봉",
+    "note": "마법부여 합산 5 (화염 3이면 6).",
     "patch": "3.4.95032",
     "extras": [
       { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 61 }, { "sockets": { "min": 2 } }] }
