@@ -213,13 +213,9 @@
     ],
     "tier": "A",
     "use": "해머딘 극딜",
-    "note": "2팔라: 3전투 아님.",
     "patch": "3.4.95032",
     "extras": [
-      {
-        "tier": "S",
-        "any": [{ "wanted": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }], "note": "매우 비쌈." }]
-      },
+      { "tier": "S", "any": [{ "stat": "item_fastercastrate", "min": 10, "best": 10 }] },
       { "tier": "A", "any": [{ "sockets": { "min": 2 } }] }
     ]
   }
