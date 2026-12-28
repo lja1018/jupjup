@@ -162,11 +162,17 @@ export function subtypesWithRules(catalog: Catalog, rules: Rule[], typeCode: str
 
 /**
  * 이름이 같은 종류(클로 h2h·h2h2)는 등급마다 한 묶음으로 — 같은 제목이 두 번 나오지 않게. 좁은 종류를 남기고 규칙은 합친다.
- * 합쳤으면 true
+ * 좁은 종류에만 규칙이 있는 등급도 등급 순서대로 (매직이 레어 뒤로 밀리지 않게). 넣을 자리를 찾아 넣었으면 true
  */
 export function mergeSameName(catalog: Catalog, groups: QuickGroup[], g: QuickGroup): boolean {
-  const i = groups.findIndex((o) => o.item.kind === 'type' && g.item.kind === 'type' && o.quality === g.quality && !!o.item.label.ko && o.item.label.ko === g.item.label.ko);
-  if (i < 0) return false;
+  const sameName = (o: QuickGroup) => o.item.kind === 'type' && g.item.kind === 'type' && !!o.item.label.ko && o.item.label.ko === g.item.label.ko;
+  const i = groups.findIndex((o) => sameName(o) && o.quality === g.quality);
+  if (i < 0) {
+    const later = groups.findIndex((o) => sameName(o) && ITEM_QUALITIES.indexOf(o.quality) > ITEM_QUALITIES.indexOf(g.quality));
+    if (later < 0) return false;
+    groups.splice(later, 0, g);
+    return true;
+  }
   const old = groups[i]!;
   const [narrow, wide] = catalog.typeChain(g.item.code).includes(old.item.code) ? [g, old] : [old, g];
   const ids = new Set(narrow.hits.map((h) => h.rule.id));
