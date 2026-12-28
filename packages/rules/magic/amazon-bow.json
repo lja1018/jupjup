@@ -14,7 +14,11 @@
     "extras": [
       {
         "tier": "A",
-        "any": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }, { "stat": "item_skillonhit", "param": 66 }]
+        "any": [
+          { "stat": "item_skillonhit", "param": 66 },
+          { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+          { "stat": "maxdamage", "min": 63, "best": 63 }
+        ]
       }
     ]
   }

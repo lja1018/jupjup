@@ -263,7 +263,8 @@ describe('magic bow ED 300', () => {
     for (const id of ['magic-bow-ed300~1.1', 'magic-bow-ed300~1.2', 'magic-bow-ed300~1.3']) {
       expect(checkRule(catalog, byId(id), { typeCode: 'bow', quality: 'magic' }).ok, id).toBe(true);
       const el = ruleBaseEligibility(catalog, byId(id));
-      expect(el.find((e) => e.base.code === 'sbw')).toMatchObject({ ok: true, minItemLevel: 51 }); // 숏보우
+      expect(el.find((e) => e.base.code === 'sbw')?.ok, id).toBe(false); // 숏보우: 엘리트만 (사용자 2026-12-28)
+      expect(el.find((e) => e.base.code === '6lb')).toMatchObject({ ok: true, minItemLevel: 75 }); // 쉐도우 보우
       expect(el.find((e) => e.base.code === '6lw')?.minItemLevel).toBeUndefined(); // 히드라 보우
     }
   });

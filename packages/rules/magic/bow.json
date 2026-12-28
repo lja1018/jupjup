@@ -1,10 +1,11 @@
 [
   {
     "id": "magic-bow-ed300",
-    "target": { "types": ["bow"], "qualities": ["magic"] },
+    "target": { "types": ["bow"], "qualities": ["magic"], "excludeTypes": ["abow"], "baseTiers": ["elite"] },
     "wanted": [{ "stat": "item_maxdamage_percent", "min": 300, "best": 300 }],
+    "sockets": { "min": 2 },
     "tier": "A",
-    "note": "아마존 전용 활 포함.",
+    "note": "엘리트 베이스만.",
     "patch": "3.4.95032",
     "extrasOnly": true,
     "extras": [
