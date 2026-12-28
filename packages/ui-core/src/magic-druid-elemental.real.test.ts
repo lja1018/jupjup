@@ -9,12 +9,12 @@ import { slotTexts } from './card-text.test-helper';
 const catalog = bundledCatalog();
 const items = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.flatMap((g) => g.items);
 
-it('매직 엘리드루 뚜껑은 카드 한 장, 허리케인·회오리 갑옷·피 60 은 선호 (사용자 2026-12-28)', () => {
+it('매직 엘리드루 뚜껑은 카드 한 장, 피 60 은 필수, 허리케인·회오리 갑옷은 선호 (사용자 2026-12-28)', () => {
   const found = items('매직 드루 뚜껑').filter((x) => x.card && slotTexts(x.card).flat().some((t) => t.includes('회오리바람')));
   expect(found.map((x) => x.title)).toEqual(['엘리드루']);
   expect(slotTexts(found[0]!.card!)).toEqual([
     ['접두 1개', '원소 3 [가이아]', '드루이드 2 [대변인의]'],
-    ['접미 1개', '- 피 60 [거수의]'],
+    ['접미 1개', '피 60 [거수의]'],
     ['스태프 최대 3개', '회오리바람 3', '- 허리케인   회오리 갑옷'],
     ['소켓', '2소켓(L)'],
   ]);

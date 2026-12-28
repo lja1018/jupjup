@@ -4,7 +4,8 @@
     "target": { "types": ["pelt"], "qualities": ["magic"] },
     "wanted": [
       { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
-      { "stat": "item_singleskill", "min": 3, "param": 245 }
+      { "stat": "item_singleskill", "min": 3, "param": 245 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
@@ -16,8 +17,7 @@
         "tier": "A",
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 250 },
-          { "stat": "item_singleskill", "min": 3, "param": 235 },
-          { "stat": "maxhp", "min": 60, "best": 60 }
+          { "stat": "item_singleskill", "min": 3, "param": 235 }
         ]
       }
     ]
@@ -27,7 +27,8 @@
     "target": { "types": ["pelt"], "qualities": ["magic"] },
     "wanted": [
       { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
-      { "stat": "item_singleskill", "min": 3, "param": 245 }
+      { "stat": "item_singleskill", "min": 3, "param": 245 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
@@ -39,8 +40,7 @@
         "tier": "A",
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 250 },
-          { "stat": "item_singleskill", "min": 3, "param": 235 },
-          { "stat": "maxhp", "min": 60, "best": 60 }
+          { "stat": "item_singleskill", "min": 3, "param": 235 }
         ]
       }
     ]
