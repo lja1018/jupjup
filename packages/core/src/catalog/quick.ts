@@ -380,7 +380,9 @@ function searchDirect(catalog: Catalog, rules: Rule[], input: string, opts: { it
   const inType = (g: QuickGroup) => {
     if (g.unique || g.item.kind !== 'base' || !isNamedItem(g.item, query.text)) return false;
     const types = catalog.baseTypes(catalog.base(g.item.code)!);
-    return groups.some((o) => o.item.kind === 'type' && o.quality === g.quality && types.has(o.item.code) && g.hits.every((h) => o.hits.some((x) => x.rule.id === h.rule.id)));
+    // 이름이 같은 종류(클로 h2h·h2h2)는 좁은 쪽 하나로 합쳐져 있어서 이름으로도 본다 ("매직 클러" → 베이스 클러의 빈 묶음 없이)
+    const names = new Set([...types].map((c) => typeLabel(catalog, c).ko).filter(Boolean));
+    return groups.some((o) => o.item.kind === 'type' && o.quality === g.quality && (types.has(o.item.code) || names.has(o.item.label.ko)) && g.hits.every((h) => o.hits.some((x) => x.rule.id === h.rule.id)));
   };
   groups = groups.filter((g) => !inType(g));
   if (query.quality) for (const parent of picked) groups = tidyParts(catalog, rules, groups, parent, query.quality);
