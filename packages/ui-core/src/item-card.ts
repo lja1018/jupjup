@@ -96,9 +96,12 @@ export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 
 
 /** 라르주크로 뚫는 소켓은 이니셜(Larzuk)로 짧게 "2소켓(L)", 이름은 정확한 명칭에 (사용자 2026-12-24) */
 const byLarzuk = (c: ConditionLine) => !!c.sockets && !!c.slots?.includes('larzuk');
+const larzukMark = (c: ConditionLine) => (byLarzuk(c) ? '(L)' : '');
+/** 비교표의 짧은 글자: 라르주크 소켓은 카드와 같이 "2소켓(L)" (사용자 2026-12-28) */
+const briefOf = (c: ConditionLine) => `${c.score?.brief ?? c.text}${larzukMark(c)}`;
 const fullOf = (c: ConditionLine) => (byLarzuk(c) ? `라르주크: ${c.full}` : c.full);
 const gameLines = (c: ConditionLine, tone: CardLine['tone']): CardLine[] =>
-  c.game.map((text) => ({ text: `${text}${byLarzuk(c) ? '(L)' : ''}`, tone, copy: c.name, full: fullOf(c) }));
+  c.game.map((text) => ({ text: `${text}${larzukMark(c)}`, tone, copy: c.name, full: fullOf(c) }));
 
 /**
  * 에테·소켓 중 하나만 필수일 때 나머지 하나가 단독 선호면 그 묶음 (필수 줄에 이어 쓴다).
@@ -191,7 +194,7 @@ export function itemCard(src: CardSource, head: CardHead, typeNotes: string[], a
 
 /** 함께 필요한 옵션들을 은어로 한 줄에 */
 const briefLine = (group: ConditionLine[], tone: CardTone): CardLine => ({
-  text: star(group.some((c) => c.popular)) + group.map((c) => c.text).join(' + '),
+  text: star(group.some((c) => c.popular)) + group.map((c) => `${c.text}${larzukMark(c)}`).join(' + '),
   tone,
   copy: group.map((c) => c.name).join(' + '),
   full: group.map(fullOf).join(' + '),
@@ -339,7 +342,7 @@ export function commonPreferred(sources: CardSource[]): ConditionLine[] {
   const counts = new Map<string, { line: ConditionLine; n: number }>();
   for (const list of lists) for (const line of list) counts.set(line.text, { line: counts.get(line.text)?.line ?? line, n: (counts.get(line.text)?.n ?? 0) + 1 });
   const all = [...counts.values()];
-  return all.some((x) => x.n === lists.length) ? all.filter((x) => x.n * 2 >= lists.length).map((x) => x.line) : [];
+  return all.some((x) => x.n === lists.length) ? all.filter((x) => x.n > 1 && x.n * 2 >= lists.length).map((x) => x.line) : [];
 }
 
 const COLUMNS: { title: string; slots: ConditionSlot[] }[] = [
@@ -353,7 +356,7 @@ const NO_PREFIX = '접두 없음';
 const NO_PREFIX_ONLY = '(접두만)';
 /** 접두를 뺀 나머지 조건: 수치가 같은 것끼리 묶고(joinTexts) 나머지는 + 로 */
 const restText = (cs: ConditionLine[]) => {
-  const plain = cs.map((c) => c.score?.brief ?? c.text);
+  const plain = cs.map(briefOf);
   const joined = joinTexts(plain);
   return joined.includes(', ') ? plain.join(' + ') : joined;
 };
@@ -378,7 +381,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
   const nameOf = (s: CardSource) => s.item ?? shortUse(s.use);
   // 이름이 있으면 이름 뒤에, 없으면(빈칸) 마지막 조건 뒤에 * (다른 옵션 하나가 더 필요)
   const useCell = (s: CardSource): CardLine => ({ text: `${nameOf(s)}${picksOne(s) && nameOf(s) ? ' *' : ''}`, tone: 'text' });
-  const cell = (cs: ConditionLine[], text = joinTexts(cs.map((c) => c.score?.brief ?? c.text))): CardLine => ({ text, tone: 'required', ...(cs.length ? { copy: cs.map((c) => c.name).join(' + '), full: cs.map((c) => c.full).join(' + ') } : {}) });
+  const cell = (cs: ConditionLine[], text = joinTexts(cs.map(briefOf))): CardLine => ({ text, tone: 'required', ...(cs.length ? { copy: cs.map((c) => c.name).join(' + '), full: cs.map(fullOf).join(' + ') } : {}) });
   const starLast = (s: CardSource, cells: CardLine[]): CardLine[] => {
     if (!picksOne(s) || nameOf(s)) return cells;
     const i = cells.map((c) => !!c.text).lastIndexOf(true);
@@ -415,7 +418,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
         s,
         used.map((x) => {
           const cs = s.core.filter((c) => columnOf(c) === x);
-          return x === '소켓' ? cell(cs, cs.map((c) => c.sockets).join(', ')) : cell(cs);
+          return x === '소켓' ? cell(cs, cs.map((c) => `${c.sockets}${larzukMark(c)}`).join(', ')) : cell(cs);
         }),
       ),
     ]);
@@ -437,7 +440,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
       { kind: 'line', line: { text: title, tone } },
       ...(defense ? [lineBlock(defense)] : []),
       { kind: 'table', ...(head ? { head } : {}), rows },
-      ...(common.length ? [{ kind: 'line' as const, line: { text: '공통 선호', tone: 'text' as const } }, { kind: 'flow' as const, items: common.map((c): CardLine => ({ text: c.text, tone: 'preferred', copy: c.name, full: c.full })) }] : []),
+      ...(common.length ? [{ kind: 'line' as const, line: { text: '공통 선호', tone: 'text' as const } }, { kind: 'flow' as const, items: common.map((c): CardLine => ({ text: briefOf(c), tone: 'preferred', copy: c.name, full: fullOf(c) })) }] : []),
       ...(sources.some(picksOne) ? [{ kind: 'line' as const, line: { text: '* 다른 옵션 하나가 더 필요', tone: 'hint' as const } }] : []),
     ],
   };
