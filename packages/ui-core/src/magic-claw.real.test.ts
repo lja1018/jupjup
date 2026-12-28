@@ -12,7 +12,7 @@ const items = (query: string) => appraiseScreen(catalog, { query, rules: userRul
 const card = (query: string, title: string) => items(query).find((x) => x.title === title)!.card!;
 const memo = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
 const uses = (query: string) => items(query).map((x) => x.title).filter((x) => /[가-힣]+ 클러|PK|상악|극트랩씬/.test(x)).sort();
-const TALONS = '그레이터 탤런이 스탯 요구치가 낮아 더 선호';
+const TALONS = '- 그레이터 탤런이 스탯 요구치가 낮아 더 선호';
 
 describe('매직 클러 (사용자 2026-12-28)', () => {
   it('극트랩씬과 사냥 극뎀은 카드 한 장, 접두는 둘 중 하나', () => {
@@ -28,7 +28,7 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
   it('버프 클러만 모든 클러, 나머지는 탤런 계열만', () => {
     for (const q of ['매직 그레이터 탤런', '매직 루닉 탤런']) expect(uses(q), q).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
     expect(uses('매직 수웨이야')).toEqual(['버프 클러']);
-    expect(memo(card('매직 클러', '버프 클러'))).not.toContain(TALONS);
+    expect(memo(card('매직 클러', '버프 클러'))).not.toContainEqual(expect.stringContaining('그레이터 탤런'));
   });
   it('상악은 공속도 필수, 근접 무기 공통 조합(증뎀 300·풀스옵 + 공속 40)은 클러에 나오지 않는다', () => {
     const c = card('매직 클러', '상악');
@@ -46,7 +46,8 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
     expect(groups).toHaveLength(1);
     expect(groups[0]!.empty).toBeUndefined();
   });
-  it('탤런 설명은 베이스 바로 아래에', () => {
+  it('탤런 설명은 베이스 바로 아래에 들여 쓴다. 베이스 줄이 없으면 그냥 첫 줄', () => {
+    for (const title of ['PK', '상악', '극트랩씬 · 사냥 극뎀']) expect(memo(card('매직 그레이터 탤런', title))[0], title).toBe(TALONS.slice(2));
     for (const title of ['PK', '상악', '극트랩씬 · 사냥 극뎀']) expect(memo(card('매직 클러', title)).slice(0, 2), title).toEqual([expect.stringMatching(/^베이스: /), TALONS]);
   });
   it('앞 문장에 딸린 설명은 "- " 로 (한 단 들여 쓴다)', () => {
