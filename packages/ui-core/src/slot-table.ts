@@ -117,6 +117,19 @@ const sameStat = (a: ConditionLine, b: ConditionLine) => {
   return key(a) === key(b);
 };
 
+/**
+ * 매직의 접두 + 오토로 최대치가 되는 옵션(투창 6 = 접두 3 + 오토 3)은 접두 줄과 오토 줄로 나눈다 — 합쳐 쓰면 접두 이름이 안 보인다 (사용자 2026-12-28).
+ * split = 접사별 몫(familyLines()). 몫의 합이 필수 수치와 다르면(다른 조합으로도 되는 수치) 나누지 않는다
+ */
+export function splitAutoSums(core: ConditionLine[], split: ConditionLine[] = []): ConditionLine[] {
+  return core.flatMap((c) => {
+    const [only, ...rest] = c.conditions ?? [];
+    if (!only || rest.length || c.slots?.length !== 2 || !c.slots.includes('prefix') || !c.slots.includes('auto')) return [c];
+    const parts = split.filter((x) => x.conditions?.length === 1 && sameStat(x, c));
+    return parts.length === 2 && parts.reduce((sum, x) => sum + (x.conditions![0]!.min ?? 0), 0) === only.min ? parts : [c];
+  });
+}
+
 /** 필수·선호 표 */
 export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSource, { mode, quality, affixName }: SlotTableOptions): CardSlot[] {
   const extras = joinChoices(each, mode);
