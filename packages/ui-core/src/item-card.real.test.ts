@@ -270,9 +270,9 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('용도를 안 적은 줄은 이름 칸을 비우고, * 는 마지막 조건 뒤에', () => {
     const rowsOf = (query: string, key: string) => table(group(query, key).compare!.card).rows.map((r) => r.map((x) => x.text));
-    const amulet = rowsOf('매직 목걸이', 'type:amul:magic');
-    expect(amulet.flat().filter((x) => x.startsWith('–'))).toEqual([]);
-    expect(amulet).toContainEqual(['', '', '패캐 10 *']);
+    const circlet = rowsOf('매직 써클릿', 'type:circ:magic');
+    expect(circlet.flat().filter((x) => x.startsWith('–'))).toEqual([]);
+    expect(circlet).toContainEqual(['', '', '3 *']);
     expect(rowsOf('매직 방패', 'type:grim:magic')).toContainEqual(['악마 3', '오염된 자 소환 3']);
   });
 
