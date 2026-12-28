@@ -238,9 +238,14 @@ describe('paladin shield: ED/AR auto mod variant', () => {
 });
 
 describe('magic circlet', () => {
-  it('2 class skills (any class) + FCR 20', () => {
-    const c = checkRule(catalog, byId('magic-circlet-fcr20~1.1'), { typeCode: 'circ', quality: 'magic' });
-    expect(c.ok).toBe(true);
+  it('+2 class / +3 tab prefix + any suffix: every circlet; 3 sockets: Tiara, Diadem', async () => {
+    const { ruleBaseEligibility } = await import('./eligibility');
+    const rules = userRules.filter((r) => r.id.startsWith('magic-circlet-'));
+    expect(rules).toHaveLength(22 * 6 + 11);
+    for (const r of rules) {
+      const ok = ruleBaseEligibility(catalog, r).filter((e) => e.ok).map((e) => e.base.code).sort();
+      expect(ok, r.id).toEqual(r.id.startsWith('magic-circlet-jeweler') ? ['ci2', 'ci3'] : ['ci0', 'ci1', 'ci2', 'ci3']);
+    }
   });
 });
 

@@ -1,6 +1,7 @@
 import { squash } from '../i18n/text';
 import { FCR } from '../rules/fcr';
 import { CLASS_NAMES } from '../rules/stat-labels';
+import { CLASS_CODES } from './alias-search';
 import type { Catalog } from './catalog';
 import { isNamedItem, parseKeywords, pickItems, QUALITY_KEYWORDS } from './quick';
 import { typeLabel } from './type-labels';
@@ -10,9 +11,6 @@ import { typeLabel } from './type-labels';
  * 직업을 부르는 이름은 광패(fcr.json)의 줄임말과 정식 이름을 그대로 쓴다.
  * 다른 검색으로 아무것도 못 찾은 검색어에만 쓴다 — searchAppraise() 가 부른다 ("네크 아뮬" 은 용도에 직업이 적힌 규칙이 나온다)
  */
-
-/** 직업 순번(CLASS_NAMES 의 키) → 게임 데이터의 직업 코드 (classCode·staffMods) */
-const CLASS_CODES = ['ama', 'sor', 'nec', 'pal', 'bar', 'dru', 'ass', 'war'];
 
 /** 직업 이름 → 직업 코드. 긴 이름 먼저 ("팔라딘방패" 를 "팔라" 로 떼지 않게) */
 const CLASS_WORDS: [string, string][] = FCR.classes

@@ -11,9 +11,8 @@ const UNUSED = '이 옵션을 쓰는 기준 없음';
 
 describe('결과가 없는 옵션 은어의 뜻', () => {
   it('쓰는 규칙이 없는 옵션: 게임의 정식 이름으로 뜻만 알리고 결과는 0건 그대로', () => {
-    expect(screen('뎀감')).toEqual({ query: '뎀감', groups: [], empty: { title: UNUSED, description: '뎀감 = 받는 물리 피해 감소 · 피해 감소' } });
+    expect(screen('매흡')).toEqual({ query: '매흡', groups: [], empty: { title: UNUSED, description: '매흡 = 마법 흡수' } });
     expect(screen('올스탯').empty).toEqual({ title: UNUSED, description: '올스탯 = 힘 + 민첩 + 마력 + 활력' });
-    expect(screen('매흡').empty?.description).toBe('매흡 = 마법 흡수');
     for (const q of ['라깎', '콜깎', '파깎', '포깎', '마뎀감', '쏜즈', '올스킬', '둔화', '리듀스']) {
       const s = screen(q);
       expect([s.groups, s.empty?.title], q).toEqual([[], UNUSED]);
@@ -21,8 +20,8 @@ describe('결과가 없는 옵션 은어의 뜻', () => {
     }
   });
   it('등급·문장 부호·영어', () => {
-    expect(screen('매직 뎀감').empty?.title).toBe(`매직 등급에 ${UNUSED}`);
-    expect(screen('뎀감?').empty).toEqual(screen('뎀감').empty);
+    expect(screen('매직 매흡').empty?.title).toBe(`매직 등급에 ${UNUSED}`);
+    expect(screen('매흡?').empty).toEqual(screen('매흡').empty);
     expect(screen('올스킬', 'en').empty?.description).toMatch(/^올스킬 = [A-Za-z ]+$/);
   });
   it('아이템과 함께 써야 찾는 용어는 검색 예까지. 예는 결과가 있다', () => {

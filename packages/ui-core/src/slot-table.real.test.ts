@@ -89,7 +89,9 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
   it('접사 이름: 으뜸이 나오는 접사, 수치가 상관없으면 범위, 정하지 않은 기술은 없음', () => {
     const all = groupsOf('매직 써클릿').flatMap((g) => g.items.flatMap((x) => slotTexts(x.card!).flat())).join('   ');
     expect(all).toContain('패캐 20 [마술사의]');
-    expect(all).toMatch(/클래스 기술 2(?! \[)/);
+    // 직업을 정하지 않은 규칙은 지금 매직에 없어서 여기서 만든다
+    const anyClass: Rule = { id: 'any-class', target: { types: ['circ'], qualities: ['magic'] }, wanted: [{ stat: 'item_addclassskills', min: 2, best: 2 }, { stat: 'item_fastercastrate', min: 20, best: 20 }], tier: 'A' };
+    expect(slotRow(groupsOf('매직 써클릿', 'ko', [anyClass])[0]!.items[0]!.card!, '접두 1개')).toEqual(['클래스 기술 2']);
     expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 10 [수습생의]']);
     expect(slotRow(groupsOf('매직 드루 뚜껑')[0]!.items.find((x) => /회색곰/.test(x.title))!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
   });

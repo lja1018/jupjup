@@ -58,8 +58,10 @@ export function createRuleGroups({ mode, fmt }: ScreenContext) {
     if (use(a) !== use(b) || !a.root !== !b.root) return undefined;
     const [la, lb] = [fmt.familyLines(a, mode), fmt.familyLines(b, mode)];
     const texts = (cs: ConditionLine[][]) => cs.map((x) => x.map((c) => c.text).join(' + ')).join('\n');
-    // 공통 조건이 있어야 (핵심이 옵션 하나뿐인 부적 '피 (35)'·'삥 (22)' 은 서로 다른 아이템이라 합치지 않는다)
-    if (la.split || lb.split || la.core.length < 2 || la.core.length !== lb.core.length || texts(la.extras) !== texts(lb.extras) || JSON.stringify(la.notes) !== JSON.stringify(lb.notes)) return undefined;
+    // 공통 조건이 있어야 (핵심이 옵션 하나뿐인 부적 '피 (35)'·'삥 (22)' 은 서로 다른 아이템이라 합치지 않는다).
+    // 용도가 같고 '다음 중 하나' 까지 같으면 접두만 다른 규칙이라 합친다 (써클릿 소서: 원소술사 2 / 화염 3 / 냉기 3 + 달려 30 …, 사용자 2026-12-28)
+    const together = la.core.length > 1 || (!!use(a) && !a.root);
+    if (la.split || lb.split || !together || la.core.length !== lb.core.length || texts(la.extras) !== texts(lb.extras) || JSON.stringify(la.notes) !== JSON.stringify(lb.notes)) return undefined;
     const diff = la.core.flatMap((c, i) => (c.text === lb.core[i]!.text ? [] : [i]));
     return diff.length === 1 && !la.core[diff[0]!]!.item && !la.core[diff[0]!]!.sockets ? diff[0] : undefined;
   }
