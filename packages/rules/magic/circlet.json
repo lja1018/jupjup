@@ -1,30 +1,487 @@
 [
   {
-    "id": "magic-circlet-fcr20",
+    "id": "magic-circlet-ama2",
     "target": { "types": ["circ"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "item_fastercastrate", "min": 20, "best": 20 }],
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 0, "best": 2 }],
     "tier": "A",
+    "use": "아마존",
     "patch": "3.4.95032",
     "extrasOnly": true,
     "extras": [
       {
         "tier": "A",
         "any": [
-          { "wanted": [{ "stat": "item_addclassskills", "min": 2, "best": 2 }], "note": "거의 전 직업 가능." },
-          { "stat": "item_addskill_tab", "min": 3, "param": 3, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 5, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 8, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 9, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 10, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 15, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 16, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 18, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 20, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 21, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 22, "best": 3 },
-          { "stat": "item_addskill_tab", "min": 3, "param": 23, "best": 3 }
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-sorc2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 1, "best": 2 }],
+    "tier": "A",
+    "use": "소서",
+    "note": "번개 3은 유니크 다이어뎀(그리폰의 눈)이 너무 좋아서 안 쓰임.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-sorc-fire3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 3, "best": 3 }],
+    "tier": "A",
+    "use": "소서",
+    "note": "번개 3은 유니크 다이어뎀(그리폰의 눈)이 너무 좋아서 안 쓰임.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-sorc-cold3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 5, "best": 3 }],
+    "tier": "A",
+    "use": "소서",
+    "note": "번개 3은 유니크 다이어뎀(그리폰의 눈)이 너무 좋아서 안 쓰임.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-necro2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 }],
+    "tier": "A",
+    "use": "네크",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-necro-poison-bone3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 }],
+    "tier": "A",
+    "use": "네크",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-necro-summon3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 8, "best": 3 }],
+    "tier": "A",
+    "use": "네크",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-pala2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 3, "best": 2 }],
+    "tier": "A",
+    "use": "팔라",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-pala-combat3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 9, "best": 3 }],
+    "tier": "A",
+    "use": "팔라",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-pala-offensive-aura3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 10, "best": 3 }],
+    "tier": "A",
+    "use": "팔라",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-barb2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 4, "best": 2 }],
+    "tier": "A",
+    "use": "바바",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-druid2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 }],
+    "tier": "A",
+    "use": "드루",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-druid-summon3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 15, "best": 3 }],
+    "tier": "A",
+    "use": "드루",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-druid-shape3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 16, "best": 3 }],
+    "tier": "A",
+    "use": "드루",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-druid-elemental3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 }],
+    "tier": "A",
+    "use": "드루",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-assa2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 }],
+    "tier": "A",
+    "use": "어쌔",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-assa-traps3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 18, "best": 3 }],
+    "tier": "A",
+    "use": "어쌔",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-assa-martial3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 20, "best": 3 }],
+    "tier": "A",
+    "use": "어쌔",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-warlock2",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 7, "best": 2 }],
+    "tier": "A",
+    "use": "악술",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-warlock-demon3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 21, "best": 3 }],
+    "tier": "A",
+    "use": "악술",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-warlock-eldritch3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 22, "best": 3 }],
+    "tier": "A",
+    "use": "악술",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-circlet-warlock-chaos3",
+    "target": { "types": ["circ"], "qualities": ["magic"] },
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 23, "best": 3 }],
+    "tier": "A",
+    "use": "악술",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 30, "best": 30 }
         ]
       }
     ]
@@ -42,10 +499,16 @@
       {
         "tier": "A",
         "any": [
-          { "stat": "dexterity", "min": 30, "best": 30 },
-          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
-          { "stat": "maxhp", "min": 100, "best": 100 },
           { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "maxhp", "min": 100, "best": 100 },
+          { "stat": "item_magicbonus", "min": 35, "best": 35 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "dexterity", "min": 30, "best": 30 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "maxdamage", "min": 12, "best": 12 },
+          { "stat": "mindamage", "min": 13, "best": 13 },
+          { "stat": "normal_damage_reduction", "min": 25, "best": 25 },
+          { "stat": "item_fastercastrate", "min": 20, "best": 20 },
           { "stat": "item_goldbonus", "min": 80, "best": 80 }
         ]
       }
