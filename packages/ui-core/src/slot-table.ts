@@ -1,4 +1,4 @@
-import type { DisplayMode, ModCondition } from '@jupjup/core';
+import { SHORT_CHOICES, SHORT_LABELS, type DisplayMode, type ModCondition } from '@jupjup/core';
 import { SLOT_LABEL, SLOT_ORDER, type ConditionLine } from './condition-line';
 import { COLOR_LABEL, withoutColorNote } from './labels';
 import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot } from './layout';
@@ -8,14 +8,15 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
  * 표기 규칙은 이 파일 한 곳에만 둔다:
  * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '최대 3개' 는 그 자리에 붙는 수 (스태프 모드, 레어·크래프트의 접두·접미)
  * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / "
+ * - 네 저항이 같은 수치로 모두 있으면 "단일레지 30" 하나로 (joinChoices()). 셋만 있거나 수치가 다르면 그대로
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
  */
 export const TOGETHER = ' · ';
 /** 글자 하나 안에서 옵션 사이를 띄우는 간격 (비교표). 화면에서 한 칸으로 줄지 않게 줄바꿈 없는 빈칸을 섞는다 */
 export const SPACED = '\u00a0\u00a0 ';
 const EITHER = ' / ';
-/** 접사 이름을 옆에 쓰는 줄은 이만큼까지 하나에 한 줄씩, 더 많으면(부적·서클릿) 이어서 */
-const STACK_MAX = 6;
+/** 접사 이름을 옆에 쓰는 줄은 이만큼까지 하나에 한 줄씩, 더 많으면(써클릿·검) 이어서 */
+const STACK_MAX = 10;
 const ONE = '1개';
 const MANY = '최대 3개';
 
@@ -62,6 +63,36 @@ export function groupLine(group: ConditionLine[], tone: CardTone, mode: DisplayM
   return { text: `${group.some((c) => c.popular) ? '★ ' : ''}${text}`, tone, copy: group.map((c) => c.name).join(' + '), full: group.map(fullOf).join(' + ') };
 }
 
+/**
+ * 하나면 되는 옵션들(후보·선호) 중 이름이 있는 묶음이 같은 수치로 모두 있으면 첫 자리에 하나로: 파레·라레·콜레·포레 30 → "단일레지 30" (사용자 2026-12-28, 모든 아이템 공통).
+ * 표시할 때만 합친다 — 메모·포함 관계는 옵션 하나씩 비교한다. 영어는 공식 문구가 없어 그대로
+ */
+export function joinChoices(groups: ConditionLine[][], mode: DisplayMode): ConditionLine[][] {
+  if (mode === 'en') return groups;
+  return SHORT_CHOICES.reduce((out, { stats, label }) => {
+    /** 옵션 이름을 뺀 나머지 (수치·★·색·자리) — 모두 같아야 합친다 */
+    const rest = (g: ConditionLine[]) => {
+      const c = g[0]!;
+      const stat = c.conditions?.length === 1 && !c.conditions[0]!.sumStats && !c.alts ? c.conditions[0]!.stat : undefined;
+      const short = stat && stats.includes(stat) ? SHORT_LABELS[stat] : undefined;
+      return g.length === 1 && short && c.text.startsWith(short) ? { stat, value: c.text.slice(short.length), key: JSON.stringify([c.text.slice(short.length), c.popular, c.itemColor, c.slots]) } : undefined;
+    };
+    const same = new Map<string, ConditionLine[][]>();
+    for (const g of out) {
+      const x = rest(g);
+      if (x) same.set(x.key, [...(same.get(x.key) ?? []), g]);
+    }
+    for (const gs of same.values()) {
+      if (new Set(gs.map((g) => rest(g)!.stat)).size !== stats.length) continue;
+      const lines = gs.map((g) => g[0]!);
+      const { via: _, element: __, ...first } = lines[0]!;
+      const joined: ConditionLine = { ...first, text: `${label}${rest(gs[0]!)!.value}`, full: lines.map((c) => c.full).join(' / '), name: lines.map((c) => c.name).join(' / '), game: lines.flatMap((c) => c.game), conditions: lines.flatMap((c) => c.conditions!) };
+      out = out.flatMap((g) => (g === gs[0] ? [[joined]] : gs.includes(g) ? [] : [g]));
+    }
+    return out;
+  }, groups);
+}
+
 /** 줄 이름. 여러 자리의 합("라뎀 99" = 접두 + 접미)은 "접두+접미" */
 function rowLabel(c: ConditionLine): string {
   if (c.slots?.length) return [...c.slots].sort((a, b) => SLOT_ORDER.indexOf(a) - SLOT_ORDER.indexOf(b)).map((s) => (s === 'larzuk' ? SOCKETS : SLOT_LABEL[s])).join('+');
@@ -85,7 +116,8 @@ const sameStat = (a: ConditionLine, b: ConditionLine) => {
 };
 
 /** 필수·선호 표 */
-export function slotTable({ core, extras, rooted, combos = [] }: SlotSource, { mode, quality, affixName }: SlotTableOptions): CardSlot[] {
+export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSource, { mode, quality, affixName }: SlotTableOptions): CardSlot[] {
+  const extras = joinChoices(each, mode);
   const magic = quality === 'magic';
   const affixCount = magic ? ONE : quality === 'rare' || quality === 'crafted' ? MANY : undefined;
   interface Item { cell: SlotCell; color?: string }
@@ -124,7 +156,7 @@ export function slotTable({ core, extras, rooted, combos = [] }: SlotSource, { m
       else row.required.push(...popularFirst.map(([c]): Item => ({ cell: one(c!, 'required'), ...(c!.itemColor ? { color: c!.itemColor } : {}) })));
     }
   } else {
-    const singles = extras.filter((g) => g.length === 1).map((g) => g[0]!);
+    const singles = each.filter((g) => g.length === 1).map((g) => g[0]!);
     for (const g of extras) {
       if (g.length === 1) {
         rowAt(rowLabel(g[0]!)).preferred.push({ cell: one(g[0]!, 'preferred', true) });
