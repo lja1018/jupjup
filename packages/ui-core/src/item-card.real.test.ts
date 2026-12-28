@@ -151,7 +151,7 @@ it('이름은 게임의 등급 색: 매직 파랑, 레어 노랑, 노멀 흰색,
     const g = appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups[0]!;
     return [g.compare?.card, g.items[0]?.card, g.empty?.card].flatMap((c) => (c && laid(c).find((b) => b.kind === 'line')) ?? []).map((b) => b.line.tone);
   };
-  expect(tone('작은 부적')).toEqual(['magic', 'magic']);
+  expect(tone('작은 부적')).toEqual(['magic']);
   expect(tone('매직 수웨이야')).toEqual(['magic', 'magic']);
   expect(tone('매직 신발')).toEqual(['magic']);
   expect(tone('레어 반지')).toEqual(['name', 'name']);

@@ -333,7 +333,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
           y += small.line;
         }
       }
-    } else if (b.kind === 'slots') slotTable(b.rows);
+    } else if (b.kind === 'slots') slotTable(b.rows, b.untitled);
     else if (b.kind === 'uses') uses(b.title, b.items);
     else if (b.kind === 'gap') y += gap;
     else if (b.kind === 'notes') {
@@ -398,9 +398,9 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     return { items, rows: row };
   }
   /** 필수·선호 표: 줄 = 붙는 자리, 열 = 필수 / 선호 */
-  function slotTable(rows: CardSlot[]) {
+  function slotTable(rows: CardSlot[], untitled = false) {
     inner = room;
-    const labelWidth = Math.max(...rows.map((r) => Math.max(widthOf(r.label), widthOf(r.count ?? '', note.size - 2)))) + SLOTS.column;
+    const labelWidth = Math.max(...rows.map((r) => Math.max(widthOf(r.label), ...(r.heads ?? []).map((x) => widthOf(x.text)), widthOf(r.count ?? '', note.size - 2)))) + SLOTS.column;
     const free = room - labelWidth;
     const lineWidth = (l: SlotLine) => l.cells.reduce((w, c) => w + cellWidth(c) + SLOTS.gap, (l.color ? widthOf(l.color, small.size) + SLOTS.gap : 0) - SLOTS.gap);
     const cellsOf = (key: 'required' | 'preferred') => rows.flatMap((r) => r[key]);
@@ -416,16 +416,19 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     }
     const at = labelWidth + left + SLOTS.column;
     y += SLOTS.top;
-    texts.push({ text: '필수', color: COLOR.text, x: labelWidth, top: y, size: SIZE, line: LINE }, ...(two ? [{ text: '선호', color: COLOR.text, x: at, top: y, size: SIZE, line: LINE }] : []));
-    y += LINE + SLOTS.pad;
+    if (!untitled) {
+      texts.push({ text: '필수', color: COLOR.text, x: labelWidth, top: y, size: SIZE, line: LINE }, ...(two ? [{ text: '선호', color: COLOR.text, x: at, top: y, size: SIZE, line: LINE }] : []));
+      y += LINE + SLOTS.pad;
+    }
     for (const r of rows) {
       slotRules.push(y);
       y += 1 + SLOTS.pad;
-      texts.push({ text: r.label, color: COLOR.text, x: 0, top: y, size: SIZE, line: LINE });
+      const heads = r.heads?.map((x) => x.text) ?? [r.label];
+      heads.forEach((text, i) => texts.push({ text, color: COLOR.text, x: 0, top: y + i * LINE, size: SIZE, line: LINE }));
       if (r.count) texts.push({ text: r.count, color: COLOR.preferred, x: 0, top: y + LINE - 2, size: note.size - 2, line: small.line });
       const cells = [placeLines(r.required, left), placeLines(r.preferred, room - at)];
       cells.forEach(({ items }, i) => items.forEach((c) => texts.push({ text: c.text, color: c.color, x: (i ? at : labelWidth) + c.x, top: y + c.row * LINE, size: c.small ? small.size : SIZE, line: LINE })));
-      y += Math.max(r.count ? LINE - 2 + small.line : LINE, ...cells.map((c) => c.rows * LINE)) + SLOTS.pad;
+      y += Math.max(r.count ? LINE - 2 + small.line : heads.length * LINE, ...cells.map((c) => c.rows * LINE)) + SLOTS.pad;
     }
     y += SLOTS.bottom;
   }

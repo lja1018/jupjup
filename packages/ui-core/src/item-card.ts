@@ -475,7 +475,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
 
 /** 카드에서 복사할 수 있는 이름들 (나온 순서, 중복 없이) — 본문을 클릭할 수 없는 플러그인의 동작 메뉴용 */
 export function cardCopies(card: Card): { text: string; copy: string }[] {
-  const lines = card.blocks.flatMap((b): CardLine[] => (b.kind === 'line' ? [b.line] : b.kind === 'slots' ? b.rows.flatMap((r) => [...r.required, ...r.preferred].flatMap((l) => l.cells)) : b.kind === 'uses' ? b.items.flatMap((u) => u.preferred?.cells ?? []) : b.kind === 'image' ? (b.beside ?? []) : b.kind === 'small' ? b.rows.flatMap((r) => r.items) : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.lines ?? []), ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
+  const lines = card.blocks.flatMap((b): CardLine[] => (b.kind === 'line' ? [b.line] : b.kind === 'slots' ? b.rows.flatMap((r) => [...(r.heads ?? []), ...[...r.required, ...r.preferred].flatMap((l) => l.cells)]) : b.kind === 'uses' ? b.items.flatMap((u) => u.preferred?.cells ?? []) : b.kind === 'image' ? (b.beside ?? []) : b.kind === 'small' ? b.rows.flatMap((r) => r.items) : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.lines ?? []), ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
   const seen = new Set<string>();
   return lines.flatMap((l) => (l.copy && !seen.has(l.copy) && seen.add(l.copy) ? [{ text: l.text, copy: l.copy }] : []));
 }

@@ -48,6 +48,8 @@ function shortText(c: ConditionLine, mode: DisplayMode, nameOnly: boolean): stri
   if (mode === 'en') return `${c.text.replace(/ \([^()]* Only\)/g, '')}${mark}`;
   // "네크로맨서 기술 2" → "강령술사 2", "독과 뼈 기술 3" → "독과 뼈 3" (직업 이름은 게임 문구로)
   const tree = c.conditions?.length === 1 && c.conditions[0]!.param !== undefined && / 기술 \d/.test(c.text) ? c.game[0] : undefined;
+  // 수치를 정하지 않은 기술 부적: "투창과 창 기술" → "투창과 창"
+  if (c.conditions?.length === 1 && c.conditions[0]!.stat === 'item_addskill_tab' && / 기술$/.test(c.text)) return c.text.replace(/ 기술$/, '');
   if (tree) return tree.replace(/ \([^()]* 전용\)$/, '').replace(/ 기술 (?=\d)/, ' ');
   if (isStaff(c) && c.conditions?.every((x) => x.param !== undefined)) {
     // 스태프 모드는 3 이 끝이라 "3↑" 은 "3"
