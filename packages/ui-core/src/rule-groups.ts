@@ -40,7 +40,7 @@ export function createRuleGroups({ mode, fmt }: ScreenContext) {
   /**
    * 선호가 없는 규칙은 공통 조건으로 먼저 묶여(groupHits) 규칙마다 다른 접두가 '다음 중 하나' 의 후보가 된다.
    * 접두만 다르면 선호가 있는 규칙과 똑같이 "A 또는 B" 로 보이게 규칙 하나씩으로 되돌린다 (매직 물리드루 뚜껑, 사용자 2026-12-28).
-   * 용도 이름이 없으면 그대로 — 제목이 접두를 늘어놓은 긴 줄이 된다 (매직 목걸이 패캐 10)
+   * 용도 이름이 없으면 그대로 — 제목이 접두를 늘어놓은 긴 줄이 된다
    */
   function splitPrefixes(f: HitFamily): HitFamily[] {
     if (f.root || f.variants.length < 2 || !useOf(f)) return [f];
