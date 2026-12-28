@@ -93,5 +93,67 @@
         ]
       }
     ]
+  },
+  {
+    "id": "magic-druid-pelt-dru2-volcano",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 244 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "불드루",
+    "patch": "3.4.95032",
+    "ranked": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 234 },
+          { "stat": "item_singleskill", "min": 1, "param": 249 }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 235 },
+          { "stat": "item_singleskill", "min": 1, "param": 247 },
+          { "stat": "item_singleskill", "min": 1, "param": 237 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic-druid-pelt-ele3-volcano",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 244 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "불드루",
+    "patch": "3.4.95032",
+    "ranked": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 234 },
+          { "stat": "item_singleskill", "min": 1, "param": 249 }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 235 },
+          { "stat": "item_singleskill", "min": 1, "param": 247 },
+          { "stat": "item_singleskill", "min": 1, "param": 237 }
+        ]
+      }
+    ]
   }
 ]
