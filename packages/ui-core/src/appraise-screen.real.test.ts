@@ -20,7 +20,7 @@ describe('item group header', () => {
     expect(g.header.title).toBe('모너크 · 매직');
     expect(g.header.subtitle).toBe('엘리트');
     const image = g.items[0]!.card!.blocks[0]!;
-    expect(image.kind === 'image' && image.beside?.[0]).toEqual({ text: '매직 모너크 · 엘리트', tone: 'magic', copy: '모너크' });
+    expect(image.kind === 'image' && image.beside?.[0]).toEqual({ text: '모너크 · 엘리트', tone: 'magic', copy: '모너크' });
   });
 });
 

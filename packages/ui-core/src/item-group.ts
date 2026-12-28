@@ -60,7 +60,7 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
           };
     const bases = targetBases(g, g.hits.map((h) => h.rule));
     const rulesOf = (fs: HitFamily[]) => fs.flatMap((f) => [...(f.root ? [f.root] : []), ...f.variants]).map((h) => h.rule);
-    const families = nestUses(combineUses(mergeFamilies(groupHits(g.hits))), (fs) => targetBases(g, rulesOf(fs))).map(({ units, nested, order }) => ({ order, ...(units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier, nested)) }));
+    const families = nestUses(combineUses(mergeFamilies(groupHits(g.hits))), (fs) => targetBases(g, rulesOf(fs))).map(({ units, nested, order }) => ({ order, ...(units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, tier, nested)) }));
     const sources = families.flatMap((x) => x.sources.map((source, i) => ({ source, at: x.order[i]! }))).sort((a, b) => a.at - b.at).map((x) => x.source);
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     return {
