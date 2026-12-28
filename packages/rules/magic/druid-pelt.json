@@ -86,16 +86,17 @@
     "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }]
   },
   {
-    "id": "magic-druid-pelt-dru2-volcano",
+    "id": "magic-druid-pelt-ele3-volcano",
     "target": { "types": ["pelt"], "qualities": ["magic"] },
     "wanted": [
-      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
       { "stat": "item_singleskill", "min": 3, "param": 244 },
       { "stat": "maxhp", "min": 60, "best": 60 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
     "use": "불드루",
+    "note": "꺼불에 밀려서 다 붙지 않으면 잘 안씀",
     "patch": "3.4.95032",
     "ranked": true,
     "extras": [
@@ -117,16 +118,17 @@
     ]
   },
   {
-    "id": "magic-druid-pelt-ele3-volcano",
+    "id": "magic-druid-pelt-dru2-volcano",
     "target": { "types": ["pelt"], "qualities": ["magic"] },
     "wanted": [
-      { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
       { "stat": "item_singleskill", "min": 3, "param": 244 },
       { "stat": "maxhp", "min": 60, "best": 60 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
     "use": "불드루",
+    "note": "꺼불에 밀려서 다 붙지 않으면 잘 안씀",
     "patch": "3.4.95032",
     "ranked": true,
     "extras": [
@@ -146,5 +148,35 @@
         ]
       }
     ]
+  },
+  {
+    "id": "magic-druid-pelt-shape3-fury",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 16, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 248 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "물리드루",
+    "note": "탈태에 밀려서 다 붙지 않으면 잘 안씀",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-druid-pelt-dru2-fury",
+    "target": { "types": ["pelt"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 248 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "물리드루",
+    "note": "탈태에 밀려서 다 붙지 않으면 잘 안씀",
+    "patch": "3.4.95032"
   }
 ]

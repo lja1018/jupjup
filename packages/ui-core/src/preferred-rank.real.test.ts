@@ -27,7 +27,7 @@ describe('선호 순위는 간격으로 (사용자 2026-12-28)', () => {
 
   it('매직 드루 뚜껑 불드루: 접두 둘이 카드 한 장, 선호는 두 묶음', () => {
     const c = card('매직 드루 뚜껑', '불드루');
-    expect(slotTexts(c).slice(0, 2)).toEqual([['접두 1개', '드루이드 2 [대변인의]', '원소 3 [가이아]'], ['접미 1개', '피 60 [거수의]']]);
+    expect(slotTexts(c).slice(0, 2)).toEqual([['접두 1개', '원소 3 [가이아]', '드루이드 2 [대변인의]'], ['접미 1개', '피 60 [거수의]']]);
     expect(slotTexts(c)[2]!.slice(0, 2)).toEqual(['스태프 최대 3개', '화산 3']);
     expect(slotTexts(c)[3]).toEqual(['소켓', '2소켓(L)']);
     expect(ranks(c)).toEqual(FIRE);
