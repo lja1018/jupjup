@@ -40,6 +40,10 @@ const IMAGE = { top: 3, bottom: 8, beside: 14 };
 const SMALL = { above: 6, top: 4 };
 /** 필수·선호 표와 '다른 용도': gap = 옵션 사이, affix = 접사 이름과의 사이, column = 칸 사이, pad = 줄 위아래 */
 const SLOTS = { top: 6, bottom: 6, gap: 14, affix: 7, column: 14, pad: 3, usesTop: 6, useGap: 5 };
+/** 색 이름 앞의 견본: 네모 한 변, 이름과의 사이, 검은색도 보이게 하는 테두리 */
+const SWATCH = { size: 11, gap: 9, border: '#8a8a8a' };
+/** 표의 칸 안에 놓은 글자 하나. swatch = 앞에 그리는 색 견본 */
+type SlotText = { text: string; color: string; x: number; row: number; small?: true; swatch?: string };
 /** 표 안의 선: 카드 테두리보다 흐리게 */
 const SLOT_RULE = '#333333';
 /** '다음 중 하나' 상자: 제목은 위 테두리 가운데에 걸친다. out = 글자 영역보다 바깥으로 나가는 폭 */
@@ -281,7 +285,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   /** 필수·선호 표의 선 (y, 상자 안쪽 폭) */
   const slotRules: number[] = [];
   /** 왼쪽 맞춤 글자: x = 글자 영역의 왼쪽에서 */
-  const texts: { text: string; color: string; x: number; top: number; size: number; line: number }[] = [];
+  const texts: { text: string; color: string; x: number; top: number; size: number; line: number; swatch?: string }[] = [];
   const tablesAt: { table: (typeof tables)[number]; top: number }[] = [];
   for (const b of card.blocks) {
     if (b.kind === 'image') {
@@ -374,27 +378,37 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   function cellWidth(c: SlotCell): number {
     return widthOf(c.text) + (c.affix ? SLOTS.affix + widthOf(c.affix, small.size) : 0);
   }
+  /** 색 이름 열의 폭 (색 이름이 없으면 0) */
+  function colorColumn(lines: SlotLine[]): number {
+    const names = lines.flatMap((l) => (l.color ? [widthOf(l.color, small.size)] : []));
+    return names.length ? SWATCH.size + SWATCH.gap + Math.max(...names) + SLOTS.gap : 0;
+  }
   /** 칸 하나를 폭에 맞춰 놓는다 (그리지 않고 자리만). 옵션 사이는 간격으로만, 옵션 중간에서는 되도록 나누지 않는다 */
-  function placeLines(lines: SlotLine[], max: number): { items: { text: string; color: string; x: number; row: number; small?: true }[]; rows: number } {
-    const items: { text: string; color: string; x: number; row: number; small?: true }[] = [];
+  function placeLines(lines: SlotLine[], max: number, colorWidth = 0): { items: SlotText[]; rows: number } {
+    const items: SlotText[] = [];
     let row = 0;
     for (const l of lines) {
-      let x = 0;
+      // 색 이름은 왼쪽 열, 옵션은 오른쪽 열에 맞춘다
+      const start = l.color ? colorWidth : 0;
+      let x = start;
       const put = (text: string, color: string, before: number, isSmall?: true) => {
         const w = widthOf(text, isSmall ? small.size : SIZE);
-        if (x && x + before + w > max) [x, row] = [0, row + 1];
-        else if (x) x += before;
-        const parts = w > max ? wrap(text.split(' '), max, isSmall ? small.size : SIZE) : [text];
+        // 색 열이 있는 줄에서 접사 이름이 길면 이름 자리에 맞춰 이어 쓴다
+        const hang = !!l.color && !!isSmall && x > start && x + before + w > max;
+        if (x > start && x + before + w > max && !hang) [x, row] = [start, row + 1];
+        else if (x > start) x += before;
+        const from = hang ? x : start;
+        const parts = x + w > max ? wrap(text.split(' '), max - from, isSmall ? small.size : SIZE) : [text];
         parts.forEach((part, i) => {
-          if (i) [x, row] = [0, row + 1];
+          if (i) [x, row] = [from, row + 1];
           items.push({ text: part, color, x, row, ...(isSmall ? { small: true } : {}) });
           x += widthOf(part, isSmall ? small.size : SIZE);
         });
       };
-      if (l.color) put(l.color, COLOR.text, 0, true);
+      if (l.color) items.push({ text: l.color, color: COLOR.text, x: SWATCH.size + SWATCH.gap, row, small: true, ...(l.swatch ? { swatch: l.swatch } : {}) });
       for (const c of l.cells) {
         // 이름까지 들어갈 자리가 없으면 옵션부터 다음 줄로
-        if (x && x + SLOTS.gap + cellWidth(c) > max) [x, row] = [0, row + 1];
+        if (x > start && ((l.color && c.affix) || x + SLOTS.gap + cellWidth(c) > max)) [x, row] = [start, row + 1];
         put(c.text, COLOR[c.tone], SLOTS.gap);
         if (c.affix) put(c.affix, COLOR.text, SLOTS.affix, true);
       }
@@ -407,7 +421,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     inner = room;
     const labelWidth = Math.max(...rows.map((r) => Math.max(widthOf(r.label), ...(r.heads ?? []).map((x) => widthOf(x.text)), widthOf(r.count ?? '', note.size - 2)))) + SLOTS.column;
     const free = room - labelWidth;
-    const lineWidth = (l: SlotLine) => l.cells.reduce((w, c) => w + cellWidth(c) + SLOTS.gap, (l.color ? widthOf(l.color, small.size) + SLOTS.gap : 0) - SLOTS.gap);
+    const lineWidth = (l: SlotLine) => l.cells.reduce((w, c) => w + cellWidth(c) + SLOTS.gap, (l.color ? colorColumn([l]) : 0) - SLOTS.gap);
     const cellsOf = (key: 'required' | 'preferred') => rows.flatMap((r) => r[key]);
     const natural = (key: 'required' | 'preferred', title: string) => Math.max(widthOf(title), ...cellsOf(key).map(lineWidth));
     const longest = (key: 'required' | 'preferred', title: string) => Math.max(widthOf(title), ...cellsOf(key).flatMap((l) => l.cells.map(cellWidth)));
@@ -420,6 +434,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
       left = a + b <= both ? a : minA + minB <= both ? Math.min(a, Math.max(minA, Math.min(both - minB, both - Math.min(b, both / 2)))) : Math.min(minA, Math.max(both / 2, both - minB));
     }
     const at = labelWidth + left + SLOTS.column;
+    const colors = [colorColumn(cellsOf('required')), colorColumn(cellsOf('preferred'))];
     y += SLOTS.top;
     if (!untitled) {
       texts.push({ text: '필수', color: COLOR.text, x: labelWidth, top: y, size: SIZE, line: LINE }, ...(two ? [{ text: '선호', color: COLOR.text, x: at, top: y, size: SIZE, line: LINE }] : []));
@@ -431,8 +446,8 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
       const heads = r.heads?.map((x) => x.text) ?? [r.label];
       heads.forEach((text, i) => texts.push({ text, color: COLOR.text, x: 0, top: y + i * LINE, size: SIZE, line: LINE }));
       if (r.count) texts.push({ text: r.count, color: COLOR.preferred, x: 0, top: y + LINE - 2, size: note.size - 2, line: small.line });
-      const cells = [placeLines(r.required, left), placeLines(r.preferred, room - at)];
-      cells.forEach(({ items }, i) => items.forEach((c) => texts.push({ text: c.text, color: c.color, x: (i ? at : labelWidth) + c.x, top: y + c.row * LINE, size: c.small ? small.size : SIZE, line: LINE })));
+      const cells = [placeLines(r.required, left, colors[0]), placeLines(r.preferred, room - at, colors[1])];
+      cells.forEach(({ items }, i) => items.forEach((c) => texts.push({ text: c.text, color: c.color, x: (i ? at : labelWidth) + c.x, top: y + c.row * LINE, size: c.small ? small.size : SIZE, line: LINE, ...(c.swatch ? { swatch: c.swatch } : {}) })));
       y += Math.max(r.count ? LINE - 2 + small.line : heads.length * LINE, ...cells.map((c) => c.rows * LINE)) + SLOTS.pad;
     }
     y += SLOTS.bottom;
@@ -519,7 +534,10 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   for (const p of placed) body.push(draw(p.text, p.left === undefined ? (canvas - widthOf(p.text, p.size)) / 2 : canvas / 2 + p.left, p.top, p.colors ?? COLOR[p.tone], p.size, p.line));
   const textLeft = (canvas - inner) / 2;
   for (const at of slotRules) body.push(`<path d='M${round(textLeft)},${round(at) + 0.5}h${round(inner)}' stroke='${SLOT_RULE}'/>`);
-  for (const t of texts) body.push(draw(t.text, textLeft + t.x, t.top, t.color, t.size, t.line));
+  for (const t of texts) {
+    if (t.swatch) body.push(`<rect x='${round(textLeft + t.x - SWATCH.gap - SWATCH.size) + 0.5}' y='${round(t.top + (t.line - SWATCH.size) / 2) + 0.5}' width='${SWATCH.size}' height='${SWATCH.size}' fill='${t.swatch}' stroke='${SWATCH.border}'/>`);
+    body.push(draw(t.text, textLeft + t.x, t.top, t.color, t.size, t.line));
+  }
   for (const { table, top } of tablesAt) {
     const x0 = (canvas - table.width) / 2;
 for (const c of table.cells) if (c.text) body.push(draw(c.text, x0 + c.x, top + c.top, COLOR[c.tone]));

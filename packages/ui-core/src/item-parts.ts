@@ -55,7 +55,7 @@ export function createItemParts({ catalog, mode, quick, fmt }: ScreenContext) {
     if (g.quality !== 'magic') return undefined;
     const possible = possibleAffixes(catalog, { ...(g.item.kind === 'base' ? { baseCode: g.item.code } : { typeCode: g.item.code }), quality: g.quality });
     const shown = mode === 'both' ? 'ko' : mode;
-    return ({ alts, slots = [], conditions, via }) => {
+    return ({ alts, slots = [], conditions, via, itemColor }) => {
       if (alts || !slots.length || !slots.every((s) => s === 'prefix' || s === 'suffix')) return undefined;
       // 접두 + 접미의 합("날카로운 + 폭행의")과 소켓은 판정이 찾은 이름 그대로
       if (!conditions || slots.length > 1) return via?.replaceAll(' + ', ', ');
@@ -71,7 +71,8 @@ export function createItemParts({ catalog, mode, quick, fmt }: ScreenContext) {
       // 규칙의 으뜸보다 더 높은 접사(어레 76 → 강철의 132)가 있어도 으뜸이 딱 그 값인 접사로
       const names = [...new Set((all.some((x) => x.exact) ? all.filter((x) => x.exact) : all).map((x) => t(x.affix.name, shown)))];
       if (!names.length) return via;
-      return names.length > 2 ? `${names[0]}~${names.at(-1)}` : names.join(', ');
+      // 색이 바뀌는 접사는 줄이지 않고 모두 (사용자 2026-12-28)
+      return names.length > 2 && !itemColor ? `${names[0]}~${names.at(-1)}` : names.join(', ');
     };
   }
 

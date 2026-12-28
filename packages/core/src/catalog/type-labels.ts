@@ -10,7 +10,7 @@ import type { Catalog } from './catalog';
 export const TYPE_LABELS_KO: Record<string, string> = {
   jewl: '주얼', char: '부적', scha: '작은 부적', mcha: '큰 부적', lcha: '거대 부적',
   ring: '반지', amul: '목걸이', circ: '써클릿', helm: '투구', tors: '갑옷', shld: '방패',
-  glov: '장갑', belt: '허리띠', boot: '신발', weap: '무기', armo: '방어구', misc: '기타',
+  glov: '장갑', belt: '허리띠', boot: '신발', weap: '무기', mele: '근접 무기', armo: '방어구', misc: '기타',
   knif: '단검', tkni: '투척 단검', swor: '검', axe: '도끼', taxe: '투척 도끼', club: '곤봉',
   mace: '철퇴', hamm: '망치', scep: '셉터', wand: '원드', staf: '지팡이', bow: '활', xbow: '쇠뇌',
   spea: '창', pole: '미늘창', jave: '투창', orb: '오브', h2h: '클로', h2h2: '클로',

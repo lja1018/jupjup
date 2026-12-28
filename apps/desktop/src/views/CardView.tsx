@@ -29,14 +29,18 @@ function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; l
   );
 }
 
-/** 필수·선호 표의 칸 하나: 옵션 사이는 간격으로만, 접사 이름은 옆에 흰 글자로 */
+/** 필수·선호 표의 칸 하나: 옵션 사이는 간격으로만, 접사 이름은 옆에 흰 글자로. 아이템 색 이름은 견본과 함께 왼쪽 열에 */
 function SlotCells({ lines }: { lines: SlotLine[] }) {
-  return lines.map((l, i) => (
-    <div key={i} className="cells">
-      {l.color && <span className="affix">{l.color}</span>}
-      {l.cells.map((c, j) => <span key={j} className="cell"><Text line={c} />{c.affix && <span className="affix">{c.affix}</span>}</span>)}
-    </div>
-  ));
+  return lines.map((l, i) => {
+    const cells = l.cells.map((c, j) => <span key={j} className="cell"><Text line={c} />{c.affix && <span className="affix">{c.affix}</span>}</span>);
+    if (!l.color) return <div key={i} className="cells">{cells}</div>;
+    return (
+      <div key={i} className="colored">
+        <span className="affix">{l.swatch && <i className="swatch" style={{ background: l.swatch }} />}{l.color}</span>
+        <div className={l.cells.some((c) => c.affix) ? 'cells stacked' : 'cells'}>{cells}</div>
+      </div>
+    );
+  });
 }
 
 function Block({ b }: { b: CardBlock }) {

@@ -32,7 +32,7 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
     // 매직으로만 나오는 종류(부적)는 등급이 하나뿐이라 안 보여 준다 (사용자 2026-12-13)
     const itemType = g.item.kind === 'type' ? g.item.code : g.item.typeCode;
     const magicOnly = g.quality === 'magic' && !!itemType && !!catalog.itemType(itemType)?.alwaysMagic && !catalog.itemType(itemType)?.canBeRare;
-    const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : []);
+    const typeNotes = notesFor(notes, g.types, g.quality, g.unique ? [g.unique.key] : [], g.item.kind === 'base' && !!catalog.base(g.item.code)?.weapon?.twoHanded);
     const unused = typeNotes.some((n) => n.unused);
     // "매직 신발: 밸류 판별 규칙 미등록." 같은 메모는 UNREGISTERED 표시와 같은 말이라 뺀다 (메모 원문은 그대로)
     const pinned: Row[] = typeNotes.filter((n) => !/밸류 판별 규칙 미등록\.?$/.test(n.note)).map((n) => {
