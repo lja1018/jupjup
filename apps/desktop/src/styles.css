@@ -190,6 +190,12 @@ main.gamble { padding: 16px 20px 0; }
 .item-card .cells { display: flex; flex-wrap: wrap; gap: 0 14px; }
 .item-card .cell { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
 .item-card .affix { font-size: 16px; color: #fff; white-space: nowrap; }
+/* 색이 바뀌는 옵션: 색 견본·이름 열 + 옵션 열. 폭을 고정해 접두·접미 줄의 옵션이 같은 자리에서 시작한다 */
+.item-card .colored { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: baseline; }
+.item-card .swatch { display: inline-block; width: 11px; height: 11px; margin-right: 9px; border: 1px solid #8a8a8a; }
+.item-card .stacked { flex-direction: column; }
+.item-card .colored .cell { flex-wrap: nowrap; }
+.item-card .colored .cell .affix { white-space: normal; }
 .item-card .uses { padding: 6px 0; border-top: 1px solid #333; text-align: left; color: #fff; }
 .item-card .use + .use { margin-top: 5px; }
 .item-card .flow { max-width: 460px; margin: 0 auto; }

@@ -147,17 +147,21 @@ export function splitTypes(catalog: Catalog, items: ItemSearchResult[]): ItemSea
   return [...new Map(out.map((i) => [`${i.kind}:${i.code}`, i])).values()];
 }
 
+const MELEE = 'mele';
+
 /**
  * 규칙이 성립하는 하위 종류를 검색할 수 있는 이름으로 ("방어구" → 투구·갑옷·방패…).
- * 그 종류 자체에는 규칙이 없을 때 "규칙이 없다" 대신 어디에 있는지 알려 주는 용도. 바로 아래 단계의 이름만 (팔라딘 방패가 아니라 방패)
+ * 그 종류 자체에는 규칙이 없을 때 "규칙이 없다" 대신 어디에 있는지 알려 주는 용도. 바로 아래 단계의 이름만 (팔라딘 방패가 아니라 방패).
+ * 근접 무기는 검·도끼 …를 가리지 않고 그 앞에 함께 적는다 (사용자 2026-12-28)
  */
 export function subtypesWithRules(catalog: Catalog, rules: Rule[], typeCode: string, qualities: ItemQuality[] = ITEM_QUALITIES): ItemSearchResult[] {
   const below = (code: string, top: string) => code !== top && catalog.typeChain(code).includes(top);
-  const named = Object.keys(TYPE_LABELS_KO).filter((c) => below(c, typeCode));
+  const named = Object.keys(TYPE_LABELS_KO).filter((c) => c !== MELEE && below(c, typeCode));
   const outer = named.filter((c) => !named.some((o) => below(c, o)));
   const hasHit = (code: string) => qualities.some((quality) => appraise(catalog, rules, { typeCode: code, quality }).rules.some((r) => r.check.ok));
   const within = (top: string) => catalog.data.itemTypes.filter((t) => catalog.typeChain(t.code).includes(top));
-  return outer.filter((c) => within(c).some((t) => hasHit(t.code))).map((code) => ({ kind: 'type', code, label: typeLabel(catalog, code) }));
+  const found = outer.filter((c) => within(c).some((t) => hasHit(t.code)));
+  return [...(below(MELEE, typeCode) && hasHit(MELEE) ? [MELEE] : []), ...found].map((code) => ({ kind: 'type', code, label: typeLabel(catalog, code) }));
 }
 
 /**

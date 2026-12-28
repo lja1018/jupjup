@@ -18,6 +18,16 @@ export const CARD_COLOR: Record<CardTone, string> = {
 const NAME_TONE: Record<string, CardTone> = { normal: 'text', superior: 'text', magic: 'magic', rare: 'name', crafted: 'crafted', set: 'set', unique: 'unique' };
 export const nameTone = (quality: string): CardTone => NAME_TONE[quality] ?? 'name';
 
+/** 아이템 색(transformcolor 코드) → 색 이름 앞의 견본. 이름을 알아보기 위한 대략의 색이고 게임 속 색과 똑같지는 않다 (사용자 2026-12-28) */
+export const ITEM_COLOR: Record<string, string> = {
+  whit: '#e6e6e6', lgry: '#a8a8a8', dgry: '#5a5a5a', blac: '#1c1c1c',
+  lblu: '#8fb8ea', dblu: '#2a3a9c', cblu: '#4a78f0',
+  lred: '#e08a8a', dred: '#8e1c1c', cred: '#e0525a',
+  lgrn: '#8fd08f', dgrn: '#1f6b2c', cgrn: '#35c05a',
+  lyel: '#ece58a', dyel: '#b3a01c', lgld: '#d9c27a', dgld: '#9a7428',
+  lpur: '#c39ae0', dpur: '#5e2a8c', oran: '#e08a2a', bwht: '#ffffff',
+};
+
 /** 카드 그림: 한 칸 크기, 가장 높을 때의 높이 (이름·옵션이 화면 아래로 밀리지 않게) */
 const IMAGE_SIZE = { cell: 49, max: 96 };
 /** 에테리얼 그림의 불투명도 (게임 globaldatahd.json 의 etherealIconTransparency) */

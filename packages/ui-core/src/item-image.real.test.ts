@@ -50,7 +50,7 @@ describe('카드의 아이템 그림', () => {
     expect(tint('매직 수웨이야', '버프 클러')).toBeUndefined();
     expect(tint('매직 그레이터 탤런', 'PK 어쌔신 기술 2 + 공속 40')).toBe('dyel2');
     // 3함성 검은 고를 수 있는 옵션마다 색이 다르다
-    expect(tint('매직 콜블', '함성 3')).toBeUndefined();
+    expect(tint('매직 콜블', '함성검')).toBeUndefined();
     // 색을 안 입히는 베이스
     expect(tint('매직 목걸이', '인챈 소서')).toBeUndefined();
   });

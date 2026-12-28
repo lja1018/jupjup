@@ -132,13 +132,20 @@ it('함성검: 아이템 색이 바뀌는 후보는 같은 색끼리 한 줄, �
   const suffix = (mode: DisplayMode) => slotRow(card(mode), '접미 1개')!.map((x) => x.replace(/ \[[^\]]*\]/g, ''));
   for (const mode of ['ko', 'both'] as const)
     expect(suffix(mode)).toEqual([
-      '내회', 'Crystal Red:   라흡   마흡', 'Dark Gold:   힘', 'Crystal Blue:   적중 시 번개 파장   공격 시 번개', 'Light Blue:   공격 시 얼음살',
+      'Crystal Red:   라흡   마흡', 'Dark Gold:   힘', 'Crystal Blue:   적중 시 번개 파장   공격 시 번개', 'Light Blue:   공격 시 얼음살',
       'Black:   맥뎀   민뎀', 'Dark Red:   파뎀', 'Dark Blue:   콜뎀', 'Dark Green:   독뎀', 'Dark Yellow:   라뎀   공속 40',
     ]);
+  expect(group('함성검', 'type:swor:magic', 'ko').items[0]!.subtitle).toBe('함성 3 + 2소켓 + 다음 중 하나');
+  // 접두도 색 이름을 앞에, 색마다 견본 (사용자 2026-12-28)
+  expect(slotRow(card('ko'), '접두 1개')).toEqual(['Light Gold:   함성 3 [메아리치는]']);
+  const lines = card('ko').blocks.flatMap((b) => (b.kind === 'slots' ? b.rows : [])).flatMap((r) => r.required);
+  expect(lines.filter((l) => l.color).every((l) => /^#[0-9a-f]{6}$/.test(l.swatch!))).toBe(true);
+  // 색이 바뀌는 접사는 이름을 줄이지 않는다
+  expect(lines.flatMap((l) => l.cells).find((c) => c.text === '맥뎀')!.affix).toBe('대학살의, 도살의, 살육의, 도축의');
   expect(suffix('en')).toContain('Crystal Red:   Life stolen per hit   Mana stolen per hit');
   // 메모에도 색 이름을 되풀이하지 않고, 묶인 옵션도 이름을 복사할 수 있다
   expect(memo(card('ko')).join()).not.toMatch(/Crystal|Dark/);
-  expect(cardCopies(card('ko')).map((x) => x.text)).toEqual(expect.arrayContaining(['내회', '라흡', '공속 40']));
+  expect(cardCopies(card('ko')).map((x) => x.text)).toEqual(expect.arrayContaining(['라흡', '공속 40']));
 });
 
 it('노말 셉터: 선호가 전부 공통이면 한 번만', () => {

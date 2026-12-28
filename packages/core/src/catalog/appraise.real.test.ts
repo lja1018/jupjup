@@ -319,9 +319,9 @@ describe('magic gloves', () => {
 });
 
 describe('magic sword 3 warcry + Larzuk 2os', () => {
-  it('all 14 rules ok on swords: warcry prefix, suffix option, sockets via Larzuk', () => {
+  it('all 13 rules ok on swords: warcry prefix, suffix option, sockets via Larzuk', () => {
     const ids = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-')).map((r) => r.id);
-    expect(ids).toHaveLength(14);
+    expect(ids).toHaveLength(13);
     for (const id of ids) {
       // 에테는 필수가 아님 (선호 — note)
       expect(byId(id).target.ethereal, id).toBeUndefined();
@@ -341,7 +341,7 @@ describe('magic sword 3 warcry + Larzuk 2os', () => {
 describe('look (colour) conditions on swords', () => {
   it('colored conditions only accept colour-changing suffixes', () => {
     const look = userRules.filter((r) => r.id.startsWith('magic-sword-3warcry-2os~') && r.wanted.some((w) => w.colored));
-    expect(look).toHaveLength(12);
+    expect(look).toHaveLength(13);
     for (const r of look) {
       const c = checkRule(catalog, r, { typeCode: 'swor', quality: 'magic' });
       expect(c.ok, r.id).toBe(true);

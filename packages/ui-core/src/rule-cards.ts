@@ -5,6 +5,7 @@ import { copyName, slotRows, slotRowTitle, t, type ConditionLine, type SlotItem,
 import { itemCard, noteKey, ruleCard, noteTexts, picksOne, sectionBlocks, uniqueNotes, withoutShown, type CardHead, type CardSource } from './item-card';
 import { nameTone } from './card-style';
 import type { ItemParts } from './item-parts';
+import { withoutColorNote } from './labels';
 import type { ResultItem, Row, Section, Tag, Tone } from './layout';
 import { pinnedLines } from './note-lines';
 import { USE_WORDS, type NestedCard, type RuleGroups } from './rule-groups';
@@ -129,7 +130,8 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
     // 목록의 옵션 글자는 비교 표처럼 병기 모드여도 한글만 (사용자 2026-12-20). 아이템 이름은 병기 그대로
     const listText = mode === 'both' ? [...lines.core.filter((c) => c.item), ...groupLines(fs, 'ko').core.filter((c) => !c.item)].map((c) => c.text).join(' + ') : coreText;
-    const subtitle = [use ? listText : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
+    // 색 이름은 카드의 색 열에만
+    const subtitle = [use ? withoutColorNote(listText) : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
     const all = fs.flatMap((x) => [...(x.root ? [x.root] : []), ...x.variants]);
     const bySlot = !BY_SLOT_OFF.has(g.quality);
     const rooted = !!f.root;

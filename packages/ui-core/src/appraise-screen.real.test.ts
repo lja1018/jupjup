@@ -366,6 +366,12 @@ describe('상위 종류 이름으로 검색', () => {
     // 안내한 이름으로 찾으면 실제로 결과가 있다
     for (const name of magic.description!.split(': ')[1]!.split(' · ')) expect(screen(`매직 ${name}`).groups.some((g) => g.items.length), name).toBe(true);
   });
+  it('근접 무기로 찾기: 매직·레어, 매직 무기 안내는 근접 무기를 앞에 더하고 나머지 종류는 그대로 (사용자 2026-12-28)', () => {
+    const titles = (q: string) => itemGroup(screen(q).groups).items.map((x) => x.title);
+    for (const q of ['매직 근접', '매직 근접 무기', '매직근접', '근접 매직']) expect(titles(q), q).toEqual(['퀵로로', '에테 내회', '풀스옵']);
+    expect(titles('레어 근접')).toHaveLength(3);
+    expect(screen('매직 무기').groups[0]!.empty!.description).toBe('규칙이 있는 종류: 근접 무기 · 단검 · 검 · 도끼 · 곤봉 · 철퇴 · 망치 · 셉터 · 원드 · 지팡이 · 활 · 쇠뇌 · 창 · 오브 · 클로');
+  });
   it('투구 · 활 · 창: 자기 규칙 먼저, 그 뒤에 하위 종류 (사용자 2026-12-24)', () => {
     const codes = (q: string) => [...new Set(quickAppraise(catalog, userRules, q).groups.map((g) => g.item.code))];
     expect(['투구', '활', '창'].map(codes)).toEqual([['helm', 'phlm', 'pelt', 'circ'], ['bow', 'abow'], ['spea', 'aspe', 'ajav']]);

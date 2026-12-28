@@ -141,10 +141,15 @@ export interface SlotCell extends CardLine {
   /** 옆에 흰 글자로 쓰는 접사 이름 ("보석공의") — 매직의 접두·접미만. 숨기려면 slot-table 의 withoutAffixNames() */
   affix?: string;
 }
-/** 칸 안의 한 줄: 옵션 사이는 기호 없이 간격으로만 (사용자 2026-12-28) */
+/**
+ * 칸 안의 한 줄: 옵션 사이는 기호 없이 간격으로만 (사용자 2026-12-28).
+ * 색 이름이 있으면 색 이름은 왼쪽 열에, 옵션은 오른쪽 열에 — 접사 이름이 있는 옵션은 하나에 한 줄
+ */
 export interface SlotLine {
   /** 앞에 붙이는 아이템 색 이름 ("Crystal Red") */
   color?: string;
+  /** 색 이름 앞의 작은 색 견본 (card-style 의 ITEM_COLOR) */
+  swatch?: string;
   cells: SlotCell[];
 }
 /** 옵션이 붙는 자리 하나 (접두·접미·스태프·소켓 …) */

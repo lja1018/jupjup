@@ -1,4 +1,5 @@
 import { SHORT_CHOICES, SHORT_LABELS, type DisplayMode, type ModCondition } from '@jupjup/core';
+import { ITEM_COLOR } from './card-style';
 import { SLOT_LABEL, SLOT_ORDER, type ConditionLine } from './condition-line';
 import { COLOR_LABEL, withoutColorNote } from './labels';
 import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot } from './layout';
@@ -149,11 +150,13 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
   };
   const one = (c: ConditionLine, tone: CardTone, nameOnly = false) => named(c, groupLine([c], tone, mode, nameOnly));
 
+  const item = (c: ConditionLine): Item => ({ cell: one(c, 'required'), ...(c.itemColor ? { color: c.itemColor } : {}) });
+
   for (const c of core) {
     const row = rowAt(rowLabel(c));
     // 매직의 접두·접미는 '1개' 줄이라 "A 또는 B" 를 나란히 쓴다
     const each = row.count === ONE && c.alts ? c.alts : [c];
-    row.required.push(...each.map((x) => ({ cell: one(x, 'required') })));
+    row.required.push(...each.map(item));
   }
 
   if (combos.length) rowAt(COMBO_ROW, ONE).required.push(...combos.map((x) => ({ cell: groupLine(x, 'required', mode) })));
@@ -168,7 +171,7 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
       const row = rowAt(label, capacityOf(label) ?? ONE);
       // 이미 필수인 옵션이 있거나 셋 이하라 모두 필수로 읽힐 수 있으면 " / " 로
       if (row.count === MANY && (row.required.length || extras.length <= 3)) row.required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text: popularFirst.flat().map((c) => cellText(c, mode)).join(EITHER) } });
-      else row.required.push(...popularFirst.map(([c]): Item => ({ cell: one(c!, 'required'), ...(c!.itemColor ? { color: c!.itemColor } : {}) })));
+      else row.required.push(...popularFirst.map(([c]) => item(c!)));
     }
   } else {
     const singles = each.filter((g) => g.length === 1).map((g) => g[0]!);
@@ -203,7 +206,7 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
 function linesOf(items: { cell: SlotCell; color?: string }[]): SlotLine[] {
   if (!items.length) return [];
   const colors = [...new Set(items.map((x) => x.color))];
-  if (colors.some((x) => x)) return colors.map((color) => ({ ...(color ? { color: COLOR_LABEL[color] ?? color } : {}), cells: items.filter((x) => x.color === color).map((x) => (color ? { ...x.cell, text: withoutColorNote(x.cell.text) } : x.cell)) }));
+  if (colors.some((x) => x)) return colors.map((color) => ({ ...(color ? { color: COLOR_LABEL[color] ?? color, ...(ITEM_COLOR[color] ? { swatch: ITEM_COLOR[color] } : {}) } : {}), cells: items.filter((x) => x.color === color).map((x) => (color ? { ...x.cell, text: withoutColorNote(x.cell.text) } : x.cell)) }));
   const cells = items.map((x) => x.cell);
   const alone = (c: SlotCell) => c.text.includes(TOGETHER) || (!!c.affix && cells.length <= STACK_MAX);
   return cells.reduce<SlotLine[]>((out, c) => {
