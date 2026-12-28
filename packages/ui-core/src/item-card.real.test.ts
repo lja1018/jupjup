@@ -256,14 +256,16 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   });
 
   it('이름 있는 용도가 없으면 비교표에 이름 칸을 두지 않는다', () => {
-    const g = group('매직 주얼', 'type:jewl:magic');
-    expect(table(g.compare!.card).rows[0]!.map((x) => x.text)).toEqual(['증뎀 40 *']);
+    const g = group('매직 반지', 'type:ring:magic');
+    expect(table(g.compare!.card).rows[0]!.map((x) => x.text)).toEqual(['패캐 10 *']);
   });
 
   it('용도를 안 적은 줄은 이름 칸을 비우고, * 는 마지막 조건 뒤에', () => {
-    const rows = table(group('매직 주얼', 'type:jewl:magic').compare!.card).rows.map((r) => r.map((x) => x.text));
-    expect(rows.flat().filter((x) => x.startsWith('–'))).toEqual([]);
-    expect(rows).toContainEqual(['올레 15↑', '패힛 7']);
+    const rowsOf = (query: string, key: string) => table(group(query, key).compare!.card).rows.map((r) => r.map((x) => x.text));
+    const amulet = rowsOf('매직 목걸이', 'type:amul:magic');
+    expect(amulet.flat().filter((x) => x.startsWith('–'))).toEqual([]);
+    expect(amulet).toContainEqual(['', '', '패캐 10 *']);
+    expect(rowsOf('매직 방패', 'type:grim:magic')).toContainEqual(['악마 3', '오염된 자 소환 3']);
   });
 
   it('조건 하나만 다른 규칙은 한 묶음 (매직 셉터: 전투 기술 3 또는 팔라딘 기술 2)', () => {

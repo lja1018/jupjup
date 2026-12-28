@@ -2,8 +2,8 @@ import { groupHits, notesFor, type HitFamily, type QuickGroup } from '@jupjup/co
 import { nameTone } from './card-style';
 import type { DefenseLines } from './defense-lines';
 import { copyName, QUALITY_LABEL, t } from './format';
-import { baseCount, compareCard, emptyCard } from './item-card';
-import { ALONE, pairCard, pairRows, pairsOnly } from './pair-card';
+import { baseCount, compareCard, emptyCard, noteTexts, uniqueNotes } from './item-card';
+import { ALONE, PAIR_TYPES, pairCard, pairRows, pairsOnly } from './pair-card';
 import type { ItemParts } from './item-parts';
 import type { EmptyState, ResultGroup, ResultItem, Row, Section } from './layout';
 import { noteOutline, pinnedLines } from './note-lines';
@@ -63,16 +63,20 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
     const rulesOf = (fs: HitFamily[]) => fs.flatMap((f) => [...(f.root ? [f.root] : []), ...f.variants]).map((h) => h.rule);
     const families = nestUses(combineUses(mergeFamilies(groupHits(g.hits))), (fs) => targetBases(g, rulesOf(fs))).map(({ units, nested, order }) => ({ order, ...(units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, tier, nested)) }));
     const sources = families.flatMap((x) => x.sources.map((source, i) => ({ source, at: x.order[i]! }))).sort((a, b) => a.at - b.at).map((x) => x.source);
-    // 부적: 접미마다 한 줄씩 늘어놓지 않고 카드 한 장에 모두 (사용자 2026-12-28)
-    const pairs = magicOnly && families.length && pairsOnly(sources) ? pairRows(g.hits.map((h) => fmt.ruleConditions(h.rule, listMode, h.check)), listMode) : undefined;
+    // 부적·매직 주얼: 접미마다 한 줄씩 늘어놓지 않고 카드 한 장에 모두 (사용자 2026-12-28)
+    const pairType = magicOnly || (g.quality === 'magic' && !!itemType && PAIR_TYPES.has(itemType));
+    const pairs = pairType && families.length && pairsOnly(sources) ? pairRows(g.hits.map((h) => fmt.ruleConditions(h.rule, listMode, h.check)), listMode) : undefined;
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     const pairItem = (rows: NonNullable<typeof pairs>): ResultItem => {
-      const card = pairCard(rows, itemImages(g), { text: compareTitle, tone: nameTone(g.quality), copy: copyName(g.item.label, mode) }, pinnedLines(pinned), listMode);
+      const shared = pinnedLines(pinned);
+      const own = uniqueNotes([...shared, ...sources.flatMap(noteTexts)]).slice(shared.length);
+      const card = pairCard(rows, itemImages(g), { text: t(g.item.label, listMode), tone: nameTone(g.quality), copy: copyName(g.item.label, mode) }, [...shared, ...own], listMode);
+      const noteRows: Row[] = [...own.map((text) => ({ text })), ...pinned];
       return {
         key: `${g.item.code}:pairs`,
         title: compareTitle,
         accessories: [],
-        detail: [{ role: 'core', rows: rows.map((r) => ({ text: r.alone ? ALONE : r.heads.map((c) => c.text).join(' · '), tags: r.options.map((o) => ({ text: o.map((c) => c.text).join(' + '), full: o.map((c) => c.full).join(' + '), copy: o.map((c) => c.name).join(' + '), tone: 'slot.all' as const })) })) }, ...(pinned.length ? [{ role: 'notes' as const, title: '참고', rows: pinned }] : [])],
+        detail: [{ role: 'core', rows: rows.map((r) => ({ text: r.alone ? ALONE : r.heads.map((c) => c.text).join(' · '), tags: r.options.map((o) => ({ text: o.map((c) => c.text).join(' + '), full: o.map((c) => c.full).join(' + '), copy: o.map((c) => c.name).join(' + '), tone: 'slot.all' as const })) })) }, ...(noteRows.length ? [{ role: 'notes' as const, title: '참고', rows: noteRows }] : [])],
         card,
         actions: [],
       };
