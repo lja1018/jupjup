@@ -181,6 +181,7 @@
       "types": [
         "axe"
       ],
+      "twoHanded": true,
       "qualities": [
         "magic"
       ],
@@ -197,6 +198,7 @@
       "types": [
         "hamm"
       ],
+      "twoHanded": true,
       "qualities": [
         "magic"
       ]

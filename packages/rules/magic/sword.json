@@ -2,17 +2,17 @@
   {
     "id": "magic-sword-3warcry-2os",
     "target": { "types": ["swor"], "qualities": ["magic"] },
-    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 }],
+    "wanted": [{ "stat": "item_addskill_tab", "min": 3, "param": 14, "colored": true, "best": 3 }],
     "sockets": { "min": 2 },
     "tier": "A",
-    "note": "아이템 색깔이 바뀌어 룩용. 에테: 선호.",
+    "use": "함성검",
+    "note": "색상 변경에 따른 룩용. 에테 선호.",
     "patch": "3.4.95032",
     "extrasOnly": true,
     "extras": [
       {
         "tier": "A",
         "any": [
-          { "wanted": [{ "stat": "item_replenish_durability", "min": 1 }], "note": "에테: 선호." },
           { "stat": "lifedrainmindam", "min": 1, "colored": true },
           { "stat": "manadrainmindam", "min": 1, "colored": true },
           { "stat": "strength", "min": 1, "colored": true },
@@ -21,24 +21,13 @@
           { "stat": "item_skillonattack", "param": 49, "colored": true },
           { "stat": "maxdamage", "min": 1, "colored": true },
           { "stat": "mindamage", "min": 1, "colored": true },
-          { "wanted": [{ "stat": "firemaxdam", "colored": true, "min": 1 }], "note": "아이템 색깔이 바뀌어 룩용. 에테: 선호." },
-          { "wanted": [{ "stat": "coldmaxdam", "colored": true, "min": 1 }], "note": "아이템 색깔이 바뀌어 룩용. 에테: 선호." },
-          { "wanted": [{ "stat": "poisonmaxdam", "colored": true, "min": 1 }], "note": "아이템 색깔이 바뀌어 룩용. 에테: 선호." },
-          { "wanted": [{ "stat": "lightmaxdam", "colored": true, "min": 1 }], "note": "아이템 색깔이 바뀌어 룩용. 에테: 선호." }
+          { "stat": "firemaxdam", "min": 1, "colored": true },
+          { "stat": "coldmaxdam", "min": 1, "colored": true },
+          { "stat": "poisonmaxdam", "min": 1, "colored": true },
+          { "stat": "lightmaxdam", "min": 1, "colored": true },
+          { "stat": "item_fasterattackrate", "min": 40, "colored": true, "best": 40 }
         ]
       }
     ]
-  },
-  {
-    "id": "magic-sword-3warcry-ias40",
-    "target": { "types": ["swor"], "qualities": ["magic"] },
-    "wanted": [
-      { "stat": "item_addskill_tab", "min": 3, "param": 14, "best": 3 },
-      { "stat": "item_fasterattackrate", "min": 40, "colored": true, "best": 40 }
-    ],
-    "sockets": { "min": 2 },
-    "tier": "A",
-    "note": "아이템 색깔이 바뀌어 룩용. 에테: 선호.",
-    "patch": "3.4.95032"
   }
 ]

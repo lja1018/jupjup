@@ -69,5 +69,14 @@ it('이름만 다르고 내용이 같은 문장은 이름을 이어 한 줄로 (
 it.each(['ko', 'both'] as const)('색이 바뀌어 룩용이라는 말은 카드에 한 번만 (함성검, %s)', (mode) => {
   const items = screen('매직 검', mode).groups[0]!.items.filter((x) => memo(x.card!).some((m) => /색/.test(m)));
   expect(items).toHaveLength(1);
-  expect(memo(items[0]!.card!)).toEqual(['에테: 선호', '아이템 색깔이 바뀌어 룩용 (내회 제외)']);
+  expect(memo(items[0]!.card!)).toEqual(['색상 변경에 따른 룩용', '에테 선호']);
+});
+
+it('양손 도끼·망치 메모는 양손 베이스를 볼 때만 (사용자 2026-12-28)', () => {
+  const found = (query: string) => JSON.stringify(screen(query, 'ko').groups);
+  const text = (id: string) => (notes as TypeNote[]).find((n) => n.id === id)!.note;
+  expect(text('magic-2h-axe-none')).toBeTruthy();
+  const has = (query: string) => /양손/.test(found(query));
+  for (const q of ['매직 도끼', '매직 망치', '매직 버서커 액스']) expect(has(q), q).toBe(false);
+  expect(has('매직 배틀 액스')).toBe(true);
 });
