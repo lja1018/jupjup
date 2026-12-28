@@ -44,6 +44,10 @@ export interface ConditionLine {
   slots?: ConditionSlot[];
   /** 이 줄이 나타내는 조건 (세트·유니크 카드에서 같은 옵션 줄에 합칠 때) */
   conditions?: ModCondition[];
+  /** 이 중 하나면 되는 조건들 (규칙 둘을 합친 "A 또는 B") */
+  alts?: ConditionLine[];
+  /** 크래프트 종류 ("블러드") — 옵션이 아니라 아이템 이름에 붙는다 */
+  craft?: true;
   /** 옵션이 아닌 조건 */
   kind?: 'ethereal' | 'defense';
 }

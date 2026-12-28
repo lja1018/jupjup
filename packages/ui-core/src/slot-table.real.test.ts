@@ -1,0 +1,126 @@
+import { bundledCatalog } from '@jupjup/core/bundled';
+import { typeLabel, type DisplayMode, type Rule, type TypeNote } from '@jupjup/core';
+import { describe, expect, it } from 'vitest';
+import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import notes from '../../rules/notes.json';
+import { appraiseScreen } from './appraise-screen';
+import { slotRow, slotTexts, useTexts } from './card-text.test-helper';
+import { QUALITY_LABEL } from './labels';
+import type { Card, SlotCell } from './layout';
+import { hasAffixNames, withoutAffixNames } from './slot-table';
+
+const catalog = bundledCatalog();
+const groupsOf = (query: string, mode: DisplayMode = 'ko', rules: Rule[] = userRules) => appraiseScreen(catalog, { query, rules, notes: notes as TypeNote[], mode, narrowBy: false }).groups.filter((g) => g.kind === 'item');
+const card = (query: string, title: string, mode?: DisplayMode) => groupsOf(query, mode).flatMap((g) => g.items).find((x) => x.title === title)!.card!;
+
+describe('필수·선호 표 (사용자 2026-12-28)', () => {
+  it('매직: 접두·접미 1개, 하나에 한 줄씩 접사 이름과 함께', () => {
+    expect(slotTexts(card('매직 모너크', '4소켓'))).toEqual([
+      ['접두 1개', '4소켓 [보석공의]'],
+      ['접미 1개', '쌍패 [차폐의]', '피 60 [거수의]', '중감 75 [반발의]', '패힛 17 [평형의]', '리콰 -30% [단순성의]'],
+    ]);
+  });
+
+  it('매직 네크 방패: 포함되는 용도는 다른 용도로, 필요한 옵션은 전부', () => {
+    const poison = card('매직 부두 머리', '독넥');
+    expect(slotTexts(poison)).toEqual([
+      ['접두 1개', '독과 뼈 3 [맹독]', '강령술사 2 [강령술사의]'],
+      ['접미 1개', '- 쌍패 [차폐의]', '- 피 60 [거수의]', '- 내회 (에테) [자가 수리의, 회복의]'],
+      ['스태프', '맹독 확산 3', '- 저항 감소   부활'],
+      ['소켓', '- 2소켓(L)'],
+    ]);
+    expect(useTexts(poison)).toEqual([['사냥 독넥 극뎀 방패', '독과 뼈 3 · 맹독 확산 3 · 2소켓(L)']]);
+    expect(useTexts(card('매직 부두 머리', '본넥'))).toEqual([
+      ['PK 드넥전 극뎀 방패', '독과 뼈 3 · 뼈 창 3 · 뼈 영혼 3 · 2소켓(L)'],
+      ['PK 어넥전 극뎀 방패', '독과 뼈 3 · 쌍패 · 뼈 창 3 · 2소켓(L)'],
+    ]);
+  });
+
+  it('레어: 접두·접미 최대 3개, 접사 이름 없음. 다른 용도의 선호는 더해지는 것만', () => {
+    const c = card('레어 반지', '패캐링');
+    expect(slotTexts(c)).toEqual([['접두 최대 3개', '- 올레 11   마나 90'], ['접미 최대 3개', '패캐 10', '- 힘 20   민 15   피 40']]);
+    expect(useTexts(c)).toEqual([
+      ['패캐마흡링', '패캐 10 · 마흡 4↑', '선호 추가: 파레 30   라레 30   콜레 30   포레 30'],
+      ['체라링', '패캐 10 · 체라 8%', '선호 추가: 파레 30   라레 30   콜레 30   포레 30   어레 150↑'],
+    ]);
+  });
+
+  it('다른 용도의 선호가 일부만 같으면 전부 적는다 (해머딘 극딜)', () => {
+    expect(useTexts(groupsOf('매직 셉터')[0]!.items[1]!.card!)).toEqual([['해머딘 극딜', '성기사 2 · 축복받은 망치 3 · 집중 3', '선호: 패캐 10   2소켓(L)']]);
+  });
+
+  it('크래프트: 종류는 이름에, 고정 옵션은 고정 줄에', () => {
+    const c = card('크래프트 장갑', '강타장');
+    expect(slotRow(c, '고정')).toEqual(['강타 10', '- 피 20']);
+    expect(c.blocks.flatMap((b) => (b.kind === 'line' ? [b.line.text] : []))[0]).toBe('블러드 장갑 · 강타장');
+  });
+
+  it('베이스가 더 좁은 용도에는 그 베이스도, 필수까지 같은 용도는 제목에 함께', () => {
+    const c = card('노멀 클로', '원한 · 혼돈');
+    expect(useTexts(c).map((x) => x.slice(0, 2))).toEqual([
+      ['혼돈', '정신 폭발 3 · 3소켓'],
+      ['PK · 혼돈', '그레이터 탤런·루닉 탤런 · 정신 폭발 3 · 3소켓'],
+      ['PK 트랩씬 · 혼돈', '그레이터 탤런·루닉 탤런 · 정신 폭발 3 · 번개 파수기 3 · 3소켓'],
+      ['PK 무기막기 · 혼돈', '그레이터 탤런·루닉 탤런 · 정신 폭발 3 · 무기 막기 3 · 3소켓'],
+    ]);
+  });
+
+  it('이 중 하나면 되는 스태프·오토도 1개 줄, 개수를 못 적는 줄에서만 " / "', () => {
+    expect(slotRow(card('매직 오브', '냉기'), '오토 1개')).toEqual(['마나   피']);
+    expect(slotRow(groupsOf('레어 드루이드 투구')[0]!.items[0]!.card!, '접두 최대 3개')).toEqual(['드루이드 2 / 원소 2', '- 2소켓']);
+  });
+
+  it('접사 이름: 으뜸이 나오는 접사, 수치가 상관없으면 범위, 정하지 않은 기술은 없음', () => {
+    const all = groupsOf('매직 써클릿').flatMap((g) => g.items.flatMap((x) => slotTexts(x.card!).flat())).join('   ');
+    expect(all).toContain('패캐 20 [마술사의]');
+    expect(all).toMatch(/클래스 기술 2(?! \[)/);
+    expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 [수습생의]', '- 공속 [준비성의~기민의]']);
+    // 어레 76 보다 더 높은 접사(강철의)가 아니라 규칙이 말하는 접사
+    expect(slotRow(groupsOf('거대 부적')[0]!.items.at(-1)!.card!, '접두 1개')).toEqual(['어레 (76) [날카로운]']);
+  });
+
+  it('접사 이름 숨기기: 이름만 빠지고 옵션은 그대로', () => {
+    const c = card('매직 모너크', '4소켓');
+    const bare = withoutAffixNames(c);
+    expect([hasAffixNames(c), hasAffixNames(bare)]).toEqual([true, false]);
+    expect(slotTexts(bare)).toEqual([['접두 1개', '4소켓'], ['접미 1개', '쌍패   피 60   중감 75   패힛 17   리콰 -30%']]);
+    expect(slotTexts(c)[1]).toHaveLength(6);
+    expect(hasAffixNames(card('레어 반지', '패캐링'))).toBe(false);
+  });
+
+  it('병기 모드: 표는 한글만, 영문은 정확한 명칭에. 영어는 공식 문구', () => {
+    expect(slotTexts(card('매직 부두 머리', '독넥', 'both'))).toEqual(slotTexts(card('매직 부두 머리', '독넥')));
+    const cells = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'slots' ? b.rows.flatMap((r) => r.required.flatMap((l) => l.cells)) : []));
+    expect(cells(card('매직 부두 머리', '독넥', 'both')).some((x) => /Poison/.test(x.full ?? ''))).toBe(true);
+    expect(slotRow(card('매직 부두 머리', '독넥', 'en'), '접두 1개')).toEqual(['+3 to Poison and Bone Skills [Venomous]', '+2 to Necromancer Skill Levels [Necromancer\'s]']);
+  });
+});
+
+it('모든 규칙의 카드가 같은 표기를 쓴다', () => {
+  const queries = new Set(userRules.flatMap((r) => (r.target.qualities ?? []).filter((q) => q !== 'unique' && q !== 'set').flatMap((q) => [...(r.target.types ?? []).map((x) => typeLabel(catalog, x).ko), ...(r.target.bases ?? []).slice(0, 2).map((x) => catalog.base(x)!.name.ko)].map((name) => `${QUALITY_LABEL[q]!.ko} ${name}`))));
+  expect(queries.size).toBeGreaterThan(80);
+  let tables = 0;
+  for (const q of queries)
+    for (const g of groupsOf(q).filter((x) => !/세트|유니크/.test(x.header.title)))
+      for (const x of g.items)
+        for (const b of x.card!.blocks) {
+          const at = `${q} — ${x.title}`;
+          expect(b.kind, at).not.toBe('choice');
+          expect(b.kind === 'line' && b.line.tone === 'preferred' && !x.card!.blocks.some((y) => y.kind === 'line' && y.line.text.startsWith('합계')), at).toBe(false);
+          if (b.kind !== 'slots' && b.kind !== 'uses') continue;
+          tables++;
+          const cells: SlotCell[] = b.kind === 'slots' ? b.rows.flatMap((r) => [...r.required, ...r.preferred].flatMap((l) => l.cells)) : b.items.flatMap((u) => u.preferred?.cells ?? []);
+          for (const c of cells) {
+            // 기호로 잇지 않는다. '3↑' 은 스킬의 끝이라 '3'
+            expect(c.text, at).not.toMatch(/ \+ |또는 [가-힣]|전용\)|, | 기술 \d(?<!클래스 기술 \d)/);
+          }
+          if (b.kind !== 'slots') continue;
+          expect(b.rows.length, at).toBeGreaterThan(0);
+          for (const r of b.rows) {
+            expect(r.required.length + r.preferred.length, `${at} ${r.label}`).toBeGreaterThan(0);
+            // 선호 스킬은 이름만
+            if (r.label === '스태프') for (const c of r.preferred.flatMap((l) => l.cells)) expect(c.text, at).not.toMatch(/ \(?\d/);
+          }
+        }
+  expect(tables).toBeGreaterThan(200);
+});

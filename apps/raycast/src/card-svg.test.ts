@@ -1,7 +1,7 @@
-import type { Card, CardLine } from '@jupjup/ui-core';
+import type { Card, CardLine, CardSlot } from '@jupjup/ui-core';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { cardSvg, readFont, svgDataUri, VISIBLE_HEIGHT } from './card-svg';
 
 const file = readFileSync(new URL('../../../packages/ui-core/fonts/Maplestory OTF Light.otf', import.meta.url));
@@ -155,4 +155,36 @@ it('이어 쓰는 목록은 줄이 바뀌어도 쉼표를 남긴다', () => {
   expect(height).toBeGreaterThan(heightOf({ blocks: [line('가')] }));
   const comma = /id='(g\d+)'/.exec(cardSvg(font, { blocks: [line(',')] }, 432).svg)![1];
   expect(svg.match(new RegExp(`href='#${comma}'`, 'g'))).toHaveLength(3);
+});
+
+describe('필수·선호 표', () => {
+  const cell = (text: string, affix?: string) => ({ text, tone: 'required' as const, ...(affix ? { affix } : {}) });
+  const xs = (svg: string) => [...svg.matchAll(/<g transform='translate\(([\d.]+),([\d.]+)\)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+  const table = (rows: CardSlot[]) => cardSvg(font, { blocks: [{ kind: 'slots', rows }] }, 432);
+
+  it('선호가 없으면 선호 칸도 없다. 옵션 사이는 간격뿐 (기호 없음)', () => {
+    const one = table([{ label: '접두', required: [{ cells: [cell('가'), cell('나')] }], preferred: [] }]);
+    // 필수 제목 + 줄 이름 + 옵션 2개
+    expect(xs(one.svg)).toHaveLength(4);
+    const two = table([{ label: '접두', required: [{ cells: [cell('가')] }], preferred: [{ cells: [cell('나')] }] }]);
+    expect(xs(two.svg)).toHaveLength(5);
+    expect(one.svg).not.toContain(`id='g${','.codePointAt(0)}'`);
+  });
+
+  it('줄마다 선 하나, 폭 안에서 줄을 나누고 옵션은 빠지지 않는다', () => {
+    const cells = Array.from({ length: 12 }, () => cell('신성한 충격', '맹독'));
+    const { svg } = table([{ label: '접두', count: '1개', required: [{ cells }], preferred: [] }, { label: '소켓', required: [{ cells: [cell('2소켓')] }], preferred: [] }]);
+    expect(svg.match(/stroke='#333333'/g)).toHaveLength(2);
+    // 필수·접두·1개·소켓·2소켓 + (옵션 + 접사 이름) 12개
+    expect(xs(svg)).toHaveLength(5 + 24);
+    expect(svg).toContain("viewBox='0 0 432 ");
+    for (const [x] of xs(svg)) expect(x).toBeLessThan(432 - 18);
+  });
+
+  it('다른 용도: 제목 → 이름 → 필요한 옵션 → 선호, 왼쪽 맞춤', () => {
+    const { svg } = cardSvg(font, { blocks: [{ kind: 'uses', title: '다른 용도', items: [{ name: '체라링', required: cell('패캐 10'), preferred: { label: '선호 추가', cells: [cell('파레 30')] } }] }] }, 432);
+    const at = xs(svg);
+    expect(at).toHaveLength(5);
+    expect(new Set(at.slice(0, 4).map(([x]) => x)).size).toBe(1);
+  });
 });

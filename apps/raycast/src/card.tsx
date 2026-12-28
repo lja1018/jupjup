@@ -1,6 +1,6 @@
 import { Action, ActionPanel, environment, Icon } from '@raycast/api';
 import { tintPng, type ItemImage } from '@jupjup/core';
-import { cardCopies, type Card } from '@jupjup/ui-core';
+import { cardCopies, withoutAffixNames, type Card } from '@jupjup/ui-core';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Font } from 'opentype.js';
@@ -25,8 +25,17 @@ function imageUri({ id, tint }: ItemImage): string | undefined {
 }
 
 const drawn = new WeakMap<Card, string>();
+const bare = new WeakMap<Card, Card>();
+/** 접사 이름을 숨긴 카드 (⌘N). 같은 카드는 한 번만 만든다 — 그림도 다시 쓰게 */
+function withoutNames(card: Card): Card {
+  const done = bare.get(card) ?? withoutAffixNames(card);
+  bare.set(card, done);
+  return done;
+}
+
 /** 카드 → 상세 마크다운 (이미지 한 장). 같은 카드는 한 번만 그린다 */
-export function cardMarkdown(card: Card, hint?: string): string {
+export function cardMarkdown(shown: Card, hint?: string, affixNames = true): string {
+  const card = affixNames ? shown : withoutNames(shown);
   const done = drawn.get(card);
   if (done) return done;
   const md = `![](${svgDataUri(cardSvg(cardFont(), card, WIDTH, hint, imageUri).svg)})`;
