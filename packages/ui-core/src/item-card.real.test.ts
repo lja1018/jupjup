@@ -76,8 +76,8 @@ describe('매직 클러', () => {
     const rows = table(c).rows.map((r) => r.map((x) => x.text));
     // 접두는 묶음 제목으로 한 번씩만
     for (const prefix of ['그림자 단련 3', '어쌔신 기술 2', '덫 3', '접두 없음']) expect(rows.filter((r) => r[0] === prefix), prefix).toHaveLength(1);
-    expect(rows).toContainEqual(['공속 40 + 정신 폭발 3↑ + 2소켓', 'PK']);
-    expect(rows).toContainEqual(['번개 파수기 3↑ + 2소켓 *', '사냥 극뎀 클러']);
+    expect(rows).toContainEqual(['공속 40 + 정신 폭발 3↑ + 2소켓(L)', 'PK']);
+    expect(rows).toContainEqual(['번개 파수기 3↑ + 2소켓(L) *', '사냥 극뎀 클러']);
     expect(flow(c)).toEqual([]);
     expect(lines(c, 'hint')).toEqual(['* 다른 옵션 하나가 더 필요']);
   });

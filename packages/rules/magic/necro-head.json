@@ -7,8 +7,20 @@
       { "stat": "item_singleskill", "min": 3, "param": 92 },
       { "stat": "item_replenish_durability", "min": 1 }
     ],
-    "sockets": { "min": 2 },
     "tier": "A",
+    "use": "독넥",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-necro-head-nec2-pnova-eth-repair",
+    "target": { "types": ["head"], "qualities": ["magic"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "tier": "A",
+    "use": "독넥",
     "patch": "3.4.95032"
   },
   {
@@ -19,39 +31,14 @@
       { "stat": "item_singleskill", "min": 3, "param": 92 }
     ],
     "tier": "A",
+    "use": "독넥",
+    "note": "사냥용 극뎀 방패: 3독뼈 + 3맹독확산 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
         "tier": "A",
         "any": [
-          { "sockets": { "min": 2 }, "use": "사냥 독넥 극뎀 방패" },
-          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 91 }], "sockets": { "min": 2 } },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
-            ],
-            "sockets": { "min": 2 },
-            "use": "사냥 독넥 극뎀 방패"
-          },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 1, "param": 91 }
-            ],
-            "sockets": { "min": 2 },
-            "use": "사냥 독넥 극뎀 방패"
-          },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 1, "param": 95 }
-            ],
-            "sockets": { "min": 2 }
-          },
-          { "stat": "item_singleskill", "min": 3, "param": 91 },
+          { "stat": "item_singleskill", "min": 1, "param": 91, "best": 3 },
           { "stat": "item_singleskill", "min": 3, "param": 95 },
           {
             "wanted": [
@@ -59,7 +46,8 @@
               { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
             ]
           },
-          { "stat": "maxhp", "min": 60, "best": 60 }
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "sockets": { "min": 2 } }
         ]
       }
     ]
@@ -72,20 +60,14 @@
       { "stat": "item_singleskill", "min": 3, "param": 92 }
     ],
     "tier": "A",
+    "use": "독넥",
+    "note": "사냥용 극뎀 방패: 3독뼈 + 3맹독확산 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
         "tier": "A",
         "any": [
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 3, "param": 91 }
-            ],
-            "sockets": { "min": 2 }
-          },
-          { "stat": "item_singleskill", "min": 3, "param": 91 },
+          { "stat": "item_singleskill", "min": 1, "param": 91, "best": 3 },
           { "stat": "item_singleskill", "min": 3, "param": 95 },
           {
             "wanted": [
@@ -108,61 +90,15 @@
     ],
     "tier": "A",
     "use": "본넥",
+    "note": "PK 드넥전 극뎀 방패: 3독뼈 + 3뼈창 + 3영혼 + 2솟(라주크). PK 어넥전 극뎀 방패: 3독뼈 + 쌍패 + 3뼈창 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
         "tier": "A",
         "any": [
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 3, "param": 93 }
-            ],
-            "sockets": { "min": 2 },
-            "use": ""
-          },
-          {
-            "wanted": [
-              { "stat": "item_singleskill", "min": 3, "param": 93 },
-              { "stat": "item_singleskill", "min": 3, "param": 88 }
-            ],
-            "sockets": { "min": 2 },
-            "use": ""
-          },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 1, "param": 93 }
-            ],
-            "sockets": { "min": 2 },
-            "use": ""
-          },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 1, "param": 87 }
-            ],
-            "sockets": { "min": 2 },
-            "use": ""
-          },
-          {
-            "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 93 }],
-            "sockets": { "min": 2 },
-            "use": "PK 드넥전 극뎀 방패"
-          },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
-            ],
-            "sockets": { "min": 2 },
-            "use": "PK 어넥전 극뎀 방패"
-          },
           { "stat": "item_singleskill", "min": 3, "param": 93 },
           { "stat": "item_singleskill", "min": 3, "param": 87 },
+          { "stat": "item_singleskill", "min": 3, "param": 88 },
           {
             "wanted": [
               { "stat": "toblock", "min": 20, "best": 20 },
@@ -184,22 +120,15 @@
     ],
     "tier": "A",
     "use": "본넥",
+    "note": "PK 드넥전 극뎀 방패: 3독뼈 + 3뼈창 + 3영혼 + 2솟(라주크). PK 어넥전 극뎀 방패: 3독뼈 + 쌍패 + 3뼈창 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
         "tier": "A",
         "any": [
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
-              { "stat": "item_singleskill", "min": 3, "param": 93 }
-            ],
-            "sockets": { "min": 2 },
-            "use": ""
-          },
           { "stat": "item_singleskill", "min": 3, "param": 93 },
           { "stat": "item_singleskill", "min": 3, "param": 87 },
+          { "stat": "item_singleskill", "min": 3, "param": 88 },
           {
             "wanted": [
               { "stat": "toblock", "min": 20, "best": 20 },

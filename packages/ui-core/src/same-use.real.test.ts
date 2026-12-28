@@ -38,7 +38,7 @@ describe('같은 용도는 카드 한 장', () => {
     expect(g.items).toHaveLength(9);
     const buff = cardOf(g, '버프 클러');
     expect(combos(buff)).toEqual(['그림자 단련 3 + 흐리기 2↑', '어쌔신 기술 2 + 흐리기 3↑']);
-    expect(flows(buff)).toEqual(['선호 (흐리기 3↑): 맹독 3↑, 2소켓']);
+    expect(flows(buff)).toEqual(['선호 (흐리기 3↑): 맹독 3↑, 2소켓(L)']);
     expect(memo(buff)).toContain('스왑해서 흐리기 레벨을 올리는 PK 용도');
     expect(memo(buff).filter((x) => x.includes('착용 요구 힘') || x.includes('최고 클러'))).toEqual([expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: /)]);
     const trap = cardOf(g, '극트랩씬');
@@ -65,10 +65,22 @@ describe('같은 용도는 카드 한 장', () => {
     expect(under('그림자 단련 3')).toEqual([['흐리기 2↑', '버프 클러']]);
     expect(under('덫 3')).toEqual([['번개 파수기 2↑', '극트랩씬']]);
     // 용도가 없는 묶음의 '다음 중 하나' 후보도 (뼈 영혼 3↑ / 뼈 영혼)
-    const bone = group('매직 부두 머리', 'type:head:magic').items.find((x) => x.title === '뼈 창 3↑ + 2소켓')!;
+    const pair = (min: number) => ({ wanted: [{ stat: 'toblock', min: 20, best: 20 }, { stat: 'item_fasterblockrate', min: 30, best: 30 }, { stat: 'item_singleskill', param: 93, min }] });
+    const spear: Rule = {
+      id: 'spear', tier: 'A', target: { types: ['head'], qualities: ['magic'] }, extrasOnly: true, sockets: { min: 2 },
+      wanted: [{ stat: 'item_addskill_tab', param: 7, min: 3, best: 3 }, { stat: 'item_singleskill', param: 84, min: 3 }],
+      extras: [{ tier: 'A', any: [pair(3), pair(1), { stat: 'item_singleskill', param: 87, min: 3 }] }],
+    };
+    const bone = group('매직 부두 머리', 'type:head:magic', [spear]).items[0]!;
     const picks = bone.card!.blocks.flatMap((b) => (b.kind === 'choice' ? b.items.map((x) => x.text) : []));
-    expect(picks.filter((x) => x.startsWith('독과 뼈 기술 3 + 쌍패 + 뼈 영혼'))).toEqual(['독과 뼈 기술 3 + 쌍패 + 뼈 영혼']);
+    expect(picks).toEqual(['쌍패 + 뼈 영혼', '노화 3↑']);
     expect(bone.accessories[0]!.text).toBe(`${picks.length}종`);
+  });
+
+  it('매직 네크 방패: 독넥·본넥 두 장, 비교표의 공통 선호는 둘 다에 있는 것만', () => {
+    const g = group('매직 부두 머리', 'type:head:magic');
+    expect(g.items.map((x) => x.title)).toEqual(['독넥', '본넥']);
+    expect(flows(g.compare!.card)).toEqual(['쌍패, 피 60, 2소켓(L)']);
   });
 
   it('조합이 하나만 남으면 고르는 상자 없이 필수로', () => {
