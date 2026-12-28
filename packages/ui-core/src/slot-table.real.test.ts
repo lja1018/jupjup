@@ -21,6 +21,13 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     ]);
   });
 
+  it.each(['ko', 'both'] as const)('매직 아마존 투창 (%s): 접두 + 오토로 6 이 되는 투창은 접두와 오토로 나눠 접두 이름을 보인다', (mode) => {
+    const [item] = groupsOf('매직 아마존 투창', mode)[0]!.items;
+    expect(slotTexts(item!.card!)).toEqual([['접두 1개', '투창과 창 3 [창기병의]'], ['접미 1개', '공속 40 [기민의]'], ['오토', '투창과 창 3']]);
+    // 목록 제목은 합친 수치 그대로
+    if (mode === 'ko') expect(item!.title).toBe('투창과 창 기술 6 + 공속 40');
+  });
+
   it('매직 네크 방패: 포함되는 용도는 다른 용도로, 필요한 옵션은 전부', () => {
     const poison = card('매직 부두 머리', '독넥');
     expect(slotTexts(poison)).toEqual([

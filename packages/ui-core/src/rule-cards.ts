@@ -10,6 +10,7 @@ import { pinnedLines } from './note-lines';
 import { USE_WORDS, type NestedCard, type RuleGroups } from './rule-groups';
 import { combine, comboFamilies, looseCombos, useOf } from './same-use';
 import type { ScreenContext } from './screen-context';
+import { splitAutoSums } from './slot-table';
 import { PICK_ONE } from './tooltip';
 import { traderieActions } from './traderie';
 
@@ -222,6 +223,8 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     });
     const isUnique = !!only || uniques.length > 0 || !!g.unique;
     const cardSource: CardSource = { ...source, core: ownCore, extras: ownExtras, ...(mode === 'both' && !merged && picksOne(source) ? (({ extras, notes }) => ({ extras, notes }))(koreanOnly(source, fs)) : {}) };
+    const tableSource: CardSource = mode === 'both' ? { ...source, ...koreanOnly(source, fs) } : source;
+    const tableCore = g.quality === 'magic' ? splitAutoSums(tableSource.core, groupLines(fs, tableMode).split) : tableSource.core;
     const item: ResultItem = {
       key: (f.root ?? f.variants[0]!).rule.id,
       // 필수까지 같은 용도는 목록 제목에 함께 (원한 · 혼돈)
@@ -234,7 +237,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
       // 이어 쓰는 후보는 비교 표처럼 병기 모드여도 한글만
       card: isUnique
         ? itemCard(cardSource, head, typeNotes, sectionBlocks([...(defense ? [defense] : []), ...fixed]), !!only)
-        : ruleCard({ ...(mode === 'both' ? { ...source, ...koreanOnly(source, fs) } : source), ...(nested.length ? { nested } : {}) }, head, typeNotes, sectionBlocks(defense ? [defense] : []), tableOptions(g)),
+        : ruleCard({ ...tableSource, core: tableCore, ...(nested.length ? { nested } : {}) }, head, typeNotes, sectionBlocks(defense ? [defense] : []), tableOptions(g)),
       actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: coreText }, ...uniques.flatMap((u) => traderieActions(u, traderie, mode, true))],
     };
     return { item, sources: [mode === 'both' ? koreanOnly(source, fs) : source, ...nested.map((x) => x.source)] };
