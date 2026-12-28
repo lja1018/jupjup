@@ -38,15 +38,15 @@
           { "stat": "maxdamage", "min": 15, "best": 15 },
           {
             "wanted": [
-              { "stat": "fireresist", "min": 15 },
-              { "stat": "lightresist", "min": 15 },
-              { "stat": "coldresist", "min": 15 },
-              { "stat": "poisonresist", "min": 15 }
+              { "stat": "fireresist", "min": 15, "best": 15 },
+              { "stat": "lightresist", "min": 15, "best": 15 },
+              { "stat": "coldresist", "min": 15, "best": 15 },
+              { "stat": "poisonresist", "min": 15, "best": 15 }
             ]
           },
           { "wanted": [{ "stat": "fireresist", "min": 30, "best": 30 }], "note": "단일 저항 중엔 거의 파레만. 주얼은 으뜸(맥스치)만 취급." },
           { "stat": "tohit", "min": 100, "best": 100 },
-          { "stat": "mindamage", "min": 8 },
+          { "stat": "mindamage", "min": 8, "best": 8 },
           { "stat": "item_manaafterkill", "min": 3, "best": 3 }
         ]
       }
@@ -91,10 +91,10 @@
           { "stat": "dexterity", "min": 9, "best": 9 },
           {
             "wanted": [
-              { "stat": "fireresist", "min": 15 },
-              { "stat": "lightresist", "min": 15 },
-              { "stat": "coldresist", "min": 15 },
-              { "stat": "poisonresist", "min": 15 }
+              { "stat": "fireresist", "min": 15, "best": 15 },
+              { "stat": "lightresist", "min": 15, "best": 15 },
+              { "stat": "coldresist", "min": 15, "best": 15 },
+              { "stat": "poisonresist", "min": 15, "best": 15 }
             ]
           }
         ]
@@ -106,10 +106,10 @@
     "target": { "types": ["jewl"], "qualities": ["magic"] },
     "wanted": [
       { "stat": "item_fastergethitrate", "min": 7, "best": 7 },
-      { "stat": "fireresist", "min": 15 },
-      { "stat": "lightresist", "min": 15 },
-      { "stat": "coldresist", "min": 15 },
-      { "stat": "poisonresist", "min": 15 }
+      { "stat": "fireresist", "min": 15, "best": 15 },
+      { "stat": "lightresist", "min": 15, "best": 15 },
+      { "stat": "coldresist", "min": 15, "best": 15 },
+      { "stat": "poisonresist", "min": 15, "best": 15 }
     ],
     "tier": "A",
     "note": "주얼은 으뜸(맥스치)만 취급.",
