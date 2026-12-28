@@ -86,10 +86,10 @@
     "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }]
   },
   {
-    "id": "magic-druid-pelt-dru2-volcano",
+    "id": "magic-druid-pelt-ele3-volcano",
     "target": { "types": ["pelt"], "qualities": ["magic"] },
     "wanted": [
-      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
       { "stat": "item_singleskill", "min": 3, "param": 244 },
       { "stat": "maxhp", "min": 60, "best": 60 }
     ],
@@ -118,10 +118,10 @@
     ]
   },
   {
-    "id": "magic-druid-pelt-ele3-volcano",
+    "id": "magic-druid-pelt-dru2-volcano",
     "target": { "types": ["pelt"], "qualities": ["magic"] },
     "wanted": [
-      { "stat": "item_addskill_tab", "min": 3, "param": 17, "best": 3 },
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
       { "stat": "item_singleskill", "min": 3, "param": 244 },
       { "stat": "maxhp", "min": 60, "best": 60 }
     ],
