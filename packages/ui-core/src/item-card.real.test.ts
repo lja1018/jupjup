@@ -44,7 +44,7 @@ describe('레어 반지', () => {
     const c = card('패캐링');
     expect(c.blocks.map((b) => b.kind)).toEqual(['image', 'slots', 'uses', 'notes']);
     expect(lines(c, 'name')).toEqual(['반지 · 패캐링']);
-    expect(memo(c)).toEqual(['패캐마흡링: 자벨마 주 사용', '패캐마흡링: 레지는 파레·라레 선호', '체라링: PK 어쌔·슴딘 스턴락', '체라링: 연쇄 번개 8%: 레벨 무관']);
+    expect(memo(c)).toEqual(['패캐마흡링: 자벨마 주 사용', '패캐마흡링: 레지는 파레·라레 선호', '체라링: PK 어쌔·슴딘 스턴락', '체라링 — 연쇄 번개 8%: 레벨 무관']);
     expect(g.items.map((x) => [x.title, x.accessories.map((a) => a.text)])).toEqual([['패캐링', ['+2']], ['듀얼링 · 밀리 캐릭', []], ['전투링 · 민뎀링 · PK 밀리', []]]);
   });
 

@@ -41,7 +41,7 @@ describe('같은 용도는 카드 한 장', () => {
     expect(combos(buff)).toEqual(['그림자 단련 3 · 흐리기 2↑', '암살자 2 · 흐리기 3']);
     expect(useTexts(buff)).toEqual([['흐리기 3', '선호: 맹독   2소켓(L)']]);
     expect(memo(buff)).toContain('스왑해서 흐리기 레벨을 올리는 PK 용도');
-    expect(memo(buff).filter((x) => x.includes('착용 요구 힘') || x.includes('최고 클러'))).toEqual([expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: /)]);
+    expect(memo(buff).filter((x) => x.includes('착용 요구 힘') || x.includes('최고 클러'))).toEqual(['그림자 단련 3 + 흐리기 3↑ — 맹독 3↑, 맹독 3↑ + 2소켓: 버프 최고 클러']);
     const trap = cardOf(g, '극트랩씬');
     expect(combos(trap)).toEqual(['덫 3 · 번개 파수기 2↑', '암살자 2 · 번개 파수기 3']);
     expect(useTexts(trap)).toEqual([['번개 파수기 3', '선호: 공속 40']]);
@@ -56,7 +56,14 @@ describe('같은 용도는 카드 한 장', () => {
     expect(slotRow(c, '스태프 최대 3개')).toEqual(['천상의 주먹 3', '- 속죄   선고   광신   열의   신성한 빛줄기   원기   정화   구원   신성한 충격   신성한 불꽃   신성한 빙결']);
     expect(slotRow(c, '소켓')).toEqual(['- 2소켓(L)']);
     expect(useTexts(c)).toEqual([]);
-    expect(memo(c)).toEqual([expect.stringMatching(/^피스트는 3 필수/)]);
+    expect(memo(c)).toEqual([]);
+  });
+
+  it("메모 앞에 이름을 붙여도 ':' 가 두 번 나오지 않는다 (사용자 2026-12-28)", () => {
+    const all = ['매직 셉터', '매직 클러', '노말 클러', '레어 반지', '레어 뚜껑', '노말 팔라 방패', '레어 팔라 방패', '레어 폴암'].flatMap((query) =>
+      appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.flatMap((g) => g.items.flatMap((x) => (x.card ? memo(x.card) : []))));
+    expect(all).toContain('해머딘 극딜 — 패캐 10: 매우 비쌈');
+    expect(all.filter((x) => x.split(': ').length > 2)).toEqual([]);
   });
 
   it('수치만 높은 같은 조합은 한 줄로: 카드·비교표 모두 (흐리기 3↑ 은 흐리기 2↑ 에 들어 있다)', () => {
