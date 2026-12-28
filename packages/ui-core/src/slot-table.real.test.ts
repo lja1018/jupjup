@@ -25,7 +25,7 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     const [item] = groupsOf('매직 아마존 투창', mode)[0]!.items;
     expect(slotTexts(item!.card!)).toEqual([['접두 1개', '투창과 창 3 [창기병의]'], ['접미 1개', '공속 40 [기민의]'], ['오토', '투창과 창 3']]);
     // 목록 제목은 합친 수치 그대로
-    if (mode === 'ko') expect(item!.title).toBe('투창과 창 기술 6 + 공속 40');
+    if (mode === 'ko') expect(item!.title).toBe('투창과 창 6 + 공속 40');
   });
 
   it('매직 네크 방패: 포함되는 용도는 다른 용도로, 필요한 옵션은 전부', () => {
@@ -166,4 +166,17 @@ it('전체 비교도 카드와 같은 표기: "또는"·" + "·쉼표 없이 짧
       expect(text, q).not.toMatch(/또는| \+ |, /);
     }
   expect(rows).toBeGreaterThan(100);
+});
+
+describe("목록의 기술 이름도 카드처럼 '기술' 없이 (사용자 2026-12-28)", () => {
+  const title = (query: string, key: string, mode?: DisplayMode) => groupsOf(query, mode).flatMap((g) => g.items).find((x) => x.key === key)!.title;
+  it('계열·직업·둘 중 하나', () => {
+    expect(title('레어 장갑', 'rare-gloves-bow2-ias20')).toBe('활과 쇠뇌 2 또는 지속 효과와 마법 2 + 공속 20');
+    expect(title('레어 네크 방패', 'rare-necro-head-nec2-2os')).toBe('강령술사 2 + 2소켓');
+    expect(title('레어 장갑', 'rare-gloves-jav2-ias20', 'both')).toBe('투창과 창 2 + 공속 20');
+  });
+  it('영어는 공식 문구 그대로, 복사하는 글자도 그대로', () => {
+    expect(title('레어 장갑', 'rare-gloves-jav2-ias20', 'en')).toContain('to Javelin and Spear Skills');
+    expect(groupsOf('레어 장갑').flatMap((g) => g.items).find((x) => x.key === 'rare-gloves-jav2-ias20')!.actions[0]!.payload).toBe('투창과 창 기술 2 + 공속 20');
+  });
 });

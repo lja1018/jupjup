@@ -11,7 +11,7 @@ import { pinnedLines } from './note-lines';
 import { USE_WORDS, type NestedCard, type RuleGroups } from './rule-groups';
 import { combine, comboFamilies, looseCombos, useOf } from './same-use';
 import type { ScreenContext } from './screen-context';
-import { splitAutoSums } from './slot-table';
+import { listText, splitAutoSums } from './slot-table';
 import { PICK_ONE } from './tooltip';
 import { traderieActions } from './traderie';
 
@@ -107,7 +107,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
       item: {
         key: families[0]!.root!.rule.id,
         title: c.use,
-        subtitle: [...shared.map((x) => x.text), ...(c.combos.length ? [PICK_ONE] : [])].join(' + '),
+        subtitle: [...shared.map((x) => listText(x, mode)), ...(c.combos.length ? [PICK_ONE] : [])].join(' + '),
         tooltip: [...c.core.map((x) => x.full), ...(c.combos.length ? [c.combos.map((x) => comboText(x, 'full')).join(' 또는 ')] : [])].join(' + '),
         accessories: c.combos.length ? [{ text: `${c.combos.length}종`, full: '필수 옵션 조합 수', tone: 'muted' }] : [],
         detail,
@@ -129,9 +129,9 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     const coreText = lines.core.map((c) => c.text).join(' + ');
     const use = f.root?.rule.use ?? f.variants[0]?.rule.use;
     // 목록의 옵션 글자는 비교 표처럼 병기 모드여도 한글만 (사용자 2026-12-20). 아이템 이름은 병기 그대로
-    const listText = mode === 'both' ? [...lines.core.filter((c) => c.item), ...groupLines(fs, 'ko').core.filter((c) => !c.item)].map((c) => c.text).join(' + ') : coreText;
+    const listTitle = (mode === 'both' ? [...lines.core.filter((c) => c.item), ...groupLines(fs, 'ko').core.filter((c) => !c.item)] : lines.core).map((c) => listText(c, mode)).join(' + ');
     // 색 이름은 카드의 색 열에만
-    const subtitle = [use ? withoutColorNote(listText) : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
+    const subtitle = [use ? withoutColorNote(listTitle) : '', f.root ? '' : '+ 다음 중 하나'].filter(Boolean).join(' ');
     const all = fs.flatMap((x) => [...(x.root ? [x.root] : []), ...x.variants]);
     const bySlot = !BY_SLOT_OFF.has(g.quality);
     const rooted = !!f.root;
@@ -230,7 +230,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     const item: ResultItem = {
       key: (f.root ?? f.variants[0]!).rule.id,
       // 필수까지 같은 용도는 목록 제목에 함께 (원한 · 혼돈)
-      title: title ?? listText,
+      title: title ?? listTitle,
       ...(subtitle ? { subtitle } : {}),
       tooltip: lines.core.map((c) => c.full).join(' + '),
       // 대표 규칙 + 추가 조합 수(+7)는 안 보인다 (선호 옵션은 상세에서 중복 없이 보여 줌)

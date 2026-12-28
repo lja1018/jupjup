@@ -38,6 +38,22 @@ export interface SlotSource {
 const larzuk = (c: ConditionLine) => !!c.sockets && !!c.slots?.includes('larzuk');
 const isStaff = (c: ConditionLine) => c.slots?.length === 1 && c.slots[0] === 'staff';
 
+/** 기술 옵션이면 '기술' 을 뺀 짧은 이름 (한글만), 아니면 undefined */
+function shortSkill(c: ConditionLine): string | undefined {
+  if (c.conditions?.length !== 1) return undefined;
+  // 수치를 정하지 않은 기술 부적: "투창과 창 기술" → "투창과 창"
+  if (c.conditions[0]!.stat === 'item_addskill_tab' && / 기술$/.test(c.text)) return c.text.replace(/ 기술$/, '');
+  // "네크로맨서 기술 2" → "강령술사 2", "독과 뼈 기술 3" → "독과 뼈 3" (직업 이름은 게임 문구로)
+  if (c.conditions[0]!.param === undefined || !/ 기술 \d/.test(c.text)) return undefined;
+  return c.game[0]?.replace(/ \([^()]* 전용\)$/, '').replace(/ 기술 (?=\d)/, ' ');
+}
+
+/** 검색 목록에 쓰는 옵션 글자: 기술만 카드처럼 짧게 (사용자 2026-12-28), 나머지는 그대로 */
+export function listText(c: ConditionLine, mode: DisplayMode): string {
+  if (mode === 'en') return c.text;
+  return c.alts ? c.alts.map((x) => listText(x, mode)).join(' 또는 ') : (shortSkill(c) ?? c.text);
+}
+
 /** 표에 쓰는 옵션 글자. nameOnly = 스태프 모드 스킬을 이름만 (선호). 영어는 공식 문구 */
 export function cellText(c: ConditionLine, mode: DisplayMode, nameOnly = false): string {
   if (c.alts) return c.alts.map((x) => cellText(x, mode, nameOnly)).join(EITHER);
@@ -47,11 +63,8 @@ function shortText(c: ConditionLine, mode: DisplayMode, nameOnly: boolean): stri
   const mark = larzuk(c) ? '(L)' : '';
   // 직업 아이템·기술인 것은 알고 있으니 "(Necromancer Only)" 도 뺀다
   if (mode === 'en') return `${c.text.replace(/ \([^()]* Only\)/g, '')}${mark}`;
-  // "네크로맨서 기술 2" → "강령술사 2", "독과 뼈 기술 3" → "독과 뼈 3" (직업 이름은 게임 문구로)
-  const tree = c.conditions?.length === 1 && c.conditions[0]!.param !== undefined && / 기술 \d/.test(c.text) ? c.game[0] : undefined;
-  // 수치를 정하지 않은 기술 부적: "투창과 창 기술" → "투창과 창"
-  if (c.conditions?.length === 1 && c.conditions[0]!.stat === 'item_addskill_tab' && / 기술$/.test(c.text)) return c.text.replace(/ 기술$/, '');
-  if (tree) return tree.replace(/ \([^()]* 전용\)$/, '').replace(/ 기술 (?=\d)/, ' ');
+  const skill = shortSkill(c);
+  if (skill) return skill;
   if (isStaff(c) && c.conditions?.every((x) => x.param !== undefined)) {
     // 스태프 모드는 3 이 끝이라 "3↑" 은 "3"
     return nameOnly ? c.text.replace(/ (\(\d+\)|\d+↑?( \(\d+\))?)$/, '') : c.text.replace(/ 3↑$/, ' 3');

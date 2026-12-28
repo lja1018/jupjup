@@ -7,6 +7,7 @@
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
     "tier": "A",
+    "use": "자벨마",
     "patch": "3.4.95032"
   },
   {
