@@ -19,6 +19,13 @@
           { "stat": "item_singleskill", "min": 3, "param": 250 },
           { "stat": "item_singleskill", "min": 3, "param": 235 }
         ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 247 },
+          { "stat": "item_singleskill", "min": 3, "param": 237 }
+        ]
       }
     ]
   },
@@ -41,6 +48,13 @@
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 250 },
           { "stat": "item_singleskill", "min": 3, "param": 235 }
+        ]
+      },
+      {
+        "tier": "B",
+        "any": [
+          { "stat": "item_singleskill", "min": 3, "param": 247 },
+          { "stat": "item_singleskill", "min": 3, "param": 237 }
         ]
       }
     ]
