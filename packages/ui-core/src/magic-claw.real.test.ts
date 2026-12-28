@@ -23,7 +23,7 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
       ['스태프 최대 3개', '번개 파수기 3', '- 칼날 방패   정신 폭발'],
       ['소켓', '- 2소켓(L)'],
     ]);
-    expect(memo(c).slice(1)).toEqual(['번개 파수기 합산 5 이상', TALONS]);
+    expect(memo(c).slice(1)).toEqual([TALONS, '번개 파수기 합산 5 이상']);
   });
   it('버프 클러만 모든 클러, 나머지는 탤런 계열만', () => {
     for (const q of ['매직 그레이터 탤런', '매직 루닉 탤런']) expect(uses(q), q).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
@@ -45,6 +45,9 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
     const { groups } = appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' });
     expect(groups).toHaveLength(1);
     expect(groups[0]!.empty).toBeUndefined();
+  });
+  it('탤런 설명은 베이스 바로 아래에', () => {
+    for (const title of ['PK', '상악', '극트랩씬 · 사냥 극뎀']) expect(memo(card('매직 클러', title)).slice(0, 2), title).toEqual([expect.stringMatching(/^베이스: /), TALONS]);
   });
   it('앞 문장에 딸린 설명은 "- " 로 (한 단 들여 쓴다)', () => {
     const lines = memo(card('매직 클러', '상악'));
