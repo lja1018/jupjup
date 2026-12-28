@@ -2,7 +2,7 @@ import type { RuleTarget } from './rule';
 
 /**
  * 종류·등급 단위 공통 설명 (packages/rules/notes.json).
- * 예: 매직 장갑 — "자벨마가 사용하니 요구 힘이 너무 높으면 값어치가 떨어짐"
+ * 예: 매직 장갑 — "요구 힘 높으면 값어치 하락"
  */
 export interface TypeNote {
   id: string;
