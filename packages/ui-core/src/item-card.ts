@@ -2,6 +2,7 @@ import type { DisplayMode, ItemImage } from '@jupjup/core';
 import { nameTone } from './card-style';
 import { COLOR_LABEL, withoutColorNote, type ConditionLine, type ConditionSlot } from './format';
 import type { Card, CardBlock, CardGroup, CardLine, CardTone, CardUse, Row, Section, Span } from './layout';
+import { subNote } from './note-lines';
 import { cellText, contains, groupLine, joinChoices, slotTable, SPACED, TOGETHER, type SlotTableOptions } from './slot-table';
 import { PICK_ONE } from './tooltip';
 
@@ -263,7 +264,8 @@ function conditionChoices(extras: ConditionLine[][]): CardBlock {
   return { ...choiceBlock(items), ...(groups.size ? { groups: [...groups.values()] } : {}) };
 }
 
-const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items: joinLabels(items) }] : []);
+/** 첫 줄이 딸린 설명이면 들여 쓰지 않는다 — 베이스로 찾은 카드에는 '베이스: …' 줄이 없다 */
+const noteBlock = (items: string[]): CardBlock[] => (items.length ? [{ kind: 'notes', items: joinLabels(items).map((x, i) => (i ? x : subNote(x) ?? x)) }] : []);
 const lineBlock = (line: CardLine): CardBlock => ({ kind: 'line', line });
 type CardSpan = NonNullable<CardLine['spans']>[number];
 const joinSpans = (parts: CardSpan[]): CardSpan[] => parts.map((x, i) => (i ? { ...x, text: ` · ${x.text}` } : x));
