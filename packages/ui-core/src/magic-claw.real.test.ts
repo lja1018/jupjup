@@ -12,7 +12,7 @@ const items = (query: string) => appraiseScreen(catalog, { query, rules: userRul
 const card = (query: string, title: string) => items(query).find((x) => x.title === title)!.card!;
 const memo = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
 const uses = (query: string) => items(query).map((x) => x.title).filter((x) => /[가-힣]+ 클러|PK|상악|극트랩씬/.test(x)).sort();
-const TALONS = '공속이 빠른 그레이터 탤런 / 루닉 탤런 류 선호 (그레이터 탤런이 스탯 요구치가 낮아 더 선호)';
+const TALONS = '그레이터 탤런이 스탯 요구치가 낮아 더 선호';
 
 describe('매직 클러 (사용자 2026-12-28)', () => {
   it('극트랩씬과 사냥 극뎀은 카드 한 장, 접두는 둘 중 하나', () => {
@@ -23,7 +23,7 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
       ['스태프 최대 3개', '번개 파수기 3', '- 칼날 방패   정신 폭발'],
       ['소켓', '- 2소켓(L)'],
     ]);
-    expect(memo(c).slice(1)).toEqual(['덫 3이면 번개 파수기는 2도 가능', TALONS]);
+    expect(memo(c).slice(1)).toEqual(['번개 파수기 합산 5 이상', TALONS]);
   });
   it('버프 클러만 모든 클러, 나머지는 탤런 계열만', () => {
     for (const q of ['매직 그레이터 탤런', '매직 루닉 탤런']) expect(uses(q), q).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
@@ -40,6 +40,11 @@ describe('매직 클러 (사용자 2026-12-28)', () => {
     ]);
     expect(items('매직 클러').map((x) => x.title).sort()).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
     for (const q of ['매직 수웨이야', '매직 카타르']) expect(items(q).filter((x) => /공속 40/.test(`${x.title} ${x.subtitle}`)), q).toEqual([]);
+  });
+  it.each(['매직 클러', '레어 클러', '노말 클러'])('%s: 베이스 클러의 "기준 없음" 이 따라 나오지 않는다', (query) => {
+    const { groups } = appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' });
+    expect(groups).toHaveLength(1);
+    expect(groups[0]!.empty).toBeUndefined();
   });
   it('앞 문장에 딸린 설명은 "- " 로 (한 단 들여 쓴다)', () => {
     const lines = memo(card('매직 클러', '상악'));
