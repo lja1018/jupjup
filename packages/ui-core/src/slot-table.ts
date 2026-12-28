@@ -6,7 +6,7 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
 /**
  * 감정 카드의 필수·선호 표 (사용자 2026-12-28): 열 = 필수 / 선호, 줄 = 옵션이 붙는 자리.
  * 표기 규칙은 이 파일 한 곳에만 둔다:
- * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나
+ * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '1~3개' 는 하나 이상 (스태프 모드, 레어·크래프트의 접두·접미는 한 자리에 3개까지)
  * - 함께 있어야 하는 옵션만 " · " 로 잇는다. 개수를 적지 않은 필수 줄에서 하나면 되는 것만 " / "
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
  */
@@ -110,7 +110,11 @@ export function slotTable({ core, extras, rooted, combos = [] }: SlotSource, { m
     if (extras.some((g) => g.length > 1)) rowAt(COMBO_ROW, ONE).required.push(...popularFirst.map((x) => ({ cell: groupLine(x, 'required', mode) })));
     else {
       const labels = [...new Set(extras.map((g) => rowLabel(g[0]!)))].sort((a, b) => rankOf(a) - rankOf(b));
-      rowAt(labels.join('·'), ONE).required.push(...popularFirst.map(([c]): Item => ({ cell: one(c!, 'required'), ...(c!.itemColor ? { color: c!.itemColor } : {}) })));
+      const label = labels.join('·');
+      const three = label === SLOT_LABEL.staff || (affixCount === MANY && (label === SLOT_LABEL.prefix || label === SLOT_LABEL.suffix));
+      // 이미 필수인 옵션이 차지한 자리는 뺀다
+      const room = three ? Math.min(3 - core.filter((c) => rowLabel(c) === label).length, extras.length) : 1;
+      rowAt(label, room > 1 ? `1~${room}개` : ONE).required.push(...popularFirst.map(([c]): Item => ({ cell: one(c!, 'required'), ...(c!.itemColor ? { color: c!.itemColor } : {}) })));
     }
   } else {
     const singles = extras.filter((g) => g.length === 1).map((g) => g[0]!);

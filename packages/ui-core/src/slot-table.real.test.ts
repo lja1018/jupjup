@@ -70,6 +70,14 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     expect(slotRow(groupsOf('레어 드루이드 투구')[0]!.items[0]!.card!, '접두 최대 3개')).toEqual(['드루이드 2 / 원소 2', '- 2소켓']);
   });
 
+  it('스태프 모드는 3개까지: 하나 이상이면 1~3개, 이미 필수인 것이 차지한 자리는 뺀다 (사용자 2026-12-28)', () => {
+    const c = card('노멀 클로', '모자이크');
+    expect(slotRow(c, '스태프 1~3개')).toHaveLength(1);
+    expect(JSON.stringify(c)).not.toContain('간혹');
+    const helm = groupsOf('매직 바바리안 투구')[0]!.items.map((x) => x.card!).find((x) => slotRow(x, '스태프 1개'))!;
+    expect(slotRow(helm, '스태프')).toEqual(['전투 지시 3   아이템 발견 3']);
+  });
+
   it('접사 이름: 으뜸이 나오는 접사, 수치가 상관없으면 범위, 정하지 않은 기술은 없음', () => {
     const all = groupsOf('매직 써클릿').flatMap((g) => g.items.flatMap((x) => slotTexts(x.card!).flat())).join('   ');
     expect(all).toContain('패캐 20 [마술사의]');
