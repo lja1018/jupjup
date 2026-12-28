@@ -1,0 +1,37 @@
+import { bundledCatalog } from '@jupjup/core/bundled';
+import type { TypeNote } from '@jupjup/core';
+import { describe, expect, it } from 'vitest';
+import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import notes from '../../rules/notes.json';
+import { appraiseScreen } from './appraise-screen';
+import { slotTexts } from './card-text.test-helper';
+import type { Card } from './layout';
+
+const catalog = bundledCatalog();
+const items = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.flatMap((g) => g.items);
+const card = (query: string, title: string) => items(query).find((x) => x.title === title)!.card!;
+const memo = (c: Card) => c.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
+const uses = (query: string) => items(query).map((x) => x.title).filter((x) => /[가-힣]+ 클러|PK|상악|극트랩씬/.test(x)).sort();
+const TALONS = '공속이 빠른 그레이터 탤런 / 루닉 탤런 류 선호 (그레이터 탤런이 스탯 요구치가 낮아 더 선호)';
+
+describe('매직 클러 (사용자 2026-12-28)', () => {
+  it('극트랩씬과 사냥 극뎀은 카드 한 장, 접두는 둘 중 하나', () => {
+    const c = card('매직 클러', '극트랩씬 · 사냥 극뎀');
+    expect(slotTexts(c)).toEqual([
+      ['접두 1개', '덫 3 [약삭빠른]', '암살자 2 [마녀사냥꾼의]'],
+      ['접미 1개', '- 공속 40 [기민의]'],
+      ['스태프 최대 3개', '번개 파수기 3', '- 칼날 방패   정신 폭발'],
+      ['소켓', '- 2소켓(L)'],
+    ]);
+    expect(memo(c).slice(1)).toEqual(['덫 3이면 번개 파수기는 2도 가능', TALONS]);
+  });
+  it('버프 클러만 모든 클러, 나머지는 탤런 계열만', () => {
+    for (const q of ['매직 그레이터 탤런', '매직 루닉 탤런']) expect(uses(q), q).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
+    expect(uses('매직 수웨이야')).toEqual(['버프 클러']);
+    expect(memo(card('매직 클러', '버프 클러'))).not.toContain(TALONS);
+  });
+  it('앞 문장에 딸린 설명은 "- " 로 (한 단 들여 쓴다)', () => {
+    const lines = memo(card('매직 클러', '상악'));
+    expect(lines[lines.indexOf('2솟에 우움 작') + 1]).toBe('- 상처 악화 확률과 명중률을 높여 짤딜을 넣는 용도');
+  });
+});

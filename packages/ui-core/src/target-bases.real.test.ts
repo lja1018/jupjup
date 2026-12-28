@@ -29,7 +29,7 @@ describe('대상 베이스 표시', () => {
   it('메모의 "베이스: …" 문장은 되풀이하지 않고 나머지 메모는 그대로', () => {
     const items = notes(groups('우움작')[0]!.items[0]!.card!);
     expect(items.filter((n) => n.startsWith('베이스:'))).toEqual(['베이스: 그레이터 탤런, 루닉 탤런']);
-    expect(items).toContain('2솟은 우움 작');
+    expect(items).toContain('2솟에 우움 작');
   });
   it('베이스를 정하지 않은 규칙·규칙마다 베이스가 다른 묶음에는 쓰지 않는다', () => {
     for (const [q, use] of [['노멀 클러', '드라마 클러'], ['노멀 갑옷', '인내']] as const) {

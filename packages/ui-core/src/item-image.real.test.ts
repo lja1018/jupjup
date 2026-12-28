@@ -48,7 +48,7 @@ describe('카드의 아이템 그림', () => {
     const tint = (query: string, title: string) => imageOf(screen(query).groups.flatMap((g) => g.items).find((x) => [x.title, x.subtitle].join(' ').startsWith(title))!.card)!.split(':')[1];
     // 합친 묶음: 조합마다 접두 색이 다르면 원래 색
     expect(tint('매직 수웨이야', '버프 클러')).toBeUndefined();
-    expect(tint('매직 수웨이야', 'PK 어쌔신 기술 2 + 공속 40')).toBe('dyel2');
+    expect(tint('매직 그레이터 탤런', 'PK 어쌔신 기술 2 + 공속 40')).toBe('dyel2');
     // 3함성 검은 고를 수 있는 옵션마다 색이 다르다
     expect(tint('매직 콜블', '함성 3')).toBeUndefined();
     // 색을 안 입히는 베이스

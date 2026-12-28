@@ -26,19 +26,6 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "magic-claw-base",
-    "target": {
-      "types": [
-        "h2h"
-      ],
-      "qualities": [
-        "magic"
-      ]
-    },
-    "note": "공속이 빠른 그레이터 탤런 / 루닉 탤런 류 선호. 그레이터 탤런이 요구 스탯이 낮아 더 선호.",
-    "source": "사용자, 2026-12-06"
-  },
-  {
     "id": "magic-ring-usage",
     "target": {
       "types": [

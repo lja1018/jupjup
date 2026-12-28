@@ -396,7 +396,7 @@ describe('normal quality (노멀·상급)', () => {
   it('no prefixes/suffixes, only auto + staff mods; sockets any count up to base max', () => {
     expect(checkRule(catalog, byId('normal-claw-ls-mb~1.1'), { typeCode: 'h2h2', quality: 'normal' }).ok).toBe(true);
     // 접두사 기반 규칙은 노멀로는 불가
-    const r = byId('magic-claw-trap3-ls-core~2.1');
+    const r = byId('magic-claw-trap3-ls-core~1.1');
     expect(checkRule(catalog, { ...r, target: { ...r.target, qualities: ['normal'] } }, { typeCode: 'h2h2', quality: 'normal' }).ok).toBe(false);
     const c = checkRule(catalog, byId('normal-paladin-shield-allres40-3os'), { typeCode: 'ashd', quality: 'normal' });
     expect(c).toMatchObject({ ok: true, socketsVia: 'normal' });
