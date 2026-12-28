@@ -111,7 +111,7 @@ describe('부적', () => {
     expect(pairs(only('자벨참'))).toEqual([['피 (45) 삥 (40) 달려 (7)', '투창과 창']]);
     expect(pairs(only('맥어레 큰 부적'))).toEqual([['피 (35) 삥 (22) 패힛 (8) 달려 (5) 힘 (5) 민 (5)', '맥어레 (6/48)'], ['단독', '맥어레 (8/48)']]);
   });
-  it('용도·메모가 있는 규칙이 섞이면 사라지지 않게 보통 카드로', () => {
+  it('메모가 있는 규칙이 섞여도 메모가 사라지지 않는다', () => {
     const rule: Rule = { id: 'c', target: { types: ['scha'], qualities: ['magic'] }, tier: 'A', note: '메모', wanted: [{ stat: 'maxhp', min: 1, best: 20 }] };
     const g = appraiseScreen(catalog, { query: '작은 부적', rules: [rule], notes: [], mode: 'ko' }).groups[0]!;
     expect(JSON.stringify(g.items[0]!.card)).toContain('메모');
@@ -169,6 +169,39 @@ describe('부적', () => {
             expect(text).toBe(text.trim());
           }
         }
+  });
+});
+
+describe('매직 주얼 (사용자 2026-12-28: 부적과 같은 방식)', () => {
+  const jewel = (query: string, quality = 'magic') => appraiseScreen(catalog, { query, rules: userRules, notes: [], mode: 'ko' }).groups.find((g) => g.key === `type:jewl:${quality}`)!;
+  const rows = (query: string) => {
+    const g = jewel(query);
+    expect(g.items.map((x) => x.title)).toEqual(['매직 주얼']);
+    expect(g.compare).toBeUndefined();
+    return g.items[0]!.card!.blocks.flatMap((b) => (b.kind === 'slots' ? b.rows.map((r) => [(r.heads?.map((x) => x.text) ?? [r.label]).join(' '), r.required[0]!.cells.map((x) => x.text).join(' ')]) : []));
+  };
+  const memo = (query: string) => jewel(query).items[0]!.card!.blocks.flatMap((b) => (b.kind === 'notes' ? b.items : []));
+  it('카드 한 장에 모든 조합, 왼쪽 = 접미', () => {
+    expect(rows('매직 주얼')).toEqual([
+      ['공속 15', '증뎀 40 단일레지 30 올레 15 어레 100 맥뎀 15 민뎀 8 마상 3'],
+      ['맥뎀 15', '증뎀 40 올레 15 어레 100'],
+      ['민뎀 10 리콰 -15% 힘 9 민 9', '증뎀 40 어레 100 맥뎀 15'],
+      ['삥 30 피 20 라뎀 100', '증뎀 40'],
+      ['패힛 7', '올레 15'],
+    ]);
+  });
+  it('옵션으로 찾으면 해당하는 줄만', () => {
+    expect(rows('지증속 주얼')).toEqual([['공속 15', '증뎀 40']]);
+    expect(rows('라뎀 주얼')).toEqual([['라뎀 100', '증뎀 40']]);
+    expect(rows('힘 주얼')).toEqual([['힘 9', '증뎀 40 어레 100 맥뎀 15']]);
+    expect(rows('맥어레 주얼')).toEqual([['맥뎀 15', '어레 100']]);
+  });
+  it('메모는 카드 아래에 한 번만, 옵션 메모는 그 옵션이 나올 때만', () => {
+    expect(memo('매직 주얼')).toEqual(['주얼은 으뜸(맥스치)만 취급', '단일 저항 중엔 거의 파레만']);
+    expect(memo('힘 주얼')).toEqual(['주얼은 으뜸(맥스치)만 취급']);
+  });
+  it('레어 주얼은 필수·선호 표 그대로', () => {
+    expect(jewel('레어 주얼', 'rare').items.map((x) => x.title)).toEqual(['민뎀 14↑ + 힘 9 + 민 9']);
   });
 });
 
