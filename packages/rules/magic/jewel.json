@@ -18,7 +18,8 @@
           { "stat": "strength", "min": 9, "best": 9 },
           { "stat": "dexterity", "min": 9, "best": 9 },
           { "stat": "item_goldbonus", "min": 30, "best": 30 },
-          { "stat": "maxhp", "min": 20, "best": 20 }
+          { "stat": "maxhp", "min": 20, "best": 20 },
+          { "stat": "lightmaxdam", "min": 100, "best": 100 }
         ]
       }
     ]
@@ -45,6 +46,9 @@
             ]
           },
           { "wanted": [{ "stat": "fireresist", "min": 30, "best": 30 }], "note": "단일 저항 중엔 거의 파레만. 주얼은 으뜸(맥스치)만 취급." },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 },
           { "stat": "tohit", "min": 100, "best": 100 },
           { "stat": "mindamage", "min": 8, "best": 8 },
           { "stat": "item_manaafterkill", "min": 3, "best": 3 }
