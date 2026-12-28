@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import { appraise, quickAppraise, runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { comboRules } from './combo-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
 import { COLOR_LABEL } from './format';
@@ -473,7 +474,7 @@ describe('extras dedupe', () => {
     expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['렙당어레', '패힛 10', '2소켓']]]);
   });
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
-    const tags = screen('매직 클러').groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
+    const tags = appraiseScreen(catalog, { query: '매직 클러', rules: comboRules, notes: [], mode: 'ko' }).groups.flatMap((g) => g.items).flatMap((x) => (section(x.detail, 'extras')?.rows ?? []).flatMap((r) => (r.tags ?? []).map((t) => t.text)));
     expect(tags).toContain('공속 40 + 칼날 방패 3↑');
   });
   it('같은 종류끼리의 조합도 태그 하나로 (노말 원드: 이빨은 골렘 숙련과 함께일 때만)', () => {

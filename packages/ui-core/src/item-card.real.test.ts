@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import type { DisplayMode, TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { comboRules } from './combo-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen } from './appraise-screen';
 import { compareRows, slotRow, slotTexts, useTexts } from './card-text.test-helper';
@@ -9,8 +10,8 @@ import { cardCopies } from './item-card';
 import type { Card, CardBlock } from './layout';
 
 const catalog = bundledCatalog();
-const group = (query: string, key: string, mode: DisplayMode = 'ko') =>
-  appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode }).groups.find((g) => g.key === key)!;
+const group = (query: string, key: string, mode: DisplayMode = 'ko', rules = userRules) =>
+  appraiseScreen(catalog, { query, rules, notes: notes as TypeNote[], mode }).groups.find((g) => g.key === key)!;
 /** 그림 옆 줄·작은 글자까지 펼친 조각 (보이는 순서) */
 const laid = (c: Card): CardBlock[] =>
   c.blocks.flatMap((b): CardBlock[] =>
@@ -66,8 +67,8 @@ describe('레어 반지', () => {
   });
 });
 
-describe('매직 클러', () => {
-  const g = group('매직 클러', 'type:h2h2:magic');
+describe('매직 클러 (조합이 여럿인 규칙)', () => {
+  const g = group('매직 클러', 'type:h2h2:magic', 'ko', comboRules);
 
   it('접두를 여러 용도가 함께 쓰면 접두별 묶음 (조건 → 용도), 공통 선호 묶음 없음', () => {
     const c = g.compare!.card;
@@ -87,9 +88,9 @@ describe('매직 클러', () => {
       const texts = (c?: Card) => c && [lines(c, 'name'), table(c).rows.map((r) => r.map((x) => x.text)), flow(c)];
       expect(texts(both), query).toEqual(texts(ko));
     }
-    const both = group('매직 클러', 'type:h2h2:magic', 'both');
+    const both = group('매직 클러', 'type:h2h2:magic', 'both', comboRules);
     expect(table(both.compare!.card).rows[0]![0]).toMatchObject({ text: '그림자 단련 3', full: expect.stringContaining('Shadow Disciplines') });
-    expect(table(group('매직 클러', 'type:h2h2:magic', 'en').compare!.card).rows[0]![0]!.text).toContain('Shadow Disciplines');
+    expect(table(group('매직 클러', 'type:h2h2:magic', 'en', comboRules).compare!.card).rows[0]![0]!.text).toContain('Shadow Disciplines');
   });
 
   it('병기 모드: 묶음 제목도 한글만', () => {
@@ -99,7 +100,7 @@ describe('매직 클러', () => {
   });
 
   it('병기 모드: 목록의 옵션도 한글만, 아이템 이름은 병기', () => {
-    const names = (mode: DisplayMode) => group('매직 클러', 'type:h2h2:magic', mode).items.map((x) => [x.title, x.subtitle]);
+    const names = (mode: DisplayMode) => group('매직 클러', 'type:h2h2:magic', mode, comboRules).items.map((x) => [x.title, x.subtitle]);
     expect(names('both')).toEqual(names('ko'));
     const gloves = appraiseScreen(catalog, { query: '유니크 장갑', rules: userRules, notes: notes as TypeNote[], mode: 'both' }).groups[0]!.items[0]!;
     expect(gloves.title).toBe('마수 (Magefist) + 방상 30↑ + 방어 98↑ (업그레이드 후)');
@@ -110,7 +111,7 @@ describe('매직 클러', () => {
     expect(memo(pk)).toContain('번개 파수기 3↑: 최고 재료');
     expect(slotTexts(pk)).toEqual([['접두 1개', '암살자 2 [마녀사냥꾼의]'], ['접미 1개', '공속 40 [기민의]'], ['스태프 최대 3개', '정신 폭발 3', '- 번개 파수기'], ['소켓', '2소켓(L)']]);
     expect(pk.blocks.flatMap((b) => (b.kind === 'slots' ? b.rows.at(-1)!.required[0]!.cells.map((x) => x.full) : []))).toEqual(['라르주크: 2소켓']);
-    const en = group('매직 클러', 'type:h2h2:magic', 'en').items.find((x) => x.title === 'PK')!.card!;
+    const en = group('매직 클러', 'type:h2h2:magic', 'en', comboRules).items.find((x) => x.title === 'PK')!.card!;
     expect(slotRow(en, '소켓')).toEqual(['Socketed (2)(L)']);
   });
 
@@ -152,7 +153,7 @@ it('이름은 게임의 등급 색: 매직 파랑, 레어 노랑, 노멀 흰색,
     return [g.compare?.card, g.items[0]?.card, g.empty?.card].flatMap((c) => (c && laid(c).find((b) => b.kind === 'line')) ?? []).map((b) => b.line.tone);
   };
   expect(tone('작은 부적')).toEqual(['magic']);
-  expect(tone('매직 수웨이야')).toEqual(['magic', 'magic']);
+  expect(tone('매직 그레이터 탤런')).toEqual(['magic', 'magic']);
   expect(tone('매직 신발')).toEqual(['magic']);
   expect(tone('레어 반지')).toEqual(['name', 'name']);
   expect(tone('노말 셉터')).toEqual(['text', 'text']);

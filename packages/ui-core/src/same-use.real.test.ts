@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import type { DisplayMode, Rule, TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { comboRules } from './combo-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen } from './appraise-screen';
 import { slotRow, slotTexts, useTexts } from './card-text.test-helper';
@@ -35,8 +36,8 @@ describe('같은 용도는 카드 한 장', () => {
   });
 
   it('매직 클로: 일부 조합의 선호·메모에는 어느 조합인지', () => {
-    const g = group('매직 클러', 'type:h2h2:magic');
-    expect(g.items).toHaveLength(9);
+    const g = group('매직 클러', 'type:h2h2:magic', comboRules);
+    expect(g.items).toHaveLength(8);
     const buff = cardOf(g, '버프 클러');
     expect(combos(buff)).toEqual(['그림자 단련 3 · 흐리기 2↑', '암살자 2 · 흐리기 3']);
     expect(useTexts(buff)).toEqual([['흐리기 3', '선호: 맹독   2소켓(L)']]);
@@ -67,7 +68,7 @@ describe('같은 용도는 카드 한 장', () => {
   });
 
   it('수치만 높은 같은 조합은 한 줄로: 카드·비교표 모두 (흐리기 3↑ 은 흐리기 2↑ 에 들어 있다)', () => {
-    const table = rows(group('매직 클러', 'type:h2h2:magic'));
+    const table = rows(group('매직 클러', 'type:h2h2:magic', comboRules));
     const under = (prefix: string) => {
       const from = table.findIndex((r) => r[0] === prefix) + 1;
       return table.slice(from, table.findIndex((r, i) => i >= from && !r[0])).filter((r) => ['버프 클러', '극트랩씬'].includes(r[1]!));

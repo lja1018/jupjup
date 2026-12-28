@@ -199,3 +199,10 @@ it('비교표의 간격으로 띄운 옵션은 넘치면 옵션 사이에서 줄
   expect(wrapped).toBeGreaterThan(2);
   expect(wrapped).toBeLessThanOrEqual(options.length + 1);
 });
+
+it('앞 줄에 딸린 메모("- …")는 줄표 없이 한 단 들여 쓴다', () => {
+  const at = (items: string[]) => [...cardSvg(font, { blocks: [{ kind: 'notes', items }] }, 432).svg.matchAll(/<g [^>]*translate\(([\d.]+)/g)].map((m) => Number(m[1]));
+  const [plain, sub] = [at(['가', '나']), at(['가', '- 나'])];
+  expect(sub).toHaveLength(plain.length);
+  expect(sub.at(-1)!).toBeGreaterThan(plain.at(-1)!);
+});

@@ -2,6 +2,7 @@ import { bundledCatalog } from '@jupjup/core/bundled';
 import { typeLabel, type DisplayMode, type TypeNote } from '@jupjup/core';
 import { expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
+import { comboRules } from './combo-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteLines, noteOutline } from './appraise-screen';
 import { joinLabels, noteKey } from './item-card';
@@ -53,7 +54,7 @@ it('띄어쓰기만 다른 문장·조합 이름이 붙은 문장도 전체 메�
 });
 
 it('조합 이름이 붙은 메모는 전체 메모에 없으면 남는다', () => {
-  const buff = screen('매직 클러').groups[0]!.items.find((x) => x.title === '버프 클러')!;
+  const buff = appraiseScreen(catalog, { query: '매직 클러', rules: comboRules, notes: typeNotes, mode: 'ko' }).groups[0]!.items.find((x) => x.title === '버프 클러')!;
   expect(memo(buff.card!)).toContainEqual(expect.stringMatching(/^그림자 단련 3 \+ 흐리기 3↑: 2솟이면 독깎 주얼작으로 맹독 데미지 극대화/));
 });
 
