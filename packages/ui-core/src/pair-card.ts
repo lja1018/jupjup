@@ -12,7 +12,7 @@ export const ALONE = '단독';
 
 /** 오른쪽 옵션의 순서 — 모든 줄에서 같게 */
 const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
-const ORDER = [...RES, 'maxmana', 'tohit', 'armorclass', 'maxdamage', 'item_addskill_tab', 'lightmaxdam', 'firemaxdam', 'coldmaxdam', 'poisonmaxdam'];
+const ORDER = [...RES, 'maxmana', 'tohit', 'armorclass', 'maxdamage', 'mindamage', 'item_addskill_tab', 'lightmaxdam', 'firemaxdam', 'coldmaxdam', 'poisonmaxdam'];
 function rankOf(c: ConditionLine): number {
   const stats = (c.conditions ?? []).map((x) => x.stat);
   // 단일 저항 넷 → 올레 → 나머지. 맥어레는 어레가 아니라 맥뎀 자리

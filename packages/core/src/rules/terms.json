@@ -463,6 +463,7 @@
     {"term": "본", "meaning": "본참 = 네크 독과 뼈 기술 부적 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 7}], "types": ["char"]},
     {"term": "소환", "meaning": "소환참 = 네크·드루 소환 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 8}], "types": ["char"]},
     {"term": "소환", "meaning": "소환참 = 네크·드루 소환 기술 부적 둘 다 (사용자, 2026-12-18)", "stats": [{"stat": "item_addskill_tab", "param": 15}], "types": ["char"]},
+    {"term": "극독", "meaning": "극독참 = 독 접두 + 독 접미가 모두 붙은 작은 부적 (독뎀 451)", "stats": [{"stat": "poisonmaxdam", "min": 385}], "types": ["char"]},
     {"term": "독", "meaning": "독참 = 독 피해 부적. 네크 기술 부적은 독뼈참 (사용자, 2026-12-19)", "stats": [{"stat": "poisonmaxdam"}], "types": ["char"]},
     {"term": "변신", "meaning": "변신참 = 드루 변신 기술 부적 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 16}], "types": ["char"]},
     {"term": "번개", "meaning": "번개참 = 소서 번개 기술 부적 (사용자, 2026-12-19)", "stats": [{"stat": "item_addskill_tab", "param": 4}], "types": ["char"]},

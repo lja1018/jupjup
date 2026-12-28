@@ -132,7 +132,7 @@ export function requiresTerm(catalog: Catalog, r: Rule, g: GlossaryTerm): boolea
     return (r.sockets?.min ?? 0) >= (special ?? min);
   }
   if (g.match === 'sum') return r.wanted.some((w) => !!w.sumStats?.length && w.sumStats.every((s) => g.stats.some((x) => x.stat === s)));
-  const wants = (s: GlossaryTerm['stats'][number]) => r.wanted.some((w) => w.stat === s.stat && !w.sumStats && (s.param === undefined || String(w.param) === String(s.param)) && (s.min === undefined || (w.min ?? 0) >= s.min));
+  const wants = (s: GlossaryTerm['stats'][number]) => r.wanted.some((w) => w.stat === s.stat && !w.sumStats && (s.param === undefined || String(w.param) === String(s.param)) && (s.min === undefined || Math.max(w.min ?? 0, w.best ?? 0) >= s.min));
   return g.match === 'any' ? g.stats.some(wants) : g.stats.every(wants);
 }
 

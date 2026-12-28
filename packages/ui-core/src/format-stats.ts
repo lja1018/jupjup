@@ -46,9 +46,16 @@ export function createStatFormatter(catalog: Catalog, tooltip: Tooltip) {
       poisonFrames.set(m.max, set);
     }
   }
+  // 접두 + 접미의 합: 피해도 지속시간도 더한다 — 질병의(299·6초) + 탄저병의(86·6초) = 385 × 300 / 256 = 451 (12초)
+  const poisonOf = (kind: 'prefix' | 'suffix') => catalog.data.affixes.filter((x) => x.kind === kind && x.frequency > 0).flatMap((x) => x.mods.filter((m) => m.property === 'dmg-pois' && m.param !== undefined).map((m) => ({ types: x.includeTypes, max: m.max, frames: Number(m.param) })));
+  const suffixPoison = poisonOf('suffix');
+  const poisonSums = new Map<number, Set<number>>();
+  for (const a of poisonOf('prefix'))
+    for (const b of suffixPoison)
+      if (a.types.some((x) => b.types.includes(x)) && !poisonFrames.has(a.max + b.max)) poisonSums.set(a.max + b.max, (poisonSums.get(a.max + b.max) ?? new Set()).add(a.frames + b.frames));
   function poisonValue(stat: string, v: number): number {
     if (stat !== 'poisonmaxdam') return v;
-    const frames = poisonFrames.get(v);
+    const frames = poisonFrames.get(v) ?? poisonSums.get(v);
     return frames?.size === 1 ? poisonShown(v, [...frames][0]!) : v;
   }
 
