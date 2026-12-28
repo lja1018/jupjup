@@ -6,8 +6,11 @@ import { TERMS } from './terms';
  */
 export const SHORT_LABELS: Record<string, string> = TERMS.display;
 
-/** 같은 접사 하나에 붙는 묶음의 은어 (조건 수치가 모두 같을 때 "올레 15") */
-export const SHORT_COMBOS: { stats: string[]; label: string; sameValue?: boolean }[] = TERMS.combos;
+/** 같은 접사 하나에 붙는 묶음의 은어 (조건 수치가 모두 같을 때 "올레 15", values 가 있으면 수치를 이어 "맥어레 (3/20)") */
+export const SHORT_COMBOS = TERMS.combos;
+
+/** 하나면 되는 옵션들이 같은 수치로 모두 있을 때의 이름 ("단일레지 30") */
+export const SHORT_CHOICES = TERMS.choices;
 
 export type Element = 'fire' | 'light' | 'cold' | 'poison' | 'all' | 'life' | 'mana';
 

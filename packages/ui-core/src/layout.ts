@@ -150,6 +150,8 @@ export interface SlotLine {
 /** 옵션이 붙는 자리 하나 (접두·접미·스태프·소켓 …) */
 export interface CardSlot {
   label: string;
+  /** label 대신 쓰는 옵션들, 위아래로 한 줄씩 (부적: 오른쪽 옵션이 같은 접미끼리) */
+  heads?: CardLine[];
   /** 몇 개까지 붙는지. "1개" = 적힌 것 중 하나 */
   count?: string;
   required: SlotLine[];
@@ -168,7 +170,7 @@ export type CardBlock =
   | { kind: 'image'; images: ItemImage[]; /** 에테리얼: 게임처럼 비쳐 보이게 (card-style 의 ETHEREAL_OPACITY) */ ethereal?: true; /** 그림 오른쪽에 왼쪽 맞춤으로 쓰는 이름·정보 줄 (사용자 2026-12-24: 위아래로 쌓으면 옵션이 화면 아래로 밀린다). 그림을 못 그리면 보통 줄로 */ beside?: CardLine[] }
   | { kind: 'line'; line: CardLine }
   /** 필수·선호 표 (slot-table.ts). 선호가 하나도 없으면 선호 칸을 두지 않는다 */
-  | { kind: 'slots'; rows: CardSlot[] }
+  | { kind: 'slots'; rows: CardSlot[]; /** 칸 제목(필수·선호)을 쓰지 않는다 — 부적은 오른쪽이 '이 중 하나' 라 필수가 아니다 (pair-card.ts) */ untitled?: true }
   /** 위 표에 더해 조건이 더 필요한 용도들 */
   | { kind: 'uses'; title: string; items: CardUse[] }
   /** 비교표 (첫 칸 = 용도). head = 칸 제목 */

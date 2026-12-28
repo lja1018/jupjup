@@ -80,7 +80,6 @@ describe('조건 없이 값어치 있는 유니크', () => {
 });
 
 describe('부적', () => {
-  const row = (g: ResultGroup, title: string, role: Section['role']) => section(g.items.find((x) => x.title === title)!.detail, role)?.rows.map((r) => [r.text, r.tags!.map((x) => x.text)]);
   /** 유니크 부적 묶음(어나이얼러스·지옥불 횃불)은 빼고 매직 부적만 */
   const magicOnly = (groups: ResultGroup[]) => groups.filter((g) => g.kind === 'item' && !g.key.includes(':unique'));
   const only = (query: string) => {
@@ -88,43 +87,50 @@ describe('부적', () => {
     expect(groups).toHaveLength(1);
     return groups[0]!;
   };
-  it('작은 부적: 최대치는 괄호로, 최대치가 다른 조건(올레·파레, 어레 36·20)은 나란히', () => {
-    const g = only('작은 부적');
-    expect(g.items.map((x) => x.title)).toEqual([
-      '최소 번개 피해 (2) / 라뎀 (99)', '최소 화염 피해 (26) / 파뎀 (42)', '최소 냉기 피해 (15) / 콜뎀 (29)', '피 (20)', '삥 (10)', '패힛 (5)', '달려 (3)', '매찬 (7)',
-    ]);
-    expect(row(g, '피 (20)', 'core')).toEqual([['필수', ['피 (20)']]]);
-    expect(row(g, '피 (20)', 'extras')).toEqual([
-      ['다음 접두 중 하나', ['맥뎀 (3) / 어레 (20)', '마나 (17)', '파레 (11)', '라레 (11)', '콜레 (11)', '포레 (11)', '올레 (5)', '어레 (36)', '방어력 (30)', '최소 번개 피해 / 라뎀 (71)', '최소 화염 피해 (19) / 파뎀 (29)', '최소 냉기 피해 (10) / 콜뎀 (20)', '독뎀 (175)']],
+  /** 카드의 줄: [왼쪽 옵션들, 오른쪽 옵션들] */
+  const pairs = (g: ResultGroup) => {
+    expect(g.items).toHaveLength(1);
+    expect(g.compare).toBeUndefined();
+    return g.items[0]!.card!.blocks.flatMap((b) => (b.kind === 'slots' ? b.rows.map((r) => [(r.heads?.map((x) => x.text) ?? [r.label]).join(' '), r.required[0]!.cells.map((x) => x.text).join(' ')]) : []));
+  };
+  it('작은 부적: 카드 한 장, 오른쪽이 같은 옵션은 한 칸에, 그것만으로 되는 것은 단독', () => {
+    expect(pairs(only('작은 부적'))).toEqual([
+      ['피 (20)', '단일레지 (11) 올레 (5) 마나 (17) 어레 (36) 방어력 (30) 맥어레 (3/20) 라뎀 (1-71) 파뎀 (19-29) 콜뎀 (10-20) 독뎀 (175)'],
+      ['삥 (10)', '단일레지 (11) 올레 (5) 마나 (17) 어레 (36) 방어력 (30) 맥어레 (3/20)'],
+      ['패힛 (5)', '단일레지 (11) 올레 (5) 마나 (17) 어레 (36) 맥어레 (3/20)'],
+      ['달려 (3) 매찬 (7)', '단일레지 (11) 올레 (5) 맥어레 (3/20)'],
+      ['단독', '라뎀 (2-99) 파뎀 (26-42) 콜뎀 (15-29)'],
     ]);
   });
-  it('라뎀·파뎀·콜뎀 참: 접두 + 접미가 모두 으뜸일 때의 합계', () => {
-    const small = only('작은 부적');
-    // 합계 아래에 어느 접사에서 얼마씩 오는지. "조합" 이라는 글자는 쓰지 않는다
-    expect(row(small, '최소 번개 피해 (2) / 라뎀 (99)', 'core')).toEqual([['필수', ['최소 번개 피해 (2) / 라뎀 (99)']], ['접두', ['최소 번개 피해 (1) / 라뎀 (71)']], ['접미', ['최소 번개 피해 (1) / 라뎀 (28)']]]);
-    expect(row(small, '최소 화염 피해 (26) / 파뎀 (42)', 'core')!.slice(1)).toEqual([['접두', ['최소 화염 피해 (19) / 파뎀 (29)']], ['접미', ['최소 화염 피해 (7) / 파뎀 (13)']]]);
-    expect(row(small, '최소 냉기 피해 (15) / 콜뎀 (29)', 'core')!.slice(1)).toEqual([['접두', ['최소 냉기 피해 (10) / 콜뎀 (20)']], ['접미', ['최소 냉기 피해 (5) / 콜뎀 (9)']]]);
-    expect(row(only('거대 부적'), '맥뎀 (14) + 어레 (76)', 'core')).toEqual([['필수', ['어레 (76)', '맥뎀 (14)']], ['접두', ['맥뎀 (10) / 어레 (76)']], ['접미', ['맥뎀 (4)']]]);
+  it('옵션을 함께 검색하면 해당하는 줄만', () => {
+    expect(pairs(only('달려 작은 부적'))).toEqual([['달려 (3)', '단일레지 (11) 올레 (5) 맥어레 (3/20)']]);
+    expect(pairs(only('자벨참'))).toEqual([['피 (45) 삥 (40) 달려 (7)', '투창과 창']]);
+    expect(pairs(only('맥어레 큰 부적'))).toEqual([['피 (35) 삥 (22) 패힛 (8) 달려 (5)', '맥어레 (6/48)'], ['단독', '맥어레 (8/48)']]);
+  });
+  it('용도·메모가 있는 규칙이 섞이면 사라지지 않게 보통 카드로', () => {
+    const rule: Rule = { id: 'c', target: { types: ['scha'], qualities: ['magic'] }, tier: 'A', note: '메모', wanted: [{ stat: 'maxhp', min: 1, best: 20 }] };
+    const g = appraiseScreen(catalog, { query: '작은 부적', rules: [rule], notes: [], mode: 'ko' }).groups[0]!;
+    expect(JSON.stringify(g.items[0]!.card)).toContain('메모');
+  });
+  it('라뎀 99 참은 접두 + 접미가 모두 있어야 한다', () => {
     // 둘 다 붙어야 나오는 값이라 피(접미)와는 같이 붙지 못한다
     const rule: Rule = { id: 'c', target: { types: ['scha'], qualities: ['magic'] }, tier: 'A', wanted: [{ stat: 'lightmaxdam', min: 1, best: 99 }, { stat: 'maxhp', min: 1, best: 20 }] };
     expect(appraiseScreen(catalog, { query: '매직 작은 부적', rules: [rule], notes: [], mode: 'ko' }).groups[0]!.items).toEqual([]);
   });
-  it('공통 조건이 한 변형에서만 다른 조건과 한 접사로 붙어도 제목이 비지 않는다', () => {
-    const rule: Rule = {
-      id: 'c', target: { types: ['scha'], qualities: ['magic'] }, tier: 'A', wanted: [{ stat: 'lightmaxdam', min: 1, best: 71 }], extrasOnly: true,
-      extras: [{ tier: 'A', any: [{ stat: 'lightmindam', min: 1, best: 1 }, { stat: 'maxhp', min: 1, best: 20 }] }],
-    };
-    const g = appraiseScreen(catalog, { query: '작은 부적', rules: [rule], notes: [], mode: 'ko' }).groups[0]!;
-    expect(row(g, '라뎀 (71)', 'core')).toEqual([['필수', ['라뎀 (71)']]]);
-    expect(row(g, '라뎀 (71)', 'extras')).toEqual([['다음 접두 중 하나', ['최소 번개 피해']], ['다음 접미 중 하나', ['피 (20)']]]);
-  });
   it('큰·거대 부적', () => {
-    const large = only('큰 부적');
-    expect(large.items.map((x) => x.title)).toEqual(['피 (35)', '삥 (22)', '패힛 (8)', '달려 (5)', '맥뎀 (2)', '맥뎀 (8) + 어레 (48)']);
-    expect(row(large, '패힛 (8)', 'extras')).toEqual([['다음 접두 중 하나', ['파레 (15)', '라레 (15)', '콜레 (15)', '포레 (15)', '올레 (8)', '어레 (77)', '맥뎀 (6) / 어레 (48)']]]);
-    const grand = only('거대 부적');
-    expect(grand.items.map((x) => x.title)).toEqual(['피 (45)', '삥 (40)', '패힛 (12)', '달려 (7)', '맥뎀 (14) + 어레 (76)']);
-    expect(row(grand, '달려 (7)', 'extras')).toEqual([['다음 접두 중 하나', ['파레 (30)', '라레 (30)', '콜레 (30)', '포레 (30)', '올레 (15)', '어레 (132)', '방어력 (100)', '기술 트리', '맥뎀 (10) / 어레 (76)']]]);
+    expect(pairs(only('큰 부적'))).toEqual([
+      ['피 (35) 삥 (22)', '단일레지 (15) 올레 (8) 마나 (34) 어레 (77) 방어력 (60) 맥어레 (6/48)'],
+      ['패힛 (8)', '단일레지 (15) 올레 (8) 어레 (77) 맥어레 (6/48)'],
+      ['달려 (5)', '단일레지 (15) 올레 (8) 마나 (34) 어레 (77) 맥어레 (6/48)'],
+      ['맥뎀 (2)', '단일레지 (15)'],
+      ['단독', '맥어레 (8/48)'],
+    ]);
+    expect(pairs(only('거대 부적'))).toEqual([
+      ['피 (45) 삥 (40)', '단일레지 (30) 올레 (15) 마나 (59) 어레 (132) 방어력 (100) 맥어레 (10/76) 기술 트리'],
+      ['패힛 (12)', '단일레지 (30) 올레 (15) 마나 (59) 어레 (132) 방어력 (100) 맥어레 (10/76)'],
+      ['달려 (7)', '단일레지 (30) 올레 (15) 어레 (132) 방어력 (100) 맥어레 (10/76) 기술 트리'],
+      ['단독', '맥어레 (14/76)'],
+    ]);
   });
   it.each(['부적', '참', '매직 부적', 'charm'])('%s: 작은·큰·거대 부적을 모두', (query) => {
     const s = screen(query);
@@ -142,7 +148,9 @@ describe('부적', () => {
   });
   it('영어: 이름 (최대치)', () => {
     const g = appraiseScreen(catalog, { query: '작은 부적', rules: userRules, notes: [], mode: 'en' }).groups[0]!;
-    expect(row(g, 'Life (20)', 'extras')![0]![1]).toEqual(expect.arrayContaining(['Fire Resist (11)', 'All Resistances (5)', 'Maximum Damage (3) / Attack Rating (20)', 'Maximum Poison Damage (175)']));
+    const [head, options] = pairs(g)[0]!;
+    expect(head).toBe('Life (20)');
+    for (const x of ['Fire Resist (11)', 'All Resistances (5)', 'Maximum Damage (3) · Attack Rating (20)', 'Maximum Poison Damage (175)']) expect(options).toContain(x);
   });
   it('어떤 묶음도 제목이 비거나 "1↑" 가 나오지 않는다', () => {
     for (const query of ['부적', '주얼', '반지', '목걸이', '신발', '장갑', '벨트', '투구', '셉터', '검'])

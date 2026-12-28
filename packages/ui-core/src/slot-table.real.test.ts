@@ -40,8 +40,8 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     const c = card('레어 반지', '패캐링');
     expect(slotTexts(c)).toEqual([['접두 최대 3개', '- 올레 11   마나 90'], ['접미 최대 3개', '패캐 10', '- 힘 20   민 15   피 40']]);
     expect(useTexts(c)).toEqual([
-      ['패캐마흡링', '패캐 10 · 마흡 4↑', '선호 추가: 파레 30   라레 30   콜레 30   포레 30'],
-      ['체라링', '패캐 10 · 체라 8%', '선호 추가: 파레 30   라레 30   콜레 30   포레 30   어레 150↑'],
+      ['패캐마흡링', '패캐 10 · 마흡 4↑', '선호 추가: 단일레지 30'],
+      ['체라링', '패캐 10 · 체라 8%', '선호 추가: 단일레지 30   어레 150↑'],
     ]);
   });
 
@@ -84,8 +84,19 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     expect(all).toMatch(/클래스 기술 2(?! \[)/);
     expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 10 [수습생의]']);
     expect(slotRow(groupsOf('매직 드루 뚜껑')[0]!.items[0]!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
-    // 어레 76 보다 더 높은 접사(강철의)가 아니라 규칙이 말하는 접사
-    expect(slotRow(groupsOf('거대 부적')[0]!.items.at(-1)!.card!, '접두 1개')).toEqual(['어레 (76) [날카로운]']);
+  });
+
+  it('단일레지: 네 저항이 같은 수치로 모두 있을 때만, 모든 아이템 공통. 영어는 공식 문구 그대로', () => {
+    expect(slotRow(card('크래프트 장갑', '원소마'), '접두 최대 3개')).toEqual(['활과 쇠뇌 2', '- 단일레지 30']);
+    expect(slotRow(card('크래프트 허리띠', '상악 벨트'), '접두 최대 3개')).toEqual(['- 단일레지 20↑ (30)   방상 200']);
+    expect(slotRow(card('크래프트 신발', '라회 부츠'), '접두 최대 3개')).toEqual(['- 라레 40   파레 40   포레 40']);
+    expect(JSON.stringify(groupsOf('작은 부적', 'en')[0]!.items.map((x) => x.card))).not.toContain('단일레지');
+  });
+
+  it('한 접사의 짝(증어레)은 한 이름으로, 접두 둘을 더한 레어 무기는 합치지 않는다', () => {
+    const items = groupsOf('증어레').flatMap((g) => g.items);
+    expect(slotRow(items.find((x) => x.key === 'rare-melee-2h-ias40~1.2')!.card!, '접두 최대 3개')).toEqual(['증뎀 450   어레 250']);
+    expect(slotRow(card('매직 팔라딘 방패', '증어레 65/121'), '오토')).toEqual(['증어레 65/121']);
   });
 
   it('접사 이름 숨기기: 이름만 빠지고 옵션은 그대로', () => {

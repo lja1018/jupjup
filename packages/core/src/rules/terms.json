@@ -42,7 +42,15 @@
   "combos": [
     {"stats": ["fireresist", "lightresist", "coldresist", "poisonresist"], "label": "올레", "sameValue": true},
     {"stats": ["toblock", "item_fasterblockrate"], "label": "쌍패"},
-    {"stats": ["item_maxdamage_perlevel", "item_tohit_perlevel"], "label": "풀스옵"}
+    {"stats": ["item_maxdamage_perlevel", "item_tohit_perlevel"], "label": "풀스옵"},
+    {"stats": ["maxdamage", "tohit"], "label": "맥어레", "values": "/"},
+    {"stats": ["item_maxdamage_percent", "tohit"], "label": "증어레", "values": "/"},
+    {"stats": ["firemindam", "firemaxdam"], "label": "파뎀", "values": "-"},
+    {"stats": ["coldmindam", "coldmaxdam"], "label": "콜뎀", "values": "-"},
+    {"stats": ["lightmindam", "lightmaxdam"], "label": "라뎀", "values": "-"}
+  ],
+  "choices": [
+    {"stats": ["fireresist", "lightresist", "coldresist", "poisonresist"], "label": "단일레지"}
   ],
   "types": {
     "ring": ["링"],
@@ -246,6 +254,7 @@
   "stats": [
     {"term": "쌍패", "meaning": "'차폐의'(of Deflecting) 접미사 — 막기 20% + 막기 속도 30% (사용자, 2026-12-06)", "stats": [{"stat": "toblock"}, {"stat": "item_fasterblockrate"}]},
     {"term": "쌍패", "meaning": "신발에서는 달려 30 + 패힛 10 (사용자, 2026-12-12)", "stats": [{"stat": "item_fastermovevelocity"}, {"stat": "item_fastergethitrate"}]},
+    {"term": "맥어레", "meaning": "최대 피해 + 명중률 (부적 접두: 맥어레 3/20) (사용자, 2026-12-28)", "stats": [{"stat": "maxdamage"}, {"stat": "tohit"}]},
     {"term": "증어레", "meaning": "피해 증가 + 명중률 (팔라딘 방패 공격 계열 오토 모드, 최상위 기사의: 51~65 / 101~121) (사용자, 2026-12-06)", "stats": [{"stat": "item_maxdamage_percent"}, {"stat": "tohit"}]},
     {"term": "으뜸", "meaning": "옵션 수치 최대치. 거의 으뜸 = 최대치에서 1 정도 빠진 수준 (사용자, 2026-12-06)", "stats": []},
     {"term": "올레", "meaning": "모든 저항 (화염·번개·냉기·독)", "stats": [{"stat": "fireresist"}, {"stat": "lightresist"}, {"stat": "coldresist"}, {"stat": "poisonresist"}]},

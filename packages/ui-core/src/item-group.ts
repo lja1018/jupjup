@@ -3,9 +3,10 @@ import { nameTone } from './card-style';
 import type { DefenseLines } from './defense-lines';
 import { copyName, QUALITY_LABEL, t } from './format';
 import { baseCount, compareCard, emptyCard } from './item-card';
+import { ALONE, pairCard, pairRows, pairsOnly } from './pair-card';
 import type { ItemParts } from './item-parts';
-import type { EmptyState, ResultGroup, Row, Section } from './layout';
-import { noteOutline } from './note-lines';
+import type { EmptyState, ResultGroup, ResultItem, Row, Section } from './layout';
+import { noteOutline, pinnedLines } from './note-lines';
 import { createRuleCards } from './rule-cards';
 import { createRuleGroups } from './rule-groups';
 import { NO_RUNEWORD_RULE } from './runeword-base-empty';
@@ -62,7 +63,20 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
     const rulesOf = (fs: HitFamily[]) => fs.flatMap((f) => [...(f.root ? [f.root] : []), ...f.variants]).map((h) => h.rule);
     const families = nestUses(combineUses(mergeFamilies(groupHits(g.hits))), (fs) => targetBases(g, rulesOf(fs))).map(({ units, nested, order }) => ({ order, ...(units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, tier, nested)) }));
     const sources = families.flatMap((x) => x.sources.map((source, i) => ({ source, at: x.order[i]! }))).sort((a, b) => a.at - b.at).map((x) => x.source);
+    // 부적: 접미마다 한 줄씩 늘어놓지 않고 카드 한 장에 모두 (사용자 2026-12-28)
+    const pairs = magicOnly && families.length && pairsOnly(sources) ? pairRows(g.hits.map((h) => fmt.ruleConditions(h.rule, listMode, h.check)), listMode) : undefined;
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
+    const pairItem = (rows: NonNullable<typeof pairs>): ResultItem => {
+      const card = pairCard(rows, itemImages(g), { text: compareTitle, tone: nameTone(g.quality), copy: copyName(g.item.label, mode) }, pinnedLines(pinned), listMode);
+      return {
+        key: `${g.item.code}:pairs`,
+        title: compareTitle,
+        accessories: [],
+        detail: [{ role: 'core', rows: rows.map((r) => ({ text: r.alone ? ALONE : r.heads.map((c) => c.text).join(' · '), tags: r.options.map((o) => ({ text: o.map((c) => c.text).join(' + '), full: o.map((c) => c.full).join(' + '), copy: o.map((c) => c.name).join(' + '), tone: 'slot.all' as const })) })) }, ...(pinned.length ? [{ role: 'notes' as const, title: '참고', rows: pinned }] : [])],
+        card,
+        actions: [],
+      };
+    };
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
@@ -72,8 +86,8 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
         title: [`${t(g.item.label, listMode)}${bases ? ` ${baseCount(bases)}` : ''}`, ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
         ...(tier ? { subtitle: tier } : {}),
       },
-      items: families.map((x) => x.item),
-      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), listMode, defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
+      items: pairs ? [pairItem(pairs)] : families.map((x) => x.item),
+      ...(families.length > 1 && !pairs ? { compare: { title: '전체 비교', count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), listMode, defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: g.unique ? traderieActions(g.unique, traderie, mode) : [],

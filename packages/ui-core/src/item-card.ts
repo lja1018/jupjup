@@ -2,7 +2,7 @@ import type { DisplayMode, ItemImage } from '@jupjup/core';
 import { nameTone } from './card-style';
 import { COLOR_LABEL, withoutColorNote, type ConditionLine, type ConditionSlot } from './format';
 import type { Card, CardBlock, CardGroup, CardLine, CardTone, CardUse, Row, Section, Span } from './layout';
-import { cellText, contains, groupLine, slotTable, SPACED, TOGETHER, type SlotTableOptions } from './slot-table';
+import { cellText, contains, groupLine, joinChoices, slotTable, SPACED, TOGETHER, type SlotTableOptions } from './slot-table';
 import { PICK_ONE } from './tooltip';
 
 /**
@@ -164,7 +164,7 @@ export function ruleCard(src: CardSource, head: CardHead, typeNotes: string[], a
     const use = nestedUse(own, source, bases, mode);
     return equal && !use.preferred ? [] : [use];
   });
-  const comboUses = (src.comboExtras ?? []).map(({ of, extras }): CardUse => ({ name: mode === 'en' ? of : of.replaceAll(' + ', TOGETHER).replaceAll(' 3↑', ' 3'), preferred: { label: '선호', cells: extras.map((g) => groupLine(g, 'preferred', mode, true)) } }));
+  const comboUses = (src.comboExtras ?? []).map(({ of, extras }): CardUse => ({ name: mode === 'en' ? of : of.replaceAll(' + ', TOGETHER).replaceAll(' 3↑', ' 3'), preferred: { label: '선호', cells: joinChoices(extras, mode).map((g) => groupLine(g, 'preferred', mode, true)) } }));
   const { bases } = head;
   const shown = noteTexts(bases ? { ...src, notes: src.notes.filter((n) => !n.text.startsWith('베이스:')) } : src);
   // 다른 용도의 메모는 어느 용도 것인지 앞에. 이 카드에 이미 있는 문장은 뺀다
@@ -203,7 +203,7 @@ function nestedUse(host: CardSource, { use, core, extras }: CardSource, bases: s
   return {
     name: use!,
     required: { text: texts.join(TOGETHER), tone: 'required', copy: core.map((c) => c.name).join(' + '), full: lines.map((l) => l.full).join(' + ') },
-    ...(listed.length ? { preferred: { label: all && host.extras.length ? '선호 추가' : '선호', cells: listed.map((g) => groupLine(g, 'preferred', mode, true)) } } : {}),
+    ...(listed.length ? { preferred: { label: all && host.extras.length ? '선호 추가' : '선호', cells: joinChoices(listed, mode).map((g) => groupLine(g, 'preferred', mode, true)) } } : {}),
   };
 }
 
@@ -435,7 +435,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
           return [{ ...cell(rest, text) }, { text: nameOf(s), tone: 'text' as const }];
         }),
     ]);
-  } else if (many && bySlot) {
+  } else if (many && bySlot && sources.some(nameOf)) {
     const columnOf = (c: ConditionLine) => (c.sockets ? '소켓' : COLUMNS.find((x) => c.slots?.length === 1 && x.slots.includes(c.slots[0]!))?.title ?? '그 외');
     const used = [...COLUMNS.map((x) => x.title), '그 외', '소켓'].filter((x) => sources.some((s) => s.core.some((c) => columnOf(c) === x)));
     head = ['용도', ...used];
@@ -461,7 +461,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
   // 이름 있는 용도가 하나도 없으면(매직 주얼) 이름 칸을 두지 않는다
   else rows = sources.map((s) => starLast(s, s.core.map((c) => cell([c]))));
 
-  const common = many && bySlot ? [] : commonPreferred(sources);
+  const common = many && bySlot ? [] : joinChoices(commonPreferred(sources).map((c) => [c]), mode).flat();
   return {
     blocks: [
       { kind: 'line', line: { text: title, tone } },
@@ -475,7 +475,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
 
 /** 카드에서 복사할 수 있는 이름들 (나온 순서, 중복 없이) — 본문을 클릭할 수 없는 플러그인의 동작 메뉴용 */
 export function cardCopies(card: Card): { text: string; copy: string }[] {
-  const lines = card.blocks.flatMap((b): CardLine[] => (b.kind === 'line' ? [b.line] : b.kind === 'slots' ? b.rows.flatMap((r) => [...r.required, ...r.preferred].flatMap((l) => l.cells)) : b.kind === 'uses' ? b.items.flatMap((u) => u.preferred?.cells ?? []) : b.kind === 'image' ? (b.beside ?? []) : b.kind === 'small' ? b.rows.flatMap((r) => r.items) : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.lines ?? []), ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
+  const lines = card.blocks.flatMap((b): CardLine[] => (b.kind === 'line' ? [b.line] : b.kind === 'slots' ? b.rows.flatMap((r) => [...(r.heads ?? []), ...[...r.required, ...r.preferred].flatMap((l) => l.cells)]) : b.kind === 'uses' ? b.items.flatMap((u) => u.preferred?.cells ?? []) : b.kind === 'image' ? (b.beside ?? []) : b.kind === 'small' ? b.rows.flatMap((r) => r.items) : b.kind === 'flow' ? b.items : b.kind === 'choice' ? [...b.items, ...(b.lines ?? []), ...(b.groups ?? []).flatMap((g) => g.items)] : b.kind === 'table' ? b.rows.flat() : []));
   const seen = new Set<string>();
   return lines.flatMap((l) => (l.copy && !seen.has(l.copy) && seen.add(l.copy) ? [{ text: l.text, copy: l.copy }] : []));
 }

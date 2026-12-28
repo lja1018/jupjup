@@ -37,7 +37,7 @@ describe('레어 반지', () => {
       ['패캐링', '패캐 10'],
       ['전투링', '합계 70점↑'],
     ]);
-    expect(flow(c)).toEqual(['올레 11', '파레 30', '라레 30', '콜레 30', '포레 30', '마나 90', '힘 20', '민 15', '피 40', '어레 150↑']);
+    expect(flow(c)).toEqual(['올레 11', '단일레지 30', '마나 90', '힘 20', '민 15', '피 40', '어레 150↑']);
   });
 
   it('카드: 그림 → 이름 → 필수·선호 표 → 다른 용도 → 메모 (어느 용도 것인지 앞에)', () => {
@@ -151,7 +151,7 @@ it('이름은 게임의 등급 색: 매직 파랑, 레어 노랑, 노멀 흰색,
     const g = appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups[0]!;
     return [g.compare?.card, g.items[0]?.card, g.empty?.card].flatMap((c) => (c && laid(c).find((b) => b.kind === 'line')) ?? []).map((b) => b.line.tone);
   };
-  expect(tone('작은 부적')).toEqual(['magic', 'magic']);
+  expect(tone('작은 부적')).toEqual(['magic']);
   expect(tone('매직 수웨이야')).toEqual(['magic', 'magic']);
   expect(tone('매직 신발')).toEqual(['magic']);
   expect(tone('레어 반지')).toEqual(['name', 'name']);

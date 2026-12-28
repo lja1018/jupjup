@@ -50,11 +50,11 @@ function Block({ b }: { b: CardBlock }) {
     const two = b.rows.some((r) => r.preferred.length);
     return (
       <table className="slots">
-        <thead><tr><td />{['필수', ...(two ? ['선호'] : [])].map((x) => <th key={x} scope="col">{x}</th>)}</tr></thead>
+        {!b.untitled && <thead><tr><td />{['필수', ...(two ? ['선호'] : [])].map((x) => <th key={x} scope="col">{x}</th>)}</tr></thead>}
         <tbody>
           {b.rows.map((r, i) => (
             <tr key={i}>
-              <th scope="row">{r.label}{r.count && <small>{r.count}</small>}</th>
+              <th scope="row">{r.heads ? r.heads.map((x) => <div key={x.text}><Text line={x} /></div>) : r.label}{r.count && <small>{r.count}</small>}</th>
               <td><SlotCells lines={r.required} /></td>
               {two && <td><SlotCells lines={r.preferred} /></td>}
             </tr>
