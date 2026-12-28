@@ -18,7 +18,7 @@ function Text({ line }: { line: CardLine }) {
 /** 이어 쓰는 목록. label = 앞에 붙이는 묶음 이름 ("Crystal Red: ") */
 function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; label?: string }) {
   return (
-    <div className="flow">
+    <div className={sep.trim() ? 'flow' : 'flow spaced'}>
       {label && <span style={{ color: CARD_COLOR.text }}>{label}: </span>}
       {items.map((x, i) => (
         <Fragment key={i}>

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen } from './appraise-screen';
-import { slotRow, slotTexts, useTexts } from './card-text.test-helper';
+import { compareRows, slotRow, slotTexts, useTexts } from './card-text.test-helper';
 import { QUALITY_LABEL } from './labels';
 import type { Card, SlotCell } from './layout';
 import { hasAffixNames, withoutAffixNames } from './slot-table';
@@ -26,7 +26,7 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     expect(slotTexts(poison)).toEqual([
       ['접두 1개', '독과 뼈 3 [맹독]', '강령술사 2 [강령술사의]'],
       ['접미 1개', '- 쌍패 [차폐의]', '- 피 60 [거수의]', '- 내회 (에테) [자가 수리의, 회복의]'],
-      ['스태프', '맹독 확산 3', '- 저항 감소   부활'],
+      ['스태프 최대 3개', '맹독 확산 3', '- 저항 감소   부활'],
       ['소켓', '- 2소켓(L)'],
     ]);
     expect(useTexts(poison)).toEqual([['사냥 독넥 극뎀 방패', '독과 뼈 3 · 맹독 확산 3 · 2소켓(L)']]);
@@ -70,12 +70,12 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     expect(slotRow(groupsOf('레어 드루이드 투구')[0]!.items[0]!.card!, '접두 최대 3개')).toEqual(['드루이드 2 / 원소 2', '- 2소켓']);
   });
 
-  it('스태프 모드는 3개까지: 하나 이상이면 1~3개, 이미 필수인 것이 차지한 자리는 뺀다 (사용자 2026-12-28)', () => {
+  it('스태프 모드는 등급과 상관없이 최대 3개. 이미 필수인 스킬이 있으면 하나면 되는 것만 " / " (사용자 2026-12-28)', () => {
     const c = card('노멀 클로', '모자이크');
-    expect(slotRow(c, '스태프 1~3개')).toHaveLength(1);
+    expect(slotRow(c, '스태프 최대 3개')).toEqual(['불사조 일격 3   천둥의 손톱 3   얼음 칼날 3   무기 막기 3   그림자 달인 3   용의 꼬리 3   흐리기 3']);
     expect(JSON.stringify(c)).not.toContain('간혹');
-    const helm = groupsOf('매직 바바리안 투구')[0]!.items.map((x) => x.card!).find((x) => slotRow(x, '스태프 1개'))!;
-    expect(slotRow(helm, '스태프')).toEqual(['전투 지시 3   아이템 발견 3']);
+    const helm = groupsOf('매직 바바리안 투구')[0]!.items.map((x) => slotRow(x.card!, '스태프 최대 3개')![0]);
+    expect(helm).toContain('전투 지시 3   아이템 발견 3   외침 3 / 철갑 피부 3 / 타고난 저항 3');
   });
 
   it('접사 이름: 으뜸이 나오는 접사, 수치가 상관없으면 범위, 정하지 않은 기술은 없음', () => {
@@ -127,8 +127,24 @@ it('모든 규칙의 카드가 같은 표기를 쓴다', () => {
           for (const r of b.rows) {
             expect(r.required.length + r.preferred.length, `${at} ${r.label}`).toBeGreaterThan(0);
             // 선호 스킬은 이름만
+            if (r.label === '스태프') expect(r.count, at).toBe('최대 3개');
             if (r.label === '스태프') for (const c of r.preferred.flatMap((l) => l.cells)) expect(c.text, at).not.toMatch(/ \(?\d/);
           }
         }
   expect(tables).toBeGreaterThan(200);
+});
+
+it('전체 비교도 카드와 같은 표기: "또는"·" + "·쉼표 없이 짧은 이름을 간격으로', () => {
+  const bone = groupsOf('매직 부두 머리')[0]!.compare!.card;
+  expect(compareRows(bone)).toEqual([
+    ['독과 뼈 3   강령술사 2'], ['맹독 확산 3', '독넥'], ['뼈 창 3', '본넥'], [''],
+    ['독과 뼈 3'], ['맹독 확산 3   2소켓(L)', '사냥 독넥 극뎀 방패'], ['뼈 창 3   뼈 영혼 3   2소켓(L)', 'PK 드넥전 극뎀 방패'], ['쌍패   뼈 창 3   2소켓(L)', 'PK 어넥전 극뎀 방패'],
+  ]);
+  let rows = 0;
+  for (const q of new Set(userRules.flatMap((r) => (r.target.types ?? []).flatMap((x) => (r.target.qualities ?? []).map((y) => `${QUALITY_LABEL[y]!.ko} ${typeLabel(catalog, x).ko}`)))))
+    for (const g of groupsOf(q)) for (const [text] of g.compare ? compareRows(g.compare.card).map((r) => [r.join(' | ')]) : []) {
+      rows++;
+      expect(text, q).not.toMatch(/또는| \+ |, /);
+    }
+  expect(rows).toBeGreaterThan(100);
 });

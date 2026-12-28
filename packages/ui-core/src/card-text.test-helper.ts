@@ -7,5 +7,7 @@ export const slotTexts = (c: Card): string[][] =>
 /** '다른 용도'·'조합별 선호': [이름, 필요한 옵션, "선호 추가: …"] */
 export const useTexts = (c: Card): string[][] =>
   c.blocks.flatMap((b) => (b.kind === 'uses' ? b.items.map((u) => [u.name, ...(u.required ? [u.required.text] : []), ...(u.preferred ? [`${u.preferred.label}: ${u.preferred.cells.map((x) => x.text).join('   ')}`] : [])]) : []));
+/** 비교표의 줄들. 칸 안의 옵션 사이는 빈칸 셋으로 */
+export const compareRows = (c: Card): string[][] => c.blocks.flatMap((b) => (b.kind === 'table' ? b.rows.map((r) => r.map((x) => x.text.replaceAll('\u00a0', ' '))) : []));
 /** 표의 한 줄 (없으면 undefined) */
 export const slotRow = (c: Card, label: string) => slotTexts(c).find((r) => r[0] === label)?.slice(1);

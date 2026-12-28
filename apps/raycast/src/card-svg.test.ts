@@ -1,4 +1,4 @@
-import type { Card, CardLine, CardSlot } from '@jupjup/ui-core';
+import { SPACED, type Card, type CardLine, type CardSlot } from '@jupjup/ui-core';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -187,4 +187,15 @@ describe('필수·선호 표', () => {
     expect(at).toHaveLength(5);
     expect(new Set(at.slice(0, 4).map(([x]) => x)).size).toBe(1);
   });
+});
+
+it('비교표의 간격으로 띄운 옵션은 넘치면 옵션 사이에서 줄을 나눈다', () => {
+  const options = ['회색곰 소환 3', '울버린의 심장 3', '번개 숙련 3', '연쇄 번개 3', '운석 낙하 3', '2소켓(L)'];
+  const table = (text: string) => cardSvg(font, { blocks: [{ kind: 'table', rows: [[{ text, tone: 'required' }, { text: '사냥 극뎀 방패', tone: 'text' }]] }] }, 432).svg;
+  const count = (svg: string) => [...svg.matchAll(/<g transform=/g)].length;
+  // 줄 수 = 글자 묶음 수 - 용도 칸. 한 줄이면 2묶음
+  expect(count(table(options[0]!))).toBe(2);
+  const wrapped = count(table(options.join(SPACED)));
+  expect(wrapped).toBeGreaterThan(2);
+  expect(wrapped).toBeLessThanOrEqual(options.length + 1);
 });

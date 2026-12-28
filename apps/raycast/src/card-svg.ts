@@ -1,5 +1,5 @@
 import type { ItemImage } from '@jupjup/core';
-import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, type Card, type CardLine, type CardSlot, type CardTone, type CardUse, type SlotCell, type SlotLine } from '@jupjup/ui-core';
+import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, SPACED, type Card, type CardLine, type CardSlot, type CardTone, type CardUse, type SlotCell, type SlotLine } from '@jupjup/ui-core';
 import { parse, Path, type Font } from 'opentype.js';
 
 /**
@@ -185,13 +185,16 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
   const cellLines = (text: string, max: number): string[] => {
     if (widthOf(text) <= max) return [text];
     return text
-      .replace(/ (?=[\d(+*/-])/g, '\u00a0')
+      .split(SPACED)
+      // 간격으로 띄운 옵션들은 한 줄에 들어가면 옵션 중간에서 나누지 않는다
+      .map((x, _, all) => (all.length > 1 && widthOf(x) <= max ? x.replaceAll(' ', '\u00a0') : x.replace(/ (?=[\d(+*/-])/g, '\u00a0')))
+      .join(SPACED)
       .split(' ')
       .reduce<string[]>((out, word) => {
         const last = out.at(-1);
         return last !== undefined && widthOf(`${last} ${word}`.replaceAll('\u00a0', ' ')) <= max ? [...out.slice(0, -1), `${last} ${word}`] : [...out, word];
       }, [])
-      .map((x) => x.replaceAll('\u00a0', ' '));
+      .map((x) => x.replaceAll('\u00a0', ' ').trimEnd());
   };
   /** 열 폭의 합이 max 를 넘으면 줄 수가 가장 적게 느는 열부터 한 단계씩 좁힌다. 더 좁힐 수 없으면 그대로 (전체를 줄여 그린다) */
   const fitColumns = (rows: CardLine[][], cols: number[], max: number): number[] => {

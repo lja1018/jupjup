@@ -2,7 +2,7 @@ import type { DisplayMode, ItemImage } from '@jupjup/core';
 import { nameTone } from './card-style';
 import { COLOR_LABEL, withoutColorNote, type ConditionLine, type ConditionSlot } from './format';
 import type { Card, CardBlock, CardGroup, CardLine, CardTone, CardUse, Row, Section, Span } from './layout';
-import { cellText, contains, groupLine, slotTable, TOGETHER, type SlotTableOptions } from './slot-table';
+import { cellText, contains, groupLine, slotTable, SPACED, TOGETHER, type SlotTableOptions } from './slot-table';
 import { PICK_ONE } from './tooltip';
 
 /**
@@ -383,26 +383,15 @@ const COLUMNS: { title: string; slots: ConditionSlot[] }[] = [
 const NO_PREFIX = '접두 없음';
 /** 접두만으로 되는 용도의 나머지 칸 */
 const NO_PREFIX_ONLY = '(접두만)';
-/** 접두를 뺀 나머지 조건: 수치가 같은 것끼리 묶고(joinTexts) 나머지는 + 로 */
-const restText = (cs: ConditionLine[]) => {
-  const plain = cs.map(briefOf);
-  const joined = joinTexts(plain);
-  return joined.includes(', ') ? plain.join(' + ') : joined;
-};
-
-/** "번개 파수기 3+, 칼날 방패 3+" → "번개 파수기·칼날 방패 3+" (수치가 모두 같을 때) */
-function joinTexts(texts: string[]): string {
-  const parts = texts.map((x) => /^(.*\D) (\d\S*)$/.exec(x));
-  const value = parts[0]?.[2];
-  return texts.length > 1 && value && parts.every((p) => p?.[2] === value) ? `${parts.map((p) => p![1]).join('·')} ${value}` : texts.join(', ');
-}
-
 /**
  * 전체 비교: 용도별 필수 표 + 공통 선호 한 번.
  * 매직처럼 접두·접미가 정해진 등급에서 접두가 용도마다 다르면 접두별 묶음(조건 → 용도): 접두를 묶음 제목으로 한 번만 쓰고
  * 그 아래 나머지 조건과 용도를 쓴다 — 표의 접두 칸은 같은 접두가 줄마다 반복돼 읽기 어렵다 (사용자 2026-12-24)
+ * 표기는 용도 카드와 같다: 짧은 이름, 옵션 사이는 기호 없이 간격으로만 (사용자 2026-12-28, slot-table.ts)
  */
-export function compareCard(uses: CardSource[], title: string, bySlot: boolean, tone: CardTone, defense?: CardLine): Card {
+export function compareCard(uses: CardSource[], title: string, bySlot: boolean, tone: CardTone, mode: DisplayMode, defense?: CardLine): Card {
+  const brief = (c: ConditionLine, nameOnly = false) => c.score?.brief ?? cellText(c, mode, nameOnly);
+  const spaced = (cs: ConditionLine[]) => cs.map((c) => brief(c)).join(SPACED);
   // 같은 용도끼리 합친 묶음은 조합마다 한 줄
   const sources = uses.flatMap((s) => s.parts ?? [s]);
   const many = sources.length >= MANY_USES;
@@ -410,7 +399,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
   const nameOf = (s: CardSource) => s.item ?? shortUse(s.use);
   // 이름이 있으면 이름 뒤에, 없으면(빈칸) 마지막 조건 뒤에 * (다른 옵션 하나가 더 필요)
   const useCell = (s: CardSource): CardLine => ({ text: `${nameOf(s)}${picksOne(s) && nameOf(s) ? ' *' : ''}`, tone: 'text' });
-  const cell = (cs: ConditionLine[], text = joinTexts(cs.map(briefOf))): CardLine => ({ text, tone: 'required', ...(cs.length ? { copy: cs.map((c) => c.name).join(' + '), full: cs.map(fullOf).join(' + ') } : {}) });
+  const cell = (cs: ConditionLine[], text = spaced(cs)): CardLine => ({ text, tone: 'required', ...(cs.length ? { copy: cs.map((c) => c.name).join(' + '), full: cs.map(fullOf).join(' + ') } : {}) });
   const starLast = (s: CardSource, cells: CardLine[]): CardLine[] => {
     if (!picksOne(s) || nameOf(s)) return cells;
     const i = cells.map((c) => !!c.text).lastIndexOf(true);
@@ -420,7 +409,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
   let head: string[] | undefined;
   let rows: CardLine[][];
   const isPrefix = (c: ConditionLine) => c.slots?.length === 1 && c.slots[0] === 'prefix' && !c.sockets;
-  const prefixOf = (s: CardSource) => joinTexts(s.core.filter(isPrefix).map((c) => c.text));
+  const prefixOf = (s: CardSource) => s.core.filter(isPrefix).flatMap((c) => (c.alts ?? [c]).map((x) => brief(x))).join(SPACED);
   const prefixes = [...new Set(sources.map(prefixOf))];
   // 접두 하나를 여러 용도가 함께 쓸 때만 (묶어도 줄지 않으면 — 매직 주얼처럼 접두 하나가 곧 용도면 — 원래 표)
   const shared = prefixes.some((x) => x && sources.filter((s) => prefixOf(s) === x).length > 1);
@@ -433,7 +422,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
         .filter((s) => prefixOf(s) === prefix)
         .map((s) => {
           const rest = s.core.filter((c) => !c.item && !isPrefix(c));
-          const text = `${restText(rest) || NO_PREFIX_ONLY}${picksOne(s) ? ' *' : ''}`;
+          const text = `${spaced(rest) || NO_PREFIX_ONLY}${picksOne(s) ? ' *' : ''}`;
           return [{ ...cell(rest, text) }, { text: nameOf(s), tone: 'text' as const }];
         }),
     ]);
@@ -469,7 +458,7 @@ export function compareCard(uses: CardSource[], title: string, bySlot: boolean, 
       { kind: 'line', line: { text: title, tone } },
       ...(defense ? [lineBlock(defense)] : []),
       { kind: 'table', ...(head ? { head } : {}), rows },
-      ...(common.length ? [{ kind: 'line' as const, line: { text: '공통 선호', tone: 'text' as const } }, { kind: 'flow' as const, items: common.map((c): CardLine => ({ text: briefOf(c), tone: 'preferred', copy: c.name, full: fullOf(c) })) }] : []),
+      ...(common.length ? [{ kind: 'line' as const, line: { text: '공통 선호', tone: 'text' as const } }, { kind: 'flow' as const, sep: SPACED, items: common.map((c): CardLine => ({ text: brief(c, true), tone: 'preferred', copy: c.name, full: fullOf(c) })) }] : []),
       ...(sources.some(picksOne) ? [{ kind: 'line' as const, line: { text: '* 다른 옵션 하나가 더 필요', tone: 'hint' as const } }] : []),
     ],
   };

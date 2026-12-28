@@ -6,7 +6,7 @@ export * from './format';
 export * from './layout';
 export * from './copy';
 export * from './item-card';
-export { hasAffixNames, withoutAffixNames } from './slot-table';
+export { hasAffixNames, SPACED, withoutAffixNames } from './slot-table';
 export * from './card-style';
 export * from './appraise-screen';
 export * from './craft-recipes';

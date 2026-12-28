@@ -73,7 +73,7 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
         ...(tier ? { subtitle: tier } : {}),
       },
       items: families.map((x) => x.item),
-      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
+      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), listMode, defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: g.unique ? traderieActions(g.unique, traderie, mode) : [],

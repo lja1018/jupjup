@@ -6,11 +6,13 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
 /**
  * 감정 카드의 필수·선호 표 (사용자 2026-12-28): 열 = 필수 / 선호, 줄 = 옵션이 붙는 자리.
  * 표기 규칙은 이 파일 한 곳에만 둔다:
- * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '1~3개' 는 하나 이상 (스태프 모드, 레어·크래프트의 접두·접미는 한 자리에 3개까지)
- * - 함께 있어야 하는 옵션만 " · " 로 잇는다. 개수를 적지 않은 필수 줄에서 하나면 되는 것만 " / "
+ * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '최대 3개' 는 그 자리에 붙는 수 (스태프 모드, 레어·크래프트의 접두·접미)
+ * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / "
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
  */
 export const TOGETHER = ' · ';
+/** 글자 하나 안에서 옵션 사이를 띄우는 간격 (비교표). 화면에서 한 칸으로 줄지 않게 줄바꿈 없는 빈칸을 섞는다 */
+export const SPACED = '\u00a0\u00a0 ';
 const EITHER = ' / ';
 /** 접사 이름을 옆에 쓰는 줄은 이만큼까지 하나에 한 줄씩, 더 많으면(부적·서클릿) 이어서 */
 const STACK_MAX = 6;
@@ -37,6 +39,9 @@ const isStaff = (c: ConditionLine) => c.slots?.length === 1 && c.slots[0] === 's
 /** 표에 쓰는 옵션 글자. nameOnly = 스태프 모드 스킬을 이름만 (선호). 영어는 공식 문구 */
 export function cellText(c: ConditionLine, mode: DisplayMode, nameOnly = false): string {
   if (c.alts) return c.alts.map((x) => cellText(x, mode, nameOnly)).join(EITHER);
+  return shortText(c, mode, nameOnly).replaceAll(' 또는 ', EITHER);
+}
+function shortText(c: ConditionLine, mode: DisplayMode, nameOnly: boolean): string {
   const mark = larzuk(c) ? '(L)' : '';
   // 직업 아이템·기술인 것은 알고 있으니 "(Necromancer Only)" 도 뺀다
   if (mode === 'en') return `${c.text.replace(/ \([^()]* Only\)/g, '')}${mark}`;
@@ -85,7 +90,9 @@ export function slotTable({ core, extras, rooted, combos = [] }: SlotSource, { m
   const affixCount = magic ? ONE : quality === 'rare' || quality === 'crafted' ? MANY : undefined;
   interface Item { cell: SlotCell; color?: string }
   const rows: { label: string; count?: string; required: Item[]; preferred: Item[]; stacked?: true }[] = [];
-  const rowAt = (label: string, count = label === SLOT_LABEL.prefix || label === SLOT_LABEL.suffix ? affixCount : undefined) => {
+  /** 그 자리에 몇 개까지 붙는지: 스태프 모드는 등급과 상관없이 3개까지 (안 붙을 수도 있다) */
+  const capacityOf = (label: string) => (label === SLOT_LABEL.staff ? MANY : label === SLOT_LABEL.prefix || label === SLOT_LABEL.suffix ? affixCount : undefined);
+  const rowAt = (label: string, count = capacityOf(label)) => {
     const found = rows.find((r) => r.label === label && r.count === count);
     return found ?? rows[rows.push({ label, ...(count ? { count } : {}), required: [], preferred: [] }) - 1]!;
   };
@@ -111,10 +118,10 @@ export function slotTable({ core, extras, rooted, combos = [] }: SlotSource, { m
     else {
       const labels = [...new Set(extras.map((g) => rowLabel(g[0]!)))].sort((a, b) => rankOf(a) - rankOf(b));
       const label = labels.join('·');
-      const three = label === SLOT_LABEL.staff || (affixCount === MANY && (label === SLOT_LABEL.prefix || label === SLOT_LABEL.suffix));
-      // 이미 필수인 옵션이 차지한 자리는 뺀다
-      const room = three ? Math.min(3 - core.filter((c) => rowLabel(c) === label).length, extras.length) : 1;
-      rowAt(label, room > 1 ? `1~${room}개` : ONE).required.push(...popularFirst.map(([c]): Item => ({ cell: one(c!, 'required'), ...(c!.itemColor ? { color: c!.itemColor } : {}) })));
+      const row = rowAt(label, capacityOf(label) ?? ONE);
+      // 이미 필수인 옵션이 있거나 셋 이하라 모두 필수로 읽힐 수 있으면 " / " 로
+      if (row.count === MANY && (row.required.length || extras.length <= 3)) row.required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text: popularFirst.flat().map((c) => cellText(c, mode)).join(EITHER) } });
+      else row.required.push(...popularFirst.map(([c]): Item => ({ cell: one(c!, 'required'), ...(c!.itemColor ? { color: c!.itemColor } : {}) })));
     }
   } else {
     const singles = extras.filter((g) => g.length === 1).map((g) => g[0]!);

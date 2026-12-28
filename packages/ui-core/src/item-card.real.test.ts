@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen } from './appraise-screen';
-import { slotRow, slotTexts, useTexts } from './card-text.test-helper';
+import { compareRows, slotRow, slotTexts, useTexts } from './card-text.test-helper';
 import { cardCopies } from './item-card';
 import type { Card, CardBlock } from './layout';
 
@@ -72,11 +72,11 @@ describe('매직 클러', () => {
   it('접두를 여러 용도가 함께 쓰면 접두별 묶음 (조건 → 용도), 공통 선호 묶음 없음', () => {
     const c = g.compare!.card;
     expect(table(c).head).toBeUndefined();
-    const rows = table(c).rows.map((r) => r.map((x) => x.text));
+    const rows = compareRows(c);
     // 접두는 묶음 제목으로 한 번씩만
-    for (const prefix of ['그림자 단련 3', '어쌔신 기술 2', '덫 3', '접두 없음']) expect(rows.filter((r) => r[0] === prefix), prefix).toHaveLength(1);
-    expect(rows).toContainEqual(['공속 40 + 정신 폭발 3↑ + 2소켓(L)', 'PK']);
-    expect(rows).toContainEqual(['번개 파수기 3↑ + 2소켓(L) *', '사냥 극뎀 클러']);
+    for (const prefix of ['그림자 단련 3', '암살자 2', '덫 3', '접두 없음']) expect(rows.filter((r) => r[0] === prefix), prefix).toHaveLength(1);
+    expect(rows).toContainEqual(['공속 40   정신 폭발 3   2소켓(L)', 'PK']);
+    expect(rows).toContainEqual(['번개 파수기 3   2소켓(L) *', '사냥 극뎀 클러']);
     expect(flow(c)).toEqual([]);
     expect(lines(c, 'hint')).toEqual(['* 다른 옵션 하나가 더 필요']);
   });
@@ -108,7 +108,7 @@ describe('매직 클러', () => {
   it('조건부 메모는 어느 옵션 얘기인지 메모에 없을 때만 앞에 붙인다', () => {
     const pk = g.items.find((x) => x.title === 'PK')!.card!;
     expect(memo(pk)).toContain('번개 파수기 3↑: 최고 재료');
-    expect(slotTexts(pk)).toEqual([['접두 1개', '암살자 2 [마녀사냥꾼의]'], ['접미 1개', '공속 40 [기민의]'], ['스태프', '정신 폭발 3', '- 번개 파수기'], ['소켓', '2소켓(L)']]);
+    expect(slotTexts(pk)).toEqual([['접두 1개', '암살자 2 [마녀사냥꾼의]'], ['접미 1개', '공속 40 [기민의]'], ['스태프 최대 3개', '정신 폭발 3', '- 번개 파수기'], ['소켓', '2소켓(L)']]);
     expect(pk.blocks.flatMap((b) => (b.kind === 'slots' ? b.rows.at(-1)!.required[0]!.cells.map((x) => x.full) : []))).toEqual(['라르주크: 2소켓']);
     const en = group('매직 클러', 'type:h2h2:magic', 'en').items.find((x) => x.title === 'PK')!.card!;
     expect(slotRow(en, '소켓')).toEqual(['Socketed (2)(L)']);
@@ -271,15 +271,15 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '전투 기술 3 또는 팔라딘 기술 2 + 축복받은 망치 3↑ + 집중']);
     expect(slotRow(g.items[1]!.card!, '접두 1개')).toEqual(['전투 3 [장미 낙인의]', '성기사 2 [사제의]']);
     expect(useTexts(g.items[1]!.card!).map((x) => x[0])).toEqual(['해머딘 극딜']);
-    const rows = table(g.compare!.card).rows.map((r) => r.map((x) => x.text));
+    const rows = compareRows(g.compare!.card);
     expect(rows.filter((r) => r[0])).toEqual([
-      ['전투 기술 3'], ['천상의 주먹 2↑', '피스트딘'],
-      ['팔라딘 기술 2'], ['천상의 주먹 3↑', '피스트딘'], ['축복받은 망치·집중 3↑', '해머딘 극딜'],
-      ['전투 기술 3 또는 팔라딘 기술 2'], ['축복받은 망치 3↑ + 집중', ''],
+      ['전투 3'], ['천상의 주먹 2↑', '피스트딘'],
+      ['성기사 2'], ['천상의 주먹 3', '피스트딘'], ['축복받은 망치 3   집중 3', '해머딘 극딜'],
+      ['전투 3   성기사 2'], ['축복받은 망치 3   집중', ''],
     ]);
     // 한손 근접 무기 공통 규칙(공속 40)은 셉터 제외 (사용자 2026-12-24)
     expect(rows.flat().some((x) => x.includes('공속 40'))).toBe(false);
-    expect(rows.filter((r) => r[0] === '전투 기술 3 또는 팔라딘 기술 2')).toHaveLength(1);
+    expect(rows.filter((r) => r[0] === '전투 3   성기사 2')).toHaveLength(1);
   });
 
   it('핵심이 옵션 하나뿐인 부적은 합치지 않는다', () => {
@@ -395,5 +395,5 @@ describe('기본 방어력', () => {
 
 it('유니크의 네 저항이 같은 수치면 비교표에도 올레 하나로 (뼈불길)', () => {
   const rows = table(group('유니크 부두 머리', 'type:head:unique').compare!.card).rows.map((r) => r.map((c) => c.text));
-  expect(rows).toContainEqual(['뼈불길', '네크로맨서 기술 3↑', '올레 30↑']);
+  expect(rows).toContainEqual(['뼈불길', '강령술사 3↑', '올레 30↑']);
 });
