@@ -54,6 +54,7 @@
       { "stat": "item_singleskill", "min": 1, "param": 113 }
     ],
     "tier": "B",
+    "use": "해머딘",
     "note": "해머는 집중 또는 피스트와 같이 붙어야 가치가 높음.",
     "patch": "3.4.95032",
     "extras": [
@@ -157,6 +158,7 @@
       { "stat": "item_singleskill", "min": 1, "param": 113 }
     ],
     "tier": "B",
+    "use": "해머딘",
     "note": "해머는 집중 또는 피스트와 같이 붙어야 가치가 높음.",
     "patch": "3.4.95032",
     "extras": [

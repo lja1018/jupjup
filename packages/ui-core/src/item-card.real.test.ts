@@ -268,12 +268,12 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
 
   it('조건 하나만 다른 규칙은 한 묶음 (매직 셉터: 전투 기술 3 또는 팔라딘 기술 2)', () => {
     const g = group('매직 셉터', 'type:scep:magic');
-    expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '전투 기술 3 또는 팔라딘 기술 2 + 축복받은 망치 3↑ + 집중']);
+    expect(g.items.map((x) => x.title)).toEqual(['피스트딘', '해머딘']);
     expect(slotRow(g.items[1]!.card!, '접두 1개')).toEqual(['전투 3 [장미 낙인의]', '성기사 2 [사제의]']);
     expect(useTexts(g.items[1]!.card!).map((x) => x[0])).toEqual(['해머딘 극딜']);
     const rows = compareRows(g.compare!.card);
     expect(rows.filter((r) => r[0])).toEqual([
-      ['전투 3   성기사 2'], ['천상의 주먹 3', '피스트딘'], ['축복받은 망치 3   집중', ''],
+      ['전투 3   성기사 2'], ['천상의 주먹 3', '피스트딘'], ['축복받은 망치 3   집중', '해머딘'],
       ['성기사 2'], ['축복받은 망치 3   집중 3', '해머딘 극딜'],
     ]);
     // 한손 근접 무기 공통 규칙(공속 40)은 셉터 제외 (사용자 2026-12-24)
