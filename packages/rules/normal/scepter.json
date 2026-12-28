@@ -93,6 +93,7 @@
     "target": { "types": ["scep"], "qualities": ["normal"], "bases": ["wsp", "9ws", "7ws"] },
     "wanted": [
       { "stat": "item_singleskill", "min": 3, "param": 112 },
+      { "stat": "item_singleskill", "min": 1, "param": 113, "best": 3 },
       { "stat": "item_singleskill", "min": 3, "param": 121 }
     ],
     "sockets": { "min": 4, "max": 5, "orNone": true },

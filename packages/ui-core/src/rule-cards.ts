@@ -113,7 +113,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
   }
 
   /** 규칙 묶음 하나: 제목 = 용도(없으면 핵심 조건), 상세 = 용도 → 필수 → 추가 옵션 → 참고 → 고정 옵션(종류로 찾은 세트·유니크) */
-  function familyItem(g: QuickGroup, fs: HitFamily[], pinned: Row[], groupTitle: string, tier?: string, others: NestedCard['nested'] = []): { item: ResultItem; sources: CardSource[] } {
+  function familyItem(g: QuickGroup, fs: HitFamily[], pinned: Row[], tier?: string, others: NestedCard['nested'] = []): { item: ResultItem; sources: CardSource[] } {
     const f = fs[0]!;
     const typeNotes = pinnedLines(pinned);
     const allLines = groupLines(fs, mode);
@@ -193,7 +193,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     // 세트·유니크 하나면 게임 툴팁처럼 그 아이템의 이름·베이스·고정 옵션. 여러 개면 아이템마다 이름을 제목으로
     const shown = g.unique ? [g.unique] : uniques;
     const only = shown.length === 1 ? shown[0]! : undefined;
-    const label = { text: `${use || itemName ? t(g.item.label, mode) : groupTitle}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) };
+    const label = { text: `${t(g.item.label, mode)}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) };
     const named: CardHead = only ? uniqueHead(only) : { ...(shown.length ? {} : { images: itemImages(g, f.root?.rule) }), names: [label] };
     const { marked, ...defenseInfo } = defenseHead(g, only, all.map((h) => h.rule));
     named.ethereal = only ? asksEthereal(only) : isEthereal(g, all.map((h) => h.rule));

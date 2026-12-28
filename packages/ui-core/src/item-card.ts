@@ -65,6 +65,10 @@ export const withoutShown = <T extends { text: string }>(notes: T[], shown: stri
   return notes.filter((n) => !keys.has(noteKey(n.text)));
 };
 
+/** 메모 앞에 어느 옵션·용도 것인지. 메모에 이미 '이름: 내용' 이 있으면 ':' 를 두 번 쓰지 않고 줄표로 — '체라링 — 연쇄 번개 8%: 레벨 무관' (사용자 2026-12-28) */
+const hasLabel = (text: string) => text.includes(': ');
+const ownedNote = (owner: string, text: string) => `${owner}${hasLabel(text) ? ' — ' : ': '}${text}`;
+
 /** 조건부 메모: 메모에 그 옵션 이름이 이미 있으면("레지는 파레·라레 선호") 그대로, 없으면 어느 옵션 얘기인지 앞에 ("번개 파수기 3+: 최고 재료") */
 export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 'extras' | 'rooted'>): string[] {
   const out: string[] = [];
@@ -92,9 +96,14 @@ export function noteTexts({ notes, extras, rooted }: Pick<CardSource, 'notes' | 
     const except = rooted || ofs.length <= 3 ? [] : extras.map((g) => withoutColorNote(g.map((c) => c.text).join(' + '))).filter((x) => !ofs.includes(x));
     const few = except.length > 0 && except.length <= 3 && except.length === extras.length - ofs.length;
     const owner = ofs.length > 3 ? `${ofs[0]} 외 ${ofs.length - 1}종` : ofs.join(', ');
-    out.push(all ? text : few ? `${text} (${except.join('·')} 제외)` : `${owner}: ${text}`);
+    out.push(all ? text : few ? `${text} (${except.join('·')} 제외)` : ownedNote(owner, text));
   }
-  return [...out, ...[...combos].map(([of, texts]) => `${of}: ${texts.join(' / ')}`)];
+  // 이름이 붙은 메모는 이어 쓰면 ':' 가 겹쳐서 따로 한 줄로
+  const comboLines = [...combos].flatMap(([of, texts]) => {
+    const plain = texts.filter((x) => !hasLabel(x));
+    return [...(plain.length ? [ownedNote(of, plain.join(' / '))] : []), ...texts.filter(hasLabel).map((x) => ownedNote(of, x))];
+  });
+  return [...out, ...comboLines];
 }
 
 /** 라르주크로 뚫는 소켓은 이니셜(Larzuk)로 짧게 "2소켓(L)", 이름은 정확한 명칭에 (사용자 2026-12-24) */
@@ -168,7 +177,7 @@ export function ruleCard(src: CardSource, head: CardHead, typeNotes: string[], a
       const found = owners.get(noteKey(text)) ?? owners.set(noteKey(text), { text, uses: [] }).get(noteKey(text))!;
       found.uses.push(source.use!);
     }
-  const others = [...owners.values()].map(({ text, uses: of }) => `${nested.length > 1 && of.length === nested.length ? '다른 용도' : of.join(', ')}: ${text}`);
+  const others = [...owners.values()].map(({ text, uses: of }) => ownedNote(nested.length > 1 && of.length === nested.length ? '다른 용도' : of.join(', '), text));
   const notes = [...(bases ? [`베이스: ${bases.map((b) => b.replaceAll(' ', '\u00a0')).join(', ')}`] : []), ...shown, ...others, ...typeNotes];
   return {
     blocks: [

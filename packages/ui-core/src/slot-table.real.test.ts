@@ -82,7 +82,8 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     const all = groupsOf('매직 써클릿').flatMap((g) => g.items.flatMap((x) => slotTexts(x.card!).flat())).join('   ');
     expect(all).toContain('패캐 20 [마술사의]');
     expect(all).toMatch(/클래스 기술 2(?! \[)/);
-    expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 [수습생의]', '- 공속 [준비성의~기민의]']);
+    expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 10 [수습생의]']);
+    expect(slotRow(groupsOf('매직 드루 뚜껑')[0]!.items[0]!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
     // 어레 76 보다 더 높은 접사(강철의)가 아니라 규칙이 말하는 접사
     expect(slotRow(groupsOf('거대 부적')[0]!.items.at(-1)!.card!, '접두 1개')).toEqual(['어레 (76) [날카로운]']);
   });
