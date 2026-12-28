@@ -47,13 +47,16 @@ describe('같은 용도는 카드 한 장', () => {
     expect(useTexts(trap)).toEqual([['번개 파수기 3', '선호: 공속 40']]);
   });
 
-  it('매직 셉터 피스트딘: 공통 선호만 따로, 메모는 천상의 주먹 3 조합 것으로', () => {
+  it('매직 셉터 피스트딘: 접두만 다르니 표 하나로, 선호는 순위 순서대로', () => {
     const g = group('매직 셉터', 'type:scep:magic');
     const c = cardOf(g, '피스트딘');
-    expect(combos(c)).toEqual(['전투 3 · 천상의 주먹 2↑', '성기사 2 · 천상의 주먹 3']);
+    expect(combos(c)).toEqual([]);
+    expect(slotRow(c, '접두 1개')).toEqual(['전투 3 [장미 낙인의]', '성기사 2 [사제의]']);
+    // 1순위 속죄·선고 → 2순위 광신·열의 → 3순위 원기·정화·구원·홀쇽·홀파·홀프 (사용자 2026-12-06)
+    expect(slotRow(c, '스태프 최대 3개')).toEqual(['천상의 주먹 3', '- 속죄   선고   광신   열의   신성한 빛줄기   원기   정화   구원   신성한 충격   신성한 불꽃   신성한 빙결']);
     expect(slotRow(c, '소켓')).toEqual(['- 2소켓(L)']);
-    expect(useTexts(c)).toEqual([['천상의 주먹 3', expect.stringMatching(/^선호: 속죄   선고   /)]]);
-    expect(memo(c)).toEqual([expect.stringMatching(/^천상의 주먹 3↑: 피스트는 3 필수/)]);
+    expect(useTexts(c)).toEqual([]);
+    expect(memo(c)).toEqual([expect.stringMatching(/^피스트는 3 필수/)]);
   });
 
   it('수치만 높은 같은 조합은 한 줄로: 카드·비교표 모두 (흐리기 3↑ 은 흐리기 2↑ 에 들어 있다)', () => {

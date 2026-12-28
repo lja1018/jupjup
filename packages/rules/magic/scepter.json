@@ -206,18 +206,6 @@
     ]
   },
   {
-    "id": "magic-scepter-combat3-foh2",
-    "target": { "types": ["scep"], "qualities": ["magic"] },
-    "wanted": [
-      { "stat": "item_addskill_tab", "min": 3, "param": 9, "best": 3 },
-      { "stat": "item_singleskill", "min": 2, "param": 121 }
-    ],
-    "tier": "B",
-    "use": "피스트딘",
-    "patch": "3.4.95032",
-    "extras": [{ "tier": "A", "any": [{ "sockets": { "min": 2 } }] }]
-  },
-  {
     "id": "magic-scepter-pal2-hammer3-conc3",
     "target": { "types": ["scep"], "qualities": ["magic"] },
     "wanted": [
