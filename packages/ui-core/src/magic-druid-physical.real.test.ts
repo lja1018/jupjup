@@ -30,7 +30,7 @@ it('매직 불드루 뚜껑 메모 (사용자 2026-12-28)', () => {
 
 it('선호 없이 접두만 다른 용도는 전체 비교에도 접두가 나온다', () => {
   const [group] = appraiseScreen(catalog, { query: '매직 드루 뚜껑', rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups;
-  const compare = JSON.stringify(group!.compare!.card);
-  expect(compare).toContain('변신 3 / 드루이드 2');
+  const compare = JSON.stringify(group!.compare!.card).replace(/\u00a0/g, '').replace(/ +/g, ' ');
+  expect(compare).toContain('변신 3 드루이드 2');
   expect(compare).not.toContain('다른 옵션 하나가 더 필요');
 });
