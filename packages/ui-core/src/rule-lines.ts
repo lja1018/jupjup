@@ -56,7 +56,7 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     if (rule.target.crafts) {
       const text = rule.target.crafts.map((x) => t(CRAFT_LABEL[x], mode)).join('/');
       const name = rule.target.crafts.map((x) => copyName(CRAFT_LABEL[x], mode)).join('/');
-      sorted.unshift({ text, name, game: [`${text} ${t(QUALITY_LABEL.crafted!, mode)}`], full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
+      sorted.unshift({ text, name, craft: true, game: [`${text} ${t(QUALITY_LABEL.crafted!, mode)}`], full: `${text} ${t(QUALITY_LABEL.crafted!, mode)}`, unmet: false });
     }
     if (rule.target.items?.length) {
       const it = rule.target.items.map((k) => t(catalog.text(k) ?? { ko: k, en: k }, mode)).join('/');

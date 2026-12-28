@@ -50,10 +50,7 @@
         "any": [
           { "stat": "item_singleskill", "min": 3, "param": 263 },
           { "stat": "item_singleskill", "min": 3, "param": 279 },
-          {
-            "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 270 }],
-            "note": "그레이터/루닉 탤런 계열이 공속 때문에 가장 인기. 3용의 꼬리: 간혹."
-          },
+          { "stat": "item_singleskill", "min": 3, "param": 270 },
           { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 267 }], "use": "역병" }
         ]
       }

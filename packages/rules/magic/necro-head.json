@@ -1,29 +1,5 @@
 [
   {
-    "id": "magic-necro-head-pb3-pnova-eth-repair",
-    "target": { "types": ["head"], "qualities": ["magic"], "ethereal": true },
-    "wanted": [
-      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
-      { "stat": "item_singleskill", "min": 3, "param": 92 },
-      { "stat": "item_replenish_durability", "min": 1 }
-    ],
-    "tier": "A",
-    "use": "독넥",
-    "patch": "3.4.95032"
-  },
-  {
-    "id": "magic-necro-head-nec2-pnova-eth-repair",
-    "target": { "types": ["head"], "qualities": ["magic"], "ethereal": true },
-    "wanted": [
-      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
-      { "stat": "item_singleskill", "min": 3, "param": 92 },
-      { "stat": "item_replenish_durability", "min": 1 }
-    ],
-    "tier": "A",
-    "use": "독넥",
-    "patch": "3.4.95032"
-  },
-  {
     "id": "magic-necro-head-pb3-pnova-opt",
     "target": { "types": ["head"], "qualities": ["magic"] },
     "wanted": [
@@ -32,7 +8,6 @@
     ],
     "tier": "A",
     "use": "독넥",
-    "note": "사냥용 극뎀 방패: 3독뼈 + 3맹독확산 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -61,7 +36,6 @@
     ],
     "tier": "A",
     "use": "독넥",
-    "note": "사냥용 극뎀 방패: 3독뼈 + 3맹독확산 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -82,6 +56,30 @@
     ]
   },
   {
+    "id": "magic-necro-head-pb3-pnova-eth-repair",
+    "target": { "types": ["head"], "qualities": ["magic"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "tier": "A",
+    "use": "독넥",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-necro-head-nec2-pnova-eth-repair",
+    "target": { "types": ["head"], "qualities": ["magic"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "tier": "A",
+    "use": "독넥",
+    "patch": "3.4.95032"
+  },
+  {
     "id": "magic-necro-head-pb3-spear-bone",
     "target": { "types": ["head"], "qualities": ["magic"] },
     "wanted": [
@@ -90,7 +88,6 @@
     ],
     "tier": "A",
     "use": "본넥",
-    "note": "PK 드넥전 극뎀 방패: 3독뼈 + 3뼈창 + 3영혼 + 2솟(라주크). PK 어넥전 극뎀 방패: 3독뼈 + 쌍패 + 3뼈창 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -120,7 +117,6 @@
     ],
     "tier": "A",
     "use": "본넥",
-    "note": "PK 드넥전 극뎀 방패: 3독뼈 + 3뼈창 + 3영혼 + 2솟(라주크). PK 어넥전 극뎀 방패: 3독뼈 + 쌍패 + 3뼈창 + 2솟(라주크).",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -140,5 +136,44 @@
         ]
       }
     ]
+  },
+  {
+    "id": "magic-necro-head-pb3-pnova-dmg",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "사냥 독넥 극뎀 방패",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-necro-head-pb3-spear-spirit-dmg",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "item_singleskill", "min": 3, "param": 84 },
+      { "stat": "item_singleskill", "min": 3, "param": 93 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "PK 드넥전 극뎀 방패",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "magic-necro-head-pb3-spear-block-dmg",
+    "target": { "types": ["head"], "qualities": ["magic"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 3, "param": 7, "best": 3 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+      { "stat": "item_singleskill", "min": 3, "param": 84 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "PK 어넥전 극뎀 방패",
+    "patch": "3.4.95032"
   }
 ]

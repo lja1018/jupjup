@@ -1,4 +1,4 @@
-import { CARD_COLOR, ETHEREAL_OPACITY, IMAGE_GAP, type Action, type Card, type CardBlock, type CardLine } from '@jupjup/ui-core';
+import { CARD_COLOR, ETHEREAL_OPACITY, IMAGE_GAP, type Action, type Card, type CardBlock, type CardLine, type SlotLine } from '@jupjup/ui-core';
 import { Fragment } from 'react';
 import { Copyable } from '../Copyable';
 import { hasPicture, ItemPicture } from '../ItemPicture';
@@ -18,7 +18,7 @@ function Text({ line }: { line: CardLine }) {
 /** 이어 쓰는 목록. label = 앞에 붙이는 묶음 이름 ("Crystal Red: ") */
 function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; label?: string }) {
   return (
-    <div className="flow">
+    <div className={sep.trim() ? 'flow' : 'flow spaced'}>
       {label && <span style={{ color: CARD_COLOR.text }}>{label}: </span>}
       {items.map((x, i) => (
         <Fragment key={i}>
@@ -29,6 +29,16 @@ function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; l
   );
 }
 
+/** 필수·선호 표의 칸 하나: 옵션 사이는 간격으로만, 접사 이름은 옆에 흰 글자로 */
+function SlotCells({ lines }: { lines: SlotLine[] }) {
+  return lines.map((l, i) => (
+    <div key={i} className="cells">
+      {l.color && <span className="affix">{l.color}</span>}
+      {l.cells.map((c, j) => <span key={j} className="cell"><Text line={c} />{c.affix && <span className="affix">{c.affix}</span>}</span>)}
+    </div>
+  ));
+}
+
 function Block({ b }: { b: CardBlock }) {
   if (b.kind === 'image') {
     const shown = b.images.filter(hasPicture);
@@ -36,6 +46,36 @@ function Block({ b }: { b: CardBlock }) {
     const pictures = shown.length ? <div className="item-images" style={{ gap: IMAGE_GAP, ...(b.ethereal ? { opacity: ETHEREAL_OPACITY } : {}) }}>{shown.map((x) => <ItemPicture key={x.id} image={x} />)}</div> : null;
     return pictures && lines ? <div className="head">{pictures}<div>{lines}</div></div> : <>{pictures}{lines}</>;
   }
+  if (b.kind === 'slots') {
+    const two = b.rows.some((r) => r.preferred.length);
+    return (
+      <table className="slots">
+        <thead><tr><td />{['필수', ...(two ? ['선호'] : [])].map((x) => <th key={x} scope="col">{x}</th>)}</tr></thead>
+        <tbody>
+          {b.rows.map((r, i) => (
+            <tr key={i}>
+              <th scope="row">{r.label}{r.count && <small>{r.count}</small>}</th>
+              <td><SlotCells lines={r.required} /></td>
+              {two && <td><SlotCells lines={r.preferred} /></td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+  if (b.kind === 'uses')
+    return (
+      <div className="uses">
+        <div>{b.title}</div>
+        {b.items.map((u) => (
+          <div key={u.name} className="use">
+            <div>{u.name}</div>
+            {u.required && <div><Text line={u.required} /></div>}
+            {u.preferred && <SlotCells lines={[{ cells: [{ text: u.preferred.label, tone: 'text' }, ...u.preferred.cells] }]} />}
+          </div>
+        ))}
+      </div>
+    );
   if (b.kind === 'line') return <div><Text line={b.line} /></div>;
   if (b.kind === 'gap') return <div className="gap" />;
   if (b.kind === 'small') return <div className="small">{b.rows.map((r, i) => <Flow key={i} {...r} />)}</div>;

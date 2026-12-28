@@ -3,6 +3,18 @@ import type { ConditionLine } from './format';
 import type { CardSource } from './item-card';
 import { comboFamilies, looseCombos, sameUse, useOf } from './same-use';
 import type { ScreenContext } from './screen-context';
+import { contains } from './slot-table';
+
+/** 용도 이름의 조각: "인내·명굴", "PK 트랩씬 · 혼돈" */
+export const USE_WORDS = /\s*·\s*/;
+
+/** 카드 하나로 보일 묶음과 그 안의 다른 용도. equal = 필수까지 같은 용도 */
+export interface NestedCard {
+  units: HitFamily[][];
+  nested: { fs: HitFamily[]; equal: boolean; bases?: string }[];
+  /** 이 카드와 다른 용도들의 원래 자리 (비교표는 합치기 전 순서 그대로) */
+  order: number[];
+}
 
 /** 규칙 묶음끼리 합치기: 조건 하나만 다른 것은 'A 또는 B' 로, 용도가 같은 것은 카드 한 장으로 */
 export function createRuleGroups({ mode, fmt }: ScreenContext) {
@@ -44,7 +56,7 @@ export function createRuleGroups({ mode, fmt }: ScreenContext) {
     const at = differingAt(fs[0]!, fs[1]!)!;
     const alts = [first!, ...rest].map((l) => l.core[at]!);
     const join = (k: 'text' | 'full' | 'name') => alts.map((c) => c[k]).join(' 또는 ');
-    const either: ConditionLine = { ...alts[0]!, text: join('text'), full: join('full'), name: join('name'), game: alts.flatMap((c, i) => c.game.map((x) => (i ? `또는 ${x}` : x))), unmet: false };
+    const either: ConditionLine = { ...alts[0]!, text: join('text'), full: join('full'), name: join('name'), game: alts.flatMap((c, i) => c.game.map((x) => (i ? `또는 ${x}` : x))), unmet: false, alts };
     return { ...first!, core: first!.core.map((c, i) => (i === at ? either : c)) };
   }
 
@@ -58,6 +70,44 @@ export function createRuleGroups({ mode, fmt }: ScreenContext) {
       else groups.push([unit]);
     }
     return groups;
+  }
+
+  /**
+   * 필수가 포함 관계인 용도는 카드를 따로 두지 않고 포함되는 쪽 카드의 '다른 용도' 로 (사용자 2026-12-28).
+   * 합치지 않는 것: 이름이 없는 용도, 세트·유니크, 방어 규칙, 조합·후보가 있는 카드, 베이스가 더 넓은 용도, 이름이 같은 용도(엘리드루).
+   * 들어갈 카드가 여럿이면 용도 이름이 겹치는 쪽 → 필수가 더 많이 겹치는 쪽 → 앞에 있는 쪽
+   */
+  function nestUses(cards: HitFamily[][][], basesOf: (fs: HitFamily[]) => string[] | undefined): NestedCard[] {
+    const infos = cards.map((units) => {
+      const fs = units[0]!;
+      const hits = fs.flatMap((f) => [...(f.root ? [f.root] : []), ...f.variants]);
+      const plain = units.length === 1 && fs.every((f) => f.root) && !hits.some((h) => h.rule.target.items || h.rule.defense);
+      return { units, fs, plain, use: useOf(fs[0]!), core: plain ? groupLines(fs, mode).core : [], bases: plain ? basesOf(fs) : undefined };
+    });
+    type Info = (typeof infos)[number];
+    const within = (a: Info, b: Info) => {
+      if (a === b || !a.plain || !b.plain || !b.use || a.use === b.use || !contains(a.core, b.core)) return false;
+      if (a.bases && (!b.bases || !b.bases.every((x) => a.bases!.includes(x)))) return false;
+      // 필수도 베이스도 같으면 앞에 있는 것이 카드가 된다
+      const equal = contains(b.core, a.core) && a.bases?.join() === b.bases?.join();
+      return !equal || infos.indexOf(a) < infos.indexOf(b);
+    };
+    const tops = infos.filter((b) => !infos.some((a) => within(a, b)));
+    const words = (x: Info) => x.use?.split(USE_WORDS) ?? [];
+    const nested = new Map(tops.map((x) => [x, [] as Info[]]));
+    for (const b of infos) {
+      if (tops.includes(b)) continue;
+      const score = (a: Info) => [words(a), ...nested.get(a)!.map(words)].some((ws) => ws.some((w) => words(b).includes(w))) ? 1 : 0;
+      const [host] = tops.filter((a) => within(a, b)).sort((x, y) => score(y) - score(x) || y.core.length - x.core.length || infos.indexOf(x) - infos.indexOf(y));
+      nested.get(host!)!.push(b);
+    }
+    const orderOf = (x: Info) => [x, ...nested.get(x)!].map((y) => infos.indexOf(y));
+    // 합쳐진 용도 중 가장 앞 자리에
+    return tops.sort((a, b) => Math.min(...orderOf(a)) - Math.min(...orderOf(b))).map((x) => ({
+      units: x.units,
+      order: orderOf(x),
+      nested: nested.get(x)!.map((b) => ({ fs: b.fs, equal: contains(b.core, x.core) && x.bases?.join() === b.bases?.join(), ...(b.bases && x.bases?.join() !== b.bases.join() ? { bases: b.bases.length > 3 ? `${b.bases.length}종` : b.bases.join('·') } : {}) })),
+    }));
   }
 
   /** '다음 중 하나' 의 후보가 수치만 달라 하나만 남는 묶음인지 — 고르는 상자가 필요 없다 */
@@ -78,6 +128,6 @@ export function createRuleGroups({ mode, fmt }: ScreenContext) {
     return { ...source, ...(item ? { item } : {}), core: ko.core.map(keep), extras: ko.extras.map((x) => x.map(keep)), notes };
   }
 
-  return { mergeFamilies, groupLines, combineUses, onlyOneLeft, koreanOnly };
+  return { mergeFamilies, groupLines, combineUses, onlyOneLeft, koreanOnly, nestUses };
 }
 export type RuleGroups = ReturnType<typeof createRuleGroups>;

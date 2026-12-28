@@ -1,4 +1,4 @@
-import { groupHits, notesFor, type QuickGroup } from '@jupjup/core';
+import { groupHits, notesFor, type HitFamily, type QuickGroup } from '@jupjup/core';
 import { nameTone } from './card-style';
 import type { DefenseLines } from './defense-lines';
 import { copyName, QUALITY_LABEL, t } from './format';
@@ -21,7 +21,7 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
   const { targetBases, itemImages, isEthereal, uniqueHead, fixedSection, setBonusSections } = parts;
   const { defenseHead } = defenses;
   const groups = createRuleGroups(ctx);
-  const { mergeFamilies, combineUses, onlyOneLeft } = groups;
+  const { mergeFamilies, combineUses, onlyOneLeft, nestUses } = groups;
   const { comboItem, familyItem } = createRuleCards(ctx, parts, defenses, groups);
 
   /** 아이템 × 등급 하나 */
@@ -59,7 +59,9 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
             sections: pinned.length ? [{ role: 'notes', title: '참고', rows: pinned }] : [],
           };
     const bases = targetBases(g, g.hits.map((h) => h.rule));
-    const families = combineUses(mergeFamilies(groupHits(g.hits))).map((units) => (units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier)));
+    const rulesOf = (fs: HitFamily[]) => fs.flatMap((f) => [...(f.root ? [f.root] : []), ...f.variants]).map((h) => h.rule);
+    const families = nestUses(combineUses(mergeFamilies(groupHits(g.hits))), (fs) => targetBases(g, rulesOf(fs))).map(({ units, nested, order }) => ({ order, ...(units.length > 1 || onlyOneLeft(units[0]!) ? comboItem(g, units, pinned, tier) : familyItem(g, units[0]!, pinned, title, tier, nested)) }));
+    const sources = families.flatMap((x) => x.sources.map((source, i) => ({ source, at: x.order[i]! }))).sort((a, b) => a.at - b.at).map((x) => x.source);
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
@@ -71,7 +73,7 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
         ...(tier ? { subtitle: tier } : {}),
       },
       items: families.map((x) => x.item),
-      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${families.length}가지`, card: compareCard(families.map((x) => x.source), compareTitle, g.quality === 'magic', nameTone(g.quality), defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
+      ...(families.length > 1 ? { compare: { title: '전체 비교', count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), listMode, defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: g.unique ? traderieActions(g.unique, traderie, mode) : [],

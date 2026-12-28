@@ -92,14 +92,13 @@ describe('카드의 아이템 그림', () => {
     expect(imageSize({ id: '', w: 2, h: 4 })).toEqual({ width: 48, height: 96 });
   });
 
-  it("'다음 중 하나' 후보는 은어로 이어 쓴다: 규칙의 후보, 파괴참의 묶음마다, 무작위 옵션 유니크", () => {
+  it("'다음 중 하나' 후보는 은어로 이어 쓴다: 파괴참의 묶음마다, 무작위 옵션 유니크", () => {
     const choices = (query: string, title: string) => {
       const { groups } = screen(query);
       const blocks = (groups.flatMap((g) => g.items).find((x) => x.title === title)?.card ?? groups[0]!.empty!.card!).blocks;
       return blocks.flatMap((b) => (b.kind === 'choice' ? [b.items] : []));
     };
     const texts = (query: string, title: string) => choices(query, title).map((g) => g.map((x) => x.text));
-    expect(texts('매직 다이어뎀', '3소켓')).toEqual([['민 30', '피 100', '달려 30', '삥 80']]);
     expect(texts('냉파참', '새로워진 추위의 파열')).toMatchInlineSnapshot(`
       [
         [

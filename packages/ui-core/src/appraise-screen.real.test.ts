@@ -5,6 +5,7 @@ import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
 import { appraiseScreen, noteOutline } from './appraise-screen';
 import { COLOR_LABEL } from './format';
+import { slotTexts, useTexts } from './card-text.test-helper';
 import type { ResultGroup, Section } from './layout';
 
 const catalog = bundledCatalog();
@@ -157,13 +158,13 @@ describe('부적', () => {
 });
 
 describe('rule families', () => {
-  it('레어 반지 패캐마흡링: title = use, subtitle = core, rare rows not split by slot', () => {
+  it('레어 반지 듀얼링: title = use, subtitle = core, rare rows not split by slot', () => {
     const g = itemGroup(screen('레어 반지').groups);
-    const ml = g.items.find((x) => x.title === '패캐마흡링')!;
-    expect(ml.subtitle).toBe('패캐 10 + 마흡 4↑');
+    const ml = g.items.find((x) => x.title.startsWith('듀얼링'))!;
+    expect(ml.subtitle).toBe('라흡 5↑ + 마흡 4↑');
     expect(ml.tooltip).toContain('+');
     expect(ml.accessories).toEqual([]);
-    expect(section(ml.detail, 'use')?.rows.map((r) => r.text)).toEqual(['패캐마흡링']);
+    expect(section(ml.detail, 'use')?.rows.map((r) => r.text)).toEqual(['듀얼링 · 밀리 캐릭']);
     const core = section(ml.detail, 'core')!;
     expect(core.rows.map((r) => [r.text, r.tone, r.tags!.length])).toEqual([['필수', 'slot.all', 2]]);
     const extras = section(ml.detail, 'extras')!;
@@ -171,7 +172,7 @@ describe('rule families', () => {
     expect(extras.rows[0]!.text).toBe('선호');
     const texts = extras.rows[0]!.tags!.map((t) => t.text);
     expect(new Set(texts).size).toBe(texts.length);
-    expect(ml.actions).toEqual([{ id: 'copy', label: '핵심 옵션 복사', payload: '패캐 10 + 마흡 4↑' }]);
+    expect(ml.actions).toEqual([{ id: 'copy', label: '핵심 옵션 복사', payload: '라흡 5↑ + 마흡 4↑' }]);
   });
   it('매직 모너크: one family without root — 필수 접두 / 다음 접미 중 하나', () => {
     const g = itemGroup(screen('매직 모너크').groups);
@@ -186,7 +187,7 @@ describe('rule families', () => {
     expect(notes).toContain('4소켓 가능 베이스는 모너크·이지스·워드뿐. 이 중 요구 힘이 제일 낮은 모너크를 제일 선호');
   });
   it('element tone wins over slot tone', () => {
-    const g = itemGroup(screen('레어 반지').groups);
+    const g = itemGroup(screen('크래프트 장갑').groups);
     const tags = g.items.flatMap((i) => i.detail.flatMap((s) => s.rows.flatMap((r) => r.tags ?? [])));
     expect(tags.find((x) => x.text === '파레 30')).toMatchObject({ tone: 'element.fire', full: '화염 저항 30 (으뜸)' });
   });
@@ -392,10 +393,6 @@ describe('레어 반지 details', () => {
     expect(section(it.detail, 'core')).toBeUndefined();
     expect(section(it.detail, 'notes')!.rows[0]!.text).toMatch(/^계산:/);
   });
-  it('패캐마흡링: combos sharing a note are merged into one row', () => {
-    const notes = section(items().find((x) => x.title === '패캐마흡링')!.detail, 'notes')!.rows;
-    expect(notes.map((r) => [r.text, (r.children ?? []).map((c) => c.text)])).toContainEqual(['파레 30 · 라레 30', ['레지는 파레·라레 선호']]);
-  });
 });
 
 describe('pinned type notes', () => {
@@ -499,12 +496,14 @@ describe('crafted rules', () => {
   });
   it('크랩 벨트: required + preferred options, one tag per option', () => {
     const g = itemGroup(screen('크랩 벨트').groups);
-    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '삥 벨트', '패캐 벨트']);
-    const [ow, gold, caster] = g.items;
+    expect(g.items.map((x) => x.title)).toEqual(['상악 벨트', '패캐 벨트']);
+    const [ow, caster] = g.items;
+    // 상악 벨트의 필수를 모두 포함하는 삥 벨트는 그 카드의 다른 용도로
+    expect(section(ow!.detail, 'use')!.rows.map((r) => r.text)).toEqual(['상악 벨트', '삥 벨트']);
+    expect(useTexts(ow!.card!)).toEqual([['삥 벨트', '상악 10 · 라흡 3 · 패힛 24 · 삥 80']]);
     expect(rowsOf(section(ow!.detail, 'core'))).toEqual([['필수', ['블러드', '상악 10', '패힛 24']]]);
     const tags = (x: typeof ow, role: Section['role']) => section(x!.detail, role)!.rows[0]!.tags!.map((y) => y.text);
     expect(tags(ow, 'extras')).toEqual(['힘 20↑ (30)', '피 40↑ (80)', '파레 20↑ (30)', '라레 20↑ (30)', '콜레 20↑ (30)', '포레 20↑ (30)', '라흡 3', '방상 200']);
-    expect(tags(gold, 'core')).toEqual(['블러드', '상악 10', '라흡 3', '패힛 24', '삥 80']);
     expect(tags(caster, 'core')).toEqual(['캐스터', '패힛 17↑ (24)']);
     expect(tags(caster, 'extras')).toEqual(['패캐 10', '힘 20↑ (30)', '피 50↑ (60)', '삥 80', '파레 30', '라레 30', '콜레 30', '포레 30', '중감 25']);
   });
@@ -543,8 +542,10 @@ describe('줄임말 검색', () => {
     expect(r.empty).toBeUndefined();
     expect(r.groups.map((g) => g.header.title)).toEqual(['허리띠 · 크래프트', '크래프트 조합법']);
     expect(r.groups[0]!.items.map((x) => x.title)).toEqual(['상악 벨트']);
-    const full = itemGroup(screen('크랩 허리띠').groups).items.find((x) => x.title === '상악 벨트');
-    expect(r.groups[0]!.items[0]).toEqual(full);
+    // 전체 검색의 같은 줄과 필수·선호가 같다 (거기에는 다른 용도인 삥 벨트가 더 있다)
+    const full = itemGroup(screen('크랩 허리띠').groups).items.find((x) => x.title === '상악 벨트')!;
+    expect(slotTexts(r.groups[0]!.items[0]!.card!)).toEqual(slotTexts(full.card!));
+    expect(useTexts(r.groups[0]!.items[0]!.card!)).toEqual([]);
   });
   it('룬워드 이름은 룬워드 결과만 (뼈대 규칙이 거기 있음)', () => {
     expect(screen('죽숨').groups.map((g) => g.kind)).toEqual(['runewords']);
@@ -570,13 +571,10 @@ describe('줄임말 검색', () => {
 describe('PK 클러 베이스 (사용자 2026-12-20)', () => {
   const rows = (query: string) =>
     screen(query).groups.find((g) => g.header.title.endsWith('· 노멀'))!.items.map((i) => [i.title, rowsOf(section(i.detail, 'extras')).flatMap(([, tags]) => tags)]);
-  it('PK 규칙은 조건이 같은 혼돈·역병 줄에 합쳐지지 않고, 선호 옵션이 자기 줄에 남는다', () => {
-    expect(rows('PK 클러')).toEqual([
-      ['PK · 혼돈', ['번개 파수기', '무기 막기', '그림자 달인 3↑', '칼날 방패']],
-      ['PK 트랩씬 · 혼돈', ['무기 막기', '그림자 달인']],
-      ['PK 무기막기 · 혼돈', ['그림자 달인']],
-      ['PK 버프 · 역병', ['맹독']],
-    ]);
+  const uses = (query: string) => screen(query).groups.find((g) => g.header.title.endsWith('· 노멀'))!.items.flatMap((i) => [...section(i.detail, 'use')!.rows.map((r) => r.text)]);
+  it('PK 규칙은 혼돈·역병 카드의 다른 용도로 따로 남고, 선호 옵션도 자기 것이 남는다', () => {
+    expect(uses('PK 클러')).toEqual(['PK · 혼돈', 'PK 트랩씬 · 혼돈', 'PK 무기막기 · 혼돈', 'PK 버프 · 역병']);
+    expect(rows('PK 클러')[0]).toEqual(['PK · 혼돈', ['번개 파수기', '무기 막기', '그림자 달인 3↑', '칼날 방패']]);
     expect(rows('혼돈 클러')[0]).toEqual(['혼돈', ['번개 파수기', '무기 막기', '칼날 방패']]);
   });
   it('증어레 참고 문구는 PK 줄마다 한 번만', () => {
@@ -586,7 +584,7 @@ describe('PK 클러 베이스 (사용자 2026-12-20)', () => {
     }
   });
   it('수웨이야에는 혼돈만, 탤런에는 PK 도', () => {
-    const titles = (q: string) => rows(q).map(([title]) => title as string);
+    const titles = uses;
     expect(titles('노멀 수웨이야')).toContain('혼돈');
     expect(titles('노멀 수웨이야').filter((x) => x.includes('PK'))).toEqual([]);
     for (const q of ['노멀 그레이터 탤런', '노멀 루닉 탤런']) expect(titles(q).filter((x) => x.includes('PK')), q).toHaveLength(4);
