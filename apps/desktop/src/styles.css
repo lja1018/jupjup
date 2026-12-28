@@ -188,6 +188,7 @@ main.gamble { padding: 16px 20px 0; }
 .item-card .slots tr > :last-child { padding-right: 0; }
 .item-card .slots small { display: block; margin-top: -2px; font-size: 14px; line-height: 21px; color: #9a9a9a; }
 .item-card .cells { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.item-card .apart { margin-top: 0.6em; }
 .item-card .cell { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; }
 .item-card .affix { font-size: 16px; color: #fff; white-space: nowrap; }
 /* 색이 바뀌는 옵션: 색 견본·이름 열 + 옵션 열. 폭을 고정해 접두·접미 줄의 옵션이 같은 자리에서 시작한다 */

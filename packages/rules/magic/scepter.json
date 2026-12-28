@@ -9,6 +9,7 @@
     "tier": "B",
     "use": "피스트딘",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
       {
         "tier": "S",
@@ -54,6 +55,7 @@
     "tier": "B",
     "use": "해머딘",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
       {
         "tier": "S",
@@ -95,6 +97,7 @@
     "tier": "B",
     "use": "피스트딘",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
       {
         "tier": "S",
@@ -140,6 +143,7 @@
     "tier": "B",
     "use": "해머딘",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
       {
         "tier": "S",

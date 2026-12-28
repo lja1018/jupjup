@@ -46,6 +46,8 @@ export interface ConditionLine {
   conditions?: ModCondition[];
   /** 이 중 하나면 되는 조건들 (규칙 둘을 합친 "A 또는 B") */
   alts?: ConditionLine[];
+  /** 선호 순위 (규칙의 ranked) — 같은 칸 안에서 순위가 바뀌는 자리를 띄운다 */
+  rank?: number;
   /** 크래프트 종류 ("블러드") — 옵션이 아니라 아이템 이름에 붙는다 */
   craft?: true;
   /** 옵션이 아닌 조건 */

@@ -33,9 +33,9 @@ function Flow({ items, sep = ', ', label }: { items: CardLine[]; sep?: string; l
 function SlotCells({ lines }: { lines: SlotLine[] }) {
   return lines.map((l, i) => {
     const cells = l.cells.map((c, j) => <span key={j} className="cell"><Text line={c} />{c.affix && <span className="affix">{c.affix}</span>}</span>);
-    if (!l.color) return <div key={i} className="cells">{cells}</div>;
+    if (!l.color) return <div key={i} className={l.apart ? 'cells apart' : 'cells'}>{cells}</div>;
     return (
-      <div key={i} className="colored">
+      <div key={i} className={l.apart ? 'colored apart' : 'colored'}>
         <span className="affix">{l.swatch && <i className="swatch" style={{ background: l.swatch }} />}{l.color}</span>
         <div className={l.cells.some((c) => c.affix) ? 'cells stacked' : 'cells'}>{cells}</div>
       </div>

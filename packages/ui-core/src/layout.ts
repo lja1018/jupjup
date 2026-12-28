@@ -150,6 +150,8 @@ export interface SlotLine {
   color?: string;
   /** 색 이름 앞의 작은 색 견본 (card-style 의 ITEM_COLOR) */
   swatch?: string;
+  /** 윗줄과 선호 순위가 달라 그 사이를 띄운다 */
+  apart?: true;
   cells: SlotCell[];
 }
 /** 옵션이 붙는 자리 하나 (접두·접미·스태프·소켓 …) */

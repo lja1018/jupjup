@@ -54,7 +54,7 @@ describe('같은 용도는 카드 한 장', () => {
     expect(combos(c)).toEqual([]);
     expect(slotRow(c, '접두 1개')).toEqual(['전투 3 [장미 낙인의]', '성기사 2 [사제의]']);
     // 1순위 속죄·선고 → 2순위 광신·열의 → 3순위 원기·정화·구원·홀쇽·홀파·홀프 (사용자 2026-12-06)
-    expect(slotRow(c, '스태프 최대 3개')).toEqual(['천상의 주먹 3', '- 속죄   선고   광신   열의   신성한 빛줄기   원기   정화   구원   신성한 충격   신성한 불꽃   신성한 빙결']);
+    expect(slotRow(c, '스태프 최대 3개')).toEqual(['천상의 주먹 3', '- 속죄   선고', '- 광신   열의   신성한 빛줄기', '- 원기   정화   구원   신성한 충격   신성한 불꽃   신성한 빙결']);
     expect(slotRow(c, '소켓')).toEqual(['- 2소켓(L)']);
     expect(useTexts(c)).toEqual([]);
     expect(memo(c)).toEqual([]);
