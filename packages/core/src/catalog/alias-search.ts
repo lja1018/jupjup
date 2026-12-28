@@ -70,6 +70,9 @@ export const CLASS_CODES = ['ama', 'sor', 'nec', 'pal', 'bar', 'dru', 'ass', 'wa
 /** 용도에 직업 이름만 적은 것 (써클릿의 '소서') → 직업 코드. 악술은 광패(fcr.json)에서 '워록' 이라 따로 */
 const CLASS_USES = new Map([...FCR.classes.map((c): [string, string] => [c.short, CLASS_CODES[c.class]!]), ['악술', 'war']]);
 
+/** 옵션 은어 전체 (띄어쓰기 없이). 검색마다 규칙 수만큼 다시 만들면 느려서 한 번만 */
+const TERM_NAMES = new Set(GLOSSARY.map((g) => squash(g.term)));
+
 /**
  * 용도가 직업 이름뿐인 규칙이 더 맞는 결과를 가리는지. 그 아이템 이름을 쓰면("바바 써클릿") 가리지 않는다
  * - "바바 헬멧": 그 직업 전용 투구가 있다 (class-item.ts 가 찾는다)
@@ -78,7 +81,7 @@ const CLASS_USES = new Map([...FCR.classes.map((c): [string, string] => [c.short
 function hidesBetter(catalog: Catalog, r: Rule, text: string, within?: string[]): boolean {
   const cls = r.use && CLASS_USES.get(r.use);
   if (!cls || within?.some((w) => r.target.types?.includes(w))) return false;
-  return !!within?.some((w) => catalog.data.itemTypes.some((t) => t.classCode === cls && t.parents.includes(w))) || GLOSSARY.some((g) => squash(g.term) === squash(text));
+  return !!within?.some((w) => catalog.data.itemTypes.some((t) => t.classCode === cls && t.parents.includes(w))) || TERM_NAMES.has(squash(text));
 }
 
 /** 검색어 끝의 아이템 종류 이름을 뗀다 ("상악 클러" → 상악 + 클로, "강타장갑" → 강타 + 장갑) */
@@ -232,10 +235,11 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
       return level !== undefined && level <= max ? level : undefined;
     };
   };
+  const unhidden = (r: Rule, level: number | undefined, t: string, within?: string[]) => (level !== undefined && hidesBetter(catalog, r, t, within) ? undefined : level);
   if (strength === 'strong') {
     for (const [t, within] of [[text, undefined], ...splits.map((s) => [s.head, s.types] as const)] as const) {
       const uses = byUse(t, WORD);
-      collect((r) => (hidesBetter(catalog, r, t, within) ? undefined : uses(r)), within);
+      collect((r) => unhidden(r, uses(r), t, within), within);
       const notes = buildNotes(t);
       if (notes) collect(notes, within);
       const aliased = aliasedUses(t);
@@ -243,7 +247,7 @@ export function searchRuleNames(catalog: Catalog, rules: Rule[], text: string, s
     }
   } else {
     const uses = byUse(text, PARTIAL);
-    collect((r) => (hidesBetter(catalog, r, text) ? undefined : uses(r)));
+    collect((r) => unhidden(r, uses(r), text));
     if (!found.size) {
       for (const [t, within] of [[text, undefined], ...splits.map((s) => [s.head, s.types] as const)] as const) {
         const term = termMatcher(catalog, t, within);
