@@ -29,7 +29,7 @@ import { createScreenEmpty } from './screen-empty';
 import { sunderCharmGroup } from './sunder-charms';
 import { DEFAULT_TRADERIE_FILTER, traderieActions, type TraderieFilter } from './traderie';
 
-export { noteLines, noteOutline } from './note-lines';
+export { noteLines, noteOutline, subNote } from './note-lines';
 
 export interface AppraiseInput {
   /** 키워드 한 줄 ("매직 모너크", "죽숨") */

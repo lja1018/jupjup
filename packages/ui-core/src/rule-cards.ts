@@ -40,6 +40,12 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     return { mode: tableMode, quality: g.quality, ...(affixName ? { affixName } : {}) };
   };
 
+  /** 합친 규칙마다 필수 접두가 달라 그림 색이 갈리면 원래 색으로 */
+  function sameLook(g: QuickGroup, rules: (Rule | undefined)[]) {
+    const images = rules.map((r) => itemImages(g, r));
+    return images.every((x) => JSON.stringify(x) === JSON.stringify(images[0])) ? images[0]! : itemImages(g);
+  }
+
   /** 합친 카드: 용도 → 공통 필수 → 다음 중 하나(조합마다 한 줄) → 공통 선호 → 일부 조합의 선호 → 메모 */
   function comboItem(g: QuickGroup, units: HitFamily[][], pinned: Row[], tier?: string): { item: ResultItem; sources: CardSource[] } {
     const families = units.flat().flatMap(comboFamilies);
@@ -78,13 +84,10 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
       ...(notes.length ? [{ role: 'notes' as const, title: '참고', rows: notes }] : []),
     ];
 
-    // 조합마다 필수 접두가 달라 그림 색이 갈리면 원래 색으로
-    const images = families.map((f) => itemImages(g, f.root!.rule));
-    const oneLook = images.every((x) => JSON.stringify(x) === JSON.stringify(images[0]));
     const { marked: _, ...defenseInfo } = defenseHead(g, undefined, rules);
     const bases = targetBases(g, rules);
     const head: CardHead = {
-      images: oneLook ? images[0]! : itemImages(g),
+      images: sameLook(g, families.map((f) => f.root!.rule)),
       ethereal: isEthereal(g, rules),
       names: [{ text: `${t(g.item.label, mode)}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }],
       use: c.use,
@@ -194,7 +197,7 @@ export function createRuleCards({ catalog, mode, traderie, fmt }: ScreenContext,
     const shown = g.unique ? [g.unique] : uniques;
     const only = shown.length === 1 ? shown[0]! : undefined;
     const label = { text: `${t(g.item.label, mode)}${tier ? ` · ${tier}` : ''}`, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) };
-    const named: CardHead = only ? uniqueHead(only) : { ...(shown.length ? {} : { images: itemImages(g, f.root?.rule) }), names: [label] };
+    const named: CardHead = only ? uniqueHead(only) : { ...(shown.length ? {} : { images: sameLook(g, fs.map((x) => x.root?.rule)) }), names: [label] };
     const { marked, ...defenseInfo } = defenseHead(g, only, all.map((h) => h.rule));
     named.ethereal = only ? asksEthereal(only) : isEthereal(g, all.map((h) => h.rule));
     Object.assign(named, defenseInfo);

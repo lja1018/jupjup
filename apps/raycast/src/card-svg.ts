@@ -1,5 +1,5 @@
 import type { ItemImage } from '@jupjup/core';
-import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, SPACED, type Card, type CardLine, type CardSlot, type CardTone, type CardUse, type SlotCell, type SlotLine } from '@jupjup/ui-core';
+import { CARD_COLOR as COLOR, ETHEREAL_OPACITY, IMAGE_GAP, imageSize, SPACED, subNote, type Card, type CardLine, type CardSlot, type CardTone, type CardUse, type SlotCell, type SlotLine } from '@jupjup/ui-core';
 import { parse, Path, type Font } from 'opentype.js';
 
 /**
@@ -273,7 +273,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     inner = Math.max(inner, widthOf(text));
     y += LINE;
   };
-  const notesAt: { text: string; first: boolean; top: number }[] = [];
+  const notesAt: { text: string; first: boolean; left: number; top: number }[] = [];
   /** left = 가운데에서 떨어진 거리 */
   const images: { href: string; left: number; top: number; width: number; height: number; opacity?: number }[] = [];
   const rules: number[] = [];
@@ -342,13 +342,18 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
         rules.push(y);
         y += 1 + NOTE.top;
       }
-      const indent = widthOf(NOTE.bullet, note.size);
-      for (const item of b.items)
-        wrap(item.split(' '), room - indent, note.size).forEach((text, i) => {
-          notesAt.push({ text, first: i === 0, top: y });
+      const bullet = widthOf(NOTE.bullet, note.size);
+      for (const item of b.items) {
+        // 앞 줄에 딸린 설명은 글머리표 폭만큼 들여 쓴다
+        const sub = subNote(item);
+        const left = sub ? bullet : 0;
+        const indent = left + bullet;
+        wrap((sub ?? item).split(' '), room - indent, note.size).forEach((text, i) => {
+          notesAt.push({ text, first: i === 0, left, top: y });
           inner = Math.max(inner, indent + widthOf(text, note.size));
           y += note.line;
         });
+      }
       y += NOTE.bottom;
     } else {
       const table = tables.find((x) => x.block === b)!;
@@ -520,7 +525,7 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
 for (const c of table.cells) if (c.text) body.push(draw(c.text, x0 + c.x, top + c.top, COLOR[c.tone]));
   }
   for (const n of notesAt) {
-    const x = left + 1 + PAD.x;
+    const x = left + 1 + PAD.x + n.left;
     if (n.first) body.push(draw(NOTE.bullet, x, n.top, COLOR.hint, note.size, note.line));
     body.push(draw(n.text, x + widthOf(NOTE.bullet, note.size), n.top, COLOR.hint, note.size, note.line));
   }
