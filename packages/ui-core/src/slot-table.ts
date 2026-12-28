@@ -11,6 +11,7 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
  * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / "
  * - 네 저항이 같은 수치로 모두 있으면 "단일레지 30" 하나로 (joinChoices()). 셋만 있거나 수치가 다르면 그대로
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
+ * - 순위가 있는 선호(규칙의 ranked)는 같은 칸 안에서 순위끼리 묶고 사이를 띄운다. 순위 글자·기호·색은 쓰지 않는다
  */
 export const TOGETHER = ' · ';
 /** 글자 하나 안에서 옵션 사이를 띄우는 간격 (비교표). 화면에서 한 칸으로 줄지 않게 줄바꿈 없는 빈칸을 섞는다 */
@@ -91,7 +92,7 @@ export function joinChoices(groups: ConditionLine[][], mode: DisplayMode): Condi
       const c = g[0]!;
       const stat = c.conditions?.length === 1 && !c.conditions[0]!.sumStats && !c.alts ? c.conditions[0]!.stat : undefined;
       const short = stat && stats.includes(stat) ? SHORT_LABELS[stat] : undefined;
-      return g.length === 1 && short && c.text.startsWith(short) ? { stat, value: c.text.slice(short.length), key: JSON.stringify([c.text.slice(short.length), c.popular, c.itemColor, c.slots]) } : undefined;
+      return g.length === 1 && short && c.text.startsWith(short) ? { stat, value: c.text.slice(short.length), key: JSON.stringify([c.text.slice(short.length), c.popular, c.itemColor, c.slots, c.rank]) } : undefined;
     };
     const same = new Map<string, ConditionLine[][]>();
     for (const g of out) {
@@ -149,7 +150,7 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
   const extras = joinChoices(each, mode);
   const magic = quality === 'magic';
   const affixCount = magic ? ONE : quality === 'rare' || quality === 'crafted' ? MANY : undefined;
-  interface Item { cell: SlotCell; color?: string }
+  interface Item { cell: SlotCell; color?: string; rank?: number }
   const rows: { label: string; count?: string; required: Item[]; preferred: Item[]; stacked?: true }[] = [];
   /** 그 자리에 몇 개까지 붙는지: 스태프 모드는 등급과 상관없이 3개까지 (안 붙을 수도 있다) */
   const capacityOf = (label: string) => (label === SLOT_LABEL.staff ? MANY : label === SLOT_LABEL.prefix || label === SLOT_LABEL.suffix ? affixCount : undefined);
@@ -190,7 +191,7 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
     const singles = each.filter((g) => g.length === 1).map((g) => g[0]!);
     for (const g of extras) {
       if (g.length === 1) {
-        rowAt(rowLabel(g[0]!)).preferred.push({ cell: one(g[0]!, 'preferred', true) });
+        rowAt(rowLabel(g[0]!)).preferred.push({ cell: one(g[0]!, 'preferred', true), ...(g[0]!.rank ? { rank: g[0]!.rank } : {}) });
         continue;
       }
       // 하나씩 이미 다 있으면 묶음은 되풀이
@@ -216,8 +217,10 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
 }
 
 /** 칸 안의 줄 나누기: 색이 바뀌는 옵션은 같은 색끼리, 함께 있어야 하는 묶음과 접사 이름이 있는 옵션은 하나에 한 줄, 나머지는 이어서 */
-function linesOf(items: { cell: SlotCell; color?: string }[]): SlotLine[] {
+function linesOf(items: { cell: SlotCell; color?: string; rank?: number }[]): SlotLine[] {
   if (!items.length) return [];
+  const ranks = [...new Set(items.map((x) => x.rank))].sort((a, b) => (a ?? Infinity) - (b ?? Infinity));
+  if (ranks.length > 1) return ranks.flatMap((rank, i) => linesOf(items.filter((x) => x.rank === rank)).map((l, j) => (i && !j ? { ...l, apart: true as const } : l)));
   const colors = [...new Set(items.map((x) => x.color))];
   if (colors.some((x) => x)) return colors.map((color) => ({ ...(color ? { color: COLOR_LABEL[color] ?? color, ...(ITEM_COLOR[color] ? { swatch: ITEM_COLOR[color] } : {}) } : {}), cells: items.filter((x) => x.color === color).map((x) => (color ? { ...x.cell, text: withoutColorNote(x.cell.text) } : x.cell)) }));
   const cells = items.map((x) => x.cell);
@@ -237,7 +240,7 @@ export function withoutAffixNames(card: Card): Card {
     lines.reduce<SlotLine[]>((out, l) => {
       const cells = l.cells.map(({ affix: _, ...c }) => c);
       const last = out.at(-1);
-      if (last && !l.color && !last.color && ![...cells, ...last.cells].some((c) => c.text.includes(TOGETHER))) last.cells.push(...cells);
+      if (last && !l.apart && !l.color && !last.color && ![...cells, ...last.cells].some((c) => c.text.includes(TOGETHER))) last.cells.push(...cells);
       else out.push({ ...l, cells });
       return out;
     }, []);

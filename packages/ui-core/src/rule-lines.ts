@@ -1,4 +1,4 @@
-import { conditionKey, officialStatLabel, SHORT_COMBOS, statElement, statLabel, type Catalog, type DisplayMode, type Element, type HitFamily, type ModCondition, type Rule, type RuleCheck } from '@jupjup/core';
+import { conditionKey, extraRank, officialStatLabel, SHORT_COMBOS, statElement, statLabel, type Catalog, type DisplayMode, type Element, type HitFamily, type ModCondition, type Rule, type RuleCheck } from '@jupjup/core';
 import { isStricter, SLOT_ORDER, type ConditionLine, type ConditionSlot } from './condition-line';
 import type { ConditionFormatter } from './format-condition';
 import { copyName, CRAFT_LABEL, QUALITY_LABEL, range, t } from './labels';
@@ -228,7 +228,8 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
     const extras: ConditionLine[][] = [];
     const extraOf = new Map<HitFamily['variants'][number], string>();
     for (const v of f.variants) {
-      const extra = mark(lines(v).filter((o) => !coreTexts.has(o.text)), v.rule.popular);
+      const rank = extraRank(v.rule);
+      const extra = mark(lines(v).filter((o) => !coreTexts.has(o.text)), v.rule.popular).map((l) => (rank ? { ...l, rank } : l));
       const key = extra.map((o) => o.text).join(' + ');
       extraOf.set(v, key);
       if (extra.length && !seen.has(key) && seen.add(key)) extras.push(extra);

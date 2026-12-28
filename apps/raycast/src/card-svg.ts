@@ -39,7 +39,7 @@ const IMAGE = { top: 3, bottom: 8, beside: 14 };
 /** 세트 보너스: 선 위아래 여백 */
 const SMALL = { above: 6, top: 4 };
 /** 필수·선호 표와 '다른 용도': gap = 옵션 사이, affix = 접사 이름과의 사이, column = 칸 사이, pad = 줄 위아래 */
-const SLOTS = { top: 6, bottom: 6, gap: 14, affix: 7, column: 14, pad: 3, usesTop: 6, useGap: 5 };
+const SLOTS = { top: 6, bottom: 6, gap: 14, affix: 7, column: 14, apart: 0.45, pad: 3, usesTop: 6, useGap: 5 };
 /** 색 이름 앞의 견본: 네모 한 변, 이름과의 사이, 검은색도 보이게 하는 테두리 */
 const SWATCH = { size: 11, gap: 9, border: '#8a8a8a' };
 /** 표의 칸 안에 놓은 글자 하나. swatch = 앞에 그리는 색 견본 */
@@ -388,6 +388,8 @@ function drawCard({ size: SIZE, line: LINE, note, small, gap }: TextSize, font: 
     const items: SlotText[] = [];
     let row = 0;
     for (const l of lines) {
+      // 선호 순위가 바뀌는 자리는 줄 높이의 일부만큼 띄운다
+      if (l.apart) row += SLOTS.apart;
       // 색 이름은 왼쪽 열, 옵션은 오른쪽 열에 맞춘다
       const start = l.color ? colorWidth : 0;
       let x = start;
