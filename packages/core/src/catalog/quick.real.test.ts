@@ -303,6 +303,7 @@ describe('hidden rules', () => {
     for (const q of ['매직 신발', '매직 벨트']) expect(quickAppraise(catalog, storedRules, q).groups[0], q).toMatchObject({ hits: [], ruleCount: 0 });
     // 창은 하위 종류(아마존 투창)의 규칙만 나온다
     expect(quickAppraise(catalog, storedRules, '매직 창').groups.map((g) => [g.item.code, g.hits.map((h) => h.rule.id)])).toEqual([['ajav', ['magic-amazon-javelin-6jav-ias40']]]);
+    expect(quickAppraise(catalog, storedRules, '매직 자벨린').groups.map((g) => [g.item.code, g.hits.map((h) => h.rule.id)])).toEqual([['ajav', ['magic-amazon-javelin-6jav-ias40']]]);
     expect(quickAppraise(catalog, storedRules, '매직 장갑').groups[0]!.hits.map((h) => h.rule.id)).toEqual(['magic-gloves-3jav-ias20']);
   });
   it('숨긴 규칙도 실제로 나올 수 있는 조합', () => {
