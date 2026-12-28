@@ -5,13 +5,13 @@ import type { Card, CardLine, CardSlot } from './layout';
 import { cellText, groupLine, joinChoices } from './slot-table';
 
 /**
- * 부적·매직 주얼: 아이템 하나 = 카드 한 장 (사용자 2026-12-28 — 접미마다 카드가 따로면 찾던 옵션을 찾기 힘들다).
+ * 부적·매직 주얼·매직 반지: 아이템 하나 = 카드 한 장 (사용자 2026-12-28 — 접미마다 카드가 따로면 찾던 옵션을 찾기 힘들다).
  * 왼쪽 = 접미, 오른쪽 = 함께 붙으면 되는 접두 (이 중 하나). 오른쪽이 같은 접미는 한 칸에 모으고, 짝이 없는 것은 맨 아래 '단독' 에.
  */
 export const ALONE = '단독';
 
 /** 등급이 여럿이어도 매직은 두 옵션의 짝이 전부라 부적처럼 보여 주는 종류 */
-export const PAIR_TYPES = new Set(['jewl']);
+export const PAIR_TYPES = new Set(['jewl', 'ring']);
 
 /** 오른쪽 옵션의 순서 — 모든 줄에서 같게 */
 const RES = ['fireresist', 'lightresist', 'coldresist', 'poisonresist'];
@@ -51,7 +51,7 @@ export function pairRows(rules: ConditionLine[][], mode: DisplayMode): PairRow[]
   const rows: PairRow[] = [];
   for (const { heads, options } of byHead.values()) {
     const sorted = joinChoices(options.map((x, i) => ({ x, i })).sort((a, b) => rankOf(a.x[0]!) - rankOf(b.x[0]!) || a.i - b.i).map(({ x }) => x), mode);
-    const key = (os: ConditionLine[][]) => JSON.stringify(os.map(([c]) => c!.text));
+    const key = (os: ConditionLine[][]) => JSON.stringify(os.map(([c]) => [c!.text, c!.popular]));
     const same = rows.find((r) => key(r.options) === key(sorted));
     if (same) same.heads.push(...heads);
     else rows.push({ heads, options: sorted });

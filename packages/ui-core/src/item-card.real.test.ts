@@ -264,8 +264,8 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
   });
 
   it('이름 있는 용도가 없으면 비교표에 이름 칸을 두지 않는다', () => {
-    const g = group('매직 반지', 'type:ring:magic');
-    expect(table(g.compare!.card).rows[0]!.map((x) => x.text)).toEqual(['패캐 10 *']);
+    const g = group('매직 방패', 'type:ashd:magic');
+    expect(table(g.compare!.card).rows[0]!.map((x) => x.text)).toEqual(['쌍패 *']);
   });
 
   it('용도를 안 적은 줄은 이름 칸을 비우고, * 는 마지막 조건 뒤에', () => {
