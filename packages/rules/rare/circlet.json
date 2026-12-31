@@ -32,7 +32,7 @@
     ]
   },
   {
-    "id": "rare-circlet-ama2-frw30-2os",
+    "id": "rare-circlet-ama-frw30-2os",
     "target": { "types": ["circ"], "qualities": ["rare"] },
     "wanted": [
       { "stat": "item_addclassskills", "min": 2, "param": 0, "best": 2 },
@@ -44,20 +44,70 @@
     "patch": "3.4.95032",
     "extras": [
       {
-        "tier": "S",
+        "tier": "A",
         "any": [
           { "stat": "strength", "min": 30, "best": 30 },
           { "stat": "dexterity", "min": 20, "best": 20 },
           {
             "wanted": [
-              {
-                "stat": "fireresist",
-                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
-                "min": 1
-              }
-            ],
-            "note": "레지: 붙기만 하면 인정."
+              { "stat": "fireresist", "min": 20, "best": 20 },
+              { "stat": "lightresist", "min": 20, "best": 20 },
+              { "stat": "coldresist", "min": 20, "best": 20 },
+              { "stat": "poisonresist", "min": 20, "best": 20 }
+            ]
           },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-circlet-ama-fcr20-2os",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "아마존",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 20, "best": 20 },
+              { "stat": "lightresist", "min": 20, "best": 20 },
+              { "stat": "coldresist", "min": 20, "best": 20 },
+              { "stat": "poisonresist", "min": 20, "best": 20 }
+            ]
+          },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-circlet-ama-arlvl-2os",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_tohitpercent_perlevel", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "아마존",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
           { "stat": "maxhp", "min": 60, "best": 60 }
         ]
       }
