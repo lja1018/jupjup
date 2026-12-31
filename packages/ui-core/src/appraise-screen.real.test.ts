@@ -550,7 +550,7 @@ describe('crafted rules', () => {
     const g = itemGroup(screen('크랩 목걸이').groups);
     const rows = (use: string, role: Section['role']) => section(g.items.find((x) => x.title === use)!.detail, role)!.rows.map((r) => [r.text, ...(r.tags ?? []).map((y) => y.text)]);
     expect(g.items.map((x) => x.title)).toEqual(['광패아뮬', '삥 아뮬']);
-    expect(rows('광패아뮬', 'core')).toEqual([['필수', '캐스터'], ['다음 중 하나', '바바 2 + 패캐 15~20', '어쌔 2 + 패캐 17~20', '아마·드루 2 + 패캐 19~20', '네크·팔라·소서·워록 2 + 패캐 20']]);
+    expect(rows('광패아뮬', 'core')).toEqual([['필수', '캐스터'], ['다음 중 하나', '바바 2 + 패캐 15~20', '어쌔 2 + 패캐 17~20', '아마·드루 2 + 패캐 19~20', '네크·팔라·소서·악술 2 + 패캐 20']]);
     expect(rows('광패아뮬', 'extras')).toEqual([['선호', '라회 9↑ (10)', '중감 75', '힘 30', '민 20', '피 60']]);
     expect(rows('삥 아뮬', 'core')[0]!.slice(1)).toEqual(['캐스터', '마흡 (8)', '삥 80']);
     expect(rows('삥 아뮬', 'extras')[0]!.slice(1)).toEqual(['바바리안 기술 2', '힘 30', '민 20', '패캐 17↑ (20)', '라흡 6']);

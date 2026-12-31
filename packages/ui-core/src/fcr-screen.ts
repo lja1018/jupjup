@@ -28,7 +28,7 @@ export function fcrScreen(mode: DisplayMode, query = ''): FcrScreen {
   return {
     title: FCR_TEXT.title,
     description: FCR.meaning,
-    rows: FCR.classes.filter((c) => matchesQuery(CLASS_NAMES[c.class]!, query, [`${c.short}${c.fcr}`])).map((c) => {
+    rows: FCR.classes.filter((c) => matchesQuery(CLASS_NAMES[c.class]!, query, [c.short, ...(c.aliases ?? [])].map((n) => `${n}${c.fcr}`))).map((c) => {
       const name = CLASS_NAMES[c.class]!;
       const title = mode === 'en' ? name.en : c.short;
       const fullName = displayText(name, mode);

@@ -67,21 +67,17 @@ function runewordUses(catalog: Catalog, rules: Rule[], text: string): Map<string
 /** 직업 순번(CLASS_NAMES 의 키) → 게임 데이터의 직업 코드 (classCode·staffMods) */
 export const CLASS_CODES = ['ama', 'sor', 'nec', 'pal', 'bar', 'dru', 'ass', 'war'];
 
-/** 용도에 직업 이름만 적은 것 (써클릿의 '소서') → 직업 코드. 악술은 광패(fcr.json)에서 '워록' 이라 따로 */
-const CLASS_USES = new Map([...FCR.classes.map((c): [string, string] => [c.short, CLASS_CODES[c.class]!]), ['악술', 'war']]);
-
-/** 옵션 은어 전체 (띄어쓰기 없이). 검색마다 규칙 수만큼 다시 만들면 느려서 한 번만 */
-const TERM_NAMES = new Set(GLOSSARY.map((g) => squash(g.term)));
+/** 용도에 직업 이름만 적은 것 (써클릿의 '소서') → 직업 코드. */
+const CLASS_USES = new Map(FCR.classes.map((c): [string, string] => [c.short, CLASS_CODES[c.class]!]));
 
 /**
  * 용도가 직업 이름뿐인 규칙('PK 바바' 처럼 PK 만 붙은 것도 — 검색어에 PK 를 쓰지 않았을 때)이 더 맞는 결과를 가리는지. 그 아이템 이름을 쓰면("바바 써클릿") 가리지 않는다
  * - "바바 헬멧": 그 직업 전용 투구가 있다 (class-item.ts 가 찾는다)
- * - "악술": 같은 글자의 옵션 은어(악마 기술)가 있다
  */
 function hidesBetter(catalog: Catalog, r: Rule, text: string, within?: string[]): boolean {
   const cls = r.use && CLASS_USES.get(/pk/i.test(text) ? r.use : r.use.replace(/^PK /, ''));
   if (!cls || within?.some((w) => r.target.types?.includes(w))) return false;
-  return !!within?.some((w) => catalog.data.itemTypes.some((t) => t.classCode === cls && t.parents.includes(w))) || TERM_NAMES.has(squash(text));
+  return !!within?.some((w) => catalog.data.itemTypes.some((t) => t.classCode === cls && t.parents.includes(w)));
 }
 
 /** 검색어 끝의 아이템 종류 이름을 뗀다 ("상악 클러" → 상악 + 클로, "강타장갑" → 강타 + 장갑) */

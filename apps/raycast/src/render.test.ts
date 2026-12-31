@@ -9,7 +9,7 @@ describe('광패 markdown', () => {
     expect(md).toContain('## 어쌔 패캐 17\n\n어쌔신\n\n15도 사용하지만 광패라고 부르지 않음. 17\\~18을 많이 찾음.');
     expect(md).toContain('고정 5\\~10 + 접사 10 = 15\\~20');
   });
-  it('워록: 설명 없이 이름·수치만', () => {
-    expect(fcrMarkdown(screen, screen.rows.find((r) => r.title === '워록')!)).toMatch(/^## 워록 패캐 20\n\n악마술사\n\n---/);
+  it('악술: 설명 없이 이름·수치만', () => {
+    expect(fcrMarkdown(screen, screen.rows.find((r) => r.title === '악술')!)).toMatch(/^## 악술 패캐 20\n\n악마술사\n\n---/);
   });
 });
