@@ -180,5 +180,37 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rare-circlet-necro-fcr20-2os",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "네크",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 20, "best": 20 },
+              { "stat": "lightresist", "min": 20, "best": 20 },
+              { "stat": "coldresist", "min": 20, "best": 20 },
+              { "stat": "poisonresist", "min": 20, "best": 20 }
+            ]
+          },
+          { "stat": "item_fastermovevelocity", "min": 30, "best": 30 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+        ]
+      }
+    ]
   }
 ]
