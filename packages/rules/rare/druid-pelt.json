@@ -38,5 +38,21 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rare-druid-pelt-dru2-fury",
+    "target": { "types": ["pelt"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_tohitpercent_perlevel", "min": 1 },
+      { "stat": "item_singleskill", "min": 3, "param": 248 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 },
+      { "stat": "maxhp", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "물리드루",
+    "note": "탈태에 밀려서 다 붙지 않으면 잘 안씀",
+    "patch": "3.4.95032"
   }
 ]
