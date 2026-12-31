@@ -122,7 +122,7 @@ describe('기존 검색은 그대로', () => {
       }
   });
   it('일부만 맞은 아이템은 앞에 그대로, 줄임말은 그 뒤에', () => {
-    expect(found('드루').map((x) => x.split(':')[0])).toEqual(['드루이드 투구/magic', '드루이드 투구/rare', '드루이드 투구/normal', '목걸이/crafted', '써클릿/magic']);
+    expect(found('드루').map((x) => x.split(':')[0])).toEqual(['드루이드 투구/magic', '드루이드 투구/rare', '드루이드 투구/normal', '목걸이/crafted', '써클릿/magic', '써클릿/rare']);
     expect(search('드루').items.map((i) => i.code)).toEqual(['pelt']);
   });
   it('세트·유니크 이름', () => {
