@@ -15,7 +15,7 @@ export const TYPE_LABELS_KO: Record<string, string> = {
   mace: '철퇴', hamm: '망치', scep: '셉터', wand: '원드', staf: '지팡이', bow: '활', xbow: '쇠뇌',
   spea: '창', pole: '미늘창', jave: '투창', orb: '오브', h2h: '클로', h2h2: '클로',
   abow: '아마존 활', aspe: '아마존 창', ajav: '아마존 투창', head: '부두 머리', ashd: '팔라딘 방패',
-  phlm: '바바리안 투구', pelt: '드루이드 투구', cloa: '어쌔신 망토', grim: '마도서', rune: '룬',
+  phlm: '바바리안 투구', pelt: '드루이드 투구', grim: '마도서', rune: '룬',
   gem: '보석', cjwl: '제작 주얼', csch: '특수 부적',
 };
 
