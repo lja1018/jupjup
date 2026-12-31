@@ -120,6 +120,7 @@ export function pickItems(catalog: Catalog, text: string, limit = 6): ItemSearch
  * 하위 종류로 나눠 보여 주는 종류: 상위 종류로만 판정하면 하위 종류의 규칙이 안 걸리는 것. 적은 순서대로 보인다.
  * "부적" 은 크기마다 붙는 옵션과 최대치가 다르고, "방패" 는 일반·팔라딘·부두 머리·마도서, "투창" 은 아마존 투창에 규칙이 있다.
  * "투구"·"활"·"창" 은 자기 규칙도 있지만 하위 종류의 규칙도 함께 보여 준다 (사용자 2026-12-24).
+ * 투창은 게임 데이터에서 창의 하위지만 다른 무기라 "창" 에 넣지 않는다 (사용자 2026-12-31).
  * 검색어가 종류 이름과 같은지(isExactItem)는 나누기 전의 이름으로 봐야 해서 pickItems 가 아니라 그 뒤에 나눈다
  */
 const SPLIT_TYPES: Record<string, string[]> = {
@@ -128,7 +129,7 @@ const SPLIT_TYPES: Record<string, string[]> = {
   jave: ['jave', 'ajav'],
   helm: ['helm', 'phlm', 'pelt', 'circ'],
   bow: ['bow', 'abow'],
-  spea: ['spea', 'aspe', 'jave', 'ajav'],
+  spea: ['spea', 'aspe'],
 };
 
 /** 자기 자신도 한 묶음으로 보이는 나눈 종류인지 ("투구" → 투구 · 바바리안 투구 …. "방패" 는 일반 방패 shie 로 바뀐다) */
@@ -149,17 +150,23 @@ export function splitTypes(catalog: Catalog, items: ItemSearchResult[]): ItemSea
 
 const MELEE = 'mele';
 
+/** 그 종류이거나 하위 종류인지. 투창은 창의 하위로 치지 않는다 (사용자 2026-12-31) */
+function isWithin(catalog: Catalog, code: string, top: string): boolean {
+  const chain = catalog.typeChain(code);
+  return chain.includes(top) && !(top === 'spea' && chain.includes('jave'));
+}
+
 /**
  * 규칙이 성립하는 하위 종류를 검색할 수 있는 이름으로 ("방어구" → 투구·갑옷·방패…).
  * 그 종류 자체에는 규칙이 없을 때 "규칙이 없다" 대신 어디에 있는지 알려 주는 용도. 바로 아래 단계의 이름만 (팔라딘 방패가 아니라 방패).
  * 근접 무기는 검·도끼 …를 가리지 않고 그 앞에 함께 적는다 (사용자 2026-12-28)
  */
 export function subtypesWithRules(catalog: Catalog, rules: Rule[], typeCode: string, qualities: ItemQuality[] = ITEM_QUALITIES): ItemSearchResult[] {
-  const below = (code: string, top: string) => code !== top && catalog.typeChain(code).includes(top);
+  const below = (code: string, top: string) => code !== top && isWithin(catalog, code, top);
   const named = Object.keys(TYPE_LABELS_KO).filter((c) => c !== MELEE && below(c, typeCode));
   const outer = named.filter((c) => !named.some((o) => below(c, o)));
   const hasHit = (code: string) => qualities.some((quality) => appraise(catalog, rules, { typeCode: code, quality }).rules.some((r) => r.check.ok));
-  const within = (top: string) => catalog.data.itemTypes.filter((t) => catalog.typeChain(t.code).includes(top));
+  const within = (top: string) => catalog.data.itemTypes.filter((t) => isWithin(catalog, t.code, top));
   const found = outer.filter((c) => within(c).some((t) => hasHit(t.code)));
   return [...(below(MELEE, typeCode) && hasHit(MELEE) ? [MELEE] : []), ...found].map((code) => ({ kind: 'type', code, label: typeLabel(catalog, code) }));
 }

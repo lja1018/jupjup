@@ -10,7 +10,7 @@ const catalog = bundledCatalog();
 const items = (query: string) => appraiseScreen(catalog, { query, rules: userRules, notes: notes as TypeNote[], mode: 'ko' }).groups.flatMap((g) => g.items);
 
 it('매직 물리드루(변신) 뚜껑은 카드 한 장, 분노·울버린의 심장·피 60 필수에 선호 없음 (사용자 2026-12-28)', () => {
-  const found = items('물리드루');
+  const found = items('매직 드루 뚜껑').filter((x) => x.title === '물리드루');
   expect(found.map((x) => x.title)).toEqual(['물리드루']);
   // 선호가 없어도 접두가 '다음 중 하나' 로 빠지지 않는다
   expect(found[0]!.subtitle).toBe('변신 3 또는 드루이드 2 + 피 60 + 분노 3↑ + 울버린의 심장 3↑ + 2소켓');

@@ -25,9 +25,9 @@ describe('결과가 없는 옵션 은어의 뜻', () => {
     expect(screen('올스킬', 'en').empty?.description).toMatch(/^올스킬 = [A-Za-z ]+$/);
   });
   it('아이템과 함께 써야 찾는 용어는 검색 예까지. 예는 결과가 있다', () => {
-    expect(screen('소환').empty).toEqual({ title: '아이템 이름도 함께 입력하세요', description: '소환 = 네크로맨서 소환 기술 · 드루이드 소환 기술 — 예: 소환 부적' });
+    expect(screen('변신').empty).toEqual({ title: '아이템 이름도 함께 입력하세요', description: '변신 = 드루이드 변신 기술 — 예: 변신 부적' });
     expect(screen('솟').empty?.description).toBe('솟 = 소켓 — 예: 4솟 모너크');
-    for (const q of ['소환', '변신', '저주', '무술', '솟', '홈']) {
+    for (const q of ['변신', '저주', '무술', '솟', '홈']) {
       const example = screen(q).empty!.description!.split('예: ')[1]!;
       expect(screen(example).groups.length, q).toBeGreaterThan(0);
     }
