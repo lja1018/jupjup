@@ -7,7 +7,7 @@
       { "stat": "item_singleskill", "min": 3, "param": 382 }
     ],
     "tier": "A",
-    "use": "악마 워록",
+    "use": "악마 악술",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -27,7 +27,7 @@
       { "stat": "item_singleskill", "min": 3, "param": 402 }
     ],
     "tier": "A",
-    "use": "혼돈 워록",
+    "use": "혼돈 악술",
     "patch": "3.4.95032"
   },
   {
@@ -40,7 +40,7 @@
     ],
     "sockets": { "min": 2 },
     "tier": "A",
-    "use": "기괴 워록",
+    "use": "기괴 악술",
     "patch": "3.4.95032"
   }
 ]

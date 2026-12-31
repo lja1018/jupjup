@@ -14,7 +14,7 @@ import { typeLabel } from './type-labels';
 
 /** 직업 이름 → 직업 코드. 긴 이름 먼저 ("팔라딘방패" 를 "팔라" 로 떼지 않게) */
 const CLASS_WORDS: [string, string][] = FCR.classes
-  .flatMap(({ class: n, short }) => [short, CLASS_NAMES[n]!.ko, CLASS_NAMES[n]!.en].map((name): [string, string] => [squash(name), CLASS_CODES[n]!]))
+  .flatMap(({ class: n, short, aliases = [] }) => [short, ...aliases, CLASS_NAMES[n]!.ko, CLASS_NAMES[n]!.en].map((name): [string, string] => [squash(name), CLASS_CODES[n]!]))
   .sort((a, b) => b[0].length - a[0].length);
 
 /**
