@@ -39,17 +39,19 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "magic-druid-pelt-look",
+    "id": "druid-pelt-look",
     "target": {
       "types": [
         "pelt"
       ],
       "qualities": [
-        "magic"
+        "normal",
+        "magic",
+        "rare"
       ]
     },
     "note": "룩은 앤틀러스, 헌터스 가이즈, 어스 스피리트 계열 선호.",
-    "source": "사용자, 2026-12-06"
+    "source": "사용자, 2026-12-06 (모든 드루 뚜껑 공용: 2026-12-31)"
   },
   {
     "id": "magic-shield-monarch",

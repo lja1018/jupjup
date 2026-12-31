@@ -30,3 +30,11 @@ it('매직 소환드루 뚜껑은 카드 한 장, 스킬 셋과 피 60 이 필�
     ['소켓', '2소켓(L)'],
   ]);
 });
+
+it('룩 메모는 노말·매직·레어 드루 뚜껑 카드 모두에 한 번씩 (사용자 2026-12-31)', () => {
+  for (const q of ['노말 드루 뚜껑', '매직 드루 뚜껑', '레어 드루 뚜껑']) {
+    const found = items(q);
+    expect(found.length, q).toBeGreaterThan(0);
+    for (const x of found) expect(JSON.stringify(x.card).split('룩은 앤틀러스').length - 1, `${q} ${x.title}`).toBe(1);
+  }
+});
