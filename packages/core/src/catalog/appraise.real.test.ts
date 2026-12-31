@@ -16,11 +16,12 @@ const summary = (baseCode: string, quality: 'magic' | 'rare') =>
   appraise(catalog, rules, { baseCode, quality }).rules.map((r) => `${r.rule.id}:${r.check.ok ? 'ok' : r.check.conflict ? 'conflict' : 'unmet'}`);
 
 describe('appraise with user rules + test rules', () => {
-  it('magic dagger: all three dagger rules are satisfiable', () => {
-    // 단검 전용 규칙만 (근접 무기 공용 규칙은 별도 테스트)
-    expect(summary('dgr', 'magic').filter((x) => x.startsWith('magic-dagger-')).sort()).toEqual([
-      'magic-dagger-demon3-binddemon:ok', 'magic-dagger-demon3-tainted:ok', 'magic-dagger-demon3-tainted~1.1:ok', 'magic-dagger-eldritch-hexsiphon:ok',
-    ]);
+  it('magic dagger: only the dagger rules, all satisfiable', () => {
+    // 근접 무기 공용 규칙은 단검에 안 뜬다 (사용자 2026-12-31). 엘리트 베이스(7bl)는 풀스옵까지 대상이던 것
+    for (const code of ['dgr', '7bl'])
+      expect(summary(code, 'magic').sort(), code).toEqual([
+        'magic-dagger-demon3-binddemon:ok', 'magic-dagger-demon3-binddemon~1.1:ok', 'magic-dagger-demon3-binddemon~1.2:ok', 'magic-dagger-eldritch-hexsiphon:ok',
+      ]);
   });
 
   it('rare dagger: dagger rules do not apply (magic only)', () => {
@@ -46,7 +47,7 @@ describe('appraise with user rules + test rules', () => {
     const names = [...r.valuableAffixes.keys()].map((id) => catalog.affix(id)!.name.ko);
     // 모든 규칙이 +3 요구 → +3 접두사(매직 전용)만
     expect(names.sort()).toEqual(['고약한', '금지된']);
-    expect([...r.valuableSkills.keys()].sort()).toEqual([376, 382, 386]);
+    expect([...r.valuableSkills.keys()].sort()).toEqual([376, 377, 382, 386]);
   });
 
   it('detects conflicts: two prefixes on a magic item', () => {
@@ -108,7 +109,7 @@ describe('type labels & item search', () => {
 
 describe('grimoire rules + sockets', () => {
   it('magic and rare grimoire rules are satisfiable', () => {
-    expect(summary('wa1', 'magic').sort()).toEqual(['magic-grimoire-chaos3-abyss:ok', 'magic-grimoire-demon3-tainted:ok', 'magic-grimoire-eldritch3-block-2os:ok', 'magic-grimoire-eldritch3-block-2os~1.1:ok']);
+    expect(summary('wa1', 'magic').sort()).toEqual(['magic-grimoire-chaos3-abyss:ok', 'magic-grimoire-demon3-binddemon:ok', 'magic-grimoire-demon3-binddemon~1.1:ok', 'magic-grimoire-demon3-binddemon~1.2:ok', 'magic-grimoire-eldritch3-block-2os:ok']);
     expect(summary('waf', 'rare')).toEqual(['rare-grimoire-demon2-tainted-consume-boil-2os:ok']);
   });
 
@@ -278,9 +279,9 @@ describe('magic bow ED 300', () => {
 describe('magic melee ED300 + IAS40', () => {
   it('one-handed melee only: ok on 1H types, 2H-only types and 2H bases excluded', () => {
     const r = byId('magic-melee-ed300-ias40');
-    for (const t of ['swor', 'axe', 'knif']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }).ok, t).toBe(true);
-    // 클러는 제외 (사용자 2026-12-28)
-    for (const t of ['h2h', 'h2h2']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
+    for (const t of ['swor', 'axe']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }).ok, t).toBe(true);
+    // 클러(사용자 2026-12-28)·단검(2026-12-31)은 제외
+    for (const t of ['h2h', 'h2h2', 'knif']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
     // 양손 전용 종류 (미늘창, 아마존 창)
     // (spea 는 하위에 투창이 있어 종류 단위로는 한손 베이스가 존재 → 베이스로 확인)
     for (const t of ['pole', 'aspe']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false });
@@ -313,7 +314,6 @@ describe('summed stats (affix + auto mod) and excludeTypes', () => {
   it('melee ED300+IAS40 excludes throwing weapons', () => {
     const r = byId('magic-melee-ed300-ias40');
     for (const t of ['tkni', 'taxe', 'jave', 'ajav']) expect(checkRule(catalog, r, { typeCode: t, quality: 'magic' }), t).toMatchObject({ ok: false, targetOk: false, targetReason: 'excluded' });
-    expect(checkRule(catalog, r, { typeCode: 'knif', quality: 'magic' }).ok).toBe(true);
   });
 });
 

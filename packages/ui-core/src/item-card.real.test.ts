@@ -273,7 +273,7 @@ describe('세트·유니크·룬워드·조합법 카드', () => {
     const circlet = rowsOf('매직 써클릿', 'type:circ:magic');
     expect(circlet.flat().filter((x) => x.startsWith('–'))).toEqual([]);
     expect(circlet).toContainEqual(['', '', '3 *']);
-    expect(rowsOf('매직 방패', 'type:grim:magic')).toContainEqual(['악마 3', '오염된 자 소환 3']);
+    expect(rowsOf('매직 방패', 'type:grim:magic')).toContainEqual(['악마 워록', '악마 3', '악마 속박 3']);
   });
 
   it('조건 하나만 다른 규칙은 한 묶음 (매직 셉터: 전투 기술 3 또는 팔라딘 기술 2)', () => {
