@@ -4,37 +4,65 @@
     "target": { "types": ["pelt"], "qualities": ["rare"] },
     "wanted": [
       { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
-      { "stat": "item_singleskill", "min": 3, "param": 245 }
+      { "stat": "item_singleskill", "min": 3, "param": 245 },
+      { "stat": "item_singleskill", "min": 3, "param": 250 },
+      { "stat": "maxhp", "min": 40, "best": 40 }
     ],
+    "sockets": { "min": 2 },
     "tier": "A",
+    "use": "엘리드루",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 3, "param": 235 }] },
       {
-        "tier": "S",
+        "tier": "B",
         "any": [
-          { "stat": "item_singleskill", "min": 3, "param": 250 },
-          { "stat": "maxhp", "min": 40, "best": 40 },
-          { "sockets": { "min": 2 } }
+          { "stat": "item_singleskill", "min": 3, "param": 247 },
+          { "stat": "item_singleskill", "min": 3, "param": 237 }
         ]
       }
     ]
   },
   {
-    "id": "rare-druid-pelt-ele2-tornado3",
+    "id": "rare-druid-pelt-dru2-fury",
     "target": { "types": ["pelt"], "qualities": ["rare"] },
     "wanted": [
-      { "stat": "item_addskill_tab", "min": 2, "param": 17, "best": 2 },
-      { "stat": "item_singleskill", "min": 3, "param": 245 }
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_tohitpercent_perlevel", "min": 1 },
+      { "stat": "item_singleskill", "min": 3, "param": 248 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 },
+      { "stat": "maxhp", "min": 40, "best": 40 }
     ],
+    "sockets": { "min": 2 },
     "tier": "A",
+    "use": "물리드루",
+    "note": "탈태에 밀려서 다 붙지 않으면 잘 안씀",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "rare-druid-pelt-dru2-volcano3-armageddon3",
+    "target": { "types": ["pelt"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 244 },
+      { "stat": "item_singleskill", "min": 3, "param": 249 },
+      { "stat": "maxhp", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "불드루",
+    "note": "꺼불에 밀려서 다 붙지 않으면 잘 안씀",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
+      { "tier": "A", "any": [{ "stat": "item_singleskill", "min": 1, "param": 234 }] },
       {
-        "tier": "S",
+        "tier": "B",
         "any": [
-          { "stat": "item_singleskill", "min": 3, "param": 250 },
-          { "stat": "maxhp", "min": 40, "best": 40 },
-          { "sockets": { "min": 2 } }
+          { "stat": "item_singleskill", "min": 1, "param": 235 },
+          { "stat": "item_singleskill", "min": 1, "param": 247 },
+          { "stat": "item_singleskill", "min": 1, "param": 237 }
         ]
       }
     ]

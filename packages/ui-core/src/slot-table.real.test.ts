@@ -75,7 +75,11 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
 
   it('이 중 하나면 되는 스태프·오토도 1개 줄, 개수를 못 적는 줄에서만 " / "', () => {
     expect(slotRow(card('레어 오브', '냉기'), '접두·오토 1개')).toEqual(['마나   피']);
-    expect(slotRow(groupsOf('레어 드루이드 투구')[0]!.items[0]!.card!, '접두 최대 3개')).toEqual(['드루이드 2 / 원소 2', '- 2소켓']);
+    // 직업 기술·부분 기술 중 하나인 레어 규칙은 지금 없어서 여기서 만든다
+    const either = [{ stat: 'item_addclassskills', min: 2, param: 5, best: 2 }, { stat: 'item_addskill_tab', min: 2, param: 17, best: 2 }].map((skill, i): Rule => ({
+      id: `either-${i}`, target: { types: ['pelt'], qualities: ['rare'] }, wanted: [skill, { stat: 'item_singleskill', min: 3, param: 245 }], tier: 'A', extras: [{ tier: 'A', any: [{ sockets: { min: 2 } }] }],
+    }));
+    expect(slotRow(groupsOf('레어 드루이드 투구', 'ko', either)[0]!.items[0]!.card!, '접두 최대 3개')).toEqual(['드루이드 2 / 원소 2', '- 2소켓']);
   });
 
   it('스태프 모드는 등급과 상관없이 최대 3개. 이미 필수인 스킬이 있으면 하나면 되는 것만 " / " (사용자 2026-12-28)', () => {
@@ -93,7 +97,8 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
     const anyClass: Rule = { id: 'any-class', target: { types: ['circ'], qualities: ['magic'] }, wanted: [{ stat: 'item_addclassskills', min: 2, best: 2 }, { stat: 'item_fastercastrate', min: 20, best: 20 }], tier: 'A' };
     expect(slotRow(groupsOf('매직 써클릿', 'ko', [anyClass])[0]!.items[0]!.card!, '접두 1개')).toEqual(['클래스 기술 2']);
     expect(slotRow(groupsOf('매직 셉터')[0]!.items[1]!.card!, '접미 1개')).toEqual(['- 패캐 10 [수습생의]']);
-    expect(slotRow(groupsOf('매직 드루 뚜껑')[0]!.items.find((x) => /회색곰/.test(x.title))!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
+    const anyLife: Rule = { id: 'any-life', target: { types: ['pelt'], qualities: ['magic'] }, wanted: [{ stat: 'item_addclassskills', min: 2, param: 5, best: 2 }], tier: 'A', extras: [{ tier: 'A', any: [{ stat: 'maxhp', min: 1 }] }] };
+    expect(slotRow(groupsOf('매직 드루 뚜껑', 'ko', [anyLife])[0]!.items[0]!.card!, '접미 1개')).toEqual(['- 피 [자칼의~거수의]']);
   });
 
   it('단일레지: 네 저항이 같은 수치로 모두 있을 때만, 모든 아이템 공통. 영어는 공식 문구 그대로', () => {

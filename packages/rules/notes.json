@@ -39,17 +39,19 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "magic-druid-pelt-look",
+    "id": "druid-pelt-look",
     "target": {
       "types": [
         "pelt"
       ],
       "qualities": [
-        "magic"
+        "normal",
+        "magic",
+        "rare"
       ]
     },
     "note": "룩은 앤틀러스, 헌터스 가이즈, 어스 스피리트 계열 선호.",
-    "source": "사용자, 2026-12-06"
+    "source": "사용자, 2026-12-06 (모든 드루 뚜껑 공용: 2026-12-31)"
   },
   {
     "id": "magic-shield-monarch",
@@ -203,8 +205,8 @@
         "magic"
       ]
     },
-    "note": "매직 원드는 순백(룬워드)의 하위 호환이라 선호도 매우 낮음. 3독뼈 + 3뼈 창 + 3뼈 영혼 + 20패캐 정도는 되어야 소장 가치.",
-    "source": "사용자, 2026-12-06"
+    "note": "매직 원드는 순백(룬워드)에 밀려 사용하지 않음.",
+    "source": "사용자, 2026-12-06 · 2026-12-31"
   },
   {
     "id": "rare-wand-none",

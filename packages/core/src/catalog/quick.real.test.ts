@@ -300,9 +300,7 @@ describe('hidden rules', () => {
   const hidden = storedRules.filter((r) => r.hidden);
   it('저장만 하고 감정 결과에는 없음 (원래 있던 규칙은 그대로)', () => {
     expect(hidden.map((r) => r.id).sort()).toEqual(['magic-belt-ed200-life100', 'magic-boots-frw40-mana40', 'magic-gloves-ed200', 'magic-spear-eth-ed300-repair']);
-    for (const q of ['매직 신발', '매직 벨트']) expect(quickAppraise(catalog, storedRules, q).groups[0], q).toMatchObject({ hits: [], ruleCount: 0 });
-    // 창은 하위 종류(아마존 투창)의 규칙만 나온다
-    expect(quickAppraise(catalog, storedRules, '매직 창').groups.map((g) => [g.item.code, g.hits.map((h) => h.rule.id)])).toEqual([['ajav', ['magic-amazon-javelin-6jav-ias40']]]);
+    for (const q of ['매직 신발', '매직 벨트', '매직 창']) expect(quickAppraise(catalog, storedRules, q).groups[0], q).toMatchObject({ hits: [], ruleCount: 0 });
     expect(quickAppraise(catalog, storedRules, '매직 자벨린').groups.map((g) => [g.item.code, g.hits.map((h) => h.rule.id)])).toEqual([['ajav', ['magic-amazon-javelin-6jav-ias40']]]);
     expect(quickAppraise(catalog, storedRules, '매직 장갑').groups[0]!.hits.map((h) => h.rule.id)).toEqual(['magic-gloves-3jav-ias20']);
   });
@@ -322,7 +320,7 @@ describe('약어를 등록해도 기존 결과가 사라지지 않는다 (2026-1
     ['액스', ['U:죽음의 날', 'type:도끼']],
     ['헬름', ['U:영예의 두건모', 'type:투구', 'type:바바리안 투구', 'type:드루이드 투구', 'type:써클릿']],
     ['크로스보우', ['U:신혈쐐기', 'type:쇠뇌']],
-    ['스피어', ['U:용창', 'type:창', 'type:아마존 창', 'type:아마존 투창']],
+    ['스피어', ['U:용창', 'type:창', 'type:아마존 창']],
   ])('종류 약어와 이름이 같은 베이스: %s → 유니크, 종류 (같은 규칙을 베이스로 되풀이하지 않음)', (q, want) => {
     expect(labels(q)).toEqual(want);
   });

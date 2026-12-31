@@ -65,12 +65,14 @@
     "wanted": [
       { "stat": "item_addskill_tab", "min": 3, "param": 15, "best": 3 },
       { "stat": "item_singleskill", "min": 3, "param": 247 },
-      { "stat": "item_singleskill", "min": 3, "param": 236 }
+      { "stat": "item_singleskill", "min": 3, "param": 237 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
-    "patch": "3.4.95032",
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }]
+    "use": "소환드루",
+    "patch": "3.4.95032"
   },
   {
     "id": "magic-druid-pelt-dru2-summon",
@@ -78,12 +80,14 @@
     "wanted": [
       { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
       { "stat": "item_singleskill", "min": 3, "param": 247 },
-      { "stat": "item_singleskill", "min": 3, "param": 236 }
+      { "stat": "item_singleskill", "min": 3, "param": 237 },
+      { "stat": "item_singleskill", "min": 3, "param": 236 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
-    "patch": "3.4.95032",
-    "extras": [{ "tier": "A", "any": [{ "stat": "maxhp", "min": 1 }] }]
+    "use": "소환드루",
+    "patch": "3.4.95032"
   },
   {
     "id": "magic-druid-pelt-ele3-volcano",
