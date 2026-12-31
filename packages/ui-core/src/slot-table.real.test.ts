@@ -180,7 +180,7 @@ describe("목록의 기술 이름도 카드처럼 '기술' 없이 (사용자 202
   const title = (query: string, key: string, mode?: DisplayMode) => groupsOf(query, mode).flatMap((g) => g.items).find((x) => x.key === key)!.title;
   it('계열·직업·둘 중 하나', () => {
     expect(title('레어 장갑', 'rare-gloves-bow2-ias20')).toBe('활과 쇠뇌 2 또는 지속 효과와 마법 2 + 공속 20');
-    expect(title('레어 네크 방패', 'rare-necro-head-nec2-2os')).toBe('강령술사 2 + 2소켓');
+    expect(groupsOf('레어 네크 방패').flatMap((g) => g.items)[0]!.subtitle).toBe('강령술사 2 + 2소켓 + 쌍패 + 맹독 확산 3↑');
     expect(title('레어 장갑', 'rare-gloves-jav2-ias20', 'both')).toBe('투창과 창 2 + 공속 20');
   });
   it('영어는 공식 문구 그대로, 복사하는 글자도 그대로', () => {
