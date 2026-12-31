@@ -90,5 +90,69 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rare-circlet-druid-fcr20-2os",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_fastercastrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "드루",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 20, "best": 20 },
+              { "stat": "lightresist", "min": 20, "best": 20 },
+              { "stat": "coldresist", "min": 20, "best": 20 },
+              { "stat": "poisonresist", "min": 20, "best": 20 }
+            ]
+          },
+          { "stat": "item_tohitpercent_perlevel", "min": 1 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-circlet-druid-frw30-2os",
+    "target": { "types": ["circ"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 5, "best": 2 },
+      { "stat": "item_fastermovevelocity", "min": 30, "best": 30 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "드루",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 20, "best": 20 },
+              { "stat": "lightresist", "min": 20, "best": 20 },
+              { "stat": "coldresist", "min": 20, "best": 20 },
+              { "stat": "poisonresist", "min": 20, "best": 20 }
+            ]
+          },
+          { "stat": "item_tohitpercent_perlevel", "min": 1 },
+          { "stat": "dexterity", "min": 20, "best": 20 },
+          { "stat": "strength", "min": 30, "best": 30 },
+          { "stat": "maxhp", "min": 60, "best": 60 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 }
+        ]
+      }
+    ]
   }
 ]
