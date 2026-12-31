@@ -22,4 +22,11 @@ describe('레어 써클릿 소서 (사용자 2026-12-31)', () => {
     for (const q of ['레어 소서 써클릿', '레어 써클릿 소서']) expect(items(q).map((x) => x.title), q).toEqual(['소서']);
     expect(items('소서 써클릿')).toHaveLength(2);
   });
+  it("'써클' 만 써도 써클릿과 같다: 직업·등급·소켓 수와 함께, 붙여 써도", () => {
+    const found = (q: string) => items(q).map((x) => x.key);
+    for (const q of ['써클릿', '소서 써클릿', '레어 소서 써클릿', '레어 써클릿 소서', '드루 써클릿', '소서써클릿', '3솟 써클릿', '써클릿 3솟']) {
+      expect(found(q).length, q).toBeGreaterThan(0);
+      for (const short of ['써클', '서클']) expect(found(q.replace('써클릿', short)), `${q} → ${short}`).toEqual(found(q));
+    }
+  });
 });
