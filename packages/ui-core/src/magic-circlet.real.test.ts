@@ -33,7 +33,7 @@ describe('매직 써클릿 (사용자 2026-12-28)', () => {
     expect(items('매직 코로니트').map((x) => x.title)).toEqual(CLASSES.map(([use]) => use));
   });
   it('직업 이름으로 찾는다', () => {
-    for (const use of ['소서', '드루', '악술']) expect(items(`${use} 써클릿`).map((x) => x.title), use).toEqual([use]);
+    for (const use of ['소서', '드루', '악술']) expect(groups(`${use} 써클릿`).filter((g) => g.key === 'type:circ:magic').flatMap((g) => g.items.map((x) => x.title)), use).toEqual([use]);
   });
   it('직업 이름만으로는 다른 결과를 가리지 않는다: 직업 투구·옵션 은어가 먼저', () => {
     for (const q of ['바바 뚜껑', '매직 바바 투구', '바바 헬멧', '드루 뚜껑', '드루 헬름']) {
