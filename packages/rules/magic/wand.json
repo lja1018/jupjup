@@ -8,7 +8,8 @@
       { "stat": "item_singleskill", "min": 3, "param": 93 },
       { "stat": "item_fastercastrate", "min": 20, "best": 20 }
     ],
-    "tier": "B",
+    "tier": "A",
+    "use": "본넥",
     "patch": "3.4.95032"
   }
 ]
