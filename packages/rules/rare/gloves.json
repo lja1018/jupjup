@@ -7,26 +7,26 @@
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
     "tier": "A",
-    "note": "투창 2스킬이 가장 비쌈.",
+    "use": "스킬 장갑",
+    "note": "요구 힘이 낮은 게 좋음.",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
+      { "tier": "A", "any": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }] },
       {
-        "tier": "S",
+        "tier": "A",
         "any": [
-          { "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호. 투창 2스킬이 가장 비쌈." },
-          {
-            "wanted": [
-              {
-                "stat": "fireresist",
-                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
-                "min": 1,
-                "best": 60
-              }
-            ],
-            "note": "투창 2스킬이 가장 비쌈. 레지는 붙기만 하면 인정."
-          },
           { "stat": "strength", "min": 15, "best": 15 },
           { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
+      },
+      {
+        "tier": "A",
+        "any": [
           { "stat": "lifedrainmindam", "min": 3, "best": 3 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_halffreezeduration", "min": 1 }
@@ -41,29 +41,27 @@
       { "stat": "item_addskill_tab", "min": 2, "param": 0, "best": 2 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
-    "tier": "B",
+    "tier": "A",
+    "use": "스킬 장갑",
+    "note": "요구 힘이 낮은 게 좋음.",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
+      { "tier": "A", "any": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }] },
       {
-        "tier": "S",
-        "any": [{ "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호." }]
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
       },
       {
         "tier": "A",
         "any": [
-          {
-            "wanted": [
-              {
-                "stat": "fireresist",
-                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
-                "min": 1,
-                "best": 60
-              }
-            ],
-            "note": "레지는 붙기만 하면 인정."
-          },
-          { "stat": "strength", "min": 15, "best": 15 },
-          { "stat": "dexterity", "min": 15, "best": 15 },
           { "stat": "lifedrainmindam", "min": 3, "best": 3 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_halffreezeduration", "min": 1 }
@@ -78,29 +76,27 @@
       { "stat": "item_addskill_tab", "min": 2, "param": 1, "best": 2 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
-    "tier": "B",
+    "tier": "A",
+    "use": "스킬 장갑",
+    "note": "요구 힘이 낮은 게 좋음.",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
+      { "tier": "A", "any": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }] },
       {
-        "tier": "S",
-        "any": [{ "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호." }]
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
       },
       {
         "tier": "A",
         "any": [
-          {
-            "wanted": [
-              {
-                "stat": "fireresist",
-                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
-                "min": 1,
-                "best": 60
-              }
-            ],
-            "note": "레지는 붙기만 하면 인정."
-          },
-          { "stat": "strength", "min": 15, "best": 15 },
-          { "stat": "dexterity", "min": 15, "best": 15 },
           { "stat": "lifedrainmindam", "min": 3, "best": 3 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_halffreezeduration", "min": 1 }
@@ -115,34 +111,70 @@
       { "stat": "item_addskill_tab", "min": 2, "param": 20, "best": 2 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
-    "tier": "B",
-    "use": "어쌔",
+    "tier": "A",
+    "use": "스킬 장갑",
+    "note": "요구 힘이 낮은 게 좋음.",
     "patch": "3.4.95032",
+    "ranked": true,
     "extras": [
+      { "tier": "A", "any": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }] },
       {
-        "tier": "S",
-        "any": [{ "wanted": [{ "stat": "manadrainmindam", "min": 3, "best": 3 }], "note": "마흡 3: 가장 선호." }]
+        "tier": "A",
+        "any": [
+          { "stat": "strength", "min": 15, "best": 15 },
+          { "stat": "dexterity", "min": 15, "best": 15 },
+          { "stat": "fireresist", "min": 30, "best": 30 },
+          { "stat": "lightresist", "min": 30, "best": 30 },
+          { "stat": "coldresist", "min": 30, "best": 30 },
+          { "stat": "poisonresist", "min": 30, "best": 30 }
+        ]
       },
       {
         "tier": "A",
         "any": [
-          {
-            "wanted": [
-              {
-                "stat": "fireresist",
-                "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
-                "min": 1,
-                "best": 60
-              }
-            ],
-            "note": "레지는 붙기만 하면 인정."
-          },
-          { "stat": "strength", "min": 15, "best": 15 },
-          { "stat": "dexterity", "min": 15, "best": 15 },
           { "stat": "lifedrainmindam", "min": 3, "best": 3 },
           { "stat": "item_poisonlengthresist", "min": 25, "best": 25 },
           { "stat": "item_halffreezeduration", "min": 1 }
         ]
+      }
+    ]
+  },
+  {
+    "id": "rare-gloves-ias20-str15-dex15-res3",
+    "target": { "types": ["glov"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 },
+      { "stat": "strength", "min": 15, "best": 15 },
+      { "stat": "dexterity", "min": 15, "best": 15 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "sumMinCount": 3,
+        "min": 90,
+        "best": 90
+      }
+    ],
+    "tier": "A",
+    "use": "레지 장갑",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "rare-gloves-eth-ed200-repair-ias20",
+    "target": { "types": ["glov"], "qualities": ["rare"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_armor_percent", "min": 200, "best": 200 },
+      { "stat": "item_replenish_durability", "min": 1 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "tier": "A",
+    "use": "극딮 장갑",
+    "note": "방어력이 높은 게 좋음.",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [{ "stat": "strength", "min": 15, "best": 15 }, { "stat": "dexterity", "min": 15, "best": 15 }]
       }
     ]
   }
