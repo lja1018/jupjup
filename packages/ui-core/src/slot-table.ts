@@ -8,7 +8,7 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
  * 감정 카드의 필수·선호 표 (사용자 2026-12-28): 열 = 필수 / 선호, 줄 = 옵션이 붙는 자리.
  * 표기 규칙은 이 파일 한 곳에만 둔다:
  * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '최대 3개' 는 그 자리에 붙는 수 (스태프 모드, 레어·크래프트의 접두·접미)
- * - 함께 있어야 하는 옵션만 " · " 로 잇는다. 스태프 필수 줄에서 하나면 되는 것만 " / " (레어·크래프트의 접두·접미는 " / " 없이 간격으로, 사용자 2027-01-01)
+ * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / ". 접두·접미에서 적힌 것이 3개를 넘어 모두 붙을 수 없으면 " / " 도 없이 (레어 극딮 장갑, 사용자 2027-01-01)
  * - 필수가 '이 계열 2 또는 저 계열 2' 면 계열을 한 줄에 하나씩 (레어 장갑, 사용자 2027-01-01)
  * - 네 저항이 같은 수치로 모두 있으면 "단일레지 30" 하나로 (joinChoices()). 셋만 있거나 수치가 다르면 그대로
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
@@ -185,8 +185,9 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
       const labels = [...new Set(extras.map((g) => rowLabel(g[0]!)))].sort((a, b) => rankOf(a) - rankOf(b));
       const label = labels.join('·');
       const row = rowAt(label, capacityOf(label) ?? ONE);
-      // 이미 필수인 옵션이 있거나 셋 이하라 모두 필수로 읽힐 수 있으면 " / " 로 (스태프만)
-      if (label === SLOT_LABEL.staff && (row.required.length || extras.length <= 3)) row.required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text: popularFirst.flat().map((c) => cellText(c, mode)).join(EITHER) } });
+      // 이미 필수인 옵션이 있거나 셋 이하라 모두 필수로 읽힐 수 있으면 " / " 로. 접두·접미에서 3개를 넘으면 간격으로만
+      const over = label !== SLOT_LABEL.staff && row.required.length + extras.length > 3;
+      if (row.count === MANY && !over && (row.required.length || extras.length <= 3)) row.required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text: popularFirst.flat().map((c) => cellText(c, mode)).join(EITHER) } });
       else row.required.push(...popularFirst.map(([c]) => item(c!)));
     }
   } else {

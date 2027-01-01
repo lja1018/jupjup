@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import type { TypeNote } from '@jupjup/core';
+import { typeLabel, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import notes from '../../rules/notes.json';
@@ -21,6 +21,10 @@ describe('레어 장갑 (사용자 2027-01-01)', () => {
       ['레지 장갑', [['접두 최대 3개', '단일레지 30 3줄'], ['접미 최대 3개', '공속 20   힘 15   민 15']]],
       ['극딮 장갑', [['접두 최대 3개', '방상 200'], ['접미 최대 3개', '내회   공속 20   힘 15   민 15'], ['기타', '에테']]],
     ]);
+  });
+
+  it('모두 붙을 수 있는 개수면 하나면 되는 것은 " / " 그대로 (전투 주얼)', () => {
+    expect(JSON.stringify(items(`레어 ${typeLabel(catalog, 'cjwl').ko}`).map((x) => x.card && slotTexts(x.card)))).toContain('힘 9   민 9 / 리콰 -15%');
   });
 
   it('메모', () => {
