@@ -177,14 +177,14 @@ it('전체 비교도 카드와 같은 표기: "또는"·" + "·쉼표 없이 짧
 });
 
 describe("목록의 기술 이름도 카드처럼 '기술' 없이 (사용자 2026-12-28)", () => {
-  const title = (query: string, key: string, mode?: DisplayMode) => groupsOf(query, mode).flatMap((g) => g.items).find((x) => x.key === key)!.title;
+  const subtitle = (query: string, key: string, mode?: DisplayMode) => groupsOf(query, mode).flatMap((g) => g.items).find((x) => x.key === key)!.subtitle;
   it('계열·직업·둘 중 하나', () => {
-    expect(title('레어 장갑', 'rare-gloves-bow2-ias20')).toBe('활과 쇠뇌 2 또는 지속 효과와 마법 2 + 공속 20');
+    expect(subtitle('레어 장갑', 'rare-gloves-jav2-ias20')).toBe('투창과 창 2 또는 활과 쇠뇌 2 또는 지속 효과와 마법 2 또는 무술 2 + 공속 20');
     expect(groupsOf('레어 네크 방패').flatMap((g) => g.items)[0]!.subtitle).toBe('강령술사 2 + 2소켓 + 쌍패 + 맹독 확산 3↑');
-    expect(title('레어 장갑', 'rare-gloves-jav2-ias20', 'both')).toBe('투창과 창 2 + 공속 20');
+    expect(subtitle('레어 투창 장갑', 'rare-gloves-jav2-ias20', 'both')).toBe('투창과 창 2 + 공속 20');
   });
   it('영어는 공식 문구 그대로, 복사하는 글자도 그대로', () => {
-    expect(title('레어 장갑', 'rare-gloves-jav2-ias20', 'en')).toContain('to Javelin and Spear Skills');
-    expect(groupsOf('레어 장갑').flatMap((g) => g.items).find((x) => x.key === 'rare-gloves-jav2-ias20')!.actions[0]!.payload).toBe('투창과 창 기술 2 + 공속 20');
+    expect(subtitle('레어 장갑', 'rare-gloves-jav2-ias20', 'en')).toContain('to Javelin and Spear Skills');
+    expect(groupsOf('레어 투창 장갑').flatMap((g) => g.items).find((x) => x.key === 'rare-gloves-jav2-ias20')!.actions[0]!.payload).toBe('투창과 창 기술 2 + 공속 20');
   });
 });
