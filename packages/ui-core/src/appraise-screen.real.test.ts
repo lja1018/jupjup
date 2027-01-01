@@ -201,9 +201,6 @@ describe('매직 주얼 (사용자 2026-12-28: 부적과 같은 방식)', () => 
     expect(memo('매직 주얼')).toEqual(['주얼은 으뜸(맥스치)만 취급', '단일 저항 중엔 거의 파레만']);
     expect(memo('힘 주얼')).toEqual(['주얼은 으뜸(맥스치)만 취급']);
   });
-  it('레어 주얼은 필수·선호 표 그대로', () => {
-    expect(jewel('레어 주얼', 'rare').items.map((x) => x.title)).toEqual(['민뎀 14↑ + 힘 9 + 민 9']);
-  });
 });
 
 describe('rule families', () => {

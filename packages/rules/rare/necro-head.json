@@ -1,11 +1,16 @@
 [
   {
-    "id": "rare-necro-head-nec2-2os",
+    "id": "rare-necro-head-nec2-block-pnova",
     "target": { "types": ["head"], "qualities": ["rare"] },
-    "wanted": [{ "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 }],
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 2, "best": 2 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+      { "stat": "item_singleskill", "min": 3, "param": 92 }
+    ],
     "sockets": { "min": 2 },
-    "tier": "B",
-    "note": "여러 개 붙을수록 좋음.",
+    "tier": "A",
+    "use": "독넥",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -13,26 +18,17 @@
         "any": [
           {
             "wanted": [
-              { "stat": "fireresist", "min": 20 },
-              { "stat": "lightresist", "min": 20 },
-              { "stat": "coldresist", "min": 20 },
-              { "stat": "poisonresist", "min": 20 }
-            ],
-            "note": "여러 개 붙을수록 좋음."
+              { "stat": "fireresist", "min": 20, "best": 20 },
+              { "stat": "lightresist", "min": 20, "best": 20 },
+              { "stat": "coldresist", "min": 20, "best": 20 },
+              { "stat": "poisonresist", "min": 20, "best": 20 }
+            ]
           },
-          {
-            "wanted": [
-              { "stat": "toblock", "min": 20, "best": 20 },
-              { "stat": "item_fasterblockrate", "min": 30, "best": 30 }
-            ],
-            "note": "여러 개 붙을수록 좋음."
-          },
-          { "wanted": [{ "stat": "maxhp", "min": 40, "best": 40 }], "note": "여러 개 붙을수록 좋음." },
-          { "wanted": [{ "stat": "item_fastergethitrate", "min": 17, "best": 17 }], "note": "여러 개 붙을수록 좋음." },
-          { "wanted": [{ "stat": "item_poisonlengthresist", "min": 75, "best": 75 }], "note": "여러 개 붙을수록 좋음." },
-          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 92 }], "note": "" },
-          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 91 }], "note": "" },
-          { "wanted": [{ "stat": "item_singleskill", "min": 3, "param": 95 }], "note": "" }
+          { "stat": "maxhp", "min": 40, "best": 40 },
+          { "stat": "item_fastergethitrate", "min": 17, "best": 17 },
+          { "stat": "item_poisonlengthresist", "min": 75, "best": 75 },
+          { "stat": "item_singleskill", "min": 3, "param": 91 },
+          { "stat": "item_singleskill", "min": 3, "param": 95 }
         ]
       }
     ]
