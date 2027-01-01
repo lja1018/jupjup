@@ -135,6 +135,6 @@ describe('전부터 결과가 있던 검색어는 그대로', () => {
     expect([...new Set(search('쌍패 모너크').quick.groups.map((g) => g.item.code))]).toEqual(['uit']);
     expect(runewords('쌍패 모너크')).toEqual([]);
     // 조건으로 알아들은 안내도 그대로
-    expect(search('레어 쌍패 모너크').quick.combined).toEqual({ conditions: ['쌍패'] });
+    expect(search('레어 패힛 모너크').quick.combined).toEqual({ conditions: ['패힛'] });
   });
 });

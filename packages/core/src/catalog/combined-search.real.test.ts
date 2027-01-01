@@ -65,7 +65,7 @@ describe('조건 + 아이템 검색', () => {
   });
 
   it('조건 여러 개·등급', () => {
-    expect(shape('4솟 쌍패 모너크')).toEqual(shape('쌍패 모너크'));
+    expect(shape('매직 4솟 쌍패 모너크')).toEqual(shape('매직 쌍패 모너크'));
     expect(shape('패캐 올레 링')).toEqual(shape('링 올레 패캐'));
     for (const r of rulesOf('패캐 올레 링')) expect(r.wanted.map((w) => w.stat)).toEqual(expect.arrayContaining(['item_fastercastrate', 'fireresist', 'poisonresist']));
     expect(new Set(search('매직 4솟 모너크').groups.map((g) => g.quality))).toEqual(new Set(['magic']));
@@ -74,7 +74,7 @@ describe('조건 + 아이템 검색', () => {
   it('알아들었지만 맞는 규칙이 없으면 빈 결과 + 아이템·조건', () => {
     const r = search('6솟 모너크');
     expect([r.groups, r.items.map((i) => i.code), r.combined]).toEqual([[], ['uit'], { conditions: ['6솟'] }]);
-    expect(search('레어 쌍패 모너크').combined).toEqual({ conditions: ['쌍패'] });
+    expect(search('레어 패힛 모너크').combined).toEqual({ conditions: ['패힛'] });
   });
 
   it('조건이나 아이템을 못 알아들으면 그대로 못 찾음 (수치는 범위 밖)', () => {
@@ -94,7 +94,7 @@ describe('조건 + 아이템 검색', () => {
       expect(shape(spaced).length, spaced).toBeGreaterThan(0);
       expect(shape(glued), glued).toEqual(shape(spaced));
     }
-    expect(search('레어쌍패모너크').combined).toEqual({ conditions: ['쌍패'] });
+    expect(search('레어패힛모너크').combined).toEqual({ conditions: ['패힛'] });
   });
 
   it('붙여 쓴 것은 아이템과 조건이 모두 정확할 때만 나눈다', () => {

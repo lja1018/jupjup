@@ -1,0 +1,15 @@
+[
+  {
+    "id": "rare-shield-eth-rep-ac-deflect-2os",
+    "target": { "types": ["shie"], "qualities": ["rare"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_armor_percent", "min": 200, "best": 200 },
+      { "stat": "toblock", "min": 20, "best": 20 },
+      { "stat": "item_fasterblockrate", "min": 30, "best": 30 },
+      { "stat": "item_replenish_durability", "min": 1 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "patch": "3.4.95032"
+  }
+]

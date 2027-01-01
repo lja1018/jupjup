@@ -301,25 +301,6 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "rare-shield-none",
-    "target": {
-      "types": [
-        "shld"
-      ],
-      "qualities": [
-        "rare"
-      ],
-      "excludeTypes": [
-        "ashd",
-        "head",
-        "grim"
-      ]
-    },
-    "note": "레어 일반 방패는 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13",
-    "unused": true
-  },
-  {
     "id": "rare-amazon-javelin-none",
     "target": {
       "types": [
