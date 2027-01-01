@@ -1,5 +1,5 @@
 import { bundledCatalog } from '@jupjup/core/bundled';
-import { appraise, quickAppraise, runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
+import { appraise, expandRules, quickAppraise, runewordAliases, type Rule, type TypeNote } from '@jupjup/core';
 import { describe, expect, it } from 'vitest';
 import { userRules } from '../../core/src/rules/load-rules.test-helper';
 import { comboRules } from './combo-rules.test-helper';
@@ -474,8 +474,27 @@ describe('종류 이름이 베이스 이름과 같은 무기', () => {
 });
 
 describe('extras dedupe', () => {
-  it('레어 뚜껑 질딘 PK: combos made of options already listed alone are dropped', () => {
+  it('레어 뚜껑 질딘 PK: 렙당어레·2소켓은 필수, 선호는 패힛·피', () => {
     const it = itemGroup(screen('레어 뚜껑').groups).items.find((x) => x.title === '질딘 PK')!;
+    expect(it.subtitle).toBe('방상 200 + 렙당어레 + 2소켓 + 내회 + 에테');
+    expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['패힛 10', '피 40']]]);
+  });
+  it('combos made of options already listed alone are dropped', () => {
+    const arLevel = { stat: 'item_tohitpercent_perlevel', min: 1 };
+    const fhr = { stat: 'item_fastergethitrate', min: 10, best: 10 };
+    const sockets = { min: 2 };
+    const rules = expandRules([{
+      id: 'combo-dedupe',
+      target: { types: ['helm'], qualities: ['rare'] },
+      wanted: [{ stat: 'item_armor_percent', min: 200, best: 200 }],
+      tier: 'A',
+      use: '질딘 PK',
+      extras: [
+        { tier: 'A', any: [{ wanted: [arLevel, fhr] }, { wanted: [arLevel], sockets }, { wanted: [arLevel, fhr], sockets }] },
+        { tier: 'A', any: [arLevel, fhr, { sockets }] },
+      ],
+    }]);
+    const it = itemGroup(appraiseScreen(catalog, { query: '레어 뚜껑', rules, notes: [], mode: 'ko' }).groups).items.find((x) => x.title === '질딘 PK')!;
     expect(rowsOf(section(it.detail, 'extras'))).toEqual([['선호', ['렙당어레', '패힛 10', '2소켓']]]);
   });
   it('a combo whose parts are not all listed alone stays (공속 40 + 칼날 방패)', () => {
