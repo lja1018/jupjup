@@ -262,19 +262,6 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "rare-boots-resist-users",
-    "target": {
-      "types": [
-        "boot"
-      ],
-      "qualities": [
-        "rare"
-      ]
-    },
-    "note": "레지 부츠 사용처 — 자벨마: 레이븐링(콜레) 사용해 콜레 비선호, 라레·파레 선호 / 소서: 불사조 사용 시 파레 비선호, 라레·콜레 선호 / 본넥: 딱히 안 따짐, 영혼 사용 시 파레 선호.",
-    "source": "사용자, 2026-12-06"
-  },
-  {
     "id": "rare-amulet-vs-craft",
     "target": {
       "types": [
