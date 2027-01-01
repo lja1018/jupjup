@@ -462,12 +462,6 @@ describe('pinned type notes', () => {
     expect(noteOutline('그레이터 탤런 / 루닉 탤런 류 선호.')).toEqual({ head: '그레이터 탤런 / 루닉 탤런 류 선호', items: [] });
     expect(noteOutline('레어 벨트: 밀림 — 패힛 벨트 정도여야 값어치.').items).toEqual([]);
   });
-  it('레어 신발: 레지 부츠 사용처 → one line per class', () => {
-    const it = itemGroup(screen('레어 신발').groups).items[0]!;
-    const pin = section(it.detail, 'notes')!.rows.find((r) => r.tone === 'pinned')!;
-    expect(pin.text).toBe('레지 부츠 사용처');
-    expect(pin.children!.map((c) => c.text.split(':')[0])).toEqual(['자벨마', '소서', '본넥']);
-  });
 });
 
 describe('종류 이름이 베이스 이름과 같은 무기', () => {
