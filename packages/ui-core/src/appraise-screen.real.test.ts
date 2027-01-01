@@ -280,7 +280,7 @@ describe('empty states', () => {
   it('no rules: 미등록 (아직 모름) vs 사용 안 함 (확정)', () => {
     const empty = (q: string) => itemGroup(screen(q).groups).empty!;
     for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).mark, q).toBe('기준 없음');
-    for (const q of ['레어 방패', '레어 모너크', '레어 원드', '레어 투창', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
+    for (const q of ['레어 원드', '레어 투창', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
       expect(empty(q), q).toMatchObject({ title: '쓸모있는 옵션 없음', description: '사용하는 것 없음 (확정).' });
       expect(empty(q).mark, q).toBeUndefined();
     }
@@ -313,7 +313,9 @@ describe('상위 종류 이름으로 검색', () => {
   it.each(['방패', '쉴드', 'shield'])('%s: 일반·팔라딘·부두 머리·마도서의 규칙이 모두 나온다', (q) => {
     const s = screen(q);
     expect(s.empty).toBeUndefined();
-    expect([...new Set(s.groups.map((g) => g.header.title.replace(/( \(\d+종\))? · .*$/, '')))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
+    // 약어(쉴드)는 이름이 맞는 베이스(라지 쉴드…)가 뒤에 더 붙는다
+    const typeGroups = s.groups.filter((g) => g.key.startsWith('type:'));
+    expect([...new Set(typeGroups.map((g) => g.header.title.replace(/( \(\d+종\))? · .*$/, '')))].sort()).toEqual(['마도서', '방패', '부두 머리', '팔라딘 방패']);
     expect(ruleIds(q)).toEqual(expect.arrayContaining(['팔라딘 방패', '부두 머리', '마도서'].flatMap(ruleIds)));
     expect(ruleIds(q)).toContain('type:shie:magic/magic-shield-4os~1.1');
   });

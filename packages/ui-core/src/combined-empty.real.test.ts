@@ -10,9 +10,9 @@ const screen = (query: string) => appraiseScreen(catalog, { query, rules: userRu
 
 describe('조건 + 아이템 검색 안내', () => {
   it('맞는 규칙이 없으면 아이템과 조건을 알린다', () => {
-    expect(screen('레어 쌍패 모너크')).toMatchObject({
+    expect(screen('레어 패힛 모너크')).toMatchObject({
       groups: [],
-      empty: { title: '조건에 맞는 규칙 없음', description: '레어 모너크 — 등록된 규칙 중 이 조건에 맞는 것이 없습니다: 쌍패' },
+      empty: { title: '조건에 맞는 규칙 없음', description: '레어 모너크 — 등록된 규칙 중 이 조건에 맞는 것이 없습니다: 패힛' },
     });
     // 규칙이 하위 종류(작은·큰·거대)에만 있는 부적도 '미등록' 이라고 하지 않는다
     expect(screen('4솟 부적').empty?.title).toBe('조건에 맞는 규칙 없음');
