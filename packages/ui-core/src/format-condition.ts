@@ -217,6 +217,12 @@ export function createConditionFormatter(catalog: Catalog, tooltip: Tooltip, { p
       : c.min !== undefined ? `${poisonValue(c.stat, c.min)}${AT_LEAST}`
       : c.max !== undefined ? `${c.max}${isPercent(c.stat) ? '%' : ''} 이하` // 리콰: "착용 조건 -20% 이하"
       : '';
+    // 저항 몇 줄: 합계 대신 한 줄의 수치로 "단일레지 30 3줄", 수치 무관이면 "레지 3줄" (사용자 2027-01-01)
+    if (resSum && c.sumStats!.length === 4 && c.sumMinCount) {
+      const each = c.best !== undefined ? c.best / c.sumMinCount : undefined;
+      if (anyValue && top === undefined) return `레지 ${c.sumMinCount}줄`;
+      if (perfect && Number.isInteger(each)) return `단일레지 ${each} ${c.sumMinCount}줄`;
+    }
     // 이름 뒤에 수치를 붙이지 않고 게임의 정식 문구대로: "피해 25 감소"
     const official = (lang: 'ko' | 'en') => tooltip.conditionText({ stat: c.stat, value: officialValue(c, short)! }, lang);
     const phrase = v && !c.sumStats && GAME_PHRASE.has(c.stat) ? t({ ko: official('ko'), en: official('en') }, mode) : undefined;

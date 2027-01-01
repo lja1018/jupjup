@@ -1,14 +1,200 @@
 [
   {
-    "id": "rare-jewel-min14-str9-dex9",
+    "id": "rare-jewel-heaven-fhr7",
+    "target": { "types": ["jewl"], "qualities": ["rare"] },
+    "wanted": [{ "stat": "item_fastergethitrate", "min": 7, "best": 7 }],
+    "tier": "A",
+    "use": "천상 주얼",
+    "note": "캐스터/PVM·PK 범용",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 30, "best": 30 },
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "lightresist", "min": 30, "best": 30 },
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "coldresist", "min": 30, "best": 30 },
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "poisonresist", "min": 30, "best": 30 },
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "fireresist", "min": 40, "best": 40 },
+              { "stat": "strength", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 40, "best": 40 },
+              { "stat": "strength", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 40, "best": 40 },
+              { "stat": "strength", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 40, "best": 40 },
+              { "stat": "strength", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "fireresist", "min": 40, "best": 40 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 40, "best": 40 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 40, "best": 40 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 40, "best": 40 },
+              { "stat": "dexterity", "min": 9, "best": 9 }
+            ]
+          },
+          {
+            "wanted": [
+              { "stat": "fireresist", "min": 10, "best": 10 },
+              { "stat": "lightresist", "min": 10, "best": 10 },
+              { "stat": "coldresist", "min": 10, "best": 10 },
+              { "stat": "poisonresist", "min": 10, "best": 10 },
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "maxhp", "min": 8, "best": 8 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-jewel-heaven-res10-str9-dex9",
     "target": { "types": ["jewl"], "qualities": ["rare"] },
     "wanted": [
-      { "stat": "mindamage", "min": 14 },
+      { "stat": "fireresist", "min": 10, "best": 10 },
+      { "stat": "lightresist", "min": 10, "best": 10 },
+      { "stat": "coldresist", "min": 10, "best": 10 },
+      { "stat": "poisonresist", "min": 10, "best": 10 },
       { "stat": "strength", "min": 9, "best": 9 },
       { "stat": "dexterity", "min": 9, "best": 9 }
     ],
     "tier": "A",
-    "note": "주얼은 으뜸(맥스치)만 취급.",
-    "patch": "3.4.95032"
+    "use": "천상 주얼",
+    "note": "캐스터/PVM·PK 범용",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "fireresist", "min": 40, "best": 40 },
+          { "stat": "lightresist", "min": 40, "best": 40 },
+          { "stat": "coldresist", "min": 40, "best": 40 },
+          { "stat": "poisonresist", "min": 40, "best": 40 },
+          { "stat": "hpregen", "min": 4, "best": 4 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-jewel-battle-ed30-ar60",
+    "target": { "types": ["jewl"], "qualities": ["rare"] },
+    "wanted": [{ "stat": "item_maxdamage_percent", "min": 30, "best": 30 }, { "stat": "tohit", "min": 60, "best": 60 }],
+    "tier": "A",
+    "use": "전투 주얼",
+    "note": "물리/PK용",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "wanted": [{ "stat": "strength", "min": 9, "best": 9 }, { "stat": "dexterity", "min": 9, "best": 9 }] },
+          {
+            "wanted": [
+              { "stat": "strength", "min": 9, "best": 9 },
+              { "stat": "item_req_percent", "max": -15, "best": -15 }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

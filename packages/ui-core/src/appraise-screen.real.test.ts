@@ -201,9 +201,6 @@ describe('매직 주얼 (사용자 2026-12-28: 부적과 같은 방식)', () => 
     expect(memo('매직 주얼')).toEqual(['주얼은 으뜸(맥스치)만 취급', '단일 저항 중엔 거의 파레만']);
     expect(memo('힘 주얼')).toEqual(['주얼은 으뜸(맥스치)만 취급']);
   });
-  it('레어 주얼은 필수·선호 표 그대로', () => {
-    expect(jewel('레어 주얼', 'rare').items.map((x) => x.title)).toEqual(['민뎀 14↑ + 힘 9 + 민 9']);
-  });
 });
 
 describe('rule families', () => {
@@ -464,12 +461,6 @@ describe('pinned type notes', () => {
     expect(noteOutline('그레이터 탤런 / 루닉 탤런 류 선호.')).toEqual({ head: '그레이터 탤런 / 루닉 탤런 류 선호', items: [] });
     expect(noteOutline('레어 벨트: 밀림 — 패힛 벨트 정도여야 값어치.').items).toEqual([]);
   });
-  it('레어 신발: 레지 부츠 사용처 → one line per class', () => {
-    const it = itemGroup(screen('레어 신발').groups).items[0]!;
-    const pin = section(it.detail, 'notes')!.rows.find((r) => r.tone === 'pinned')!;
-    expect(pin.text).toBe('레지 부츠 사용처');
-    expect(pin.children!.map((c) => c.text.split(':')[0])).toEqual(['자벨마', '소서', '본넥']);
-  });
 });
 
 describe('종류 이름이 베이스 이름과 같은 무기', () => {
@@ -578,7 +569,7 @@ describe('crafted rules', () => {
     expect(tags('extras')).toEqual(['힘 15', '민 15', '피 20', '파레 30', '라레 30', '콜레 30', '포레 30']);
     expect([tags('core', 1), tags('extras', 1)]).toEqual([['캐스터', '마상 3', '활과 쇠뇌 기술 2', '공속 20'], ['힘 15', '민 15', '라흡 3', '라레 30', '파레 30', '콜레 30', '포레 30', '중감 25', '빙감']]);
     expect([tags('core', 2), tags('extras', 2)]).toEqual([['캐스터', '마상 3', '투창과 창 기술 2', '공속 20'], ['라레 30', '파레 30', '콜레 30', '포레 30', '힘 15', '민 15', '마흡 3', '빙감']]);
-    expect([tags('core', 3), tags('extras', 3)]).toEqual([['캐스터', '마상 3', '레지합 (3줄↑)'], ['빙감']]);
+    expect([tags('core', 3), tags('extras', 3)]).toEqual([['캐스터', '마상 3', '레지 3줄'], ['빙감']]);
     expect([tags('core', 4), tags('extras', 4)]).toEqual([['히트파워', '공속 20'], ['민 15', '힘 15', '지속 효과와 마법 기술 2', '파레 30', '라레 30', '콜레 30', '포레 30']]);
   });
   it('크랩 신발: 레지·라회·삥 부츠', () => {

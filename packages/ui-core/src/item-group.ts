@@ -1,7 +1,8 @@
 import { groupHits, notesFor, type HitFamily, type QuickGroup } from '@jupjup/core';
 import { nameTone } from './card-style';
+import { COMBO_TYPES, comboCard, comboCompare, comboUses, type ComboUse } from './combo-card';
 import type { DefenseLines } from './defense-lines';
-import { copyName, QUALITY_LABEL, t } from './format';
+import { copyName, QUALITY_LABEL, t, type ConditionLine } from './format';
 import { baseCount, compareCard, emptyCard, noteTexts, uniqueNotes } from './item-card';
 import { ALONE, PAIR_TYPES, pairCard, pairRows, pairsOnly } from './pair-card';
 import type { ItemParts } from './item-parts';
@@ -18,7 +19,7 @@ const withoutMark = <T extends { marked?: unknown }>({ marked: _, ...rest }: T) 
 
 /** 결과 묶음 하나 (아이템 × 등급) */
 export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: DefenseLines, { inSubtypes }: ScreenEmpty) {
-  const { catalog, notes, mode, traderie, quick, fmt } = ctx;
+  const { catalog, rules, notes, mode, traderie, quick, fmt } = ctx;
   const { targetBases, itemImages, isEthereal, uniqueHead, fixedSection, setBonusSections } = parts;
   const { defenseHead } = defenses;
   const groups = createRuleGroups(ctx);
@@ -66,6 +67,8 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
     // 부적·매직 주얼·매직 반지: 접미마다 한 줄씩 늘어놓지 않고 카드 한 장에 모두 (사용자 2026-12-28)
     const pairType = magicOnly || (g.quality === 'magic' && !!itemType && PAIR_TYPES.has(itemType));
     const pairs = pairType && families.length && pairsOnly(sources) ? pairRows(g.hits.map((h) => fmt.ruleConditions(h.rule, listMode, h.check).map((c) => (h.rule.popular ? { ...c, popular: true as const } : c))), listMode) : undefined;
+    // 레어 주얼: 필수 + 조합 표 (사용자 2026-12-31)
+    const combos = g.quality === 'rare' && !!itemType && COMBO_TYPES.has(itemType) && g.hits.length ? comboUses(g.hits.map((h) => ({ rule: h.rule, lines: fmt.ruleConditions(h.rule, listMode, h.check) })), rules, listMode) : undefined;
     if (empty) empty.card = emptyCard(g.unique ? { ...uniqueHead(g.unique), ...withoutMark(defenseHead(g, g.unique)), ethereal: isEthereal(g) } : { images: itemImages(g), ethereal: isEthereal(g), ...withoutMark(defenseHead(g)), names: [{ text: title, copy: copyName(g.item.label, mode), tone: nameTone(g.quality) }], details: [...(tier ? [tier] : []), ...(empty.mark ? [empty.mark] : [])] }, [empty.mark ? '' : empty.title, empty.description ?? ''].filter(Boolean), [...sections.filter((s) => s.role === 'fixed').map(bare).map(({ title: heading, ...s }): Section => (empty.mark ? s : { ...s, title: heading! })), ...sections.filter((s) => s.role === 'setBonus'), ...(empty.sections ?? [])]);
     const pairItem = (rows: NonNullable<typeof pairs>): ResultItem => {
       const shared = pinnedLines(pinned);
@@ -81,6 +84,25 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
         actions: [],
       };
     };
+    const comboTableItem = (u: ComboUse): ResultItem => {
+      const texts = (cs: ConditionLine[], k: 'text' | 'full' | 'name' = 'text') => cs.map((c) => c[k]).join(' + ');
+      return {
+        key: `${g.item.code}:combo:${u.use}`,
+        title: u.use,
+        ...(u.note ? { subtitle: u.note } : {}),
+        accessories: [{ text: `${u.rows.reduce((n, r) => n + r.options.length, 0)}종`, full: '필수 옵션 조합 수', tone: 'muted' }],
+        detail: [
+          { role: 'use', title: '용도', rows: [{ text: u.use }, ...(u.note ? [{ text: u.note }] : [])] },
+          { role: 'core', rows: u.rows.map((r) => ({ text: texts(r.head), tags: r.options.map((o) => ({ text: texts(o), full: texts(o, 'full'), copy: texts(o, 'name'), tone: 'slot.all' as const })) })) },
+          ...(pinned.length ? [{ role: 'notes' as const, title: '참고', rows: pinned }] : []),
+        ],
+        card: comboCard(u, itemImages(g), nameTone(g.quality), copyName(g.item.label, mode), pinnedLines(pinned), listMode),
+        actions: [{ id: 'copy', label: '핵심 옵션 복사', payload: u.rows.flatMap((r) => r.options.map((o) => texts([...r.head, ...o]))).join(' / ') }],
+      };
+    };
+    const compare = combos
+      ? combos.length > 1 && { count: `${combos.length}가지`, card: comboCompare(combos, compareTitle, nameTone(g.quality), listMode) }
+      : families.length > 1 && !pairs && { count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), listMode, defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) };
     return {
       // 같은 베이스가 유니크 이름과 베이스로 함께 나올 수 있어(샤코) 세트·유니크는 그 아이템까지 적는다
       key: [g.item.kind, g.item.code, g.quality, ...(g.unique ? [g.unique.key] : [])].join(':'),
@@ -90,8 +112,8 @@ export function createItemGroup(ctx: ScreenContext, parts: ItemParts, defenses: 
         title: [`${t(g.item.label, listMode)}${bases ? ` ${baseCount(bases)}` : ''}`, ...(magicOnly ? [] : [t(QUALITY_LABEL[g.quality]!, listMode)])].join(' · '),
         ...(tier ? { subtitle: tier } : {}),
       },
-      items: pairs ? [pairItem(pairs)] : families.map((x) => x.item),
-      ...(families.length > 1 && !pairs ? { compare: { title: '전체 비교', count: `${sources.length}가지`, card: compareCard(sources, compareTitle, g.quality === 'magic', nameTone(g.quality), listMode, defenseHead(g, g.unique, g.hits.map((h) => h.rule), true).defense) } } : {}),
+      items: combos ? combos.map(comboTableItem) : pairs ? [pairItem(pairs)] : families.map((x) => x.item),
+      ...(compare ? { compare: { title: '전체 비교', ...compare } } : {}),
       sections,
       ...(empty ? { empty } : {}),
       actions: g.unique ? traderieActions(g.unique, traderie, mode) : [],

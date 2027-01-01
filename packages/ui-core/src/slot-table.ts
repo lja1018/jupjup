@@ -8,7 +8,8 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
  * 감정 카드의 필수·선호 표 (사용자 2026-12-28): 열 = 필수 / 선호, 줄 = 옵션이 붙는 자리.
  * 표기 규칙은 이 파일 한 곳에만 둔다:
  * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '최대 3개' 는 그 자리에 붙는 수 (스태프 모드, 레어·크래프트의 접두·접미)
- * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / "
+ * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / ". 접두·접미에서 적힌 것이 3개를 넘어 모두 붙을 수 없으면 " / " 도 없이 (레어 극딮 장갑, 사용자 2027-01-01)
+ * - 필수가 '이 계열 2 또는 저 계열 2' 면 계열을 한 줄에 하나씩 (레어 장갑, 사용자 2027-01-01)
  * - 네 저항이 같은 수치로 모두 있으면 "단일레지 30" 하나로 (joinChoices()). 셋만 있거나 수치가 다르면 그대로
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
  * - 순위가 있는 선호(규칙의 ranked)는 같은 칸 안에서 순위끼리 묶고 사이를 띄운다. 순위 글자·기호·색은 쓰지 않는다
@@ -150,7 +151,7 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
   const extras = joinChoices(each, mode);
   const magic = quality === 'magic';
   const affixCount = magic ? ONE : quality === 'rare' || quality === 'crafted' ? MANY : undefined;
-  interface Item { cell: SlotCell; color?: string; rank?: number }
+  interface Item { cell: SlotCell; color?: string; rank?: number; line?: true }
   const rows: { label: string; count?: string; required: Item[]; preferred: Item[]; stacked?: true }[] = [];
   /** 그 자리에 몇 개까지 붙는지: 스태프 모드는 등급과 상관없이 3개까지 (안 붙을 수도 있다) */
   const capacityOf = (label: string) => (label === SLOT_LABEL.staff ? MANY : label === SLOT_LABEL.prefix || label === SLOT_LABEL.suffix ? affixCount : undefined);
@@ -169,8 +170,9 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
   for (const c of core) {
     const row = rowAt(rowLabel(c));
     // 매직의 접두·접미는 '1개' 줄이라 "A 또는 B" 를 나란히 쓴다
-    const each = row.count === ONE && c.alts ? c.alts : [c];
-    row.required.push(...each.map(item));
+    const skills = row.count !== ONE && !!c.alts?.every((x) => x.conditions?.length === 1 && x.conditions[0]!.stat === 'item_addskill_tab');
+    const each = (row.count === ONE || skills) && c.alts ? c.alts : [c];
+    row.required.push(...each.map((x) => ({ ...item(x), ...(skills ? { line: true as const } : {}) })));
   }
 
   if (combos.length) rowAt(COMBO_ROW, ONE).required.push(...combos.map((x) => ({ cell: groupLine(x, 'required', mode) })));
@@ -183,8 +185,9 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
       const labels = [...new Set(extras.map((g) => rowLabel(g[0]!)))].sort((a, b) => rankOf(a) - rankOf(b));
       const label = labels.join('·');
       const row = rowAt(label, capacityOf(label) ?? ONE);
-      // 이미 필수인 옵션이 있거나 셋 이하라 모두 필수로 읽힐 수 있으면 " / " 로
-      if (row.count === MANY && (row.required.length || extras.length <= 3)) row.required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text: popularFirst.flat().map((c) => cellText(c, mode)).join(EITHER) } });
+      // 이미 필수인 옵션이 있거나 셋 이하라 모두 필수로 읽힐 수 있으면 " / " 로. 접두·접미에서 3개를 넘으면 간격으로만
+      const over = label !== SLOT_LABEL.staff && row.required.length + extras.length > 3;
+      if (row.count === MANY && !over && (row.required.length || extras.length <= 3)) row.required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text: popularFirst.flat().map((c) => cellText(c, mode)).join(EITHER) } });
       else row.required.push(...popularFirst.map(([c]) => item(c!)));
     }
   } else {
@@ -216,15 +219,16 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
     .map(({ r }) => ({ label: r.label, ...(r.count ? { count: r.count } : {}), required: linesOf(r.required), preferred: linesOf(r.preferred) }));
 }
 
-/** 칸 안의 줄 나누기: 색이 바뀌는 옵션은 같은 색끼리, 함께 있어야 하는 묶음과 접사 이름이 있는 옵션은 하나에 한 줄, 나머지는 이어서 */
-function linesOf(items: { cell: SlotCell; color?: string; rank?: number }[]): SlotLine[] {
+/** 칸 안의 줄 나누기: 색이 바뀌는 옵션은 같은 색끼리, 함께 있어야 하는 묶음·접사 이름이 있는 옵션·line 은 하나에 한 줄, 나머지는 이어서 */
+function linesOf(items: { cell: SlotCell; color?: string; rank?: number; line?: true }[]): SlotLine[] {
   if (!items.length) return [];
   const ranks = [...new Set(items.map((x) => x.rank))].sort((a, b) => (a ?? Infinity) - (b ?? Infinity));
   if (ranks.length > 1) return ranks.flatMap((rank, i) => linesOf(items.filter((x) => x.rank === rank)).map((l, j) => (i && !j ? { ...l, apart: true as const } : l)));
   const colors = [...new Set(items.map((x) => x.color))];
   if (colors.some((x) => x)) return colors.map((color) => ({ ...(color ? { color: COLOR_LABEL[color] ?? color, ...(ITEM_COLOR[color] ? { swatch: ITEM_COLOR[color] } : {}) } : {}), cells: items.filter((x) => x.color === color).map((x) => (color ? { ...x.cell, text: withoutColorNote(x.cell.text) } : x.cell)) }));
   const cells = items.map((x) => x.cell);
-  const alone = (c: SlotCell) => c.text.includes(TOGETHER) || (!!c.affix && cells.length <= STACK_MAX);
+  const own = new Set(items.filter((x) => x.line).map((x) => x.cell));
+  const alone = (c: SlotCell) => own.has(c) || c.text.includes(TOGETHER) || (!!c.affix && cells.length <= STACK_MAX);
   return cells.reduce<SlotLine[]>((out, c) => {
     const last = out.at(-1);
     if (last && !alone(c) && !alone(last.cells[0]!)) last.cells.push(c);
