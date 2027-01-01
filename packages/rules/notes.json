@@ -275,19 +275,6 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "rare-belt-vs-craft",
-    "target": {
-      "types": [
-        "belt"
-      ],
-      "qualities": [
-        "rare"
-      ]
-    },
-    "note": "레어 벨트: 크래프트 캐스터/상악 벨트에 밀림 — 패힛 벨트(패힛 24·힘 30·피 60·레지 2줄) 정도여야 값어치.",
-    "source": "사용자, 2026-12-06"
-  },
-  {
     "id": "rare-shield-none",
     "target": {
       "types": [

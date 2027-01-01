@@ -1,30 +1,20 @@
 [
   {
-    "id": "rare-belt-fhr24-str30-life60-res2",
+    "id": "rare-belt-fhr24-res3",
     "target": { "types": ["belt"], "qualities": ["rare"] },
     "wanted": [
       { "stat": "item_fastergethitrate", "min": 24, "best": 24 },
-      { "stat": "strength", "min": 30, "best": 30 },
-      { "stat": "maxhp", "min": 60, "best": 60 },
       {
         "stat": "fireresist",
         "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
-        "sumMinCount": 2,
-        "min": 1
+        "sumMinCount": 3,
+        "min": 90,
+        "best": 90
       }
     ],
     "tier": "A",
     "use": "패힛 벨트",
-    "note": "레지 2줄: 붙기만 하면 인정. +@ 는 일반적인 다른 레어 벨트와 비슷.",
-    "patch": "3.4.95032"
-  },
-  {
-    "id": "rare-belt-gold-gf",
-    "target": { "types": ["belt"], "qualities": ["rare"] },
-    "wanted": [{ "stat": "item_goldbonus", "min": 80, "best": 80 }],
-    "tier": "B",
-    "use": "삥 벨트",
-    "note": "삥은 80 에 가까울수록 좋음. 패힛은 의미 없음(훨윈드는 패힛 영향 없음). 골드랩이 강력해 잘 안 쓰임.",
+    "note": "크래프트 캐스터/상악 벨트에 밀림.",
     "patch": "3.4.95032",
     "extras": [
       {
@@ -32,19 +22,61 @@
         "any": [
           { "stat": "strength", "min": 30, "best": 30 },
           { "stat": "maxhp", "min": 60, "best": 60 },
-          {
-            "wanted": [
-              {
-                "stat": "lightresist",
-                "sumStats": ["lightresist", "coldresist", "poisonresist"],
-                "min": 1,
-                "best": 110
-              }
-            ],
-            "note": "삥은 80 에 가까울수록 좋음. 화염 제외 레지 — 왜성이 파레 담당, 많을수록 좋음. 패힛은 의미 없음(훨윈드는 패힛 영향 없음). 골드랩이 강력해 잘 안 쓰임."
-          }
+          { "stat": "item_poisonlengthresist", "min": 25, "best": 25 }
         ]
       }
     ]
+  },
+  {
+    "id": "rare-belt-res3-str30-life60-plr25",
+    "target": { "types": ["belt"], "qualities": ["rare"] },
+    "wanted": [
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "sumMinCount": 3,
+        "min": 90,
+        "best": 90
+      },
+      { "stat": "strength", "min": 30, "best": 30 },
+      { "stat": "maxhp", "min": 60, "best": 60 },
+      { "stat": "item_poisonlengthresist", "min": 25, "best": 25 }
+    ],
+    "tier": "A",
+    "use": "레지 벨트",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "rare-belt-gold-gf",
+    "target": { "types": ["belt"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_goldbonus", "min": 80, "best": 80 },
+      { "stat": "strength", "min": 30, "best": 30 },
+      { "stat": "maxhp", "min": 60, "best": 60 },
+      {
+        "stat": "fireresist",
+        "sumStats": ["fireresist", "lightresist", "coldresist", "poisonresist"],
+        "sumMinCount": 3,
+        "min": 90,
+        "best": 90
+      }
+    ],
+    "tier": "A",
+    "use": "삥 벨트",
+    "note": "파레는 왜성이 담당. 패힛은 의미 없음 (훨윈드는 패힛 영향 없음). 골드랩에 밀려 잘 안 쓰임.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "rare-belt-eth-ed200-repair-str30-life60",
+    "target": { "types": ["belt"], "qualities": ["rare"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_armor_percent", "min": 200, "best": 200 },
+      { "stat": "item_replenish_durability", "min": 1 },
+      { "stat": "strength", "min": 30, "best": 30 },
+      { "stat": "maxhp", "min": 60, "best": 60 }
+    ],
+    "tier": "A",
+    "use": "극딮 벨트",
+    "patch": "3.4.95032"
   }
 ]
