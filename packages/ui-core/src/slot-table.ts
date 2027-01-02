@@ -9,6 +9,7 @@ import type { Card, CardBlock, CardLine, CardTone, SlotCell, SlotLine, CardSlot 
  * 표기 규칙은 이 파일 한 곳에만 둔다:
  * - 옵션 사이는 기호 없이 간격으로만. 필수는 모두, 선호는 하나만 있어도 좋다. '1개' 라고 적힌 줄은 적힌 것 중 하나, '최대 3개' 는 그 자리에 붙는 수 (스태프 모드, 레어·크래프트의 접두·접미)
  * - 함께 있어야 하는 옵션만 " · " 로 잇는다. '1개' 가 아닌 필수 줄에서 하나면 되는 것만 " / ". 접두·접미에서 적힌 것이 3개를 넘어 모두 붙을 수 없으면 " / " 도 없이 (레어 극딮 장갑, 사용자 2027-01-01)
+ * - 하나면 되는 묶음이 모두 접두(또는 모두 접미)면 '조합' 줄로 빼지 않고 그 자리 줄에: "풀스옵 · 증뎀 300 / 증뎀 450" (레어 자벨린, 사용자 2027-01-02)
  * - 필수가 '이 계열 2 또는 저 계열 2' 면 계열을 한 줄에 하나씩 (레어 장갑, 사용자 2027-01-01)
  * - 네 저항이 같은 수치로 모두 있으면 "단일레지 30" 하나로 (joinChoices()). 셋만 있거나 수치가 다르면 그대로
  * - 기술은 짧게 ("독과 뼈 3"), 선호 스킬은 수치 없이 이름만
@@ -180,7 +181,12 @@ export function slotTable({ core, extras: each, rooted, combos = [] }: SlotSourc
   const popularFirst = [...extras.filter((g) => g.some((c) => c.popular)), ...extras.filter((g) => !g.some((c) => c.popular))];
   if (!rooted && extras.length) {
     // 이 중 하나는 있어야 한다
-    if (extras.some((g) => g.length > 1)) rowAt(COMBO_ROW, ONE).required.push(...popularFirst.map((x) => ({ cell: groupLine(x, 'required', mode) })));
+    const places = [...new Set(extras.flat().map(rowLabel))];
+    const grouped = extras.some((g) => g.length > 1);
+    if (grouped && places.length === 1 && capacityOf(places[0]!) === MANY) {
+      const text = popularFirst.map((g) => groupLine(g, 'required', mode).text).join(EITHER);
+      rowAt(places[0]!).required.push({ cell: { ...groupLine(popularFirst.flat(), 'required', mode), text } });
+    } else if (grouped) rowAt(COMBO_ROW, ONE).required.push(...popularFirst.map((x) => ({ cell: groupLine(x, 'required', mode) })));
     else {
       const labels = [...new Set(extras.map((g) => rowLabel(g[0]!)))].sort((a, b) => rankOf(a) - rankOf(b));
       const label = labels.join('·');
