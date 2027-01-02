@@ -74,7 +74,9 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
   });
 
   it('이 중 하나면 되는 스태프·오토도 1개 줄, 개수를 못 적는 줄에서만 " / "', () => {
-    expect(slotRow(card('레어 오브', '냉기'), '접두·오토 1개')).toEqual(['마나   피']);
+    // 마나·피 중 하나가 꼭 있어야 하는 규칙은 지금 없어서 여기서 만든다
+    const pool: Rule = { id: 'pool', target: { types: ['orb'], qualities: ['rare'] }, wanted: [{ stat: 'item_addclassskills', min: 2, param: 1, best: 2 }], tier: 'A', extrasOnly: true, extras: [{ tier: 'A', any: [{ stat: 'maxmana', min: 1 }, { stat: 'maxhp', min: 1 }] }] };
+    expect(slotRow(groupsOf('레어 오브', 'ko', [pool])[0]!.items[0]!.card!, '접두·오토 1개')).toEqual(['마나   피']);
     // 직업 기술·부분 기술 중 하나인 레어 규칙은 지금 없어서 여기서 만든다
     const either = [{ stat: 'item_addclassskills', min: 2, param: 5, best: 2 }, { stat: 'item_addskill_tab', min: 2, param: 17, best: 2 }].map((skill, i): Rule => ({
       id: `either-${i}`, target: { types: ['pelt'], qualities: ['rare'] }, wanted: [skill, { stat: 'item_singleskill', min: 3, param: 245 }], tier: 'A', extras: [{ tier: 'A', any: [{ sockets: { min: 2 } }] }],

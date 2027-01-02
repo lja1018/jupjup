@@ -1,4 +1,4 @@
-import { conditionKey, extraRank, officialStatLabel, SHORT_COMBOS, statElement, statLabel, type Catalog, type DisplayMode, type Element, type HitFamily, type ModCondition, type Rule, type RuleCheck } from '@jupjup/core';
+import { conditionKey, extraRank, flattenStats, officialStatLabel, possibleAffixes, SHORT_COMBOS, statElement, statLabel, type Catalog, type DisplayMode, type Element, type HitFamily, type ModCondition, type Rule, type RuleCheck } from '@jupjup/core';
 import { isStricter, SLOT_ORDER, type ConditionLine, type ConditionSlot } from './condition-line';
 import type { ConditionFormatter } from './format-condition';
 import { copyName, CRAFT_LABEL, QUALITY_LABEL, range, t } from './labels';
@@ -255,8 +255,24 @@ export function createRuleLines(catalog: Catalog, tooltip: Tooltip, conditions: 
       if (owners.length === all.length || ofs.has('')) notes.push({ text: n });
       else for (const o of ofs) notes.push({ text: n, ...(o ? { of: o } : {}) });
     }
+    for (const e of compact) autoShare(e, compact, f);
     const split = f.root && splitByAffix(f.root.rule, mode, f.root.check);
     return { core, ...(split ? { split } : {}), extras: compact, notes };
+  }
+
+  /**
+   * 같은 선호 옵션을 최대치만 달리 두 번 적은 규칙(레어 오브의 마나 90 / 60): 접두에도 오토에도 붙는 옵션을 자리마다 최대 수치로 적은 것이라,
+   * 낮은 쪽이 오토의 최대치면 오토 줄에 쓴다 (사용자 2027-01-02)
+   */
+  function autoShare(extra: ConditionLine[], all: ConditionLine[][], f: HitFamily): void {
+    const only = (e: ConditionLine[]) => (e.length === 1 && e[0]!.conditions?.length === 1 ? e[0]!.conditions[0]! : undefined);
+    const c = only(extra);
+    const best = c?.best;
+    if (!c || best === undefined || !all.some((e) => only(e)?.stat === c.stat && only(e)?.param === c.param && (only(e)?.best ?? 0) > best)) return;
+    const { types = [], qualities = [] } = (f.root ?? f.variants[0]!).rule.target;
+    const autos = types.flatMap((typeCode) => qualities.flatMap((quality) => (quality === 'runeword' ? [] : possibleAffixes(catalog, { typeCode, quality }).autoMods)));
+    const top = Math.max(...flattenStats(autos.flatMap((a) => a.mods)).filter((s) => s.stat === c.stat).map((s) => s.max));
+    if (top === best) extra[0] = { ...extra[0]!, slots: ['auto'] };
   }
 
   return { ruleConditions, ruleHow, familyLines };

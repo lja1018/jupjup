@@ -1,5 +1,5 @@
-import { expandRules } from '../rules/expand';
-import type { Rule } from '../rules/rule';
+import { expandRules, originId } from '../rules/expand';
+import type { ModCondition, Rule } from '../rules/rule';
 import type { Catalog } from './catalog';
 import { possibleAffixes, type PossibleAffixesResult, type PossibleAffixQuery } from './possible';
 import { checkRuleWith, conditionSources, effectiveConditions, targetMiss, type RuleCheck } from './satisfy';
@@ -66,7 +66,8 @@ function appraiseUncached(catalog: Catalog, rules: Rule[], query: AppraiseQuery)
   const applied: AppraisedRule[] = [];
   for (const rule of expandRules(rules)) {
     if (!ruleApplies(catalog, rule, possible.types, query.quality, query)) continue;
-    applied.push({ rule, check: checkRuleWith(catalog, possible, rule, query) });
+    const check = checkRuleWith(catalog, possible, rule, query);
+    applied.push({ rule, check: check.conflict ? (spareStaffPick(catalog, possible, rule, query) ?? check) : check });
   }
   // 값어치 있는 접사·스킬은 전체 옵션 화면만 쓴다 — 판정 시간의 절반이라 처음 읽을 때 계산 (규칙 순서는 정렬 전 그대로)
   const ok = applied.filter((a) => a.check.ok);
@@ -85,6 +86,26 @@ function appraiseUncached(catalog: Catalog, rules: Rule[], query: AppraiseQuery)
       return getValuable().skills;
     },
   };
+}
+
+/**
+ * 필수 스킬만으로 스태프 모드 자리(3개)가 찬 규칙의 선호 스킬: 필수와 한 아이템에 같이 붙지는 않지만, 사용자가 선호로 적은 것이라 숨기지 않고 보여 준다 (레어 오브, 사용자 2027-01-02).
+ * 선호 스킬 하나를 뺀 나머지가 성립할 때만. 해당하지 않으면 undefined
+ */
+function spareStaffPick(catalog: Catalog, possible: PossibleAffixesResult, rule: Rule, query: AppraiseQuery): RuleCheck | undefined {
+  const staff = possible.staffMods;
+  const pick = rule.wanted.at(-1);
+  if (!staff || !pick || originId(rule.id) === rule.id) return undefined;
+  const onlyStaff = (c: ModCondition) => {
+    const sources = conditionSources(possible, c);
+    return sources.length > 0 && sources.every((s) => s.kind === 'staffMod');
+  };
+  const rest = rule.wanted.slice(0, -1);
+  if (!onlyStaff(pick) || rest.filter(onlyStaff).length !== staff.maxCount) return undefined;
+  const check = checkRuleWith(catalog, possible, { ...rule, wanted: rest }, query);
+  if (!check.ok || !check.assignment) return undefined;
+  // 출처 순서 = 조건 순서, 소켓은 맨 뒤
+  return { ...check, assignment: [...check.assignment.slice(0, rest.length), conditionSources(possible, pick)[0]!, ...check.assignment.slice(rest.length)] };
 }
 
 /** 성립하는 규칙의 조건을 채울 수 있는 접사 id·스태프 모드 스킬 id → 관련 규칙 id */
