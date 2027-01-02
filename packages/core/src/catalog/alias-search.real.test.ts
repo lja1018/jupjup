@@ -34,11 +34,11 @@ describe('줄임말 검색', () => {
     expect(found('강타 장갑')).toEqual(found('강타장'));
     expect(found('마나 부츠')).toEqual(['신발/crafted: 마쟁 신발 · 마나 신발']);
     expect(found('삥 목걸이')).toEqual(found('삥 아뮬'));
-    expect(found('상악 클러')).toEqual(['클로/magic: 상악']);
+    expect(found('상악 클러')).toEqual(['클로/magic: 상악', '클로/rare: 상악']);
   });
 
   it('이름 앞부분·단어 순서가 달라도 찾는다', () => {
-    expect(found('상악')).toEqual(['클로/magic: 상악', '허리띠/crafted: 상악 벨트']);
+    expect(found('상악')).toEqual(['클로/magic: 상악', '클로/rare: 상악', '허리띠/crafted: 상악 벨트']);
     expect(found('네크 광패아뮬')).toEqual(['목걸이/crafted: 광패아뮬 · 네크']);
     expect(found('드라마')).toEqual(['클로/normal: 드라마 클러']);
     // 초성이 베이스 약어 '스웹벨트'(스파이더웹 새시)와 같아도 규칙 이름 초성이 먼저
