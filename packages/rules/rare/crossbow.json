@@ -1,80 +1,32 @@
 [
   {
-    "id": "rare-crossbow-ed350-amp",
+    "id": "rare-crossbow-ed450",
     "target": { "types": ["xbow"], "qualities": ["rare"] },
     "wanted": [
-      { "stat": "item_maxdamage_percent", "min": 350 },
-      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }
-    ],
-    "tier": "A",
-    "note": "핵심 = 증뎀 350 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음.",
-    "patch": "3.4.95032",
-    "extras": [
-      { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }, { "sockets": { "min": 2 } }] }
-    ]
-  },
-  {
-    "id": "rare-crossbow-ed350-ias20-2os",
-    "target": { "types": ["xbow"], "qualities": ["rare"] },
-    "wanted": [
-      { "stat": "item_maxdamage_percent", "min": 350 },
+      { "stat": "item_maxdamage_percent", "min": 450, "best": 450 },
+      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
-    "note": "핵심은 앰플이지만, 없어도 나머지 옵션이 완벽하면 수요 있음.",
-    "patch": "3.4.95032",
-    "extras": [
-      {
-        "tier": "S",
-        "any": [
-          {
-            "wanted": [{ "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }],
-            "note": "핵심은 앰플이지만, 없어도 나머지 옵션이 완벽하면 수요 있음."
-          }
-        ]
-      }
-    ]
+    "use": "극증",
+    "note": "앰플이 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032"
   },
   {
-    "id": "rare-crossbow-fools-ed250-amp",
+    "id": "rare-crossbow-fools-ed300",
     "target": { "types": ["xbow"], "qualities": ["rare"] },
     "wanted": [
       { "stat": "item_maxdamage_perlevel", "min": 1 },
       { "stat": "item_tohit_perlevel", "min": 1 },
-      { "stat": "item_maxdamage_percent", "min": 250 },
-      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }
-    ],
-    "tier": "A",
-    "note": "핵심 = 풀스옵 + 증뎀 250 + 앰플, 앰플 없어도 다른 옵션이 완벽하면 수요 있음.",
-    "patch": "3.4.95032",
-    "extras": [
-      { "tier": "S", "any": [{ "stat": "item_fasterattackrate", "min": 20, "best": 20 }, { "sockets": { "min": 2 } }] }
-    ]
-  },
-  {
-    "id": "rare-crossbow-fools-ed250-ias20-2os",
-    "target": { "types": ["xbow"], "qualities": ["rare"] },
-    "wanted": [
-      { "stat": "item_maxdamage_perlevel", "min": 1 },
-      { "stat": "item_tohit_perlevel", "min": 1 },
-      { "stat": "item_maxdamage_percent", "min": 250 },
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
+      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 },
       { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
     ],
     "sockets": { "min": 2 },
     "tier": "A",
-    "note": "핵심은 앰플이지만, 없어도 나머지 옵션이 완벽하면 수요 있음.",
-    "patch": "3.4.95032",
-    "extras": [
-      {
-        "tier": "S",
-        "any": [
-          {
-            "wanted": [{ "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 }],
-            "note": "핵심은 앰플이지만, 없어도 나머지 옵션이 완벽하면 수요 있음."
-          }
-        ]
-      }
-    ]
+    "use": "풀스",
+    "note": "앰플이 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032"
   }
 ]

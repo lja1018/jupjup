@@ -1,0 +1,34 @@
+[
+  {
+    "id": "rare-amazon-bow-ed450",
+    "target": { "types": ["abow"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_maxdamage_percent", "min": 450, "best": 450 },
+      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "극증",
+    "note": "앰플이 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032"
+  },
+  {
+    "id": "rare-amazon-bow-fools-ed300",
+    "target": { "types": ["abow"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addskill_tab", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_maxdamage_percent", "min": 300, "best": 300 },
+      { "stat": "item_skillonhit", "min": 1, "param": 66, "best": 1 },
+      { "stat": "item_fasterattackrate", "min": 20, "best": 20 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "풀스",
+    "note": "앰플이 없어도 다른 옵션이 완벽하면 수요 있음.",
+    "patch": "3.4.95032"
+  }
+]

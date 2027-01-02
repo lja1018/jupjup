@@ -398,8 +398,10 @@ describe('상위 종류 이름으로 검색', () => {
       expect(all, q).toEqual(expect.arrayContaining(subs.flatMap(ids)));
       expect(new Set(all).size, q).toBe(all.length);
     }
-    // 레어는 아마존 활에도 같은 규칙뿐이라 한 묶음
-    expect(titles('레어 활')).toEqual(['활 · 레어']);
+    // 레어 아마존 창은 일반 창과 같은 규칙뿐이라 따로 묶지 않고, 아마존 활은 활 스킬이 필수라 따로 묶는다
+    expect(ids('레어 아마존 창').length).toBeGreaterThan(0);
+    expect(titles('레어 창')).not.toContain('아마존 창 · 레어');
+    expect(titles('레어 활')).toEqual(['활 · 레어', '아마존 활 · 레어']);
   });
   it('빈 하위 종류 묶음은 나오지 않고, 어디에도 없으면 안내 하나만', () => {
     expect(titles('크래프트 투구')).toEqual(['투구 (1종) · 크래프트']);
