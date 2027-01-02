@@ -48,9 +48,4 @@ describe('레어 클러 (사용자 2027-01-02)', () => {
     for (const q of ['레어 클러', '레어 그레이터 탤런', '레어 루닉 탤런']) expect(titles(q), q).toEqual(['PK', '극트랩씬 · 사냥 극뎀', '버프 클러', '상악']);
     expect(titles('레어 수웨이야')).toEqual(['버프 클러']);
   });
-  it('퀵 로로는 클러에 나오지 않고 다른 근접 무기에는 그대로', () => {
-    for (const q of ['레어 클러', '레어 페럴 클러', '레어 카타르']) expect(titles(q), q).not.toContain('퀵 로로');
-    expect(titles('퀵 로로')).toEqual(['퀵 로로']);
-    expect(titles('레어 버서커 액스')).toContain('퀵 로로');
-  });
 });

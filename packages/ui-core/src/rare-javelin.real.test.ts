@@ -26,14 +26,6 @@ describe('레어 자벨린 (사용자 2027-01-02)', () => {
   it('매직 카드 다음에 나온다', () => {
     expect(groups('자벨린').map((g) => g.key)).toEqual(['type:ajav:magic', 'type:ajav:rare']);
   });
-  it('같은 표시: 레어 퀵 로로의 증뎀·풀스옵도 접두 줄에', () => {
-    const lolo = groups('퀵 로로').find((g) => g.key.endsWith(':rare'))!.items[0]!;
-    expect(slotTexts(lolo.card!)).toEqual([
-      ['접두 최대 3개', '2소켓', '증뎀 450↑ / 풀스옵 · 증뎀 300'],
-      ['접미 최대 3개', '공속 40   내회'],
-      ['기타', '에테'],
-    ]);
-  });
   it('모든 조합이 실제로 붙는다', () => {
     expect(validateRules(catalog, userRules.filter((r) => r.id.startsWith('rare-amazon-javelin')))).toEqual([]);
   });

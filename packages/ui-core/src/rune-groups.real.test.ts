@@ -45,7 +45,7 @@ describe('룬으로 찾은 감정 화면', () => {
   it('ber: 룬이 먼저, 전에 나오던 베이스 결과는 그 뒤에 그대로', () => {
     const { groups } = screen('ber');
     expect(groups.slice(0, 2).map((g) => g.key)).toEqual(['runes', 'rune-runewords']);
-    expect(groups.slice(2)).toHaveLength(12);
+    expect(groups.slice(2)).toHaveLength(11);
     expect(groups[2]!.header.title).toBe('플랑베르쥬 · 매직');
   });
 

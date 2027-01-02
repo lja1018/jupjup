@@ -111,8 +111,8 @@ describe('필수·선호 표 (사용자 2026-12-28)', () => {
   });
 
   it('한 접사의 짝(증어레)은 한 이름으로, 접두 둘을 더한 레어 무기는 합치지 않는다', () => {
-    const items = groupsOf('증어레').flatMap((g) => g.items);
-    expect(slotRow(items.find((x) => x.key === 'rare-melee-2h-ias40~1.2')!.card!, '접두 최대 3개')).toEqual(['증뎀 450   어레 250']);
+    const two: Rule = { id: 'ed-ar', target: { types: ['mele'], qualities: ['rare'], twoHanded: true }, wanted: [{ stat: 'item_maxdamage_percent', min: 450, best: 450 }, { stat: 'tohit', min: 250, best: 250 }], tier: 'A' };
+    expect(slotRow(groupsOf('레어 근접 무기', 'ko', [two])[0]!.items[0]!.card!, '접두 최대 3개')).toEqual(['증뎀 450   어레 250']);
     expect(slotRow(card('매직 팔라딘 방패', '증어레 65/121'), '오토')).toEqual(['증어레 65/121']);
   });
 

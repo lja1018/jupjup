@@ -509,10 +509,10 @@ describe('normal socket/defense rules', () => {
   });
 });
 
-describe('rare two-handed melee (user 2026-12-11)', () => {
+describe('rare two-handed melee (user 2026-12-11, 풀스·극증 2027-01-03)', () => {
   const ids = userRules.filter((r) => r.id.startsWith('rare-melee-2h-')).map((r) => r.id);
   it('every expanded combo is satisfiable on an elite two-hander and excluded on a one-hander', () => {
-    expect(ids.length).toBe(2 + 2 + 2);
+    expect(ids.length).toBe(2);
     for (const id of ids) {
       // 글로리어스 액스(7gi, 엘리트 양손 도끼) 가능 / 버서커 액스(7wa, 한손) 제외
       expect(checkRule(catalog, byId(id), { baseCode: '7gi', quality: 'rare' }).ok, id).toBe(true);
@@ -520,6 +520,6 @@ describe('rare two-handed melee (user 2026-12-11)', () => {
     }
   });
   it('upgradeable lower tiers count too (normal two-hander)', () => {
-    expect(checkRule(catalog, byId('rare-melee-2h-ias40~1.1'), { baseCode: 'gix', quality: 'rare' }).ok).toBe(true);
+    for (const id of ids) expect(checkRule(catalog, byId(id), { baseCode: 'gix', quality: 'rare' }).ok, id).toBe(true);
   });
 });
