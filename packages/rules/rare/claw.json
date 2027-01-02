@@ -1,0 +1,127 @@
+[
+  {
+    "id": "rare-claw-ass2-mb-ias40",
+    "target": { "types": ["h2h2"], "qualities": ["rare"], "bases": ["9tw", "7tw"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 273 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "PK",
+    "note": "- 그레이터 탤런이 스탯 요구치가 낮아 더 선호.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_singleskill", "min": 1, "param": 269 },
+          { "stat": "item_singleskill", "min": 1, "param": 275 },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 1, "param": 267 },
+          { "stat": "item_singleskill", "min": 1, "param": 278 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 },
+          { "stat": "item_singleskill", "min": 1, "param": 271 },
+          { "stat": "item_singleskill", "min": 1, "param": 276 },
+          { "stat": "item_singleskill", "min": 1, "param": 277 },
+          { "stat": "item_singleskill", "min": 1, "param": 262 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-claw-ass2-ls-2os",
+    "target": { "types": ["h2h2"], "qualities": ["rare"], "bases": ["9tw", "7tw"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 271 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "극트랩씬 · 사냥 극뎀",
+    "note": "- 그레이터 탤런이 스탯 요구치가 낮아 더 선호. 번개 파수기 합산 5 이상.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_fasterattackrate", "min": 40, "best": 40 },
+          { "stat": "item_singleskill", "min": 1, "param": 269 },
+          { "stat": "item_singleskill", "min": 1, "param": 275 },
+          { "stat": "item_singleskill", "min": 1, "param": 273 },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 1, "param": 267 },
+          { "stat": "item_singleskill", "min": 1, "param": 278 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 },
+          { "stat": "item_singleskill", "min": 1, "param": 276 },
+          { "stat": "item_singleskill", "min": 1, "param": 277 },
+          { "stat": "item_singleskill", "min": 1, "param": 262 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-claw-fools-ias40-2os",
+    "target": { "types": ["h2h2"], "qualities": ["rare"], "bases": ["9tw", "7tw"] },
+    "wanted": [
+      { "stat": "item_maxdamage_perlevel", "min": 1 },
+      { "stat": "item_tohit_perlevel", "min": 1 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 }
+    ],
+    "sockets": { "min": 2 },
+    "tier": "A",
+    "use": "상악",
+    "note": "- 그레이터 탤런이 스탯 요구치가 낮아 더 선호. 2솟에 우움 작. - 상처 악화 확률과 명중률을 높여 짤딜을 넣는 용도. 선호 스킬: 정신 폭발 > 번개 파수기·무기 막기 > 그림자 달인 (다른 스킬도 상황에 따라 사용).",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+          { "stat": "item_singleskill", "min": 1, "param": 269 },
+          { "stat": "item_singleskill", "min": 1, "param": 275 },
+          { "stat": "item_singleskill", "min": 1, "param": 273 },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 1, "param": 267 },
+          { "stat": "item_singleskill", "min": 1, "param": 278 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 },
+          { "stat": "item_singleskill", "min": 1, "param": 271 },
+          { "stat": "item_singleskill", "min": 1, "param": 276 },
+          { "stat": "item_singleskill", "min": 1, "param": 277 },
+          { "stat": "item_singleskill", "min": 1, "param": 262 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rare-claw-ass2-fade",
+    "target": { "types": ["h2h2"], "qualities": ["rare"] },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 6, "best": 2 },
+      { "stat": "item_singleskill", "min": 3, "param": 267 }
+    ],
+    "tier": "A",
+    "use": "버프 클러",
+    "note": "PK 에서 스왑해 흐리기 레벨을 올리는 용도. 흐리기 합산 5 이상. 2솟에는 독깎 주얼을 박아 맹독 데미지 극대화. 착용 힘제가 낮은 베이스 선호.",
+    "patch": "3.4.95032",
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          { "sockets": { "min": 2 } },
+          { "stat": "item_singleskill", "min": 1, "param": 269 },
+          { "stat": "item_singleskill", "min": 1, "param": 275 },
+          { "stat": "item_singleskill", "min": 1, "param": 273 },
+          { "stat": "item_singleskill", "min": 1, "param": 263 },
+          { "stat": "item_singleskill", "min": 1, "param": 278 },
+          { "stat": "item_singleskill", "min": 1, "param": 279 },
+          { "stat": "item_singleskill", "min": 1, "param": 271 },
+          { "stat": "item_singleskill", "min": 1, "param": 276 },
+          { "stat": "item_singleskill", "min": 1, "param": 277 },
+          { "stat": "item_singleskill", "min": 1, "param": 262 }
+        ]
+      }
+    ]
+  }
+]

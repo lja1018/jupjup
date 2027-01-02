@@ -5,7 +5,7 @@
       "types": ["mele"],
       "qualities": ["rare"],
       "oneHanded": true,
-      "excludeTypes": ["thro"],
+      "excludeTypes": ["thro", "h2h"],
       "ethereal": true,
       "baseTiers": ["elite"]
     },
