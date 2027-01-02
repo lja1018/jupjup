@@ -280,7 +280,7 @@ describe('empty states', () => {
   it('no rules: 미등록 (아직 모름) vs 사용 안 함 (확정)', () => {
     const empty = (q: string) => itemGroup(screen(q).groups).empty!;
     for (const q of ['매직 신발', '매직 벨트', '노멀 석궁', '자해의 가지']) expect(empty(q).mark, q).toBe('기준 없음');
-    for (const q of ['레어 원드', '레어 투창', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
+    for (const q of ['레어 원드', '레어 글레이브', '레어 투척 도끼', '노멀 장갑', '상급 써클릿']) {
       expect(empty(q), q).toMatchObject({ title: '쓸모있는 옵션 없음', description: '사용하는 것 없음 (확정).' });
       expect(empty(q).mark, q).toBeUndefined();
     }
@@ -331,13 +331,17 @@ describe('상위 종류 이름으로 검색', () => {
     // 어디에도 규칙이 없으면 같은 안내를 하위 종류마다 되풀이하지 않는다
     expect(titles('크래프트 방패')).toEqual(['방패 · 크래프트']);
   });
-  it.each(['투창', '재벌린', '매직 투창', '매직 재벌린'])('%s: 아마존 투창 규칙', (q) => {
+  it.each(['투창', '재벌린'])('%s: 아마존 투창 규칙', (q) => {
     // 빈 '투창 · 매직' 묶음은 없다. 베이스 '재벌린' 은 전처럼 뒤에
-    expect(titles(q).filter((x) => x !== '재벌린 · 매직')).toEqual(['아마존 투창 · 매직']);
+    expect(titles(q).filter((x) => x !== '재벌린 · 매직')).toEqual(['아마존 투창 · 매직', '아마존 투창 · 레어']);
     expect(ruleIds(q)).toEqual(ruleIds('아마존 투창'));
   });
-  it('레어 투창: 사용 안 함 안내 하나만', () => {
-    expect(titles('레어 투창')).toEqual(['투창 · 레어']);
+  it.each(['매직 투창', '매직 재벌린'])('%s: 매직 아마존 투창 규칙만', (q) => {
+    expect(titles(q).filter((x) => x !== '재벌린 · 매직')).toEqual(['아마존 투창 · 매직']);
+    expect(ruleIds(q)).toEqual(ruleIds('매직 아마존 투창'));
+  });
+  it('레어 투창: 규칙이 있는 아마존 투창만, 일반 투창의 사용 안 함 안내는 없다', () => {
+    expect(titles('레어 투창')).toEqual(['아마존 투창 · 레어']);
   });
   it.each(['클로', '클러', '매직 클로', '노멀 클러', '상급 클로'])('%s: 제목이 겹치지 않는다', (q) => {
     const all = titles(q);

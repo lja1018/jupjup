@@ -136,10 +136,10 @@ describe('packages/rules/notes.json', async () => {
     expect(notesFor(notes, catalog.typeChain('tors'), 'magic').map((n) => n.id)).toEqual([]);
     for (const n of notes) for (const t of n.target.types ?? []) expect(catalog.itemType(t), n.id).toBeDefined();
   });
-  it('레어 투창 사용 안 함. 레어 일반 방패는 규칙이 있어 사용 안 함 메모가 없다', async () => {
+  it('레어 일반 투창 사용 안 함. 레어 아마존 투창·일반 방패는 규칙이 있어 사용 안 함 메모가 없다', async () => {
     const { notesFor } = await import('./notes');
     const ids = (type: string) => notesFor(notes, catalog.typeChain(type), 'rare').map((n) => n.id);
     expect(ids('shie')).toEqual([]);
-    expect([ids('jave'), ids('ajav')]).toEqual([['rare-javelin-none'], ['rare-amazon-javelin-none']]);
+    expect([ids('jave'), ids('ajav')]).toEqual([['rare-javelin-none'], []]);
   });
 });
