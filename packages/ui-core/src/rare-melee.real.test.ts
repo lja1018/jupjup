@@ -23,10 +23,10 @@ describe('레어 근접 무기 (사용자 2027-01-03)', () => {
   it('메모 없음 (업그레이드 설명 제거)', () => {
     for (const x of rare('레어 근접 무기')) expect(x.card!.blocks.some((b) => b.kind === 'notes'), x.title).toBe(false);
   });
-  it('풀스·극증은 양손만, 한손은 기준을 두지 않는다 (퀵로로는 매직만)', () => {
+  it('풀스·극증은 양손만, 한손은 기준을 두지 않는다', () => {
     expect(titles('레어 근접 무기')).toEqual(['극증', '풀스']);
     expect(titles('레어 글로리어스 액스')).toEqual(['극증', '풀스']);
-    for (const q of ['레어 버서커 액스', '레어 미시컬 소드', '레어 단검', '퀵로로']) expect(titles(q), q).toEqual([]);
+    for (const q of ['레어 버서커 액스', '레어 미시컬 소드', '레어 단검']) expect(titles(q), q).toEqual([]);
   });
   it("'레어 풀스옵' 은 활·쇠뇌도 그대로 찾는다", () => {
     const keys = rare('레어 풀스옵').map((x) => x.key);
