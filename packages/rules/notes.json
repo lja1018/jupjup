@@ -275,20 +275,6 @@
     "source": "사용자, 2026-12-06"
   },
   {
-    "id": "rare-amazon-javelin-none",
-    "target": {
-      "types": [
-        "ajav"
-      ],
-      "qualities": [
-        "rare"
-      ]
-    },
-    "note": "레어 아마존 투창은 사용하는 것 없음.",
-    "source": "사용자, 2026-12-13",
-    "unused": true
-  },
-  {
     "id": "rare-javelin-none",
     "target": {
       "types": [

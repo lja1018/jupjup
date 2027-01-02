@@ -1,0 +1,31 @@
+[
+  {
+    "id": "rare-amazon-javelin-4jav-ias40-eth",
+    "target": { "types": ["ajav"], "qualities": ["rare"], "ethereal": true },
+    "wanted": [
+      { "stat": "item_addclassskills", "min": 2, "param": 0, "best": 2 },
+      { "stat": "item_addskill_tab", "min": 2, "param": 2, "best": 2 },
+      { "stat": "item_fasterattackrate", "min": 40, "best": 40 },
+      { "stat": "manadrainmindam", "min": 1 },
+      { "stat": "item_replenish_quantity", "min": 1 }
+    ],
+    "tier": "A",
+    "patch": "3.4.95032",
+    "extrasOnly": true,
+    "extras": [
+      {
+        "tier": "A",
+        "any": [
+          {
+            "wanted": [
+              { "stat": "item_maxdamage_perlevel", "min": 1 },
+              { "stat": "item_tohit_perlevel", "min": 1 },
+              { "stat": "item_maxdamage_percent", "min": 300, "best": 300 }
+            ]
+          },
+          { "stat": "item_maxdamage_percent", "min": 450, "best": 450 }
+        ]
+      }
+    ]
+  }
+]
