@@ -30,7 +30,9 @@ describe('이름으로 규칙 찾기', () => {
     for (const q of ['렘', '우움']) expect([shape(q), !!search(q).runes], q).toEqual([[], true]);
     expect(search('신뢰').runewords.map((r) => r.name.en)).toEqual(['Faith']);
     expect(origins('신뢰')).toEqual([]);
-    expect(origins('크루')).not.toContain('magic-melee-ed300-ias40');
+    // 카드 이름(크루얼 퀴크니스)의 앞부분은 크루세이더 보우·건틀릿 뒤에
+    const groups = search('크루').quick.groups;
+    expect(groups.map((g) => g.hits.some((h) => h.rule.id === 'magic-melee-ed300-ias40'))).toEqual(groups.map((_, i) => i === groups.length - 1));
   });
 });
 
