@@ -375,7 +375,7 @@ function searchDirect(catalog: Catalog, rules: Rule[], input: string, opts: { it
       const specific = (r: AppraisedRule) => (r.rule.target.bases?.length || r.rule.target.items?.length ? 1 : 0) + (r.rule.use ? 1 : 0);
       const sameKey = (r: AppraisedRule) => conditionSignature(r.rule);
       const best = ok.filter((r) => !ok.some((o) => o !== r && sameKey(o) === sameKey(r) && specific(o) > specific(r)));
-      // 나눈 상위 종류에 이미 보인 규칙은 하위 종류에서 되풀이하지 않는다 ("레어 활" → 아마존 활에도 똑같은 규칙뿐)
+      // 나눈 상위 종류에 이미 보인 규칙은 하위 종류에서 되풀이하지 않는다 ("레어 창" → 아마존 창에도 똑같은 규칙뿐)
       const above = groups.filter((g) => g.quality === quality && g.item.kind === 'type' && item.kind === 'type' && g.item.code !== item.code && keepsItself(g.item.code) && SPLIT_TYPES[g.item.code]!.includes(item.code));
       const hits = best.filter((r) => !above.some((g) => g.hits.some((h) => h.rule.id === r.rule.id)));
       // 등급을 썼으면 없어도 빈 묶음으로 알려 준다. 세트·유니크를 이미 찾았으면 필요 없음 ("유니크 샤코" → 할리퀸 관모만)
