@@ -20,8 +20,8 @@ describe('이름으로 규칙 찾기', () => {
   });
   it('렘작·우움작 → 참고에 그 룬 작업이 적힌 규칙', () => {
     expect(origins('렘작')).toEqual(['magic-barb-helm-bo-life-3os']);
-    expect(origins('우움작')).toEqual(['magic-claw-fools-2os']);
-    expect(origins('우움작 클러')).toEqual(['magic-claw-fools-2os']);
+    expect(origins('우움작')).toEqual(['magic-claw-fools-2os', 'rare-claw-fools-ias40-2os']);
+    expect(origins('우움작 클러')).toEqual(['magic-claw-fools-2os', 'rare-claw-fools-ias40-2os']);
   });
   it('크루얼 퀴크니스 → 증뎀 300 + 공속 40 매직 무기', () => {
     expect(origins('크루얼 퀴크니스')).toEqual(['magic-melee-ed300-ias40']);
